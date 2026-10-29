@@ -1,0 +1,473 @@
+---
+source: crates/qboot-diagram/tests/fixtures.rs
+expression: render_scene(&l)
+---
+{
+  "title": "Order lifecycle with long names",
+  "width": 74,
+  "height": 44,
+  "items": [
+    {
+      "type": "box",
+      "element": "state:s0",
+      "rect": {
+        "x": 2,
+        "y": 0,
+        "w": 39,
+        "h": 4
+      },
+      "shape": "rounded",
+      "title": "Waiting for external confirmation 0",
+      "tags": [
+        {
+          "text": "R-CON-100",
+          "open": false
+        },
+        {
+          "text": "R-CON-120",
+          "open": false
+        },
+        {
+          "text": "?Q-CON-010",
+          "open": true
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "element": "state:s0",
+      "at": {
+        "x": 0,
+        "y": 1
+      },
+      "text": "●",
+      "class": {
+        "class": "text"
+      }
+    },
+    {
+      "type": "box",
+      "element": "state:s1",
+      "rect": {
+        "x": 2,
+        "y": 8,
+        "w": 39,
+        "h": 4
+      },
+      "shape": "rounded",
+      "title": "Waiting for external confirmation 1",
+      "tags": [
+        {
+          "text": "R-CON-101",
+          "open": false
+        },
+        {
+          "text": "R-CON-121",
+          "open": false
+        },
+        {
+          "text": "?Q-CON-011",
+          "open": true
+        }
+      ]
+    },
+    {
+      "type": "box",
+      "element": "state:s2",
+      "rect": {
+        "x": 2,
+        "y": 16,
+        "w": 39,
+        "h": 4
+      },
+      "shape": "rounded",
+      "title": "Waiting for external confirmation 2",
+      "tags": [
+        {
+          "text": "R-CON-102",
+          "open": false
+        },
+        {
+          "text": "R-CON-122",
+          "open": false
+        },
+        {
+          "text": "?Q-CON-012",
+          "open": true
+        }
+      ]
+    },
+    {
+      "type": "box",
+      "element": "state:s3",
+      "rect": {
+        "x": 2,
+        "y": 24,
+        "w": 39,
+        "h": 4
+      },
+      "shape": "rounded",
+      "title": "Waiting for external confirmation 3",
+      "tags": [
+        {
+          "text": "R-CON-103",
+          "open": false
+        },
+        {
+          "text": "R-CON-123",
+          "open": false
+        },
+        {
+          "text": "?Q-CON-013",
+          "open": true
+        }
+      ]
+    },
+    {
+      "type": "box",
+      "element": "state:s4",
+      "rect": {
+        "x": 2,
+        "y": 32,
+        "w": 39,
+        "h": 4
+      },
+      "shape": "rounded",
+      "title": "Waiting for external confirmation 4",
+      "tags": [
+        {
+          "text": "R-CON-104",
+          "open": false
+        },
+        {
+          "text": "R-CON-124",
+          "open": false
+        },
+        {
+          "text": "?Q-CON-014",
+          "open": true
+        }
+      ]
+    },
+    {
+      "type": "box",
+      "element": "state:s5",
+      "rect": {
+        "x": 2,
+        "y": 40,
+        "w": 39,
+        "h": 4
+      },
+      "shape": "double",
+      "title": "Waiting for external confirmation 5",
+      "tags": [
+        {
+          "text": "R-CON-105",
+          "open": false
+        },
+        {
+          "text": "R-CON-125",
+          "open": false
+        },
+        {
+          "text": "?Q-CON-015",
+          "open": true
+        }
+      ]
+    },
+    {
+      "type": "edge",
+      "element": "tr:u0",
+      "path": [
+        {
+          "x": 21,
+          "y": 4
+        },
+        {
+          "x": 21,
+          "y": 7
+        }
+      ],
+      "head": "solid",
+      "dashed": false,
+      "label": {
+        "at": {
+          "x": 23,
+          "y": 5
+        },
+        "text": "confirmation received [payment cleared] "
+      }
+    },
+    {
+      "type": "text",
+      "element": "tr:u0",
+      "at": {
+        "x": 63,
+        "y": 5
+      },
+      "text": "R-CON-140",
+      "class": {
+        "class": "tag"
+      }
+    },
+    {
+      "type": "edge",
+      "element": "tr:u1",
+      "path": [
+        {
+          "x": 21,
+          "y": 12
+        },
+        {
+          "x": 21,
+          "y": 15
+        }
+      ],
+      "head": "solid",
+      "dashed": false,
+      "label": {
+        "at": {
+          "x": 23,
+          "y": 13
+        },
+        "text": "confirmation received [payment cleared] "
+      }
+    },
+    {
+      "type": "text",
+      "element": "tr:u1",
+      "at": {
+        "x": 63,
+        "y": 13
+      },
+      "text": "R-CON-141",
+      "class": {
+        "class": "tag"
+      }
+    },
+    {
+      "type": "edge",
+      "element": "tr:u2",
+      "path": [
+        {
+          "x": 21,
+          "y": 20
+        },
+        {
+          "x": 21,
+          "y": 23
+        }
+      ],
+      "head": "solid",
+      "dashed": false,
+      "label": {
+        "at": {
+          "x": 23,
+          "y": 21
+        },
+        "text": "confirmation received [payment cleared] "
+      }
+    },
+    {
+      "type": "text",
+      "element": "tr:u2",
+      "at": {
+        "x": 63,
+        "y": 21
+      },
+      "text": "R-CON-142",
+      "class": {
+        "class": "tag"
+      }
+    },
+    {
+      "type": "edge",
+      "element": "tr:u3",
+      "path": [
+        {
+          "x": 21,
+          "y": 28
+        },
+        {
+          "x": 21,
+          "y": 31
+        }
+      ],
+      "head": "solid",
+      "dashed": false,
+      "label": {
+        "at": {
+          "x": 23,
+          "y": 29
+        },
+        "text": "confirmation received [payment cleared] "
+      }
+    },
+    {
+      "type": "text",
+      "element": "tr:u3",
+      "at": {
+        "x": 63,
+        "y": 29
+      },
+      "text": "R-CON-143",
+      "class": {
+        "class": "tag"
+      }
+    },
+    {
+      "type": "edge",
+      "element": "tr:u4",
+      "path": [
+        {
+          "x": 21,
+          "y": 36
+        },
+        {
+          "x": 21,
+          "y": 39
+        }
+      ],
+      "head": "solid",
+      "dashed": false,
+      "label": {
+        "at": {
+          "x": 23,
+          "y": 37
+        },
+        "text": "confirmation received [payment cleared] "
+      }
+    },
+    {
+      "type": "text",
+      "element": "tr:u4",
+      "at": {
+        "x": 63,
+        "y": 37
+      },
+      "text": "R-CON-144",
+      "class": {
+        "class": "tag"
+      }
+    }
+  ],
+  "legend": [
+    {
+      "tag": "R-CON-100",
+      "text": "(not found)",
+      "open": false
+    },
+    {
+      "tag": "R-CON-120",
+      "text": "(not found)",
+      "open": false
+    },
+    {
+      "tag": "?Q-CON-010",
+      "text": "(not found)",
+      "open": true
+    },
+    {
+      "tag": "R-CON-101",
+      "text": "(not found)",
+      "open": false
+    },
+    {
+      "tag": "R-CON-121",
+      "text": "(not found)",
+      "open": false
+    },
+    {
+      "tag": "?Q-CON-011",
+      "text": "(not found)",
+      "open": true
+    },
+    {
+      "tag": "R-CON-102",
+      "text": "(not found)",
+      "open": false
+    },
+    {
+      "tag": "R-CON-122",
+      "text": "(not found)",
+      "open": false
+    },
+    {
+      "tag": "?Q-CON-012",
+      "text": "(not found)",
+      "open": true
+    },
+    {
+      "tag": "R-CON-103",
+      "text": "(not found)",
+      "open": false
+    },
+    {
+      "tag": "R-CON-123",
+      "text": "(not found)",
+      "open": false
+    },
+    {
+      "tag": "?Q-CON-013",
+      "text": "(not found)",
+      "open": true
+    },
+    {
+      "tag": "R-CON-104",
+      "text": "(not found)",
+      "open": false
+    },
+    {
+      "tag": "R-CON-124",
+      "text": "(not found)",
+      "open": false
+    },
+    {
+      "tag": "?Q-CON-014",
+      "text": "(not found)",
+      "open": true
+    },
+    {
+      "tag": "R-CON-105",
+      "text": "(not found)",
+      "open": false
+    },
+    {
+      "tag": "R-CON-125",
+      "text": "(not found)",
+      "open": false
+    },
+    {
+      "tag": "?Q-CON-015",
+      "text": "(not found)",
+      "open": true
+    },
+    {
+      "tag": "R-CON-140",
+      "text": "(not found)",
+      "open": false
+    },
+    {
+      "tag": "R-CON-141",
+      "text": "(not found)",
+      "open": false
+    },
+    {
+      "tag": "R-CON-142",
+      "text": "(not found)",
+      "open": false
+    },
+    {
+      "tag": "R-CON-143",
+      "text": "(not found)",
+      "open": false
+    },
+    {
+      "tag": "R-CON-144",
+      "text": "(not found)",
+      "open": false
+    }
+  ],
+  "form": "full",
+  "note": null
+}

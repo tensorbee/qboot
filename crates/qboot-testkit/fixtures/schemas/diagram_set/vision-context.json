@@ -1,0 +1,48 @@
+{
+  "diagrams": [
+    {
+      "name": "context",
+      "kind": "graph",
+      "title": "Document approvals in context",
+      "graph": {
+        "direction": "LR",
+        "nodes": [
+          { "id": "author", "label": "Author", "kind": "actor", "tags": ["R-VIS-001"] },
+          { "id": "system", "label": "doc-approvals", "kind": "system", "tags": ["R-VIS-002"] },
+          { "id": "smtp", "label": "SMTP relay", "kind": "external", "tags": ["R-VIS-004", "?tmp:1"] }
+        ],
+        "edges": [
+          { "id": "submit", "from": "author", "to": "system", "label": "submits", "style": "sync", "tags": ["R-VIS-001"] },
+          { "id": "notify", "from": "system", "to": "smtp", "label": "notifies", "style": "async", "tags": ["R-VIS-004"] }
+        ]
+      }
+    },
+    {
+      "name": "doc-lifecycle",
+      "kind": "state",
+      "title": "Document lifecycle",
+      "state": {
+        "entity": "Document",
+        "states": [
+          { "id": "draft", "label": "Draft", "initial": true, "tags": ["R-VIS-003"] },
+          { "id": "approved", "label": "Approved", "terminal": true, "tags": ["R-VIS-006"] }
+        ],
+        "transitions": [
+          { "id": "approve", "from": "draft", "to": "approved", "event": "approve", "tags": ["R-VIS-007"] }
+        ]
+      }
+    }
+  ],
+  "new_questions": [
+    {
+      "key": "tmp:1",
+      "category": "integrations",
+      "question": "Does the SMTP relay require authentication?",
+      "why": "Decides whether credentials are part of the deployment",
+      "proposed_default": "Unauthenticated relay inside the hospital network"
+    }
+  ],
+  "not_drawn": [
+    { "id": "R-VIS-005", "reason": "Response-time target; a quality attribute, not a structure" }
+  ]
+}

@@ -1,0 +1,74 @@
+---
+source: crates/qboot-diagram/tests/fixtures.rs
+expression: t.text
+---
+Order lifecycle with long names
+  ╭─────────────────────────────────────╮
+● │ Waiting for external confirmation 0 │
+  │  R-CON-100, R-CON-120, ?Q-CON-010   │
+  ╰─────────────────────────────────────╯
+                     │
+                     │ confirmation received [payment cleared] R-CON-140
+                     │
+                     ▼
+  ╭─────────────────────────────────────╮
+  │ Waiting for external confirmation 1 │
+  │  R-CON-101, R-CON-121, ?Q-CON-011   │
+  ╰─────────────────────────────────────╯
+                     │
+                     │ confirmation received [payment cleared] R-CON-141
+                     │
+                     ▼
+  ╭─────────────────────────────────────╮
+  │ Waiting for external confirmation 2 │
+  │  R-CON-102, R-CON-122, ?Q-CON-012   │
+  ╰─────────────────────────────────────╯
+                     │
+                     │ confirmation received [payment cleared] R-CON-142
+                     │
+                     ▼
+  ╭─────────────────────────────────────╮
+  │ Waiting for external confirmation 3 │
+  │  R-CON-103, R-CON-123, ?Q-CON-013   │
+  ╰─────────────────────────────────────╯
+                     │
+                     │ confirmation received [payment cleared] R-CON-143
+                     │
+                     ▼
+  ╭─────────────────────────────────────╮
+  │ Waiting for external confirmation 4 │
+  │  R-CON-104, R-CON-124, ?Q-CON-014   │
+  ╰─────────────────────────────────────╯
+                     │
+                     │ confirmation received [payment cleared] R-CON-144
+                     │
+                     ▼
+  ╔═════════════════════════════════════╗
+  ║ Waiting for external confirmation 5 ║
+  ║  R-CON-105, R-CON-125, ?Q-CON-015   ║
+  ╚═════════════════════════════════════╝
+
+Legend
+  R-CON-100  (not found)
+  R-CON-120  (not found)
+  ?Q-CON-010 (not found)  ◀ open
+  R-CON-101  (not found)
+  R-CON-121  (not found)
+  ?Q-CON-011 (not found)  ◀ open
+  R-CON-102  (not found)
+  R-CON-122  (not found)
+  ?Q-CON-012 (not found)  ◀ open
+  R-CON-103  (not found)
+  R-CON-123  (not found)
+  ?Q-CON-013 (not found)  ◀ open
+  R-CON-104  (not found)
+  R-CON-124  (not found)
+  ?Q-CON-014 (not found)  ◀ open
+  R-CON-105  (not found)
+  R-CON-125  (not found)
+  ?Q-CON-015 (not found)  ◀ open
+  R-CON-140  (not found)
+  R-CON-141  (not found)
+  R-CON-142  (not found)
+  R-CON-143  (not found)
+  R-CON-144  (not found)

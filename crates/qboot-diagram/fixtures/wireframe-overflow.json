@@ -1,0 +1,45 @@
+{
+ "name": "story-003-document",
+ "kind": "wireframe",
+ "title": "Document detail",
+ "wireframe": {
+  "screen": "Document detail",
+  "lines": [
+   "{title}                                                        {status}",
+   "Submitted by {author} on {submitted} for {team}",
+   "",
+   "[ Approve ]  [ Reject ]  [ Request changes ]  [ Download ]  [ History ]",
+   "",
+   "Reason [__________________________________________________________]"
+  ],
+  "annotations": [
+   {
+    "id": "status",
+    "line": 0,
+    "label": "status badge from the lifecycle",
+    "tags": [
+     "R-STY-030",
+     "R-STY-031"
+    ]
+   },
+   {
+    "id": "actions",
+    "line": 3,
+    "label": "only reviewers see these",
+    "tags": [
+     "R-STY-032",
+     "?Q-STY-002"
+    ]
+   },
+   {
+    "id": "reason",
+    "line": 5,
+    "label": "required when rejecting",
+    "tags": [
+     "R-STY-033",
+     "AC3"
+    ]
+   }
+  ]
+ }
+}

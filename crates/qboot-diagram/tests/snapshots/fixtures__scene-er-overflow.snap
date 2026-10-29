@@ -1,0 +1,276 @@
+---
+source: crates/qboot-diagram/tests/fixtures.rs
+expression: render_scene(&l)
+---
+{
+  "title": "Entities with long fields",
+  "width": 68,
+  "height": 18,
+  "items": [
+    {
+      "type": "text",
+      "element": "entity:e0",
+      "at": {
+        "x": 0,
+        "y": 0
+      },
+      "text": "VeryLongEntityName0  [R-CON-500]",
+      "class": {
+        "class": "text"
+      }
+    },
+    {
+      "type": "text",
+      "element": "field:e0.a_really_long_field_name",
+      "at": {
+        "x": 0,
+        "y": 1
+      },
+      "text": "    a_really_long_field_name : a_long_type_name_here",
+      "class": {
+        "class": "text_dim"
+      }
+    },
+    {
+      "type": "text",
+      "element": "entity:e1",
+      "at": {
+        "x": 0,
+        "y": 2
+      },
+      "text": "VeryLongEntityName1  [R-CON-501]",
+      "class": {
+        "class": "text"
+      }
+    },
+    {
+      "type": "text",
+      "element": "field:e1.a_really_long_field_name",
+      "at": {
+        "x": 0,
+        "y": 3
+      },
+      "text": "    a_really_long_field_name : a_long_type_name_here",
+      "class": {
+        "class": "text_dim"
+      }
+    },
+    {
+      "type": "text",
+      "element": "entity:e2",
+      "at": {
+        "x": 0,
+        "y": 4
+      },
+      "text": "VeryLongEntityName2  [R-CON-502]",
+      "class": {
+        "class": "text"
+      }
+    },
+    {
+      "type": "text",
+      "element": "field:e2.a_really_long_field_name",
+      "at": {
+        "x": 0,
+        "y": 5
+      },
+      "text": "    a_really_long_field_name : a_long_type_name_here",
+      "class": {
+        "class": "text_dim"
+      }
+    },
+    {
+      "type": "text",
+      "element": "entity:e3",
+      "at": {
+        "x": 0,
+        "y": 6
+      },
+      "text": "VeryLongEntityName3  [R-CON-503]",
+      "class": {
+        "class": "text"
+      }
+    },
+    {
+      "type": "text",
+      "element": "field:e3.a_really_long_field_name",
+      "at": {
+        "x": 0,
+        "y": 7
+      },
+      "text": "    a_really_long_field_name : a_long_type_name_here",
+      "class": {
+        "class": "text_dim"
+      }
+    },
+    {
+      "type": "text",
+      "element": "entity:e4",
+      "at": {
+        "x": 0,
+        "y": 8
+      },
+      "text": "VeryLongEntityName4  [R-CON-504]",
+      "class": {
+        "class": "text"
+      }
+    },
+    {
+      "type": "text",
+      "element": "field:e4.a_really_long_field_name",
+      "at": {
+        "x": 0,
+        "y": 9
+      },
+      "text": "    a_really_long_field_name : a_long_type_name_here",
+      "class": {
+        "class": "text_dim"
+      }
+    },
+    {
+      "type": "text",
+      "element": "rel:q0",
+      "at": {
+        "x": 0,
+        "y": 10
+      },
+      "text": "VeryLongEntityName0 1──n VeryLongEntityName1 : a long relation label",
+      "class": {
+        "class": "text_dim"
+      }
+    },
+    {
+      "type": "text",
+      "element": "rel:q0",
+      "at": {
+        "x": 0,
+        "y": 11
+      },
+      "text": "    [R-CON-600]",
+      "class": {
+        "class": "text_dim"
+      }
+    },
+    {
+      "type": "text",
+      "element": "rel:q1",
+      "at": {
+        "x": 0,
+        "y": 12
+      },
+      "text": "VeryLongEntityName1 1──n VeryLongEntityName2 : a long relation label",
+      "class": {
+        "class": "text_dim"
+      }
+    },
+    {
+      "type": "text",
+      "element": "rel:q1",
+      "at": {
+        "x": 0,
+        "y": 13
+      },
+      "text": "    [R-CON-601]",
+      "class": {
+        "class": "text_dim"
+      }
+    },
+    {
+      "type": "text",
+      "element": "rel:q2",
+      "at": {
+        "x": 0,
+        "y": 14
+      },
+      "text": "VeryLongEntityName2 1──n VeryLongEntityName3 : a long relation label",
+      "class": {
+        "class": "text_dim"
+      }
+    },
+    {
+      "type": "text",
+      "element": "rel:q2",
+      "at": {
+        "x": 0,
+        "y": 15
+      },
+      "text": "    [R-CON-602]",
+      "class": {
+        "class": "text_dim"
+      }
+    },
+    {
+      "type": "text",
+      "element": "rel:q3",
+      "at": {
+        "x": 0,
+        "y": 16
+      },
+      "text": "VeryLongEntityName3 1──n VeryLongEntityName4 : a long relation label",
+      "class": {
+        "class": "text_dim"
+      }
+    },
+    {
+      "type": "text",
+      "element": "rel:q3",
+      "at": {
+        "x": 0,
+        "y": 17
+      },
+      "text": "    [R-CON-603]",
+      "class": {
+        "class": "text_dim"
+      }
+    }
+  ],
+  "legend": [
+    {
+      "tag": "R-CON-500",
+      "text": "(not found)",
+      "open": false
+    },
+    {
+      "tag": "R-CON-501",
+      "text": "(not found)",
+      "open": false
+    },
+    {
+      "tag": "R-CON-502",
+      "text": "(not found)",
+      "open": false
+    },
+    {
+      "tag": "R-CON-503",
+      "text": "(not found)",
+      "open": false
+    },
+    {
+      "tag": "R-CON-504",
+      "text": "(not found)",
+      "open": false
+    },
+    {
+      "tag": "R-CON-600",
+      "text": "(not found)",
+      "open": false
+    },
+    {
+      "tag": "R-CON-601",
+      "text": "(not found)",
+      "open": false
+    },
+    {
+      "tag": "R-CON-602",
+      "text": "(not found)",
+      "open": false
+    },
+    {
+      "tag": "R-CON-603",
+      "text": "(not found)",
+      "open": false
+    }
+  ],
+  "form": "list",
+  "note": "shown as list: too wide to draw"
+}

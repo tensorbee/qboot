@@ -1,0 +1,72 @@
+[workspace]
+resolver = "3"
+members = ["crates/*", "xtask"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+license = "LicenseRef-TensorBee-Proprietary"
+publish = false
+
+[workspace.dependencies]
+qboot-core = { path = "crates/qboot-core" }
+qboot-model = { path = "crates/qboot-model" }
+qboot-diagram = { path = "crates/qboot-diagram" }
+qboot-testkit = { path = "crates/qboot-testkit" }
+
+anyhow = "1.0.104"
+axum = "0.8.9"
+bytes = "1.12.1"
+futures = "0.3.34"
+jsonschema = { version = "0.60.2", default-features = false }
+proptest = "1.12.0"
+reqwest = { version = "0.13.5", default-features = false, features = ["rustls", "json", "stream"] }
+time = { version = "0.3.55", features = ["formatting", "macros", "parsing"] }
+tokio-util = "0.7.20"
+ulid = "3.0.0"
+clap = { version = "4.6.7", features = ["derive"] }
+serde_json = "1"
+tauri = { version = "2.12.5", features = [] }
+tauri-build = { version = "2.7.4", features = [] }
+tauri-plugin-dialog = "2.8.3"
+tauri-plugin-log = "2.10.1"
+tauri-plugin-opener = "2.7.2"
+tauri-plugin-single-instance = "2.5.4"
+tauri-plugin-window-state = "2.5.0"
+ts-rs = "12.0.1"
+criterion = { version = "0.8.2", default-features = false }
+insta = "1.49.0"
+pretty_assertions = "1.4"
+resvg = "0.49.0"
+serde = { version = "1.0.229", features = ["derive"] }
+tempfile = "3"
+thiserror = "2.0.21"
+tokio = { version = "1.54.1", features = ["rt-multi-thread", "macros", "sync", "time", "net", "fs", "io-util", "signal"] }
+toml = "1.1.8"
+toml_edit = "0.25.17"
+sha2 = "0.11.1"
+hex = "0.4.3"
+notify = "8.2.1"
+pulldown-cmark = { version = "0.13.5", default-features = false }
+similar = "3.2.1"
+quick-xml = "0.42.0"
+tracing = "0.1"
+tracing-appender = "0.2.5"
+tracing-subscriber = { version = "0.3.23", features = ["env-filter"] }
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+
+[workspace.lints.clippy]
+unwrap_used = "deny"
+expect_used = "deny"
+
+[profile.release]
+lto = true
+strip = true
+codegen-units = 1
+
+# Stripping proc-macro dylibs makes them unloadable (time-macros fails on
+# macOS); strip only the shipped binary.
+[profile.release.build-override]
+strip = false

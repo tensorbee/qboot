@@ -1,0 +1,50 @@
+---
+source: crates/qboot-diagram/tests/fixtures.rs
+expression: t.text
+---
+pilot-app Context
+
+◉ Pilot Coordinator      ◉ Pilot User
+  R-VIS-001, R-VIS-002     R-VIS-003, R-VIS-007
+  R-VIS-020, R-VIS-021             │
+         │ │                       │
+         │ R-VIS-001               │
+         │ │                       │
+         │ │ R-VIS-002 R-VIS-020 R-VIS-021
+         │ │                       │
+         │ │   R-VIS-003           │
+         │ │ ┌─────────────────────┘
+         ▼ ▼ ▼
+╭──────────────────────╮
+│      pilot-app       │
+│ R-VIS-016, R-VIS-017 │
+│ R-VIS-018, R-VIS-019 │
+╰──────────────────────╯
+          │ │
+          │ R-VIS-024 R-VIS-025 A-VIS-002 A-VIS-013
+          │ │
+          │ │ R-VIS-016 ?Q-VIS-023
+          │ └──────────────────────────┐
+          ▼                            ▼
+┌──────────────────────┐   ┌───────────────────────┐
+│  Company SMTP Relay  │   │   Company Intranet    │
+│ R-VIS-024, R-VIS-025 │   │ R-VIS-016, ?Q-VIS-023 │
+│ A-VIS-002, A-VIS-013 │   └───────────────────────┘
+└──────────────────────┘
+
+Legend
+  R-VIS-001  Authors submit documents for approval
+  R-VIS-002  Reviewers approve or reject with a reason
+  R-VIS-020  (not found)
+  R-VIS-021  (not found)
+  R-VIS-003  Every decision is kept in an audit trail
+  R-VIS-007  (not found)
+  R-VIS-016  (not found)
+  R-VIS-017  (not found)
+  R-VIS-018  (not found)
+  R-VIS-019  (not found)
+  R-VIS-024  (not found)
+  R-VIS-025  (not found)
+  A-VIS-002  (not found)
+  A-VIS-013  (not found)
+  ?Q-VIS-023 (not found)  ◀ open

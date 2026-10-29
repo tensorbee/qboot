@@ -1,0 +1,82 @@
+---
+source: crates/qboot-diagram/tests/fixtures.rs
+expression: t.text
+---
+Review queue
+(annotations listed below: too wide for the gutter)
+┌─ Review queue ─────────────────────────────────────────────────────────────┐
+│ Documents awaiting review                         {count} waiting         ①│
+│                                                                            │
+│ Filter [ All teams ▼]  [ Status ▼]   Search [____________________]      ② ③│
+│                                                                            │
+│ |title|author|team|submitted|status|                                      ④│
+│                                                                            │
+│ {title}  {author}  {team}  {submitted}  {status}                          ⑤│
+│ {title}  {author}  {team}  {submitted}  {status}                          ⑥│
+│ {title}  {author}  {team}  {submitted}  {status}                          ⑦│
+│                                                                            │
+│ [ Approve ]  [ Reject ]  [ Assign to me ]  [ Export CSV ]           ⑧ ⑨ ⑩ ⑪│
+│                                                                            │
+│ ( ) Only mine   (o) Everyone   ( ) Overdue                              ⑫ ⑬│
+│                                                                            │
+│ ~~ No documents waiting ~~                                                ⑭│
+│ !! Could not load documents: {error}                                      ⑮│
+│ Row 1: {title} waiting since {submitted}                                  ⑯│
+│ Row 2: {title} waiting since {submitted}                                   │
+│ Row 3: {title} waiting since {submitted}                                  ⑰│
+│ Row 4: {title} waiting since {submitted}                                   │
+│ Row 5: {title} waiting since {submitted}                                  ⑱│
+│ Row 6: {title} waiting since {submitted}                                   │
+│ Row 7: {title} waiting since {submitted}                                  ⑲│
+│ Row 8: {title} waiting since {submitted}                                   │
+│ Row 9: {title} waiting since {submitted}                                   │
+│ Row 10: {title} waiting since {submitted}                                  │
+│ Row 11: {title} waiting since {submitted}                                  │
+│ Row 12: {title} waiting since {submitted}                                  │
+│ Row 13: {title} waiting since {submitted}                                  │
+│ Row 14: {title} waiting since {submitted}                                 ⑳│
+└────────────────────────────────────────────────────────────────────────────┘
+
+①  live count  [R-STY-010]
+②  team filter  [R-STY-011]
+③  status filter  [R-STY-012]
+④  sortable  [R-STY-013, ?Q-STY-001]
+⑤  row  [R-STY-014]
+⑥  row  [R-STY-015]
+⑦  row  [R-STY-016]
+⑧  bulk approve  [R-STY-017]
+⑨  bulk reject  [R-STY-018]
+⑩  assign  [R-STY-019]
+⑪  export  [R-STY-020, ?Q-STY-001]
+⑫  scope  [R-STY-021]
+⑬  overdue  [R-STY-022]
+⑭  empty state  [R-STY-023]
+⑮  load error  [R-STY-024]
+⑯  row  [R-STY-025]
+⑰  row  [R-STY-026]
+⑱  row  [R-STY-027, ?Q-STY-001]
+⑲  row  [R-STY-028]
+⑳  last row  [R-STY-029]
+
+Legend
+  R-STY-010  (not found)
+  R-STY-011  (not found)
+  R-STY-012  (not found)
+  R-STY-013  (not found)
+  ?Q-STY-001 (not found)  ◀ open
+  R-STY-014  (not found)
+  R-STY-015  (not found)
+  R-STY-016  (not found)
+  R-STY-017  (not found)
+  R-STY-018  (not found)
+  R-STY-019  (not found)
+  R-STY-020  (not found)
+  R-STY-021  (not found)
+  R-STY-022  (not found)
+  R-STY-023  (not found)
+  R-STY-024  (not found)
+  R-STY-025  (not found)
+  R-STY-026  (not found)
+  R-STY-027  (not found)
+  R-STY-028  (not found)
+  R-STY-029  (not found)

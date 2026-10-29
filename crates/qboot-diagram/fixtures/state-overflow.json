@@ -1,0 +1,128 @@
+{
+ "name": "order-lifecycle",
+ "kind": "state",
+ "title": "Order lifecycle with long names",
+ "state": {
+  "entity": "Order",
+  "states": [
+   {
+    "id": "s0",
+    "label": "Waiting for external confirmation 0",
+    "initial": true,
+    "terminal": false,
+    "tags": [
+     "R-CON-100",
+     "R-CON-120",
+     "?Q-CON-010"
+    ]
+   },
+   {
+    "id": "s1",
+    "label": "Waiting for external confirmation 1",
+    "initial": false,
+    "terminal": false,
+    "tags": [
+     "R-CON-101",
+     "R-CON-121",
+     "?Q-CON-011"
+    ]
+   },
+   {
+    "id": "s2",
+    "label": "Waiting for external confirmation 2",
+    "initial": false,
+    "terminal": false,
+    "tags": [
+     "R-CON-102",
+     "R-CON-122",
+     "?Q-CON-012"
+    ]
+   },
+   {
+    "id": "s3",
+    "label": "Waiting for external confirmation 3",
+    "initial": false,
+    "terminal": false,
+    "tags": [
+     "R-CON-103",
+     "R-CON-123",
+     "?Q-CON-013"
+    ]
+   },
+   {
+    "id": "s4",
+    "label": "Waiting for external confirmation 4",
+    "initial": false,
+    "terminal": false,
+    "tags": [
+     "R-CON-104",
+     "R-CON-124",
+     "?Q-CON-014"
+    ]
+   },
+   {
+    "id": "s5",
+    "label": "Waiting for external confirmation 5",
+    "initial": false,
+    "terminal": true,
+    "tags": [
+     "R-CON-105",
+     "R-CON-125",
+     "?Q-CON-015"
+    ]
+   }
+  ],
+  "transitions": [
+   {
+    "id": "u0",
+    "from": "s0",
+    "to": "s1",
+    "event": "confirmation received",
+    "guard": "payment cleared",
+    "tags": [
+     "R-CON-140"
+    ]
+   },
+   {
+    "id": "u1",
+    "from": "s1",
+    "to": "s2",
+    "event": "confirmation received",
+    "guard": "payment cleared",
+    "tags": [
+     "R-CON-141"
+    ]
+   },
+   {
+    "id": "u2",
+    "from": "s2",
+    "to": "s3",
+    "event": "confirmation received",
+    "guard": "payment cleared",
+    "tags": [
+     "R-CON-142"
+    ]
+   },
+   {
+    "id": "u3",
+    "from": "s3",
+    "to": "s4",
+    "event": "confirmation received",
+    "guard": "payment cleared",
+    "tags": [
+     "R-CON-143"
+    ]
+   },
+   {
+    "id": "u4",
+    "from": "s4",
+    "to": "s5",
+    "event": "confirmation received",
+    "guard": "payment cleared",
+    "tags": [
+     "R-CON-144"
+    ]
+   }
+  ]
+ }
+}

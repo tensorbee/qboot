@@ -1,0 +1,116 @@
+{
+ "name": "wide-model",
+ "kind": "er",
+ "title": "Entities with long fields",
+ "er": {
+  "entities": [
+   {
+    "id": "e0",
+    "label": "VeryLongEntityName0",
+    "tags": [
+     "R-CON-500"
+    ],
+    "fields": [
+     {
+      "name": "a_really_long_field_name",
+      "type": "a_long_type_name_here"
+     }
+    ]
+   },
+   {
+    "id": "e1",
+    "label": "VeryLongEntityName1",
+    "tags": [
+     "R-CON-501"
+    ],
+    "fields": [
+     {
+      "name": "a_really_long_field_name",
+      "type": "a_long_type_name_here"
+     }
+    ]
+   },
+   {
+    "id": "e2",
+    "label": "VeryLongEntityName2",
+    "tags": [
+     "R-CON-502"
+    ],
+    "fields": [
+     {
+      "name": "a_really_long_field_name",
+      "type": "a_long_type_name_here"
+     }
+    ]
+   },
+   {
+    "id": "e3",
+    "label": "VeryLongEntityName3",
+    "tags": [
+     "R-CON-503"
+    ],
+    "fields": [
+     {
+      "name": "a_really_long_field_name",
+      "type": "a_long_type_name_here"
+     }
+    ]
+   },
+   {
+    "id": "e4",
+    "label": "VeryLongEntityName4",
+    "tags": [
+     "R-CON-504"
+    ],
+    "fields": [
+     {
+      "name": "a_really_long_field_name",
+      "type": "a_long_type_name_here"
+     }
+    ]
+   }
+  ],
+  "relations": [
+   {
+    "id": "q0",
+    "from": "e0",
+    "to": "e1",
+    "cardinality": "1-n",
+    "label": "a long relation label",
+    "tags": [
+     "R-CON-600"
+    ]
+   },
+   {
+    "id": "q1",
+    "from": "e1",
+    "to": "e2",
+    "cardinality": "1-n",
+    "label": "a long relation label",
+    "tags": [
+     "R-CON-601"
+    ]
+   },
+   {
+    "id": "q2",
+    "from": "e2",
+    "to": "e3",
+    "cardinality": "1-n",
+    "label": "a long relation label",
+    "tags": [
+     "R-CON-602"
+    ]
+   },
+   {
+    "id": "q3",
+    "from": "e3",
+    "to": "e4",
+    "cardinality": "1-n",
+    "label": "a long relation label",
+    "tags": [
+     "R-CON-603"
+    ]
+   }
+  ]
+ }
+}

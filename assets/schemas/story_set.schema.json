@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "qboot/story_set.schema.json",
+  "title": "Story splitter output: epics and stories",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["epics", "stories", "new_questions"],
+  "properties": {
+    "epics": { "type": "array", "minItems": 1, "maxItems": 12, "items": {
+      "type": "object", "additionalProperties": false, "required": ["key", "title", "traces"],
+      "properties": { "key": { "$ref": "common.schema.json#/$defs/tmp" }, "title": { "type": "string", "maxLength": 60 },
+        "traces": { "type": "array", "minItems": 1, "items": { "$ref": "common.schema.json#/$defs/trace_id" } } } } },
+    "stories": { "type": "array", "minItems": 1, "maxItems": 60, "items": {
+      "type": "object", "additionalProperties": false,
+      "required": ["key", "epic", "title", "role", "capability", "outcome", "acceptance", "depends_on", "priority", "screens", "walking_skeleton", "traces"],
+      "properties": {
+        "key": { "$ref": "common.schema.json#/$defs/tmp" },
+        "epic": { "$ref": "common.schema.json#/$defs/tmp" },
+        "title": { "type": "string", "maxLength": 70 },
+        "role": { "type": "string", "maxLength": 40 },
+        "capability": { "type": "string", "maxLength": 200 },
+        "outcome": { "type": "string", "maxLength": 200 },
+        "acceptance": { "type": "array", "minItems": 1, "maxItems": 10, "items": {
+          "type": "object", "additionalProperties": false, "required": ["given", "when", "then", "traces"],
+          "properties": { "given": { "type": "string", "maxLength": 200 }, "when": { "type": "string", "maxLength": 200 },
+            "then": { "type": "string", "maxLength": 300 },
+            "traces": { "type": "array", "minItems": 1, "items": { "$ref": "common.schema.json#/$defs/trace_id" } } } } },
+        "depends_on": { "type": "array", "items": { "$ref": "common.schema.json#/$defs/tmp" } },
+        "priority": { "type": "integer", "minimum": 1, "maximum": 5 },
+        "screens": { "type": "array", "maxItems": 6, "items": { "type": "string", "pattern": "^[a-z][a-z0-9-]{0,39}$" } },
+        "walking_skeleton": { "type": "boolean" },
+        "traces": { "type": "array", "minItems": 1, "items": { "$ref": "common.schema.json#/$defs/trace_id" } }
+      } } },
+    "new_questions": { "type": "array", "maxItems": 10, "items": { "$ref": "common.schema.json#/$defs/new_question" } }
+  }
+}

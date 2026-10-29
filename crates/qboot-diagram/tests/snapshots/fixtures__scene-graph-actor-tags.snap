@@ -1,0 +1,457 @@
+---
+source: crates/qboot-diagram/tests/fixtures.rs
+expression: render_scene(&l)
+---
+{
+  "title": "pilot-app Context",
+  "width": 56,
+  "height": 28,
+  "items": [
+    {
+      "type": "box",
+      "element": "node:coordinator",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 22,
+        "h": 4
+      },
+      "shape": "actor",
+      "title": "Pilot Coordinator",
+      "tags": [
+        {
+          "text": "R-VIS-001",
+          "open": false
+        },
+        {
+          "text": "R-VIS-002",
+          "open": false
+        },
+        {
+          "text": "R-VIS-020",
+          "open": false
+        },
+        {
+          "text": "R-VIS-021",
+          "open": false
+        }
+      ]
+    },
+    {
+      "type": "box",
+      "element": "node:pilot_user",
+      "rect": {
+        "x": 25,
+        "y": 0,
+        "w": 22,
+        "h": 3
+      },
+      "shape": "actor",
+      "title": "Pilot User",
+      "tags": [
+        {
+          "text": "R-VIS-003",
+          "open": false
+        },
+        {
+          "text": "R-VIS-007",
+          "open": false
+        }
+      ]
+    },
+    {
+      "type": "box",
+      "element": "node:pilot_app",
+      "rect": {
+        "x": 0,
+        "y": 12,
+        "w": 24,
+        "h": 5
+      },
+      "shape": "rounded",
+      "title": "pilot-app",
+      "tags": [
+        {
+          "text": "R-VIS-016",
+          "open": false
+        },
+        {
+          "text": "R-VIS-017",
+          "open": false
+        },
+        {
+          "text": "R-VIS-018",
+          "open": false
+        },
+        {
+          "text": "R-VIS-019",
+          "open": false
+        }
+      ]
+    },
+    {
+      "type": "box",
+      "element": "node:smtp_relay",
+      "rect": {
+        "x": 0,
+        "y": 23,
+        "w": 24,
+        "h": 5
+      },
+      "shape": "external",
+      "title": "Company SMTP Relay",
+      "tags": [
+        {
+          "text": "R-VIS-024",
+          "open": false
+        },
+        {
+          "text": "R-VIS-025",
+          "open": false
+        },
+        {
+          "text": "A-VIS-002",
+          "open": false
+        },
+        {
+          "text": "A-VIS-013",
+          "open": false
+        }
+      ]
+    },
+    {
+      "type": "box",
+      "element": "node:intranet",
+      "rect": {
+        "x": 27,
+        "y": 23,
+        "w": 25,
+        "h": 4
+      },
+      "shape": "external",
+      "title": "Company Intranet",
+      "tags": [
+        {
+          "text": "R-VIS-016",
+          "open": false
+        },
+        {
+          "text": "?Q-VIS-023",
+          "open": true
+        }
+      ]
+    },
+    {
+      "type": "edge",
+      "element": "edge:edge_invite",
+      "path": [
+        {
+          "x": 9,
+          "y": 4
+        },
+        {
+          "x": 9,
+          "y": 11
+        }
+      ],
+      "head": "solid",
+      "dashed": false,
+      "label": null
+    },
+    {
+      "type": "text",
+      "element": "edge:edge_invite",
+      "at": {
+        "x": 11,
+        "y": 5
+      },
+      "text": "R-VIS-001",
+      "class": {
+        "class": "tag"
+      }
+    },
+    {
+      "type": "edge",
+      "element": "edge:edge_view_progress",
+      "path": [
+        {
+          "x": 11,
+          "y": 4
+        },
+        {
+          "x": 11,
+          "y": 11
+        }
+      ],
+      "head": "solid",
+      "dashed": false,
+      "label": null
+    },
+    {
+      "type": "text",
+      "element": "edge:edge_view_progress",
+      "at": {
+        "x": 13,
+        "y": 7
+      },
+      "text": "R-VIS-002",
+      "class": {
+        "class": "tag"
+      }
+    },
+    {
+      "type": "text",
+      "element": "edge:edge_view_progress",
+      "at": {
+        "x": 23,
+        "y": 7
+      },
+      "text": "R-VIS-020",
+      "class": {
+        "class": "tag"
+      }
+    },
+    {
+      "type": "text",
+      "element": "edge:edge_view_progress",
+      "at": {
+        "x": 33,
+        "y": 7
+      },
+      "text": "R-VIS-021",
+      "class": {
+        "class": "tag"
+      }
+    },
+    {
+      "type": "edge",
+      "element": "edge:edge_work_checklist",
+      "path": [
+        {
+          "x": 35,
+          "y": 3
+        },
+        {
+          "x": 35,
+          "y": 10
+        },
+        {
+          "x": 13,
+          "y": 10
+        },
+        {
+          "x": 13,
+          "y": 11
+        }
+      ],
+      "head": "solid",
+      "dashed": false,
+      "label": null
+    },
+    {
+      "type": "text",
+      "element": "edge:edge_work_checklist",
+      "at": {
+        "x": 15,
+        "y": 9
+      },
+      "text": "R-VIS-003",
+      "class": {
+        "class": "tag"
+      }
+    },
+    {
+      "type": "edge",
+      "element": "edge:edge_send_email",
+      "path": [
+        {
+          "x": 10,
+          "y": 17
+        },
+        {
+          "x": 10,
+          "y": 22
+        }
+      ],
+      "head": "solid",
+      "dashed": false,
+      "label": null
+    },
+    {
+      "type": "text",
+      "element": "edge:edge_send_email",
+      "at": {
+        "x": 12,
+        "y": 18
+      },
+      "text": "R-VIS-024",
+      "class": {
+        "class": "tag"
+      }
+    },
+    {
+      "type": "text",
+      "element": "edge:edge_send_email",
+      "at": {
+        "x": 22,
+        "y": 18
+      },
+      "text": "R-VIS-025",
+      "class": {
+        "class": "tag"
+      }
+    },
+    {
+      "type": "text",
+      "element": "edge:edge_send_email",
+      "at": {
+        "x": 32,
+        "y": 18
+      },
+      "text": "A-VIS-002",
+      "class": {
+        "class": "tag"
+      }
+    },
+    {
+      "type": "text",
+      "element": "edge:edge_send_email",
+      "at": {
+        "x": 42,
+        "y": 18
+      },
+      "text": "A-VIS-013",
+      "class": {
+        "class": "tag"
+      }
+    },
+    {
+      "type": "edge",
+      "element": "edge:edge_serve_intranet",
+      "path": [
+        {
+          "x": 12,
+          "y": 17
+        },
+        {
+          "x": 12,
+          "y": 21
+        },
+        {
+          "x": 39,
+          "y": 21
+        },
+        {
+          "x": 39,
+          "y": 22
+        }
+      ],
+      "head": "solid",
+      "dashed": false,
+      "label": null
+    },
+    {
+      "type": "text",
+      "element": "edge:edge_serve_intranet",
+      "at": {
+        "x": 14,
+        "y": 20
+      },
+      "text": "R-VIS-016",
+      "class": {
+        "class": "tag"
+      }
+    },
+    {
+      "type": "text",
+      "element": "edge:edge_serve_intranet",
+      "at": {
+        "x": 24,
+        "y": 20
+      },
+      "text": "?Q-VIS-023",
+      "class": {
+        "class": "tag_open"
+      }
+    }
+  ],
+  "legend": [
+    {
+      "tag": "R-VIS-001",
+      "text": "Authors submit documents for approval",
+      "open": false
+    },
+    {
+      "tag": "R-VIS-002",
+      "text": "Reviewers approve or reject with a reason",
+      "open": false
+    },
+    {
+      "tag": "R-VIS-020",
+      "text": "(not found)",
+      "open": false
+    },
+    {
+      "tag": "R-VIS-021",
+      "text": "(not found)",
+      "open": false
+    },
+    {
+      "tag": "R-VIS-003",
+      "text": "Every decision is kept in an audit trail",
+      "open": false
+    },
+    {
+      "tag": "R-VIS-007",
+      "text": "(not found)",
+      "open": false
+    },
+    {
+      "tag": "R-VIS-016",
+      "text": "(not found)",
+      "open": false
+    },
+    {
+      "tag": "R-VIS-017",
+      "text": "(not found)",
+      "open": false
+    },
+    {
+      "tag": "R-VIS-018",
+      "text": "(not found)",
+      "open": false
+    },
+    {
+      "tag": "R-VIS-019",
+      "text": "(not found)",
+      "open": false
+    },
+    {
+      "tag": "R-VIS-024",
+      "text": "(not found)",
+      "open": false
+    },
+    {
+      "tag": "R-VIS-025",
+      "text": "(not found)",
+      "open": false
+    },
+    {
+      "tag": "A-VIS-002",
+      "text": "(not found)",
+      "open": false
+    },
+    {
+      "tag": "A-VIS-013",
+      "text": "(not found)",
+      "open": false
+    },
+    {
+      "tag": "?Q-VIS-023",
+      "text": "(not found)",
+      "open": true
+    }
+  ],
+  "form": "full",
+  "note": null
+}

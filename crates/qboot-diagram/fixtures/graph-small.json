@@ -1,0 +1,8 @@
+{"name":"context","kind":"graph","title":"Document approvals in context","graph":{"direction":"LR",
+ "nodes":[
+  {"id":"author","label":"Author","kind":"actor","tags":["R-VIS-001"]},
+  {"id":"system","label":"doc-approvals","kind":"system","tags":["R-VIS-002","R-VIS-003"]},
+  {"id":"smtp","label":"SMTP relay","kind":"external","tags":["R-VIS-004","?Q-VIS-009"]}],
+ "edges":[
+  {"id":"submit","from":"author","to":"system","label":"submits","style":"sync","tags":["R-VIS-001"]},
+  {"id":"notify","from":"system","to":"smtp","label":"notifies","style":"async","tags":["R-VIS-004"]}]}}

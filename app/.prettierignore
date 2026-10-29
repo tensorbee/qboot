@@ -1,0 +1,7 @@
+dist
+dist-e2e
+test-results
+playwright-report
+e2e/__screenshots__
+src/ipc/*.gen.ts
+src/brand/*.svg

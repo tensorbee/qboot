@@ -1,0 +1,16 @@
+{
+  "new_requirements": [
+    { "key": "tmp:1", "text": "A failed export restarts from the beginning and never leaves a partial file in the export folder.", "sources": ["Q-ARC-014"] }
+  ],
+  "superseded": [
+    { "old": "R-ARC-003", "by": "tmp:1", "reason": "The answer replaces the earlier resume-on-retry assumption." }
+  ],
+  "assumptions": [
+    { "source": "Q-ARC-015", "text": "Structured logs and request metrics; no tracing in v1.", "kind": "default" }
+  ],
+  "category_updates": [
+    { "category": "failure and recovery", "status": "confirmed", "evidence": ["tmp:1"] },
+    { "category": "observability", "status": "assumed", "evidence": ["A-ARC-004"] }
+  ],
+  "contradictions": []
+}

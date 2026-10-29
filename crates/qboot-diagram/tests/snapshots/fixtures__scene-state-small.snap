@@ -1,0 +1,233 @@
+---
+source: crates/qboot-diagram/tests/fixtures.rs
+expression: render_scene(&l)
+---
+{
+  "title": "Document lifecycle",
+  "width": 40,
+  "height": 22,
+  "items": [
+    {
+      "type": "box",
+      "element": "state:draft",
+      "rect": {
+        "x": 2,
+        "y": 0,
+        "w": 13,
+        "h": 4
+      },
+      "shape": "rounded",
+      "title": "Draft",
+      "tags": [
+        {
+          "text": "R-CON-003",
+          "open": false
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "element": "state:draft",
+      "at": {
+        "x": 0,
+        "y": 1
+      },
+      "text": "●",
+      "class": {
+        "class": "text"
+      }
+    },
+    {
+      "type": "box",
+      "element": "state:review",
+      "rect": {
+        "x": 2,
+        "y": 10,
+        "w": 13,
+        "h": 4
+      },
+      "shape": "rounded",
+      "title": "In Review",
+      "tags": [
+        {
+          "text": "R-CON-004",
+          "open": false
+        }
+      ]
+    },
+    {
+      "type": "box",
+      "element": "state:approved",
+      "rect": {
+        "x": 2,
+        "y": 18,
+        "w": 13,
+        "h": 4
+      },
+      "shape": "double",
+      "title": "Approved",
+      "tags": [
+        {
+          "text": "R-CON-006",
+          "open": false
+        }
+      ]
+    },
+    {
+      "type": "edge",
+      "element": "tr:submit",
+      "path": [
+        {
+          "x": 7,
+          "y": 4
+        },
+        {
+          "x": 7,
+          "y": 9
+        }
+      ],
+      "head": "solid",
+      "dashed": false,
+      "label": {
+        "at": {
+          "x": 9,
+          "y": 5
+        },
+        "text": "submit "
+      }
+    },
+    {
+      "type": "text",
+      "element": "tr:submit",
+      "at": {
+        "x": 16,
+        "y": 5
+      },
+      "text": "R-CON-005",
+      "class": {
+        "class": "tag"
+      }
+    },
+    {
+      "type": "edge",
+      "element": "tr:approve",
+      "path": [
+        {
+          "x": 8,
+          "y": 14
+        },
+        {
+          "x": 8,
+          "y": 17
+        }
+      ],
+      "head": "solid",
+      "dashed": false,
+      "label": {
+        "at": {
+          "x": 10,
+          "y": 15
+        },
+        "text": "approve "
+      }
+    },
+    {
+      "type": "text",
+      "element": "tr:approve",
+      "at": {
+        "x": 18,
+        "y": 15
+      },
+      "text": "R-CON-007",
+      "class": {
+        "class": "tag"
+      }
+    },
+    {
+      "type": "edge",
+      "element": "tr:reject",
+      "path": [
+        {
+          "x": 9,
+          "y": 9
+        },
+        {
+          "x": 9,
+          "y": 4
+        }
+      ],
+      "head": "solid",
+      "dashed": false,
+      "label": {
+        "at": {
+          "x": 11,
+          "y": 7
+        },
+        "text": "reject "
+      }
+    },
+    {
+      "type": "text",
+      "element": "tr:reject",
+      "at": {
+        "x": 18,
+        "y": 7
+      },
+      "text": "R-CON-008",
+      "class": {
+        "class": "tag"
+      }
+    },
+    {
+      "type": "text",
+      "element": "tr:reject",
+      "at": {
+        "x": 28,
+        "y": 7
+      },
+      "text": "?Q-CON-002",
+      "class": {
+        "class": "tag_open"
+      }
+    }
+  ],
+  "legend": [
+    {
+      "tag": "R-CON-003",
+      "text": "New documents start as drafts",
+      "open": false
+    },
+    {
+      "tag": "R-CON-004",
+      "text": "A document under review cannot be edited",
+      "open": false
+    },
+    {
+      "tag": "R-CON-006",
+      "text": "Approved documents are read-only",
+      "open": false
+    },
+    {
+      "tag": "R-CON-005",
+      "text": "Authors submit drafts for review",
+      "open": false
+    },
+    {
+      "tag": "R-CON-007",
+      "text": "Reviewers approve documents under review",
+      "open": false
+    },
+    {
+      "tag": "R-CON-008",
+      "text": "Reviewers reject with a reason",
+      "open": false
+    },
+    {
+      "tag": "?Q-CON-002",
+      "text": "Can a rejected document be resubmitted unchanged?",
+      "open": true
+    }
+  ],
+  "form": "full",
+  "note": null
+}

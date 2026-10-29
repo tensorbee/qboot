@@ -1,0 +1,45 @@
+{
+ "name": "story-001-sign-in",
+ "kind": "wireframe",
+ "title": "Sign in",
+ "wireframe": {
+  "screen": "Sign in",
+  "lines": [
+   "Sign in to doc-approvals",
+   "",
+   "Email     [________________]",
+   "Password  [________________]",
+   "[x] Remember me",
+   "",
+   "[ Sign in ]   Forgot password?",
+   "!! Wrong email or password"
+  ],
+  "annotations": [
+   {
+    "id": "email",
+    "line": 2,
+    "label": "work email only",
+    "tags": [
+     "R-STY-001"
+    ]
+   },
+   {
+    "id": "submit",
+    "line": 6,
+    "label": "signs in",
+    "tags": [
+     "AC1"
+    ]
+   },
+   {
+    "id": "error",
+    "line": 7,
+    "label": "after a failed attempt",
+    "tags": [
+     "R-STY-002",
+     "AC2"
+    ]
+   }
+  ]
+ }
+}

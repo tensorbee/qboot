@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<testsuites>
+  <testsuite name="pytest" errors="1" failures="1" skipped="0" tests="3" time="0.087" timestamp="2024-05-15T14:22:01.481203" hostname="devbox">
+    <testcase classname="tests.test_checkout" name="test_total_sums_line_items" file="tests/test_checkout.py" line="11" time="0.001"/>
+    <testcase classname="tests.test_checkout" name="test_discount_applies" file="tests/test_checkout.py" line="24" time="0.012">
+      <failure message="AssertionError: assert 90.0 == 85.5">tests/test_checkout.py:27: in test_discount_applies
+    assert total == 85.5
+E   AssertionError: assert 90.0 == 85.5</failure>
+    </testcase>
+    <testcase classname="tests.test_checkout" name="test_empty_cart_raises" file="tests/test_checkout.py" line="36" time="0.004">
+      <error message="ValueError: cart is empty">tests/test_checkout.py:38: in test_empty_cart_raises
+    raise ValueError("cart is empty")
+E   ValueError: cart is empty</error>
+    </testcase>
+  </testsuite>
+</testsuites>

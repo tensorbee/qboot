@@ -1,0 +1,31 @@
+---
+source: crates/qboot-diagram/tests/fixtures.rs
+expression: t.text
+---
+Document approvals in context
+
+(o) Author
+  R-VIS-001
+     |
+     | submits R-VIS-001
+     |
+     v
++----------------------+
+|    doc-approvals     |
+| R-VIS-002, R-VIS-003 |
++----------------------+
+           |
+           | notifies R-VIS-004
+           |
+           v
++-----------------------+
+|      SMTP relay       |
+| R-VIS-004, ?Q-VIS-009 |
++-----------------------+
+
+Legend
+  R-VIS-001  Authors submit documents for approval
+  R-VIS-002  Reviewers approve or reject with a reason
+  R-VIS-003  Every decision is kept in an audit trail
+  R-VIS-004  The system notifies reviewers by email
+  ?Q-VIS-009 Do external auditors need read access?  < open

@@ -1,0 +1,19 @@
+{
+  "tasks": [
+    {
+      "key": "tmp:1",
+      "title": "DocService::submit",
+      "story": "STORY-012",
+      "files": ["crates/docs/src/service.rs", "crates/docs/tests/submit.rs"],
+      "contract": { "language": "rust", "code": "pub fn submit(&mut self, id: DocId) -> Result<(), SubmitError>;" },
+      "behaviour": [
+        { "text": "A draft document moves to In Review.", "traces": ["AC1", "R-CON-005"] }
+      ],
+      "tests": [{ "name": "submit_moves_draft_to_in_review", "covers": ["AC1"] }],
+      "edge_cases": ["Submitting a document that is already In Review returns SubmitError::WrongState."],
+      "depends_on": [],
+      "est_lines": 80,
+      "context_files": ["docs/contracts/document.md", "CONVENTIONS.md"]
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+---
+source: crates/qboot-diagram/tests/fixtures.rs
+expression: t.text
+---
+Documents and reviews
++--------------------+                         +-----------------------+
+|      Document      | 1--n is reviewed in     |        Review         |
++--------------------+ R-CON-009               +-----------------------+
+| PK id : uuid       |-------------------------| PK id : uuid          |
+| title : text       |                         | FK document_id : uuid |
+| status : DocStatus |                         | decision : Decision   |
++--------------------+                         +-----------------------+
+
+Legend
+  R-CON-001 A document has a title and a status
+  R-CON-002 A review records one decision
+  R-CON-009 A document has many reviews over time

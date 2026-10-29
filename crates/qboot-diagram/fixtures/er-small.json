@@ -1,0 +1,66 @@
+{
+ "name": "documents",
+ "kind": "er",
+ "title": "Documents and reviews",
+ "er": {
+  "entities": [
+   {
+    "id": "document",
+    "label": "Document",
+    "tags": [
+     "R-CON-001"
+    ],
+    "fields": [
+     {
+      "name": "id",
+      "type": "uuid",
+      "key": "pk"
+     },
+     {
+      "name": "title",
+      "type": "text"
+     },
+     {
+      "name": "status",
+      "type": "DocStatus"
+     }
+    ]
+   },
+   {
+    "id": "review",
+    "label": "Review",
+    "tags": [
+     "R-CON-002"
+    ],
+    "fields": [
+     {
+      "name": "id",
+      "type": "uuid",
+      "key": "pk"
+     },
+     {
+      "name": "document_id",
+      "type": "uuid",
+      "key": "fk"
+     },
+     {
+      "name": "decision",
+      "type": "Decision"
+     }
+    ]
+   }
+  ],
+  "relations": [
+   {
+    "id": "has-reviews",
+    "from": "document",
+    "to": "review",
+    "cardinality": "1-n",
+    "label": "is reviewed in",
+    "tags": [
+     "R-CON-009"
+    ]
+   }
+  ]
+ }
+}

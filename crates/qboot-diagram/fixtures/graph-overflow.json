@@ -1,0 +1,260 @@
+{
+ "name": "deployment",
+ "kind": "graph",
+ "title": "Deployment, too dense to draw",
+ "graph": {
+  "direction": "LR",
+  "nodes": [
+   {
+    "id": "n0",
+    "label": "A rather long container name number 0",
+    "kind": "container",
+    "tags": [
+     "R-ARC-100",
+     "R-ARC-101",
+     "R-ARC-102",
+     "R-ARC-103"
+    ]
+   },
+   {
+    "id": "n1",
+    "label": "A rather long container name number 1",
+    "kind": "container",
+    "tags": [
+     "R-ARC-104",
+     "R-ARC-105",
+     "R-ARC-106",
+     "R-ARC-107"
+    ]
+   },
+   {
+    "id": "n2",
+    "label": "A rather long container name number 2",
+    "kind": "container",
+    "tags": [
+     "R-ARC-108",
+     "R-ARC-109",
+     "R-ARC-110",
+     "R-ARC-111"
+    ]
+   },
+   {
+    "id": "n3",
+    "label": "A rather long container name number 3",
+    "kind": "container",
+    "tags": [
+     "R-ARC-112",
+     "R-ARC-113",
+     "R-ARC-114",
+     "R-ARC-115"
+    ]
+   },
+   {
+    "id": "n4",
+    "label": "A rather long container name number 4",
+    "kind": "container",
+    "tags": [
+     "R-ARC-116",
+     "R-ARC-117",
+     "R-ARC-118",
+     "R-ARC-119"
+    ]
+   },
+   {
+    "id": "n5",
+    "label": "A rather long container name number 5",
+    "kind": "container",
+    "tags": [
+     "R-ARC-120",
+     "R-ARC-121",
+     "R-ARC-122",
+     "R-ARC-123"
+    ]
+   },
+   {
+    "id": "n6",
+    "label": "A rather long container name number 6",
+    "kind": "container",
+    "tags": [
+     "R-ARC-124",
+     "R-ARC-125",
+     "R-ARC-126",
+     "R-ARC-127"
+    ]
+   },
+   {
+    "id": "n7",
+    "label": "A rather long container name number 7",
+    "kind": "container",
+    "tags": [
+     "R-ARC-128",
+     "R-ARC-129",
+     "R-ARC-130",
+     "R-ARC-131"
+    ]
+   }
+  ],
+  "edges": [
+   {
+    "id": "x0",
+    "from": "n0",
+    "to": "n1",
+    "label": "a long relationship label 0",
+    "tags": [
+     "R-ARC-200",
+     "R-ARC-220",
+     "?Q-ARC-050"
+    ]
+   },
+   {
+    "id": "x1",
+    "from": "n1",
+    "to": "n2",
+    "label": "a long relationship label 1",
+    "tags": [
+     "R-ARC-201",
+     "R-ARC-221",
+     "?Q-ARC-051"
+    ]
+   },
+   {
+    "id": "x2",
+    "from": "n2",
+    "to": "n3",
+    "label": "a long relationship label 2",
+    "tags": [
+     "R-ARC-202",
+     "R-ARC-222",
+     "?Q-ARC-052"
+    ]
+   },
+   {
+    "id": "x3",
+    "from": "n3",
+    "to": "n4",
+    "label": "a long relationship label 3",
+    "tags": [
+     "R-ARC-203",
+     "R-ARC-223",
+     "?Q-ARC-053"
+    ]
+   },
+   {
+    "id": "x4",
+    "from": "n4",
+    "to": "n5",
+    "label": "a long relationship label 4",
+    "tags": [
+     "R-ARC-204",
+     "R-ARC-224",
+     "?Q-ARC-054"
+    ]
+   },
+   {
+    "id": "x5",
+    "from": "n5",
+    "to": "n6",
+    "label": "a long relationship label 5",
+    "tags": [
+     "R-ARC-205",
+     "R-ARC-225",
+     "?Q-ARC-055"
+    ]
+   },
+   {
+    "id": "x6",
+    "from": "n6",
+    "to": "n7",
+    "label": "a long relationship label 6",
+    "tags": [
+     "R-ARC-206",
+     "R-ARC-226",
+     "?Q-ARC-056"
+    ]
+   },
+   {
+    "id": "x7",
+    "from": "n7",
+    "to": "n0",
+    "label": "a long relationship label 7",
+    "tags": [
+     "R-ARC-207",
+     "R-ARC-227",
+     "?Q-ARC-057"
+    ]
+   },
+   {
+    "id": "y0",
+    "from": "n0",
+    "to": "n3",
+    "label": "cross link 0",
+    "tags": [
+     "R-ARC-240"
+    ]
+   },
+   {
+    "id": "y1",
+    "from": "n1",
+    "to": "n4",
+    "label": "cross link 1",
+    "tags": [
+     "R-ARC-241"
+    ]
+   },
+   {
+    "id": "y2",
+    "from": "n2",
+    "to": "n5",
+    "label": "cross link 2",
+    "tags": [
+     "R-ARC-242"
+    ]
+   },
+   {
+    "id": "y3",
+    "from": "n3",
+    "to": "n6",
+    "label": "cross link 3",
+    "tags": [
+     "R-ARC-243"
+    ]
+   },
+   {
+    "id": "y4",
+    "from": "n4",
+    "to": "n7",
+    "label": "cross link 4",
+    "tags": [
+     "R-ARC-244"
+    ]
+   },
+   {
+    "id": "y5",
+    "from": "n5",
+    "to": "n0",
+    "label": "cross link 5",
+    "tags": [
+     "R-ARC-245"
+    ]
+   },
+   {
+    "id": "y6",
+    "from": "n6",
+    "to": "n1",
+    "label": "cross link 6",
+    "tags": [
+     "R-ARC-246"
+    ]
+   },
+   {
+    "id": "y7",
+    "from": "n7",
+    "to": "n2",
+    "label": "cross link 7",
+    "tags": [
+     "R-ARC-247"
+    ]
+   }
+  ]
+ }
+}

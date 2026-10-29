@@ -1,0 +1,355 @@
+{
+ "name": "containers",
+ "kind": "graph",
+ "title": "Containers of doc-approvals",
+ "graph": {
+  "direction": "LR",
+  "groups": [
+   {
+    "id": "web",
+    "label": "Browser tier",
+    "tags": [
+     "R-ARC-001"
+    ]
+   },
+   {
+    "id": "core",
+    "label": "Application core",
+    "tags": [
+     "R-ARC-002",
+     "R-ARC-003"
+    ]
+   },
+   {
+    "id": "data",
+    "label": "Data stores",
+    "tags": [
+     "R-ARC-004"
+    ]
+   }
+  ],
+  "nodes": [
+   {
+    "id": "browser",
+    "label": "Browser client",
+    "kind": "screen",
+    "tags": [
+     "R-ARC-010",
+     "R-ARC-030",
+     "?Q-ARC-000"
+    ],
+    "group": "web"
+   },
+   {
+    "id": "api",
+    "label": "Approvals API service",
+    "kind": "container",
+    "tags": [
+     "R-ARC-011",
+     "R-ARC-031"
+    ],
+    "group": "core"
+   },
+   {
+    "id": "auth",
+    "label": "Single sign-on gateway",
+    "kind": "external",
+    "tags": [
+     "R-ARC-012",
+     "R-ARC-032"
+    ]
+   },
+   {
+    "id": "docs",
+    "label": "Document store",
+    "kind": "store",
+    "tags": [
+     "R-ARC-013",
+     "R-ARC-033"
+    ],
+    "group": "data"
+   },
+   {
+    "id": "audit",
+    "label": "Audit log",
+    "kind": "store",
+    "tags": [
+     "R-ARC-014",
+     "R-ARC-034"
+    ],
+    "group": "data"
+   },
+   {
+    "id": "queue",
+    "label": "Notification queue",
+    "kind": "queue",
+    "tags": [
+     "R-ARC-015",
+     "R-ARC-035",
+     "?Q-ARC-005"
+    ],
+    "group": "core"
+   },
+   {
+    "id": "mailer",
+    "label": "Mailer worker",
+    "kind": "container",
+    "tags": [
+     "R-ARC-016",
+     "R-ARC-036"
+    ],
+    "group": "core"
+   },
+   {
+    "id": "smtp",
+    "label": "Hospital SMTP relay",
+    "kind": "external",
+    "tags": [
+     "R-ARC-017",
+     "R-ARC-037"
+    ]
+   },
+   {
+    "id": "search",
+    "label": "Search indexer",
+    "kind": "component",
+    "tags": [
+     "R-ARC-018",
+     "R-ARC-038"
+    ],
+    "group": "data"
+   },
+   {
+    "id": "reviewer",
+    "label": "Reviewer",
+    "kind": "actor",
+    "tags": [
+     "R-ARC-019",
+     "R-ARC-039"
+    ]
+   },
+   {
+    "id": "admin",
+    "label": "Administrator",
+    "kind": "actor",
+    "tags": [
+     "R-ARC-020",
+     "R-ARC-040",
+     "?Q-ARC-010"
+    ]
+   },
+   {
+    "id": "reports",
+    "label": "Monthly report job",
+    "kind": "component",
+    "tags": [
+     "R-ARC-021",
+     "R-ARC-041"
+    ],
+    "group": "web"
+   }
+  ],
+  "edges": [
+   {
+    "id": "e1",
+    "from": "reviewer",
+    "to": "browser",
+    "label": "reviews documents",
+    "style": "sync",
+    "tags": [
+     "R-ARC-060"
+    ]
+   },
+   {
+    "id": "e2",
+    "from": "admin",
+    "to": "browser",
+    "label": "manages users",
+    "style": "async",
+    "tags": [
+     "R-ARC-061"
+    ]
+   },
+   {
+    "id": "e3",
+    "from": "browser",
+    "to": "api",
+    "label": "HTTPS JSON",
+    "style": "data",
+    "tags": [
+     "R-ARC-062"
+    ]
+   },
+   {
+    "id": "e4",
+    "from": "api",
+    "to": "auth",
+    "label": "verifies tokens",
+    "style": "sync",
+    "tags": [
+     "R-ARC-063"
+    ]
+   },
+   {
+    "id": "e5",
+    "from": "api",
+    "to": "docs",
+    "label": "reads and writes",
+    "style": "async",
+    "tags": [
+     "R-ARC-064"
+    ]
+   },
+   {
+    "id": "e6",
+    "from": "api",
+    "to": "audit",
+    "label": "appends events",
+    "style": "data",
+    "tags": [
+     "R-ARC-065"
+    ]
+   },
+   {
+    "id": "e7",
+    "from": "api",
+    "to": "queue",
+    "label": "enqueues notices",
+    "style": "sync",
+    "tags": [
+     "R-ARC-066"
+    ]
+   },
+   {
+    "id": "e8",
+    "from": "queue",
+    "to": "mailer",
+    "label": "delivers",
+    "style": "async",
+    "tags": [
+     "R-ARC-067"
+    ]
+   },
+   {
+    "id": "e9",
+    "from": "mailer",
+    "to": "smtp",
+    "label": "sends mail",
+    "style": "data",
+    "tags": [
+     "R-ARC-068"
+    ]
+   },
+   {
+    "id": "e10",
+    "from": "api",
+    "to": "search",
+    "label": "indexes",
+    "style": "sync",
+    "tags": [
+     "R-ARC-069"
+    ]
+   },
+   {
+    "id": "e11",
+    "from": "search",
+    "to": "docs",
+    "label": "reads",
+    "style": "async",
+    "tags": [
+     "R-ARC-070"
+    ]
+   },
+   {
+    "id": "e12",
+    "from": "reports",
+    "to": "audit",
+    "label": "aggregates",
+    "style": "data",
+    "tags": [
+     "R-ARC-071"
+    ]
+   },
+   {
+    "id": "e13",
+    "from": "reports",
+    "to": "smtp",
+    "label": "emails report",
+    "style": "sync",
+    "tags": [
+     "R-ARC-072"
+    ]
+   },
+   {
+    "id": "e14",
+    "from": "browser",
+    "to": "search",
+    "label": "queries",
+    "style": "async",
+    "tags": [
+     "R-ARC-073"
+    ]
+   },
+   {
+    "id": "e15",
+    "from": "mailer",
+    "to": "audit",
+    "label": "logs delivery",
+    "style": "data",
+    "tags": [
+     "R-ARC-074"
+    ]
+   },
+   {
+    "id": "e16",
+    "from": "auth",
+    "to": "api",
+    "label": "callbacks",
+    "style": "sync",
+    "tags": [
+     "R-ARC-075"
+    ]
+   },
+   {
+    "id": "e17",
+    "from": "admin",
+    "to": "reports",
+    "label": "schedules",
+    "style": "async",
+    "tags": [
+     "R-ARC-076"
+    ]
+   },
+   {
+    "id": "e18",
+    "from": "docs",
+    "to": "search",
+    "label": "change feed",
+    "style": "data",
+    "tags": [
+     "R-ARC-077"
+    ]
+   },
+   {
+    "id": "e19",
+    "from": "api",
+    "to": "browser",
+    "label": "pushes updates",
+    "style": "sync",
+    "tags": [
+     "R-ARC-078"
+    ]
+   },
+   {
+    "id": "e20",
+    "from": "reviewer",
+    "to": "api",
+    "label": "bulk export",
+    "style": "async",
+    "tags": [
+     "R-ARC-079"
+    ]
+   }
+  ]
+ }
+}

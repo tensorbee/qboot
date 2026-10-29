@@ -1,0 +1,1773 @@
+---
+source: crates/qboot-diagram/tests/fixtures.rs
+expression: render_scene(&l)
+---
+{
+  "title": "The full data model",
+  "width": 52,
+  "height": 134,
+  "items": [
+    {
+      "type": "text",
+      "element": "entity:document",
+      "at": {
+        "x": 0,
+        "y": 0
+      },
+      "text": "Document  [R-CON-200]",
+      "class": {
+        "class": "text"
+      }
+    },
+    {
+      "type": "text",
+      "element": "field:document.id",
+      "at": {
+        "x": 0,
+        "y": 1
+      },
+      "text": "    PK id : uuid",
+      "class": {
+        "class": "text_dim"
+      }
+    },
+    {
+      "type": "text",
+      "element": "field:document.document_field_1",
+      "at": {
+        "x": 0,
+        "y": 2
+      },
+      "text": "    document_field_1 : integer",
+      "class": {
+        "class": "text_dim"
+      }
+    },
+    {
+      "type": "text",
+      "element": "field:document.document_field_2",
+      "at": {
+        "x": 0,
+        "y": 3
+      },
+      "text": "    document_field_2 : timestamp",
+      "class": {
+        "class": "text_dim"
+      }
+    },
+    {
+      "type": "text",
+      "element": "field:document.document_field_3",
+      "at": {
+        "x": 0,
+        "y": 4
+      },
+      "text": "    document_field_3 : boolean",
+      "class": {
+        "class": "text_dim"
+      }
+    },
+    {
+      "type": "text",
+      "element": "field:document.document_field_4",
+      "at": {
+        "x": 0,
+        "y": 5
+      },
+      "text": "    document_field_4 : text",
+      "class": {
+        "class": "text_dim"
+      }
+    },
+    {
+      "type": "text",
+      "element": "field:document.document_field_5",
+      "at": {
+        "x": 0,
+        "y": 6
+      },
+      "text": "    document_field_5 : integer",
+      "class": {
+        "class": "text_dim"
+      }
+    },
+    {
+      "type": "text",
+      "element": "field:document.document_field_6",
+      "at": {
+        "x": 0,
+        "y": 7
+      },
+      "text": "    document_field_6 : timestamp",
+      "class": {
+        "class": "text_dim"
+      }
+    },
+    {
+      "type": "text",
+      "element": "field:document.document_field_7",
+      "at": {
+        "x": 0,
+        "y": 8
+      },
+      "text": "    document_field_7 : boolean",
+      "class": {
+        "class": "text_dim"
+      }
+    },
+    {
+      "type": "text",
+      "element": "field:document.document_field_8",
+      "at": {
+        "x": 0,
+        "y": 9
+      },
+      "text": "    document_field_8 : text",
+      "class": {
+        "class": "text_dim"
+      }
+    },
+    {
+      "type": "text",
+      "element": "field:document.document_field_9",
+      "at": {
+        "x": 0,
+        "y": 10
+      },
+      "text": "    document_field_9 : integer",
+      "class": {
+        "class": "text_dim"
+      }
+    },
+    {
+      "type": "text",
+      "element": "field:document.document_field_10",
+      "at": {
+        "x": 0,
+        "y": 11
+      },
+      "text": "    document_field_10 : timestamp",
+      "class": {
+        "class": "text_dim"
+      }
+    },
+    {
+      "type": "text",
+      "element": "field:document.document_field_11",
+      "at": {
+        "x": 0,
+        "y": 12
+      },
+      "text": "    document_field_11 : boolean",
+      "class": {
+        "class": "text_dim"
+      }
+    },
+    {
+      "type": "text",
+      "element": "field:document.document_field_12",
+      "at": {
+        "x": 0,
+        "y": 13
+      },
+      "text": "    document_field_12 : text",
+      "class": {
+        "class": "text_dim"
+      }
+    },
+    {
+      "type": "text",
+      "element": "field:document.owner_id",
+      "at": {
+        "x": 0,
+        "y": 14
+      },
+      "text": "    FK owner_id : uuid",
+      "class": {
+        "class": "text_dim"
+      }
+    },
+    {
+      "type": "text",
+      "element": "entity:review",
+      "at": {
+        "x": 0,
+        "y": 15
+      },
+      "text": "Review  [R-CON-201]",
+      "class": {
+        "class": "text"
+      }
+    },
+    {
+      "type": "text",
+      "element": "field:review.id",
+      "at": {
+        "x": 0,
+        "y": 16
+      },
+      "text": "    PK id : uuid",
+      "class": {
+        "class": "text_dim"
+      }
+    },
+    {
+      "type": "text",
+      "element": "field:review.review_field_1",
+      "at": {
+        "x": 0,
+        "y": 17
+      },
+      "text": "    review_field_1 : integer",
+      "class": {
+        "class": "text_dim"
+      }
+    },
+    {
+      "type": "text",
+      "element": "field:review.review_field_2",
+      "at": {
+        "x": 0,
+        "y": 18
+      },
+      "text": "    review_field_2 : timestamp",
+      "class": {
+        "class": "text_dim"
+      }
+    },
+    {
+      "type": "text",
+      "element": "field:review.review_field_3",
+      "at": {
+        "x": 0,
+        "y": 19
+      },
+      "text": "    review_field_3 : boolean",
+      "class": {
+        "class": "text_dim"
+      }
+    },
+    {
+      "type": "text",
+      "element": "field:review.review_field_4",
+      "at": {
+        "x": 0,
+        "y": 20
+      },
+      "text": "    review_field_4 : text",
+      "class": {
+        "class": "text_dim"
+      }
+    },
+    {
+      "type": "text",
+      "element": "field:review.review_field_5",
+      "at": {
+        "x": 0,
+        "y": 21
+      },
+      "text": "    review_field_5 : integer",
+      "class": {
+        "class": "text_dim"
+      }
+    },
+    {
+      "type": "text",
+      "element": "field:review.review_field_6",
+      "at": {
+        "x": 0,
+        "y": 22
+      },
+      "text": "    review_field_6 : timestamp",
+      "class": {
+        "class": "text_dim"
+      }
+    },
+    {
+      "type": "text",
+      "element": "field:review.review_field_7",
+      "at": {
+        "x": 0,
+        "y": 23
+      },
+      "text": "    review_field_7 : boolean",
+      "class": {
+        "class": "text_dim"
+      }
+    },
+    {
+      "type": "text",
+      "element": "field:review.review_field_8",
+      "at": {
+        "x": 0,
+        "y": 24
+      },
+      "text": "    review_field_8 : text",
+      "class": {
+        "class": "text_dim"
+      }
+    },
+    {
+      "type": "text",
+      "element": "field:review.review_field_9",
+      "at": {
+        "x": 0,
+        "y": 25
+      },
+      "text": "    review_field_9 : integer",
+      "class": {
+        "class": "text_dim"
+      }
+    },
+    {
+      "type": "text",
+      "element": "field:review.review_field_10",
+      "at": {
+        "x": 0,
+        "y": 26
+      },
+      "text": "    review_field_10 : timestamp",
+      "class": {
+        "class": "text_dim"
+      }
+    },
+    {
+      "type": "text",
+      "element": "field:review.review_field_11",
+      "at": {
+        "x": 0,
+        "y": 27
+      },
+      "text": "    review_field_11 : boolean",
+      "class": {
+        "class": "text_dim"
+      }
+    },
+    {
+      "type": "text",
+      "element": "field:review.review_field_12",
+      "at": {
+        "x": 0,
+        "y": 28
+      },
+      "text": "    review_field_12 : text",
+      "class": {
+        "class": "text_dim"
+      }
+    },
+    {
+      "type": "text",
+      "element": "field:review.owner_id",
+      "at": {
+        "x": 0,
+        "y": 29
+      },
+      "text": "    FK owner_id : uuid",
+      "class": {
+        "class": "text_dim"
+      }
+    },
+    {
+      "type": "text",
+      "element": "entity:reviewer",
+      "at": {
+        "x": 0,
+        "y": 30
+      },
+      "text": "Reviewer  [R-CON-202]",
+      "class": {
+        "class": "text"
+      }
+    },
+    {
+      "type": "text",
+      "element": "field:reviewer.id",
+      "at": {
+        "x": 0,
+        "y": 31
+      },
+      "text": "    PK id : uuid",
+      "class": {
+        "class": "text_dim"
+      }
+    },
+    {
+      "type": "text",
+      "element": "field:reviewer.reviewer_field_1",
+      "at": {
+        "x": 0,
+        "y": 32
+      },
+      "text": "    reviewer_field_1 : integer",
+      "class": {
+        "class": "text_dim"
+      }
+    },
+    {
+      "type": "text",
+      "element": "field:reviewer.reviewer_field_2",
+      "at": {
+        "x": 0,
+        "y": 33
+      },
+      "text": "    reviewer_field_2 : timestamp",
+      "class": {
+        "class": "text_dim"
+      }
+    },
+    {
+      "type": "text",
+      "element": "field:reviewer.reviewer_field_3",
+      "at": {
+        "x": 0,
+        "y": 34
+      },
+      "text": "    reviewer_field_3 : boolean",
+      "class": {
+        "class": "text_dim"
+      }
+    },
+    {
+      "type": "text",
+      "element": "field:reviewer.reviewer_field_4",
+      "at": {
+        "x": 0,
+        "y": 35
+      },
+      "text": "    reviewer_field_4 : text",
+      "class": {
+        "class": "text_dim"
+      }
+    },
+    {
+      "type": "text",
+      "element": "field:reviewer.reviewer_field_5",
+      "at": {
+        "x": 0,
+        "y": 36
+      },
+      "text": "    reviewer_field_5 : integer",
+      "class": {
+        "class": "text_dim"
+      }
+    },
+    {
+      "type": "text",
+      "element": "field:reviewer.reviewer_field_6",
+      "at": {
+        "x": 0,
+        "y": 37
+      },
+      "text": "    reviewer_field_6 : timestamp",
+      "class": {
+        "class": "text_dim"
+      }
+    },
+    {
+      "type": "text",
+      "element": "field:reviewer.reviewer_field_7",
+      "at": {
+        "x": 0,
+        "y": 38
+      },
+      "text": "    reviewer_field_7 : boolean",
+      "class": {
+        "class": "text_dim"
+      }
+    },
+    {
+      "type": "text",
+      "element": "field:reviewer.reviewer_field_8",
+      "at": {
+        "x": 0,
+        "y": 39
+      },
+      "text": "    reviewer_field_8 : text",
+      "class": {
+        "class": "text_dim"
+      }
+    },
+    {
+      "type": "text",
+      "element": "field:reviewer.reviewer_field_9",
+      "at": {
+        "x": 0,
+        "y": 40
+      },
+      "text": "    reviewer_field_9 : integer",
+      "class": {
+        "class": "text_dim"
+      }
+    },
+    {
+      "type": "text",
+      "element": "field:reviewer.reviewer_field_10",
+      "at": {
+        "x": 0,
+        "y": 41
+      },
+      "text": "    reviewer_field_10 : timestamp",
+      "class": {
+        "class": "text_dim"
+      }
+    },
+    {
+      "type": "text",
+      "element": "field:reviewer.reviewer_field_11",
+      "at": {
+        "x": 0,
+        "y": 42
+      },
+      "text": "    reviewer_field_11 : boolean",
+      "class": {
+        "class": "text_dim"
+      }
+    },
+    {
+      "type": "text",
+      "element": "field:reviewer.reviewer_field_12",
+      "at": {
+        "x": 0,
+        "y": 43
+      },
+      "text": "    reviewer_field_12 : text",
+      "class": {
+        "class": "text_dim"
+      }
+    },
+    {
+      "type": "text",
+      "element": "field:reviewer.owner_id",
+      "at": {
+        "x": 0,
+        "y": 44
+      },
+      "text": "    FK owner_id : uuid",
+      "class": {
+        "class": "text_dim"
+      }
+    },
+    {
+      "type": "text",
+      "element": "entity:team",
+      "at": {
+        "x": 0,
+        "y": 45
+      },
+      "text": "Team  [R-CON-203]",
+      "class": {
+        "class": "text"
+      }
+    },
+    {
+      "type": "text",
+      "element": "field:team.id",
+      "at": {
+        "x": 0,
+        "y": 46
+      },
+      "text": "    PK id : uuid",
+      "class": {
+        "class": "text_dim"
+      }
+    },
+    {
+      "type": "text",
+      "element": "field:team.team_field_1",
+      "at": {
+        "x": 0,
+        "y": 47
+      },
+      "text": "    team_field_1 : integer",
+      "class": {
+        "class": "text_dim"
+      }
+    },
+    {
+      "type": "text",
+      "element": "field:team.team_field_2",
+      "at": {
+        "x": 0,
+        "y": 48
+      },
+      "text": "    team_field_2 : timestamp",
+      "class": {
+        "class": "text_dim"
+      }
+    },
+    {
+      "type": "text",
+      "element": "field:team.team_field_3",
+      "at": {
+        "x": 0,
+        "y": 49
+      },
+      "text": "    team_field_3 : boolean",
+      "class": {
+        "class": "text_dim"
+      }
+    },
+    {
+      "type": "text",
+      "element": "field:team.team_field_4",
+      "at": {
+        "x": 0,
+        "y": 50
+      },
+      "text": "    team_field_4 : text",
+      "class": {
+        "class": "text_dim"
+      }
+    },
+    {
+      "type": "text",
+      "element": "field:team.team_field_5",
+      "at": {
+        "x": 0,
+        "y": 51
+      },
+      "text": "    team_field_5 : integer",
+      "class": {
+        "class": "text_dim"
+      }
+    },
+    {
+      "type": "text",
+      "element": "field:team.team_field_6",
+      "at": {
+        "x": 0,
+        "y": 52
+      },
+      "text": "    team_field_6 : timestamp",
+      "class": {
+        "class": "text_dim"
+      }
+    },
+    {
+      "type": "text",
+      "element": "field:team.team_field_7",
+      "at": {
+        "x": 0,
+        "y": 53
+      },
+      "text": "    team_field_7 : boolean",
+      "class": {
+        "class": "text_dim"
+      }
+    },
+    {
+      "type": "text",
+      "element": "field:team.team_field_8",
+      "at": {
+        "x": 0,
+        "y": 54
+      },
+      "text": "    team_field_8 : text",
+      "class": {
+        "class": "text_dim"
+      }
+    },
+    {
+      "type": "text",
+      "element": "field:team.team_field_9",
+      "at": {
+        "x": 0,
+        "y": 55
+      },
+      "text": "    team_field_9 : integer",
+      "class": {
+        "class": "text_dim"
+      }
+    },
+    {
+      "type": "text",
+      "element": "field:team.team_field_10",
+      "at": {
+        "x": 0,
+        "y": 56
+      },
+      "text": "    team_field_10 : timestamp",
+      "class": {
+        "class": "text_dim"
+      }
+    },
+    {
+      "type": "text",
+      "element": "field:team.team_field_11",
+      "at": {
+        "x": 0,
+        "y": 57
+      },
+      "text": "    team_field_11 : boolean",
+      "class": {
+        "class": "text_dim"
+      }
+    },
+    {
+      "type": "text",
+      "element": "field:team.team_field_12",
+      "at": {
+        "x": 0,
+        "y": 58
+      },
+      "text": "    team_field_12 : text",
+      "class": {
+        "class": "text_dim"
+      }
+    },
+    {
+      "type": "text",
+      "element": "field:team.owner_id",
+      "at": {
+        "x": 0,
+        "y": 59
+      },
+      "text": "    FK owner_id : uuid",
+      "class": {
+        "class": "text_dim"
+      }
+    },
+    {
+      "type": "text",
+      "element": "entity:comment",
+      "at": {
+        "x": 0,
+        "y": 60
+      },
+      "text": "Comment  [R-CON-204]",
+      "class": {
+        "class": "text"
+      }
+    },
+    {
+      "type": "text",
+      "element": "field:comment.id",
+      "at": {
+        "x": 0,
+        "y": 61
+      },
+      "text": "    PK id : uuid",
+      "class": {
+        "class": "text_dim"
+      }
+    },
+    {
+      "type": "text",
+      "element": "field:comment.comment_field_1",
+      "at": {
+        "x": 0,
+        "y": 62
+      },
+      "text": "    comment_field_1 : integer",
+      "class": {
+        "class": "text_dim"
+      }
+    },
+    {
+      "type": "text",
+      "element": "field:comment.comment_field_2",
+      "at": {
+        "x": 0,
+        "y": 63
+      },
+      "text": "    comment_field_2 : timestamp",
+      "class": {
+        "class": "text_dim"
+      }
+    },
+    {
+      "type": "text",
+      "element": "field:comment.comment_field_3",
+      "at": {
+        "x": 0,
+        "y": 64
+      },
+      "text": "    comment_field_3 : boolean",
+      "class": {
+        "class": "text_dim"
+      }
+    },
+    {
+      "type": "text",
+      "element": "field:comment.comment_field_4",
+      "at": {
+        "x": 0,
+        "y": 65
+      },
+      "text": "    comment_field_4 : text",
+      "class": {
+        "class": "text_dim"
+      }
+    },
+    {
+      "type": "text",
+      "element": "field:comment.comment_field_5",
+      "at": {
+        "x": 0,
+        "y": 66
+      },
+      "text": "    comment_field_5 : integer",
+      "class": {
+        "class": "text_dim"
+      }
+    },
+    {
+      "type": "text",
+      "element": "field:comment.comment_field_6",
+      "at": {
+        "x": 0,
+        "y": 67
+      },
+      "text": "    comment_field_6 : timestamp",
+      "class": {
+        "class": "text_dim"
+      }
+    },
+    {
+      "type": "text",
+      "element": "field:comment.comment_field_7",
+      "at": {
+        "x": 0,
+        "y": 68
+      },
+      "text": "    comment_field_7 : boolean",
+      "class": {
+        "class": "text_dim"
+      }
+    },
+    {
+      "type": "text",
+      "element": "field:comment.comment_field_8",
+      "at": {
+        "x": 0,
+        "y": 69
+      },
+      "text": "    comment_field_8 : text",
+      "class": {
+        "class": "text_dim"
+      }
+    },
+    {
+      "type": "text",
+      "element": "field:comment.comment_field_9",
+      "at": {
+        "x": 0,
+        "y": 70
+      },
+      "text": "    comment_field_9 : integer",
+      "class": {
+        "class": "text_dim"
+      }
+    },
+    {
+      "type": "text",
+      "element": "field:comment.comment_field_10",
+      "at": {
+        "x": 0,
+        "y": 71
+      },
+      "text": "    comment_field_10 : timestamp",
+      "class": {
+        "class": "text_dim"
+      }
+    },
+    {
+      "type": "text",
+      "element": "field:comment.comment_field_11",
+      "at": {
+        "x": 0,
+        "y": 72
+      },
+      "text": "    comment_field_11 : boolean",
+      "class": {
+        "class": "text_dim"
+      }
+    },
+    {
+      "type": "text",
+      "element": "field:comment.comment_field_12",
+      "at": {
+        "x": 0,
+        "y": 73
+      },
+      "text": "    comment_field_12 : text",
+      "class": {
+        "class": "text_dim"
+      }
+    },
+    {
+      "type": "text",
+      "element": "field:comment.owner_id",
+      "at": {
+        "x": 0,
+        "y": 74
+      },
+      "text": "    FK owner_id : uuid",
+      "class": {
+        "class": "text_dim"
+      }
+    },
+    {
+      "type": "text",
+      "element": "entity:attachment",
+      "at": {
+        "x": 0,
+        "y": 75
+      },
+      "text": "Attachment  [R-CON-205]",
+      "class": {
+        "class": "text"
+      }
+    },
+    {
+      "type": "text",
+      "element": "field:attachment.id",
+      "at": {
+        "x": 0,
+        "y": 76
+      },
+      "text": "    PK id : uuid",
+      "class": {
+        "class": "text_dim"
+      }
+    },
+    {
+      "type": "text",
+      "element": "field:attachment.attachment_field_1",
+      "at": {
+        "x": 0,
+        "y": 77
+      },
+      "text": "    attachment_field_1 : integer",
+      "class": {
+        "class": "text_dim"
+      }
+    },
+    {
+      "type": "text",
+      "element": "field:attachment.attachment_field_2",
+      "at": {
+        "x": 0,
+        "y": 78
+      },
+      "text": "    attachment_field_2 : timestamp",
+      "class": {
+        "class": "text_dim"
+      }
+    },
+    {
+      "type": "text",
+      "element": "field:attachment.attachment_field_3",
+      "at": {
+        "x": 0,
+        "y": 79
+      },
+      "text": "    attachment_field_3 : boolean",
+      "class": {
+        "class": "text_dim"
+      }
+    },
+    {
+      "type": "text",
+      "element": "field:attachment.attachment_field_4",
+      "at": {
+        "x": 0,
+        "y": 80
+      },
+      "text": "    attachment_field_4 : text",
+      "class": {
+        "class": "text_dim"
+      }
+    },
+    {
+      "type": "text",
+      "element": "field:attachment.attachment_field_5",
+      "at": {
+        "x": 0,
+        "y": 81
+      },
+      "text": "    attachment_field_5 : integer",
+      "class": {
+        "class": "text_dim"
+      }
+    },
+    {
+      "type": "text",
+      "element": "field:attachment.attachment_field_6",
+      "at": {
+        "x": 0,
+        "y": 82
+      },
+      "text": "    attachment_field_6 : timestamp",
+      "class": {
+        "class": "text_dim"
+      }
+    },
+    {
+      "type": "text",
+      "element": "field:attachment.attachment_field_7",
+      "at": {
+        "x": 0,
+        "y": 83
+      },
+      "text": "    attachment_field_7 : boolean",
+      "class": {
+        "class": "text_dim"
+      }
+    },
+    {
+      "type": "text",
+      "element": "field:attachment.attachment_field_8",
+      "at": {
+        "x": 0,
+        "y": 84
+      },
+      "text": "    attachment_field_8 : text",
+      "class": {
+        "class": "text_dim"
+      }
+    },
+    {
+      "type": "text",
+      "element": "field:attachment.attachment_field_9",
+      "at": {
+        "x": 0,
+        "y": 85
+      },
+      "text": "    attachment_field_9 : integer",
+      "class": {
+        "class": "text_dim"
+      }
+    },
+    {
+      "type": "text",
+      "element": "field:attachment.attachment_field_10",
+      "at": {
+        "x": 0,
+        "y": 86
+      },
+      "text": "    attachment_field_10 : timestamp",
+      "class": {
+        "class": "text_dim"
+      }
+    },
+    {
+      "type": "text",
+      "element": "field:attachment.attachment_field_11",
+      "at": {
+        "x": 0,
+        "y": 87
+      },
+      "text": "    attachment_field_11 : boolean",
+      "class": {
+        "class": "text_dim"
+      }
+    },
+    {
+      "type": "text",
+      "element": "field:attachment.attachment_field_12",
+      "at": {
+        "x": 0,
+        "y": 88
+      },
+      "text": "    attachment_field_12 : text",
+      "class": {
+        "class": "text_dim"
+      }
+    },
+    {
+      "type": "text",
+      "element": "field:attachment.owner_id",
+      "at": {
+        "x": 0,
+        "y": 89
+      },
+      "text": "    FK owner_id : uuid",
+      "class": {
+        "class": "text_dim"
+      }
+    },
+    {
+      "type": "text",
+      "element": "entity:auditevent",
+      "at": {
+        "x": 0,
+        "y": 90
+      },
+      "text": "AuditEvent  [R-CON-206]",
+      "class": {
+        "class": "text"
+      }
+    },
+    {
+      "type": "text",
+      "element": "field:auditevent.id",
+      "at": {
+        "x": 0,
+        "y": 91
+      },
+      "text": "    PK id : uuid",
+      "class": {
+        "class": "text_dim"
+      }
+    },
+    {
+      "type": "text",
+      "element": "field:auditevent.auditevent_field_1",
+      "at": {
+        "x": 0,
+        "y": 92
+      },
+      "text": "    auditevent_field_1 : integer",
+      "class": {
+        "class": "text_dim"
+      }
+    },
+    {
+      "type": "text",
+      "element": "field:auditevent.auditevent_field_2",
+      "at": {
+        "x": 0,
+        "y": 93
+      },
+      "text": "    auditevent_field_2 : timestamp",
+      "class": {
+        "class": "text_dim"
+      }
+    },
+    {
+      "type": "text",
+      "element": "field:auditevent.auditevent_field_3",
+      "at": {
+        "x": 0,
+        "y": 94
+      },
+      "text": "    auditevent_field_3 : boolean",
+      "class": {
+        "class": "text_dim"
+      }
+    },
+    {
+      "type": "text",
+      "element": "field:auditevent.auditevent_field_4",
+      "at": {
+        "x": 0,
+        "y": 95
+      },
+      "text": "    auditevent_field_4 : text",
+      "class": {
+        "class": "text_dim"
+      }
+    },
+    {
+      "type": "text",
+      "element": "field:auditevent.auditevent_field_5",
+      "at": {
+        "x": 0,
+        "y": 96
+      },
+      "text": "    auditevent_field_5 : integer",
+      "class": {
+        "class": "text_dim"
+      }
+    },
+    {
+      "type": "text",
+      "element": "field:auditevent.auditevent_field_6",
+      "at": {
+        "x": 0,
+        "y": 97
+      },
+      "text": "    auditevent_field_6 : timestamp",
+      "class": {
+        "class": "text_dim"
+      }
+    },
+    {
+      "type": "text",
+      "element": "field:auditevent.auditevent_field_7",
+      "at": {
+        "x": 0,
+        "y": 98
+      },
+      "text": "    auditevent_field_7 : boolean",
+      "class": {
+        "class": "text_dim"
+      }
+    },
+    {
+      "type": "text",
+      "element": "field:auditevent.auditevent_field_8",
+      "at": {
+        "x": 0,
+        "y": 99
+      },
+      "text": "    auditevent_field_8 : text",
+      "class": {
+        "class": "text_dim"
+      }
+    },
+    {
+      "type": "text",
+      "element": "field:auditevent.auditevent_field_9",
+      "at": {
+        "x": 0,
+        "y": 100
+      },
+      "text": "    auditevent_field_9 : integer",
+      "class": {
+        "class": "text_dim"
+      }
+    },
+    {
+      "type": "text",
+      "element": "field:auditevent.auditevent_field_10",
+      "at": {
+        "x": 0,
+        "y": 101
+      },
+      "text": "    auditevent_field_10 : timestamp",
+      "class": {
+        "class": "text_dim"
+      }
+    },
+    {
+      "type": "text",
+      "element": "field:auditevent.auditevent_field_11",
+      "at": {
+        "x": 0,
+        "y": 102
+      },
+      "text": "    auditevent_field_11 : boolean",
+      "class": {
+        "class": "text_dim"
+      }
+    },
+    {
+      "type": "text",
+      "element": "field:auditevent.auditevent_field_12",
+      "at": {
+        "x": 0,
+        "y": 103
+      },
+      "text": "    auditevent_field_12 : text",
+      "class": {
+        "class": "text_dim"
+      }
+    },
+    {
+      "type": "text",
+      "element": "field:auditevent.owner_id",
+      "at": {
+        "x": 0,
+        "y": 104
+      },
+      "text": "    FK owner_id : uuid",
+      "class": {
+        "class": "text_dim"
+      }
+    },
+    {
+      "type": "text",
+      "element": "entity:notification",
+      "at": {
+        "x": 0,
+        "y": 105
+      },
+      "text": "Notification  [R-CON-207]",
+      "class": {
+        "class": "text"
+      }
+    },
+    {
+      "type": "text",
+      "element": "field:notification.id",
+      "at": {
+        "x": 0,
+        "y": 106
+      },
+      "text": "    PK id : uuid",
+      "class": {
+        "class": "text_dim"
+      }
+    },
+    {
+      "type": "text",
+      "element": "field:notification.notification_field_1",
+      "at": {
+        "x": 0,
+        "y": 107
+      },
+      "text": "    notification_field_1 : integer",
+      "class": {
+        "class": "text_dim"
+      }
+    },
+    {
+      "type": "text",
+      "element": "field:notification.notification_field_2",
+      "at": {
+        "x": 0,
+        "y": 108
+      },
+      "text": "    notification_field_2 : timestamp",
+      "class": {
+        "class": "text_dim"
+      }
+    },
+    {
+      "type": "text",
+      "element": "field:notification.notification_field_3",
+      "at": {
+        "x": 0,
+        "y": 109
+      },
+      "text": "    notification_field_3 : boolean",
+      "class": {
+        "class": "text_dim"
+      }
+    },
+    {
+      "type": "text",
+      "element": "field:notification.notification_field_4",
+      "at": {
+        "x": 0,
+        "y": 110
+      },
+      "text": "    notification_field_4 : text",
+      "class": {
+        "class": "text_dim"
+      }
+    },
+    {
+      "type": "text",
+      "element": "field:notification.notification_field_5",
+      "at": {
+        "x": 0,
+        "y": 111
+      },
+      "text": "    notification_field_5 : integer",
+      "class": {
+        "class": "text_dim"
+      }
+    },
+    {
+      "type": "text",
+      "element": "field:notification.notification_field_6",
+      "at": {
+        "x": 0,
+        "y": 112
+      },
+      "text": "    notification_field_6 : timestamp",
+      "class": {
+        "class": "text_dim"
+      }
+    },
+    {
+      "type": "text",
+      "element": "field:notification.notification_field_7",
+      "at": {
+        "x": 0,
+        "y": 113
+      },
+      "text": "    notification_field_7 : boolean",
+      "class": {
+        "class": "text_dim"
+      }
+    },
+    {
+      "type": "text",
+      "element": "field:notification.notification_field_8",
+      "at": {
+        "x": 0,
+        "y": 114
+      },
+      "text": "    notification_field_8 : text",
+      "class": {
+        "class": "text_dim"
+      }
+    },
+    {
+      "type": "text",
+      "element": "field:notification.notification_field_9",
+      "at": {
+        "x": 0,
+        "y": 115
+      },
+      "text": "    notification_field_9 : integer",
+      "class": {
+        "class": "text_dim"
+      }
+    },
+    {
+      "type": "text",
+      "element": "field:notification.notification_field_10",
+      "at": {
+        "x": 0,
+        "y": 116
+      },
+      "text": "    notification_field_10 : timestamp",
+      "class": {
+        "class": "text_dim"
+      }
+    },
+    {
+      "type": "text",
+      "element": "field:notification.notification_field_11",
+      "at": {
+        "x": 0,
+        "y": 117
+      },
+      "text": "    notification_field_11 : boolean",
+      "class": {
+        "class": "text_dim"
+      }
+    },
+    {
+      "type": "text",
+      "element": "field:notification.notification_field_12",
+      "at": {
+        "x": 0,
+        "y": 118
+      },
+      "text": "    notification_field_12 : text",
+      "class": {
+        "class": "text_dim"
+      }
+    },
+    {
+      "type": "text",
+      "element": "field:notification.owner_id",
+      "at": {
+        "x": 0,
+        "y": 119
+      },
+      "text": "    FK owner_id : uuid",
+      "class": {
+        "class": "text_dim"
+      }
+    },
+    {
+      "type": "text",
+      "element": "rel:r1",
+      "at": {
+        "x": 0,
+        "y": 120
+      },
+      "text": "Document 1──n Review : relates to  [R-CON-400]",
+      "class": {
+        "class": "text_dim"
+      }
+    },
+    {
+      "type": "text",
+      "element": "rel:r2",
+      "at": {
+        "x": 0,
+        "y": 121
+      },
+      "text": "Review n──1 Reviewer : relates to  [R-CON-401]",
+      "class": {
+        "class": "text_dim"
+      }
+    },
+    {
+      "type": "text",
+      "element": "rel:r3",
+      "at": {
+        "x": 0,
+        "y": 122
+      },
+      "text": "Reviewer n──1 Team : relates to  [R-CON-402]",
+      "class": {
+        "class": "text_dim"
+      }
+    },
+    {
+      "type": "text",
+      "element": "rel:r4",
+      "at": {
+        "x": 0,
+        "y": 123
+      },
+      "text": "Document 1──n Comment : relates to  [R-CON-403]",
+      "class": {
+        "class": "text_dim"
+      }
+    },
+    {
+      "type": "text",
+      "element": "rel:r5",
+      "at": {
+        "x": 0,
+        "y": 124
+      },
+      "text": "Document 1──n Attachment : relates to  [R-CON-404]",
+      "class": {
+        "class": "text_dim"
+      }
+    },
+    {
+      "type": "text",
+      "element": "rel:r6",
+      "at": {
+        "x": 0,
+        "y": 125
+      },
+      "text": "AuditEvent n──1 Document : relates to  [R-CON-405]",
+      "class": {
+        "class": "text_dim"
+      }
+    },
+    {
+      "type": "text",
+      "element": "rel:r7",
+      "at": {
+        "x": 0,
+        "y": 126
+      },
+      "text": "Notification n──1 Reviewer : relates to  [R-CON-406]",
+      "class": {
+        "class": "text_dim"
+      }
+    },
+    {
+      "type": "text",
+      "element": "rel:r8",
+      "at": {
+        "x": 0,
+        "y": 127
+      },
+      "text": "Comment n──1 Reviewer : relates to  [R-CON-407]",
+      "class": {
+        "class": "text_dim"
+      }
+    },
+    {
+      "type": "text",
+      "element": "rel:r9",
+      "at": {
+        "x": 0,
+        "y": 128
+      },
+      "text": "Team n──n Document : relates to  [R-CON-408]",
+      "class": {
+        "class": "text_dim"
+      }
+    },
+    {
+      "type": "text",
+      "element": "rel:r10",
+      "at": {
+        "x": 0,
+        "y": 129
+      },
+      "text": "Review 1──n Comment : relates to  [R-CON-409]",
+      "class": {
+        "class": "text_dim"
+      }
+    },
+    {
+      "type": "text",
+      "element": "rel:r11",
+      "at": {
+        "x": 0,
+        "y": 130
+      },
+      "text": "Attachment 1──n AuditEvent : relates to  [R-CON-410]",
+      "class": {
+        "class": "text_dim"
+      }
+    },
+    {
+      "type": "text",
+      "element": "rel:r12",
+      "at": {
+        "x": 0,
+        "y": 131
+      },
+      "text": "Notification n──1 Document : relates to  [R-CON-411]",
+      "class": {
+        "class": "text_dim"
+      }
+    },
+    {
+      "type": "text",
+      "element": "rel:r13",
+      "at": {
+        "x": 0,
+        "y": 132
+      },
+      "text": "Team 1──n Team : relates to  [R-CON-412]",
+      "class": {
+        "class": "text_dim"
+      }
+    },
+    {
+      "type": "text",
+      "element": "rel:r14",
+      "at": {
+        "x": 0,
+        "y": 133
+      },
+      "text": "Review 1──1 AuditEvent : relates to  [R-CON-413]",
+      "class": {
+        "class": "text_dim"
+      }
+    }
+  ],
+  "legend": [
+    {
+      "tag": "R-CON-200",
+      "text": "(not found)",
+      "open": false
+    },
+    {
+      "tag": "R-CON-300",
+      "text": "(not found)",
+      "open": false
+    },
+    {
+      "tag": "R-CON-201",
+      "text": "(not found)",
+      "open": false
+    },
+    {
+      "tag": "R-CON-301",
+      "text": "(not found)",
+      "open": false
+    },
+    {
+      "tag": "R-CON-202",
+      "text": "(not found)",
+      "open": false
+    },
+    {
+      "tag": "R-CON-302",
+      "text": "(not found)",
+      "open": false
+    },
+    {
+      "tag": "R-CON-203",
+      "text": "(not found)",
+      "open": false
+    },
+    {
+      "tag": "R-CON-303",
+      "text": "(not found)",
+      "open": false
+    },
+    {
+      "tag": "R-CON-204",
+      "text": "(not found)",
+      "open": false
+    },
+    {
+      "tag": "R-CON-304",
+      "text": "(not found)",
+      "open": false
+    },
+    {
+      "tag": "R-CON-205",
+      "text": "(not found)",
+      "open": false
+    },
+    {
+      "tag": "R-CON-305",
+      "text": "(not found)",
+      "open": false
+    },
+    {
+      "tag": "R-CON-206",
+      "text": "(not found)",
+      "open": false
+    },
+    {
+      "tag": "R-CON-306",
+      "text": "(not found)",
+      "open": false
+    },
+    {
+      "tag": "R-CON-207",
+      "text": "(not found)",
+      "open": false
+    },
+    {
+      "tag": "R-CON-307",
+      "text": "(not found)",
+      "open": false
+    },
+    {
+      "tag": "R-CON-400",
+      "text": "(not found)",
+      "open": false
+    },
+    {
+      "tag": "R-CON-401",
+      "text": "(not found)",
+      "open": false
+    },
+    {
+      "tag": "R-CON-402",
+      "text": "(not found)",
+      "open": false
+    },
+    {
+      "tag": "R-CON-403",
+      "text": "(not found)",
+      "open": false
+    },
+    {
+      "tag": "R-CON-404",
+      "text": "(not found)",
+      "open": false
+    },
+    {
+      "tag": "R-CON-405",
+      "text": "(not found)",
+      "open": false
+    },
+    {
+      "tag": "R-CON-406",
+      "text": "(not found)",
+      "open": false
+    },
+    {
+      "tag": "R-CON-407",
+      "text": "(not found)",
+      "open": false
+    },
+    {
+      "tag": "R-CON-408",
+      "text": "(not found)",
+      "open": false
+    },
+    {
+      "tag": "R-CON-409",
+      "text": "(not found)",
+      "open": false
+    },
+    {
+      "tag": "R-CON-410",
+      "text": "(not found)",
+      "open": false
+    },
+    {
+      "tag": "R-CON-411",
+      "text": "(not found)",
+      "open": false
+    },
+    {
+      "tag": "R-CON-412",
+      "text": "(not found)",
+      "open": false
+    },
+    {
+      "tag": "R-CON-413",
+      "text": "(not found)",
+      "open": false
+    }
+  ],
+  "form": "list",
+  "note": "shown as list: too wide to draw"
+}

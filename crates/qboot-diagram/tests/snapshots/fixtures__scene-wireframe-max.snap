@@ -1,0 +1,1966 @@
+---
+source: crates/qboot-diagram/tests/fixtures.rs
+expression: render_scene(&l)
+---
+{
+  "title": "Review queue",
+  "width": 78,
+  "height": 53,
+  "items": [
+    {
+      "type": "box",
+      "element": "screen:story-002-review-queue",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 78,
+        "h": 32
+      },
+      "shape": "frame",
+      "title": "Review queue",
+      "tags": []
+    },
+    {
+      "type": "text",
+      "element": "ann:a0",
+      "at": {
+        "x": 2,
+        "y": 1
+      },
+      "text": "Documents awaiting review                         ",
+      "class": {
+        "class": "text"
+      }
+    },
+    {
+      "type": "text",
+      "element": "ann:a0",
+      "at": {
+        "x": 52,
+        "y": 1
+      },
+      "text": "{count}",
+      "class": {
+        "class": "widget",
+        "widget": "value"
+      }
+    },
+    {
+      "type": "text",
+      "element": "ann:a0",
+      "at": {
+        "x": 59,
+        "y": 1
+      },
+      "text": " waiting",
+      "class": {
+        "class": "text"
+      }
+    },
+    {
+      "type": "text",
+      "element": "ann:a0",
+      "at": {
+        "x": 76,
+        "y": 1
+      },
+      "text": "①",
+      "class": {
+        "class": "text"
+      }
+    },
+    {
+      "type": "text",
+      "element": "ann:a1",
+      "at": {
+        "x": 2,
+        "y": 3
+      },
+      "text": "Filter ",
+      "class": {
+        "class": "text"
+      }
+    },
+    {
+      "type": "text",
+      "element": "ann:a1",
+      "at": {
+        "x": 9,
+        "y": 3
+      },
+      "text": "[ All teams ▼]",
+      "class": {
+        "class": "widget",
+        "widget": "select"
+      }
+    },
+    {
+      "type": "text",
+      "element": "ann:a1",
+      "at": {
+        "x": 23,
+        "y": 3
+      },
+      "text": "  ",
+      "class": {
+        "class": "text"
+      }
+    },
+    {
+      "type": "text",
+      "element": "ann:a1",
+      "at": {
+        "x": 25,
+        "y": 3
+      },
+      "text": "[ Status ▼]",
+      "class": {
+        "class": "widget",
+        "widget": "select"
+      }
+    },
+    {
+      "type": "text",
+      "element": "ann:a1",
+      "at": {
+        "x": 36,
+        "y": 3
+      },
+      "text": "   Search ",
+      "class": {
+        "class": "text"
+      }
+    },
+    {
+      "type": "text",
+      "element": "ann:a1",
+      "at": {
+        "x": 46,
+        "y": 3
+      },
+      "text": "[____________________]",
+      "class": {
+        "class": "widget",
+        "widget": "input"
+      }
+    },
+    {
+      "type": "text",
+      "element": "ann:a1",
+      "at": {
+        "x": 74,
+        "y": 3
+      },
+      "text": "②",
+      "class": {
+        "class": "text"
+      }
+    },
+    {
+      "type": "text",
+      "element": "ann:a2",
+      "at": {
+        "x": 76,
+        "y": 3
+      },
+      "text": "③",
+      "class": {
+        "class": "text"
+      }
+    },
+    {
+      "type": "text",
+      "element": "ann:a3",
+      "at": {
+        "x": 2,
+        "y": 5
+      },
+      "text": "|title|author|team|submitted|status|",
+      "class": {
+        "class": "widget",
+        "widget": "table"
+      }
+    },
+    {
+      "type": "text",
+      "element": "ann:a3",
+      "at": {
+        "x": 76,
+        "y": 5
+      },
+      "text": "④",
+      "class": {
+        "class": "text"
+      }
+    },
+    {
+      "type": "text",
+      "element": "ann:a4",
+      "at": {
+        "x": 2,
+        "y": 7
+      },
+      "text": "{title}",
+      "class": {
+        "class": "widget",
+        "widget": "value"
+      }
+    },
+    {
+      "type": "text",
+      "element": "ann:a4",
+      "at": {
+        "x": 9,
+        "y": 7
+      },
+      "text": "  ",
+      "class": {
+        "class": "text"
+      }
+    },
+    {
+      "type": "text",
+      "element": "ann:a4",
+      "at": {
+        "x": 11,
+        "y": 7
+      },
+      "text": "{author}",
+      "class": {
+        "class": "widget",
+        "widget": "value"
+      }
+    },
+    {
+      "type": "text",
+      "element": "ann:a4",
+      "at": {
+        "x": 19,
+        "y": 7
+      },
+      "text": "  ",
+      "class": {
+        "class": "text"
+      }
+    },
+    {
+      "type": "text",
+      "element": "ann:a4",
+      "at": {
+        "x": 21,
+        "y": 7
+      },
+      "text": "{team}",
+      "class": {
+        "class": "widget",
+        "widget": "value"
+      }
+    },
+    {
+      "type": "text",
+      "element": "ann:a4",
+      "at": {
+        "x": 27,
+        "y": 7
+      },
+      "text": "  ",
+      "class": {
+        "class": "text"
+      }
+    },
+    {
+      "type": "text",
+      "element": "ann:a4",
+      "at": {
+        "x": 29,
+        "y": 7
+      },
+      "text": "{submitted}",
+      "class": {
+        "class": "widget",
+        "widget": "value"
+      }
+    },
+    {
+      "type": "text",
+      "element": "ann:a4",
+      "at": {
+        "x": 40,
+        "y": 7
+      },
+      "text": "  ",
+      "class": {
+        "class": "text"
+      }
+    },
+    {
+      "type": "text",
+      "element": "ann:a4",
+      "at": {
+        "x": 42,
+        "y": 7
+      },
+      "text": "{status}",
+      "class": {
+        "class": "widget",
+        "widget": "value"
+      }
+    },
+    {
+      "type": "text",
+      "element": "ann:a4",
+      "at": {
+        "x": 76,
+        "y": 7
+      },
+      "text": "⑤",
+      "class": {
+        "class": "text"
+      }
+    },
+    {
+      "type": "text",
+      "element": "ann:a5",
+      "at": {
+        "x": 2,
+        "y": 8
+      },
+      "text": "{title}",
+      "class": {
+        "class": "widget",
+        "widget": "value"
+      }
+    },
+    {
+      "type": "text",
+      "element": "ann:a5",
+      "at": {
+        "x": 9,
+        "y": 8
+      },
+      "text": "  ",
+      "class": {
+        "class": "text"
+      }
+    },
+    {
+      "type": "text",
+      "element": "ann:a5",
+      "at": {
+        "x": 11,
+        "y": 8
+      },
+      "text": "{author}",
+      "class": {
+        "class": "widget",
+        "widget": "value"
+      }
+    },
+    {
+      "type": "text",
+      "element": "ann:a5",
+      "at": {
+        "x": 19,
+        "y": 8
+      },
+      "text": "  ",
+      "class": {
+        "class": "text"
+      }
+    },
+    {
+      "type": "text",
+      "element": "ann:a5",
+      "at": {
+        "x": 21,
+        "y": 8
+      },
+      "text": "{team}",
+      "class": {
+        "class": "widget",
+        "widget": "value"
+      }
+    },
+    {
+      "type": "text",
+      "element": "ann:a5",
+      "at": {
+        "x": 27,
+        "y": 8
+      },
+      "text": "  ",
+      "class": {
+        "class": "text"
+      }
+    },
+    {
+      "type": "text",
+      "element": "ann:a5",
+      "at": {
+        "x": 29,
+        "y": 8
+      },
+      "text": "{submitted}",
+      "class": {
+        "class": "widget",
+        "widget": "value"
+      }
+    },
+    {
+      "type": "text",
+      "element": "ann:a5",
+      "at": {
+        "x": 40,
+        "y": 8
+      },
+      "text": "  ",
+      "class": {
+        "class": "text"
+      }
+    },
+    {
+      "type": "text",
+      "element": "ann:a5",
+      "at": {
+        "x": 42,
+        "y": 8
+      },
+      "text": "{status}",
+      "class": {
+        "class": "widget",
+        "widget": "value"
+      }
+    },
+    {
+      "type": "text",
+      "element": "ann:a5",
+      "at": {
+        "x": 76,
+        "y": 8
+      },
+      "text": "⑥",
+      "class": {
+        "class": "text"
+      }
+    },
+    {
+      "type": "text",
+      "element": "ann:a6",
+      "at": {
+        "x": 2,
+        "y": 9
+      },
+      "text": "{title}",
+      "class": {
+        "class": "widget",
+        "widget": "value"
+      }
+    },
+    {
+      "type": "text",
+      "element": "ann:a6",
+      "at": {
+        "x": 9,
+        "y": 9
+      },
+      "text": "  ",
+      "class": {
+        "class": "text"
+      }
+    },
+    {
+      "type": "text",
+      "element": "ann:a6",
+      "at": {
+        "x": 11,
+        "y": 9
+      },
+      "text": "{author}",
+      "class": {
+        "class": "widget",
+        "widget": "value"
+      }
+    },
+    {
+      "type": "text",
+      "element": "ann:a6",
+      "at": {
+        "x": 19,
+        "y": 9
+      },
+      "text": "  ",
+      "class": {
+        "class": "text"
+      }
+    },
+    {
+      "type": "text",
+      "element": "ann:a6",
+      "at": {
+        "x": 21,
+        "y": 9
+      },
+      "text": "{team}",
+      "class": {
+        "class": "widget",
+        "widget": "value"
+      }
+    },
+    {
+      "type": "text",
+      "element": "ann:a6",
+      "at": {
+        "x": 27,
+        "y": 9
+      },
+      "text": "  ",
+      "class": {
+        "class": "text"
+      }
+    },
+    {
+      "type": "text",
+      "element": "ann:a6",
+      "at": {
+        "x": 29,
+        "y": 9
+      },
+      "text": "{submitted}",
+      "class": {
+        "class": "widget",
+        "widget": "value"
+      }
+    },
+    {
+      "type": "text",
+      "element": "ann:a6",
+      "at": {
+        "x": 40,
+        "y": 9
+      },
+      "text": "  ",
+      "class": {
+        "class": "text"
+      }
+    },
+    {
+      "type": "text",
+      "element": "ann:a6",
+      "at": {
+        "x": 42,
+        "y": 9
+      },
+      "text": "{status}",
+      "class": {
+        "class": "widget",
+        "widget": "value"
+      }
+    },
+    {
+      "type": "text",
+      "element": "ann:a6",
+      "at": {
+        "x": 76,
+        "y": 9
+      },
+      "text": "⑦",
+      "class": {
+        "class": "text"
+      }
+    },
+    {
+      "type": "text",
+      "element": "ann:a7",
+      "at": {
+        "x": 2,
+        "y": 11
+      },
+      "text": "[ Approve ]",
+      "class": {
+        "class": "widget",
+        "widget": "button"
+      }
+    },
+    {
+      "type": "text",
+      "element": "ann:a7",
+      "at": {
+        "x": 13,
+        "y": 11
+      },
+      "text": "  ",
+      "class": {
+        "class": "text"
+      }
+    },
+    {
+      "type": "text",
+      "element": "ann:a7",
+      "at": {
+        "x": 15,
+        "y": 11
+      },
+      "text": "[ Reject ]",
+      "class": {
+        "class": "widget",
+        "widget": "button"
+      }
+    },
+    {
+      "type": "text",
+      "element": "ann:a7",
+      "at": {
+        "x": 25,
+        "y": 11
+      },
+      "text": "  ",
+      "class": {
+        "class": "text"
+      }
+    },
+    {
+      "type": "text",
+      "element": "ann:a7",
+      "at": {
+        "x": 27,
+        "y": 11
+      },
+      "text": "[ Assign to me ]",
+      "class": {
+        "class": "widget",
+        "widget": "button"
+      }
+    },
+    {
+      "type": "text",
+      "element": "ann:a7",
+      "at": {
+        "x": 43,
+        "y": 11
+      },
+      "text": "  ",
+      "class": {
+        "class": "text"
+      }
+    },
+    {
+      "type": "text",
+      "element": "ann:a7",
+      "at": {
+        "x": 45,
+        "y": 11
+      },
+      "text": "[ Export CSV ]",
+      "class": {
+        "class": "widget",
+        "widget": "button"
+      }
+    },
+    {
+      "type": "text",
+      "element": "ann:a7",
+      "at": {
+        "x": 70,
+        "y": 11
+      },
+      "text": "⑧",
+      "class": {
+        "class": "text"
+      }
+    },
+    {
+      "type": "text",
+      "element": "ann:a8",
+      "at": {
+        "x": 72,
+        "y": 11
+      },
+      "text": "⑨",
+      "class": {
+        "class": "text"
+      }
+    },
+    {
+      "type": "text",
+      "element": "ann:a9",
+      "at": {
+        "x": 74,
+        "y": 11
+      },
+      "text": "⑩",
+      "class": {
+        "class": "text"
+      }
+    },
+    {
+      "type": "text",
+      "element": "ann:a10",
+      "at": {
+        "x": 76,
+        "y": 11
+      },
+      "text": "⑪",
+      "class": {
+        "class": "text"
+      }
+    },
+    {
+      "type": "text",
+      "element": "ann:a11",
+      "at": {
+        "x": 2,
+        "y": 13
+      },
+      "text": "( )",
+      "class": {
+        "class": "widget",
+        "widget": "radio"
+      }
+    },
+    {
+      "type": "text",
+      "element": "ann:a11",
+      "at": {
+        "x": 5,
+        "y": 13
+      },
+      "text": " Only mine   ",
+      "class": {
+        "class": "text"
+      }
+    },
+    {
+      "type": "text",
+      "element": "ann:a11",
+      "at": {
+        "x": 18,
+        "y": 13
+      },
+      "text": "(o)",
+      "class": {
+        "class": "widget",
+        "widget": "radio_on"
+      }
+    },
+    {
+      "type": "text",
+      "element": "ann:a11",
+      "at": {
+        "x": 21,
+        "y": 13
+      },
+      "text": " Everyone   ",
+      "class": {
+        "class": "text"
+      }
+    },
+    {
+      "type": "text",
+      "element": "ann:a11",
+      "at": {
+        "x": 33,
+        "y": 13
+      },
+      "text": "( )",
+      "class": {
+        "class": "widget",
+        "widget": "radio"
+      }
+    },
+    {
+      "type": "text",
+      "element": "ann:a11",
+      "at": {
+        "x": 36,
+        "y": 13
+      },
+      "text": " Overdue",
+      "class": {
+        "class": "text"
+      }
+    },
+    {
+      "type": "text",
+      "element": "ann:a11",
+      "at": {
+        "x": 74,
+        "y": 13
+      },
+      "text": "⑫",
+      "class": {
+        "class": "text"
+      }
+    },
+    {
+      "type": "text",
+      "element": "ann:a12",
+      "at": {
+        "x": 76,
+        "y": 13
+      },
+      "text": "⑬",
+      "class": {
+        "class": "text"
+      }
+    },
+    {
+      "type": "text",
+      "element": "ann:a13",
+      "at": {
+        "x": 2,
+        "y": 15
+      },
+      "text": "~~ No documents waiting ~~",
+      "class": {
+        "class": "widget",
+        "widget": "empty"
+      }
+    },
+    {
+      "type": "text",
+      "element": "ann:a13",
+      "at": {
+        "x": 76,
+        "y": 15
+      },
+      "text": "⑭",
+      "class": {
+        "class": "text"
+      }
+    },
+    {
+      "type": "text",
+      "element": "ann:a14",
+      "at": {
+        "x": 2,
+        "y": 16
+      },
+      "text": "!! Could not load documents: {error}",
+      "class": {
+        "class": "widget",
+        "widget": "error"
+      }
+    },
+    {
+      "type": "text",
+      "element": "ann:a14",
+      "at": {
+        "x": 76,
+        "y": 16
+      },
+      "text": "⑮",
+      "class": {
+        "class": "text"
+      }
+    },
+    {
+      "type": "text",
+      "element": "ann:a15",
+      "at": {
+        "x": 2,
+        "y": 17
+      },
+      "text": "Row 1: ",
+      "class": {
+        "class": "text"
+      }
+    },
+    {
+      "type": "text",
+      "element": "ann:a15",
+      "at": {
+        "x": 9,
+        "y": 17
+      },
+      "text": "{title}",
+      "class": {
+        "class": "widget",
+        "widget": "value"
+      }
+    },
+    {
+      "type": "text",
+      "element": "ann:a15",
+      "at": {
+        "x": 16,
+        "y": 17
+      },
+      "text": " waiting since ",
+      "class": {
+        "class": "text"
+      }
+    },
+    {
+      "type": "text",
+      "element": "ann:a15",
+      "at": {
+        "x": 31,
+        "y": 17
+      },
+      "text": "{submitted}",
+      "class": {
+        "class": "widget",
+        "widget": "value"
+      }
+    },
+    {
+      "type": "text",
+      "element": "ann:a15",
+      "at": {
+        "x": 76,
+        "y": 17
+      },
+      "text": "⑯",
+      "class": {
+        "class": "text"
+      }
+    },
+    {
+      "type": "text",
+      "element": null,
+      "at": {
+        "x": 2,
+        "y": 18
+      },
+      "text": "Row 2: ",
+      "class": {
+        "class": "text"
+      }
+    },
+    {
+      "type": "text",
+      "element": null,
+      "at": {
+        "x": 9,
+        "y": 18
+      },
+      "text": "{title}",
+      "class": {
+        "class": "widget",
+        "widget": "value"
+      }
+    },
+    {
+      "type": "text",
+      "element": null,
+      "at": {
+        "x": 16,
+        "y": 18
+      },
+      "text": " waiting since ",
+      "class": {
+        "class": "text"
+      }
+    },
+    {
+      "type": "text",
+      "element": null,
+      "at": {
+        "x": 31,
+        "y": 18
+      },
+      "text": "{submitted}",
+      "class": {
+        "class": "widget",
+        "widget": "value"
+      }
+    },
+    {
+      "type": "text",
+      "element": "ann:a16",
+      "at": {
+        "x": 2,
+        "y": 19
+      },
+      "text": "Row 3: ",
+      "class": {
+        "class": "text"
+      }
+    },
+    {
+      "type": "text",
+      "element": "ann:a16",
+      "at": {
+        "x": 9,
+        "y": 19
+      },
+      "text": "{title}",
+      "class": {
+        "class": "widget",
+        "widget": "value"
+      }
+    },
+    {
+      "type": "text",
+      "element": "ann:a16",
+      "at": {
+        "x": 16,
+        "y": 19
+      },
+      "text": " waiting since ",
+      "class": {
+        "class": "text"
+      }
+    },
+    {
+      "type": "text",
+      "element": "ann:a16",
+      "at": {
+        "x": 31,
+        "y": 19
+      },
+      "text": "{submitted}",
+      "class": {
+        "class": "widget",
+        "widget": "value"
+      }
+    },
+    {
+      "type": "text",
+      "element": "ann:a16",
+      "at": {
+        "x": 76,
+        "y": 19
+      },
+      "text": "⑰",
+      "class": {
+        "class": "text"
+      }
+    },
+    {
+      "type": "text",
+      "element": null,
+      "at": {
+        "x": 2,
+        "y": 20
+      },
+      "text": "Row 4: ",
+      "class": {
+        "class": "text"
+      }
+    },
+    {
+      "type": "text",
+      "element": null,
+      "at": {
+        "x": 9,
+        "y": 20
+      },
+      "text": "{title}",
+      "class": {
+        "class": "widget",
+        "widget": "value"
+      }
+    },
+    {
+      "type": "text",
+      "element": null,
+      "at": {
+        "x": 16,
+        "y": 20
+      },
+      "text": " waiting since ",
+      "class": {
+        "class": "text"
+      }
+    },
+    {
+      "type": "text",
+      "element": null,
+      "at": {
+        "x": 31,
+        "y": 20
+      },
+      "text": "{submitted}",
+      "class": {
+        "class": "widget",
+        "widget": "value"
+      }
+    },
+    {
+      "type": "text",
+      "element": "ann:a17",
+      "at": {
+        "x": 2,
+        "y": 21
+      },
+      "text": "Row 5: ",
+      "class": {
+        "class": "text"
+      }
+    },
+    {
+      "type": "text",
+      "element": "ann:a17",
+      "at": {
+        "x": 9,
+        "y": 21
+      },
+      "text": "{title}",
+      "class": {
+        "class": "widget",
+        "widget": "value"
+      }
+    },
+    {
+      "type": "text",
+      "element": "ann:a17",
+      "at": {
+        "x": 16,
+        "y": 21
+      },
+      "text": " waiting since ",
+      "class": {
+        "class": "text"
+      }
+    },
+    {
+      "type": "text",
+      "element": "ann:a17",
+      "at": {
+        "x": 31,
+        "y": 21
+      },
+      "text": "{submitted}",
+      "class": {
+        "class": "widget",
+        "widget": "value"
+      }
+    },
+    {
+      "type": "text",
+      "element": "ann:a17",
+      "at": {
+        "x": 76,
+        "y": 21
+      },
+      "text": "⑱",
+      "class": {
+        "class": "text"
+      }
+    },
+    {
+      "type": "text",
+      "element": null,
+      "at": {
+        "x": 2,
+        "y": 22
+      },
+      "text": "Row 6: ",
+      "class": {
+        "class": "text"
+      }
+    },
+    {
+      "type": "text",
+      "element": null,
+      "at": {
+        "x": 9,
+        "y": 22
+      },
+      "text": "{title}",
+      "class": {
+        "class": "widget",
+        "widget": "value"
+      }
+    },
+    {
+      "type": "text",
+      "element": null,
+      "at": {
+        "x": 16,
+        "y": 22
+      },
+      "text": " waiting since ",
+      "class": {
+        "class": "text"
+      }
+    },
+    {
+      "type": "text",
+      "element": null,
+      "at": {
+        "x": 31,
+        "y": 22
+      },
+      "text": "{submitted}",
+      "class": {
+        "class": "widget",
+        "widget": "value"
+      }
+    },
+    {
+      "type": "text",
+      "element": "ann:a18",
+      "at": {
+        "x": 2,
+        "y": 23
+      },
+      "text": "Row 7: ",
+      "class": {
+        "class": "text"
+      }
+    },
+    {
+      "type": "text",
+      "element": "ann:a18",
+      "at": {
+        "x": 9,
+        "y": 23
+      },
+      "text": "{title}",
+      "class": {
+        "class": "widget",
+        "widget": "value"
+      }
+    },
+    {
+      "type": "text",
+      "element": "ann:a18",
+      "at": {
+        "x": 16,
+        "y": 23
+      },
+      "text": " waiting since ",
+      "class": {
+        "class": "text"
+      }
+    },
+    {
+      "type": "text",
+      "element": "ann:a18",
+      "at": {
+        "x": 31,
+        "y": 23
+      },
+      "text": "{submitted}",
+      "class": {
+        "class": "widget",
+        "widget": "value"
+      }
+    },
+    {
+      "type": "text",
+      "element": "ann:a18",
+      "at": {
+        "x": 76,
+        "y": 23
+      },
+      "text": "⑲",
+      "class": {
+        "class": "text"
+      }
+    },
+    {
+      "type": "text",
+      "element": null,
+      "at": {
+        "x": 2,
+        "y": 24
+      },
+      "text": "Row 8: ",
+      "class": {
+        "class": "text"
+      }
+    },
+    {
+      "type": "text",
+      "element": null,
+      "at": {
+        "x": 9,
+        "y": 24
+      },
+      "text": "{title}",
+      "class": {
+        "class": "widget",
+        "widget": "value"
+      }
+    },
+    {
+      "type": "text",
+      "element": null,
+      "at": {
+        "x": 16,
+        "y": 24
+      },
+      "text": " waiting since ",
+      "class": {
+        "class": "text"
+      }
+    },
+    {
+      "type": "text",
+      "element": null,
+      "at": {
+        "x": 31,
+        "y": 24
+      },
+      "text": "{submitted}",
+      "class": {
+        "class": "widget",
+        "widget": "value"
+      }
+    },
+    {
+      "type": "text",
+      "element": null,
+      "at": {
+        "x": 2,
+        "y": 25
+      },
+      "text": "Row 9: ",
+      "class": {
+        "class": "text"
+      }
+    },
+    {
+      "type": "text",
+      "element": null,
+      "at": {
+        "x": 9,
+        "y": 25
+      },
+      "text": "{title}",
+      "class": {
+        "class": "widget",
+        "widget": "value"
+      }
+    },
+    {
+      "type": "text",
+      "element": null,
+      "at": {
+        "x": 16,
+        "y": 25
+      },
+      "text": " waiting since ",
+      "class": {
+        "class": "text"
+      }
+    },
+    {
+      "type": "text",
+      "element": null,
+      "at": {
+        "x": 31,
+        "y": 25
+      },
+      "text": "{submitted}",
+      "class": {
+        "class": "widget",
+        "widget": "value"
+      }
+    },
+    {
+      "type": "text",
+      "element": null,
+      "at": {
+        "x": 2,
+        "y": 26
+      },
+      "text": "Row 10: ",
+      "class": {
+        "class": "text"
+      }
+    },
+    {
+      "type": "text",
+      "element": null,
+      "at": {
+        "x": 10,
+        "y": 26
+      },
+      "text": "{title}",
+      "class": {
+        "class": "widget",
+        "widget": "value"
+      }
+    },
+    {
+      "type": "text",
+      "element": null,
+      "at": {
+        "x": 17,
+        "y": 26
+      },
+      "text": " waiting since ",
+      "class": {
+        "class": "text"
+      }
+    },
+    {
+      "type": "text",
+      "element": null,
+      "at": {
+        "x": 32,
+        "y": 26
+      },
+      "text": "{submitted}",
+      "class": {
+        "class": "widget",
+        "widget": "value"
+      }
+    },
+    {
+      "type": "text",
+      "element": null,
+      "at": {
+        "x": 2,
+        "y": 27
+      },
+      "text": "Row 11: ",
+      "class": {
+        "class": "text"
+      }
+    },
+    {
+      "type": "text",
+      "element": null,
+      "at": {
+        "x": 10,
+        "y": 27
+      },
+      "text": "{title}",
+      "class": {
+        "class": "widget",
+        "widget": "value"
+      }
+    },
+    {
+      "type": "text",
+      "element": null,
+      "at": {
+        "x": 17,
+        "y": 27
+      },
+      "text": " waiting since ",
+      "class": {
+        "class": "text"
+      }
+    },
+    {
+      "type": "text",
+      "element": null,
+      "at": {
+        "x": 32,
+        "y": 27
+      },
+      "text": "{submitted}",
+      "class": {
+        "class": "widget",
+        "widget": "value"
+      }
+    },
+    {
+      "type": "text",
+      "element": null,
+      "at": {
+        "x": 2,
+        "y": 28
+      },
+      "text": "Row 12: ",
+      "class": {
+        "class": "text"
+      }
+    },
+    {
+      "type": "text",
+      "element": null,
+      "at": {
+        "x": 10,
+        "y": 28
+      },
+      "text": "{title}",
+      "class": {
+        "class": "widget",
+        "widget": "value"
+      }
+    },
+    {
+      "type": "text",
+      "element": null,
+      "at": {
+        "x": 17,
+        "y": 28
+      },
+      "text": " waiting since ",
+      "class": {
+        "class": "text"
+      }
+    },
+    {
+      "type": "text",
+      "element": null,
+      "at": {
+        "x": 32,
+        "y": 28
+      },
+      "text": "{submitted}",
+      "class": {
+        "class": "widget",
+        "widget": "value"
+      }
+    },
+    {
+      "type": "text",
+      "element": null,
+      "at": {
+        "x": 2,
+        "y": 29
+      },
+      "text": "Row 13: ",
+      "class": {
+        "class": "text"
+      }
+    },
+    {
+      "type": "text",
+      "element": null,
+      "at": {
+        "x": 10,
+        "y": 29
+      },
+      "text": "{title}",
+      "class": {
+        "class": "widget",
+        "widget": "value"
+      }
+    },
+    {
+      "type": "text",
+      "element": null,
+      "at": {
+        "x": 17,
+        "y": 29
+      },
+      "text": " waiting since ",
+      "class": {
+        "class": "text"
+      }
+    },
+    {
+      "type": "text",
+      "element": null,
+      "at": {
+        "x": 32,
+        "y": 29
+      },
+      "text": "{submitted}",
+      "class": {
+        "class": "widget",
+        "widget": "value"
+      }
+    },
+    {
+      "type": "text",
+      "element": "ann:a19",
+      "at": {
+        "x": 2,
+        "y": 30
+      },
+      "text": "Row 14: ",
+      "class": {
+        "class": "text"
+      }
+    },
+    {
+      "type": "text",
+      "element": "ann:a19",
+      "at": {
+        "x": 10,
+        "y": 30
+      },
+      "text": "{title}",
+      "class": {
+        "class": "widget",
+        "widget": "value"
+      }
+    },
+    {
+      "type": "text",
+      "element": "ann:a19",
+      "at": {
+        "x": 17,
+        "y": 30
+      },
+      "text": " waiting since ",
+      "class": {
+        "class": "text"
+      }
+    },
+    {
+      "type": "text",
+      "element": "ann:a19",
+      "at": {
+        "x": 32,
+        "y": 30
+      },
+      "text": "{submitted}",
+      "class": {
+        "class": "widget",
+        "widget": "value"
+      }
+    },
+    {
+      "type": "text",
+      "element": "ann:a19",
+      "at": {
+        "x": 76,
+        "y": 30
+      },
+      "text": "⑳",
+      "class": {
+        "class": "text"
+      }
+    },
+    {
+      "type": "text",
+      "element": "ann:a0",
+      "at": {
+        "x": 0,
+        "y": 33
+      },
+      "text": "①  live count  [R-STY-010]",
+      "class": {
+        "class": "text"
+      }
+    },
+    {
+      "type": "text",
+      "element": "ann:a1",
+      "at": {
+        "x": 0,
+        "y": 34
+      },
+      "text": "②  team filter  [R-STY-011]",
+      "class": {
+        "class": "text"
+      }
+    },
+    {
+      "type": "text",
+      "element": "ann:a2",
+      "at": {
+        "x": 0,
+        "y": 35
+      },
+      "text": "③  status filter  [R-STY-012]",
+      "class": {
+        "class": "text"
+      }
+    },
+    {
+      "type": "text",
+      "element": "ann:a3",
+      "at": {
+        "x": 0,
+        "y": 36
+      },
+      "text": "④  sortable  [R-STY-013, ?Q-STY-001]",
+      "class": {
+        "class": "text"
+      }
+    },
+    {
+      "type": "text",
+      "element": "ann:a4",
+      "at": {
+        "x": 0,
+        "y": 37
+      },
+      "text": "⑤  row  [R-STY-014]",
+      "class": {
+        "class": "text"
+      }
+    },
+    {
+      "type": "text",
+      "element": "ann:a5",
+      "at": {
+        "x": 0,
+        "y": 38
+      },
+      "text": "⑥  row  [R-STY-015]",
+      "class": {
+        "class": "text"
+      }
+    },
+    {
+      "type": "text",
+      "element": "ann:a6",
+      "at": {
+        "x": 0,
+        "y": 39
+      },
+      "text": "⑦  row  [R-STY-016]",
+      "class": {
+        "class": "text"
+      }
+    },
+    {
+      "type": "text",
+      "element": "ann:a7",
+      "at": {
+        "x": 0,
+        "y": 40
+      },
+      "text": "⑧  bulk approve  [R-STY-017]",
+      "class": {
+        "class": "text"
+      }
+    },
+    {
+      "type": "text",
+      "element": "ann:a8",
+      "at": {
+        "x": 0,
+        "y": 41
+      },
+      "text": "⑨  bulk reject  [R-STY-018]",
+      "class": {
+        "class": "text"
+      }
+    },
+    {
+      "type": "text",
+      "element": "ann:a9",
+      "at": {
+        "x": 0,
+        "y": 42
+      },
+      "text": "⑩  assign  [R-STY-019]",
+      "class": {
+        "class": "text"
+      }
+    },
+    {
+      "type": "text",
+      "element": "ann:a10",
+      "at": {
+        "x": 0,
+        "y": 43
+      },
+      "text": "⑪  export  [R-STY-020, ?Q-STY-001]",
+      "class": {
+        "class": "text"
+      }
+    },
+    {
+      "type": "text",
+      "element": "ann:a11",
+      "at": {
+        "x": 0,
+        "y": 44
+      },
+      "text": "⑫  scope  [R-STY-021]",
+      "class": {
+        "class": "text"
+      }
+    },
+    {
+      "type": "text",
+      "element": "ann:a12",
+      "at": {
+        "x": 0,
+        "y": 45
+      },
+      "text": "⑬  overdue  [R-STY-022]",
+      "class": {
+        "class": "text"
+      }
+    },
+    {
+      "type": "text",
+      "element": "ann:a13",
+      "at": {
+        "x": 0,
+        "y": 46
+      },
+      "text": "⑭  empty state  [R-STY-023]",
+      "class": {
+        "class": "text"
+      }
+    },
+    {
+      "type": "text",
+      "element": "ann:a14",
+      "at": {
+        "x": 0,
+        "y": 47
+      },
+      "text": "⑮  load error  [R-STY-024]",
+      "class": {
+        "class": "text"
+      }
+    },
+    {
+      "type": "text",
+      "element": "ann:a15",
+      "at": {
+        "x": 0,
+        "y": 48
+      },
+      "text": "⑯  row  [R-STY-025]",
+      "class": {
+        "class": "text"
+      }
+    },
+    {
+      "type": "text",
+      "element": "ann:a16",
+      "at": {
+        "x": 0,
+        "y": 49
+      },
+      "text": "⑰  row  [R-STY-026]",
+      "class": {
+        "class": "text"
+      }
+    },
+    {
+      "type": "text",
+      "element": "ann:a17",
+      "at": {
+        "x": 0,
+        "y": 50
+      },
+      "text": "⑱  row  [R-STY-027, ?Q-STY-001]",
+      "class": {
+        "class": "text"
+      }
+    },
+    {
+      "type": "text",
+      "element": "ann:a18",
+      "at": {
+        "x": 0,
+        "y": 51
+      },
+      "text": "⑲  row  [R-STY-028]",
+      "class": {
+        "class": "text"
+      }
+    },
+    {
+      "type": "text",
+      "element": "ann:a19",
+      "at": {
+        "x": 0,
+        "y": 52
+      },
+      "text": "⑳  last row  [R-STY-029]",
+      "class": {
+        "class": "text"
+      }
+    }
+  ],
+  "legend": [
+    {
+      "tag": "R-STY-010",
+      "text": "(not found)",
+      "open": false
+    },
+    {
+      "tag": "R-STY-011",
+      "text": "(not found)",
+      "open": false
+    },
+    {
+      "tag": "R-STY-012",
+      "text": "(not found)",
+      "open": false
+    },
+    {
+      "tag": "R-STY-013",
+      "text": "(not found)",
+      "open": false
+    },
+    {
+      "tag": "?Q-STY-001",
+      "text": "(not found)",
+      "open": true
+    },
+    {
+      "tag": "R-STY-014",
+      "text": "(not found)",
+      "open": false
+    },
+    {
+      "tag": "R-STY-015",
+      "text": "(not found)",
+      "open": false
+    },
+    {
+      "tag": "R-STY-016",
+      "text": "(not found)",
+      "open": false
+    },
+    {
+      "tag": "R-STY-017",
+      "text": "(not found)",
+      "open": false
+    },
+    {
+      "tag": "R-STY-018",
+      "text": "(not found)",
+      "open": false
+    },
+    {
+      "tag": "R-STY-019",
+      "text": "(not found)",
+      "open": false
+    },
+    {
+      "tag": "R-STY-020",
+      "text": "(not found)",
+      "open": false
+    },
+    {
+      "tag": "R-STY-021",
+      "text": "(not found)",
+      "open": false
+    },
+    {
+      "tag": "R-STY-022",
+      "text": "(not found)",
+      "open": false
+    },
+    {
+      "tag": "R-STY-023",
+      "text": "(not found)",
+      "open": false
+    },
+    {
+      "tag": "R-STY-024",
+      "text": "(not found)",
+      "open": false
+    },
+    {
+      "tag": "R-STY-025",
+      "text": "(not found)",
+      "open": false
+    },
+    {
+      "tag": "R-STY-026",
+      "text": "(not found)",
+      "open": false
+    },
+    {
+      "tag": "R-STY-027",
+      "text": "(not found)",
+      "open": false
+    },
+    {
+      "tag": "R-STY-028",
+      "text": "(not found)",
+      "open": false
+    },
+    {
+      "tag": "R-STY-029",
+      "text": "(not found)",
+      "open": false
+    }
+  ],
+  "form": "full",
+  "note": "annotations listed below: too wide for the gutter"
+}

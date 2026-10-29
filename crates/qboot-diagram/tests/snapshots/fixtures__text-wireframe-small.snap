@@ -1,0 +1,21 @@
+---
+source: crates/qboot-diagram/tests/fixtures.rs
+expression: t.text
+---
+Sign in
+┌─ Sign in ──────────────────────┐
+│ Sign in to doc-approvals       │
+│                                │
+│ Email     [________________]   │ ◀ work email only  [R-STY-001]
+│ Password  [________________]   │
+│ [x] Remember me                │
+│                                │
+│ [ Sign in ]   Forgot password? │ ◀ signs in  [AC1]
+│ !! Wrong email or password     │ ◀ after a failed attempt  [R-STY-002, AC2]
+└────────────────────────────────┘
+
+Legend
+  R-STY-001 The user signs in with email and password
+  AC1       Valid credentials open the dashboard
+  R-STY-002 Wrong passwords show an error
+  AC2       Invalid credentials show an error

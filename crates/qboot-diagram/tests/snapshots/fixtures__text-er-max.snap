@@ -1,0 +1,172 @@
+---
+source: crates/qboot-diagram/tests/fixtures.rs
+expression: t.text
+---
+The full data model
+(shown as list: too wide to draw)
+Document  [R-CON-200]
+    PK id : uuid
+    document_field_1 : integer
+    document_field_2 : timestamp
+    document_field_3 : boolean
+    document_field_4 : text
+    document_field_5 : integer
+    document_field_6 : timestamp
+    document_field_7 : boolean
+    document_field_8 : text
+    document_field_9 : integer
+    document_field_10 : timestamp
+    document_field_11 : boolean
+    document_field_12 : text
+    FK owner_id : uuid
+Review  [R-CON-201]
+    PK id : uuid
+    review_field_1 : integer
+    review_field_2 : timestamp
+    review_field_3 : boolean
+    review_field_4 : text
+    review_field_5 : integer
+    review_field_6 : timestamp
+    review_field_7 : boolean
+    review_field_8 : text
+    review_field_9 : integer
+    review_field_10 : timestamp
+    review_field_11 : boolean
+    review_field_12 : text
+    FK owner_id : uuid
+Reviewer  [R-CON-202]
+    PK id : uuid
+    reviewer_field_1 : integer
+    reviewer_field_2 : timestamp
+    reviewer_field_3 : boolean
+    reviewer_field_4 : text
+    reviewer_field_5 : integer
+    reviewer_field_6 : timestamp
+    reviewer_field_7 : boolean
+    reviewer_field_8 : text
+    reviewer_field_9 : integer
+    reviewer_field_10 : timestamp
+    reviewer_field_11 : boolean
+    reviewer_field_12 : text
+    FK owner_id : uuid
+Team  [R-CON-203]
+    PK id : uuid
+    team_field_1 : integer
+    team_field_2 : timestamp
+    team_field_3 : boolean
+    team_field_4 : text
+    team_field_5 : integer
+    team_field_6 : timestamp
+    team_field_7 : boolean
+    team_field_8 : text
+    team_field_9 : integer
+    team_field_10 : timestamp
+    team_field_11 : boolean
+    team_field_12 : text
+    FK owner_id : uuid
+Comment  [R-CON-204]
+    PK id : uuid
+    comment_field_1 : integer
+    comment_field_2 : timestamp
+    comment_field_3 : boolean
+    comment_field_4 : text
+    comment_field_5 : integer
+    comment_field_6 : timestamp
+    comment_field_7 : boolean
+    comment_field_8 : text
+    comment_field_9 : integer
+    comment_field_10 : timestamp
+    comment_field_11 : boolean
+    comment_field_12 : text
+    FK owner_id : uuid
+Attachment  [R-CON-205]
+    PK id : uuid
+    attachment_field_1 : integer
+    attachment_field_2 : timestamp
+    attachment_field_3 : boolean
+    attachment_field_4 : text
+    attachment_field_5 : integer
+    attachment_field_6 : timestamp
+    attachment_field_7 : boolean
+    attachment_field_8 : text
+    attachment_field_9 : integer
+    attachment_field_10 : timestamp
+    attachment_field_11 : boolean
+    attachment_field_12 : text
+    FK owner_id : uuid
+AuditEvent  [R-CON-206]
+    PK id : uuid
+    auditevent_field_1 : integer
+    auditevent_field_2 : timestamp
+    auditevent_field_3 : boolean
+    auditevent_field_4 : text
+    auditevent_field_5 : integer
+    auditevent_field_6 : timestamp
+    auditevent_field_7 : boolean
+    auditevent_field_8 : text
+    auditevent_field_9 : integer
+    auditevent_field_10 : timestamp
+    auditevent_field_11 : boolean
+    auditevent_field_12 : text
+    FK owner_id : uuid
+Notification  [R-CON-207]
+    PK id : uuid
+    notification_field_1 : integer
+    notification_field_2 : timestamp
+    notification_field_3 : boolean
+    notification_field_4 : text
+    notification_field_5 : integer
+    notification_field_6 : timestamp
+    notification_field_7 : boolean
+    notification_field_8 : text
+    notification_field_9 : integer
+    notification_field_10 : timestamp
+    notification_field_11 : boolean
+    notification_field_12 : text
+    FK owner_id : uuid
+Document 1──n Review : relates to  [R-CON-400]
+Review n──1 Reviewer : relates to  [R-CON-401]
+Reviewer n──1 Team : relates to  [R-CON-402]
+Document 1──n Comment : relates to  [R-CON-403]
+Document 1──n Attachment : relates to  [R-CON-404]
+AuditEvent n──1 Document : relates to  [R-CON-405]
+Notification n──1 Reviewer : relates to  [R-CON-406]
+Comment n──1 Reviewer : relates to  [R-CON-407]
+Team n──n Document : relates to  [R-CON-408]
+Review 1──n Comment : relates to  [R-CON-409]
+Attachment 1──n AuditEvent : relates to  [R-CON-410]
+Notification n──1 Document : relates to  [R-CON-411]
+Team 1──n Team : relates to  [R-CON-412]
+Review 1──1 AuditEvent : relates to  [R-CON-413]
+
+Legend
+  R-CON-200 (not found)
+  R-CON-300 (not found)
+  R-CON-201 (not found)
+  R-CON-301 (not found)
+  R-CON-202 (not found)
+  R-CON-302 (not found)
+  R-CON-203 (not found)
+  R-CON-303 (not found)
+  R-CON-204 (not found)
+  R-CON-304 (not found)
+  R-CON-205 (not found)
+  R-CON-305 (not found)
+  R-CON-206 (not found)
+  R-CON-306 (not found)
+  R-CON-207 (not found)
+  R-CON-307 (not found)
+  R-CON-400 (not found)
+  R-CON-401 (not found)
+  R-CON-402 (not found)
+  R-CON-403 (not found)
+  R-CON-404 (not found)
+  R-CON-405 (not found)
+  R-CON-406 (not found)
+  R-CON-407 (not found)
+  R-CON-408 (not found)
+  R-CON-409 (not found)
+  R-CON-410 (not found)
+  R-CON-411 (not found)
+  R-CON-412 (not found)
+  R-CON-413 (not found)

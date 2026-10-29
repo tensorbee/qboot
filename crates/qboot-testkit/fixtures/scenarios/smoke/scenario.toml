@@ -1,0 +1,16 @@
+# Smoke scenario: one invalid answer, then a valid question batch, streamed slowly
+# with inline reasoning. Used by `mock-model` and the scenario loading test.
+
+[[call]]
+role = "interviewer"
+response = "002-interviewer.json"
+assert_slots = ["Intake", "Coverage"]
+faults = ["schema_invalid"]
+
+[[call]]
+role = "interviewer"
+response = "002-interviewer.json"
+assert_slots = ["Intake", "Coverage"]
+faults = ["think_inline"]
+latency_ms = 5
+chunk_size = 24

@@ -1,0 +1,293 @@
+---
+source: crates/qboot-diagram/tests/fixtures.rs
+expression: render_scene(&l)
+---
+{
+  "title": "Sign in",
+  "width": 65,
+  "height": 16,
+  "items": [
+    {
+      "type": "box",
+      "element": "part:browser",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 13,
+        "h": 4
+      },
+      "shape": "participant",
+      "title": "Browser",
+      "tags": [
+        {
+          "text": "R-ARC-001",
+          "open": false
+        }
+      ]
+    },
+    {
+      "type": "box",
+      "element": "part:api",
+      "rect": {
+        "x": 15,
+        "y": 0,
+        "w": 13,
+        "h": 4
+      },
+      "shape": "participant",
+      "title": "API",
+      "tags": [
+        {
+          "text": "R-ARC-002",
+          "open": false
+        }
+      ]
+    },
+    {
+      "type": "box",
+      "element": "part:sso",
+      "rect": {
+        "x": 36,
+        "y": 0,
+        "w": 13,
+        "h": 4
+      },
+      "shape": "participant",
+      "title": "SSO",
+      "tags": [
+        {
+          "text": "R-ARC-003",
+          "open": false
+        }
+      ]
+    },
+    {
+      "type": "lifeline",
+      "element": "part:browser",
+      "x": 6,
+      "y0": 4,
+      "y1": 15
+    },
+    {
+      "type": "lifeline",
+      "element": "part:api",
+      "x": 21,
+      "y0": 4,
+      "y1": 15
+    },
+    {
+      "type": "lifeline",
+      "element": "part:sso",
+      "x": 42,
+      "y0": 4,
+      "y1": 15
+    },
+    {
+      "type": "edge",
+      "element": "msg:login",
+      "path": [
+        {
+          "x": 7,
+          "y": 5
+        },
+        {
+          "x": 20,
+          "y": 5
+        }
+      ],
+      "head": "solid",
+      "dashed": false,
+      "label": {
+        "at": {
+          "x": 8,
+          "y": 4
+        },
+        "text": "POST /login"
+      }
+    },
+    {
+      "type": "text",
+      "element": "msg:login",
+      "at": {
+        "x": 44,
+        "y": 5
+      },
+      "text": "R-ARC-001",
+      "class": {
+        "class": "tag"
+      }
+    },
+    {
+      "type": "edge",
+      "element": "msg:verify",
+      "path": [
+        {
+          "x": 22,
+          "y": 7
+        },
+        {
+          "x": 41,
+          "y": 7
+        }
+      ],
+      "head": "solid",
+      "dashed": false,
+      "label": {
+        "at": {
+          "x": 23,
+          "y": 6
+        },
+        "text": "verify token"
+      }
+    },
+    {
+      "type": "text",
+      "element": "msg:verify",
+      "at": {
+        "x": 44,
+        "y": 7
+      },
+      "text": "R-ARC-003, ?Q-ARC-001",
+      "class": {
+        "class": "tag_open"
+      }
+    },
+    {
+      "type": "edge",
+      "element": "msg:ok",
+      "path": [
+        {
+          "x": 41,
+          "y": 9
+        },
+        {
+          "x": 22,
+          "y": 9
+        }
+      ],
+      "head": "solid",
+      "dashed": true,
+      "label": {
+        "at": {
+          "x": 23,
+          "y": 8
+        },
+        "text": "claims"
+      }
+    },
+    {
+      "type": "text",
+      "element": "msg:ok",
+      "at": {
+        "x": 44,
+        "y": 9
+      },
+      "text": "R-ARC-003",
+      "class": {
+        "class": "tag"
+      }
+    },
+    {
+      "type": "edge",
+      "element": "msg:session",
+      "path": [
+        {
+          "x": 22,
+          "y": 10
+        },
+        {
+          "x": 25,
+          "y": 10
+        },
+        {
+          "x": 25,
+          "y": 11
+        },
+        {
+          "x": 22,
+          "y": 11
+        }
+      ],
+      "head": "solid",
+      "dashed": false,
+      "label": {
+        "at": {
+          "x": 27,
+          "y": 10
+        },
+        "text": "create session"
+      }
+    },
+    {
+      "type": "text",
+      "element": "msg:session",
+      "at": {
+        "x": 44,
+        "y": 11
+      },
+      "text": "R-ARC-002",
+      "class": {
+        "class": "tag"
+      }
+    },
+    {
+      "type": "edge",
+      "element": "msg:done",
+      "path": [
+        {
+          "x": 20,
+          "y": 14
+        },
+        {
+          "x": 7,
+          "y": 14
+        }
+      ],
+      "head": "solid",
+      "dashed": true,
+      "label": {
+        "at": {
+          "x": 8,
+          "y": 13
+        },
+        "text": "200 + cookie"
+      }
+    },
+    {
+      "type": "text",
+      "element": "msg:done",
+      "at": {
+        "x": 44,
+        "y": 14
+      },
+      "text": "R-ARC-001",
+      "class": {
+        "class": "tag"
+      }
+    }
+  ],
+  "legend": [
+    {
+      "tag": "R-ARC-001",
+      "text": "Login uses the hospital SSO",
+      "open": false
+    },
+    {
+      "tag": "R-ARC-002",
+      "text": "Sessions expire after 30 minutes",
+      "open": false
+    },
+    {
+      "tag": "R-ARC-003",
+      "text": "Failed logins are rate limited",
+      "open": false
+    },
+    {
+      "tag": "?Q-ARC-001",
+      "text": "Is MFA required for reviewers?",
+      "open": true
+    }
+  ],
+  "form": "full",
+  "note": null
+}

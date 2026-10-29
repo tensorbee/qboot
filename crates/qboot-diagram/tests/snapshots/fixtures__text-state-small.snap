@@ -1,0 +1,36 @@
+---
+source: crates/qboot-diagram/tests/fixtures.rs
+expression: t.text
+---
+Document lifecycle
+  ╭───────────╮
+● │   Draft   │
+  │ R-CON-003 │
+  ╰───────────╯
+       │ ▲
+       │ submit R-CON-005
+       │ │
+       │ │ reject R-CON-008 ?Q-CON-002
+       │ │
+       ▼ │
+  ╭───────────╮
+  │ In Review │
+  │ R-CON-004 │
+  ╰───────────╯
+        │
+        │ approve R-CON-007
+        │
+        ▼
+  ╔═══════════╗
+  ║ Approved  ║
+  ║ R-CON-006 ║
+  ╚═══════════╝
+
+Legend
+  R-CON-003  New documents start as drafts
+  R-CON-004  A document under review cannot be edited
+  R-CON-006  Approved documents are read-only
+  R-CON-005  Authors submit drafts for review
+  R-CON-007  Reviewers approve documents under review
+  R-CON-008  Reviewers reject with a reason
+  ?Q-CON-002 Can a rejected document be resubmitted unchanged?  ◀ open

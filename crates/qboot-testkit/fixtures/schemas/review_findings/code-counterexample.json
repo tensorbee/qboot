@@ -1,0 +1,15 @@
+{
+  "lens": "edge_cases",
+  "findings": [
+    {
+      "severity": "blocking",
+      "claim": "Submitting an empty document is accepted.",
+      "evidence": {
+        "kind": "counterexample",
+        "test_name": "submit_rejects_empty_document",
+        "test_code": "#[test]\nfn submit_rejects_empty_document() {\n    assert!(DocService::new().submit(Document::empty()).is_err());\n}\n",
+        "covers": "STORY-012/AC2"
+      }
+    }
+  ]
+}

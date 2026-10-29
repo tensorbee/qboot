@@ -1,0 +1,24 @@
+{
+  "documents": [
+    {
+      "doc": "vision",
+      "title": "Vision — doc-approvals",
+      "sections": [
+        {
+          "heading": "Purpose",
+          "blocks": [
+            { "type": "text", "text": "Route clinical documents through review and approval with an audit trail.", "traces": ["R-VIS-001"] }
+          ]
+        },
+        {
+          "heading": "Actors",
+          "blocks": [
+            { "type": "bullet", "text": "Author: writes and submits documents.", "traces": ["R-VIS-001", "A-INTAKE-I3"] },
+            { "type": "bullet", "text": "Reviewer: approves or rejects documents.", "traces": ["R-VIS-002"] }
+          ]
+        }
+      ]
+    }
+  ],
+  "new_questions": []
+}

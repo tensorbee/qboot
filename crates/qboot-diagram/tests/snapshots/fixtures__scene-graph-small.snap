@@ -1,0 +1,172 @@
+---
+source: crates/qboot-diagram/tests/fixtures.rs
+expression: render_scene(&l)
+---
+{
+  "title": "Document approvals in context",
+  "width": 33,
+  "height": 19,
+  "items": [
+    {
+      "type": "box",
+      "element": "node:author",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 11,
+        "h": 3
+      },
+      "shape": "actor",
+      "title": "Author",
+      "tags": [
+        {
+          "text": "R-VIS-001",
+          "open": false
+        }
+      ]
+    },
+    {
+      "type": "box",
+      "element": "node:system",
+      "rect": {
+        "x": 0,
+        "y": 7,
+        "w": 24,
+        "h": 4
+      },
+      "shape": "rounded",
+      "title": "doc-approvals",
+      "tags": [
+        {
+          "text": "R-VIS-002",
+          "open": false
+        },
+        {
+          "text": "R-VIS-003",
+          "open": false
+        }
+      ]
+    },
+    {
+      "type": "box",
+      "element": "node:smtp",
+      "rect": {
+        "x": 0,
+        "y": 15,
+        "w": 25,
+        "h": 4
+      },
+      "shape": "external",
+      "title": "SMTP relay",
+      "tags": [
+        {
+          "text": "R-VIS-004",
+          "open": false
+        },
+        {
+          "text": "?Q-VIS-009",
+          "open": true
+        }
+      ]
+    },
+    {
+      "type": "edge",
+      "element": "edge:submit",
+      "path": [
+        {
+          "x": 5,
+          "y": 3
+        },
+        {
+          "x": 5,
+          "y": 6
+        }
+      ],
+      "head": "solid",
+      "dashed": false,
+      "label": {
+        "at": {
+          "x": 7,
+          "y": 4
+        },
+        "text": "submits "
+      }
+    },
+    {
+      "type": "text",
+      "element": "edge:submit",
+      "at": {
+        "x": 15,
+        "y": 4
+      },
+      "text": "R-VIS-001",
+      "class": {
+        "class": "tag"
+      }
+    },
+    {
+      "type": "edge",
+      "element": "edge:notify",
+      "path": [
+        {
+          "x": 11,
+          "y": 11
+        },
+        {
+          "x": 11,
+          "y": 14
+        }
+      ],
+      "head": "open",
+      "dashed": false,
+      "label": {
+        "at": {
+          "x": 13,
+          "y": 12
+        },
+        "text": "notifies "
+      }
+    },
+    {
+      "type": "text",
+      "element": "edge:notify",
+      "at": {
+        "x": 22,
+        "y": 12
+      },
+      "text": "R-VIS-004",
+      "class": {
+        "class": "tag"
+      }
+    }
+  ],
+  "legend": [
+    {
+      "tag": "R-VIS-001",
+      "text": "Authors submit documents for approval",
+      "open": false
+    },
+    {
+      "tag": "R-VIS-002",
+      "text": "Reviewers approve or reject with a reason",
+      "open": false
+    },
+    {
+      "tag": "R-VIS-003",
+      "text": "Every decision is kept in an audit trail",
+      "open": false
+    },
+    {
+      "tag": "R-VIS-004",
+      "text": "The system notifies reviewers by email",
+      "open": false
+    },
+    {
+      "tag": "?Q-VIS-009",
+      "text": "Do external auditors need read access?",
+      "open": true
+    }
+  ],
+  "form": "full",
+  "note": null
+}

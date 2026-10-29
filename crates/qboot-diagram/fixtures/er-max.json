@@ -1,0 +1,711 @@
+{
+ "name": "model",
+ "kind": "er",
+ "title": "The full data model",
+ "er": {
+  "entities": [
+   {
+    "id": "document",
+    "label": "Document",
+    "tags": [
+     "R-CON-200"
+    ],
+    "fields": [
+     {
+      "name": "id",
+      "type": "uuid",
+      "key": "pk"
+     },
+     {
+      "name": "document_field_1",
+      "type": "integer"
+     },
+     {
+      "name": "document_field_2",
+      "type": "timestamp"
+     },
+     {
+      "name": "document_field_3",
+      "type": "boolean"
+     },
+     {
+      "name": "document_field_4",
+      "type": "text"
+     },
+     {
+      "name": "document_field_5",
+      "type": "integer"
+     },
+     {
+      "name": "document_field_6",
+      "type": "timestamp"
+     },
+     {
+      "name": "document_field_7",
+      "type": "boolean"
+     },
+     {
+      "name": "document_field_8",
+      "type": "text"
+     },
+     {
+      "name": "document_field_9",
+      "type": "integer"
+     },
+     {
+      "name": "document_field_10",
+      "type": "timestamp"
+     },
+     {
+      "name": "document_field_11",
+      "type": "boolean"
+     },
+     {
+      "name": "document_field_12",
+      "type": "text"
+     },
+     {
+      "name": "owner_id",
+      "type": "uuid",
+      "key": "fk",
+      "tags": [
+       "R-CON-300"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "review",
+    "label": "Review",
+    "tags": [
+     "R-CON-201"
+    ],
+    "fields": [
+     {
+      "name": "id",
+      "type": "uuid",
+      "key": "pk"
+     },
+     {
+      "name": "review_field_1",
+      "type": "integer"
+     },
+     {
+      "name": "review_field_2",
+      "type": "timestamp"
+     },
+     {
+      "name": "review_field_3",
+      "type": "boolean"
+     },
+     {
+      "name": "review_field_4",
+      "type": "text"
+     },
+     {
+      "name": "review_field_5",
+      "type": "integer"
+     },
+     {
+      "name": "review_field_6",
+      "type": "timestamp"
+     },
+     {
+      "name": "review_field_7",
+      "type": "boolean"
+     },
+     {
+      "name": "review_field_8",
+      "type": "text"
+     },
+     {
+      "name": "review_field_9",
+      "type": "integer"
+     },
+     {
+      "name": "review_field_10",
+      "type": "timestamp"
+     },
+     {
+      "name": "review_field_11",
+      "type": "boolean"
+     },
+     {
+      "name": "review_field_12",
+      "type": "text"
+     },
+     {
+      "name": "owner_id",
+      "type": "uuid",
+      "key": "fk",
+      "tags": [
+       "R-CON-301"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "reviewer",
+    "label": "Reviewer",
+    "tags": [
+     "R-CON-202"
+    ],
+    "fields": [
+     {
+      "name": "id",
+      "type": "uuid",
+      "key": "pk"
+     },
+     {
+      "name": "reviewer_field_1",
+      "type": "integer"
+     },
+     {
+      "name": "reviewer_field_2",
+      "type": "timestamp"
+     },
+     {
+      "name": "reviewer_field_3",
+      "type": "boolean"
+     },
+     {
+      "name": "reviewer_field_4",
+      "type": "text"
+     },
+     {
+      "name": "reviewer_field_5",
+      "type": "integer"
+     },
+     {
+      "name": "reviewer_field_6",
+      "type": "timestamp"
+     },
+     {
+      "name": "reviewer_field_7",
+      "type": "boolean"
+     },
+     {
+      "name": "reviewer_field_8",
+      "type": "text"
+     },
+     {
+      "name": "reviewer_field_9",
+      "type": "integer"
+     },
+     {
+      "name": "reviewer_field_10",
+      "type": "timestamp"
+     },
+     {
+      "name": "reviewer_field_11",
+      "type": "boolean"
+     },
+     {
+      "name": "reviewer_field_12",
+      "type": "text"
+     },
+     {
+      "name": "owner_id",
+      "type": "uuid",
+      "key": "fk",
+      "tags": [
+       "R-CON-302"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "team",
+    "label": "Team",
+    "tags": [
+     "R-CON-203"
+    ],
+    "fields": [
+     {
+      "name": "id",
+      "type": "uuid",
+      "key": "pk"
+     },
+     {
+      "name": "team_field_1",
+      "type": "integer"
+     },
+     {
+      "name": "team_field_2",
+      "type": "timestamp"
+     },
+     {
+      "name": "team_field_3",
+      "type": "boolean"
+     },
+     {
+      "name": "team_field_4",
+      "type": "text"
+     },
+     {
+      "name": "team_field_5",
+      "type": "integer"
+     },
+     {
+      "name": "team_field_6",
+      "type": "timestamp"
+     },
+     {
+      "name": "team_field_7",
+      "type": "boolean"
+     },
+     {
+      "name": "team_field_8",
+      "type": "text"
+     },
+     {
+      "name": "team_field_9",
+      "type": "integer"
+     },
+     {
+      "name": "team_field_10",
+      "type": "timestamp"
+     },
+     {
+      "name": "team_field_11",
+      "type": "boolean"
+     },
+     {
+      "name": "team_field_12",
+      "type": "text"
+     },
+     {
+      "name": "owner_id",
+      "type": "uuid",
+      "key": "fk",
+      "tags": [
+       "R-CON-303"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "comment",
+    "label": "Comment",
+    "tags": [
+     "R-CON-204"
+    ],
+    "fields": [
+     {
+      "name": "id",
+      "type": "uuid",
+      "key": "pk"
+     },
+     {
+      "name": "comment_field_1",
+      "type": "integer"
+     },
+     {
+      "name": "comment_field_2",
+      "type": "timestamp"
+     },
+     {
+      "name": "comment_field_3",
+      "type": "boolean"
+     },
+     {
+      "name": "comment_field_4",
+      "type": "text"
+     },
+     {
+      "name": "comment_field_5",
+      "type": "integer"
+     },
+     {
+      "name": "comment_field_6",
+      "type": "timestamp"
+     },
+     {
+      "name": "comment_field_7",
+      "type": "boolean"
+     },
+     {
+      "name": "comment_field_8",
+      "type": "text"
+     },
+     {
+      "name": "comment_field_9",
+      "type": "integer"
+     },
+     {
+      "name": "comment_field_10",
+      "type": "timestamp"
+     },
+     {
+      "name": "comment_field_11",
+      "type": "boolean"
+     },
+     {
+      "name": "comment_field_12",
+      "type": "text"
+     },
+     {
+      "name": "owner_id",
+      "type": "uuid",
+      "key": "fk",
+      "tags": [
+       "R-CON-304"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "attachment",
+    "label": "Attachment",
+    "tags": [
+     "R-CON-205"
+    ],
+    "fields": [
+     {
+      "name": "id",
+      "type": "uuid",
+      "key": "pk"
+     },
+     {
+      "name": "attachment_field_1",
+      "type": "integer"
+     },
+     {
+      "name": "attachment_field_2",
+      "type": "timestamp"
+     },
+     {
+      "name": "attachment_field_3",
+      "type": "boolean"
+     },
+     {
+      "name": "attachment_field_4",
+      "type": "text"
+     },
+     {
+      "name": "attachment_field_5",
+      "type": "integer"
+     },
+     {
+      "name": "attachment_field_6",
+      "type": "timestamp"
+     },
+     {
+      "name": "attachment_field_7",
+      "type": "boolean"
+     },
+     {
+      "name": "attachment_field_8",
+      "type": "text"
+     },
+     {
+      "name": "attachment_field_9",
+      "type": "integer"
+     },
+     {
+      "name": "attachment_field_10",
+      "type": "timestamp"
+     },
+     {
+      "name": "attachment_field_11",
+      "type": "boolean"
+     },
+     {
+      "name": "attachment_field_12",
+      "type": "text"
+     },
+     {
+      "name": "owner_id",
+      "type": "uuid",
+      "key": "fk",
+      "tags": [
+       "R-CON-305"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "auditevent",
+    "label": "AuditEvent",
+    "tags": [
+     "R-CON-206"
+    ],
+    "fields": [
+     {
+      "name": "id",
+      "type": "uuid",
+      "key": "pk"
+     },
+     {
+      "name": "auditevent_field_1",
+      "type": "integer"
+     },
+     {
+      "name": "auditevent_field_2",
+      "type": "timestamp"
+     },
+     {
+      "name": "auditevent_field_3",
+      "type": "boolean"
+     },
+     {
+      "name": "auditevent_field_4",
+      "type": "text"
+     },
+     {
+      "name": "auditevent_field_5",
+      "type": "integer"
+     },
+     {
+      "name": "auditevent_field_6",
+      "type": "timestamp"
+     },
+     {
+      "name": "auditevent_field_7",
+      "type": "boolean"
+     },
+     {
+      "name": "auditevent_field_8",
+      "type": "text"
+     },
+     {
+      "name": "auditevent_field_9",
+      "type": "integer"
+     },
+     {
+      "name": "auditevent_field_10",
+      "type": "timestamp"
+     },
+     {
+      "name": "auditevent_field_11",
+      "type": "boolean"
+     },
+     {
+      "name": "auditevent_field_12",
+      "type": "text"
+     },
+     {
+      "name": "owner_id",
+      "type": "uuid",
+      "key": "fk",
+      "tags": [
+       "R-CON-306"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "notification",
+    "label": "Notification",
+    "tags": [
+     "R-CON-207"
+    ],
+    "fields": [
+     {
+      "name": "id",
+      "type": "uuid",
+      "key": "pk"
+     },
+     {
+      "name": "notification_field_1",
+      "type": "integer"
+     },
+     {
+      "name": "notification_field_2",
+      "type": "timestamp"
+     },
+     {
+      "name": "notification_field_3",
+      "type": "boolean"
+     },
+     {
+      "name": "notification_field_4",
+      "type": "text"
+     },
+     {
+      "name": "notification_field_5",
+      "type": "integer"
+     },
+     {
+      "name": "notification_field_6",
+      "type": "timestamp"
+     },
+     {
+      "name": "notification_field_7",
+      "type": "boolean"
+     },
+     {
+      "name": "notification_field_8",
+      "type": "text"
+     },
+     {
+      "name": "notification_field_9",
+      "type": "integer"
+     },
+     {
+      "name": "notification_field_10",
+      "type": "timestamp"
+     },
+     {
+      "name": "notification_field_11",
+      "type": "boolean"
+     },
+     {
+      "name": "notification_field_12",
+      "type": "text"
+     },
+     {
+      "name": "owner_id",
+      "type": "uuid",
+      "key": "fk",
+      "tags": [
+       "R-CON-307"
+      ]
+     }
+    ]
+   }
+  ],
+  "relations": [
+   {
+    "id": "r1",
+    "from": "document",
+    "to": "review",
+    "cardinality": "1-n",
+    "label": "relates to",
+    "tags": [
+     "R-CON-400"
+    ]
+   },
+   {
+    "id": "r2",
+    "from": "review",
+    "to": "reviewer",
+    "cardinality": "n-1",
+    "label": "relates to",
+    "tags": [
+     "R-CON-401"
+    ]
+   },
+   {
+    "id": "r3",
+    "from": "reviewer",
+    "to": "team",
+    "cardinality": "n-1",
+    "label": "relates to",
+    "tags": [
+     "R-CON-402"
+    ]
+   },
+   {
+    "id": "r4",
+    "from": "document",
+    "to": "comment",
+    "cardinality": "1-n",
+    "label": "relates to",
+    "tags": [
+     "R-CON-403"
+    ]
+   },
+   {
+    "id": "r5",
+    "from": "document",
+    "to": "attachment",
+    "cardinality": "1-n",
+    "label": "relates to",
+    "tags": [
+     "R-CON-404"
+    ]
+   },
+   {
+    "id": "r6",
+    "from": "auditevent",
+    "to": "document",
+    "cardinality": "n-1",
+    "label": "relates to",
+    "tags": [
+     "R-CON-405"
+    ]
+   },
+   {
+    "id": "r7",
+    "from": "notification",
+    "to": "reviewer",
+    "cardinality": "n-1",
+    "label": "relates to",
+    "tags": [
+     "R-CON-406"
+    ]
+   },
+   {
+    "id": "r8",
+    "from": "comment",
+    "to": "reviewer",
+    "cardinality": "n-1",
+    "label": "relates to",
+    "tags": [
+     "R-CON-407"
+    ]
+   },
+   {
+    "id": "r9",
+    "from": "team",
+    "to": "document",
+    "cardinality": "n-n",
+    "label": "relates to",
+    "tags": [
+     "R-CON-408"
+    ]
+   },
+   {
+    "id": "r10",
+    "from": "review",
+    "to": "comment",
+    "cardinality": "1-n",
+    "label": "relates to",
+    "tags": [
+     "R-CON-409"
+    ]
+   },
+   {
+    "id": "r11",
+    "from": "attachment",
+    "to": "auditevent",
+    "cardinality": "1-n",
+    "label": "relates to",
+    "tags": [
+     "R-CON-410"
+    ]
+   },
+   {
+    "id": "r12",
+    "from": "notification",
+    "to": "document",
+    "cardinality": "n-1",
+    "label": "relates to",
+    "tags": [
+     "R-CON-411"
+    ]
+   },
+   {
+    "id": "r13",
+    "from": "team",
+    "to": "team",
+    "cardinality": "1-n",
+    "label": "relates to",
+    "tags": [
+     "R-CON-412"
+    ]
+   },
+   {
+    "id": "r14",
+    "from": "review",
+    "to": "auditevent",
+    "cardinality": "1-1",
+    "label": "relates to",
+    "tags": [
+     "R-CON-413"
+    ]
+   }
+  ]
+ }
+}

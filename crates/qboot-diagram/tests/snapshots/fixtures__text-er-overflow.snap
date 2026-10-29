@@ -1,0 +1,35 @@
+---
+source: crates/qboot-diagram/tests/fixtures.rs
+expression: t.text
+---
+Entities with long fields
+(shown as list: too wide to draw)
+VeryLongEntityName0  [R-CON-500]
+    a_really_long_field_name : a_long_type_name_here
+VeryLongEntityName1  [R-CON-501]
+    a_really_long_field_name : a_long_type_name_here
+VeryLongEntityName2  [R-CON-502]
+    a_really_long_field_name : a_long_type_name_here
+VeryLongEntityName3  [R-CON-503]
+    a_really_long_field_name : a_long_type_name_here
+VeryLongEntityName4  [R-CON-504]
+    a_really_long_field_name : a_long_type_name_here
+VeryLongEntityName0 1──n VeryLongEntityName1 : a long relation label
+    [R-CON-600]
+VeryLongEntityName1 1──n VeryLongEntityName2 : a long relation label
+    [R-CON-601]
+VeryLongEntityName2 1──n VeryLongEntityName3 : a long relation label
+    [R-CON-602]
+VeryLongEntityName3 1──n VeryLongEntityName4 : a long relation label
+    [R-CON-603]
+
+Legend
+  R-CON-500 (not found)
+  R-CON-501 (not found)
+  R-CON-502 (not found)
+  R-CON-503 (not found)
+  R-CON-504 (not found)
+  R-CON-600 (not found)
+  R-CON-601 (not found)
+  R-CON-602 (not found)
+  R-CON-603 (not found)

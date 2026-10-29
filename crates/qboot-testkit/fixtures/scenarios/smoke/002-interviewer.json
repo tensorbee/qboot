@@ -1,0 +1,35 @@
+{
+  "questions": [
+    {
+      "key": "tmp:1",
+      "category": "failure and recovery",
+      "question": "If the export job crashes mid-file, should a rerun resume or start over?",
+      "why": "Decides whether ExportJob needs a checkpoint state",
+      "proposed_default": "Start over; write to a temp file, rename on success",
+      "options": ["Resume from the last checkpoint", "Start over"],
+      "blocks": ["ExportJob lifecycle"],
+      "priority": 1
+    },
+    {
+      "key": "tmp:2",
+      "category": "observability",
+      "question": "Which signals must be observable in production: logs, metrics or traces?",
+      "why": "Sets the logging and metrics containers in the deployment view",
+      "proposed_default": "Structured logs and request metrics; no tracing in v1",
+      "options": [],
+      "blocks": [],
+      "priority": 2
+    }
+  ],
+  "contradictions": [
+    {
+      "between": ["R-VIS-004", "A-ARC-002"],
+      "explanation": "Reviewers are notified by email, but the assumed deployment has no outbound mail.",
+      "question": "Should notifications go through the hospital SMTP relay?"
+    }
+  ],
+  "coverage_view": [
+    { "category": "failure and recovery", "status": "unknown" },
+    { "category": "deployment", "status": "assumed" }
+  ]
+}

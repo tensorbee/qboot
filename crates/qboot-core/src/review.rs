@@ -1,0 +1,1368 @@
+//! The review loop's records (spec/15 §3, §7): the attempt ledger, stop rules,
+//! failure digests from semantic checks, and what is written for each run.
+//! The engine drives the loop; this module holds its data and rules.
+
+use std::path::Path;
+
+use serde::{Deserialize, Serialize};
+
+use qboot_model::{ChatRequest, Client, EventSink, NoValidation};
+use tokio_util::sync::CancellationToken;
+
+use crate::context::{Params, ReviewSlots};
+use crate::error::CoreError;
+use crate::evidence::{EvidenceContext, Verdict};
+use crate::hash::sha256_hex;
+use crate::prompts::Prompt;
+use crate::runner::digest::{Diagnostic, Digest};
+use crate::validators::SemanticIssue;
+
+pub const REVIEW_DIR: &str = ".qboot/review";
+pub const REPORT_DIR: &str = "docs/reports/reviews";
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+#[cfg_attr(feature = "ts", derive(ts_rs::TS))]
+pub enum ReviewState {
+    Author,
+    Precheck,
+    Verify,
+    Critique,
+    Repair,
+    Accept,
+    Escalate,
+}
+
+/// Why a loop stopped and asked the human (spec/15 §3.3).
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+#[cfg_attr(feature = "ts", derive(ts_rs::TS))]
+pub enum StopReason {
+    /// `[review].max_attempts` reached.
+    MaxAttempts,
+    /// The same failure signature in two consecutive attempts.
+    SameSignature,
+    /// An attempt produced an artifact identical to an earlier one.
+    Cycle,
+    /// The number of failing checks did not go down over 2 attempts.
+    NoProgress,
+    /// The model failed (output still invalid after its own retries).
+    ModelFailure,
+    /// The artifact no longer fits a repair or review call's context budget.
+    TooLarge,
+}
+
+impl StopReason {
+    pub fn text(self) -> &'static str {
+        match self {
+            StopReason::MaxAttempts => "the attempt limit was reached",
+            StopReason::SameSignature => "the same failure happened twice in a row",
+            StopReason::Cycle => "a repair returned an artifact it had already produced",
+            StopReason::NoProgress => "the number of failing checks stopped going down",
+            StopReason::ModelFailure => "the model did not return valid output",
+            StopReason::TooLarge => {
+                "the artifact is too large for a repair or review within the context budget"
+            }
+        }
+    }
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+#[cfg_attr(feature = "ts", derive(ts_rs::TS))]
+pub enum ReviewStatus {
+    Accepted,
+    NeedsHuman,
+    Overridden,
+    Discarded,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+#[cfg_attr(feature = "ts", derive(ts_rs::TS))]
+pub struct AttemptRecord {
+    pub n: u32,
+    /// `interviewer`, `repairer`, `user` (a fix made by hand).
+    pub role: String,
+    pub call_id: String,
+    pub artifact_hash: String,
+    /// What this attempt changed, one line.
+    pub summary: String,
+    pub failing_checks: u32,
+    pub signature: Option<String>,
+    pub passed: bool,
+    /// The digest lines when it failed.
+    pub digest: Vec<String>,
+    /// Lenses run on this attempt (spec/15 §5.2), in order.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub lenses: Vec<String>,
+    /// Every finding the reviewer raised, verified or dropped (spec/15 §5.1).
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub findings: Vec<FindingRecord>,
+}
+
+/// A finding's severity (`review_findings`).
+#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+#[cfg_attr(feature = "ts", derive(ts_rs::TS), ts(rename = "FindingSeverity"))]
+pub enum Severity {
+    Blocking,
+    Major,
+    Minor,
+}
+
+/// One reviewer finding and whether its evidence checked out (spec/15 §5.1).
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+#[cfg_attr(feature = "ts", derive(ts_rs::TS))]
+pub struct FindingRecord {
+    pub lens: String,
+    pub call_id: String,
+    pub severity: Severity,
+    pub claim: String,
+    /// `excerpt`, `contradiction`, `missing_id`, `counterexample`, `check`.
+    pub evidence_kind: String,
+    /// The evidence as people read it: `"retries 3 times" vs R-ARC-012`.
+    pub evidence: String,
+    /// The words the evidence quotes, to find the finding in the artifact.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    #[cfg_attr(feature = "ts", ts(optional))]
+    pub excerpt: Option<String>,
+    pub verdict: Verdict,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    #[cfg_attr(feature = "ts", ts(optional))]
+    pub fix: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    #[cfg_attr(feature = "ts", ts(optional))]
+    pub question: Option<String>,
+}
+
+impl FindingRecord {
+    pub fn verified(&self) -> bool {
+        self.verdict == Verdict::Verified
+    }
+
+    /// A verified blocking finding that needs a decision rather than a fix:
+    /// it becomes an open question instead of driving a repair.
+    pub fn asks(&self) -> bool {
+        self.verified()
+            && self.severity == Severity::Blocking
+            && self.question.is_some()
+            && self.fix.is_none()
+    }
+
+    /// Sends the loop to Repair (spec/15 §5.1: only verified blocking findings).
+    pub fn blocks(&self) -> bool {
+        self.verified() && self.severity == Severity::Blocking && !self.asks()
+    }
+
+    /// As a check failure for the digest and the failure signature.
+    pub fn issue(&self) -> SemanticIssue {
+        SemanticIssue {
+            code: format!("critique.{}", self.lens),
+            path: self.evidence.clone(),
+            message: match &self.fix {
+                Some(fix) => format!("{} Fix: {fix}", self.claim),
+                None => self.claim.clone(),
+            },
+        }
+    }
+}
+
+/// `.qboot/review/<run_id>.toml` (spec/15 §7).
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+#[cfg_attr(feature = "ts", derive(ts_rs::TS))]
+pub struct Ledger {
+    pub run_id: String,
+    /// The artifact's path in the project (its review record key).
+    pub artifact: String,
+    /// `question_batch`, `answer_analysis`.
+    pub kind: String,
+    pub author_role: String,
+    pub scope: String,
+    pub started_at: String,
+    pub max_attempts: u32,
+    pub attempts: Vec<AttemptRecord>,
+    pub status: ReviewStatus,
+    pub stop: Option<StopReason>,
+    /// User notes from "Retry with a note".
+    #[serde(default)]
+    pub notes: Vec<String>,
+    pub finished_at: Option<String>,
+}
+
+/// `state.toml` `[review."<artifact>"]` (spec/15 §7).
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[cfg_attr(feature = "ts", derive(ts_rs::TS))]
+pub struct ReviewRecord {
+    pub status: ReviewStatus,
+    pub run_id: String,
+    pub at: String,
+    /// Why it was accepted with an override.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub reason: Option<String>,
+}
+
+pub fn ledger_path(run_id: &str) -> String {
+    format!("{REVIEW_DIR}/{run_id}.toml")
+}
+
+/// The artifact of an escalated run, kept for "Fix it myself" and retries.
+pub fn pending_path(run_id: &str) -> String {
+    format!("{REVIEW_DIR}/{run_id}.artifact.json")
+}
+
+pub fn new_run_id(kind: &str) -> String {
+    let stamp: String = crate::engine::now_rfc3339()
+        .chars()
+        .filter(char::is_ascii_digit)
+        .collect();
+    let salt = std::time::SystemTime::now()
+        .duration_since(std::time::UNIX_EPOCH)
+        .map_or(0, |d| d.subsec_nanos());
+    format!("{stamp}-{kind}-{:04x}", salt % 0xffff)
+}
+
+/// A digest from semantic issues: one diagnostic per issue, located by the
+/// artifact path and JSON pointer (so the signature tells issues apart).
+pub fn digest_from(step: &str, artifact: &str, issues: &[SemanticIssue]) -> Digest {
+    Digest {
+        step: step.into(),
+        diagnostics: issues
+            .iter()
+            .map(|i| Diagnostic {
+                file: format!("{artifact}#{}", i.path),
+                line: 0,
+                col: 0,
+                code: i.code.clone(),
+                message: i.message.clone(),
+            })
+            .collect(),
+        failing_tests: Vec::new(),
+        head: Vec::new(),
+        tail: Vec::new(),
+    }
+}
+
+/// For the repairer: `code path message`, one per line.
+pub fn digest_text(issues: &[SemanticIssue]) -> String {
+    if issues.is_empty() {
+        return "(none)".into();
+    }
+    issues
+        .iter()
+        .map(|i| {
+            format!(
+                "- {} at {}: {}",
+                i.code,
+                if i.path.is_empty() { "/" } else { &i.path },
+                i.message
+            )
+        })
+        .collect::<Vec<_>>()
+        .join("\n")
+}
+
+/// One line per earlier attempt: what changed and the failure signature
+/// (spec/15 §3.2). Never the attempts' text.
+pub fn ledger_text(attempts: &[AttemptRecord]) -> String {
+    if attempts.is_empty() {
+        return "(none)".into();
+    }
+    attempts
+        .iter()
+        .map(|a| {
+            let sig = a.signature.as_deref().map_or_else(String::new, |s| {
+                format!(
+                    " · sig {}",
+                    &s.trim_start_matches("sha256:")[..8.min(s.len())]
+                )
+            });
+            format!(
+                "{}. {} ({}): {} · {} failing{sig}",
+                a.n,
+                a.role,
+                if a.passed { "passed" } else { "failed" },
+                a.summary,
+                a.failing_checks
+            )
+        })
+        .collect::<Vec<_>>()
+        .join("\n")
+}
+
+pub fn artifact_hash(value: &serde_json::Value) -> String {
+    sha256_hex(crate::hash::canonical_json(value).as_bytes())
+}
+
+/// The stop rule that applies after the latest (failed) attempt, if any.
+pub fn stop_rule(attempts: &[AttemptRecord], max_attempts: u32) -> Option<StopReason> {
+    let last = attempts.last()?;
+    if last.passed {
+        return None;
+    }
+    let n = attempts.len();
+    if attempts[..n - 1]
+        .iter()
+        .any(|a| a.artifact_hash == last.artifact_hash)
+    {
+        return Some(StopReason::Cycle);
+    }
+    if n >= 2 {
+        let prev = &attempts[n - 2];
+        if prev.signature.is_some() && prev.signature == last.signature {
+            return Some(StopReason::SameSignature);
+        }
+    }
+    if n >= 3 && last.failing_checks >= attempts[n - 3].failing_checks {
+        return Some(StopReason::NoProgress);
+    }
+    if u32::try_from(n).unwrap_or(u32::MAX) >= max_attempts {
+        return Some(StopReason::MaxAttempts);
+    }
+    None
+}
+
+/// The human-readable report (spec/15 §7).
+pub fn report_markdown(ledger: &Ledger) -> String {
+    let result = match ledger.status {
+        ReviewStatus::Accepted => "accepted",
+        ReviewStatus::NeedsHuman => "needs human",
+        ReviewStatus::Overridden => "overridden",
+        ReviewStatus::Discarded => "discarded",
+    };
+    let n = ledger.attempts.len();
+    let mut out = format!(
+        "{}# Review · {} · {}\n\nRun: {}\nArtifact: {}\nAuthor: {}\nResult: {result}\nSummary: {} {} {result} after {n} attempt{}\n",
+        crate::formats::views::HEADER,
+        ledger.kind,
+        ledger.scope,
+        ledger.run_id,
+        ledger.artifact,
+        ledger.author_role,
+        ledger.kind.replace('_', " "),
+        report_slug(&ledger.artifact),
+        if n == 1 { "" } else { "s" },
+    );
+    if let Some(stop) = ledger.stop {
+        out.push_str(&format!("Stopped: {}\n", stop.text()));
+    }
+    out.push_str("\nChecks: precheck (schema and semantic checks). Critique arrives with later milestones.\n\n## Attempts\n\n");
+    for a in &ledger.attempts {
+        out.push_str(&format!(
+            "### {}. {} — {}\n\n{}\n\n",
+            a.n,
+            a.role,
+            if a.passed { "passed" } else { "failed" },
+            a.summary
+        ));
+        for d in &a.digest {
+            out.push_str(&format!("- {d}\n"));
+        }
+        if !a.digest.is_empty() {
+            out.push('\n');
+        }
+    }
+    for note in &ledger.notes {
+        out.push_str(&format!("Note from the user: {note}\n"));
+    }
+    out
+}
+
+/// `round-01.md` → `round-01`; `round-01.md#analysis` → `round-01-analysis`.
+pub fn report_slug(artifact: &str) -> String {
+    let name = artifact.rsplit('/').next().unwrap_or("artifact");
+    let (file, part) = name.split_once('#').unwrap_or((name, ""));
+    let stem = file.rsplit_once('.').map_or(file, |(s, _)| s);
+    if part.is_empty() {
+        stem.to_string()
+    } else {
+        format!("{stem}-{part}")
+    }
+}
+
+pub fn report_path(ledger: &Ledger) -> String {
+    let stamp: String = ledger
+        .started_at
+        .chars()
+        .filter(char::is_ascii_digit)
+        .collect();
+    format!(
+        "{REPORT_DIR}/{}-{}-{}.md",
+        &stamp[..8.min(stamp.len())],
+        &stamp[8.min(stamp.len())..14.min(stamp.len())],
+        report_slug(&ledger.artifact)
+    )
+}
+
+pub fn load_ledger(root: &Path, run_id: &str) -> Result<Ledger, CoreError> {
+    let path = root.join(ledger_path(run_id));
+    let text = std::fs::read_to_string(&path).map_err(|e| CoreError::io(&path, &e))?;
+    toml::from_str(&text)
+        .map_err(|e| crate::error::ParseError::from_toml(&ledger_path(run_id), &text, &e).into())
+}
+
+/// An escalated run for the escalation card (spec/09 §5.13).
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+#[cfg_attr(feature = "ts", derive(ts_rs::TS))]
+pub struct Escalation {
+    pub run_id: String,
+    pub artifact: String,
+    pub kind: String,
+    pub scope: String,
+    pub stop: Option<StopReason>,
+    pub stop_text: String,
+    pub attempts: Vec<AttemptRecord>,
+    /// The last attempt's digest.
+    pub digest: Vec<String>,
+    pub notes: Vec<String>,
+    /// The artifact to edit for "Fix it myself".
+    pub pending_file: String,
+    /// "Fix it myself" was chosen; the loop resumes when the file changes.
+    pub fixing: bool,
+    /// Overrides are only for review findings, never for failing
+    /// deterministic checks (spec/15 §3.4).
+    pub can_override: bool,
+    pub report: String,
+}
+
+/// The attempt failed only on verified review findings: every deterministic
+/// check passed, so the user may accept it with an override (spec/15 §3.4).
+pub fn critique_only(a: &AttemptRecord) -> bool {
+    !a.passed
+        && a.findings.iter().any(FindingRecord::blocks)
+        && a.digest.iter().all(|d| d.starts_with("critique."))
+}
+
+/// Runs whose record says `needs_human` and whose ledger loads.
+pub fn escalations(project: &crate::project::Project) -> Vec<Escalation> {
+    project
+        .state
+        .review
+        .iter()
+        .filter(|(_, r)| r.status == ReviewStatus::NeedsHuman)
+        .filter_map(|(_, r)| load_ledger(&project.root, &r.run_id).ok())
+        .map(|l| Escalation {
+            run_id: l.run_id.clone(),
+            artifact: l.artifact.clone(),
+            kind: l.kind.clone(),
+            scope: l.scope.clone(),
+            stop: l.stop,
+            stop_text: l.stop.map_or_else(String::new, |s| s.text().to_string()),
+            digest: l
+                .attempts
+                .last()
+                .map(|a| a.digest.clone())
+                .unwrap_or_default(),
+            notes: l.notes.clone(),
+            pending_file: pending_path(&l.run_id),
+            fixing: false,
+            can_override: l.attempts.last().is_some_and(critique_only),
+            report: report_path(&l),
+            attempts: l.attempts,
+        })
+        .collect()
+}
+
+/// One lens's result on the last critique.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+#[cfg_attr(feature = "ts", derive(ts_rs::TS))]
+pub struct LensResult {
+    pub lens: String,
+    /// Verified findings.
+    pub verified: u32,
+    pub blocking: u32,
+    /// Findings whose evidence did not check out.
+    pub dropped: u32,
+}
+
+/// The review panel of an artifact view (spec/09 §5.13).
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+#[cfg_attr(feature = "ts", derive(ts_rs::TS))]
+pub struct ReviewPanel {
+    pub run_id: String,
+    pub artifact: String,
+    pub status: ReviewStatus,
+    pub attempt: u32,
+    pub max_attempts: u32,
+    pub stop: Option<StopReason>,
+    /// The state the run ended in, for the state chain.
+    pub ended_in: ReviewState,
+    pub lenses: Vec<LensResult>,
+    /// Findings of the last critique: verified (blocking first), then dropped.
+    pub findings: Vec<FindingRecord>,
+    /// One line per attempt (spec/15 §3.2).
+    pub ledger: Vec<String>,
+    /// The deterministic checks failed on the last attempt.
+    pub deterministic_failure: bool,
+}
+
+/// The review panel for `artifact`, from its last run's ledger.
+pub fn panel(project: &crate::project::Project, artifact: &str) -> Option<ReviewPanel> {
+    let rec = project.state.review.get(artifact)?;
+    let ledger = load_ledger(&project.root, &rec.run_id).ok()?;
+    let last = ledger.attempts.last();
+    let critiqued = ledger.attempts.iter().rev().find(|a| !a.lenses.is_empty());
+    let mut findings: Vec<FindingRecord> =
+        critiqued.map(|a| a.findings.clone()).unwrap_or_default();
+    findings.sort_by_key(|f| (!f.verified(), f.severity));
+    let lenses = critiqued
+        .map(|a| {
+            a.lenses
+                .iter()
+                .map(|l| {
+                    let of = a.findings.iter().filter(|f| &f.lens == l);
+                    let count = |p: &dyn Fn(&FindingRecord) -> bool| {
+                        u32::try_from(of.clone().filter(|f| p(f)).count()).unwrap_or(0)
+                    };
+                    LensResult {
+                        lens: l.clone(),
+                        verified: count(&|f| f.verified()),
+                        blocking: count(&|f| f.verified() && f.severity == Severity::Blocking),
+                        dropped: count(&|f| !f.verified()),
+                    }
+                })
+                .collect()
+        })
+        .unwrap_or_default();
+    let deterministic_failure = last.is_some_and(|a| !a.passed && a.findings.is_empty());
+    let ended_in = match (ledger.status, last) {
+        (ReviewStatus::Accepted | ReviewStatus::Overridden, _) => ReviewState::Accept,
+        (_, Some(a)) if !a.lenses.is_empty() => ReviewState::Critique,
+        (_, Some(a))
+            if a.digest
+                .iter()
+                .any(|d| d.starts_with("g7.") || d.contains(" verify")) =>
+        {
+            ReviewState::Verify
+        }
+        _ => ReviewState::Precheck,
+    };
+    Some(ReviewPanel {
+        run_id: ledger.run_id.clone(),
+        artifact: ledger.artifact.clone(),
+        status: rec.status,
+        attempt: u32::try_from(ledger.attempts.len()).unwrap_or(0),
+        max_attempts: ledger.max_attempts,
+        stop: ledger.stop,
+        ended_in,
+        lenses,
+        findings,
+        ledger: ledger_text(&ledger.attempts)
+            .lines()
+            .filter(|l| *l != "(none)")
+            .map(str::to_string)
+            .collect(),
+        deterministic_failure,
+    })
+}
+
+// ── the loop (spec/15 §3) ─────────────────────────────────────────────────
+
+/// Progress of a running loop, for the model activity panel.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+#[cfg_attr(feature = "ts", derive(ts_rs::TS))]
+pub struct Progress {
+    pub run_id: String,
+    pub artifact: String,
+    pub state: ReviewState,
+    pub attempt: u32,
+    pub max_attempts: u32,
+    /// Failing checks of the last finished attempt.
+    pub failing: u32,
+    /// The lens of the running critique call (spec/09 §5.13 title).
+    pub lens: Option<String>,
+}
+
+pub type Check<'a> = Box<dyn Fn(&serde_json::Value) -> Vec<SemanticIssue> + Send + Sync + 'a>;
+
+/// Everything one loop needs. The checks are closures over the project state
+/// the artifact will be applied to.
+pub struct Spec<'a> {
+    pub project: &'a crate::project::Project,
+    pub run_id: String,
+    /// Schema name (`question_batch`); also the repairer's `@artifact` schema.
+    pub kind: &'static str,
+    /// Human name for the repairer task (`question batch`).
+    pub kind_text: &'static str,
+    /// Review record key (the file the artifact becomes).
+    pub artifact: String,
+    pub author_role: String,
+    pub scope: String,
+    pub project_name: String,
+    pub max_attempts: u32,
+    /// The author call, already assembled.
+    pub author: ChatRequest,
+    /// The repairer prompt and its budget; inputs are the author's priority-1 slots.
+    pub repairer: Prompt,
+    pub repair_temperature: f32,
+    /// The author's prompt budget (for the activity panel).
+    pub budget: u32,
+    pub repair_budget: u32,
+    pub inputs: String,
+    /// Precheck: the semantic validator.
+    pub precheck: Check<'a>,
+    /// Verify: a deterministic check of the applied artifact (empty = pass).
+    pub verify: Check<'a>,
+    /// Critique after Precheck and Verify pass (spec/15 §5); `None` = no lenses.
+    pub critique: Option<Critique<'a>>,
+    /// Resume an escalated run: its ledger and current artifact (no Author call).
+    pub resume: Option<(Ledger, serde_json::Value)>,
+    /// The resumed artifact was edited by hand (a new attempt to check).
+    pub resume_by_user: bool,
+    /// Repair a resumed artifact for these problems first (a finding the user
+    /// chose to repair, spec/09 §5.8 `F`).
+    pub repair_first: Vec<SemanticIssue>,
+}
+
+/// How an artifact reads as documents (`review:artifact`, spec/08).
+pub type Render<'a> = Box<dyn Fn(&serde_json::Value) -> Vec<RenderedDoc> + Send + Sync + 'a>;
+
+/// The reviewer calls for one artifact kind (spec/15 §5).
+pub struct Critique<'a> {
+    pub reviewer: Prompt,
+    pub lenses: Vec<String>,
+    pub temperature: f32,
+    pub budget: u32,
+    /// `vision documents`, for the reviewer's task line.
+    pub artifact_kind: String,
+    /// Evidence kinds valid for this artifact (spec/15 §5.1 "Valid for").
+    pub evidence_kinds: &'static [&'static str],
+    /// The artifact as documents of sections (`review:artifact`, spec/08).
+    pub render: Render<'a>,
+    /// IDs that exist and are active, for evidence checks.
+    pub active_ids: std::collections::BTreeSet<String>,
+    /// What `missing_id` may name; `None` = every ID in the inputs. A layer's
+    /// documents and diagrams owe citations only to that layer's own
+    /// requirements and assumptions (G13a), not to earlier layers'.
+    pub in_scope: Option<std::collections::BTreeSet<String>>,
+}
+
+/// One document of an artifact as the reviewer reads it.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct RenderedDoc {
+    pub name: String,
+    /// Text before the first section (a title), never shuffled.
+    pub head: String,
+    pub sections: Vec<String>,
+}
+
+impl RenderedDoc {
+    pub fn text(&self) -> String {
+        std::iter::once(self.head.as_str())
+            .chain(self.sections.iter().map(String::as_str))
+            .filter(|s| !s.is_empty())
+            .collect::<Vec<_>>()
+            .join("\n\n")
+    }
+}
+
+/// `review:artifact` for one lens call: documents and their sections in a
+/// seeded order (spec/15 §5.4).
+pub fn shuffled_text(docs: &[RenderedDoc], seed: u64) -> String {
+    let mut docs = docs.to_vec();
+    shuffle(&mut docs, seed);
+    for (i, d) in docs.iter_mut().enumerate() {
+        shuffle(
+            &mut d.sections,
+            seed.rotate_left(u32::try_from(i).unwrap_or(0) + 1),
+        );
+    }
+    docs.iter()
+        .map(RenderedDoc::text)
+        .collect::<Vec<_>>()
+        .join("\n\n")
+}
+
+/// What a finding's evidence is checked against: the artifact as rendered,
+/// the inputs it must honour and the IDs it cites.
+pub fn evidence_context(
+    docs: &[RenderedDoc],
+    inputs: &str,
+    active_ids: &std::collections::BTreeSet<String>,
+) -> EvidenceContext {
+    let ids = |text: &str| -> std::collections::BTreeSet<String> {
+        crate::formats::trace::id_references(text)
+            .into_iter()
+            .map(|(id, _)| id)
+            .collect()
+    };
+    let texts: Vec<(String, String)> = docs.iter().map(|d| (d.name.clone(), d.text())).collect();
+    EvidenceContext {
+        cited: texts.iter().flat_map(|(_, t)| ids(t)).collect(),
+        docs: texts,
+        active_ids: active_ids.clone(),
+        in_scope: ids(inputs),
+        inputs: inputs.to_string(),
+        failing_checks: Vec::new(),
+    }
+}
+
+/// Evidence kinds valid per artifact (spec/15 §5.1 "Valid for"); `check` is
+/// valid for any artifact.
+pub const DOCUMENT_EVIDENCE: &[&str] = &["excerpt", "contradiction", "missing_id", "check"];
+pub const DIAGRAM_EVIDENCE: &[&str] = &["contradiction", "missing_id", "check"];
+pub const ANALYSIS_EVIDENCE: &[&str] = &["contradiction", "check"];
+
+/// What each lens asks (spec/15 §5.2), for `{{lens_instructions}}`.
+pub fn lens_instructions(lens: &str) -> &'static str {
+    match lens {
+        "faithfulness" => {
+            "Does the artifact say anything the inputs do not support, or omit something they require?"
+        }
+        "contradiction" => "Do two statements, or a statement and an input, conflict?",
+        "gaps" => "What would an implementer need that is not stated?",
+        "ambiguity" => "Which statements have no measurable meaning?",
+        "testability" => "Which statements or ACs could no test check?",
+        "edge_cases" => "Which inputs, states or failures are not handled?",
+        "spec_conformance" => "Does the code do what the contract and AC say?",
+        "interface_consistency" => "Do contract signatures, ER fields and sequence messages agree?",
+        _ => "",
+    }
+}
+
+/// The lens is the one that was asked for (spec/05 README `review_findings`).
+struct LensCheck(String);
+
+impl qboot_model::SemanticValidator<serde_json::Value> for LensCheck {
+    fn validate(&self, value: &serde_json::Value) -> Vec<qboot_model::Issue> {
+        crate::validators::review_findings(value, &self.0)
+            .into_iter()
+            .map(|i| qboot_model::Issue::new(i.path, i.message))
+            .collect()
+    }
+}
+
+/// The section-shuffle seed of one lens call: stable per run (spec/15 §5.4).
+pub fn lens_seed(run_id: &str, lens: &str) -> u64 {
+    let h = sha256_hex(format!("{run_id}/{lens}").as_bytes());
+    u64::from_str_radix(&h[..16], 16).unwrap_or(0)
+}
+
+/// Shuffle `items` with a seeded generator (xorshift; order matters, not quality).
+pub fn shuffle<T>(items: &mut [T], seed: u64) {
+    let mut x = seed | 1;
+    for i in (1..items.len()).rev() {
+        x ^= x << 13;
+        x ^= x >> 7;
+        x ^= x << 17;
+        let j = usize::try_from(x % (i as u64 + 1)).unwrap_or(0);
+        items.swap(i, j);
+    }
+}
+
+fn evidence_text(e: &serde_json::Value) -> (String, String, Option<String>) {
+    let s = |k: &str| e.get(k).and_then(|v| v.as_str()).unwrap_or("").to_string();
+    let kind = s("kind");
+    match kind.as_str() {
+        "excerpt" => {
+            let x = s("excerpt");
+            (kind, format!("\"{x}\""), Some(x))
+        }
+        "contradiction" => {
+            let x = s("excerpt");
+            let against = s("against");
+            let shown = if crate::formats::trace::is_id(&against) {
+                against
+            } else {
+                format!("\"{against}\"")
+            };
+            (kind, format!("\"{x}\" vs {shown}"), Some(x))
+        }
+        "missing_id" => (kind, format!("{} is not cited", s("id")), None),
+        "counterexample" => (kind, format!("test {}", s("test_name")), None),
+        "check" => (kind, format!("check {}", s("check")), None),
+        _ => (kind, e.to_string(), None),
+    }
+}
+
+/// One lens call: blind (inputs and the artifact only, spec/15 §3.2), then
+/// every finding's evidence verified.
+async fn critique_lens(
+    client: &Client,
+    spec: &Spec<'_>,
+    c: &Critique<'_>,
+    lens: &str,
+    (docs, evidence): (&[RenderedDoc], &EvidenceContext),
+    events: &EventSink,
+    cancel: CancellationToken,
+) -> Result<Vec<FindingRecord>, CoreError> {
+    let slots = ReviewSlots {
+        inputs: spec.inputs.clone(),
+        artifact: shuffled_text(docs, lens_seed(&spec.run_id, lens)),
+        digest: "(none)".into(),
+        ledger: "(none)".into(),
+    };
+    let params = Params {
+        values: vec![
+            ("lens", lens.to_string()),
+            ("lens_instructions", lens_instructions(lens).to_string()),
+            ("artifact_kind", c.artifact_kind.clone()),
+            ("project_name", spec.project_name.clone()),
+            ("layer", spec.scope.clone()),
+        ],
+    };
+    let asm = crate::context::assemble(spec.project, &c.reviewer, &params, Some(&slots), c.budget)?;
+    let req = ChatRequest {
+        role: c.reviewer.role.clone(),
+        system: asm.system,
+        user: asm.user,
+        schema: Some("review_findings".into()),
+        temperature: c.temperature,
+        max_tokens: c.reviewer.max_tokens,
+    };
+    let r = client
+        .chat_json::<serde_json::Value>(req, &LensCheck(lens.to_string()), events, cancel)
+        .await
+        .map_err(|e| CoreError::Model(e.to_string(), e.code()))?;
+    let findings = r
+        .value
+        .get("findings")
+        .and_then(|f| f.as_array())
+        .cloned()
+        .unwrap_or_default();
+    Ok(findings
+        .iter()
+        .map(|f| {
+            let s = |k: &str| {
+                f.get(k)
+                    .and_then(|v| v.as_str())
+                    .map(str::trim)
+                    .filter(|v| !v.is_empty())
+                    .map(str::to_string)
+            };
+            let e = f.get("evidence").cloned().unwrap_or_default();
+            let (evidence_kind, shown, excerpt) = evidence_text(&e);
+            let verdict = if c.evidence_kinds.contains(&evidence_kind.as_str()) {
+                crate::evidence::verify(&e, evidence)
+            } else {
+                Verdict::Dropped(format!(
+                    "{evidence_kind} evidence does not apply to {} (spec/15 §5.1)",
+                    c.artifact_kind
+                ))
+            };
+            FindingRecord {
+                lens: lens.to_string(),
+                call_id: r.call_id.0.clone(),
+                severity: match s("severity").as_deref() {
+                    Some("blocking") => Severity::Blocking,
+                    Some("major") => Severity::Major,
+                    _ => Severity::Minor,
+                },
+                claim: s("claim").unwrap_or_default(),
+                evidence_kind,
+                evidence: shown,
+                excerpt,
+                verdict,
+                // Small models sometimes copy the field names in as values.
+                fix: s("fix")
+                    .filter(|f| !matches!(f.to_lowercase().as_str(), "fix" | "question_for_user")),
+                question: s("question_for_user"),
+            }
+        })
+        .collect())
+}
+
+pub enum End {
+    Accepted {
+        value: serde_json::Value,
+        ledger: Ledger,
+    },
+    Escalated {
+        value: Option<serde_json::Value>,
+        ledger: Ledger,
+    },
+}
+
+/// What changed between two artifacts, one line (never their text).
+pub fn change_summary(before: Option<&serde_json::Value>, after: &serde_json::Value) -> String {
+    let Some(before) = before else {
+        return "first draft".into();
+    };
+    let Some(obj) = after.as_object() else {
+        return "replaced the artifact".into();
+    };
+    let mut parts = Vec::new();
+    for (k, v) in obj {
+        let old = before.get(k);
+        if old == Some(v) {
+            continue;
+        }
+        match (old.and_then(|o| o.as_array()), v.as_array()) {
+            (Some(o), Some(n)) => {
+                let changed = o.iter().zip(n).filter(|(a, b)| a != b).count();
+                let mut bits = Vec::new();
+                if changed > 0 {
+                    bits.push(format!("{changed} changed"));
+                }
+                if n.len() > o.len() {
+                    bits.push(format!("{} added", n.len() - o.len()));
+                }
+                if o.len() > n.len() {
+                    bits.push(format!("{} removed", o.len() - n.len()));
+                }
+                parts.push(format!("{k}: {}", bits.join(", ")));
+            }
+            _ => parts.push(format!("{k} changed")),
+        }
+    }
+    if parts.is_empty() {
+        "no change".into()
+    } else {
+        parts.join("; ")
+    }
+}
+
+/// Who made the artifact about to be checked.
+struct Made {
+    role: String,
+    call_id: String,
+    /// The artifact it replaced (none for the Author's first draft).
+    before: Option<serde_json::Value>,
+}
+
+fn record_attempt(
+    n: u32,
+    made: &Made,
+    value: &serde_json::Value,
+    step: &str,
+    artifact: &str,
+    issues: &[SemanticIssue],
+) -> AttemptRecord {
+    let digest = digest_from(step, artifact, issues);
+    AttemptRecord {
+        n,
+        role: made.role.clone(),
+        call_id: made.call_id.clone(),
+        artifact_hash: artifact_hash(value),
+        summary: if made.role == "user" {
+            "edited by hand".into()
+        } else {
+            change_summary(made.before.as_ref(), value)
+        },
+        failing_checks: u32::try_from(issues.len()).unwrap_or(u32::MAX),
+        signature: (!issues.is_empty()).then(|| digest.signature()),
+        passed: issues.is_empty(),
+        digest: issues
+            .iter()
+            .map(|i| {
+                format!(
+                    "{} {}: {}",
+                    i.code,
+                    if i.path.is_empty() { "/" } else { &i.path },
+                    i.message
+                )
+            })
+            .collect(),
+        lenses: Vec::new(),
+        findings: Vec::new(),
+    }
+}
+
+/// Run the loop: Author (or resume) → Precheck → Verify → Repair …, until the
+/// artifact passes or a stop rule escalates. Model errors on the Author call
+/// are returned (there is nothing to review yet); later ones escalate.
+pub async fn run(
+    client: &Client,
+    spec: Spec<'_>,
+    events: &EventSink,
+    cancel: CancellationToken,
+    progress: &(dyn Fn(Progress) + Send + Sync),
+) -> Result<End, CoreError> {
+    let report_lens = |state: ReviewState, attempt: u32, failing: u32, lens: Option<&str>| {
+        progress(Progress {
+            run_id: spec.run_id.clone(),
+            artifact: spec.artifact.clone(),
+            state,
+            attempt,
+            max_attempts: spec.max_attempts,
+            failing,
+            lens: lens.map(str::to_string),
+        });
+    };
+    let report =
+        |state: ReviewState, attempt: u32, failing: u32| report_lens(state, attempt, failing, None);
+    let mut made_by: Option<Made>;
+    let (mut ledger, mut current) = match spec.resume.clone() {
+        Some((mut ledger, value)) => {
+            ledger.status = ReviewStatus::NeedsHuman;
+            ledger.stop = None;
+            ledger.finished_at = None;
+            // A fix by hand is a new attempt; a retry with a note repairs the
+            // artifact as it is.
+            made_by = spec.resume_by_user.then(|| Made {
+                role: "user".into(),
+                call_id: String::new(),
+                before: None,
+            });
+            (ledger, value)
+        }
+        None => {
+            report(ReviewState::Author, 1, 0);
+            let r = client
+                .chat_json::<serde_json::Value>(
+                    spec.author.clone(),
+                    &NoValidation,
+                    events,
+                    cancel.clone(),
+                )
+                .await
+                .map_err(|e| CoreError::Model(e.to_string(), e.code()))?;
+            made_by = Some(Made {
+                role: spec.author_role.clone(),
+                call_id: r.call_id.0.clone(),
+                before: None,
+            });
+            let ledger = Ledger {
+                run_id: spec.run_id.clone(),
+                artifact: spec.artifact.clone(),
+                kind: spec.kind.into(),
+                author_role: spec.author_role.clone(),
+                scope: spec.scope.clone(),
+                started_at: crate::engine::now_rfc3339(),
+                max_attempts: spec.max_attempts,
+                attempts: Vec::new(),
+                status: ReviewStatus::NeedsHuman,
+                stop: None,
+                notes: Vec::new(),
+                finished_at: None,
+            };
+            (ledger, r.value)
+        }
+    };
+    loop {
+        let n = u32::try_from(ledger.attempts.len()).unwrap_or(u32::MAX);
+        // Precheck, then Verify (never while Precheck fails).
+        let check = |value: &serde_json::Value| {
+            let issues = (spec.precheck)(value);
+            if issues.is_empty() {
+                ("verify", (spec.verify)(value))
+            } else {
+                ("precheck", issues)
+            }
+        };
+        let issues = match made_by.take() {
+            Some(made) => {
+                report(ReviewState::Precheck, n + 1, 0);
+                let (step, mut issues) = check(&current);
+                let mut rec = record_attempt(n + 1, &made, &current, step, &spec.artifact, &issues);
+                // Critique only when every deterministic check passes (spec/15 §1).
+                if issues.is_empty()
+                    && let Some(c) = &spec.critique
+                {
+                    report(ReviewState::Critique, n + 1, 0);
+                    let docs = (c.render)(&current);
+                    let mut ctx = evidence_context(&docs, &spec.inputs, &c.active_ids);
+                    if let Some(scope) = &c.in_scope {
+                        ctx.in_scope = scope.clone();
+                    }
+                    let mut found = Vec::new();
+                    for lens in &c.lenses {
+                        report_lens(ReviewState::Critique, n + 1, 0, Some(lens));
+                        match critique_lens(
+                            client,
+                            &spec,
+                            c,
+                            lens,
+                            (&docs, &ctx),
+                            events,
+                            cancel.clone(),
+                        )
+                        .await
+                        {
+                            Ok(f) => found.extend(f),
+                            Err(CoreError::Model(_, "model.cancelled")) => {
+                                return Err(CoreError::Model(
+                                    "the call was cancelled".into(),
+                                    "model.cancelled",
+                                ));
+                            }
+                            Err(CoreError::Model(message, code)) => {
+                                report(ReviewState::Escalate, n + 1, 0);
+                                rec.lenses = c.lenses.clone();
+                                rec.findings = found;
+                                ledger.attempts.push(rec);
+                                ledger.stop = Some(StopReason::ModelFailure);
+                                ledger.notes.push(format!(
+                                    "model error ({lens} review): {message} ({code})"
+                                ));
+                                ledger.finished_at = Some(crate::engine::now_rfc3339());
+                                return Ok(End::Escalated {
+                                    value: Some(current),
+                                    ledger,
+                                });
+                            }
+                            Err(e @ CoreError::OverBudget { .. }) => {
+                                report(ReviewState::Escalate, n + 1, 0);
+                                rec.lenses = c.lenses.clone();
+                                rec.findings = found;
+                                ledger.attempts.push(rec);
+                                ledger.stop = Some(StopReason::TooLarge);
+                                ledger.notes.push(format!("{lens} review not sent: {e}"));
+                                ledger.finished_at = Some(crate::engine::now_rfc3339());
+                                return Ok(End::Escalated {
+                                    value: Some(current),
+                                    ledger,
+                                });
+                            }
+                            Err(e) => return Err(e),
+                        }
+                    }
+                    issues = found
+                        .iter()
+                        .filter(|f| f.blocks())
+                        .map(FindingRecord::issue)
+                        .collect();
+                    rec = AttemptRecord {
+                        lenses: c.lenses.clone(),
+                        findings: found,
+                        ..record_attempt(
+                            n + 1,
+                            &made,
+                            &current,
+                            "critique",
+                            &spec.artifact,
+                            &issues,
+                        )
+                    };
+                }
+                ledger.attempts.push(rec);
+                if issues.is_empty() {
+                    report(ReviewState::Accept, n + 1, 0);
+                    ledger.status = ReviewStatus::Accepted;
+                    ledger.finished_at = Some(crate::engine::now_rfc3339());
+                    return Ok(End::Accepted {
+                        value: current,
+                        ledger,
+                    });
+                }
+                if let Some(stop) = stop_rule(&ledger.attempts, ledger.max_attempts) {
+                    report(
+                        ReviewState::Escalate,
+                        n + 1,
+                        u32::try_from(issues.len()).unwrap_or(u32::MAX),
+                    );
+                    ledger.stop = Some(stop);
+                    ledger.finished_at = Some(crate::engine::now_rfc3339());
+                    return Ok(End::Escalated {
+                        value: Some(current),
+                        ledger,
+                    });
+                }
+                issues
+            }
+            // Resumed without a new artifact: repair what the user chose, or
+            // what failed last (deterministic checks, else blocking findings).
+            None if !spec.repair_first.is_empty() => spec.repair_first.clone(),
+            None => {
+                let issues = check(&current).1;
+                if issues.is_empty() {
+                    ledger
+                        .attempts
+                        .last()
+                        .map(|a| {
+                            a.findings
+                                .iter()
+                                .filter(|f| f.blocks())
+                                .map(FindingRecord::issue)
+                                .collect()
+                        })
+                        .unwrap_or_default()
+                } else {
+                    issues
+                }
+            }
+        };
+        let n = u32::try_from(ledger.attempts.len()).unwrap_or(u32::MAX);
+        let failing = u32::try_from(issues.len()).unwrap_or(u32::MAX);
+        // Repair: a fresh call with the digest and ledger, never earlier messages.
+        report(ReviewState::Repair, n + 1, failing);
+        let mut ledger_lines = ledger_text(&ledger.attempts);
+        for note in &ledger.notes {
+            ledger_lines.push_str(&format!("\nNote from the user: {note}"));
+        }
+        let slots = ReviewSlots {
+            inputs: spec.inputs.clone(),
+            artifact: serde_json::to_string_pretty(&current).unwrap_or_default(),
+            digest: digest_text(&issues),
+            ledger: ledger_lines,
+        };
+        let params = Params {
+            values: vec![
+                ("artifact_kind", spec.kind_text.to_string()),
+                ("project_name", spec.project_name.clone()),
+                ("attempt", (n + 1).to_string()),
+                ("max_attempts", ledger.max_attempts.to_string()),
+                ("layer", spec.scope.clone()),
+            ],
+        };
+        let asm = match crate::context::assemble(
+            spec.project,
+            &spec.repairer,
+            &params,
+            Some(&slots),
+            spec.repair_budget,
+        ) {
+            Ok(asm) => asm,
+            // Nothing is lost: the artifact waits for the human (spec/15 §3.4).
+            Err(e @ CoreError::OverBudget { .. }) => {
+                report(ReviewState::Escalate, n, failing);
+                ledger.stop = Some(StopReason::TooLarge);
+                ledger.notes.push(format!("repair not sent: {e}"));
+                ledger.finished_at = Some(crate::engine::now_rfc3339());
+                return Ok(End::Escalated {
+                    value: Some(current),
+                    ledger,
+                });
+            }
+            Err(e) => return Err(e),
+        };
+        let req = ChatRequest {
+            role: spec.repairer.role.clone(),
+            system: asm.system,
+            user: asm.user,
+            schema: Some(spec.kind.to_string()),
+            temperature: spec.repair_temperature,
+            max_tokens: spec.repairer.max_tokens,
+        };
+        match client
+            .chat_json::<serde_json::Value>(req, &NoValidation, events, cancel.clone())
+            .await
+        {
+            Ok(r) => {
+                made_by = Some(Made {
+                    role: spec.repairer.role.clone(),
+                    call_id: r.call_id.0.clone(),
+                    before: Some(current),
+                });
+                current = r.value;
+            }
+            Err(qboot_model::ModelError::Cancelled) => {
+                return Err(CoreError::Model(
+                    "the call was cancelled".into(),
+                    "model.cancelled",
+                ));
+            }
+            Err(e) => {
+                report(ReviewState::Escalate, n, failing);
+                ledger.stop = Some(StopReason::ModelFailure);
+                ledger
+                    .notes
+                    .push(format!("model error: {e} ({})", e.code()));
+                ledger.finished_at = Some(crate::engine::now_rfc3339());
+                return Ok(End::Escalated {
+                    value: Some(current),
+                    ledger,
+                });
+            }
+        }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn attempt(n: u32, hash: &str, sig: Option<&str>, failing: u32) -> AttemptRecord {
+        AttemptRecord {
+            n,
+            role: if n == 1 {
+                "interviewer".into()
+            } else {
+                "repairer".into()
+            },
+            call_id: format!("c{n}"),
+            artifact_hash: hash.into(),
+            summary: String::new(),
+            failing_checks: failing,
+            signature: sig.map(str::to_string),
+            passed: failing == 0,
+            digest: Vec::new(),
+            lenses: Vec::new(),
+            findings: Vec::new(),
+        }
+    }
+
+    #[test]
+    fn stop_rules() {
+        // Fine so far.
+        assert_eq!(stop_rule(&[attempt(1, "a", Some("s1"), 3)], 4), None);
+        assert_eq!(
+            stop_rule(
+                &[
+                    attempt(1, "a", Some("s1"), 3),
+                    attempt(2, "b", Some("s2"), 2)
+                ],
+                4
+            ),
+            None
+        );
+        // Same signature twice in a row.
+        assert_eq!(
+            stop_rule(
+                &[
+                    attempt(1, "a", Some("s1"), 3),
+                    attempt(2, "b", Some("s1"), 3)
+                ],
+                4
+            ),
+            Some(StopReason::SameSignature)
+        );
+        // Identical artifact to an earlier attempt.
+        assert_eq!(
+            stop_rule(
+                &[
+                    attempt(1, "a", Some("s1"), 3),
+                    attempt(2, "b", Some("s2"), 2),
+                    attempt(3, "a", Some("s3"), 1)
+                ],
+                4
+            ),
+            Some(StopReason::Cycle)
+        );
+        // Failing checks not down over two attempts.
+        assert_eq!(
+            stop_rule(
+                &[
+                    attempt(1, "a", Some("s1"), 2),
+                    attempt(2, "b", Some("s2"), 1),
+                    attempt(3, "c", Some("s3"), 2)
+                ],
+                4
+            ),
+            Some(StopReason::NoProgress)
+        );
+        // Attempt cap.
+        assert_eq!(
+            stop_rule(
+                &[
+                    attempt(1, "a", Some("s1"), 5),
+                    attempt(2, "b", Some("s2"), 4),
+                    attempt(3, "c", Some("s3"), 3),
+                    attempt(4, "d", Some("s4"), 2)
+                ],
+                4
+            ),
+            Some(StopReason::MaxAttempts)
+        );
+        // A passing attempt never stops.
+        assert_eq!(stop_rule(&[attempt(1, "a", None, 0)], 1), None);
+    }
+
+    #[test]
+    fn ledger_lines_never_include_artifact_text() {
+        let mut a = attempt(1, "a", Some("sha256:0123456789abcdef"), 2);
+        a.summary = "first draft".into();
+        a.digest = vec!["secret artifact content".into()];
+        let text = ledger_text(&[a]);
+        assert_eq!(
+            text,
+            "1. interviewer (failed): first draft · 2 failing · sig 01234567"
+        );
+    }
+}

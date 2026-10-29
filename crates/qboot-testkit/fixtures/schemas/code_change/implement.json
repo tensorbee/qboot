@@ -1,0 +1,6 @@
+{
+  "files": [
+    { "path": "crates/docs/src/service.rs", "content": "pub struct DocService;\n" }
+  ],
+  "summary": "Implemented submit as a state transition with WrongState on repeat submits."
+}

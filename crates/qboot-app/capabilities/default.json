@@ -1,0 +1,13 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "default",
+  "description": "qboot windows: events, window chrome and dragging only. Files, network and the model are reached through qboot's own commands.",
+  "windows": ["main", "project-*"],
+  "permissions": [
+    "core:event:default",
+    "core:window:default",
+    "core:window:allow-start-dragging",
+    "core:window:allow-close",
+    "core:window:allow-destroy"
+  ]
+}

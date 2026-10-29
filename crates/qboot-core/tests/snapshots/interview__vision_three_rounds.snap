@@ -1,0 +1,363 @@
+---
+source: crates/qboot-core/tests/interview.rs
+assertion_line: 352
+expression: golden
+---
+=== docs/requirements.toml
+[[requirement]]
+id = "R-VIS-001"
+layer = "vision"
+text = "Only coordinators invite pilot users."
+sources = ["Q-VIS-001"]
+status = "active"
+superseded_by = ""
+created = "<time>"
+
+[[requirement]]
+id = "R-VIS-002"
+layer = "vision"
+text = "The coordinator sees each user's onboarding state."
+sources = ["Q-VIS-002"]
+status = "active"
+superseded_by = ""
+created = "<time>"
+
+[[requirement]]
+id = "R-VIS-003"
+layer = "vision"
+text = "Invitations are sent by email through the company mail relay."
+sources = ["Q-VIS-005"]
+status = "active"
+superseded_by = ""
+created = "<time>"
+
+[[requirement]]
+id = "R-VIS-004"
+layer = "vision"
+text = "The tool works offline and syncs when connected."
+sources = ["Q-VIS-006"]
+status = "active"
+superseded_by = ""
+created = "<time>"
+
+[[requirement]]
+id = "R-VIS-005"
+layer = "vision"
+text = "Reminders go out when a user stalls for three days."
+sources = ["Q-VIS-007"]
+status = "active"
+superseded_by = ""
+created = "<time>"
+
+=== docs/assumptions.toml
+[[assumption]]
+id = "A-INTAKE-I6"
+layer = "vision"
+text = "It runs on: local."
+source = "intake:I6"
+kind = "intake-default"
+status = "active"
+
+[[assumption]]
+id = "A-INTAKE-I7"
+layer = "vision"
+text = "Data stores: none decided."
+source = "intake:I7"
+kind = "intake-default"
+status = "active"
+
+[[assumption]]
+id = "A-INTAKE-I8"
+layer = "vision"
+text = "Sensitive data: none."
+source = "intake:I8"
+kind = "intake-default"
+status = "active"
+
+[[assumption]]
+id = "A-INTAKE-I9"
+layer = "vision"
+text = "It talks to no external systems."
+source = "intake:I9"
+kind = "intake-default"
+status = "active"
+
+[[assumption]]
+id = "A-INTAKE-I10"
+layer = "vision"
+text = "There are no hard constraints."
+source = "intake:I10"
+kind = "intake-default"
+status = "active"
+
+[[assumption]]
+id = "A-INTAKE-I11"
+layer = "vision"
+text = "Checks use the rust template commands: build `cargo build --all-targets`, test `cargo test --all`, lint `cargo clippy --all-targets -- -D warnings`, fmt `cargo fmt --all --check`."
+source = "intake:I11"
+kind = "intake-default"
+status = "active"
+
+[[assumption]]
+id = "A-INTAKE-I12"
+layer = "vision"
+text = "The model is qwen at http://127.0.0.1:11434/v1."
+source = "intake:I12"
+kind = "intake-default"
+status = "active"
+
+[[assumption]]
+id = "A-INTAKE-I13"
+layer = "vision"
+text = "The server serves 32768 tokens of context."
+source = "intake:I13"
+kind = "intake-default"
+status = "active"
+
+[[assumption]]
+id = "A-INTAKE-I14"
+layer = "vision"
+text = "Tasks change at most 300 lines."
+source = "intake:I14"
+kind = "intake-default"
+status = "active"
+
+[[assumption]]
+id = "A-INTAKE-I15"
+layer = "vision"
+text = "A sprint has 8 tasks."
+source = "intake:I15"
+kind = "intake-default"
+status = "active"
+
+[[assumption]]
+id = "A-INTAKE-I16"
+layer = "vision"
+text = "Interview rounds ask 6 questions."
+source = "intake:I16"
+kind = "intake-default"
+status = "active"
+
+[[assumption]]
+id = "A-VIS-001"
+layer = "vision"
+text = "Onboarding content is authored elsewhere."
+source = "Q-VIS-003"
+kind = "default"
+status = "active"
+
+[[assumption]]
+id = "A-VIS-002"
+layer = "vision"
+text = "No success threshold is set yet."
+source = "Q-VIS-004"
+kind = "skipped"
+status = "active"
+
+[[assumption]]
+id = "A-VIS-003"
+layer = "vision"
+text = "The pilot has no fixed deadline."
+source = "Q-VIS-008"
+kind = "default"
+status = "active"
+
+=== docs/questions.toml
+[[question]]
+id = "Q-VIS-001"
+layer = "vision"
+round = 1
+category = "actors"
+priority = 1
+text = "Who invites the pilot users?"
+why = "It decides how we handle actors."
+proposed_default = "The usual choice for actors."
+options = []
+blocks = []
+mandatory = false
+origin = "interview"
+status = "answered"
+answer_ref = "docs/interview/vision/round-01.md#Q-VIS-001"
+
+[[question]]
+id = "Q-VIS-002"
+layer = "vision"
+round = 1
+category = "goals"
+priority = 1
+text = "What must a coordinator see at a glance?"
+why = "It decides how we handle goals."
+proposed_default = "The usual choice for goals."
+options = []
+blocks = []
+mandatory = false
+origin = "interview"
+status = "answered"
+answer_ref = "docs/interview/vision/round-01.md#Q-VIS-002"
+
+[[question]]
+id = "Q-VIS-003"
+layer = "vision"
+round = 1
+category = "non-goals"
+priority = 1
+text = "Should onboarding content be authored here?"
+why = "It decides how we handle non-goals."
+proposed_default = "The usual choice for non-goals."
+options = []
+blocks = []
+mandatory = false
+origin = "interview"
+status = "defaulted"
+answer_ref = "docs/interview/vision/round-01.md#Q-VIS-003"
+
+[[question]]
+id = "Q-VIS-004"
+layer = "vision"
+round = 1
+category = "success measures"
+priority = 1
+text = "What completion rate counts as success?"
+why = "It decides how we handle success measures."
+proposed_default = "The usual choice for success measures."
+options = []
+blocks = []
+mandatory = false
+origin = "interview"
+status = "skipped"
+answer_ref = "docs/interview/vision/round-01.md#Q-VIS-004"
+
+[[question]]
+id = "Q-VIS-005"
+layer = "vision"
+round = 1
+category = "external systems"
+priority = 1
+text = "Which system sends the invitations?"
+why = "It decides how we handle external systems."
+proposed_default = "The usual choice for external systems."
+options = []
+blocks = []
+mandatory = false
+origin = "interview"
+status = "answered"
+answer_ref = "docs/interview/vision/round-01.md#Q-VIS-005"
+
+[[question]]
+id = "Q-VIS-006"
+layer = "vision"
+round = 1
+category = "constraints"
+priority = 1
+text = "Must it run without a network connection?"
+why = "It decides how we handle constraints."
+proposed_default = "The usual choice for constraints."
+options = []
+blocks = []
+mandatory = false
+origin = "interview"
+status = "answered"
+answer_ref = "docs/interview/vision/round-01.md#Q-VIS-006"
+
+[[question]]
+id = "Q-VIS-007"
+layer = "vision"
+round = 2
+category = "top risks"
+priority = 1
+text = "What is the biggest risk to the pilot?"
+why = "It decides how we handle top risks."
+proposed_default = "The usual choice for top risks."
+options = []
+blocks = []
+mandatory = false
+origin = "interview"
+status = "answered"
+answer_ref = "docs/interview/vision/round-02.md#Q-VIS-007"
+
+[[question]]
+id = "Q-VIS-008"
+layer = "vision"
+round = 3
+category = "constraints"
+priority = 1
+text = "Is there a deadline for the pilot?"
+why = "It decides how we handle constraints."
+proposed_default = "The usual choice for constraints."
+options = []
+blocks = []
+mandatory = false
+origin = "interview"
+status = "defaulted"
+answer_ref = "docs/interview/vision/round-03.md#Q-VIS-008"
+
+=== docs/interview/vision/coverage.toml
+layer = "vision"
+round = 3
+stop_rule_met = true
+last_round_new_requirements = 0
+
+[[category]]
+name = "actors"
+status = "confirmed"
+evidence = ["R-VIS-001"]
+asked = ["Q-VIS-001"]
+open_questions = []
+
+[[category]]
+name = "goals"
+status = "confirmed"
+evidence = ["R-VIS-002"]
+asked = ["Q-VIS-002"]
+open_questions = []
+
+[[category]]
+name = "non-goals"
+status = "assumed"
+evidence = ["A-VIS-001"]
+asked = ["Q-VIS-003"]
+open_questions = []
+
+[[category]]
+name = "success measures"
+status = "assumed"
+evidence = ["A-VIS-002"]
+asked = ["Q-VIS-004"]
+open_questions = []
+
+[[category]]
+name = "external systems"
+status = "confirmed"
+evidence = ["R-VIS-003"]
+asked = ["Q-VIS-005"]
+open_questions = []
+
+[[category]]
+name = "constraints"
+status = "confirmed"
+evidence = ["R-VIS-004", "A-VIS-003"]
+asked = ["Q-VIS-006", "Q-VIS-008"]
+open_questions = []
+
+[[category]]
+name = "top risks"
+status = "confirmed"
+evidence = ["R-VIS-005"]
+asked = ["Q-VIS-007"]
+open_questions = []
+
+=== docs/interview/vision/round-03.md
+# Vision · Round 03
+
+<!-- qboot:round layer=vision number=3 created=<time> -->
+
+<!-- qboot:question id=Q-VIS-008 category=constraints priority=1 -->
+**Is there a deadline for the pilot?**
+
+Why: It decides how we handle constraints.
+Proposed default: The usual choice for constraints.
+<!-- /qboot:question -->
+
+<!-- qboot:answer id=Q-VIS-008 -->
+default
+<!-- /qboot:answer -->

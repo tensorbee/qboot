@@ -1,0 +1,332 @@
+---
+source: crates/qboot-diagram/tests/fixtures.rs
+expression: render_scene(&l)
+---
+{
+  "title": "Submitting a document",
+  "width": 71,
+  "height": 16,
+  "items": [
+    {
+      "type": "text",
+      "element": "msg:m1",
+      "at": {
+        "x": 0,
+        "y": 0
+      },
+      "text": " 1. Browser → Approvals API : submit document  [R-ARC-100]",
+      "class": {
+        "class": "text"
+      }
+    },
+    {
+      "type": "text",
+      "element": "msg:m2",
+      "at": {
+        "x": 0,
+        "y": 1
+      },
+      "text": " 2. Approvals API → SSO gateway : check permissions  [R-ARC-101]",
+      "class": {
+        "class": "text"
+      }
+    },
+    {
+      "type": "text",
+      "element": "msg:m3",
+      "at": {
+        "x": 0,
+        "y": 2
+      },
+      "text": " 3. SSO gateway ⇢ Approvals API : granted  [R-ARC-102, ?Q-ARC-002]",
+      "class": {
+        "class": "text"
+      }
+    },
+    {
+      "type": "text",
+      "element": "msg:m4",
+      "at": {
+        "x": 0,
+        "y": 3
+      },
+      "text": " 4. Approvals API → Doc store : save draft  [R-ARC-103]",
+      "class": {
+        "class": "text"
+      }
+    },
+    {
+      "type": "text",
+      "element": "msg:m5",
+      "at": {
+        "x": 0,
+        "y": 4
+      },
+      "text": " 5. Doc store ⇢ Approvals API : document id  [R-ARC-104]",
+      "class": {
+        "class": "text"
+      }
+    },
+    {
+      "type": "text",
+      "element": "msg:m6",
+      "at": {
+        "x": 0,
+        "y": 5
+      },
+      "text": " 6. Approvals API ▷ Notify queue : enqueue reviewer notice  [R-ARC-105]",
+      "class": {
+        "class": "text"
+      }
+    },
+    {
+      "type": "text",
+      "element": "msg:m7",
+      "at": {
+        "x": 0,
+        "y": 6
+      },
+      "text": " 7. Notify queue ▷ Mailer : deliver notice  [R-ARC-106]",
+      "class": {
+        "class": "text"
+      }
+    },
+    {
+      "type": "text",
+      "element": "msg:m8",
+      "at": {
+        "x": 0,
+        "y": 7
+      },
+      "text": " 8. Mailer → Mailer : render template  [R-ARC-107]",
+      "class": {
+        "class": "text"
+      }
+    },
+    {
+      "type": "text",
+      "element": "msg:m9",
+      "at": {
+        "x": 0,
+        "y": 8
+      },
+      "text": " 9. Approvals API ⇢ Browser : 202 accepted  [R-ARC-108, ?Q-ARC-008]",
+      "class": {
+        "class": "text"
+      }
+    },
+    {
+      "type": "text",
+      "element": "msg:m10",
+      "at": {
+        "x": 0,
+        "y": 9
+      },
+      "text": "10. Browser → Approvals API : poll status  [R-ARC-109]",
+      "class": {
+        "class": "text"
+      }
+    },
+    {
+      "type": "text",
+      "element": "msg:m11",
+      "at": {
+        "x": 0,
+        "y": 10
+      },
+      "text": "11. Approvals API → Doc store : read status  [R-ARC-110]",
+      "class": {
+        "class": "text"
+      }
+    },
+    {
+      "type": "text",
+      "element": "msg:m12",
+      "at": {
+        "x": 0,
+        "y": 11
+      },
+      "text": "12. Doc store ⇢ Approvals API : in review  [R-ARC-111]",
+      "class": {
+        "class": "text"
+      }
+    },
+    {
+      "type": "text",
+      "element": "msg:m13",
+      "at": {
+        "x": 0,
+        "y": 12
+      },
+      "text": "13. Approvals API ⇢ Browser : status  [R-ARC-112]",
+      "class": {
+        "class": "text"
+      }
+    },
+    {
+      "type": "text",
+      "element": "msg:m14",
+      "at": {
+        "x": 0,
+        "y": 13
+      },
+      "text": "14. Mailer ▷ Notify queue : ack  [R-ARC-113]",
+      "class": {
+        "class": "text"
+      }
+    },
+    {
+      "type": "text",
+      "element": "msg:m15",
+      "at": {
+        "x": 0,
+        "y": 14
+      },
+      "text": "15. Browser → Browser : show banner  [R-ARC-114, ?Q-ARC-014]",
+      "class": {
+        "class": "text"
+      }
+    },
+    {
+      "type": "text",
+      "element": "msg:m16",
+      "at": {
+        "x": 0,
+        "y": 15
+      },
+      "text": "16. Approvals API ▷ SSO gateway : audit access  [R-ARC-115]",
+      "class": {
+        "class": "text"
+      }
+    }
+  ],
+  "legend": [
+    {
+      "tag": "R-ARC-090",
+      "text": "(not found)",
+      "open": false
+    },
+    {
+      "tag": "R-ARC-091",
+      "text": "(not found)",
+      "open": false
+    },
+    {
+      "tag": "R-ARC-092",
+      "text": "(not found)",
+      "open": false
+    },
+    {
+      "tag": "R-ARC-093",
+      "text": "(not found)",
+      "open": false
+    },
+    {
+      "tag": "R-ARC-094",
+      "text": "(not found)",
+      "open": false
+    },
+    {
+      "tag": "R-ARC-095",
+      "text": "(not found)",
+      "open": false
+    },
+    {
+      "tag": "R-ARC-100",
+      "text": "(not found)",
+      "open": false
+    },
+    {
+      "tag": "R-ARC-101",
+      "text": "(not found)",
+      "open": false
+    },
+    {
+      "tag": "R-ARC-102",
+      "text": "(not found)",
+      "open": false
+    },
+    {
+      "tag": "?Q-ARC-002",
+      "text": "(not found)",
+      "open": true
+    },
+    {
+      "tag": "R-ARC-103",
+      "text": "(not found)",
+      "open": false
+    },
+    {
+      "tag": "R-ARC-104",
+      "text": "(not found)",
+      "open": false
+    },
+    {
+      "tag": "R-ARC-105",
+      "text": "(not found)",
+      "open": false
+    },
+    {
+      "tag": "R-ARC-106",
+      "text": "(not found)",
+      "open": false
+    },
+    {
+      "tag": "R-ARC-107",
+      "text": "(not found)",
+      "open": false
+    },
+    {
+      "tag": "R-ARC-108",
+      "text": "(not found)",
+      "open": false
+    },
+    {
+      "tag": "?Q-ARC-008",
+      "text": "(not found)",
+      "open": true
+    },
+    {
+      "tag": "R-ARC-109",
+      "text": "(not found)",
+      "open": false
+    },
+    {
+      "tag": "R-ARC-110",
+      "text": "(not found)",
+      "open": false
+    },
+    {
+      "tag": "R-ARC-111",
+      "text": "(not found)",
+      "open": false
+    },
+    {
+      "tag": "R-ARC-112",
+      "text": "(not found)",
+      "open": false
+    },
+    {
+      "tag": "R-ARC-113",
+      "text": "(not found)",
+      "open": false
+    },
+    {
+      "tag": "R-ARC-114",
+      "text": "(not found)",
+      "open": false
+    },
+    {
+      "tag": "?Q-ARC-014",
+      "text": "(not found)",
+      "open": true
+    },
+    {
+      "tag": "R-ARC-115",
+      "text": "(not found)",
+      "open": false
+    }
+  ],
+  "form": "list",
+  "note": "shown as list: too wide to draw"
+}

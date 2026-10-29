@@ -1,0 +1,163 @@
+---
+source: crates/qboot-diagram/tests/fixtures.rs
+expression: render_scene(&l)
+---
+{
+  "title": "Documents and reviews",
+  "width": 73,
+  "height": 9,
+  "items": [
+    {
+      "type": "box",
+      "element": "entity:document",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 22,
+        "h": 7
+      },
+      "shape": "entity",
+      "title": "Document",
+      "tags": []
+    },
+    {
+      "type": "text",
+      "element": "field:document.id",
+      "at": {
+        "x": 2,
+        "y": 3
+      },
+      "text": "PK id : uuid",
+      "class": {
+        "class": "text"
+      }
+    },
+    {
+      "type": "text",
+      "element": "field:document.title",
+      "at": {
+        "x": 2,
+        "y": 4
+      },
+      "text": "title : text",
+      "class": {
+        "class": "text"
+      }
+    },
+    {
+      "type": "text",
+      "element": "field:document.status",
+      "at": {
+        "x": 2,
+        "y": 5
+      },
+      "text": "status : DocStatus",
+      "class": {
+        "class": "text"
+      }
+    },
+    {
+      "type": "box",
+      "element": "entity:review",
+      "rect": {
+        "x": 47,
+        "y": 0,
+        "w": 25,
+        "h": 7
+      },
+      "shape": "entity",
+      "title": "Review",
+      "tags": []
+    },
+    {
+      "type": "text",
+      "element": "field:review.id",
+      "at": {
+        "x": 49,
+        "y": 3
+      },
+      "text": "PK id : uuid",
+      "class": {
+        "class": "text"
+      }
+    },
+    {
+      "type": "text",
+      "element": "field:review.document_id",
+      "at": {
+        "x": 49,
+        "y": 4
+      },
+      "text": "FK document_id : uuid",
+      "class": {
+        "class": "text"
+      }
+    },
+    {
+      "type": "text",
+      "element": "field:review.decision",
+      "at": {
+        "x": 49,
+        "y": 5
+      },
+      "text": "decision : Decision",
+      "class": {
+        "class": "text"
+      }
+    },
+    {
+      "type": "edge",
+      "element": "rel:has-reviews",
+      "path": [
+        {
+          "x": 22,
+          "y": 3
+        },
+        {
+          "x": 46,
+          "y": 3
+        }
+      ],
+      "head": "none",
+      "dashed": false,
+      "label": {
+        "at": {
+          "x": 23,
+          "y": 1
+        },
+        "text": "1──n is reviewed in"
+      }
+    },
+    {
+      "type": "text",
+      "element": "rel:has-reviews",
+      "at": {
+        "x": 23,
+        "y": 2
+      },
+      "text": "R-CON-009",
+      "class": {
+        "class": "tag"
+      }
+    }
+  ],
+  "legend": [
+    {
+      "tag": "R-CON-001",
+      "text": "A document has a title and a status",
+      "open": false
+    },
+    {
+      "tag": "R-CON-002",
+      "text": "A review records one decision",
+      "open": false
+    },
+    {
+      "tag": "R-CON-009",
+      "text": "A document has many reviews over time",
+      "open": false
+    }
+  ],
+  "form": "full",
+  "note": null
+}

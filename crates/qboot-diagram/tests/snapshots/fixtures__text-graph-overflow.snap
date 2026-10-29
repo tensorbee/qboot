@@ -1,0 +1,229 @@
+---
+source: crates/qboot-diagram/tests/fixtures.rs
+expression: t.text
+---
+Deployment, too dense to draw
+╭───────────────────────────────────────╮
+│ A rather long container name number 0 │
+│                  +4                   │
+╰───────────────────────────────────────╯
+                 ▲ │ │ ▲
+  cross link 5 +1│ │ │ │
+┌────────────────┘ │ │ │
+│     cross link 0 +1│ │
+│   ┌──────────────┘ │ │
+│   │                │ a long relationship label 0 +3
+│   │                │ │
+│   │                │ │ a long relationship label 7 +3
+│   │                │ └────────────────────────────┐
+│   │                ▼                              │
+│   │   ╭───────────────────────────────────────╮   │
+│   │   │ A rather long container name number 1 │   │
+│   │   │                  +4                   │   │
+│   │   ╰───────────────────────────────────────╯   │
+│   │                     │ │ ▲                     │
+│   │                     │ │ │                     │
+│   │                     │ │ │                     │
+│   │                     │ │ │                     │
+│   │                     │ │ │                     │
+│   │                     │ a long relationship label 1 +3
+│   │                     │ │ │                     │
+│   │                     │ │ cross link 1 +1       │
+│   │                     │ └─┼─────────────────────┤
+│   │                     │   │ cross link 6 +1     │
+│   │                     │   └─────────────────────┼───┐
+│   │                     │                         │   │
+│   │                     │                         ├───┼───┐
+│   │                     ▼                         │   │   │
+│   │   ╭───────────────────────────────────────╮   │   │   │
+│   │   │ A rather long container name number 2 │   │   │   │
+│   │   │                  +4                   │   │   │   │
+│   │   ╰───────────────────────────────────────╯   │   │   │
+│   │                     │ │ ▲                     │   │   │
+│   │                     │ │ │                     │   │   │
+└───┤                     │ │ │                     │   │   │
+    │                     │ │ │                     │   │   │
+    ├─────────────────────┼┐│ │                     │   │   │
+  cross link 2 +1         │││ │                     │   │   │
+┌───┼─────────────────────┘││ │                     │   │   │
+│   │                      ││ a long relationship label 2 +3│
+│   │                      │└┐│                     │   │   │
+│   │                      │ ││ cross link 7 +1     │   │   │
+│   │                      │ │└─────────────────────┼───┼───┼───┐
+│   │                      │ │                      │   │   │   │
+│   │                      │ │                      │   │   │   │
+│   │                      │ │                      │   │   │   │
+│   │                      │ │                      │   │   │   │
+│   │                      │ │                      │   │   │   │
+│   │                      │ │                      │   │   │   │
+│   │                      ▼ ▼                      │   │   │   │
+│   │   ╭───────────────────────────────────────╮   │   │   │   │
+│   │   │ A rather long container name number 3 │   │   │   │   │
+│   │   │                  +4                   │   │   │   │   │
+│   │   ╰───────────────────────────────────────╯   │   │   │   │
+│   │                      │ │                      │   │   │   │
+│   │                      │ │                      │   │   │   │
+│   │                      │ │                      │   │   │   │
+│   │                      │ │                      │   │   │   │
+│   │                      │ │                      │   │   │   │
+│   │     cross link 3 +1  │ │                      │   │   │   │
+│   │   ┌──────────────────┘ │                      │   │   │   │
+│   │   │                    │ a long relationship label 3 +3   │
+│   │   │                    └─┐                    │   │   │   │
+│   │   │                      │                    │   │   │   │
+│   │   │                      │ ┌──────────────────┘   │   │   │
+│   │   │                      │ │                      │   │   │
+│   │   │                      │ │                      │   │   │
+│   │   │                      │ │                      │   │   │
+│   │   │                      │ │                      │   │   │
+│   │   │                      │ │                      │   │   │
+│   │   │                      │ │                      │   │   │
+│   │   │                      ▼ ▼                      │   │   │
+│   │   │   ╭───────────────────────────────────────╮   │   │   │
+│   │   │   │ A rather long container name number 4 │   │   │   │
+│   │   │   │                  +4                   │   │   │   │
+│   │   │   ╰───────────────────────────────────────╯   │   │   │
+│   │   │                      │ │                      │   │   │
+│   │   │                      │ │                      │   │   │
+└───┼───┼─────────┐            │ │                      │   │   │
+    │   │         │            │ │                      │   │   │
+    └───┼─────────┼─┐          │ │                      │   │   │
+        │         │ │          │ │                      │   │   │
+        └─────────┼─┼──────────┼─┼──────────┐           │   │   │
+                  │ │   a long relationship label 4 +3  │   │   │
+                  │ │ ┌────────┘ │          │           │   │   │
+                  │ │ │          │ cross link 4 +1      │   │   │
+                  │ │ │          └──────────┼───────────┤   │   │
+                  │ │ │                     │           │   │   │
+                  │ │ │                     │   ┌───────┤   │   │
+                  │ │ │                     │   │       │   │   │
+                  │ │ │                     │   │   ┌───┼───┘   │
+                  │ │ │                     │   │   │   │       │
+                  │ │ │                     │   │   │   │   ┌───┘
+                  ▼ │ ▼                     │   │   │   │   │
+╭───────────────────────────────────────╮   │   │   │   │   │
+│ A rather long container name number 5 │   │   │   │   │   │
+│                  +4                   │   │   │   │   │   │
+╰───────────────────────────────────────╯   │   │   │   │   │
+                    │                       │   │   │   │   │
+                    a long relationship label 5 +3  │   │   │
+                  ┌─┘                       │   │   │   │   │
+                  │                         │   │   │   │   │
+                  │┌────────────────────────┘   │   │   │   │
+                  ││                            │   │   │   │
+                  ││  ┌─────────────────────────┘   │   │   │
+                  ││  │                             │   │   │
+                  ││  │                     ┌───────┘   │   │
+                  ││  │                     │           │   │
+                  ││  │                     │   ┌───────┘   │
+                  ││  │                     │   │           │
+                  ││  │                     │   │   ┌───────┘
+                  ▼▼  │                     │   │   │
+╭───────────────────────────────────────╮   │   │   │
+│ A rather long container name number 6 │   │   │   │
+│                  +4                   │   │   │   │
+╰───────────────────────────────────────╯   │   │   │
+                    │                       │   │   │
+                   a long relationship label 6 +3   │
+                 ┌──┘                       │   │   │
+                 │                          │   │   │
+                 │ ┌────────────────────────┘   │   │
+                 │ │                            │   │
+                 │ │ ┌──────────────────────────┘   │
+                 │ │ │                              │
+                 │ │ │ ┌────────────────────────────┘
+                 ▼ │ ▼ │
+╭───────────────────────────────────────╮
+│ A rather long container name number 7 │
+│                  +4                   │
+╰───────────────────────────────────────╯
+
+Legend
+  A rather long container name number 0 R-ARC-100, R-ARC-101, R-ARC-1…
+  A rather long container name number 1 R-ARC-104, R-ARC-105, R-ARC-1…
+  A rather long container name number 2 R-ARC-108, R-ARC-109, R-ARC-1…
+  A rather long container name number 3 R-ARC-112, R-ARC-113, R-ARC-1…
+  A rather long container name number 4 R-ARC-116, R-ARC-117, R-ARC-1…
+  A rather long container name number 5 R-ARC-120, R-ARC-121, R-ARC-1…
+  A rather long container name number 6 R-ARC-124, R-ARC-125, R-ARC-1…
+  A rather long container name number 7 R-ARC-128, R-ARC-129, R-ARC-1…
+  a long relationship label 0           R-ARC-200, R-ARC-220, ?Q-ARC-…
+  a long relationship label 1           R-ARC-201, R-ARC-221, ?Q-ARC-…
+  a long relationship label 2           R-ARC-202, R-ARC-222, ?Q-ARC-…
+  a long relationship label 3           R-ARC-203, R-ARC-223, ?Q-ARC-…
+  a long relationship label 4           R-ARC-204, R-ARC-224, ?Q-ARC-…
+  a long relationship label 5           R-ARC-205, R-ARC-225, ?Q-ARC-…
+  a long relationship label 6           R-ARC-206, R-ARC-226, ?Q-ARC-…
+  a long relationship label 7           R-ARC-207, R-ARC-227, ?Q-ARC-…
+  cross link 0                          R-ARC-240
+  cross link 1                          R-ARC-241
+  cross link 2                          R-ARC-242
+  cross link 3                          R-ARC-243
+  cross link 4                          R-ARC-244
+  cross link 5                          R-ARC-245
+  cross link 6                          R-ARC-246
+  cross link 7                          R-ARC-247
+  R-ARC-100                             (not found)
+  R-ARC-101                             (not found)
+  R-ARC-102                             (not found)
+  R-ARC-103                             (not found)
+  R-ARC-104                             (not found)
+  R-ARC-105                             (not found)
+  R-ARC-106                             (not found)
+  R-ARC-107                             (not found)
+  R-ARC-108                             (not found)
+  R-ARC-109                             (not found)
+  R-ARC-110                             (not found)
+  R-ARC-111                             (not found)
+  R-ARC-112                             (not found)
+  R-ARC-113                             (not found)
+  R-ARC-114                             (not found)
+  R-ARC-115                             (not found)
+  R-ARC-116                             (not found)
+  R-ARC-117                             (not found)
+  R-ARC-118                             (not found)
+  R-ARC-119                             (not found)
+  R-ARC-120                             (not found)
+  R-ARC-121                             (not found)
+  R-ARC-122                             (not found)
+  R-ARC-123                             (not found)
+  R-ARC-124                             (not found)
+  R-ARC-125                             (not found)
+  R-ARC-126                             (not found)
+  R-ARC-127                             (not found)
+  R-ARC-128                             (not found)
+  R-ARC-129                             (not found)
+  R-ARC-130                             (not found)
+  R-ARC-131                             (not found)
+  R-ARC-200                             (not found)
+  R-ARC-220                             (not found)
+  ?Q-ARC-050                            (not found)  ◀ open
+  R-ARC-201                             (not found)
+  R-ARC-221                             (not found)
+  ?Q-ARC-051                            (not found)  ◀ open
+  R-ARC-202                             (not found)
+  R-ARC-222                             (not found)
+  ?Q-ARC-052                            (not found)  ◀ open
+  R-ARC-203                             (not found)
+  R-ARC-223                             (not found)
+  ?Q-ARC-053                            (not found)  ◀ open
+  R-ARC-204                             (not found)
+  R-ARC-224                             (not found)
+  ?Q-ARC-054                            (not found)  ◀ open
+  R-ARC-205                             (not found)
+  R-ARC-225                             (not found)
+  ?Q-ARC-055                            (not found)  ◀ open
+  R-ARC-206                             (not found)
+  R-ARC-226                             (not found)
+  ?Q-ARC-056                            (not found)  ◀ open
+  R-ARC-207                             (not found)
+  R-ARC-227                             (not found)
+  ?Q-ARC-057                            (not found)  ◀ open
+  R-ARC-240                             (not found)
+  R-ARC-241                             (not found)
+  R-ARC-242                             (not found)
+  R-ARC-243                             (not found)
+  R-ARC-244                             (not found)
+  R-ARC-245                             (not found)
+  R-ARC-246                             (not found)
+  R-ARC-247                             (not found)

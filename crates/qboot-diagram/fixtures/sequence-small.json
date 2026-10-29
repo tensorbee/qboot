@@ -1,0 +1,83 @@
+{
+ "name": "sign-in",
+ "kind": "sequence",
+ "title": "Sign in",
+ "sequence": {
+  "participants": [
+   {
+    "id": "browser",
+    "label": "Browser",
+    "tags": [
+     "R-ARC-001"
+    ]
+   },
+   {
+    "id": "api",
+    "label": "API",
+    "tags": [
+     "R-ARC-002"
+    ]
+   },
+   {
+    "id": "sso",
+    "label": "SSO",
+    "tags": [
+     "R-ARC-003"
+    ]
+   }
+  ],
+  "messages": [
+   {
+    "id": "login",
+    "from": "browser",
+    "to": "api",
+    "label": "POST /login",
+    "kind": "call",
+    "tags": [
+     "R-ARC-001"
+    ]
+   },
+   {
+    "id": "verify",
+    "from": "api",
+    "to": "sso",
+    "label": "verify token",
+    "kind": "call",
+    "tags": [
+     "R-ARC-003",
+     "?Q-ARC-001"
+    ]
+   },
+   {
+    "id": "ok",
+    "from": "sso",
+    "to": "api",
+    "label": "claims",
+    "kind": "return",
+    "tags": [
+     "R-ARC-003"
+    ]
+   },
+   {
+    "id": "session",
+    "from": "api",
+    "to": "api",
+    "label": "create session",
+    "kind": "call",
+    "tags": [
+     "R-ARC-002"
+    ]
+   },
+   {
+    "id": "done",
+    "from": "api",
+    "to": "browser",
+    "label": "200 + cookie",
+    "kind": "return",
+    "tags": [
+     "R-ARC-001"
+    ]
+   }
+  ]
+ }
+}

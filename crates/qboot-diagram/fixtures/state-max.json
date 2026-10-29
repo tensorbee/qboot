@@ -1,0 +1,291 @@
+{
+ "name": "doc-lifecycle-full",
+ "kind": "state",
+ "title": "Document lifecycle, every state",
+ "state": {
+  "entity": "Document",
+  "states": [
+   {
+    "id": "draft",
+    "label": "Draft",
+    "initial": true,
+    "terminal": false,
+    "tags": [
+     "R-CON-010",
+     "A-CON-001"
+    ]
+   },
+   {
+    "id": "submitted",
+    "label": "Submitted",
+    "initial": false,
+    "terminal": false,
+    "tags": [
+     "R-CON-011"
+    ]
+   },
+   {
+    "id": "in-review",
+    "label": "In Review",
+    "initial": false,
+    "terminal": false,
+    "tags": [
+     "R-CON-012"
+    ]
+   },
+   {
+    "id": "changes-requested",
+    "label": "Changes Requested",
+    "initial": false,
+    "terminal": false,
+    "tags": [
+     "R-CON-013",
+     "A-CON-001"
+    ]
+   },
+   {
+    "id": "approved",
+    "label": "Approved",
+    "initial": false,
+    "terminal": false,
+    "tags": [
+     "R-CON-014"
+    ]
+   },
+   {
+    "id": "published",
+    "label": "Published",
+    "initial": false,
+    "terminal": false,
+    "tags": [
+     "R-CON-015"
+    ]
+   },
+   {
+    "id": "archived",
+    "label": "Archived",
+    "initial": false,
+    "terminal": false,
+    "tags": [
+     "R-CON-016",
+     "A-CON-001"
+    ]
+   },
+   {
+    "id": "withdrawn",
+    "label": "Withdrawn",
+    "initial": false,
+    "terminal": false,
+    "tags": [
+     "R-CON-017"
+    ]
+   },
+   {
+    "id": "expired",
+    "label": "Expired",
+    "initial": false,
+    "terminal": true,
+    "tags": [
+     "R-CON-018"
+    ]
+   },
+   {
+    "id": "deleted",
+    "label": "Deleted",
+    "initial": false,
+    "terminal": true,
+    "tags": [
+     "R-CON-019",
+     "A-CON-001"
+    ]
+   }
+  ],
+  "transitions": [
+   {
+    "id": "t1",
+    "from": "draft",
+    "to": "submitted",
+    "event": "submit",
+    "tags": [
+     "R-CON-040"
+    ]
+   },
+   {
+    "id": "t2",
+    "from": "submitted",
+    "to": "in-review",
+    "event": "assign",
+    "tags": [
+     "R-CON-041"
+    ],
+    "guard": "reviewer free"
+   },
+   {
+    "id": "t3",
+    "from": "in-review",
+    "to": "changes-requested",
+    "event": "request changes",
+    "tags": [
+     "R-CON-042"
+    ]
+   },
+   {
+    "id": "t4",
+    "from": "changes-requested",
+    "to": "submitted",
+    "event": "resubmit",
+    "tags": [
+     "R-CON-043"
+    ]
+   },
+   {
+    "id": "t5",
+    "from": "in-review",
+    "to": "approved",
+    "event": "approve",
+    "tags": [
+     "R-CON-044"
+    ],
+    "guard": "all checks pass"
+   },
+   {
+    "id": "t6",
+    "from": "approved",
+    "to": "published",
+    "event": "publish",
+    "tags": [
+     "R-CON-045"
+    ]
+   },
+   {
+    "id": "t7",
+    "from": "published",
+    "to": "archived",
+    "event": "archive",
+    "tags": [
+     "R-CON-046"
+    ],
+    "guard": "older than 1 year"
+   },
+   {
+    "id": "t8",
+    "from": "archived",
+    "to": "published",
+    "event": "restore",
+    "tags": [
+     "R-CON-047"
+    ]
+   },
+   {
+    "id": "t9",
+    "from": "submitted",
+    "to": "withdrawn",
+    "event": "withdraw",
+    "tags": [
+     "R-CON-048"
+    ]
+   },
+   {
+    "id": "t10",
+    "from": "draft",
+    "to": "withdrawn",
+    "event": "discard",
+    "tags": [
+     "R-CON-049"
+    ]
+   },
+   {
+    "id": "t11",
+    "from": "published",
+    "to": "expired",
+    "event": "expire",
+    "tags": [
+     "R-CON-050"
+    ],
+    "guard": "past review date"
+   },
+   {
+    "id": "t12",
+    "from": "expired",
+    "to": "in-review",
+    "event": "renew",
+    "tags": [
+     "R-CON-051"
+    ]
+   },
+   {
+    "id": "t13",
+    "from": "withdrawn",
+    "to": "deleted",
+    "event": "purge",
+    "tags": [
+     "R-CON-052"
+    ],
+    "guard": "after 30 days"
+   },
+   {
+    "id": "t14",
+    "from": "archived",
+    "to": "deleted",
+    "event": "purge",
+    "tags": [
+     "R-CON-053"
+    ]
+   },
+   {
+    "id": "t15",
+    "from": "in-review",
+    "to": "in-review",
+    "event": "comment",
+    "tags": [
+     "R-CON-054"
+    ]
+   },
+   {
+    "id": "t16",
+    "from": "approved",
+    "to": "changes-requested",
+    "event": "reopen",
+    "tags": [
+     "R-CON-055"
+    ]
+   },
+   {
+    "id": "t17",
+    "from": "expired",
+    "to": "deleted",
+    "event": "purge",
+    "tags": [
+     "R-CON-056"
+    ]
+   },
+   {
+    "id": "t18",
+    "from": "changes-requested",
+    "to": "withdrawn",
+    "event": "withdraw",
+    "tags": [
+     "R-CON-057"
+    ]
+   },
+   {
+    "id": "t19",
+    "from": "submitted",
+    "to": "draft",
+    "event": "recall",
+    "tags": [
+     "R-CON-058"
+    ]
+   },
+   {
+    "id": "t20",
+    "from": "published",
+    "to": "changes-requested",
+    "event": "amend",
+    "tags": [
+     "R-CON-059"
+    ]
+   }
+  ]
+ }
+}

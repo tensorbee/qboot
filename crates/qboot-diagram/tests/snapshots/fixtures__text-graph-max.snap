@@ -1,0 +1,91 @@
+---
+source: crates/qboot-diagram/tests/fixtures.rs
+expression: t.text
+---
+Containers of doc-approvals
+(shown as list: too wide to draw)
+Browser client  [R-ARC-010, R-ARC-030, ?Q-ARC-000]
+  → Approvals API service : HTTPS JSON  [R-ARC-062]
+  → Search indexer : queries  [R-ARC-073]
+Approvals API service  [R-ARC-011, R-ARC-031]
+  → Single sign-on gateway : verifies tokens  [R-ARC-063]
+  → Document store : reads and writes  [R-ARC-064]
+  → Audit log : appends events  [R-ARC-065]
+  → Notification queue : enqueues notices  [R-ARC-066]
+  → Search indexer : indexes  [R-ARC-069]
+  → Browser client : pushes updates  [R-ARC-078]
+Single sign-on gateway  [R-ARC-012, R-ARC-032]
+  → Approvals API service : callbacks  [R-ARC-075]
+Document store  [R-ARC-013, R-ARC-033]
+  → Search indexer : change feed  [R-ARC-077]
+Audit log  [R-ARC-014, R-ARC-034]
+Notification queue  [R-ARC-015, R-ARC-035, ?Q-ARC-005]
+  → Mailer worker : delivers  [R-ARC-067]
+Mailer worker  [R-ARC-016, R-ARC-036]
+  → Hospital SMTP relay : sends mail  [R-ARC-068]
+  → Audit log : logs delivery  [R-ARC-074]
+Hospital SMTP relay  [R-ARC-017, R-ARC-037]
+Search indexer  [R-ARC-018, R-ARC-038]
+  → Document store : reads  [R-ARC-070]
+Reviewer  [R-ARC-019, R-ARC-039]
+  → Browser client : reviews documents  [R-ARC-060]
+  → Approvals API service : bulk export  [R-ARC-079]
+Administrator  [R-ARC-020, R-ARC-040, ?Q-ARC-010]
+  → Browser client : manages users  [R-ARC-061]
+  → Monthly report job : schedules  [R-ARC-076]
+Monthly report job  [R-ARC-021, R-ARC-041]
+  → Audit log : aggregates  [R-ARC-071]
+  → Hospital SMTP relay : emails report  [R-ARC-072]
+
+Legend
+  R-ARC-001  Login uses the hospital SSO
+  R-ARC-002  Sessions expire after 30 minutes
+  R-ARC-003  Failed logins are rate limited
+  R-ARC-004  (not found)
+  R-ARC-010  (not found)
+  R-ARC-030  (not found)
+  ?Q-ARC-000 (not found)  ◀ open
+  R-ARC-011  (not found)
+  R-ARC-031  (not found)
+  R-ARC-012  (not found)
+  R-ARC-032  (not found)
+  R-ARC-013  (not found)
+  R-ARC-033  (not found)
+  R-ARC-014  (not found)
+  R-ARC-034  (not found)
+  R-ARC-015  (not found)
+  R-ARC-035  (not found)
+  ?Q-ARC-005 (not found)  ◀ open
+  R-ARC-016  (not found)
+  R-ARC-036  (not found)
+  R-ARC-017  (not found)
+  R-ARC-037  (not found)
+  R-ARC-018  (not found)
+  R-ARC-038  (not found)
+  R-ARC-019  (not found)
+  R-ARC-039  (not found)
+  R-ARC-020  (not found)
+  R-ARC-040  (not found)
+  ?Q-ARC-010 (not found)  ◀ open
+  R-ARC-021  (not found)
+  R-ARC-041  (not found)
+  R-ARC-060  (not found)
+  R-ARC-061  (not found)
+  R-ARC-062  (not found)
+  R-ARC-063  (not found)
+  R-ARC-064  (not found)
+  R-ARC-065  (not found)
+  R-ARC-066  (not found)
+  R-ARC-067  (not found)
+  R-ARC-068  (not found)
+  R-ARC-069  (not found)
+  R-ARC-070  (not found)
+  R-ARC-071  (not found)
+  R-ARC-072  (not found)
+  R-ARC-073  (not found)
+  R-ARC-074  (not found)
+  R-ARC-075  (not found)
+  R-ARC-076  (not found)
+  R-ARC-077  (not found)
+  R-ARC-078  (not found)
+  R-ARC-079  (not found)

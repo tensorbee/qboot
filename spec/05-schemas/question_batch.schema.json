@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "qboot/question_batch.schema.json",
+  "title": "Interviewer output: one round of questions",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["questions", "contradictions", "coverage_view"],
+  "properties": {
+    "questions": {
+      "type": "array",
+      "minItems": 0,
+      "maxItems": 12,
+      "description": "Ordered by how much downstream work each unblocks. Count must be <= configured batch size (semantic check).",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["key", "category", "question", "why", "proposed_default", "options", "blocks", "priority"],
+        "properties": {
+          "key": { "$ref": "common.schema.json#/$defs/tmp" },
+          "category": { "$ref": "common.schema.json#/$defs/short_text" },
+          "question": { "$ref": "common.schema.json#/$defs/short_text" },
+          "why": { "$ref": "common.schema.json#/$defs/short_text" },
+          "proposed_default": { "$ref": "common.schema.json#/$defs/short_text" },
+          "options": { "type": "array", "maxItems": 6, "items": { "$ref": "common.schema.json#/$defs/short_text" } },
+          "blocks": { "type": "array", "maxItems": 8, "items": { "$ref": "common.schema.json#/$defs/short_text" } },
+          "priority": { "type": "integer", "minimum": 1, "maximum": 3 }
+        }
+      }
+    },
+    "contradictions": {
+      "type": "array",
+      "maxItems": 10,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["between", "explanation", "question"],
+        "properties": {
+          "between": { "type": "array", "minItems": 2, "maxItems": 4, "items": { "type": "string", "pattern": "^(R|A|Q)-[A-Z]{3,6}-[0-9A-Z]{2,3}$" } },
+          "explanation": { "$ref": "common.schema.json#/$defs/short_text" },
+          "question": { "$ref": "common.schema.json#/$defs/short_text" }
+        }
+      }
+    },
+    "coverage_view": {
+      "description": "The model's own view of coverage. Advisory only: qboot computes coverage itself and shows disagreements to the user.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["category", "status"],
+        "properties": {
+          "category": { "$ref": "common.schema.json#/$defs/short_text" },
+          "status": { "enum": ["unknown", "assumed", "confirmed"] }
+        }
+      }
+    }
+  }
+}

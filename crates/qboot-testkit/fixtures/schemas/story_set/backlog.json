@@ -1,0 +1,24 @@
+{
+  "epics": [
+    { "key": "tmp:1", "title": "Submit and review", "traces": ["R-VIS-001"] }
+  ],
+  "stories": [
+    {
+      "key": "tmp:2",
+      "epic": "tmp:1",
+      "title": "Submit document for review",
+      "role": "Author",
+      "capability": "submit a draft document for review",
+      "outcome": "a reviewer can approve or reject it",
+      "acceptance": [
+        { "given": "a draft document", "when": "the author submits it", "then": "its state is In Review and the reviewer is notified", "traces": ["R-CON-005"] }
+      ],
+      "depends_on": [],
+      "priority": 1,
+      "screens": ["document-editor"],
+      "walking_skeleton": true,
+      "traces": ["R-VIS-001"]
+    }
+  ],
+  "new_questions": []
+}

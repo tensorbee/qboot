@@ -1,0 +1,160 @@
+---
+source: crates/qboot-diagram/tests/fixtures.rs
+expression: t.text
+---
+Document lifecycle, every state
+  ╭──────────────────────╮
+● │        Draft         │
+  │ R-CON-010, A-CON-001 │
+  ╰──────────────────────╯
+           │ ▲ │
+         submit R-CON-040
+       ┌───┘ │ │
+       │   recall R-CON-058
+       │ ┌───┘ │
+       │ │     │ discard R-CON-049
+       │ │     └──┐
+       ▼ │        │
+  ╭───────────╮   │
+  │ Submitted │   │
+  │ R-CON-011 │   │
+  ╰───────────╯   │
+      ▲ │ │       │
+    resubmit R-CON-043
+  ┌───┘ │ │       │
+  │     withdraw R-CON-048
+  │   ┌─┘ │       │
+  │   │   │ assign [reviewer free] R-CON-041
+  │   │   └─────┐ │
+  │   │         │ │
+  │   │         │ └───────┐
+  │   │         ▼         │
+  │   │   ╭───────────╮   │
+  │   │   │ In Review │─┐ │
+  │   │   │ R-CON-012 │ │ │
+  │   │   ╰───────────╯ │ │
+  │   │       │ ▲ ▲     │ comment R-CON-054
+  │   │       │ ├─┼─────┘ │
+  └───┤       │ │ │       │
+      │       │ │ │       │
+      ├───┐   │ │ │       │
+    request changes R-CON-042
+  ┌───┼───┼───┘ │ │       │
+  │   │   │     │ approve [all checks pass] R-CON-044
+  │   │   │     │ │       │
+  │   │   │     │ │ renew R-CON-051
+  │   │   │     │ └───────┼───────┐
+  │   │   │     │         │       │
+  │   │   │     │         └───┐   │
+  │   │   │     ▼             │   │
+  │   │   │   ╭───────────╮   │   │
+  │   │   │   │ Approved  │   │   │
+  │   │   │   │ R-CON-014 │   │   │
+  │   │   │   ╰───────────╯   │   │
+  │   │   │        │ │        │   │
+  │   │   │        │ │        │   │
+  │   │   │        │ │        │   │
+  │   │   │        │ │        │   │
+  │   │   │        │ │        │   │
+  │   │   │        │ │        │   │
+  │   │   └───┐    │ │        │   │
+  │   │     reopen R-CON-055  │   │
+  │   │   ┌───┼────┘ │        │   │
+  │   │   │   │      │ publish R-CON-045
+  │   │   │   │      └──────┐ │   │
+  │   │   │   │             │ │   │
+  │   │   │   │   ┌─────────┼─┘   │
+  │   │   │   │   │         │     │
+  │   │   │   │   │         │     └───┐
+  │   │   │   │   │         ▼         │
+  │   │   │   │   │   ╭───────────╮   │
+  │   │   │   │   │   │ Published │   │
+  │   │   │   │   │   │ R-CON-015 │   │
+  │   │   │   │   │   ╰───────────╯   │
+  │   │   │   │   │      │ │ ▲ │      │
+  │   │   │   │   │      │ │ │ │      │
+  └───┼──┐│   │   │      │ │ │ │      │
+      │  ││   │   │      │ │ │ │      │
+      └──┼┼─┐ │   │      │ │ │ │      │
+         ││ │ │   │      │ │ │ │      │
+         │└─┼┐│   │      │ │ │ │      │
+         │  │││   │      │ │ │ │      │
+         │  ││└───┼──────┼─┼─┤ │      │
+         │  ││    │      │ │ │ │      │
+         │  ││    └──────┼─┼─┼─┼─┐    │
+         │  ││    amend R-CON-059│    │
+         │  ││  ┌────────┘ │ │ │ │    │
+         │  ││  │          │ archive [older than 1 year] R-CON-046
+         │  ││  │          └─┼─┼─┼────┼────────┐
+         │  ││  │            │ restore R-CON-047
+         │  ││  │            ├─┼─┼────┼────────┼─┐
+         │  ││  │            │ │ expire [past review date] R-CON-050
+         │  ││  │            │ └─┼────┼────────┼─┼───────────────────┐
+         │  ││  │            │   │    │        │ │                   │
+         │  ││  │            │   │    └────────┼─┼───────────────────┼─┐
+         ▼  │▼  ▼            │   │             ▼ │                   ▼ │
+  ╭──────────────────────╮   │   │   ╭──────────────────────╮   ╔═══════════╗
+  │  Changes Requested   │   │   │   │       Archived       │   ║  Expired  ║
+  │ R-CON-013, A-CON-001 │   │   │   │ R-CON-016, A-CON-001 │   ║ R-CON-018 ║
+  ╰──────────────────────╯   │   │   ╰──────────────────────╯   ╚═══════════╝
+             │               │   │              │                     │
+        withdraw R-CON-057   │   │              │                     │
+      ┌──────┘               │   │              │                     │
+      │                      │   │              │                     │
+      │ ┌────────────────────┘   │              │                     │
+      │ │                        │              │                     │
+      │ │ ┌──────────────────────┘              │                     │
+      │ │ │         purge R-CON-053             │                     │
+      │ │ │       ┌─────────────────────────────┘                     │
+      │ │ │       │     purge R-CON-056                               │
+      │ │ │       │   ┌───────────────────────────────────────────────┘
+      ▼ ▼ ▼       │   │
+  ╭───────────╮   │   │
+  │ Withdrawn │   │   │
+  │ R-CON-017 │   │   │
+  ╰───────────╯   │   │
+        │         │   │
+        │ purge [after 30 days] R-CON-052
+        └──┐      │   │
+           │      │   │
+           │ ┌────┘   │
+           │ │        │
+           │ │ ┌──────┘
+           ▼ ▼ ▼
+  ╔══════════════════════╗
+  ║       Deleted        ║
+  ║ R-CON-019, A-CON-001 ║
+  ╚══════════════════════╝
+
+Legend
+  R-CON-010 (not found)
+  A-CON-001 (not found)
+  R-CON-011 (not found)
+  R-CON-012 (not found)
+  R-CON-013 (not found)
+  R-CON-014 (not found)
+  R-CON-015 (not found)
+  R-CON-016 (not found)
+  R-CON-017 (not found)
+  R-CON-018 (not found)
+  R-CON-019 (not found)
+  R-CON-040 (not found)
+  R-CON-041 (not found)
+  R-CON-042 (not found)
+  R-CON-043 (not found)
+  R-CON-044 (not found)
+  R-CON-045 (not found)
+  R-CON-046 (not found)
+  R-CON-047 (not found)
+  R-CON-048 (not found)
+  R-CON-049 (not found)
+  R-CON-050 (not found)
+  R-CON-051 (not found)
+  R-CON-052 (not found)
+  R-CON-053 (not found)
+  R-CON-054 (not found)
+  R-CON-055 (not found)
+  R-CON-056 (not found)
+  R-CON-057 (not found)
+  R-CON-058 (not found)
+  R-CON-059 (not found)

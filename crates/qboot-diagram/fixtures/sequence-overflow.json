@@ -1,0 +1,108 @@
+{
+ "name": "wide-flow",
+ "kind": "sequence",
+ "title": "Many participants, long labels",
+ "sequence": {
+  "participants": [
+   {
+    "id": "p0",
+    "label": "Participant 0",
+    "tags": [
+     "R-ARC-300"
+    ]
+   },
+   {
+    "id": "p1",
+    "label": "Participant 1",
+    "tags": [
+     "R-ARC-301"
+    ]
+   },
+   {
+    "id": "p2",
+    "label": "Participant 2",
+    "tags": [
+     "R-ARC-302"
+    ]
+   },
+   {
+    "id": "p3",
+    "label": "Participant 3",
+    "tags": [
+     "R-ARC-303"
+    ]
+   },
+   {
+    "id": "p4",
+    "label": "Participant 4",
+    "tags": [
+     "R-ARC-304"
+    ]
+   },
+   {
+    "id": "p5",
+    "label": "Participant 5",
+    "tags": [
+     "R-ARC-305"
+    ]
+   }
+  ],
+  "messages": [
+   {
+    "id": "x0",
+    "from": "p0",
+    "to": "p1",
+    "label": "a long message label 00",
+    "kind": "call",
+    "tags": [
+     "R-ARC-310",
+     "R-ARC-320"
+    ]
+   },
+   {
+    "id": "x1",
+    "from": "p1",
+    "to": "p2",
+    "label": "a long message label 01",
+    "kind": "call",
+    "tags": [
+     "R-ARC-311",
+     "R-ARC-321"
+    ]
+   },
+   {
+    "id": "x2",
+    "from": "p2",
+    "to": "p3",
+    "label": "a long message label 02",
+    "kind": "call",
+    "tags": [
+     "R-ARC-312",
+     "R-ARC-322"
+    ]
+   },
+   {
+    "id": "x3",
+    "from": "p3",
+    "to": "p4",
+    "label": "a long message label 03",
+    "kind": "call",
+    "tags": [
+     "R-ARC-313",
+     "R-ARC-323"
+    ]
+   },
+   {
+    "id": "x4",
+    "from": "p4",
+    "to": "p5",
+    "label": "a long message label 04",
+    "kind": "call",
+    "tags": [
+     "R-ARC-314",
+     "R-ARC-324"
+    ]
+   }
+  ]
+ }
+}

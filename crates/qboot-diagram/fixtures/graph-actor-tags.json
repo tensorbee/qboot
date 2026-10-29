@@ -1,0 +1,110 @@
+{
+  "name": "context",
+  "kind": "graph",
+  "title": "pilot-app Context",
+  "graph": {
+    "direction": "LR",
+    "groups": [],
+    "nodes": [
+      {
+        "id": "coordinator",
+        "label": "Pilot Coordinator",
+        "kind": "actor",
+        "tags": [
+          "R-VIS-001",
+          "R-VIS-002",
+          "R-VIS-020",
+          "R-VIS-021"
+        ]
+      },
+      {
+        "id": "pilot_user",
+        "label": "Pilot User",
+        "kind": "actor",
+        "tags": [
+          "R-VIS-003",
+          "R-VIS-007"
+        ]
+      },
+      {
+        "id": "pilot_app",
+        "label": "pilot-app",
+        "kind": "system",
+        "tags": [
+          "R-VIS-016",
+          "R-VIS-017",
+          "R-VIS-018",
+          "R-VIS-019"
+        ]
+      },
+      {
+        "id": "smtp_relay",
+        "label": "Company SMTP Relay",
+        "kind": "external",
+        "tags": [
+          "R-VIS-024",
+          "R-VIS-025",
+          "A-VIS-002",
+          "A-VIS-013"
+        ]
+      },
+      {
+        "id": "intranet",
+        "label": "Company Intranet",
+        "kind": "external",
+        "tags": [
+          "R-VIS-016",
+          "?Q-VIS-023"
+        ]
+      }
+    ],
+    "edges": [
+      {
+        "id": "edge_invite",
+        "from": "coordinator",
+        "to": "pilot_app",
+        "tags": [
+          "R-VIS-001"
+        ]
+      },
+      {
+        "id": "edge_view_progress",
+        "from": "coordinator",
+        "to": "pilot_app",
+        "tags": [
+          "R-VIS-002",
+          "R-VIS-020",
+          "R-VIS-021"
+        ]
+      },
+      {
+        "id": "edge_work_checklist",
+        "from": "pilot_user",
+        "to": "pilot_app",
+        "tags": [
+          "R-VIS-003"
+        ]
+      },
+      {
+        "id": "edge_send_email",
+        "from": "pilot_app",
+        "to": "smtp_relay",
+        "tags": [
+          "R-VIS-024",
+          "R-VIS-025",
+          "A-VIS-002",
+          "A-VIS-013"
+        ]
+      },
+      {
+        "id": "edge_serve_intranet",
+        "from": "pilot_app",
+        "to": "intranet",
+        "tags": [
+          "R-VIS-016",
+          "?Q-VIS-023"
+        ]
+      }
+    ]
+  }
+}

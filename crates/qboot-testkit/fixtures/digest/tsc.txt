@@ -1,0 +1,27 @@
+src/checkout.ts(12,5): error TS2322: Type 'string' is not assignable to type 'number'.
+
+12     const total: number = "90";
+       ~~~~~
+
+src/checkout.ts(12,5): error TS2322: Type 'string' is not assignable to type 'number'.
+
+src/checkout.ts(3,7): warning TS6133: 'taxRate' is declared but its value is never read.
+
+3     const taxRate = 0.07;
+        ~~~~~~~
+
+src/tax.ts:4:9 - error TS2551: Property 'ammount' does not exist on type 'Cart'. Did you mean 'amount'?
+
+4         return cart.ammount;
+                  ~~~~~~~
+
+  src/types.ts:8:5
+    8     amount: number;
+          ~~~~~~~~~~~~~~
+    'amount' is declared here.
+
+Found 2 errors in 2 files.
+
+Errors  Files
+     1  src/checkout.ts:12
+     1  src/tax.ts:4

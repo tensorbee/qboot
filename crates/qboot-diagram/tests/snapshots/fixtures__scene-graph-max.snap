@@ -1,0 +1,654 @@
+---
+source: crates/qboot-diagram/tests/fixtures.rs
+expression: render_scene(&l)
+---
+{
+  "title": "Containers of doc-approvals",
+  "width": 57,
+  "height": 32,
+  "items": [
+    {
+      "type": "text",
+      "element": "node:browser",
+      "at": {
+        "x": 0,
+        "y": 0
+      },
+      "text": "Browser client  [R-ARC-010, R-ARC-030, ?Q-ARC-000]",
+      "class": {
+        "class": "text"
+      }
+    },
+    {
+      "type": "text",
+      "element": "edge:e3",
+      "at": {
+        "x": 0,
+        "y": 1
+      },
+      "text": "  → Approvals API service : HTTPS JSON  [R-ARC-062]",
+      "class": {
+        "class": "text_dim"
+      }
+    },
+    {
+      "type": "text",
+      "element": "edge:e14",
+      "at": {
+        "x": 0,
+        "y": 2
+      },
+      "text": "  → Search indexer : queries  [R-ARC-073]",
+      "class": {
+        "class": "text_dim"
+      }
+    },
+    {
+      "type": "text",
+      "element": "node:api",
+      "at": {
+        "x": 0,
+        "y": 3
+      },
+      "text": "Approvals API service  [R-ARC-011, R-ARC-031]",
+      "class": {
+        "class": "text"
+      }
+    },
+    {
+      "type": "text",
+      "element": "edge:e4",
+      "at": {
+        "x": 0,
+        "y": 4
+      },
+      "text": "  → Single sign-on gateway : verifies tokens  [R-ARC-063]",
+      "class": {
+        "class": "text_dim"
+      }
+    },
+    {
+      "type": "text",
+      "element": "edge:e5",
+      "at": {
+        "x": 0,
+        "y": 5
+      },
+      "text": "  → Document store : reads and writes  [R-ARC-064]",
+      "class": {
+        "class": "text_dim"
+      }
+    },
+    {
+      "type": "text",
+      "element": "edge:e6",
+      "at": {
+        "x": 0,
+        "y": 6
+      },
+      "text": "  → Audit log : appends events  [R-ARC-065]",
+      "class": {
+        "class": "text_dim"
+      }
+    },
+    {
+      "type": "text",
+      "element": "edge:e7",
+      "at": {
+        "x": 0,
+        "y": 7
+      },
+      "text": "  → Notification queue : enqueues notices  [R-ARC-066]",
+      "class": {
+        "class": "text_dim"
+      }
+    },
+    {
+      "type": "text",
+      "element": "edge:e10",
+      "at": {
+        "x": 0,
+        "y": 8
+      },
+      "text": "  → Search indexer : indexes  [R-ARC-069]",
+      "class": {
+        "class": "text_dim"
+      }
+    },
+    {
+      "type": "text",
+      "element": "edge:e19",
+      "at": {
+        "x": 0,
+        "y": 9
+      },
+      "text": "  → Browser client : pushes updates  [R-ARC-078]",
+      "class": {
+        "class": "text_dim"
+      }
+    },
+    {
+      "type": "text",
+      "element": "node:auth",
+      "at": {
+        "x": 0,
+        "y": 10
+      },
+      "text": "Single sign-on gateway  [R-ARC-012, R-ARC-032]",
+      "class": {
+        "class": "text"
+      }
+    },
+    {
+      "type": "text",
+      "element": "edge:e16",
+      "at": {
+        "x": 0,
+        "y": 11
+      },
+      "text": "  → Approvals API service : callbacks  [R-ARC-075]",
+      "class": {
+        "class": "text_dim"
+      }
+    },
+    {
+      "type": "text",
+      "element": "node:docs",
+      "at": {
+        "x": 0,
+        "y": 12
+      },
+      "text": "Document store  [R-ARC-013, R-ARC-033]",
+      "class": {
+        "class": "text"
+      }
+    },
+    {
+      "type": "text",
+      "element": "edge:e18",
+      "at": {
+        "x": 0,
+        "y": 13
+      },
+      "text": "  → Search indexer : change feed  [R-ARC-077]",
+      "class": {
+        "class": "text_dim"
+      }
+    },
+    {
+      "type": "text",
+      "element": "node:audit",
+      "at": {
+        "x": 0,
+        "y": 14
+      },
+      "text": "Audit log  [R-ARC-014, R-ARC-034]",
+      "class": {
+        "class": "text"
+      }
+    },
+    {
+      "type": "text",
+      "element": "node:queue",
+      "at": {
+        "x": 0,
+        "y": 15
+      },
+      "text": "Notification queue  [R-ARC-015, R-ARC-035, ?Q-ARC-005]",
+      "class": {
+        "class": "text"
+      }
+    },
+    {
+      "type": "text",
+      "element": "edge:e8",
+      "at": {
+        "x": 0,
+        "y": 16
+      },
+      "text": "  → Mailer worker : delivers  [R-ARC-067]",
+      "class": {
+        "class": "text_dim"
+      }
+    },
+    {
+      "type": "text",
+      "element": "node:mailer",
+      "at": {
+        "x": 0,
+        "y": 17
+      },
+      "text": "Mailer worker  [R-ARC-016, R-ARC-036]",
+      "class": {
+        "class": "text"
+      }
+    },
+    {
+      "type": "text",
+      "element": "edge:e9",
+      "at": {
+        "x": 0,
+        "y": 18
+      },
+      "text": "  → Hospital SMTP relay : sends mail  [R-ARC-068]",
+      "class": {
+        "class": "text_dim"
+      }
+    },
+    {
+      "type": "text",
+      "element": "edge:e15",
+      "at": {
+        "x": 0,
+        "y": 19
+      },
+      "text": "  → Audit log : logs delivery  [R-ARC-074]",
+      "class": {
+        "class": "text_dim"
+      }
+    },
+    {
+      "type": "text",
+      "element": "node:smtp",
+      "at": {
+        "x": 0,
+        "y": 20
+      },
+      "text": "Hospital SMTP relay  [R-ARC-017, R-ARC-037]",
+      "class": {
+        "class": "text"
+      }
+    },
+    {
+      "type": "text",
+      "element": "node:search",
+      "at": {
+        "x": 0,
+        "y": 21
+      },
+      "text": "Search indexer  [R-ARC-018, R-ARC-038]",
+      "class": {
+        "class": "text"
+      }
+    },
+    {
+      "type": "text",
+      "element": "edge:e11",
+      "at": {
+        "x": 0,
+        "y": 22
+      },
+      "text": "  → Document store : reads  [R-ARC-070]",
+      "class": {
+        "class": "text_dim"
+      }
+    },
+    {
+      "type": "text",
+      "element": "node:reviewer",
+      "at": {
+        "x": 0,
+        "y": 23
+      },
+      "text": "Reviewer  [R-ARC-019, R-ARC-039]",
+      "class": {
+        "class": "text"
+      }
+    },
+    {
+      "type": "text",
+      "element": "edge:e1",
+      "at": {
+        "x": 0,
+        "y": 24
+      },
+      "text": "  → Browser client : reviews documents  [R-ARC-060]",
+      "class": {
+        "class": "text_dim"
+      }
+    },
+    {
+      "type": "text",
+      "element": "edge:e20",
+      "at": {
+        "x": 0,
+        "y": 25
+      },
+      "text": "  → Approvals API service : bulk export  [R-ARC-079]",
+      "class": {
+        "class": "text_dim"
+      }
+    },
+    {
+      "type": "text",
+      "element": "node:admin",
+      "at": {
+        "x": 0,
+        "y": 26
+      },
+      "text": "Administrator  [R-ARC-020, R-ARC-040, ?Q-ARC-010]",
+      "class": {
+        "class": "text"
+      }
+    },
+    {
+      "type": "text",
+      "element": "edge:e2",
+      "at": {
+        "x": 0,
+        "y": 27
+      },
+      "text": "  → Browser client : manages users  [R-ARC-061]",
+      "class": {
+        "class": "text_dim"
+      }
+    },
+    {
+      "type": "text",
+      "element": "edge:e17",
+      "at": {
+        "x": 0,
+        "y": 28
+      },
+      "text": "  → Monthly report job : schedules  [R-ARC-076]",
+      "class": {
+        "class": "text_dim"
+      }
+    },
+    {
+      "type": "text",
+      "element": "node:reports",
+      "at": {
+        "x": 0,
+        "y": 29
+      },
+      "text": "Monthly report job  [R-ARC-021, R-ARC-041]",
+      "class": {
+        "class": "text"
+      }
+    },
+    {
+      "type": "text",
+      "element": "edge:e12",
+      "at": {
+        "x": 0,
+        "y": 30
+      },
+      "text": "  → Audit log : aggregates  [R-ARC-071]",
+      "class": {
+        "class": "text_dim"
+      }
+    },
+    {
+      "type": "text",
+      "element": "edge:e13",
+      "at": {
+        "x": 0,
+        "y": 31
+      },
+      "text": "  → Hospital SMTP relay : emails report  [R-ARC-072]",
+      "class": {
+        "class": "text_dim"
+      }
+    }
+  ],
+  "legend": [
+    {
+      "tag": "R-ARC-001",
+      "text": "Login uses the hospital SSO",
+      "open": false
+    },
+    {
+      "tag": "R-ARC-002",
+      "text": "Sessions expire after 30 minutes",
+      "open": false
+    },
+    {
+      "tag": "R-ARC-003",
+      "text": "Failed logins are rate limited",
+      "open": false
+    },
+    {
+      "tag": "R-ARC-004",
+      "text": "(not found)",
+      "open": false
+    },
+    {
+      "tag": "R-ARC-010",
+      "text": "(not found)",
+      "open": false
+    },
+    {
+      "tag": "R-ARC-030",
+      "text": "(not found)",
+      "open": false
+    },
+    {
+      "tag": "?Q-ARC-000",
+      "text": "(not found)",
+      "open": true
+    },
+    {
+      "tag": "R-ARC-011",
+      "text": "(not found)",
+      "open": false
+    },
+    {
+      "tag": "R-ARC-031",
+      "text": "(not found)",
+      "open": false
+    },
+    {
+      "tag": "R-ARC-012",
+      "text": "(not found)",
+      "open": false
+    },
+    {
+      "tag": "R-ARC-032",
+      "text": "(not found)",
+      "open": false
+    },
+    {
+      "tag": "R-ARC-013",
+      "text": "(not found)",
+      "open": false
+    },
+    {
+      "tag": "R-ARC-033",
+      "text": "(not found)",
+      "open": false
+    },
+    {
+      "tag": "R-ARC-014",
+      "text": "(not found)",
+      "open": false
+    },
+    {
+      "tag": "R-ARC-034",
+      "text": "(not found)",
+      "open": false
+    },
+    {
+      "tag": "R-ARC-015",
+      "text": "(not found)",
+      "open": false
+    },
+    {
+      "tag": "R-ARC-035",
+      "text": "(not found)",
+      "open": false
+    },
+    {
+      "tag": "?Q-ARC-005",
+      "text": "(not found)",
+      "open": true
+    },
+    {
+      "tag": "R-ARC-016",
+      "text": "(not found)",
+      "open": false
+    },
+    {
+      "tag": "R-ARC-036",
+      "text": "(not found)",
+      "open": false
+    },
+    {
+      "tag": "R-ARC-017",
+      "text": "(not found)",
+      "open": false
+    },
+    {
+      "tag": "R-ARC-037",
+      "text": "(not found)",
+      "open": false
+    },
+    {
+      "tag": "R-ARC-018",
+      "text": "(not found)",
+      "open": false
+    },
+    {
+      "tag": "R-ARC-038",
+      "text": "(not found)",
+      "open": false
+    },
+    {
+      "tag": "R-ARC-019",
+      "text": "(not found)",
+      "open": false
+    },
+    {
+      "tag": "R-ARC-039",
+      "text": "(not found)",
+      "open": false
+    },
+    {
+      "tag": "R-ARC-020",
+      "text": "(not found)",
+      "open": false
+    },
+    {
+      "tag": "R-ARC-040",
+      "text": "(not found)",
+      "open": false
+    },
+    {
+      "tag": "?Q-ARC-010",
+      "text": "(not found)",
+      "open": true
+    },
+    {
+      "tag": "R-ARC-021",
+      "text": "(not found)",
+      "open": false
+    },
+    {
+      "tag": "R-ARC-041",
+      "text": "(not found)",
+      "open": false
+    },
+    {
+      "tag": "R-ARC-060",
+      "text": "(not found)",
+      "open": false
+    },
+    {
+      "tag": "R-ARC-061",
+      "text": "(not found)",
+      "open": false
+    },
+    {
+      "tag": "R-ARC-062",
+      "text": "(not found)",
+      "open": false
+    },
+    {
+      "tag": "R-ARC-063",
+      "text": "(not found)",
+      "open": false
+    },
+    {
+      "tag": "R-ARC-064",
+      "text": "(not found)",
+      "open": false
+    },
+    {
+      "tag": "R-ARC-065",
+      "text": "(not found)",
+      "open": false
+    },
+    {
+      "tag": "R-ARC-066",
+      "text": "(not found)",
+      "open": false
+    },
+    {
+      "tag": "R-ARC-067",
+      "text": "(not found)",
+      "open": false
+    },
+    {
+      "tag": "R-ARC-068",
+      "text": "(not found)",
+      "open": false
+    },
+    {
+      "tag": "R-ARC-069",
+      "text": "(not found)",
+      "open": false
+    },
+    {
+      "tag": "R-ARC-070",
+      "text": "(not found)",
+      "open": false
+    },
+    {
+      "tag": "R-ARC-071",
+      "text": "(not found)",
+      "open": false
+    },
+    {
+      "tag": "R-ARC-072",
+      "text": "(not found)",
+      "open": false
+    },
+    {
+      "tag": "R-ARC-073",
+      "text": "(not found)",
+      "open": false
+    },
+    {
+      "tag": "R-ARC-074",
+      "text": "(not found)",
+      "open": false
+    },
+    {
+      "tag": "R-ARC-075",
+      "text": "(not found)",
+      "open": false
+    },
+    {
+      "tag": "R-ARC-076",
+      "text": "(not found)",
+      "open": false
+    },
+    {
+      "tag": "R-ARC-077",
+      "text": "(not found)",
+      "open": false
+    },
+    {
+      "tag": "R-ARC-078",
+      "text": "(not found)",
+      "open": false
+    },
+    {
+      "tag": "R-ARC-079",
+      "text": "(not found)",
+      "open": false
+    }
+  ],
+  "form": "list",
+  "note": "shown as list: too wide to draw"
+}

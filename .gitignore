@@ -1,0 +1,7 @@
+/target
+*.snap.new
+*.pending-snap
+.DS_Store
+/target/
+/node_modules/
+/handover/*.bundle

@@ -1,0 +1,12 @@
+{
+  "story": "STORY-012",
+  "tests": [
+    {
+      "name": "submit_moves_draft_to_in_review",
+      "given": "a draft document",
+      "when": "the author submits it",
+      "then": "the document state is In Review",
+      "covers": ["AC1", "transition:doc-lifecycle/submit"]
+    }
+  ]
+}

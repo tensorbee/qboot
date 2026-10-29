@@ -1,0 +1,205 @@
+{
+ "name": "story-002-review-queue",
+ "kind": "wireframe",
+ "title": "Review queue",
+ "wireframe": {
+  "screen": "Review queue",
+  "lines": [
+   "Documents awaiting review                         {count} waiting",
+   "",
+   "Filter [ All teams ▼]  [ Status ▼]   Search [____________________]",
+   "",
+   "|title|author|team|submitted|status|",
+   "",
+   "{title}  {author}  {team}  {submitted}  {status}",
+   "{title}  {author}  {team}  {submitted}  {status}",
+   "{title}  {author}  {team}  {submitted}  {status}",
+   "",
+   "[ Approve ]  [ Reject ]  [ Assign to me ]  [ Export CSV ]",
+   "",
+   "( ) Only mine   (o) Everyone   ( ) Overdue",
+   "",
+   "~~ No documents waiting ~~",
+   "!! Could not load documents: {error}",
+   "Row 1: {title} waiting since {submitted}",
+   "Row 2: {title} waiting since {submitted}",
+   "Row 3: {title} waiting since {submitted}",
+   "Row 4: {title} waiting since {submitted}",
+   "Row 5: {title} waiting since {submitted}",
+   "Row 6: {title} waiting since {submitted}",
+   "Row 7: {title} waiting since {submitted}",
+   "Row 8: {title} waiting since {submitted}",
+   "Row 9: {title} waiting since {submitted}",
+   "Row 10: {title} waiting since {submitted}",
+   "Row 11: {title} waiting since {submitted}",
+   "Row 12: {title} waiting since {submitted}",
+   "Row 13: {title} waiting since {submitted}",
+   "Row 14: {title} waiting since {submitted}"
+  ],
+  "annotations": [
+   {
+    "id": "a0",
+    "line": 0,
+    "label": "live count",
+    "tags": [
+     "R-STY-010"
+    ]
+   },
+   {
+    "id": "a1",
+    "line": 2,
+    "label": "team filter",
+    "tags": [
+     "R-STY-011"
+    ]
+   },
+   {
+    "id": "a2",
+    "line": 2,
+    "label": "status filter",
+    "tags": [
+     "R-STY-012"
+    ]
+   },
+   {
+    "id": "a3",
+    "line": 4,
+    "label": "sortable",
+    "tags": [
+     "R-STY-013",
+     "?Q-STY-001"
+    ]
+   },
+   {
+    "id": "a4",
+    "line": 6,
+    "label": "row",
+    "tags": [
+     "R-STY-014"
+    ]
+   },
+   {
+    "id": "a5",
+    "line": 7,
+    "label": "row",
+    "tags": [
+     "R-STY-015"
+    ]
+   },
+   {
+    "id": "a6",
+    "line": 8,
+    "label": "row",
+    "tags": [
+     "R-STY-016"
+    ]
+   },
+   {
+    "id": "a7",
+    "line": 10,
+    "label": "bulk approve",
+    "tags": [
+     "R-STY-017"
+    ]
+   },
+   {
+    "id": "a8",
+    "line": 10,
+    "label": "bulk reject",
+    "tags": [
+     "R-STY-018"
+    ]
+   },
+   {
+    "id": "a9",
+    "line": 10,
+    "label": "assign",
+    "tags": [
+     "R-STY-019"
+    ]
+   },
+   {
+    "id": "a10",
+    "line": 10,
+    "label": "export",
+    "tags": [
+     "R-STY-020",
+     "?Q-STY-001"
+    ]
+   },
+   {
+    "id": "a11",
+    "line": 12,
+    "label": "scope",
+    "tags": [
+     "R-STY-021"
+    ]
+   },
+   {
+    "id": "a12",
+    "line": 12,
+    "label": "overdue",
+    "tags": [
+     "R-STY-022"
+    ]
+   },
+   {
+    "id": "a13",
+    "line": 14,
+    "label": "empty state",
+    "tags": [
+     "R-STY-023"
+    ]
+   },
+   {
+    "id": "a14",
+    "line": 15,
+    "label": "load error",
+    "tags": [
+     "R-STY-024"
+    ]
+   },
+   {
+    "id": "a15",
+    "line": 16,
+    "label": "row",
+    "tags": [
+     "R-STY-025"
+    ]
+   },
+   {
+    "id": "a16",
+    "line": 18,
+    "label": "row",
+    "tags": [
+     "R-STY-026"
+    ]
+   },
+   {
+    "id": "a17",
+    "line": 20,
+    "label": "row",
+    "tags": [
+     "R-STY-027",
+     "?Q-STY-001"
+    ]
+   },
+   {
+    "id": "a18",
+    "line": 22,
+    "label": "row",
+    "tags": [
+     "R-STY-028"
+    ]
+   },
+   {
+    "id": "a19",
+    "line": 29,
+    "label": "last row",
+    "tags": [
+     "R-STY-029"
+    ]
+   }
+  ]
+ }
+}

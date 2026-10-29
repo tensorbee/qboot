@@ -1,0 +1,63 @@
+{
+ "name": "doc-lifecycle",
+ "kind": "state",
+ "title": "Document lifecycle",
+ "state": {
+  "entity": "Document",
+  "states": [
+   {
+    "id": "draft",
+    "label": "Draft",
+    "initial": true,
+    "tags": [
+     "R-CON-003"
+    ]
+   },
+   {
+    "id": "review",
+    "label": "In Review",
+    "tags": [
+     "R-CON-004"
+    ]
+   },
+   {
+    "id": "approved",
+    "label": "Approved",
+    "terminal": true,
+    "tags": [
+     "R-CON-006"
+    ]
+   }
+  ],
+  "transitions": [
+   {
+    "id": "submit",
+    "from": "draft",
+    "to": "review",
+    "event": "submit",
+    "tags": [
+     "R-CON-005"
+    ]
+   },
+   {
+    "id": "approve",
+    "from": "review",
+    "to": "approved",
+    "event": "approve",
+    "tags": [
+     "R-CON-007"
+    ]
+   },
+   {
+    "id": "reject",
+    "from": "review",
+    "to": "draft",
+    "event": "reject",
+    "tags": [
+     "R-CON-008",
+     "?Q-CON-002"
+    ]
+   }
+  ]
+ }
+}

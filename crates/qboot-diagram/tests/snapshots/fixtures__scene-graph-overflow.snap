@@ -1,0 +1,1511 @@
+---
+source: crates/qboot-diagram/tests/fixtures.rs
+expression: render_scene(&l)
+---
+{
+  "title": "Deployment, too dense to draw",
+  "width": 69,
+  "height": 134,
+  "items": [
+    {
+      "type": "box",
+      "element": "node:n0",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 41,
+        "h": 4
+      },
+      "shape": "rounded",
+      "title": "A rather long container name number 0",
+      "tags": [
+        {
+          "text": "R-ARC-100",
+          "open": false
+        },
+        {
+          "text": "R-ARC-101",
+          "open": false
+        },
+        {
+          "text": "R-ARC-102",
+          "open": false
+        },
+        {
+          "text": "R-ARC-103",
+          "open": false
+        }
+      ]
+    },
+    {
+      "type": "box",
+      "element": "node:n1",
+      "rect": {
+        "x": 8,
+        "y": 14,
+        "w": 41,
+        "h": 4
+      },
+      "shape": "rounded",
+      "title": "A rather long container name number 1",
+      "tags": [
+        {
+          "text": "R-ARC-104",
+          "open": false
+        },
+        {
+          "text": "R-ARC-105",
+          "open": false
+        },
+        {
+          "text": "R-ARC-106",
+          "open": false
+        },
+        {
+          "text": "R-ARC-107",
+          "open": false
+        }
+      ]
+    },
+    {
+      "type": "box",
+      "element": "node:n2",
+      "rect": {
+        "x": 8,
+        "y": 32,
+        "w": 41,
+        "h": 4
+      },
+      "shape": "rounded",
+      "title": "A rather long container name number 2",
+      "tags": [
+        {
+          "text": "R-ARC-108",
+          "open": false
+        },
+        {
+          "text": "R-ARC-109",
+          "open": false
+        },
+        {
+          "text": "R-ARC-110",
+          "open": false
+        },
+        {
+          "text": "R-ARC-111",
+          "open": false
+        }
+      ]
+    },
+    {
+      "type": "box",
+      "element": "node:n3",
+      "rect": {
+        "x": 8,
+        "y": 54,
+        "w": 41,
+        "h": 4
+      },
+      "shape": "rounded",
+      "title": "A rather long container name number 3",
+      "tags": [
+        {
+          "text": "R-ARC-112",
+          "open": false
+        },
+        {
+          "text": "R-ARC-113",
+          "open": false
+        },
+        {
+          "text": "R-ARC-114",
+          "open": false
+        },
+        {
+          "text": "R-ARC-115",
+          "open": false
+        }
+      ]
+    },
+    {
+      "type": "box",
+      "element": "node:n4",
+      "rect": {
+        "x": 12,
+        "y": 76,
+        "w": 41,
+        "h": 4
+      },
+      "shape": "rounded",
+      "title": "A rather long container name number 4",
+      "tags": [
+        {
+          "text": "R-ARC-116",
+          "open": false
+        },
+        {
+          "text": "R-ARC-117",
+          "open": false
+        },
+        {
+          "text": "R-ARC-118",
+          "open": false
+        },
+        {
+          "text": "R-ARC-119",
+          "open": false
+        }
+      ]
+    },
+    {
+      "type": "box",
+      "element": "node:n5",
+      "rect": {
+        "x": 0,
+        "y": 98,
+        "w": 41,
+        "h": 4
+      },
+      "shape": "rounded",
+      "title": "A rather long container name number 5",
+      "tags": [
+        {
+          "text": "R-ARC-120",
+          "open": false
+        },
+        {
+          "text": "R-ARC-121",
+          "open": false
+        },
+        {
+          "text": "R-ARC-122",
+          "open": false
+        },
+        {
+          "text": "R-ARC-123",
+          "open": false
+        }
+      ]
+    },
+    {
+      "type": "box",
+      "element": "node:n6",
+      "rect": {
+        "x": 0,
+        "y": 116,
+        "w": 41,
+        "h": 4
+      },
+      "shape": "rounded",
+      "title": "A rather long container name number 6",
+      "tags": [
+        {
+          "text": "R-ARC-124",
+          "open": false
+        },
+        {
+          "text": "R-ARC-125",
+          "open": false
+        },
+        {
+          "text": "R-ARC-126",
+          "open": false
+        },
+        {
+          "text": "R-ARC-127",
+          "open": false
+        }
+      ]
+    },
+    {
+      "type": "box",
+      "element": "node:n7",
+      "rect": {
+        "x": 0,
+        "y": 130,
+        "w": 41,
+        "h": 4
+      },
+      "shape": "rounded",
+      "title": "A rather long container name number 7",
+      "tags": [
+        {
+          "text": "R-ARC-128",
+          "open": false
+        },
+        {
+          "text": "R-ARC-129",
+          "open": false
+        },
+        {
+          "text": "R-ARC-130",
+          "open": false
+        },
+        {
+          "text": "R-ARC-131",
+          "open": false
+        }
+      ]
+    },
+    {
+      "type": "edge",
+      "element": "edge:x0",
+      "path": [
+        {
+          "x": 21,
+          "y": 4
+        },
+        {
+          "x": 21,
+          "y": 13
+        }
+      ],
+      "head": "solid",
+      "dashed": false,
+      "label": {
+        "at": {
+          "x": 23,
+          "y": 9
+        },
+        "text": "a long relationship label 0 "
+      }
+    },
+    {
+      "type": "text",
+      "element": "edge:x0",
+      "at": {
+        "x": 51,
+        "y": 9
+      },
+      "text": "+3",
+      "class": {
+        "class": "tag_open"
+      }
+    },
+    {
+      "type": "edge",
+      "element": "edge:x1",
+      "path": [
+        {
+          "x": 26,
+          "y": 18
+        },
+        {
+          "x": 26,
+          "y": 31
+        }
+      ],
+      "head": "solid",
+      "dashed": false,
+      "label": {
+        "at": {
+          "x": 28,
+          "y": 23
+        },
+        "text": "a long relationship label 1 "
+      }
+    },
+    {
+      "type": "text",
+      "element": "edge:x1",
+      "at": {
+        "x": 56,
+        "y": 23
+      },
+      "text": "+3",
+      "class": {
+        "class": "tag_open"
+      }
+    },
+    {
+      "type": "edge",
+      "element": "edge:x2",
+      "path": [
+        {
+          "x": 28,
+          "y": 36
+        },
+        {
+          "x": 28,
+          "y": 44
+        },
+        {
+          "x": 29,
+          "y": 44
+        },
+        {
+          "x": 29,
+          "y": 53
+        }
+      ],
+      "head": "solid",
+      "dashed": false,
+      "label": {
+        "at": {
+          "x": 30,
+          "y": 43
+        },
+        "text": "a long relationship label 2 "
+      }
+    },
+    {
+      "type": "text",
+      "element": "edge:x2",
+      "at": {
+        "x": 58,
+        "y": 43
+      },
+      "text": "+3",
+      "class": {
+        "class": "tag_open"
+      }
+    },
+    {
+      "type": "edge",
+      "element": "edge:x3",
+      "path": [
+        {
+          "x": 29,
+          "y": 58
+        },
+        {
+          "x": 29,
+          "y": 66
+        },
+        {
+          "x": 31,
+          "y": 66
+        },
+        {
+          "x": 31,
+          "y": 75
+        }
+      ],
+      "head": "solid",
+      "dashed": false,
+      "label": {
+        "at": {
+          "x": 31,
+          "y": 65
+        },
+        "text": "a long relationship label 3 "
+      }
+    },
+    {
+      "type": "text",
+      "element": "edge:x3",
+      "at": {
+        "x": 59,
+        "y": 65
+      },
+      "text": "+3",
+      "class": {
+        "class": "tag_open"
+      }
+    },
+    {
+      "type": "edge",
+      "element": "edge:x4",
+      "path": [
+        {
+          "x": 31,
+          "y": 80
+        },
+        {
+          "x": 31,
+          "y": 88
+        },
+        {
+          "x": 22,
+          "y": 88
+        },
+        {
+          "x": 22,
+          "y": 97
+        }
+      ],
+      "head": "solid",
+      "dashed": false,
+      "label": {
+        "at": {
+          "x": 24,
+          "y": 87
+        },
+        "text": "a long relationship label 4 "
+      }
+    },
+    {
+      "type": "text",
+      "element": "edge:x4",
+      "at": {
+        "x": 52,
+        "y": 87
+      },
+      "text": "+3",
+      "class": {
+        "class": "tag_open"
+      }
+    },
+    {
+      "type": "edge",
+      "element": "edge:x5",
+      "path": [
+        {
+          "x": 20,
+          "y": 102
+        },
+        {
+          "x": 20,
+          "y": 104
+        },
+        {
+          "x": 18,
+          "y": 104
+        },
+        {
+          "x": 18,
+          "y": 115
+        }
+      ],
+      "head": "solid",
+      "dashed": false,
+      "label": {
+        "at": {
+          "x": 20,
+          "y": 103
+        },
+        "text": "a long relationship label 5 "
+      }
+    },
+    {
+      "type": "text",
+      "element": "edge:x5",
+      "at": {
+        "x": 48,
+        "y": 103
+      },
+      "text": "+3",
+      "class": {
+        "class": "tag_open"
+      }
+    },
+    {
+      "type": "edge",
+      "element": "edge:x6",
+      "path": [
+        {
+          "x": 20,
+          "y": 120
+        },
+        {
+          "x": 20,
+          "y": 122
+        },
+        {
+          "x": 17,
+          "y": 122
+        },
+        {
+          "x": 17,
+          "y": 129
+        }
+      ],
+      "head": "solid",
+      "dashed": false,
+      "label": {
+        "at": {
+          "x": 19,
+          "y": 121
+        },
+        "text": "a long relationship label 6 "
+      }
+    },
+    {
+      "type": "text",
+      "element": "edge:x6",
+      "at": {
+        "x": 47,
+        "y": 121
+      },
+      "text": "+3",
+      "class": {
+        "class": "tag_open"
+      }
+    },
+    {
+      "type": "edge",
+      "element": "edge:x7",
+      "path": [
+        {
+          "x": 19,
+          "y": 129
+        },
+        {
+          "x": 19,
+          "y": 124
+        },
+        {
+          "x": 44,
+          "y": 124
+        },
+        {
+          "x": 44,
+          "y": 110
+        },
+        {
+          "x": 52,
+          "y": 110
+        },
+        {
+          "x": 52,
+          "y": 94
+        },
+        {
+          "x": 60,
+          "y": 94
+        },
+        {
+          "x": 60,
+          "y": 30
+        },
+        {
+          "x": 52,
+          "y": 30
+        },
+        {
+          "x": 52,
+          "y": 12
+        },
+        {
+          "x": 23,
+          "y": 12
+        },
+        {
+          "x": 23,
+          "y": 4
+        }
+      ],
+      "head": "solid",
+      "dashed": false,
+      "label": {
+        "at": {
+          "x": 25,
+          "y": 11
+        },
+        "text": "a long relationship label 7 "
+      }
+    },
+    {
+      "type": "text",
+      "element": "edge:x7",
+      "at": {
+        "x": 53,
+        "y": 11
+      },
+      "text": "+3",
+      "class": {
+        "class": "tag_open"
+      }
+    },
+    {
+      "type": "edge",
+      "element": "edge:y0",
+      "path": [
+        {
+          "x": 19,
+          "y": 4
+        },
+        {
+          "x": 19,
+          "y": 8
+        },
+        {
+          "x": 4,
+          "y": 8
+        },
+        {
+          "x": 4,
+          "y": 40
+        },
+        {
+          "x": 27,
+          "y": 40
+        },
+        {
+          "x": 27,
+          "y": 53
+        }
+      ],
+      "head": "solid",
+      "dashed": false,
+      "label": {
+        "at": {
+          "x": 6,
+          "y": 7
+        },
+        "text": "cross link 0 "
+      }
+    },
+    {
+      "type": "text",
+      "element": "edge:y0",
+      "at": {
+        "x": 19,
+        "y": 7
+      },
+      "text": "+1",
+      "class": {
+        "class": "tag"
+      }
+    },
+    {
+      "type": "edge",
+      "element": "edge:y1",
+      "path": [
+        {
+          "x": 28,
+          "y": 18
+        },
+        {
+          "x": 28,
+          "y": 26
+        },
+        {
+          "x": 52,
+          "y": 26
+        },
+        {
+          "x": 52,
+          "y": 68
+        },
+        {
+          "x": 33,
+          "y": 68
+        },
+        {
+          "x": 33,
+          "y": 75
+        }
+      ],
+      "head": "solid",
+      "dashed": false,
+      "label": {
+        "at": {
+          "x": 30,
+          "y": 25
+        },
+        "text": "cross link 1 "
+      }
+    },
+    {
+      "type": "text",
+      "element": "edge:y1",
+      "at": {
+        "x": 43,
+        "y": 25
+      },
+      "text": "+1",
+      "class": {
+        "class": "tag"
+      }
+    },
+    {
+      "type": "edge",
+      "element": "edge:y2",
+      "path": [
+        {
+          "x": 26,
+          "y": 36
+        },
+        {
+          "x": 26,
+          "y": 42
+        },
+        {
+          "x": 0,
+          "y": 42
+        },
+        {
+          "x": 0,
+          "y": 82
+        },
+        {
+          "x": 18,
+          "y": 82
+        },
+        {
+          "x": 18,
+          "y": 97
+        }
+      ],
+      "head": "solid",
+      "dashed": false,
+      "label": {
+        "at": {
+          "x": 2,
+          "y": 41
+        },
+        "text": "cross link 2 "
+      }
+    },
+    {
+      "type": "text",
+      "element": "edge:y2",
+      "at": {
+        "x": 15,
+        "y": 41
+      },
+      "text": "+1",
+      "class": {
+        "class": "tag"
+      }
+    },
+    {
+      "type": "edge",
+      "element": "edge:y3",
+      "path": [
+        {
+          "x": 27,
+          "y": 58
+        },
+        {
+          "x": 27,
+          "y": 64
+        },
+        {
+          "x": 8,
+          "y": 64
+        },
+        {
+          "x": 8,
+          "y": 86
+        },
+        {
+          "x": 44,
+          "y": 86
+        },
+        {
+          "x": 44,
+          "y": 106
+        },
+        {
+          "x": 19,
+          "y": 106
+        },
+        {
+          "x": 19,
+          "y": 115
+        }
+      ],
+      "head": "solid",
+      "dashed": false,
+      "label": {
+        "at": {
+          "x": 10,
+          "y": 63
+        },
+        "text": "cross link 3 "
+      }
+    },
+    {
+      "type": "text",
+      "element": "edge:y3",
+      "at": {
+        "x": 23,
+        "y": 63
+      },
+      "text": "+1",
+      "class": {
+        "class": "tag"
+      }
+    },
+    {
+      "type": "edge",
+      "element": "edge:y4",
+      "path": [
+        {
+          "x": 33,
+          "y": 80
+        },
+        {
+          "x": 33,
+          "y": 90
+        },
+        {
+          "x": 56,
+          "y": 90
+        },
+        {
+          "x": 56,
+          "y": 112
+        },
+        {
+          "x": 48,
+          "y": 112
+        },
+        {
+          "x": 48,
+          "y": 126
+        },
+        {
+          "x": 21,
+          "y": 126
+        },
+        {
+          "x": 21,
+          "y": 129
+        }
+      ],
+      "head": "solid",
+      "dashed": false,
+      "label": {
+        "at": {
+          "x": 35,
+          "y": 89
+        },
+        "text": "cross link 4 "
+      }
+    },
+    {
+      "type": "text",
+      "element": "edge:y4",
+      "at": {
+        "x": 48,
+        "y": 89
+      },
+      "text": "+1",
+      "class": {
+        "class": "tag"
+      }
+    },
+    {
+      "type": "edge",
+      "element": "edge:y5",
+      "path": [
+        {
+          "x": 20,
+          "y": 97
+        },
+        {
+          "x": 20,
+          "y": 84
+        },
+        {
+          "x": 4,
+          "y": 84
+        },
+        {
+          "x": 4,
+          "y": 38
+        },
+        {
+          "x": 0,
+          "y": 38
+        },
+        {
+          "x": 0,
+          "y": 6
+        },
+        {
+          "x": 17,
+          "y": 6
+        },
+        {
+          "x": 17,
+          "y": 4
+        }
+      ],
+      "head": "solid",
+      "dashed": false,
+      "label": {
+        "at": {
+          "x": 2,
+          "y": 5
+        },
+        "text": "cross link 5 "
+      }
+    },
+    {
+      "type": "text",
+      "element": "edge:y5",
+      "at": {
+        "x": 15,
+        "y": 5
+      },
+      "text": "+1",
+      "class": {
+        "class": "tag"
+      }
+    },
+    {
+      "type": "edge",
+      "element": "edge:y6",
+      "path": [
+        {
+          "x": 22,
+          "y": 115
+        },
+        {
+          "x": 22,
+          "y": 108
+        },
+        {
+          "x": 48,
+          "y": 108
+        },
+        {
+          "x": 48,
+          "y": 92
+        },
+        {
+          "x": 56,
+          "y": 92
+        },
+        {
+          "x": 56,
+          "y": 28
+        },
+        {
+          "x": 30,
+          "y": 28
+        },
+        {
+          "x": 30,
+          "y": 18
+        }
+      ],
+      "head": "solid",
+      "dashed": false,
+      "label": {
+        "at": {
+          "x": 32,
+          "y": 27
+        },
+        "text": "cross link 6 "
+      }
+    },
+    {
+      "type": "text",
+      "element": "edge:y6",
+      "at": {
+        "x": 45,
+        "y": 27
+      },
+      "text": "+1",
+      "class": {
+        "class": "tag"
+      }
+    },
+    {
+      "type": "edge",
+      "element": "edge:y7",
+      "path": [
+        {
+          "x": 23,
+          "y": 129
+        },
+        {
+          "x": 23,
+          "y": 128
+        },
+        {
+          "x": 52,
+          "y": 128
+        },
+        {
+          "x": 52,
+          "y": 114
+        },
+        {
+          "x": 60,
+          "y": 114
+        },
+        {
+          "x": 60,
+          "y": 96
+        },
+        {
+          "x": 64,
+          "y": 96
+        },
+        {
+          "x": 64,
+          "y": 46
+        },
+        {
+          "x": 30,
+          "y": 46
+        },
+        {
+          "x": 30,
+          "y": 36
+        }
+      ],
+      "head": "solid",
+      "dashed": false,
+      "label": {
+        "at": {
+          "x": 32,
+          "y": 45
+        },
+        "text": "cross link 7 "
+      }
+    },
+    {
+      "type": "text",
+      "element": "edge:y7",
+      "at": {
+        "x": 45,
+        "y": 45
+      },
+      "text": "+1",
+      "class": {
+        "class": "tag"
+      }
+    }
+  ],
+  "legend": [
+    {
+      "tag": "A rather long container name number 0",
+      "text": "R-ARC-100, R-ARC-101, R-ARC-1…",
+      "open": false
+    },
+    {
+      "tag": "A rather long container name number 1",
+      "text": "R-ARC-104, R-ARC-105, R-ARC-1…",
+      "open": false
+    },
+    {
+      "tag": "A rather long container name number 2",
+      "text": "R-ARC-108, R-ARC-109, R-ARC-1…",
+      "open": false
+    },
+    {
+      "tag": "A rather long container name number 3",
+      "text": "R-ARC-112, R-ARC-113, R-ARC-1…",
+      "open": false
+    },
+    {
+      "tag": "A rather long container name number 4",
+      "text": "R-ARC-116, R-ARC-117, R-ARC-1…",
+      "open": false
+    },
+    {
+      "tag": "A rather long container name number 5",
+      "text": "R-ARC-120, R-ARC-121, R-ARC-1…",
+      "open": false
+    },
+    {
+      "tag": "A rather long container name number 6",
+      "text": "R-ARC-124, R-ARC-125, R-ARC-1…",
+      "open": false
+    },
+    {
+      "tag": "A rather long container name number 7",
+      "text": "R-ARC-128, R-ARC-129, R-ARC-1…",
+      "open": false
+    },
+    {
+      "tag": "a long relationship label 0",
+      "text": "R-ARC-200, R-ARC-220, ?Q-ARC-…",
+      "open": false
+    },
+    {
+      "tag": "a long relationship label 1",
+      "text": "R-ARC-201, R-ARC-221, ?Q-ARC-…",
+      "open": false
+    },
+    {
+      "tag": "a long relationship label 2",
+      "text": "R-ARC-202, R-ARC-222, ?Q-ARC-…",
+      "open": false
+    },
+    {
+      "tag": "a long relationship label 3",
+      "text": "R-ARC-203, R-ARC-223, ?Q-ARC-…",
+      "open": false
+    },
+    {
+      "tag": "a long relationship label 4",
+      "text": "R-ARC-204, R-ARC-224, ?Q-ARC-…",
+      "open": false
+    },
+    {
+      "tag": "a long relationship label 5",
+      "text": "R-ARC-205, R-ARC-225, ?Q-ARC-…",
+      "open": false
+    },
+    {
+      "tag": "a long relationship label 6",
+      "text": "R-ARC-206, R-ARC-226, ?Q-ARC-…",
+      "open": false
+    },
+    {
+      "tag": "a long relationship label 7",
+      "text": "R-ARC-207, R-ARC-227, ?Q-ARC-…",
+      "open": false
+    },
+    {
+      "tag": "cross link 0",
+      "text": "R-ARC-240",
+      "open": false
+    },
+    {
+      "tag": "cross link 1",
+      "text": "R-ARC-241",
+      "open": false
+    },
+    {
+      "tag": "cross link 2",
+      "text": "R-ARC-242",
+      "open": false
+    },
+    {
+      "tag": "cross link 3",
+      "text": "R-ARC-243",
+      "open": false
+    },
+    {
+      "tag": "cross link 4",
+      "text": "R-ARC-244",
+      "open": false
+    },
+    {
+      "tag": "cross link 5",
+      "text": "R-ARC-245",
+      "open": false
+    },
+    {
+      "tag": "cross link 6",
+      "text": "R-ARC-246",
+      "open": false
+    },
+    {
+      "tag": "cross link 7",
+      "text": "R-ARC-247",
+      "open": false
+    },
+    {
+      "tag": "R-ARC-100",
+      "text": "(not found)",
+      "open": false
+    },
+    {
+      "tag": "R-ARC-101",
+      "text": "(not found)",
+      "open": false
+    },
+    {
+      "tag": "R-ARC-102",
+      "text": "(not found)",
+      "open": false
+    },
+    {
+      "tag": "R-ARC-103",
+      "text": "(not found)",
+      "open": false
+    },
+    {
+      "tag": "R-ARC-104",
+      "text": "(not found)",
+      "open": false
+    },
+    {
+      "tag": "R-ARC-105",
+      "text": "(not found)",
+      "open": false
+    },
+    {
+      "tag": "R-ARC-106",
+      "text": "(not found)",
+      "open": false
+    },
+    {
+      "tag": "R-ARC-107",
+      "text": "(not found)",
+      "open": false
+    },
+    {
+      "tag": "R-ARC-108",
+      "text": "(not found)",
+      "open": false
+    },
+    {
+      "tag": "R-ARC-109",
+      "text": "(not found)",
+      "open": false
+    },
+    {
+      "tag": "R-ARC-110",
+      "text": "(not found)",
+      "open": false
+    },
+    {
+      "tag": "R-ARC-111",
+      "text": "(not found)",
+      "open": false
+    },
+    {
+      "tag": "R-ARC-112",
+      "text": "(not found)",
+      "open": false
+    },
+    {
+      "tag": "R-ARC-113",
+      "text": "(not found)",
+      "open": false
+    },
+    {
+      "tag": "R-ARC-114",
+      "text": "(not found)",
+      "open": false
+    },
+    {
+      "tag": "R-ARC-115",
+      "text": "(not found)",
+      "open": false
+    },
+    {
+      "tag": "R-ARC-116",
+      "text": "(not found)",
+      "open": false
+    },
+    {
+      "tag": "R-ARC-117",
+      "text": "(not found)",
+      "open": false
+    },
+    {
+      "tag": "R-ARC-118",
+      "text": "(not found)",
+      "open": false
+    },
+    {
+      "tag": "R-ARC-119",
+      "text": "(not found)",
+      "open": false
+    },
+    {
+      "tag": "R-ARC-120",
+      "text": "(not found)",
+      "open": false
+    },
+    {
+      "tag": "R-ARC-121",
+      "text": "(not found)",
+      "open": false
+    },
+    {
+      "tag": "R-ARC-122",
+      "text": "(not found)",
+      "open": false
+    },
+    {
+      "tag": "R-ARC-123",
+      "text": "(not found)",
+      "open": false
+    },
+    {
+      "tag": "R-ARC-124",
+      "text": "(not found)",
+      "open": false
+    },
+    {
+      "tag": "R-ARC-125",
+      "text": "(not found)",
+      "open": false
+    },
+    {
+      "tag": "R-ARC-126",
+      "text": "(not found)",
+      "open": false
+    },
+    {
+      "tag": "R-ARC-127",
+      "text": "(not found)",
+      "open": false
+    },
+    {
+      "tag": "R-ARC-128",
+      "text": "(not found)",
+      "open": false
+    },
+    {
+      "tag": "R-ARC-129",
+      "text": "(not found)",
+      "open": false
+    },
+    {
+      "tag": "R-ARC-130",
+      "text": "(not found)",
+      "open": false
+    },
+    {
+      "tag": "R-ARC-131",
+      "text": "(not found)",
+      "open": false
+    },
+    {
+      "tag": "R-ARC-200",
+      "text": "(not found)",
+      "open": false
+    },
+    {
+      "tag": "R-ARC-220",
+      "text": "(not found)",
+      "open": false
+    },
+    {
+      "tag": "?Q-ARC-050",
+      "text": "(not found)",
+      "open": true
+    },
+    {
+      "tag": "R-ARC-201",
+      "text": "(not found)",
+      "open": false
+    },
+    {
+      "tag": "R-ARC-221",
+      "text": "(not found)",
+      "open": false
+    },
+    {
+      "tag": "?Q-ARC-051",
+      "text": "(not found)",
+      "open": true
+    },
+    {
+      "tag": "R-ARC-202",
+      "text": "(not found)",
+      "open": false
+    },
+    {
+      "tag": "R-ARC-222",
+      "text": "(not found)",
+      "open": false
+    },
+    {
+      "tag": "?Q-ARC-052",
+      "text": "(not found)",
+      "open": true
+    },
+    {
+      "tag": "R-ARC-203",
+      "text": "(not found)",
+      "open": false
+    },
+    {
+      "tag": "R-ARC-223",
+      "text": "(not found)",
+      "open": false
+    },
+    {
+      "tag": "?Q-ARC-053",
+      "text": "(not found)",
+      "open": true
+    },
+    {
+      "tag": "R-ARC-204",
+      "text": "(not found)",
+      "open": false
+    },
+    {
+      "tag": "R-ARC-224",
+      "text": "(not found)",
+      "open": false
+    },
+    {
+      "tag": "?Q-ARC-054",
+      "text": "(not found)",
+      "open": true
+    },
+    {
+      "tag": "R-ARC-205",
+      "text": "(not found)",
+      "open": false
+    },
+    {
+      "tag": "R-ARC-225",
+      "text": "(not found)",
+      "open": false
+    },
+    {
+      "tag": "?Q-ARC-055",
+      "text": "(not found)",
+      "open": true
+    },
+    {
+      "tag": "R-ARC-206",
+      "text": "(not found)",
+      "open": false
+    },
+    {
+      "tag": "R-ARC-226",
+      "text": "(not found)",
+      "open": false
+    },
+    {
+      "tag": "?Q-ARC-056",
+      "text": "(not found)",
+      "open": true
+    },
+    {
+      "tag": "R-ARC-207",
+      "text": "(not found)",
+      "open": false
+    },
+    {
+      "tag": "R-ARC-227",
+      "text": "(not found)",
+      "open": false
+    },
+    {
+      "tag": "?Q-ARC-057",
+      "text": "(not found)",
+      "open": true
+    },
+    {
+      "tag": "R-ARC-240",
+      "text": "(not found)",
+      "open": false
+    },
+    {
+      "tag": "R-ARC-241",
+      "text": "(not found)",
+      "open": false
+    },
+    {
+      "tag": "R-ARC-242",
+      "text": "(not found)",
+      "open": false
+    },
+    {
+      "tag": "R-ARC-243",
+      "text": "(not found)",
+      "open": false
+    },
+    {
+      "tag": "R-ARC-244",
+      "text": "(not found)",
+      "open": false
+    },
+    {
+      "tag": "R-ARC-245",
+      "text": "(not found)",
+      "open": false
+    },
+    {
+      "tag": "R-ARC-246",
+      "text": "(not found)",
+      "open": false
+    },
+    {
+      "tag": "R-ARC-247",
+      "text": "(not found)",
+      "open": false
+    }
+  ],
+  "form": "compact",
+  "note": null
+}

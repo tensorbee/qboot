@@ -1,0 +1,209 @@
+---
+source: crates/qboot-diagram/tests/fixtures.rs
+expression: render_scene(&l)
+---
+{
+  "title": "Sign in",
+  "width": 77,
+  "height": 10,
+  "items": [
+    {
+      "type": "box",
+      "element": "screen:story-001-sign-in",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 34,
+        "h": 10
+      },
+      "shape": "frame",
+      "title": "Sign in",
+      "tags": []
+    },
+    {
+      "type": "text",
+      "element": null,
+      "at": {
+        "x": 2,
+        "y": 1
+      },
+      "text": "Sign in to doc-approvals",
+      "class": {
+        "class": "text"
+      }
+    },
+    {
+      "type": "text",
+      "element": "ann:email",
+      "at": {
+        "x": 2,
+        "y": 3
+      },
+      "text": "Email     ",
+      "class": {
+        "class": "text"
+      }
+    },
+    {
+      "type": "text",
+      "element": "ann:email",
+      "at": {
+        "x": 12,
+        "y": 3
+      },
+      "text": "[________________]",
+      "class": {
+        "class": "widget",
+        "widget": "input"
+      }
+    },
+    {
+      "type": "text",
+      "element": null,
+      "at": {
+        "x": 2,
+        "y": 4
+      },
+      "text": "Password  ",
+      "class": {
+        "class": "text"
+      }
+    },
+    {
+      "type": "text",
+      "element": null,
+      "at": {
+        "x": 12,
+        "y": 4
+      },
+      "text": "[________________]",
+      "class": {
+        "class": "widget",
+        "widget": "input"
+      }
+    },
+    {
+      "type": "text",
+      "element": null,
+      "at": {
+        "x": 2,
+        "y": 5
+      },
+      "text": "[x]",
+      "class": {
+        "class": "widget",
+        "widget": "checkbox"
+      }
+    },
+    {
+      "type": "text",
+      "element": null,
+      "at": {
+        "x": 5,
+        "y": 5
+      },
+      "text": " Remember me",
+      "class": {
+        "class": "text"
+      }
+    },
+    {
+      "type": "text",
+      "element": "ann:submit",
+      "at": {
+        "x": 2,
+        "y": 7
+      },
+      "text": "[ Sign in ]",
+      "class": {
+        "class": "widget",
+        "widget": "button"
+      }
+    },
+    {
+      "type": "text",
+      "element": "ann:submit",
+      "at": {
+        "x": 13,
+        "y": 7
+      },
+      "text": "   Forgot password?",
+      "class": {
+        "class": "text"
+      }
+    },
+    {
+      "type": "text",
+      "element": "ann:error",
+      "at": {
+        "x": 2,
+        "y": 8
+      },
+      "text": "!! Wrong email or password",
+      "class": {
+        "class": "widget",
+        "widget": "error"
+      }
+    },
+    {
+      "type": "text",
+      "element": "ann:email",
+      "at": {
+        "x": 35,
+        "y": 3
+      },
+      "text": "◀ work email only  [R-STY-001]",
+      "class": {
+        "class": "text"
+      }
+    },
+    {
+      "type": "text",
+      "element": "ann:submit",
+      "at": {
+        "x": 35,
+        "y": 7
+      },
+      "text": "◀ signs in  [AC1]",
+      "class": {
+        "class": "text"
+      }
+    },
+    {
+      "type": "text",
+      "element": "ann:error",
+      "at": {
+        "x": 35,
+        "y": 8
+      },
+      "text": "◀ after a failed attempt  [R-STY-002, AC2]",
+      "class": {
+        "class": "text"
+      }
+    }
+  ],
+  "legend": [
+    {
+      "tag": "R-STY-001",
+      "text": "The user signs in with email and password",
+      "open": false
+    },
+    {
+      "tag": "AC1",
+      "text": "Valid credentials open the dashboard",
+      "open": false
+    },
+    {
+      "tag": "R-STY-002",
+      "text": "Wrong passwords show an error",
+      "open": false
+    },
+    {
+      "tag": "AC2",
+      "text": "Invalid credentials show an error",
+      "open": false
+    }
+  ],
+  "form": "full",
+  "note": null
+}

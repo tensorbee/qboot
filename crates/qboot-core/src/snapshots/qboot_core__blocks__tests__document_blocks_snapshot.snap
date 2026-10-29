@@ -1,0 +1,170 @@
+---
+source: crates/qboot-core/src/blocks.rs
+expression: parse(md)
+---
+[
+  {
+    "type": "marker",
+    "text": "<!-- qboot:doc layer=vision version=1 -->",
+    "line": 1
+  },
+  {
+    "type": "heading",
+    "level": 1,
+    "inlines": [
+      {
+        "type": "text",
+        "text": "Vision — doc-approvals"
+      }
+    ],
+    "line": 2
+  },
+  {
+    "type": "heading",
+    "level": 2,
+    "inlines": [
+      {
+        "type": "text",
+        "text": "Purpose"
+      }
+    ],
+    "line": 4
+  },
+  {
+    "type": "paragraph",
+    "inlines": [
+      {
+        "type": "text",
+        "text": "Route "
+      },
+      {
+        "type": "strong",
+        "text": "clinical"
+      },
+      {
+        "type": "text",
+        "text": " documents through review "
+      },
+      {
+        "type": "trace",
+        "ids": [
+          "R-VIS-001",
+          "A-VIS-004"
+        ]
+      },
+      {
+        "type": "text",
+        "text": ". See "
+      },
+      {
+        "type": "code",
+        "text": "audit"
+      },
+      {
+        "type": "text",
+        "text": " and "
+      },
+      {
+        "type": "link",
+        "text": "the ADR",
+        "url": "docs/adr/ADR-0001-x.md"
+      },
+      {
+        "type": "text",
+        "text": "."
+      }
+    ],
+    "line": 5
+  },
+  {
+    "type": "list_item",
+    "ordered": false,
+    "depth": 0,
+    "inlines": [
+      {
+        "type": "text",
+        "text": "Author writes "
+      },
+      {
+        "type": "trace",
+        "ids": [
+          "R-VIS-002"
+        ]
+      }
+    ],
+    "line": 8
+  },
+  {
+    "type": "list_item",
+    "ordered": false,
+    "depth": 1,
+    "inlines": [
+      {
+        "type": "text",
+        "text": "nested "
+      },
+      {
+        "type": "emphasis",
+        "text": "detail"
+      }
+    ],
+    "line": 9
+  },
+  {
+    "type": "list_item",
+    "ordered": true,
+    "depth": 0,
+    "inlines": [
+      {
+        "type": "text",
+        "text": "first"
+      }
+    ],
+    "line": 10
+  },
+  {
+    "type": "code",
+    "lang": "rust",
+    "text": "fn main() {}",
+    "line": 12
+  },
+  {
+    "type": "quote",
+    "inlines": [
+      {
+        "type": "text",
+        "text": "quoted "
+      },
+      {
+        "type": "trace",
+        "ids": [
+          "ADR-0002"
+        ]
+      }
+    ],
+    "line": 16
+  },
+  {
+    "type": "table",
+    "rows": [
+      [
+        "a",
+        "b"
+      ],
+      [
+        "1",
+        "2"
+      ]
+    ],
+    "line": 18
+  },
+  {
+    "type": "rule",
+    "line": 22
+  },
+  {
+    "type": "marker",
+    "text": "<script>alert(1)</script>",
+    "line": 23
+  }
+]

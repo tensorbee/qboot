@@ -1,0 +1,34 @@
+---
+source: crates/qboot-diagram/tests/fixtures.rs
+expression: t.text
+---
+Many participants, long labels
+(shown as list: too wide to draw)
+ 1. Participant 0 → Participant 1 : a long message label 00
+     [R-ARC-310, R-ARC-320]
+ 2. Participant 1 → Participant 2 : a long message label 01
+     [R-ARC-311, R-ARC-321]
+ 3. Participant 2 → Participant 3 : a long message label 02
+     [R-ARC-312, R-ARC-322]
+ 4. Participant 3 → Participant 4 : a long message label 03
+     [R-ARC-313, R-ARC-323]
+ 5. Participant 4 → Participant 5 : a long message label 04
+     [R-ARC-314, R-ARC-324]
+
+Legend
+  R-ARC-300 (not found)
+  R-ARC-301 (not found)
+  R-ARC-302 (not found)
+  R-ARC-303 (not found)
+  R-ARC-304 (not found)
+  R-ARC-305 (not found)
+  R-ARC-310 (not found)
+  R-ARC-320 (not found)
+  R-ARC-311 (not found)
+  R-ARC-321 (not found)
+  R-ARC-312 (not found)
+  R-ARC-322 (not found)
+  R-ARC-313 (not found)
+  R-ARC-323 (not found)
+  R-ARC-314 (not found)
+  R-ARC-324 (not found)

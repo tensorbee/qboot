@@ -1,0 +1,216 @@
+{
+ "name": "submit-flow",
+ "kind": "sequence",
+ "title": "Submitting a document",
+ "sequence": {
+  "participants": [
+   {
+    "id": "browser",
+    "label": "Browser",
+    "tags": [
+     "R-ARC-090"
+    ]
+   },
+   {
+    "id": "api",
+    "label": "Approvals API",
+    "tags": [
+     "R-ARC-091"
+    ]
+   },
+   {
+    "id": "auth",
+    "label": "SSO gateway",
+    "tags": [
+     "R-ARC-092"
+    ]
+   },
+   {
+    "id": "store",
+    "label": "Doc store",
+    "tags": [
+     "R-ARC-093"
+    ]
+   },
+   {
+    "id": "queue",
+    "label": "Notify queue",
+    "tags": [
+     "R-ARC-094"
+    ]
+   },
+   {
+    "id": "mailer",
+    "label": "Mailer",
+    "tags": [
+     "R-ARC-095"
+    ]
+   }
+  ],
+  "messages": [
+   {
+    "id": "m1",
+    "from": "browser",
+    "to": "api",
+    "label": "submit document",
+    "kind": "call",
+    "tags": [
+     "R-ARC-100"
+    ]
+   },
+   {
+    "id": "m2",
+    "from": "api",
+    "to": "auth",
+    "label": "check permissions",
+    "kind": "call",
+    "tags": [
+     "R-ARC-101"
+    ]
+   },
+   {
+    "id": "m3",
+    "from": "auth",
+    "to": "api",
+    "label": "granted",
+    "kind": "return",
+    "tags": [
+     "R-ARC-102",
+     "?Q-ARC-002"
+    ]
+   },
+   {
+    "id": "m4",
+    "from": "api",
+    "to": "store",
+    "label": "save draft",
+    "kind": "call",
+    "tags": [
+     "R-ARC-103"
+    ]
+   },
+   {
+    "id": "m5",
+    "from": "store",
+    "to": "api",
+    "label": "document id",
+    "kind": "return",
+    "tags": [
+     "R-ARC-104"
+    ]
+   },
+   {
+    "id": "m6",
+    "from": "api",
+    "to": "queue",
+    "label": "enqueue reviewer notice",
+    "kind": "async",
+    "tags": [
+     "R-ARC-105"
+    ]
+   },
+   {
+    "id": "m7",
+    "from": "queue",
+    "to": "mailer",
+    "label": "deliver notice",
+    "kind": "async",
+    "tags": [
+     "R-ARC-106"
+    ]
+   },
+   {
+    "id": "m8",
+    "from": "mailer",
+    "to": "mailer",
+    "label": "render template",
+    "kind": "call",
+    "tags": [
+     "R-ARC-107"
+    ]
+   },
+   {
+    "id": "m9",
+    "from": "api",
+    "to": "browser",
+    "label": "202 accepted",
+    "kind": "return",
+    "tags": [
+     "R-ARC-108",
+     "?Q-ARC-008"
+    ]
+   },
+   {
+    "id": "m10",
+    "from": "browser",
+    "to": "api",
+    "label": "poll status",
+    "kind": "call",
+    "tags": [
+     "R-ARC-109"
+    ]
+   },
+   {
+    "id": "m11",
+    "from": "api",
+    "to": "store",
+    "label": "read status",
+    "kind": "call",
+    "tags": [
+     "R-ARC-110"
+    ]
+   },
+   {
+    "id": "m12",
+    "from": "store",
+    "to": "api",
+    "label": "in review",
+    "kind": "return",
+    "tags": [
+     "R-ARC-111"
+    ]
+   },
+   {
+    "id": "m13",
+    "from": "api",
+    "to": "browser",
+    "label": "status",
+    "kind": "return",
+    "tags": [
+     "R-ARC-112"
+    ]
+   },
+   {
+    "id": "m14",
+    "from": "mailer",
+    "to": "queue",
+    "label": "ack",
+    "kind": "async",
+    "tags": [
+     "R-ARC-113"
+    ]
+   },
+   {
+    "id": "m15",
+    "from": "browser",
+    "to": "browser",
+    "label": "show banner",
+    "kind": "call",
+    "tags": [
+     "R-ARC-114",
+     "?Q-ARC-014"
+    ]
+   },
+   {
+    "id": "m16",
+    "from": "api",
+    "to": "auth",
+    "label": "audit access",
+    "kind": "async",
+    "tags": [
+     "R-ARC-115"
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,27 @@
+---
+source: crates/qboot-diagram/tests/fixtures.rs
+expression: t.text
+---
+Sign in
++-----------+  +-----------+        +-----------+
+|  Browser  |  |    API    |        |    SSO    |
+| R-ARC-001 |  | R-ARC-002 |        | R-ARC-003 |
++-----------+  +-----------+        +-----------+
+      | POST /login  |                    |
+      |------------->|                    | R-ARC-001
+      |              | verify token       |
+      |              |------------------->| R-ARC-003, ?Q-ARC-001
+      |              | claims             |
+      |              |<-------------------| R-ARC-003
+      |              |---+ create session |
+      |              |<--+                | R-ARC-002
+      |              |                    |
+      | 200 + cookie |                    |
+      |<-------------|                    | R-ARC-001
+      |              |                    |
+
+Legend
+  R-ARC-001  Login uses the hospital SSO
+  R-ARC-002  Sessions expire after 30 minutes
+  R-ARC-003  Failed logins are rate limited
+  ?Q-ARC-001 Is MFA required for reviewers?  < open

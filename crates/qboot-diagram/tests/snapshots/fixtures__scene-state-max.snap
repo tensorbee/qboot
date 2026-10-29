@@ -1,0 +1,1370 @@
+---
+source: crates/qboot-diagram/tests/fixtures.rs
+expression: render_scene(&l)
+---
+{
+  "title": "Document lifecycle, every state",
+  "width": 81,
+  "height": 122,
+  "items": [
+    {
+      "type": "box",
+      "element": "state:draft",
+      "rect": {
+        "x": 2,
+        "y": 0,
+        "w": 24,
+        "h": 4
+      },
+      "shape": "rounded",
+      "title": "Draft",
+      "tags": [
+        {
+          "text": "R-CON-010",
+          "open": false
+        },
+        {
+          "text": "A-CON-001",
+          "open": false
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "element": "state:draft",
+      "at": {
+        "x": 0,
+        "y": 1
+      },
+      "text": "●",
+      "class": {
+        "class": "text"
+      }
+    },
+    {
+      "type": "box",
+      "element": "state:submitted",
+      "rect": {
+        "x": 2,
+        "y": 12,
+        "w": 13,
+        "h": 4
+      },
+      "shape": "rounded",
+      "title": "Submitted",
+      "tags": [
+        {
+          "text": "R-CON-011",
+          "open": false
+        }
+      ]
+    },
+    {
+      "type": "box",
+      "element": "state:in-review",
+      "rect": {
+        "x": 10,
+        "y": 26,
+        "w": 13,
+        "h": 4
+      },
+      "shape": "rounded",
+      "title": "In Review",
+      "tags": [
+        {
+          "text": "R-CON-012",
+          "open": false
+        }
+      ]
+    },
+    {
+      "type": "box",
+      "element": "state:changes-requested",
+      "rect": {
+        "x": 2,
+        "y": 90,
+        "w": 24,
+        "h": 4
+      },
+      "shape": "rounded",
+      "title": "Changes Requested",
+      "tags": [
+        {
+          "text": "R-CON-013",
+          "open": false
+        },
+        {
+          "text": "A-CON-001",
+          "open": false
+        }
+      ]
+    },
+    {
+      "type": "box",
+      "element": "state:approved",
+      "rect": {
+        "x": 14,
+        "y": 44,
+        "w": 13,
+        "h": 4
+      },
+      "shape": "rounded",
+      "title": "Approved",
+      "tags": [
+        {
+          "text": "R-CON-014",
+          "open": false
+        }
+      ]
+    },
+    {
+      "type": "box",
+      "element": "state:published",
+      "rect": {
+        "x": 22,
+        "y": 64,
+        "w": 13,
+        "h": 4
+      },
+      "shape": "rounded",
+      "title": "Published",
+      "tags": [
+        {
+          "text": "R-CON-015",
+          "open": false
+        }
+      ]
+    },
+    {
+      "type": "box",
+      "element": "state:archived",
+      "rect": {
+        "x": 37,
+        "y": 90,
+        "w": 24,
+        "h": 4
+      },
+      "shape": "rounded",
+      "title": "Archived",
+      "tags": [
+        {
+          "text": "R-CON-016",
+          "open": false
+        },
+        {
+          "text": "A-CON-001",
+          "open": false
+        }
+      ]
+    },
+    {
+      "type": "box",
+      "element": "state:withdrawn",
+      "rect": {
+        "x": 2,
+        "y": 106,
+        "w": 13,
+        "h": 4
+      },
+      "shape": "rounded",
+      "title": "Withdrawn",
+      "tags": [
+        {
+          "text": "R-CON-017",
+          "open": false
+        }
+      ]
+    },
+    {
+      "type": "box",
+      "element": "state:expired",
+      "rect": {
+        "x": 64,
+        "y": 90,
+        "w": 13,
+        "h": 4
+      },
+      "shape": "double",
+      "title": "Expired",
+      "tags": [
+        {
+          "text": "R-CON-018",
+          "open": false
+        }
+      ]
+    },
+    {
+      "type": "box",
+      "element": "state:deleted",
+      "rect": {
+        "x": 2,
+        "y": 118,
+        "w": 24,
+        "h": 4
+      },
+      "shape": "double",
+      "title": "Deleted",
+      "tags": [
+        {
+          "text": "R-CON-019",
+          "open": false
+        },
+        {
+          "text": "A-CON-001",
+          "open": false
+        }
+      ]
+    },
+    {
+      "type": "edge",
+      "element": "tr:t1",
+      "path": [
+        {
+          "x": 11,
+          "y": 4
+        },
+        {
+          "x": 11,
+          "y": 6
+        },
+        {
+          "x": 7,
+          "y": 6
+        },
+        {
+          "x": 7,
+          "y": 11
+        }
+      ],
+      "head": "solid",
+      "dashed": false,
+      "label": {
+        "at": {
+          "x": 9,
+          "y": 5
+        },
+        "text": "submit "
+      }
+    },
+    {
+      "type": "text",
+      "element": "tr:t1",
+      "at": {
+        "x": 16,
+        "y": 5
+      },
+      "text": "R-CON-040",
+      "class": {
+        "class": "tag"
+      }
+    },
+    {
+      "type": "edge",
+      "element": "tr:t2",
+      "path": [
+        {
+          "x": 10,
+          "y": 16
+        },
+        {
+          "x": 10,
+          "y": 22
+        },
+        {
+          "x": 16,
+          "y": 22
+        },
+        {
+          "x": 16,
+          "y": 25
+        }
+      ],
+      "head": "solid",
+      "dashed": false,
+      "label": {
+        "at": {
+          "x": 12,
+          "y": 21
+        },
+        "text": "assign [reviewer free] "
+      }
+    },
+    {
+      "type": "text",
+      "element": "tr:t2",
+      "at": {
+        "x": 35,
+        "y": 21
+      },
+      "text": "R-CON-041",
+      "class": {
+        "class": "tag"
+      }
+    },
+    {
+      "type": "edge",
+      "element": "tr:t3",
+      "path": [
+        {
+          "x": 14,
+          "y": 30
+        },
+        {
+          "x": 14,
+          "y": 36
+        },
+        {
+          "x": 2,
+          "y": 36
+        },
+        {
+          "x": 2,
+          "y": 70
+        },
+        {
+          "x": 9,
+          "y": 70
+        },
+        {
+          "x": 9,
+          "y": 89
+        }
+      ],
+      "head": "solid",
+      "dashed": false,
+      "label": {
+        "at": {
+          "x": 4,
+          "y": 35
+        },
+        "text": "request changes "
+      }
+    },
+    {
+      "type": "text",
+      "element": "tr:t3",
+      "at": {
+        "x": 20,
+        "y": 35
+      },
+      "text": "R-CON-042",
+      "class": {
+        "class": "tag"
+      }
+    },
+    {
+      "type": "edge",
+      "element": "tr:t4",
+      "path": [
+        {
+          "x": 12,
+          "y": 89
+        },
+        {
+          "x": 12,
+          "y": 72
+        },
+        {
+          "x": 6,
+          "y": 72
+        },
+        {
+          "x": 6,
+          "y": 32
+        },
+        {
+          "x": 2,
+          "y": 32
+        },
+        {
+          "x": 2,
+          "y": 18
+        },
+        {
+          "x": 6,
+          "y": 18
+        },
+        {
+          "x": 6,
+          "y": 16
+        }
+      ],
+      "head": "solid",
+      "dashed": false,
+      "label": {
+        "at": {
+          "x": 4,
+          "y": 17
+        },
+        "text": "resubmit "
+      }
+    },
+    {
+      "type": "text",
+      "element": "tr:t4",
+      "at": {
+        "x": 13,
+        "y": 17
+      },
+      "text": "R-CON-043",
+      "class": {
+        "class": "tag"
+      }
+    },
+    {
+      "type": "edge",
+      "element": "tr:t5",
+      "path": [
+        {
+          "x": 16,
+          "y": 30
+        },
+        {
+          "x": 16,
+          "y": 43
+        }
+      ],
+      "head": "solid",
+      "dashed": false,
+      "label": {
+        "at": {
+          "x": 18,
+          "y": 37
+        },
+        "text": "approve [all checks pass] "
+      }
+    },
+    {
+      "type": "text",
+      "element": "tr:t5",
+      "at": {
+        "x": 44,
+        "y": 37
+      },
+      "text": "R-CON-044",
+      "class": {
+        "class": "tag"
+      }
+    },
+    {
+      "type": "edge",
+      "element": "tr:t6",
+      "path": [
+        {
+          "x": 21,
+          "y": 48
+        },
+        {
+          "x": 21,
+          "y": 58
+        },
+        {
+          "x": 28,
+          "y": 58
+        },
+        {
+          "x": 28,
+          "y": 63
+        }
+      ],
+      "head": "solid",
+      "dashed": false,
+      "label": {
+        "at": {
+          "x": 23,
+          "y": 57
+        },
+        "text": "publish "
+      }
+    },
+    {
+      "type": "text",
+      "element": "tr:t6",
+      "at": {
+        "x": 31,
+        "y": 57
+      },
+      "text": "R-CON-045",
+      "class": {
+        "class": "tag"
+      }
+    },
+    {
+      "type": "edge",
+      "element": "tr:t7",
+      "path": [
+        {
+          "x": 27,
+          "y": 68
+        },
+        {
+          "x": 27,
+          "y": 82
+        },
+        {
+          "x": 47,
+          "y": 82
+        },
+        {
+          "x": 47,
+          "y": 89
+        }
+      ],
+      "head": "solid",
+      "dashed": false,
+      "label": {
+        "at": {
+          "x": 29,
+          "y": 81
+        },
+        "text": "archive [older than 1 year] "
+      }
+    },
+    {
+      "type": "text",
+      "element": "tr:t7",
+      "at": {
+        "x": 57,
+        "y": 81
+      },
+      "text": "R-CON-046",
+      "class": {
+        "class": "tag"
+      }
+    },
+    {
+      "type": "edge",
+      "element": "tr:t8",
+      "path": [
+        {
+          "x": 49,
+          "y": 89
+        },
+        {
+          "x": 49,
+          "y": 84
+        },
+        {
+          "x": 29,
+          "y": 84
+        },
+        {
+          "x": 29,
+          "y": 68
+        }
+      ],
+      "head": "solid",
+      "dashed": false,
+      "label": {
+        "at": {
+          "x": 31,
+          "y": 83
+        },
+        "text": "restore "
+      }
+    },
+    {
+      "type": "text",
+      "element": "tr:t8",
+      "at": {
+        "x": 39,
+        "y": 83
+      },
+      "text": "R-CON-047",
+      "class": {
+        "class": "tag"
+      }
+    },
+    {
+      "type": "edge",
+      "element": "tr:t9",
+      "path": [
+        {
+          "x": 8,
+          "y": 16
+        },
+        {
+          "x": 8,
+          "y": 20
+        },
+        {
+          "x": 6,
+          "y": 20
+        },
+        {
+          "x": 6,
+          "y": 34
+        },
+        {
+          "x": 10,
+          "y": 34
+        },
+        {
+          "x": 10,
+          "y": 54
+        },
+        {
+          "x": 14,
+          "y": 54
+        },
+        {
+          "x": 14,
+          "y": 76
+        },
+        {
+          "x": 29,
+          "y": 76
+        },
+        {
+          "x": 29,
+          "y": 98
+        },
+        {
+          "x": 8,
+          "y": 98
+        },
+        {
+          "x": 8,
+          "y": 105
+        }
+      ],
+      "head": "solid",
+      "dashed": false,
+      "label": {
+        "at": {
+          "x": 8,
+          "y": 19
+        },
+        "text": "withdraw "
+      }
+    },
+    {
+      "type": "text",
+      "element": "tr:t9",
+      "at": {
+        "x": 17,
+        "y": 19
+      },
+      "text": "R-CON-048",
+      "class": {
+        "class": "tag"
+      }
+    },
+    {
+      "type": "edge",
+      "element": "tr:t10",
+      "path": [
+        {
+          "x": 15,
+          "y": 4
+        },
+        {
+          "x": 15,
+          "y": 10
+        },
+        {
+          "x": 18,
+          "y": 10
+        },
+        {
+          "x": 18,
+          "y": 24
+        },
+        {
+          "x": 26,
+          "y": 24
+        },
+        {
+          "x": 26,
+          "y": 42
+        },
+        {
+          "x": 30,
+          "y": 42
+        },
+        {
+          "x": 30,
+          "y": 60
+        },
+        {
+          "x": 18,
+          "y": 60
+        },
+        {
+          "x": 18,
+          "y": 78
+        },
+        {
+          "x": 33,
+          "y": 78
+        },
+        {
+          "x": 33,
+          "y": 100
+        },
+        {
+          "x": 10,
+          "y": 100
+        },
+        {
+          "x": 10,
+          "y": 105
+        }
+      ],
+      "head": "solid",
+      "dashed": false,
+      "label": {
+        "at": {
+          "x": 17,
+          "y": 9
+        },
+        "text": "discard "
+      }
+    },
+    {
+      "type": "text",
+      "element": "tr:t10",
+      "at": {
+        "x": 25,
+        "y": 9
+      },
+      "text": "R-CON-049",
+      "class": {
+        "class": "tag"
+      }
+    },
+    {
+      "type": "edge",
+      "element": "tr:t11",
+      "path": [
+        {
+          "x": 31,
+          "y": 68
+        },
+        {
+          "x": 31,
+          "y": 86
+        },
+        {
+          "x": 69,
+          "y": 86
+        },
+        {
+          "x": 69,
+          "y": 89
+        }
+      ],
+      "head": "solid",
+      "dashed": false,
+      "label": {
+        "at": {
+          "x": 33,
+          "y": 85
+        },
+        "text": "expire [past review date] "
+      }
+    },
+    {
+      "type": "text",
+      "element": "tr:t11",
+      "at": {
+        "x": 59,
+        "y": 85
+      },
+      "text": "R-CON-050",
+      "class": {
+        "class": "tag"
+      }
+    },
+    {
+      "type": "edge",
+      "element": "tr:t12",
+      "path": [
+        {
+          "x": 71,
+          "y": 89
+        },
+        {
+          "x": 71,
+          "y": 88
+        },
+        {
+          "x": 38,
+          "y": 88
+        },
+        {
+          "x": 38,
+          "y": 62
+        },
+        {
+          "x": 34,
+          "y": 62
+        },
+        {
+          "x": 34,
+          "y": 40
+        },
+        {
+          "x": 18,
+          "y": 40
+        },
+        {
+          "x": 18,
+          "y": 30
+        }
+      ],
+      "head": "solid",
+      "dashed": false,
+      "label": {
+        "at": {
+          "x": 20,
+          "y": 39
+        },
+        "text": "renew "
+      }
+    },
+    {
+      "type": "text",
+      "element": "tr:t12",
+      "at": {
+        "x": 26,
+        "y": 39
+      },
+      "text": "R-CON-051",
+      "class": {
+        "class": "tag"
+      }
+    },
+    {
+      "type": "edge",
+      "element": "tr:t13",
+      "path": [
+        {
+          "x": 8,
+          "y": 110
+        },
+        {
+          "x": 8,
+          "y": 112
+        },
+        {
+          "x": 11,
+          "y": 112
+        },
+        {
+          "x": 11,
+          "y": 117
+        }
+      ],
+      "head": "solid",
+      "dashed": false,
+      "label": {
+        "at": {
+          "x": 10,
+          "y": 111
+        },
+        "text": "purge [after 30 days] "
+      }
+    },
+    {
+      "type": "text",
+      "element": "tr:t13",
+      "at": {
+        "x": 32,
+        "y": 111
+      },
+      "text": "R-CON-052",
+      "class": {
+        "class": "tag"
+      }
+    },
+    {
+      "type": "edge",
+      "element": "tr:t14",
+      "path": [
+        {
+          "x": 48,
+          "y": 94
+        },
+        {
+          "x": 48,
+          "y": 102
+        },
+        {
+          "x": 18,
+          "y": 102
+        },
+        {
+          "x": 18,
+          "y": 114
+        },
+        {
+          "x": 13,
+          "y": 114
+        },
+        {
+          "x": 13,
+          "y": 117
+        }
+      ],
+      "head": "solid",
+      "dashed": false,
+      "label": {
+        "at": {
+          "x": 20,
+          "y": 101
+        },
+        "text": "purge "
+      }
+    },
+    {
+      "type": "text",
+      "element": "tr:t14",
+      "at": {
+        "x": 26,
+        "y": 101
+      },
+      "text": "R-CON-053",
+      "class": {
+        "class": "tag"
+      }
+    },
+    {
+      "type": "edge",
+      "element": "tr:t15",
+      "path": [
+        {
+          "x": 23,
+          "y": 27
+        },
+        {
+          "x": 24,
+          "y": 27
+        },
+        {
+          "x": 24,
+          "y": 31
+        },
+        {
+          "x": 16,
+          "y": 31
+        },
+        {
+          "x": 16,
+          "y": 30
+        }
+      ],
+      "head": "solid",
+      "dashed": false,
+      "label": {
+        "at": {
+          "x": 26,
+          "y": 30
+        },
+        "text": "comment "
+      }
+    },
+    {
+      "type": "text",
+      "element": "tr:t15",
+      "at": {
+        "x": 34,
+        "y": 30
+      },
+      "text": "R-CON-054",
+      "class": {
+        "class": "tag"
+      }
+    },
+    {
+      "type": "edge",
+      "element": "tr:t16",
+      "path": [
+        {
+          "x": 19,
+          "y": 48
+        },
+        {
+          "x": 19,
+          "y": 56
+        },
+        {
+          "x": 10,
+          "y": 56
+        },
+        {
+          "x": 10,
+          "y": 74
+        },
+        {
+          "x": 13,
+          "y": 74
+        },
+        {
+          "x": 13,
+          "y": 89
+        }
+      ],
+      "head": "solid",
+      "dashed": false,
+      "label": {
+        "at": {
+          "x": 12,
+          "y": 55
+        },
+        "text": "reopen "
+      }
+    },
+    {
+      "type": "text",
+      "element": "tr:t16",
+      "at": {
+        "x": 19,
+        "y": 55
+      },
+      "text": "R-CON-055",
+      "class": {
+        "class": "tag"
+      }
+    },
+    {
+      "type": "edge",
+      "element": "tr:t17",
+      "path": [
+        {
+          "x": 70,
+          "y": 94
+        },
+        {
+          "x": 70,
+          "y": 104
+        },
+        {
+          "x": 22,
+          "y": 104
+        },
+        {
+          "x": 22,
+          "y": 116
+        },
+        {
+          "x": 15,
+          "y": 116
+        },
+        {
+          "x": 15,
+          "y": 117
+        }
+      ],
+      "head": "solid",
+      "dashed": false,
+      "label": {
+        "at": {
+          "x": 24,
+          "y": 103
+        },
+        "text": "purge "
+      }
+    },
+    {
+      "type": "text",
+      "element": "tr:t17",
+      "at": {
+        "x": 30,
+        "y": 103
+      },
+      "text": "R-CON-056",
+      "class": {
+        "class": "tag"
+      }
+    },
+    {
+      "type": "edge",
+      "element": "tr:t18",
+      "path": [
+        {
+          "x": 13,
+          "y": 94
+        },
+        {
+          "x": 13,
+          "y": 96
+        },
+        {
+          "x": 6,
+          "y": 96
+        },
+        {
+          "x": 6,
+          "y": 105
+        }
+      ],
+      "head": "solid",
+      "dashed": false,
+      "label": {
+        "at": {
+          "x": 8,
+          "y": 95
+        },
+        "text": "withdraw "
+      }
+    },
+    {
+      "type": "text",
+      "element": "tr:t18",
+      "at": {
+        "x": 17,
+        "y": 95
+      },
+      "text": "R-CON-057",
+      "class": {
+        "class": "tag"
+      }
+    },
+    {
+      "type": "edge",
+      "element": "tr:t19",
+      "path": [
+        {
+          "x": 9,
+          "y": 11
+        },
+        {
+          "x": 9,
+          "y": 8
+        },
+        {
+          "x": 13,
+          "y": 8
+        },
+        {
+          "x": 13,
+          "y": 4
+        }
+      ],
+      "head": "solid",
+      "dashed": false,
+      "label": {
+        "at": {
+          "x": 11,
+          "y": 7
+        },
+        "text": "recall "
+      }
+    },
+    {
+      "type": "text",
+      "element": "tr:t19",
+      "at": {
+        "x": 18,
+        "y": 7
+      },
+      "text": "R-CON-058",
+      "class": {
+        "class": "tag"
+      }
+    },
+    {
+      "type": "edge",
+      "element": "tr:t20",
+      "path": [
+        {
+          "x": 25,
+          "y": 68
+        },
+        {
+          "x": 25,
+          "y": 80
+        },
+        {
+          "x": 16,
+          "y": 80
+        },
+        {
+          "x": 16,
+          "y": 89
+        }
+      ],
+      "head": "solid",
+      "dashed": false,
+      "label": {
+        "at": {
+          "x": 18,
+          "y": 79
+        },
+        "text": "amend "
+      }
+    },
+    {
+      "type": "text",
+      "element": "tr:t20",
+      "at": {
+        "x": 24,
+        "y": 79
+      },
+      "text": "R-CON-059",
+      "class": {
+        "class": "tag"
+      }
+    }
+  ],
+  "legend": [
+    {
+      "tag": "R-CON-010",
+      "text": "(not found)",
+      "open": false
+    },
+    {
+      "tag": "A-CON-001",
+      "text": "(not found)",
+      "open": false
+    },
+    {
+      "tag": "R-CON-011",
+      "text": "(not found)",
+      "open": false
+    },
+    {
+      "tag": "R-CON-012",
+      "text": "(not found)",
+      "open": false
+    },
+    {
+      "tag": "R-CON-013",
+      "text": "(not found)",
+      "open": false
+    },
+    {
+      "tag": "R-CON-014",
+      "text": "(not found)",
+      "open": false
+    },
+    {
+      "tag": "R-CON-015",
+      "text": "(not found)",
+      "open": false
+    },
+    {
+      "tag": "R-CON-016",
+      "text": "(not found)",
+      "open": false
+    },
+    {
+      "tag": "R-CON-017",
+      "text": "(not found)",
+      "open": false
+    },
+    {
+      "tag": "R-CON-018",
+      "text": "(not found)",
+      "open": false
+    },
+    {
+      "tag": "R-CON-019",
+      "text": "(not found)",
+      "open": false
+    },
+    {
+      "tag": "R-CON-040",
+      "text": "(not found)",
+      "open": false
+    },
+    {
+      "tag": "R-CON-041",
+      "text": "(not found)",
+      "open": false
+    },
+    {
+      "tag": "R-CON-042",
+      "text": "(not found)",
+      "open": false
+    },
+    {
+      "tag": "R-CON-043",
+      "text": "(not found)",
+      "open": false
+    },
+    {
+      "tag": "R-CON-044",
+      "text": "(not found)",
+      "open": false
+    },
+    {
+      "tag": "R-CON-045",
+      "text": "(not found)",
+      "open": false
+    },
+    {
+      "tag": "R-CON-046",
+      "text": "(not found)",
+      "open": false
+    },
+    {
+      "tag": "R-CON-047",
+      "text": "(not found)",
+      "open": false
+    },
+    {
+      "tag": "R-CON-048",
+      "text": "(not found)",
+      "open": false
+    },
+    {
+      "tag": "R-CON-049",
+      "text": "(not found)",
+      "open": false
+    },
+    {
+      "tag": "R-CON-050",
+      "text": "(not found)",
+      "open": false
+    },
+    {
+      "tag": "R-CON-051",
+      "text": "(not found)",
+      "open": false
+    },
+    {
+      "tag": "R-CON-052",
+      "text": "(not found)",
+      "open": false
+    },
+    {
+      "tag": "R-CON-053",
+      "text": "(not found)",
+      "open": false
+    },
+    {
+      "tag": "R-CON-054",
+      "text": "(not found)",
+      "open": false
+    },
+    {
+      "tag": "R-CON-055",
+      "text": "(not found)",
+      "open": false
+    },
+    {
+      "tag": "R-CON-056",
+      "text": "(not found)",
+      "open": false
+    },
+    {
+      "tag": "R-CON-057",
+      "text": "(not found)",
+      "open": false
+    },
+    {
+      "tag": "R-CON-058",
+      "text": "(not found)",
+      "open": false
+    },
+    {
+      "tag": "R-CON-059",
+      "text": "(not found)",
+      "open": false
+    }
+  ],
+  "form": "full",
+  "note": null
+}

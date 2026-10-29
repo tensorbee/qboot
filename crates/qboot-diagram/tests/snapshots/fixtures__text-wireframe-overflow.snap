@@ -1,0 +1,26 @@
+---
+source: crates/qboot-diagram/tests/fixtures.rs
+expression: t.text
+---
+Document detail
+(annotations listed below: too wide for the gutter)
+┌─ Document detail ─────────────────────────────────────────────────────────┐
+│ {title}                                                        {status}  ①│
+│ Submitted by {author} on {submitted} for {team}                           │
+│                                                                           │
+│ [ Approve ]  [ Reject ]  [ Request changes ]  [ Download ]  [ History ]  ②│
+│                                                                           │
+│ Reason [__________________________________________________________]      ③│
+└───────────────────────────────────────────────────────────────────────────┘
+
+①  status badge from the lifecycle  [R-STY-030, R-STY-031]
+②  only reviewers see these  [R-STY-032, ?Q-STY-002]
+③  required when rejecting  [R-STY-033, AC3]
+
+Legend
+  R-STY-030  (not found)
+  R-STY-031  (not found)
+  R-STY-032  (not found)
+  ?Q-STY-002 (not found)  ◀ open
+  R-STY-033  (not found)
+  AC3        (not found)

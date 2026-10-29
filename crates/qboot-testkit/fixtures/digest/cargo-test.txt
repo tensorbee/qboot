@@ -1,0 +1,34 @@
+   Compiling checkout v0.1.0 (/Users/dev/checkout)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.42s
+     Running unittests src/lib.rs (target/debug/deps/checkout-9f3a1c2b4e5d6a70)
+
+running 5 tests
+test cart::tests::sums_line_items ... ok
+test cart::tests::rejects_negative_qty ... ok
+test cart::tests::applies_percent_discount ... FAILED
+test cart::tests::empty_cart_total_is_zero ... ok
+test cart::tests::tax_rounds_half_up ... FAILED
+
+failures:
+
+---- cart::tests::applies_percent_discount stdout ----
+
+thread 'cart::tests::applies_percent_discount' (89231) panicked at src/cart.rs:48:9:
+assertion `left == right` failed
+  left: 90.0
+ right: 85.5
+
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- cart::tests::tax_rounds_half_up stdout ----
+
+thread 'cart::tests::tax_rounds_half_up' (89232) panicked at src/tax.rs:19:5:
+tax should round half up, got 0.065
+
+failures:
+    cart::tests::applies_percent_discount
+    cart::tests::tax_rounds_half_up
+
+test result: FAILED. 3 passed; 2 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+error: test failed, to rerun pass `--lib`

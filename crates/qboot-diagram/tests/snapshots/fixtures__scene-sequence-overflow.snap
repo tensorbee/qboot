@@ -1,0 +1,215 @@
+---
+source: crates/qboot-diagram/tests/fixtures.rs
+expression: render_scene(&l)
+---
+{
+  "title": "Many participants, long labels",
+  "width": 59,
+  "height": 10,
+  "items": [
+    {
+      "type": "text",
+      "element": "msg:x0",
+      "at": {
+        "x": 0,
+        "y": 0
+      },
+      "text": " 1. Participant 0 → Participant 1 : a long message label 00",
+      "class": {
+        "class": "text"
+      }
+    },
+    {
+      "type": "text",
+      "element": "msg:x0",
+      "at": {
+        "x": 0,
+        "y": 1
+      },
+      "text": "     [R-ARC-310, R-ARC-320]",
+      "class": {
+        "class": "text_dim"
+      }
+    },
+    {
+      "type": "text",
+      "element": "msg:x1",
+      "at": {
+        "x": 0,
+        "y": 2
+      },
+      "text": " 2. Participant 1 → Participant 2 : a long message label 01",
+      "class": {
+        "class": "text"
+      }
+    },
+    {
+      "type": "text",
+      "element": "msg:x1",
+      "at": {
+        "x": 0,
+        "y": 3
+      },
+      "text": "     [R-ARC-311, R-ARC-321]",
+      "class": {
+        "class": "text_dim"
+      }
+    },
+    {
+      "type": "text",
+      "element": "msg:x2",
+      "at": {
+        "x": 0,
+        "y": 4
+      },
+      "text": " 3. Participant 2 → Participant 3 : a long message label 02",
+      "class": {
+        "class": "text"
+      }
+    },
+    {
+      "type": "text",
+      "element": "msg:x2",
+      "at": {
+        "x": 0,
+        "y": 5
+      },
+      "text": "     [R-ARC-312, R-ARC-322]",
+      "class": {
+        "class": "text_dim"
+      }
+    },
+    {
+      "type": "text",
+      "element": "msg:x3",
+      "at": {
+        "x": 0,
+        "y": 6
+      },
+      "text": " 4. Participant 3 → Participant 4 : a long message label 03",
+      "class": {
+        "class": "text"
+      }
+    },
+    {
+      "type": "text",
+      "element": "msg:x3",
+      "at": {
+        "x": 0,
+        "y": 7
+      },
+      "text": "     [R-ARC-313, R-ARC-323]",
+      "class": {
+        "class": "text_dim"
+      }
+    },
+    {
+      "type": "text",
+      "element": "msg:x4",
+      "at": {
+        "x": 0,
+        "y": 8
+      },
+      "text": " 5. Participant 4 → Participant 5 : a long message label 04",
+      "class": {
+        "class": "text"
+      }
+    },
+    {
+      "type": "text",
+      "element": "msg:x4",
+      "at": {
+        "x": 0,
+        "y": 9
+      },
+      "text": "     [R-ARC-314, R-ARC-324]",
+      "class": {
+        "class": "text_dim"
+      }
+    }
+  ],
+  "legend": [
+    {
+      "tag": "R-ARC-300",
+      "text": "(not found)",
+      "open": false
+    },
+    {
+      "tag": "R-ARC-301",
+      "text": "(not found)",
+      "open": false
+    },
+    {
+      "tag": "R-ARC-302",
+      "text": "(not found)",
+      "open": false
+    },
+    {
+      "tag": "R-ARC-303",
+      "text": "(not found)",
+      "open": false
+    },
+    {
+      "tag": "R-ARC-304",
+      "text": "(not found)",
+      "open": false
+    },
+    {
+      "tag": "R-ARC-305",
+      "text": "(not found)",
+      "open": false
+    },
+    {
+      "tag": "R-ARC-310",
+      "text": "(not found)",
+      "open": false
+    },
+    {
+      "tag": "R-ARC-320",
+      "text": "(not found)",
+      "open": false
+    },
+    {
+      "tag": "R-ARC-311",
+      "text": "(not found)",
+      "open": false
+    },
+    {
+      "tag": "R-ARC-321",
+      "text": "(not found)",
+      "open": false
+    },
+    {
+      "tag": "R-ARC-312",
+      "text": "(not found)",
+      "open": false
+    },
+    {
+      "tag": "R-ARC-322",
+      "text": "(not found)",
+      "open": false
+    },
+    {
+      "tag": "R-ARC-313",
+      "text": "(not found)",
+      "open": false
+    },
+    {
+      "tag": "R-ARC-323",
+      "text": "(not found)",
+      "open": false
+    },
+    {
+      "tag": "R-ARC-314",
+      "text": "(not found)",
+      "open": false
+    },
+    {
+      "tag": "R-ARC-324",
+      "text": "(not found)",
+      "open": false
+    }
+  ],
+  "form": "list",
+  "note": "shown as list: too wide to draw"
+}

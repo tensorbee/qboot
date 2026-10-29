@@ -1,0 +1,381 @@
+---
+source: crates/qboot-diagram/tests/fixtures.rs
+expression: render_scene(&l)
+---
+{
+  "title": "Document detail",
+  "width": 77,
+  "height": 12,
+  "items": [
+    {
+      "type": "box",
+      "element": "screen:story-003-document",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 77,
+        "h": 8
+      },
+      "shape": "frame",
+      "title": "Document detail",
+      "tags": []
+    },
+    {
+      "type": "text",
+      "element": "ann:status",
+      "at": {
+        "x": 2,
+        "y": 1
+      },
+      "text": "{title}",
+      "class": {
+        "class": "widget",
+        "widget": "value"
+      }
+    },
+    {
+      "type": "text",
+      "element": "ann:status",
+      "at": {
+        "x": 9,
+        "y": 1
+      },
+      "text": "                                                        ",
+      "class": {
+        "class": "text"
+      }
+    },
+    {
+      "type": "text",
+      "element": "ann:status",
+      "at": {
+        "x": 65,
+        "y": 1
+      },
+      "text": "{status}",
+      "class": {
+        "class": "widget",
+        "widget": "value"
+      }
+    },
+    {
+      "type": "text",
+      "element": "ann:status",
+      "at": {
+        "x": 75,
+        "y": 1
+      },
+      "text": "①",
+      "class": {
+        "class": "text"
+      }
+    },
+    {
+      "type": "text",
+      "element": null,
+      "at": {
+        "x": 2,
+        "y": 2
+      },
+      "text": "Submitted by ",
+      "class": {
+        "class": "text"
+      }
+    },
+    {
+      "type": "text",
+      "element": null,
+      "at": {
+        "x": 15,
+        "y": 2
+      },
+      "text": "{author}",
+      "class": {
+        "class": "widget",
+        "widget": "value"
+      }
+    },
+    {
+      "type": "text",
+      "element": null,
+      "at": {
+        "x": 23,
+        "y": 2
+      },
+      "text": " on ",
+      "class": {
+        "class": "text"
+      }
+    },
+    {
+      "type": "text",
+      "element": null,
+      "at": {
+        "x": 27,
+        "y": 2
+      },
+      "text": "{submitted}",
+      "class": {
+        "class": "widget",
+        "widget": "value"
+      }
+    },
+    {
+      "type": "text",
+      "element": null,
+      "at": {
+        "x": 38,
+        "y": 2
+      },
+      "text": " for ",
+      "class": {
+        "class": "text"
+      }
+    },
+    {
+      "type": "text",
+      "element": null,
+      "at": {
+        "x": 43,
+        "y": 2
+      },
+      "text": "{team}",
+      "class": {
+        "class": "widget",
+        "widget": "value"
+      }
+    },
+    {
+      "type": "text",
+      "element": "ann:actions",
+      "at": {
+        "x": 2,
+        "y": 4
+      },
+      "text": "[ Approve ]",
+      "class": {
+        "class": "widget",
+        "widget": "button"
+      }
+    },
+    {
+      "type": "text",
+      "element": "ann:actions",
+      "at": {
+        "x": 13,
+        "y": 4
+      },
+      "text": "  ",
+      "class": {
+        "class": "text"
+      }
+    },
+    {
+      "type": "text",
+      "element": "ann:actions",
+      "at": {
+        "x": 15,
+        "y": 4
+      },
+      "text": "[ Reject ]",
+      "class": {
+        "class": "widget",
+        "widget": "button"
+      }
+    },
+    {
+      "type": "text",
+      "element": "ann:actions",
+      "at": {
+        "x": 25,
+        "y": 4
+      },
+      "text": "  ",
+      "class": {
+        "class": "text"
+      }
+    },
+    {
+      "type": "text",
+      "element": "ann:actions",
+      "at": {
+        "x": 27,
+        "y": 4
+      },
+      "text": "[ Request changes ]",
+      "class": {
+        "class": "widget",
+        "widget": "button"
+      }
+    },
+    {
+      "type": "text",
+      "element": "ann:actions",
+      "at": {
+        "x": 46,
+        "y": 4
+      },
+      "text": "  ",
+      "class": {
+        "class": "text"
+      }
+    },
+    {
+      "type": "text",
+      "element": "ann:actions",
+      "at": {
+        "x": 48,
+        "y": 4
+      },
+      "text": "[ Download ]",
+      "class": {
+        "class": "widget",
+        "widget": "button"
+      }
+    },
+    {
+      "type": "text",
+      "element": "ann:actions",
+      "at": {
+        "x": 60,
+        "y": 4
+      },
+      "text": "  ",
+      "class": {
+        "class": "text"
+      }
+    },
+    {
+      "type": "text",
+      "element": "ann:actions",
+      "at": {
+        "x": 62,
+        "y": 4
+      },
+      "text": "[ History ]",
+      "class": {
+        "class": "widget",
+        "widget": "button"
+      }
+    },
+    {
+      "type": "text",
+      "element": "ann:actions",
+      "at": {
+        "x": 75,
+        "y": 4
+      },
+      "text": "②",
+      "class": {
+        "class": "text"
+      }
+    },
+    {
+      "type": "text",
+      "element": "ann:reason",
+      "at": {
+        "x": 2,
+        "y": 6
+      },
+      "text": "Reason ",
+      "class": {
+        "class": "text"
+      }
+    },
+    {
+      "type": "text",
+      "element": "ann:reason",
+      "at": {
+        "x": 9,
+        "y": 6
+      },
+      "text": "[__________________________________________________________]",
+      "class": {
+        "class": "widget",
+        "widget": "input"
+      }
+    },
+    {
+      "type": "text",
+      "element": "ann:reason",
+      "at": {
+        "x": 75,
+        "y": 6
+      },
+      "text": "③",
+      "class": {
+        "class": "text"
+      }
+    },
+    {
+      "type": "text",
+      "element": "ann:status",
+      "at": {
+        "x": 0,
+        "y": 9
+      },
+      "text": "①  status badge from the lifecycle  [R-STY-030, R-STY-031]",
+      "class": {
+        "class": "text"
+      }
+    },
+    {
+      "type": "text",
+      "element": "ann:actions",
+      "at": {
+        "x": 0,
+        "y": 10
+      },
+      "text": "②  only reviewers see these  [R-STY-032, ?Q-STY-002]",
+      "class": {
+        "class": "text"
+      }
+    },
+    {
+      "type": "text",
+      "element": "ann:reason",
+      "at": {
+        "x": 0,
+        "y": 11
+      },
+      "text": "③  required when rejecting  [R-STY-033, AC3]",
+      "class": {
+        "class": "text"
+      }
+    }
+  ],
+  "legend": [
+    {
+      "tag": "R-STY-030",
+      "text": "(not found)",
+      "open": false
+    },
+    {
+      "tag": "R-STY-031",
+      "text": "(not found)",
+      "open": false
+    },
+    {
+      "tag": "R-STY-032",
+      "text": "(not found)",
+      "open": false
+    },
+    {
+      "tag": "?Q-STY-002",
+      "text": "(not found)",
+      "open": true
+    },
+    {
+      "tag": "R-STY-033",
+      "text": "(not found)",
+      "open": false
+    },
+    {
+      "tag": "AC3",
+      "text": "(not found)",
+      "open": false
+    }
+  ],
+  "form": "full",
+  "note": "annotations listed below: too wide for the gutter"
+}

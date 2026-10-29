@@ -1,0 +1,15 @@
+[package]
+name = "xtask"
+description = "Development tasks for qboot: ci, brand"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+anyhow.workspace = true
+clap.workspace = true
+resvg.workspace = true
+
+[lints]
+workspace = true

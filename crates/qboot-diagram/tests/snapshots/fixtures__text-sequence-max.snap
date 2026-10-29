@@ -1,0 +1,49 @@
+---
+source: crates/qboot-diagram/tests/fixtures.rs
+expression: t.text
+---
+Submitting a document
+(shown as list: too wide to draw)
+ 1. Browser → Approvals API : submit document  [R-ARC-100]
+ 2. Approvals API → SSO gateway : check permissions  [R-ARC-101]
+ 3. SSO gateway ⇢ Approvals API : granted  [R-ARC-102, ?Q-ARC-002]
+ 4. Approvals API → Doc store : save draft  [R-ARC-103]
+ 5. Doc store ⇢ Approvals API : document id  [R-ARC-104]
+ 6. Approvals API ▷ Notify queue : enqueue reviewer notice  [R-ARC-105]
+ 7. Notify queue ▷ Mailer : deliver notice  [R-ARC-106]
+ 8. Mailer → Mailer : render template  [R-ARC-107]
+ 9. Approvals API ⇢ Browser : 202 accepted  [R-ARC-108, ?Q-ARC-008]
+10. Browser → Approvals API : poll status  [R-ARC-109]
+11. Approvals API → Doc store : read status  [R-ARC-110]
+12. Doc store ⇢ Approvals API : in review  [R-ARC-111]
+13. Approvals API ⇢ Browser : status  [R-ARC-112]
+14. Mailer ▷ Notify queue : ack  [R-ARC-113]
+15. Browser → Browser : show banner  [R-ARC-114, ?Q-ARC-014]
+16. Approvals API ▷ SSO gateway : audit access  [R-ARC-115]
+
+Legend
+  R-ARC-090  (not found)
+  R-ARC-091  (not found)
+  R-ARC-092  (not found)
+  R-ARC-093  (not found)
+  R-ARC-094  (not found)
+  R-ARC-095  (not found)
+  R-ARC-100  (not found)
+  R-ARC-101  (not found)
+  R-ARC-102  (not found)
+  ?Q-ARC-002 (not found)  ◀ open
+  R-ARC-103  (not found)
+  R-ARC-104  (not found)
+  R-ARC-105  (not found)
+  R-ARC-106  (not found)
+  R-ARC-107  (not found)
+  R-ARC-108  (not found)
+  ?Q-ARC-008 (not found)  ◀ open
+  R-ARC-109  (not found)
+  R-ARC-110  (not found)
+  R-ARC-111  (not found)
+  R-ARC-112  (not found)
+  R-ARC-113  (not found)
+  R-ARC-114  (not found)
+  ?Q-ARC-014 (not found)  ◀ open
+  R-ARC-115  (not found)
