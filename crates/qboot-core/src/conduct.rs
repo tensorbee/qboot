@@ -1403,7 +1403,10 @@ impl Engine {
                     inputs.remove(&review::report_path(&ledger));
                     crate::execution::publication::require_metadata(self.root(), &inputs)?;
                     #[cfg(unix)]
-                    if kind == Kind::QuestionBatch {
+                    if kind == Kind::QuestionBatch
+                        || (kind == Kind::AnswerAnalysis
+                            && crate::knowledge::store::generations::enabled(&current)?)
+                    {
                         // The escalated ledger is an output of the earlier
                         // attempt. Pin its current bytes at this explicit
                         // operator transition, rather than reuse its original
@@ -1675,7 +1678,11 @@ impl Engine {
             Default::default()
         };
         #[cfg(unix)]
-        if kind == Kind::QuestionBatch && project.catalogue.is_some() {
+        if project.catalogue.is_some()
+            && (kind == Kind::QuestionBatch
+                || (kind == Kind::AnswerAnalysis
+                    && crate::knowledge::store::generations::enabled(project)?))
+        {
             context::merge_inputs(
                 &mut metadata_inputs,
                 crate::execution::publication::round::inputs(project, &run_id)?,
@@ -2195,6 +2202,15 @@ impl Engine {
                 }
             }
             Kind::AnswerAnalysis => {
+                #[cfg(unix)]
+                if project.catalogue.is_some()
+                    && crate::knowledge::store::generations::enabled(&project)?
+                {
+                    let outcome = self.publish_reviewed_analysis(value, ledger, reason)?;
+                    drop(publication);
+                    self.reload();
+                    return Ok(outcome);
+                }
                 let a: AnswerAnalysis = serde_json::from_value(value)
                     .map_err(|e| refused(format!("accepted analysis: {e}")))?;
                 let (c, summary) = interview::apply_analysis(&project, &scope, &a, &now_rfc3339());

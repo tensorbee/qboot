@@ -11,6 +11,27 @@ its renewed full CI/native checks pass (386 core, 61 UI, 232 browser/performance
 p95 = 4 ms; local signed-development bundle with real PDF/DOCX jobs). Valid negative findings and legacy
 review behaviour are preserved. Feature execution/UI and M11 remain incomplete.
 
+## Subsequent quota and analysis continuation
+
+See [`work-in-progress/analysis-question-generation-continuation/README.md`](work-in-progress/analysis-question-generation-continuation/README.md)
+and [`work-in-progress/question-publication-budget-continuation/README.md`](work-in-progress/question-publication-budget-continuation/README.md).
+The actual accepted analysis producer now has generation provenance in the
+initialized development fixture. Its 17-boundary recovery, status-only preservation,
+original-summary retry, empty/zero-round and real override controls pass. Complete
+read admission refuses oversized new writes before publication; a captured genuine
+older partial intent recovers its four remaining outputs without a model. Core
+regressions pass at 409 unit tests; strict lint and twenty Sources checks pass.
+Full CI passes in 682.6s against 751 matching inputs, including the mode/byte-preserved
+legacy fixture: 409 core, 61 UI, 232 browser/performance checks; p95 5 ms. The
+25.78 MiB macOS app passes strict local signature and embedded PDF/DOCX checks.
+Production generation/typed activation remains off.
+
+Next genuine producers remain playback/wireframe, document and automatic finding,
+and reviewed/direct finding framing. Then complete typed answer/information intake,
+event-aware analysis, cited synthesis/wiki, feature microtask/skill/guard selection,
+automatic Qwen execution and sprint verification/review/close. Do not restart the
+original pilot or claim whole-feature Qwen qualification from these mock controls.
+
 ## Current question-generation continuation, 7 November
 
 See [`work-in-progress/question-generation-continuation/README.md`](work-in-progress/question-generation-continuation/README.md).
@@ -792,3 +813,9 @@ developer-scoped; automatic decision selection and context preparation are still
 required. No trial qualifies broad intent → LLD → precise tasks → Qwen-only
 implementation. M11 remains incomplete; the original stopped pilot and Git
 references are unchanged. Accepted Qwen helper count remains six.
+
+Latest quota/analysis checkpoint validation: full CI passed in 682.6s against
+751 matching inputs (409 core unit, 61 UI, 232 browser/performance checks), plus
+strict native signature and real embedded PDF/DOCX jobs. See
+[`qualification`](work-in-progress/analysis-question-generation-continuation/qualification.json).
+This supersedes pending-validation statements for this slice only; M11 remains open.

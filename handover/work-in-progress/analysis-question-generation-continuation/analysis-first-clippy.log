@@ -1,0 +1,18 @@
+    Checking qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+    Checking qboot-testkit v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-testkit)
+error: unneeded `return` statement
+    --> crates/qboot-core/src/conduct/question_publication.rs:1016:9
+     |
+1016 | ...   return json!({"new_requirements":[{"key":"tm...ot keeps the initial deployment simple."}]});
+     |       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^...^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+     |
+     = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#needless_return
+     = note: `-D clippy::needless-return` implied by `-D warnings`
+     = help: to override `-D warnings` add `#[allow(clippy::needless_return)]`
+help: remove `return`
+     |
+1016 -         return json!({"new_requirements":[{"key":"tmp:1","text":"The coordinator sends invitations.","sources":["Q-VIS-001"]}],"superseded":[],"assumptions":[],"retired":[],"category_updates":[{"category":"actors","status":"confirmed","evidence":["tmp:1"]}],"contradictions":[{"between":["A-INTAKE-I6","A-INTAKE-I7"],"explanation":"The intake defaults need confirmation.","question":"Which deployment should the pilot use?","why":"Deployment determines the integration boundary.","proposed_default":"Local pilot","options":["Local pilot","Hosted pilot"],"recommendation_reason":"A local pilot keeps the initial deployment simple."}]});
+1016 +         json!({"new_requirements":[{"key":"tmp:1","text":"The coordinator sends invitations.","sources":["Q-VIS-001"]}],"superseded":[],"assumptions":[],"retired":[],"category_updates":[{"category":"actors","status":"confirmed","evidence":["tmp:1"]}],"contradictions":[{"between":["A-INTAKE-I6","A-INTAKE-I7"],"explanation":"The intake defaults need confirmation.","question":"Which deployment should the pilot use?","why":"Deployment determines the integration boundary.","proposed_default":"Local pilot","options":["Local pilot","Hosted pilot"],"recommendation_reason":"A local pilot keeps the initial deployment simple."}]})
+     |
+
+error: could not compile `qboot-core` (lib test) due to 1 previous error

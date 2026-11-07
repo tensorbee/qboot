@@ -1,0 +1,26 @@
+   Compiling qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+   Compiling qboot-testkit v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-testkit)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 9.39s
+     Running unittests src/lib.rs (target/debug/deps/qboot_core-42371714ff1a0ef5)
+
+running 17 tests
+test conduct::question_publication::tests::adding_a_contradiction_cannot_adopt_foreign_notes_in_an_existing_adhoc_round ... ok
+test conduct::question_publication::tests::a_missing_later_payload_blocks_all_further_round_writes ... ok
+test conduct::question_publication::tests::a_round_cannot_adopt_an_after_target_before_installing_its_intent ... ok
+test conduct::question_publication::tests::an_explicit_question_review_override_keeps_its_real_authority ... ok
+test conduct::question_publication::tests::a_valid_replacement_pair_cannot_borrow_an_older_operation ... ok
+test conduct::question_publication::tests::resetting_a_journal_and_checkpoint_cannot_reinitialize_known_generation_history ... ok
+test conduct::question_publication::tests::retrying_a_committed_generation_acknowledges_without_restoring_old_answers ... ok
+test conduct::question_publication::tests::a_reviewed_round_records_the_actual_generated_pair ... ok
+test conduct::question_publication::tests::known_generation_head_is_required_and_reads_stay_on_the_held_project_root ... ok
+test conduct::question_publication::tests::generated_membership_is_required_even_for_registered_rows_and_retained_pairs ... ok
+test conduct::question_publication::tests::a_real_legacy_over_budget_intent_recovers_without_repeating_completed_writes ... ok
+test conduct::question_publication::tests::an_empty_generation_and_a_decorated_contradiction_preserve_actual_producer_bytes ... ok
+test conduct::question_publication::tests::ordinary_projects_are_not_activated_and_copied_pairs_do_not_create_membership ... ok
+test conduct::question_publication::tests::an_oversized_read_population_cannot_leave_a_round_permanently_pending ... ok
+test conduct::question_publication::tests::damaged_generation_evidence_stops_before_any_additional_output ... ok
+test conduct::question_publication::tests::an_interrupted_reviewed_round_recovers_without_repeating_the_model ... ok
+test conduct::question_publication::tests::generation_and_complete_round_recover_at_every_output_boundary ... ok
+
+test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 386 filtered out; finished in 19.93s
+

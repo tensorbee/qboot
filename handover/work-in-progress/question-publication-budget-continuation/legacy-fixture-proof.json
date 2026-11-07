@@ -1,0 +1,676 @@
+{
+  "origin": "Actual initialized project and normal mock Engine RunRound using the pre-admission a88cb5f implementation, captured after cumulative quota exhaustion. No fabricated ledger/approvals.",
+  "original_archive_sha256": "05a57ba923dc5b08aad6241236f8ae01deb4d2b1568a378c0a3cd0ea567ff9a0",
+  "original_archive_preserved": true,
+  "portable_archive_sha256": "41bd5e0e9924d993aee8b3cc67b6117ef0cecbc15cc5f013af923545a8d2d071",
+  "portable_compressed_bytes": 79369,
+  "portable_uncompressed_bytes": 13258341,
+  "portable_conversion": "Remove only macOS AppleDouble/xattr transport headers; every logical project file byte and mode verified unchanged against the retained original.",
+  "omitted_appledouble_entries": [
+    "._project",
+    "project/._Cargo.toml",
+    "project/._crates",
+    "project/._CONVENTIONS.md",
+    "project/._.qboot",
+    "project/._docs",
+    "project/._lessons.md",
+    "project/._.gitignore",
+    "project/._scripts",
+    "project/._qboot.toml",
+    "project/scripts/._check.sh",
+    "project/docs/._budget-reference-16.md",
+    "project/docs/._budget-reference-22.md",
+    "project/docs/._requirements.md",
+    "project/docs/._budget-reference-2.md",
+    "project/docs/._budget-reference-12.md",
+    "project/docs/._budget-reference-6.md",
+    "project/docs/._budget-reference-13.md",
+    "project/docs/._budget-reference-7.md",
+    "project/docs/._budget-reference-17.md",
+    "project/docs/._budget-reference-23.md",
+    "project/docs/._budget-reference-3.md",
+    "project/docs/._budget-reference-8.md",
+    "project/docs/._diagrams",
+    "project/docs/._assumptions.md",
+    "project/docs/._budget-reference-18.md",
+    "project/docs/._budget-reference-19.md",
+    "project/docs/._budget-reference-9.md",
+    "project/docs/._requirements.toml",
+    "project/docs/._interview",
+    "project/docs/._intake.md",
+    "project/docs/._questions.md",
+    "project/docs/._budget-reference-10.md",
+    "project/docs/._budget-reference-4.md",
+    "project/docs/._budget-reference-14.md",
+    "project/docs/._assumptions.toml",
+    "project/docs/._budget-reference-20.md",
+    "project/docs/._budget-reference-0.md",
+    "project/docs/._budget-reference-15.md",
+    "project/docs/._budget-reference-21.md",
+    "project/docs/._budget-reference-1.md",
+    "project/docs/._questions.toml",
+    "project/docs/._reports",
+    "project/docs/._budget-reference-11.md",
+    "project/docs/._budget-reference-5.md",
+    "project/docs/reports/._reviews",
+    "project/docs/interview/._vision",
+    "project/docs/interview/vision/._coverage.toml",
+    "project/docs/interview/vision/._round-01.md",
+    "project/docs/interview/vision/._coverage.md",
+    "project/docs/diagrams/._conventions.md",
+    "project/.qboot/._lock",
+    "project/.qboot/._schemas",
+    "project/.qboot/._ids.toml",
+    "project/.qboot/._knowledge",
+    "project/.qboot/._execution",
+    "project/.qboot/._state.toml",
+    "project/.qboot/._review",
+    "project/.qboot/._prompts",
+    "project/.qboot/prompts/._reviewer.md",
+    "project/.qboot/prompts/._task-carder.md",
+    "project/.qboot/prompts/._test-auditor.md",
+    "project/.qboot/prompts/._spec-writer.md",
+    "project/.qboot/prompts/._feature-designer.md",
+    "project/.qboot/prompts/._wireframer.md",
+    "project/.qboot/prompts/._repairer.md",
+    "project/.qboot/prompts/._story-splitter.md",
+    "project/.qboot/prompts/._test-writer.md",
+    "project/.qboot/prompts/._playback.md",
+    "project/.qboot/prompts/._interviewer.md",
+    "project/.qboot/prompts/._test-lister.md",
+    "project/.qboot/prompts/._question-framer.md",
+    "project/.qboot/prompts/._implementer.md",
+    "project/.qboot/prompts/._answer-analyst.md",
+    "project/.qboot/execution/._staging",
+    "project/.qboot/execution/._publication.json",
+    "project/.qboot/execution/staging/._20261107205053-question_batch-4f06",
+    "project/.qboot/execution/staging/20261107205053-question_batch-4f06/._9",
+    "project/.qboot/execution/staging/20261107205053-question_batch-4f06/._11",
+    "project/.qboot/execution/staging/20261107205053-question_batch-4f06/._1",
+    "project/.qboot/execution/staging/20261107205053-question_batch-4f06/._10",
+    "project/.qboot/execution/staging/20261107205053-question_batch-4f06/._4",
+    "project/.qboot/execution/staging/20261107205053-question_batch-4f06/._3",
+    "project/.qboot/execution/staging/20261107205053-question_batch-4f06/._12",
+    "project/.qboot/execution/staging/20261107205053-question_batch-4f06/._2",
+    "project/.qboot/knowledge/._documents.json",
+    "project/.qboot/knowledge/._init.json",
+    "project/.qboot/schemas/._test_audit.schema.json",
+    "project/.qboot/schemas/._spec_draft.schema.json",
+    "project/.qboot/schemas/._review_findings.schema.json",
+    "project/.qboot/schemas/._diagram_set.schema.json",
+    "project/.qboot/schemas/._feature_design.schema.json",
+    "project/.qboot/schemas/._common.schema.json",
+    "project/.qboot/schemas/._question_batch.schema.json",
+    "project/.qboot/schemas/._question_framing.schema.json",
+    "project/.qboot/schemas/._task_cards.schema.json",
+    "project/.qboot/schemas/._test_list.schema.json",
+    "project/.qboot/schemas/._test_dispute.schema.json",
+    "project/.qboot/schemas/._answer_analysis.schema.json",
+    "project/.qboot/schemas/._question_assessment.schema.json",
+    "project/.qboot/schemas/._story_set.schema.json",
+    "project/.qboot/schemas/._code_change.schema.json",
+    "project/crates/._project",
+    "project/crates/._project-core",
+    "project/crates/project-core/._Cargo.toml",
+    "project/crates/project-core/._src",
+    "project/crates/project-core/src/._lib.rs",
+    "project/crates/project/._Cargo.toml",
+    "project/crates/project/._src",
+    "project/crates/project/src/._main.rs"
+  ],
+  "intent_sha256": "cbb2b1a9f9cb77ea39fd62ecb8f0fcff108482611e6df9876e4d1c8306634bc9",
+  "review_run": "20261107205053-question_batch-4f06",
+  "already_after_outputs": [
+    "docs/interview/vision/round-01.md",
+    "docs/requirements.toml",
+    "docs/requirements.md",
+    "docs/assumptions.toml",
+    "docs/assumptions.md",
+    "docs/questions.toml",
+    "docs/questions.md",
+    "docs/interview/vision/coverage.toml",
+    "docs/interview/vision/coverage.md"
+  ],
+  "remaining_outputs": [
+    ".qboot/ids.toml",
+    ".qboot/review/20261107205053-question_batch-4f06.toml",
+    "docs/reports/reviews/20261107-205053-round-01.md",
+    ".qboot/state.toml"
+  ],
+  "logical_project_files": [
+    {
+      "path": "project/Cargo.toml",
+      "sha256": "e794af4b117f0f011d8f720eacd5731398a91f065c269028e4d923d2607e376b",
+      "bytes": 88,
+      "mode": "0o644"
+    },
+    {
+      "path": "project/CONVENTIONS.md",
+      "sha256": "31fac21e390f7baca16125eb0af0fabdd0d001d57f8e9945ebc7832204759186",
+      "bytes": 1503,
+      "mode": "0o644"
+    },
+    {
+      "path": "project/lessons.md",
+      "sha256": "341ef5385de703fb04f4eaae676424388e67abe95cc6fad5bd9649a97b1faff1",
+      "bytes": 104,
+      "mode": "0o644"
+    },
+    {
+      "path": "project/.gitignore",
+      "sha256": "4fe8086891ea821e20614bd7285fdf3ebf06ed55ca4c8dde308694eb93759e3f",
+      "bytes": 44,
+      "mode": "0o644"
+    },
+    {
+      "path": "project/qboot.toml",
+      "sha256": "2e3045c681bcd18a3ef0e2bc6d71a885d5169003e4b108174a5420c1afa9cfd7",
+      "bytes": 744,
+      "mode": "0o644"
+    },
+    {
+      "path": "project/scripts/check.sh",
+      "sha256": "6aecfddc2ca4512b248fbd07b8bb0c2876260f160edc233ae100fa52b53a2130",
+      "bytes": 448,
+      "mode": "0o755"
+    },
+    {
+      "path": "project/docs/budget-reference-16.md",
+      "sha256": "d7ef0f68ce68349f6345ccfee3b6b8a19f9a7cf29c4f1a43580bc80d39319a8f",
+      "bytes": 546000,
+      "mode": "0o644"
+    },
+    {
+      "path": "project/docs/budget-reference-22.md",
+      "sha256": "d7ef0f68ce68349f6345ccfee3b6b8a19f9a7cf29c4f1a43580bc80d39319a8f",
+      "bytes": 546000,
+      "mode": "0o644"
+    },
+    {
+      "path": "project/docs/requirements.md",
+      "sha256": "1fd0b5c908652dfa2fff8ac080845f3356bbeef207f81ce7cb29561c755d272d",
+      "bytes": 88,
+      "mode": "0o644"
+    },
+    {
+      "path": "project/docs/budget-reference-2.md",
+      "sha256": "d7ef0f68ce68349f6345ccfee3b6b8a19f9a7cf29c4f1a43580bc80d39319a8f",
+      "bytes": 546000,
+      "mode": "0o644"
+    },
+    {
+      "path": "project/docs/budget-reference-12.md",
+      "sha256": "d7ef0f68ce68349f6345ccfee3b6b8a19f9a7cf29c4f1a43580bc80d39319a8f",
+      "bytes": 546000,
+      "mode": "0o644"
+    },
+    {
+      "path": "project/docs/budget-reference-6.md",
+      "sha256": "d7ef0f68ce68349f6345ccfee3b6b8a19f9a7cf29c4f1a43580bc80d39319a8f",
+      "bytes": 546000,
+      "mode": "0o644"
+    },
+    {
+      "path": "project/docs/budget-reference-13.md",
+      "sha256": "d7ef0f68ce68349f6345ccfee3b6b8a19f9a7cf29c4f1a43580bc80d39319a8f",
+      "bytes": 546000,
+      "mode": "0o644"
+    },
+    {
+      "path": "project/docs/budget-reference-7.md",
+      "sha256": "d7ef0f68ce68349f6345ccfee3b6b8a19f9a7cf29c4f1a43580bc80d39319a8f",
+      "bytes": 546000,
+      "mode": "0o644"
+    },
+    {
+      "path": "project/docs/budget-reference-17.md",
+      "sha256": "d7ef0f68ce68349f6345ccfee3b6b8a19f9a7cf29c4f1a43580bc80d39319a8f",
+      "bytes": 546000,
+      "mode": "0o644"
+    },
+    {
+      "path": "project/docs/budget-reference-23.md",
+      "sha256": "d7ef0f68ce68349f6345ccfee3b6b8a19f9a7cf29c4f1a43580bc80d39319a8f",
+      "bytes": 546000,
+      "mode": "0o644"
+    },
+    {
+      "path": "project/docs/budget-reference-3.md",
+      "sha256": "d7ef0f68ce68349f6345ccfee3b6b8a19f9a7cf29c4f1a43580bc80d39319a8f",
+      "bytes": 546000,
+      "mode": "0o644"
+    },
+    {
+      "path": "project/docs/budget-reference-8.md",
+      "sha256": "d7ef0f68ce68349f6345ccfee3b6b8a19f9a7cf29c4f1a43580bc80d39319a8f",
+      "bytes": 546000,
+      "mode": "0o644"
+    },
+    {
+      "path": "project/docs/assumptions.md",
+      "sha256": "0c28a93869a8b2d64a1a8ba35671f9f1f3ec82881b7256325526cd28f26e2425",
+      "bytes": 1264,
+      "mode": "0o644"
+    },
+    {
+      "path": "project/docs/budget-reference-18.md",
+      "sha256": "d7ef0f68ce68349f6345ccfee3b6b8a19f9a7cf29c4f1a43580bc80d39319a8f",
+      "bytes": 546000,
+      "mode": "0o644"
+    },
+    {
+      "path": "project/docs/budget-reference-19.md",
+      "sha256": "d7ef0f68ce68349f6345ccfee3b6b8a19f9a7cf29c4f1a43580bc80d39319a8f",
+      "bytes": 546000,
+      "mode": "0o644"
+    },
+    {
+      "path": "project/docs/budget-reference-9.md",
+      "sha256": "d7ef0f68ce68349f6345ccfee3b6b8a19f9a7cf29c4f1a43580bc80d39319a8f",
+      "bytes": 546000,
+      "mode": "0o644"
+    },
+    {
+      "path": "project/docs/requirements.toml",
+      "sha256": "f5b09cc614f15557e422a5c6760ecb4e52cea2e2d6988ef8fad857efb06d21d4",
+      "bytes": 17,
+      "mode": "0o644"
+    },
+    {
+      "path": "project/docs/intake.md",
+      "sha256": "a7a3ed627e52d731007485771445db53a89886dacb6a134d2a675f61feadc750",
+      "bytes": 338,
+      "mode": "0o644"
+    },
+    {
+      "path": "project/docs/questions.md",
+      "sha256": "88fc3e9f782268c68cd93fcf99f1e6c295ca0148af681a7d736e1ead0a619923",
+      "bytes": 249,
+      "mode": "0o644"
+    },
+    {
+      "path": "project/docs/budget-reference-10.md",
+      "sha256": "d7ef0f68ce68349f6345ccfee3b6b8a19f9a7cf29c4f1a43580bc80d39319a8f",
+      "bytes": 546000,
+      "mode": "0o644"
+    },
+    {
+      "path": "project/docs/budget-reference-4.md",
+      "sha256": "d7ef0f68ce68349f6345ccfee3b6b8a19f9a7cf29c4f1a43580bc80d39319a8f",
+      "bytes": 546000,
+      "mode": "0o644"
+    },
+    {
+      "path": "project/docs/budget-reference-14.md",
+      "sha256": "d7ef0f68ce68349f6345ccfee3b6b8a19f9a7cf29c4f1a43580bc80d39319a8f",
+      "bytes": 546000,
+      "mode": "0o644"
+    },
+    {
+      "path": "project/docs/assumptions.toml",
+      "sha256": "47b8facbf7f7b98b83caec37ccf2dedb89c399b7a0d533c3eb98b5cfe9910e8b",
+      "bytes": 1868,
+      "mode": "0o644"
+    },
+    {
+      "path": "project/docs/budget-reference-20.md",
+      "sha256": "d7ef0f68ce68349f6345ccfee3b6b8a19f9a7cf29c4f1a43580bc80d39319a8f",
+      "bytes": 546000,
+      "mode": "0o644"
+    },
+    {
+      "path": "project/docs/budget-reference-0.md",
+      "sha256": "d7ef0f68ce68349f6345ccfee3b6b8a19f9a7cf29c4f1a43580bc80d39319a8f",
+      "bytes": 546000,
+      "mode": "0o644"
+    },
+    {
+      "path": "project/docs/budget-reference-15.md",
+      "sha256": "d7ef0f68ce68349f6345ccfee3b6b8a19f9a7cf29c4f1a43580bc80d39319a8f",
+      "bytes": 546000,
+      "mode": "0o644"
+    },
+    {
+      "path": "project/docs/budget-reference-21.md",
+      "sha256": "d7ef0f68ce68349f6345ccfee3b6b8a19f9a7cf29c4f1a43580bc80d39319a8f",
+      "bytes": 546000,
+      "mode": "0o644"
+    },
+    {
+      "path": "project/docs/budget-reference-1.md",
+      "sha256": "d7ef0f68ce68349f6345ccfee3b6b8a19f9a7cf29c4f1a43580bc80d39319a8f",
+      "bytes": 546000,
+      "mode": "0o644"
+    },
+    {
+      "path": "project/docs/questions.toml",
+      "sha256": "b363e289efdb8f077acde20d72d74b5849f8cba7bf6b8c43a35a04df1d86c7b3",
+      "bytes": 425,
+      "mode": "0o644"
+    },
+    {
+      "path": "project/docs/budget-reference-11.md",
+      "sha256": "d7ef0f68ce68349f6345ccfee3b6b8a19f9a7cf29c4f1a43580bc80d39319a8f",
+      "bytes": 546000,
+      "mode": "0o644"
+    },
+    {
+      "path": "project/docs/budget-reference-5.md",
+      "sha256": "d7ef0f68ce68349f6345ccfee3b6b8a19f9a7cf29c4f1a43580bc80d39319a8f",
+      "bytes": 546000,
+      "mode": "0o644"
+    },
+    {
+      "path": "project/docs/interview/vision/coverage.toml",
+      "sha256": "c2d9b16374eea6d37a7ef76bda6e79b0cb39b42786506f4e45b491a00200497f",
+      "bytes": 759,
+      "mode": "0o644"
+    },
+    {
+      "path": "project/docs/interview/vision/round-01.md",
+      "sha256": "3fbd853b855ec361bd43a59a7c9802fbabb0c9349340d56400c9c2a004f7bfbe",
+      "bytes": 432,
+      "mode": "0o644"
+    },
+    {
+      "path": "project/docs/interview/vision/coverage.md",
+      "sha256": "badbc40c473e91873ff6b03b6c0daccaade96ef50fa490e36a5f6b6d95a92063",
+      "bytes": 407,
+      "mode": "0o644"
+    },
+    {
+      "path": "project/docs/diagrams/conventions.md",
+      "sha256": "d26cd768dc4d7b18ffb9b7091a0eb07c6fb5d50120e82df1a1dc7cb15679d946",
+      "bytes": 3096,
+      "mode": "0o644"
+    },
+    {
+      "path": "project/.qboot/lock",
+      "sha256": "80fb9fceee399dc484032c7919a9fedd71b4d6124cc4b4fd74f3c8457dbc3b12",
+      "bytes": 6,
+      "mode": "0o600"
+    },
+    {
+      "path": "project/.qboot/ids.toml",
+      "sha256": "8b76ae0fc3efb58ca787b2e9a95a8bfa834f00bf02cf46267862e11778011e48",
+      "bytes": 13,
+      "mode": "0o600"
+    },
+    {
+      "path": "project/.qboot/state.toml",
+      "sha256": "b66a83a24cd9614d1ab6b207fd6fcba98182d23fccd402f1c9bdcb0b0bb741f4",
+      "bytes": 2807,
+      "mode": "0o600"
+    },
+    {
+      "path": "project/.qboot/prompts/reviewer.md",
+      "sha256": "271a2c0ae75060caa93450c8ff62810615dc25c43579d8859eacef2feae21db3",
+      "bytes": 3967,
+      "mode": "0o600"
+    },
+    {
+      "path": "project/.qboot/prompts/task-carder.md",
+      "sha256": "7db3d878ac788c1a7dc2973101c7ac851a586ef4642390df562bf8051e4e120b",
+      "bytes": 2339,
+      "mode": "0o600"
+    },
+    {
+      "path": "project/.qboot/prompts/test-auditor.md",
+      "sha256": "f32430ca07559fda695dd4e9a7151d61d75196ab18ff47f6e54924f4cd56710a",
+      "bytes": 1163,
+      "mode": "0o600"
+    },
+    {
+      "path": "project/.qboot/prompts/spec-writer.md",
+      "sha256": "150887947bd75a96cdc8500de4e05b6673dea93b8a29d8be8ab7ada2696c759c",
+      "bytes": 2068,
+      "mode": "0o600"
+    },
+    {
+      "path": "project/.qboot/prompts/feature-designer.md",
+      "sha256": "c2d51da5638ae77ba6912a3d99b2e44fea69ad3f5c8328e53f8e3bf83b8e6cf9",
+      "bytes": 3097,
+      "mode": "0o600"
+    },
+    {
+      "path": "project/.qboot/prompts/wireframer.md",
+      "sha256": "977162ef64d50607b32288ced2e04a5fcefcaffae53dd35c5ff7822dba87a9ae",
+      "bytes": 1860,
+      "mode": "0o600"
+    },
+    {
+      "path": "project/.qboot/prompts/repairer.md",
+      "sha256": "147b592433a509c6ad7538c487206aed417dde794c23ca91710d94919d443dee",
+      "bytes": 2571,
+      "mode": "0o600"
+    },
+    {
+      "path": "project/.qboot/prompts/story-splitter.md",
+      "sha256": "133715a39aac01c02f5420c1d2d483a2a416d7947b14b782907be65b8dcb664c",
+      "bytes": 1925,
+      "mode": "0o600"
+    },
+    {
+      "path": "project/.qboot/prompts/test-writer.md",
+      "sha256": "147bf09acb244a660cb9705b9aadd1c0b2c0be0c4daa6a993949164c281a0bb6",
+      "bytes": 1721,
+      "mode": "0o600"
+    },
+    {
+      "path": "project/.qboot/prompts/playback.md",
+      "sha256": "5d098088d91ce6962c81a03f37a87bf9026ce0259e0f3453a98b920bc1c4bdfe",
+      "bytes": 2783,
+      "mode": "0o600"
+    },
+    {
+      "path": "project/.qboot/prompts/interviewer.md",
+      "sha256": "1b06960c0a7d8dea9deca8ac6e2874ea37389da86b67ea7753c5c4c9313634dd",
+      "bytes": 4625,
+      "mode": "0o600"
+    },
+    {
+      "path": "project/.qboot/prompts/test-lister.md",
+      "sha256": "facd1e263052db020e9b4f5927cd23565b7274169806b4eedaa64769c9af52c8",
+      "bytes": 1023,
+      "mode": "0o600"
+    },
+    {
+      "path": "project/.qboot/prompts/question-framer.md",
+      "sha256": "567a76b29cc9819ed581e42e9c71defd7bd4039f64471909cbb936a25ff1b134",
+      "bytes": 1250,
+      "mode": "0o600"
+    },
+    {
+      "path": "project/.qboot/prompts/implementer.md",
+      "sha256": "a908d5cb52532fc4a05a7ae250a413e89c90526dac98e7b595ba93748f6ed778",
+      "bytes": 1305,
+      "mode": "0o600"
+    },
+    {
+      "path": "project/.qboot/prompts/answer-analyst.md",
+      "sha256": "f67b055074a5797755a33b60dedda6e06ab840b07ab47242f9163e6ea3737d44",
+      "bytes": 2795,
+      "mode": "0o600"
+    },
+    {
+      "path": "project/.qboot/execution/publication.json",
+      "sha256": "cbb2b1a9f9cb77ea39fd62ecb8f0fcff108482611e6df9876e4d1c8306634bc9",
+      "bytes": 33714,
+      "mode": "0o600"
+    },
+    {
+      "path": "project/.qboot/execution/staging/20261107205053-question_batch-4f06/9",
+      "sha256": "ff103d025af12ef43547508901a9372e8d494dca5be252fdd45b30d2de39567c",
+      "bytes": 23,
+      "mode": "0o600"
+    },
+    {
+      "path": "project/.qboot/execution/staging/20261107205053-question_batch-4f06/11",
+      "sha256": "06d82d30a182096ce3b6374e3b23c6cb7feeed0dabc3e37b18f22da7553b1a22",
+      "bytes": 414,
+      "mode": "0o644"
+    },
+    {
+      "path": "project/.qboot/execution/staging/20261107205053-question_batch-4f06/1",
+      "sha256": "f5b09cc614f15557e422a5c6760ecb4e52cea2e2d6988ef8fad857efb06d21d4",
+      "bytes": 17,
+      "mode": "0o644"
+    },
+    {
+      "path": "project/.qboot/execution/staging/20261107205053-question_batch-4f06/10",
+      "sha256": "e3615f65535491deb5f8f07f1ca223b7221575a8ee292c311a17970f85fac7bc",
+      "bytes": 5935,
+      "mode": "0o600"
+    },
+    {
+      "path": "project/.qboot/execution/staging/20261107205053-question_batch-4f06/4",
+      "sha256": "0c28a93869a8b2d64a1a8ba35671f9f1f3ec82881b7256325526cd28f26e2425",
+      "bytes": 1264,
+      "mode": "0o644"
+    },
+    {
+      "path": "project/.qboot/execution/staging/20261107205053-question_batch-4f06/3",
+      "sha256": "47b8facbf7f7b98b83caec37ccf2dedb89c399b7a0d533c3eb98b5cfe9910e8b",
+      "bytes": 1868,
+      "mode": "0o644"
+    },
+    {
+      "path": "project/.qboot/execution/staging/20261107205053-question_batch-4f06/12",
+      "sha256": "96df6bb62742a01dd17806cf0626fc65f3da6e9f419990eff621dc8ee820aaf5",
+      "bytes": 3722,
+      "mode": "0o600"
+    },
+    {
+      "path": "project/.qboot/execution/staging/20261107205053-question_batch-4f06/2",
+      "sha256": "1fd0b5c908652dfa2fff8ac080845f3356bbeef207f81ce7cb29561c755d272d",
+      "bytes": 88,
+      "mode": "0o644"
+    },
+    {
+      "path": "project/.qboot/knowledge/documents.json",
+      "sha256": "2b3a98e65b31863ad0fab3fbf1db0560f38b356c0268ee6f818ca78b589858f4",
+      "bytes": 268,
+      "mode": "0o600"
+    },
+    {
+      "path": "project/.qboot/knowledge/init.json",
+      "sha256": "6492c88cae7310d2b42e74e39e8fb7ce2ddf096e40dacf71f28a3d76561dbd0f",
+      "bytes": 5667,
+      "mode": "0o600"
+    },
+    {
+      "path": "project/.qboot/schemas/test_audit.schema.json",
+      "sha256": "9438c86a9445c1798a4e56f2ed58977fd4bc7e879970732b7734670258d9f4db",
+      "bytes": 881,
+      "mode": "0o600"
+    },
+    {
+      "path": "project/.qboot/schemas/spec_draft.schema.json",
+      "sha256": "e05616ed11df5649cf41ee97a5206b0c9d845316e925cc69874ac23b82e0767a",
+      "bytes": 3435,
+      "mode": "0o600"
+    },
+    {
+      "path": "project/.qboot/schemas/review_findings.schema.json",
+      "sha256": "7e23bfd1e59ce550c60529c1335346f7c4a9c6cf1e668bb5575caaaf34fd98fd",
+      "bytes": 4815,
+      "mode": "0o600"
+    },
+    {
+      "path": "project/.qboot/schemas/diagram_set.schema.json",
+      "sha256": "037f1bbe4781b78b5d9a97a5d2825eb215dfae257161fbb11d53d991a5c808cc",
+      "bytes": 14476,
+      "mode": "0o600"
+    },
+    {
+      "path": "project/.qboot/schemas/feature_design.schema.json",
+      "sha256": "23161da442fd14caf6f08bd7fcb2ea3856010ff36f583aae90fdaa0c656166c0",
+      "bytes": 4647,
+      "mode": "0o600"
+    },
+    {
+      "path": "project/.qboot/schemas/common.schema.json",
+      "sha256": "592d0333fe4b625d984fb6a633bd2c5d5213f7adfa95306462de3eb039d185ff",
+      "bytes": 4417,
+      "mode": "0o600"
+    },
+    {
+      "path": "project/.qboot/schemas/question_batch.schema.json",
+      "sha256": "007d51bf5ce0b955b9e19fd6cdf613b05d5e22e37f2e643f54eadf1151e7bcb9",
+      "bytes": 3781,
+      "mode": "0o600"
+    },
+    {
+      "path": "project/.qboot/schemas/question_framing.schema.json",
+      "sha256": "d2c96cc87b1cc751886a1aebc9163da3baed7f7553f01059edae4c4ebae90826",
+      "bytes": 213,
+      "mode": "0o600"
+    },
+    {
+      "path": "project/.qboot/schemas/task_cards.schema.json",
+      "sha256": "93ca1dacff052e522d31d5827f42de6c044211c62bf03ddeb374cefdc264b71e",
+      "bytes": 2446,
+      "mode": "0o600"
+    },
+    {
+      "path": "project/.qboot/schemas/test_list.schema.json",
+      "sha256": "8c89de779083d347beb9346957065e0bf359bd8dfc6dfbb96f2334ea72bd49c1",
+      "bytes": 1397,
+      "mode": "0o600"
+    },
+    {
+      "path": "project/.qboot/schemas/test_dispute.schema.json",
+      "sha256": "af378f16af8a50e67e39d01defb15003b6cebf6830300cb4f238842f33335bf2",
+      "bytes": 784,
+      "mode": "0o600"
+    },
+    {
+      "path": "project/.qboot/schemas/answer_analysis.schema.json",
+      "sha256": "fc8232bc3389a1f9579a528da94995bfb114b7e8094864b113f8fb3fff65f7fa",
+      "bytes": 2948,
+      "mode": "0o600"
+    },
+    {
+      "path": "project/.qboot/schemas/question_assessment.schema.json",
+      "sha256": "7157dee415fc95bbf80e3961cde8e79681e97d99359916d5d0bd9f76f1a1e01c",
+      "bytes": 3271,
+      "mode": "0o600"
+    },
+    {
+      "path": "project/.qboot/schemas/story_set.schema.json",
+      "sha256": "be002daa63a15791daea38a84e06f46d3a20289360f2ad147c6a9fcf3fc4a451",
+      "bytes": 2446,
+      "mode": "0o600"
+    },
+    {
+      "path": "project/.qboot/schemas/code_change.schema.json",
+      "sha256": "8ea6c7fb77d86086eba23d144159a69eacf666bfffbb27fdf8d343df01d46ab2",
+      "bytes": 1645,
+      "mode": "0o600"
+    },
+    {
+      "path": "project/crates/project-core/Cargo.toml",
+      "sha256": "a217a11b8f4fed42458a0fd04a38156709ce8cf7f1cb07de1834d80dfe205991",
+      "bytes": 104,
+      "mode": "0o644"
+    },
+    {
+      "path": "project/crates/project-core/src/lib.rs",
+      "sha256": "b1a12996537f33dff4dc08c0e16a3462285b6158d738e5d64ddf3f6aa7035021",
+      "bytes": 250,
+      "mode": "0o644"
+    },
+    {
+      "path": "project/crates/project/Cargo.toml",
+      "sha256": "c475de74feab0fc970ac6f3119cc17956d613657033adee064ab3f1bdc3a735f",
+      "bytes": 130,
+      "mode": "0o644"
+    },
+    {
+      "path": "project/crates/project/src/main.rs",
+      "sha256": "ea0e58dee0cb1adbc032c7162c344f29c3692929357d2c32d26bd22f47031cee",
+      "bytes": 83,
+      "mode": "0o644"
+    }
+  ]
+}

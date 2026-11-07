@@ -234,6 +234,13 @@ UI and microtask authority path, without broadening execution_scope implicitly.
    checks. Qualify on a fresh real project without frontier-authored target cards
    or frontier-repaired target code.
 
+The later quota/analysis work is recorded separately in
+`handover/work-in-progress/analysis-question-generation-continuation/README.md`
+and `handover/work-in-progress/question-publication-budget-continuation/README.md`.
+It extends the a88cb5f checkpoint with actual analysis question provenance and
+complete-read admission; production activation remains off. Check their newest
+validation results rather than inheriting the older native/source qualification.
+
 The subsequent question-generation continuation is recorded in
 `handover/work-in-progress/question-generation-continuation/README.md`.
 Actual reviewed-round publication and init-backed generation provenance are now
@@ -302,3 +309,9 @@ tar -xzf handover/pilot-m11-stopped.tar.gz -C /tmp/qboot-pilot-inspection
 Old absolute paths inside logs are historical provenance. Do not mechanically
 rewrite ledger hashes, receipts or approval records to make them current elsewhere.
 Revisiting execution requires the smaller-task workflow and an explicit decision.
+
+Latest quota/analysis checkpoint validation: full CI passed in 682.6s against
+751 matching inputs (409 core unit, 61 UI, 232 browser/performance checks), plus
+strict native signature and real embedded PDF/DOCX jobs. See
+[`qualification`](work-in-progress/analysis-question-generation-continuation/qualification.json).
+This supersedes pending-validation statements for this slice only; M11 remains open.

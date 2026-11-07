@@ -40,6 +40,8 @@ pub(crate) struct Intent {
     round: u32,
     created: String,
     reason: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    summary: Option<interview::RoundSummary>,
     before_state: String,
     review: Ledger,
     value: Value,
@@ -70,8 +72,8 @@ fn layer(scope: &str) -> Result<Layer, CoreError> {
         .find(|&l| layer_key(l) == scope)
         .ok_or_else(|| refused("invalid question-publication layer"))
 }
-fn source_paths(scope: &str, round: u32) -> BTreeSet<String> {
-    [
+fn source_paths(scope: &str, round: u32, analysis: bool) -> BTreeSet<String> {
+    let mut paths: BTreeSet<String> = [
         crate::hash::REQUIREMENTS.into(),
         "docs/requirements.md".into(),
         crate::hash::ASSUMPTIONS.into(),
@@ -83,7 +85,11 @@ fn source_paths(scope: &str, round: u32) -> BTreeSet<String> {
         interview::coverage_path(scope),
         format!("{}/coverage.md", interview::dir(scope)),
     ]
-    .into()
+    .into();
+    if analysis {
+        paths.remove(&interview::round_path(scope, round));
+    }
+    paths
 }
 
 /// Pin private run destinations before the author starts. Public existing
@@ -140,7 +146,9 @@ fn payloads(
     }
     state.review.insert(ledger.artifact.clone(), record);
     let rec = state.get_mut(layer(&ledger.scope)?);
-    rec.rounds = round;
+    if ledger.kind == "question_batch" {
+        rec.rounds = round;
+    }
     rec.review_attempts = rec
         .review_attempts
         .max(u32::try_from(ledger.attempts.len()).unwrap_or(u32::MAX));
@@ -183,6 +191,7 @@ impl Intent {
         round: u32,
         created: String,
         reason: Option<String>,
+        summary: Option<interview::RoundSummary>,
     ) -> Result<Self, CoreError> {
         if super::pending(&project.root)
             || project.catalogue.is_none()
@@ -220,7 +229,7 @@ impl Intent {
             .collect();
         let mut files = payloads(&state, &ledger, sources, round, &created, reason.as_deref())?;
         let generation = generation
-            .map(|g| g.finish(&project.root, &ledger, &files))
+            .map(|g| g.finish(&project.root, &ledger, &files, summary.as_ref()))
             .transpose()?;
         if let Some(generation) = &generation {
             files = generation.wrap(files)?;
@@ -281,6 +290,7 @@ impl Intent {
             round,
             created,
             reason,
+            summary,
             before_state,
             review: ledger,
             value,
@@ -301,20 +311,32 @@ impl Intent {
     }
     fn validate(&self) -> Result<(), CoreError> {
         layer(&self.scope)?;
+        let analysis = self.review.kind == "answer_analysis";
+        let artifact = interview::round_path(&self.scope, self.round);
+        let artifact = if analysis {
+            format!("{artifact}#analysis")
+        } else {
+            artifact
+        };
         if self.run.is_empty()
             || self.run.len() > 128
             || !self
                 .run
                 .bytes()
                 .all(|b| b.is_ascii_alphanumeric() || matches!(b, b'-' | b'_'))
-            || self.round == 0
+            || (self.round == 0 && !analysis)
             || self.round > 10000
             || self.metadata.len() > 4096
             || self.population.len() > 4096
-            || self.review.kind != "question_batch"
+            || !matches!(
+                self.review.kind.as_str(),
+                "question_batch" | "answer_analysis"
+            )
+            || analysis != self.summary.is_some()
+            || self.summary.as_ref().is_some_and(|s| s.round != self.round)
             || self.review.scope != self.scope
             || self.review.run_id != self.run
-            || self.review.artifact != interview::round_path(&self.scope, self.round)
+            || self.review.artifact != artifact
             || !matches!(
                 self.review.status,
                 ReviewStatus::Accepted | ReviewStatus::Overridden
@@ -346,14 +368,14 @@ impl Intent {
         }
         let schema = qboot_model::SchemaStore::builtin().map_err(|e| refused(e.to_string()))?;
         if schema
-            .validate("question_batch", &self.value)
+            .validate(&self.review.kind, &self.value)
             .is_none_or(|i| !i.is_empty())
         {
             return Err(refused(
                 "reviewed question batch no longer matches its schema",
             ));
         }
-        let mut allowed = source_paths(&self.scope, self.round);
+        let mut allowed = source_paths(&self.scope, self.round, analysis);
         if self
             .writes
             .iter()
@@ -409,6 +431,11 @@ impl Intent {
             self.reason.as_deref(),
         )?;
         if let Some(generation) = &self.generation {
+            if generation.summary() != self.summary.as_ref() {
+                return Err(refused(
+                    "generation summary differs from its frozen analysis outcome",
+                ));
+            }
             generation.require_before_state(&before)?;
             for (path, hash) in generation.baselines()? {
                 if self.metadata.get(&path).and_then(|t| t.split(':').next()) != Some(hash.as_str())
@@ -557,17 +584,72 @@ impl Intent {
         }
         Ok(())
     }
+    /// Admit the complete remaining transition before installing an intent or
+    /// renaming anything. Repeated input checks share the same cumulative quota.
+    /// Targets already at their recorded result need no replayed write/check.
+    fn admit_complete(
+        &self,
+        root: &Path,
+        encoded_len: usize,
+        budget: &mut ReadBudget,
+    ) -> Result<Vec<bool>, CoreError> {
+        let mut needed = Vec::with_capacity(self.writes.len());
+        let mut maximum_targets = 0usize;
+        let mut growth = 0usize;
+        let mut after_bytes = 0usize;
+        for write in &self.writes {
+            let current = budget.inspect(root, &write.path)?;
+            let size = current.as_ref().map_or(0, |f| f.bytes.len());
+            let maximum = size.max(write.content.len());
+            maximum_targets += maximum;
+            growth += maximum - size;
+            after_bytes += write.content.len();
+            needed.push(current.as_ref().map(Fingerprint::of).as_ref() != Some(&write.after));
+        }
+        let before = budget.remaining();
+        self.compatible(root, budget)?;
+        let measured = before - budget.remaining();
+        // Compatibility reads targets twice, plus the generation checkpoint.
+        // Its after-checkpoint state additionally checks every final target.
+        // Payload consumption only decreases the measured read population.
+        let compatibility = measured
+            .checked_add(growth.saturating_mul(3))
+            .and_then(|n| {
+                n.checked_add(if self.generation.is_some() {
+                    maximum_targets
+                } else {
+                    0
+                })
+            });
+        let checks = needed.iter().filter(|&&needed| needed).count() + 1;
+        let required = compatibility
+            .and_then(|n| n.checked_mul(checks))
+            // Each write reads its target twice and its payload once. Final
+            // verification/cleanup reads targets twice and retained payloads.
+            .and_then(|n| n.checked_add(maximum_targets.saturating_mul(2)))
+            .and_then(|n| n.checked_add(after_bytes.saturating_mul(4)))
+            // Include the bounded dispatcher read during writable reopening.
+            .and_then(|n| n.checked_add(encoded_len));
+        if required.is_none_or(|n| n > budget.remaining()) {
+            return Err(refused(
+                "complete interview publication exceeds its remaining read budget; no further files were written",
+            ));
+        }
+        Ok(needed)
+    }
     pub(crate) fn load(root: &Path) -> Result<Option<Self>, CoreError> {
         // Preserve the existing 32 MiB legacy envelope admission before dispatch.
         let Some(file) = confined::inspect(root, INTENT, super::LIMIT)? else {
             return Ok(None);
         };
-        let value: Value =
-            serde_json::from_slice(&file.bytes).map_err(|e| refused(e.to_string()))?;
+        Self::decode(root, &file.bytes)
+    }
+    fn decode(root: &Path, bytes: &[u8]) -> Result<Option<Self>, CoreError> {
+        let value: Value = serde_json::from_slice(bytes).map_err(|e| refused(e.to_string()))?;
         if value.get("publication_kind").and_then(Value::as_str) != Some(TAG) {
             return Ok(None);
         }
-        if file.bytes.len() > LIMIT {
+        if bytes.len() > LIMIT {
             return Err(refused("reviewed question intent exceeds its byte budget"));
         }
         let envelope: Envelope =
@@ -595,7 +677,7 @@ impl Intent {
         if encoded.len() > LIMIT {
             return Err(refused("reviewed round intent exceeds its storage budget"));
         }
-        match budget.inspect(root, INTENT)? {
+        let needed = match budget.inspect(root, INTENT)? {
             None => {
                 // Before a durable intent exists there can be no legitimate
                 // partial publication. Matching after-bytes from elsewhere do
@@ -612,24 +694,29 @@ impl Intent {
                         ));
                     }
                 }
-                self.compatible(root, &mut budget)?;
+                let needed = self.admit_complete(root, encoded.len(), &mut budget)?;
                 confined::write_new(root, INTENT, &encoded, 0o600, None)?;
+                needed
             }
             Some(file) => {
-                let other = Self::load(root)?
+                // Decode the same bytes already charged to this read budget.
+                let other = Self::decode(root, &file.bytes)?
                     .ok_or_else(|| refused("another publication owns the pending slot"))?;
                 if serde_json::to_vec(&other).map_err(|e| refused(e.to_string()))? != body
                     || file.bytes != encoded
                 {
                     return Err(refused("pending question publication differs"));
                 }
+                self.admit_complete(root, encoded.len(), &mut budget)?
             }
-        }
+        };
         checkpoint(0)?;
         let batch = Batch::new(root, &self.run, &self.writes)?;
-        for n in 0..self.writes.len() {
-            self.compatible(root, &mut budget)?;
-            batch.publish(n, false, &mut budget)?;
+        for (n, needed) in needed.into_iter().enumerate() {
+            if needed {
+                self.compatible(root, &mut budget)?;
+                batch.publish(n, false, &mut budget)?;
+            }
             checkpoint(n + 1)?;
         }
         self.compatible(root, &mut budget)?;

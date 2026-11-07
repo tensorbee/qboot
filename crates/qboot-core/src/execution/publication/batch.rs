@@ -47,6 +47,9 @@ pub(crate) struct ReadBudget {
     remaining: usize,
 }
 impl ReadBudget {
+    pub(crate) fn remaining(&self) -> usize {
+        self.remaining
+    }
     pub(crate) fn new(bytes: usize) -> Self {
         Self { remaining: bytes }
     }

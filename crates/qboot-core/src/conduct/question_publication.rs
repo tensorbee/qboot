@@ -12,10 +12,10 @@ impl Engine {
     ) -> Result<Outcome, CoreError> {
         self.writable()?;
         let project = Project::load(self.root())?;
-        if let Some((round, questions)) =
-            crate::knowledge::store::generations::committed_round(&project, &ledger, &value)?
-        {
-            return Ok(Outcome::Round { round, questions });
+        if let Some(outcome) = crate::knowledge::store::generations::committed_question_outcome(
+            &project, &ledger, &value,
+        )? {
+            return Ok(outcome);
         }
         crate::execution::require_current(&ledger, self.root())?;
         let scope = ledger.scope.clone();
@@ -24,7 +24,9 @@ impl Engine {
         let round = interview::last_round(&project, &scope).map_or(1, |(n, _)| n + 1);
         let created = now_rfc3339();
         let (changes, questions) = interview::apply_batch(&project, &scope, &batch, &created);
-        let intent = Intent::prepare(&project, value, ledger, changes, round, created, reason)?;
+        let intent = Intent::prepare(
+            &project, value, ledger, changes, round, created, reason, None,
+        )?;
         let outputs: Vec<_> = intent.outputs().collect();
         let result = intent.apply(self.root(), |point| {
             if point > 0 && point <= outputs.len() {
@@ -37,10 +39,72 @@ impl Engine {
         });
         self.question_publication_changed(&intent);
         if let Err(error) = result {
-            self.emit(Event::Notice {level:NoticeLevel::Warning,text:"Saving the reviewed interview was interrupted. Reload or reopen to recover; outside edits will be preserved.".into()});
+            if crate::execution::publication::pending(self.root()) {
+                self.emit(Event::Notice {level:NoticeLevel::Warning,text:"Saving the reviewed interview was interrupted. Reload or reopen to recover; outside edits will be preserved.".into()});
+            }
             return Err(error);
         }
         Ok(Outcome::Round { round, questions })
+    }
+
+    pub(super) fn publish_reviewed_analysis(
+        &self,
+        value: Value,
+        ledger: Ledger,
+        reason: Option<String>,
+    ) -> Result<Outcome, CoreError> {
+        self.writable()?;
+        let project = Project::load(self.root())?;
+        if let Some(outcome) = crate::knowledge::store::generations::committed_question_outcome(
+            &project, &ledger, &value,
+        )? {
+            return Ok(outcome);
+        }
+        crate::execution::require_current(&ledger, self.root())?;
+        let analysis: AnswerAnalysis =
+            serde_json::from_value(value.clone()).map_err(|e| refused(e.to_string()))?;
+        let scope = ledger.scope.clone();
+        let created = now_rfc3339();
+        let (changes, summary) = interview::apply_analysis(&project, &scope, &analysis, &created);
+        let intent = Intent::prepare(
+            &project,
+            value,
+            ledger,
+            changes,
+            summary.round,
+            created,
+            reason,
+            Some(summary.clone()),
+        )?;
+        let outputs: Vec<_> = intent.outputs().collect();
+        let result = intent.apply(self.root(), |point| {
+            if point > 0 && point <= outputs.len() {
+                let (path, content) = outputs[point - 1];
+                self.inner
+                    .tags
+                    .record(&self.root().join(path), content.as_bytes());
+            }
+            self.publication_checkpoint(&scope, point)
+        });
+        self.question_publication_changed(&intent);
+        if let Err(error) = result {
+            if crate::execution::publication::pending(self.root()) {
+                self.emit(Event::Notice {level:NoticeLevel::Warning,text:"Saving the reviewed analysis was interrupted. Reload or reopen to recover; outside edits will be preserved.".into()});
+            }
+            return Err(error);
+        }
+        self.push_activity(format!(
+            "{} round {} analysed: {} new requirement{}",
+            layer_of(&scope)?,
+            summary.round,
+            summary.requirements.len(),
+            if summary.requirements.len() == 1 {
+                ""
+            } else {
+                "s"
+            }
+        ));
+        Ok(Outcome::Analysed { summary })
     }
 
     pub(super) fn question_publication_changed(&self, intent: &Intent) {
@@ -864,5 +928,482 @@ mod tests {
         assert_eq!(fs::read_to_string(root.join(adhoc)).unwrap(), foreign);
         assert_eq!(fs::read(root.join(QUESTIONS)).unwrap(), before);
         assert!(!crate::execution::publication::pending(&root));
+    }
+
+    #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+    async fn an_oversized_read_population_cannot_leave_a_round_permanently_pending() {
+        let (temp, engine, server) = setup(
+            vec![ScriptedCall::new("interviewer", &batch().to_string())],
+            "[]",
+        )
+        .await;
+        let root = temp.path().join("project");
+        let filler = "Existing retained framework reference.\n".repeat(14_000);
+        for n in 0..24 {
+            engine
+                .write(&format!("docs/budget-reference-{n}.md"), filler.as_bytes())
+                .unwrap();
+        }
+        engine.run(Command::Reload).await.unwrap();
+        let project = Project::load(&root).unwrap();
+        assert_eq!(
+            project
+                .hashes
+                .keys()
+                .filter(|p| p.starts_with("docs/budget-reference-"))
+                .count(),
+            24
+        );
+        let before = fs::read(root.join(QUESTIONS)).unwrap();
+        let outcome = engine
+            .run(Command::RunRound {
+                scope: "vision".into(),
+            })
+            .await;
+        assert_eq!(server.requests().len(), 1);
+        assert!(server.failures().is_empty(), "{:?}", server.failures());
+        assert!(
+            !crate::execution::publication::pending(&root),
+            "an operation that cannot finish within its read budget must be refused before installing recovery or writing any canonical output: {outcome:?}"
+        );
+        if outcome.is_err() {
+            assert_eq!(fs::read(root.join(QUESTIONS)).unwrap(), before);
+            assert!(!root.join("docs/interview/vision/round-01.md").exists());
+        }
+    }
+
+    #[test]
+    fn a_real_legacy_over_budget_intent_recovers_without_repeating_completed_writes() {
+        let archive = include_bytes!(
+            "../../../../handover/work-in-progress/question-publication-budget-continuation/portable-legacy-over-budget-round.tar.gz"
+        );
+        assert_eq!(
+            crate::hash::sha256_hex(archive),
+            "41bd5e0e9924d993aee8b3cc67b6117ef0cecbc15cc5f013af923545a8d2d071"
+        );
+        let temp = tempfile::tempdir().unwrap();
+        let path = temp.path().join("legacy.tar.gz");
+        fs::write(&path, archive).unwrap();
+        assert!(
+            std::process::Command::new("tar")
+                .arg("-xzf")
+                .arg(&path)
+                .arg("-C")
+                .arg(temp.path())
+                .status()
+                .unwrap()
+                .success()
+        );
+        let root = temp.path().join("project");
+        let pending = fs::read(root.join(".qboot/execution/publication.json")).unwrap();
+        let frozen: serde_json::Value = serde_json::from_slice(&pending).unwrap();
+        assert!(crate::execution::publication::pending(&root));
+        // No model is attached: only the recorded transition may be resumed.
+        drop(Engine::open(&root, false).unwrap());
+        assert!(!crate::execution::publication::pending(&root));
+        for output in frozen["body"]["writes"].as_array().unwrap() {
+            assert_eq!(
+                fs::read(root.join(output["path"].as_str().unwrap())).unwrap(),
+                output["content"].as_str().unwrap().as_bytes()
+            );
+        }
+        let project = Project::load(&root).unwrap();
+        assert_eq!(project.state.get(Layer::Vision).rounds, 1);
+        assert_eq!(project.questions.items.len(), 1);
+    }
+
+    fn analysis_value() -> serde_json::Value {
+        json!({"new_requirements":[{"key":"tmp:1","text":"The coordinator sends invitations.","sources":["Q-VIS-001"]}],"superseded":[],"assumptions":[],"retired":[],"category_updates":[{"category":"actors","status":"confirmed","evidence":["tmp:1"]}],"contradictions":[{"between":["A-INTAKE-I6","A-INTAKE-I7"],"explanation":"The intake defaults need confirmation.","question":"Which deployment should the pilot use?","why":"Deployment determines the integration boundary.","proposed_default":"Local pilot","options":["Local pilot","Hosted pilot"],"recommendation_reason":"A local pilot keeps the initial deployment simple."}]})
+    }
+    async fn ready_analysis(
+        analysis: serde_json::Value,
+    ) -> (tempfile::TempDir, Engine, MockServer) {
+        let (temp, engine, server) = setup(
+            vec![
+                ScriptedCall::new("interviewer", &batch().to_string()),
+                ScriptedCall::new("answer-analyst", &analysis.to_string()),
+            ],
+            "generation-fixture",
+        )
+        .await;
+        let root = temp.path().join("project");
+        let config = fs::read_to_string(root.join("qboot.toml")).unwrap() + "\nanalysis=[]\n";
+        engine.write("qboot.toml", config.as_bytes()).unwrap();
+        engine.run(Command::Reload).await.unwrap();
+        engine
+            .run(Command::RunRound {
+                scope: "vision".into(),
+            })
+            .await
+            .unwrap();
+        engine
+            .run(Command::SetAnswer {
+                scope: "vision".into(),
+                qid: "Q-VIS-001".into(),
+                answer: "1".into(),
+            })
+            .await
+            .unwrap();
+        (temp, engine, server)
+    }
+
+    #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+    async fn an_analysis_contradiction_records_its_actual_reviewed_generation() {
+        let (temp, engine, server) = ready_analysis(analysis_value()).await;
+        let root = temp.path().join("project");
+        let original_pair = crate::knowledge::store::Store::open_read(&root)
+            .unwrap()
+            .generated_question_pair("Q-VIS-001", "vision")
+            .unwrap();
+        let outcome = engine
+            .run(Command::IngestAnswers {
+                scope: "vision".into(),
+            })
+            .await
+            .unwrap();
+        assert!(matches!(outcome, crate::engine::Outcome::Analysed { .. }));
+        assert_eq!(server.requests().len(), 2);
+        assert!(server.failures().is_empty(), "{:?}", server.failures());
+        let project = Project::load(&root).unwrap();
+        let q = project
+            .questions
+            .items
+            .iter()
+            .find(|q| q.id == "Q-VIS-002")
+            .unwrap();
+        assert!(
+            q.extra
+                .get("generation_operation")
+                .and_then(toml::Value::as_str)
+                .is_some(),
+            "a genuine analysis-produced question must bind its actual accepted review operation"
+        );
+        let store = crate::knowledge::store::Store::open_read(&root).unwrap();
+        assert_eq!(
+            store
+                .generated_question_pair("Q-VIS-001", "vision")
+                .unwrap(),
+            original_pair
+        );
+        let new_pair = store
+            .generated_question_pair("Q-VIS-002", "vision")
+            .unwrap();
+        assert_eq!(
+            new_pair.question().text,
+            "Which deployment should the pilot use?"
+        );
+        assert!(new_pair.block().contains("(A-INTAKE-I6, A-INTAKE-I7)"));
+        let checkpoint: serde_json::Value = serde_json::from_slice(
+            &fs::read(root.join(".qboot/knowledge/generations.json")).unwrap(),
+        )
+        .unwrap();
+        assert_eq!(checkpoint["sequence"], 2);
+    }
+
+    #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+    async fn analysis_question_publication_recovers_every_output_with_its_real_review() {
+        for point in 0..=16 {
+            let (temp, engine, server) = ready_analysis(analysis_value()).await;
+            let root = temp.path().join("project");
+            let original_pair = crate::knowledge::store::Store::open_read(&root)
+                .unwrap()
+                .generated_question_pair("Q-VIS-001", "vision")
+                .unwrap();
+            *engine.inner.publication_fault.lock().unwrap() = Some(("vision".into(), point));
+            assert!(
+                engine
+                    .run(Command::IngestAnswers {
+                        scope: "vision".into()
+                    })
+                    .await
+                    .is_err()
+            );
+            let pending = fs::read(root.join(".qboot/execution/publication.json")).unwrap();
+            let frozen: serde_json::Value = serde_json::from_slice(&pending).unwrap();
+            let outputs = frozen["body"]["writes"].as_array().unwrap();
+            assert_eq!(outputs.len(), 15);
+            assert_eq!(frozen["body"]["review"]["kind"], "answer_analysis");
+            drop(Engine::open(&root, true).unwrap());
+            assert_eq!(
+                fs::read(root.join(".qboot/execution/publication.json")).unwrap(),
+                pending
+            );
+            drop(engine);
+            drop(Engine::open(&root, false).unwrap());
+            assert!(!crate::execution::publication::pending(&root));
+            for output in outputs {
+                assert_eq!(
+                    fs::read(root.join(output["path"].as_str().unwrap())).unwrap(),
+                    output["content"].as_str().unwrap().as_bytes()
+                );
+            }
+            let store = crate::knowledge::store::Store::open_read(&root).unwrap();
+            assert_eq!(
+                store
+                    .generated_question_pair("Q-VIS-001", "vision")
+                    .unwrap(),
+                original_pair
+            );
+            let new_pair = store
+                .generated_question_pair("Q-VIS-002", "vision")
+                .unwrap();
+            assert_eq!(
+                new_pair.question().text,
+                "Which deployment should the pilot use?"
+            );
+            assert_eq!(server.requests().len(), 2);
+            assert!(server.failures().is_empty(), "{:?}", server.failures());
+        }
+    }
+
+    #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+    async fn a_historical_analysis_retry_preserves_later_answers_and_its_original_summary() {
+        let value = analysis_value();
+        let (temp, engine, server) = ready_analysis(value.clone()).await;
+        let root = temp.path().join("project");
+        let original = engine
+            .run(Command::IngestAnswers {
+                scope: "vision".into(),
+            })
+            .await
+            .unwrap();
+        let project = Project::load(&root).unwrap();
+        let row = project
+            .questions
+            .items
+            .iter()
+            .find(|q| q.id == "Q-VIS-002")
+            .unwrap();
+        let run = row.extra["generation_operation"].as_str().unwrap();
+        let ledger: crate::review::Ledger = toml::from_str(
+            &fs::read_to_string(root.join(crate::review::ledger_path(run))).unwrap(),
+        )
+        .unwrap();
+        engine
+            .run(Command::SetAnswer {
+                scope: "vision".into(),
+                qid: row.id.clone(),
+                answer: "2".into(),
+            })
+            .await
+            .unwrap();
+        let paths = [
+            QUESTIONS,
+            crate::project::IDS,
+            crate::project::STATE,
+            "docs/interview/vision/adhoc.md",
+            "docs/requirements.toml",
+            ".qboot/knowledge/generations.jsonl",
+            ".qboot/knowledge/generations.json",
+        ];
+        let before: Vec<_> = paths
+            .iter()
+            .map(|p| fs::read(root.join(p)).unwrap())
+            .collect();
+        let retried = engine
+            .publish_reviewed_analysis(value, ledger, None)
+            .unwrap();
+        assert_eq!(
+            serde_json::to_value(retried).unwrap(),
+            serde_json::to_value(original).unwrap()
+        );
+        for (path, bytes) in paths.iter().zip(before) {
+            assert_eq!(fs::read(root.join(path)).unwrap(), bytes);
+        }
+        assert_eq!(server.requests().len(), 2);
+    }
+
+    #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+    async fn an_analysis_with_no_new_questions_commits_no_placeholder_pairs() {
+        let mut value = analysis_value();
+        value["contradictions"] = json!([]);
+        let (temp, engine, server) = ready_analysis(value).await;
+        let root = temp.path().join("project");
+        let original = crate::knowledge::store::Store::open_read(&root)
+            .unwrap()
+            .generated_question_pair("Q-VIS-001", "vision")
+            .unwrap();
+        let outcome = engine
+            .run(Command::IngestAnswers {
+                scope: "vision".into(),
+            })
+            .await
+            .unwrap();
+        assert!(
+            matches!(outcome,crate::engine::Outcome::Analysed {summary} if summary.contradictions.is_empty() && summary.requirements.len()==1)
+        );
+        let project = Project::load(&root).unwrap();
+        assert_eq!(project.questions.items.len(), 1);
+        assert_eq!(project.state.get(Layer::Vision).rounds, 1);
+        let journal = fs::read_to_string(root.join(".qboot/knowledge/generations.jsonl")).unwrap();
+        let receipt: serde_json::Value =
+            serde_json::from_str(journal.lines().last().unwrap()).unwrap();
+        assert_eq!(receipt["body"]["review_kind"], "answer_analysis");
+        assert!(receipt["body"]["pairs"].as_object().unwrap().is_empty());
+        assert_eq!(
+            crate::knowledge::store::Store::open_read(&root)
+                .unwrap()
+                .generated_question_pair("Q-VIS-001", "vision")
+                .unwrap(),
+            original
+        );
+        assert_eq!(server.requests().len(), 2);
+    }
+
+    #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+    async fn analysis_of_a_real_adhoc_question_does_not_invent_a_numbered_round() {
+        let mut value = analysis_value();
+        value["contradictions"] = json!([]);
+        let (temp, engine, server) = setup(
+            vec![ScriptedCall::new("answer-analyst", &value.to_string())],
+            "generation-fixture",
+        )
+        .await;
+        let root = temp.path().join("project");
+        let config = fs::read_to_string(root.join("qboot.toml")).unwrap() + "\nanalysis=[]\n";
+        engine.write("qboot.toml", config.as_bytes()).unwrap();
+        engine.run(Command::Reload).await.unwrap();
+        // Use the existing genuine playback producer. It has not yet been
+        // routed through generation publication: its old row must remain
+        // unbound, rather than receive a fabricated generation receipt.
+        let mut project = Project::load(&root).unwrap();
+        let mut ids = project.ids.clone();
+        let mut changes = crate::interview::Changes::default();
+        crate::playback::add_questions(
+            &mut project,
+            &mut ids,
+            "vision",
+            &[crate::playback::DiagramNewQuestion {
+                key: "tmp:1".into(),
+                category: "actors".into(),
+                question: "Who sends invitations?".into(),
+                why: "This determines responsibility.".into(),
+                recommendation_reason: "Coordinators manage invitations.".into(),
+                proposed_default: "Coordinator".into(),
+                options: vec!["Coordinator".into(), "Pilot user".into()],
+            }],
+            "playback",
+            "2026-11-07T12:00:00Z",
+            &mut changes,
+        );
+        engine.apply(&changes).unwrap();
+        engine.run(Command::Reload).await.unwrap();
+        engine
+            .run(Command::SetAnswer {
+                scope: "vision".into(),
+                qid: "Q-VIS-001".into(),
+                answer: "1".into(),
+            })
+            .await
+            .unwrap();
+        let outcome = engine
+            .run(Command::IngestAnswers {
+                scope: "vision".into(),
+            })
+            .await
+            .unwrap();
+        assert!(
+            matches!(outcome,crate::engine::Outcome::Analysed {summary} if summary.round==0 && summary.requirements.len()==1)
+        );
+        let project = Project::load(&root).unwrap();
+        assert_eq!(project.state.get(Layer::Vision).rounds, 0);
+        assert!(!root.join("docs/interview/vision/round-00.md").exists());
+        assert!(!root.join("docs/interview/vision/round-01.md").exists());
+        assert!(
+            !project.questions.items[0]
+                .extra
+                .contains_key("generation_operation")
+        );
+        let store = crate::knowledge::store::Store::open_read(&root).unwrap();
+        assert!(
+            store
+                .generated_question_pair("Q-VIS-001", "vision")
+                .is_err()
+        );
+        assert_eq!(server.requests().len(), 1);
+        assert!(server.failures().is_empty(), "{:?}", server.failures());
+    }
+
+    #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+    async fn an_explicit_analysis_override_publishes_its_actual_review_and_repaired_summary() {
+        let value = analysis_value();
+        let mut repaired = value.clone();
+        repaired["new_requirements"][0]["text"] =
+            json!("The coordinator sends invitations for the pilot.");
+        let critique=json!({"lens":"contradiction","findings":[{"severity":"blocking","claim":"Responsibility needs another wording review.","evidence":{"kind":"contradiction","excerpt":"The coordinator sends invitations","against":"Which deployment should the pilot use?"},"fix":"Settle the invitation wording."}]}).to_string();
+        let (temp, engine, server) = setup(
+            vec![
+                ScriptedCall::new("interviewer", &batch().to_string()),
+                ScriptedCall::new("answer-analyst", &value.to_string()),
+                ScriptedCall::new("reviewer", &critique),
+                ScriptedCall::new("repairer", &repaired.to_string()),
+                ScriptedCall::new("reviewer", &critique),
+            ],
+            "generation-fixture",
+        )
+        .await;
+        let root = temp.path().join("project");
+        let config = fs::read_to_string(root.join("qboot.toml")).unwrap()
+            + "\nanalysis=[\"contradiction\"]\n";
+        engine.write("qboot.toml", config.as_bytes()).unwrap();
+        engine.run(Command::Reload).await.unwrap();
+        engine
+            .run(Command::RunRound {
+                scope: "vision".into(),
+            })
+            .await
+            .unwrap();
+        engine
+            .run(Command::SetAnswer {
+                scope: "vision".into(),
+                qid: "Q-VIS-001".into(),
+                answer: "1".into(),
+            })
+            .await
+            .unwrap();
+        let result = engine
+            .run(Command::IngestAnswers {
+                scope: "vision".into(),
+            })
+            .await
+            .unwrap();
+        let crate::engine::Outcome::Escalated { run_id, .. } = result else {
+            panic!("expected an actual critique-only escalation: {result:?}")
+        };
+        let result = engine
+            .run(Command::ResolveEscalation {
+                run_id: run_id.clone(),
+                action: crate::conduct::EscalationAction::AcceptOverride {
+                    reason: "The invitation wording is sufficient for the pilot.".into(),
+                },
+            })
+            .await
+            .unwrap();
+        assert!(
+            matches!(result,crate::engine::Outcome::Analysed {summary} if summary.requirements[0].text=="The coordinator sends invitations for the pilot.")
+        );
+        let project = Project::load(&root).unwrap();
+        assert_eq!(
+            project.state.review["docs/interview/vision/round-01.md#analysis"].status,
+            crate::review::ReviewStatus::Overridden
+        );
+        let row = project
+            .questions
+            .items
+            .iter()
+            .find(|q| q.id == "Q-VIS-002")
+            .unwrap();
+        assert_eq!(
+            row.extra["generation_operation"].as_str(),
+            Some(run_id.as_str())
+        );
+        assert!(
+            crate::knowledge::store::Store::open_read(&root)
+                .unwrap()
+                .generated_question_pair(&row.id, "vision")
+                .is_ok()
+        );
+        assert_eq!(server.requests().len(), 5);
+        assert!(server.failures().is_empty(), "{:?}", server.failures());
     }
 }

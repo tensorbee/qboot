@@ -19,6 +19,17 @@ const HEAD: &str = "question_generation_head";
 const DOMAIN: &str = "qboot-question-publication-v1";
 const LIMIT: usize = 8 * 1024 * 1024;
 const MAX_OPERATIONS: usize = 512;
+fn round_review() -> String {
+    "question_batch".into()
+}
+fn is_round_review(kind: &str) -> bool {
+    kind == "question_batch"
+}
+fn lifecycle_only(before: &stores::Question, after: &stores::Question) -> bool {
+    let mut allowed = before.clone();
+    allowed.status = after.status.clone();
+    allowed == *after
+}
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
@@ -39,6 +50,10 @@ struct Body {
     scope: String,
     artifact: String,
     candidate: String,
+    #[serde(default = "round_review", skip_serializing_if = "is_round_review")]
+    review_kind: String,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    summary: Option<crate::interview::RoundSummary>,
     before_questions: String,
     pairs: BTreeMap<String, String>,
     outputs: BTreeMap<String, String>,
@@ -118,6 +133,8 @@ impl Receipt {
             || !digest(&b.initialization)
             || !digest(&b.candidate)
             || !digest(&b.before_questions)
+            || !matches!(b.review_kind.as_str(), "question_batch" | "answer_analysis")
+            || (b.review_kind == "answer_analysis") != b.summary.is_some()
             || b.previous.as_ref().is_some_and(|p| !digest(p))
             || b.run.is_empty()
             || b.run.len() > 128
@@ -139,6 +156,9 @@ impl Receipt {
             })
         {
             return Err(error("invalid question-generation receipt"));
+        }
+        if encode(self)?.len() > 128 * 1024 {
+            return Err(error("generation receipt exceeds its journal line budget"));
         }
         Ok(())
     }
@@ -343,10 +363,13 @@ impl Prepared {
                 "generation requires unique canonical question identities",
             ));
         }
-        if old
-            .values()
-            .any(|old| questions.items.iter().find(|q| q.id == old.id) != Some(*old))
-        {
+        if old.values().any(|old| {
+            questions
+                .items
+                .iter()
+                .find(|q| q.id == old.id)
+                .is_none_or(|new| !lifecycle_only(old, new))
+        }) {
             return Err(error(
                 "reviewed round changed an existing question without a successor generation",
             ));
@@ -402,6 +425,7 @@ impl Prepared {
         root: &Path,
         ledger: &Ledger,
         files: &[CodeFile],
+        summary: Option<&crate::interview::RoundSummary>,
     ) -> Result<Transition, CoreError> {
         let outputs: BTreeMap<_, _> = files
             .iter()
@@ -424,6 +448,8 @@ impl Prepared {
                 .ok_or_else(|| error("generation has no reviewed candidate"))?
                 .artifact_hash
                 .clone(),
+            review_kind: ledger.kind.clone(),
+            summary: summary.cloned(),
             before_questions: self.before_questions,
             pairs: self.pairs,
             outputs,
@@ -530,12 +556,16 @@ impl Transition {
     pub(crate) fn matches_review(&self, ledger: &Ledger) -> bool {
         let b = &self.receipt.body;
         b.run == ledger.run_id
+            && b.review_kind == ledger.kind
             && b.scope == ledger.scope
             && b.artifact == ledger.artifact
             && ledger
                 .attempts
                 .last()
                 .is_some_and(|a| a.artifact_hash == b.candidate)
+    }
+    pub(crate) fn summary(&self) -> Option<&crate::interview::RoundSummary> {
+        self.receipt.body.summary.as_ref()
     }
     pub(crate) fn verify_retained(
         &self,
@@ -581,9 +611,13 @@ impl Transition {
                 .collect::<BTreeSet<_>>()
                 .len()
                 != after.items.len()
-            || previous
-                .values()
-                .any(|q| after.items.iter().find(|a| a.id == q.id) != Some(*q))
+            || previous.values().any(|q| {
+                after
+                    .items
+                    .iter()
+                    .find(|a| a.id == q.id)
+                    .is_none_or(|new| !lifecycle_only(q, new))
+            })
             || after
                 .items
                 .iter()
@@ -803,11 +837,11 @@ impl Store {
     }
 }
 
-pub(crate) fn committed_round(
+pub(crate) fn committed_question_outcome(
     project: &Project,
     ledger: &Ledger,
     value: &serde_json::Value,
-) -> Result<Option<(u32, Vec<String>)>, CoreError> {
+) -> Result<Option<crate::engine::Outcome>, CoreError> {
     if !enabled(project)? {
         return Ok(None);
     }
@@ -890,6 +924,11 @@ pub(crate) fn committed_round(
         ));
     }
     transition.verify_retained(&mut read)?;
+    if let Some(summary) = &operation.body.summary {
+        return Ok(Some(crate::engine::Outcome::Analysed {
+            summary: summary.clone(),
+        }));
+    }
     let round_hash = operation
         .body
         .outputs
@@ -916,5 +955,8 @@ pub(crate) fn committed_round(
         .filter(|q| operation.body.pairs.contains_key(&q.id))
         .map(|q| q.id)
         .collect();
-    Ok(Some((round.number, ids)))
+    Ok(Some(crate::engine::Outcome::Round {
+        round: round.number,
+        questions: ids,
+    }))
 }
