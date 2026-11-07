@@ -270,8 +270,17 @@ impl Engine {
         let source_report = review::report_path(&source);
         let source_pending = review::pending_path(&source.run_id);
         let source_ledger = review::ledger_path(&source.run_id);
+        let generated_source =
+            crate::knowledge::store::generations::committed_review_outcome(&project, &source)?
+                .is_some();
         for (path, token) in &source.metadata_inputs {
-            if path == crate::project::STATE
+            if (generated_source
+                && matches!(
+                    path.as_str(),
+                    crate::knowledge::store::generations::CHECKPOINT
+                        | crate::knowledge::store::generations::JOURNAL
+                ))
+                || path == crate::project::STATE
                 || path == crate::project::IDS
                 || path == &source_report
                 || path == &source_pending
@@ -404,6 +413,11 @@ impl Engine {
         }
         let path = input_path(&ledger.artifact)?;
         let fresh = Project::load(self.root())?;
+        if let Some(outcome) =
+            crate::knowledge::store::generations::committed_question_outcome(&fresh, ledger, value)?
+        {
+            return Ok(outcome);
+        }
         let binding = load(&fresh, &path)?;
         crate::execution::require_current(ledger, self.root())?;
         let prompt: crate::operator_question::OperatorQuestion =
@@ -411,7 +425,40 @@ impl Engine {
         if recorded_question(&fresh, &binding)? {
             return Ok(Outcome::Done);
         }
-        let changes = question_changes(&fresh, &binding, &prompt, Some(&path))?;
+        let mut changes = question_changes(&fresh, &binding, &prompt, Some(&path))?;
+        if crate::knowledge::store::generations::enabled(&fresh)? {
+            let pending = review::pending_path(&ledger.run_id);
+            let existing = crate::fsio::read_project_text(self.root(), &pending)?;
+            let content = existing
+                .filter(|s| serde_json::from_str::<Value>(s).ok().as_ref() == Some(value))
+                .map(Ok)
+                .unwrap_or_else(|| serde_json::to_string_pretty(value).map(|s| s + "\n"))
+                .map_err(|e| refused(e.to_string()))?;
+            changes.files.push((pending, content));
+            let intent = crate::execution::publication::round::Intent::prepare(
+                &fresh,
+                value.clone(),
+                ledger.clone(),
+                changes,
+                0,
+                now_rfc3339(),
+                None,
+                None,
+            )?;
+            let outputs: Vec<_> = intent.outputs().collect();
+            let result = intent.apply(self.root(), |point| {
+                if point > 0 && point <= outputs.len() {
+                    let (path, content) = outputs[point - 1];
+                    self.inner
+                        .tags
+                        .record(&self.root().join(path), content.as_bytes());
+                }
+                self.publication_checkpoint(&ledger.scope, point)
+            });
+            self.question_publication_changed(&intent);
+            result?;
+            return Ok(Outcome::Done);
+        }
         self.apply_reviewed(&changes, ledger)?;
         self.record_inner(ledger, Some(value), None)?;
         Ok(Outcome::Done)

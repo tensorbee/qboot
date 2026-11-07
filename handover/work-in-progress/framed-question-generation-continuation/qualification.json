@@ -1,0 +1,16 @@
+{
+  "source_inputs": 751,
+  "source_manifest_sha256": "dd3ac8ae6ecd5cba69156d7ea5b3efc07e51d26386ae418a64aa6d977deea645",
+  "mismatches": [],
+  "ci_seconds": 961.1,
+  "core_unit_tests": 413,
+  "ui_unit_tests": 61,
+  "browser_and_performance_tests": 232,
+  "keypress_p95_ms": 6,
+  "scroll_fps": 60.0,
+  "maximum_dom_rows": 38,
+  "native": "native-validation.json",
+  "production_generation_activation": false,
+  "isolated_playback_prototype_included": false,
+  "M11_complete": false
+}

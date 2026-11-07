@@ -1406,4 +1406,261 @@ mod tests {
         assert_eq!(server.requests().len(), 5);
         assert!(server.failures().is_empty(), "{:?}", server.failures());
     }
+
+    fn framed_value() -> serde_json::Value {
+        json!({"question":"What should invitations do while offline?","why":"This decides offline invitation behaviour.","recommendation_reason":"Waiting keeps delivery within the pilot's existing email boundary.","proposed_default":"Wait for a connection","options":["Wait for a connection","Refuse invitations while offline"]})
+    }
+
+    async fn ready_framing() -> (tempfile::TempDir, Engine, MockServer, Command) {
+        let critique=json!({"lens":"contradiction","findings":[{"severity":"major","claim":"Invitation behaviour needs clarification.","evidence":{"kind":"contradiction","excerpt":"The coordinator sends invitations","against":"Which deployment should the pilot use?"},"fix":"Clarify offline invitations."}]}).to_string();
+        let (temp, engine, server) = setup(
+            vec![
+                ScriptedCall::new("interviewer", &batch().to_string()),
+                ScriptedCall::new("answer-analyst", &analysis_value().to_string()),
+                ScriptedCall::new("reviewer", &critique),
+                ScriptedCall::new("question-framer", &framed_value().to_string()),
+                ScriptedCall::new(
+                    "reviewer",
+                    &json!({"lens":"faithfulness","findings":[]}).to_string(),
+                ),
+                ScriptedCall::new(
+                    "reviewer",
+                    &json!({"lens":"prose","findings":[]}).to_string(),
+                ),
+            ],
+            "generation-fixture",
+        )
+        .await;
+        let root = temp.path().join("project");
+        let config = fs::read_to_string(root.join("qboot.toml")).unwrap()
+            + "\nanalysis=[\"contradiction\"]\n";
+        engine.write("qboot.toml", config.as_bytes()).unwrap();
+        engine.run(Command::Reload).await.unwrap();
+        engine
+            .run(Command::RunRound {
+                scope: "vision".into(),
+            })
+            .await
+            .unwrap();
+        engine
+            .run(Command::SetAnswer {
+                scope: "vision".into(),
+                qid: "Q-VIS-001".into(),
+                answer: "1".into(),
+            })
+            .await
+            .unwrap();
+        engine
+            .run(Command::IngestAnswers {
+                scope: "vision".into(),
+            })
+            .await
+            .unwrap();
+        let artifact = "docs/interview/vision/round-01.md#analysis";
+        let panel = crate::review::panel(&Project::load(&root).unwrap(), artifact).unwrap();
+        assert_eq!(panel.findings.len(), 1);
+        assert!(panel.findings[0].verified());
+        let command = Command::AskFinding {
+            layer: Layer::Vision,
+            finding: 0,
+            artifact: Some(artifact.into()),
+            expected_run_id: panel.run_id,
+            expected_finding: Box::new(panel.findings[0].clone()),
+        };
+        (temp, engine, server, command)
+    }
+
+    #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+    async fn a_framed_finding_records_its_actual_reviewed_generation() {
+        let (temp, engine, server, command) = ready_framing().await;
+        engine.run(command).await.unwrap();
+        let root = temp.path().join("project");
+        let project = Project::load(&root).unwrap();
+        let q = project
+            .questions
+            .items
+            .iter()
+            .find(|q| q.origin == "review")
+            .unwrap();
+        assert!(
+            q.extra.contains_key("generation_operation"),
+            "a reviewed finding question needs its genuine framing operation, not only a copied pair"
+        );
+        let pair = crate::knowledge::store::Store::open_read(&root)
+            .unwrap()
+            .generated_question_pair(&q.id, "vision")
+            .unwrap();
+        assert_eq!(
+            pair.question().text,
+            "What should invitations do while offline?"
+        );
+        assert_eq!(project.state.get(Layer::Vision).rounds, 1);
+        assert_eq!(server.requests().len(), 6);
+        assert!(server.failures().is_empty(), "{:?}", server.failures());
+    }
+
+    #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+    async fn framed_question_publication_recovers_every_output_and_retained_candidate() {
+        for point in 0..=11 {
+            let (temp, engine, server, command) = ready_framing().await;
+            let root = temp.path().join("project");
+            let source=Project::load(&root).unwrap().state.review["docs/interview/vision/round-01.md#analysis"].run_id.clone();
+            let source_path = crate::review::ledger_path(&source);
+            let source_bytes = fs::read(root.join(&source_path)).unwrap();
+            let store = crate::knowledge::store::Store::open_read(&root).unwrap();
+            let previous = store
+                .generated_question_pair("Q-VIS-002", "vision")
+                .unwrap();
+            *engine.inner.publication_fault.lock().unwrap() = Some(("vision".into(), point));
+            assert!(
+                engine.run(command).await.is_err(),
+                "point {point} must interrupt"
+            );
+            let pending = fs::read(root.join(".qboot/execution/publication.json")).unwrap();
+            let frozen: serde_json::Value = serde_json::from_slice(&pending).unwrap();
+            assert_eq!(frozen["body"]["review"]["kind"], "question_framing");
+            let outputs = frozen["body"]["writes"].as_array().unwrap();
+            assert_eq!(outputs.len(), 10);
+            let readonly = Engine::open(&root, true).unwrap();
+            assert_eq!(
+                fs::read(root.join(".qboot/execution/publication.json")).unwrap(),
+                pending
+            );
+            drop(readonly);
+            drop(engine);
+            let reopened = Engine::open(&root, false).unwrap();
+            assert!(!crate::execution::publication::pending(&root));
+            for output in outputs {
+                assert_eq!(
+                    fs::read(root.join(output["path"].as_str().unwrap())).unwrap(),
+                    output["content"].as_str().unwrap().as_bytes(),
+                    "point {point}"
+                );
+            }
+            assert_eq!(fs::read(root.join(&source_path)).unwrap(), source_bytes);
+            assert_eq!(
+                store
+                    .generated_question_pair("Q-VIS-002", "vision")
+                    .unwrap(),
+                previous
+            );
+            let project = Project::load(&root).unwrap();
+            let q = project
+                .questions
+                .items
+                .iter()
+                .find(|q| q.origin == "review")
+                .unwrap();
+            assert!(store.generated_question_pair(&q.id, "vision").is_ok());
+            let run = q.extra["generation_operation"].as_str().unwrap();
+            let ledger: crate::review::Ledger = toml::from_str(
+                &fs::read_to_string(root.join(crate::review::ledger_path(run))).unwrap(),
+            )
+            .unwrap();
+            let candidate = crate::review::pending_path(run);
+            let actual = crate::fsio::confined::inspect(&root, &candidate, 1024 * 1024)
+                .unwrap()
+                .unwrap();
+            assert_eq!(
+                ledger.metadata_inputs[&candidate],
+                crate::execution::publication::metadata_token(&actual)
+            );
+            assert_eq!(
+                serde_json::from_slice::<serde_json::Value>(&actual.bytes).unwrap(),
+                framed_value()
+            );
+            assert_eq!(server.requests().len(), 6);
+            assert_eq!(server.remaining(), 0);
+            assert!(server.failures().is_empty(), "{:?}", server.failures());
+            drop(reopened);
+        }
+    }
+
+    #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+    async fn a_historical_framing_retry_preserves_later_answers_and_does_not_reframe() {
+        let (temp, engine, server, command) = ready_framing().await;
+        engine.run(command).await.unwrap();
+        let root = temp.path().join("project");
+        let project = Project::load(&root).unwrap();
+        let q = project
+            .questions
+            .items
+            .iter()
+            .find(|q| q.origin == "review")
+            .unwrap();
+        let run = q.extra["generation_operation"].as_str().unwrap();
+        let ledger: crate::review::Ledger = toml::from_str(
+            &fs::read_to_string(root.join(crate::review::ledger_path(run))).unwrap(),
+        )
+        .unwrap();
+        engine
+            .run(Command::SetAnswer {
+                scope: "vision".into(),
+                qid: q.id.clone(),
+                answer: "2".into(),
+            })
+            .await
+            .unwrap();
+        let paths = [
+            QUESTIONS.to_string(),
+            crate::project::IDS.to_string(),
+            crate::project::STATE.to_string(),
+            crate::interview::adhoc_path("vision"),
+            crate::review::ledger_path(run),
+            crate::knowledge::store::generations::JOURNAL.to_string(),
+        ];
+        let before: Vec<_> = paths
+            .iter()
+            .map(|p| fs::read(root.join(p)).unwrap())
+            .collect();
+        let outcome = engine
+            .accepted(
+                crate::conduct::Kind::QuestionFraming,
+                "vision",
+                framed_value(),
+                ledger,
+                None,
+            )
+            .unwrap();
+        assert!(matches!(outcome, crate::engine::Outcome::Done));
+        for (path, bytes) in paths.iter().zip(before) {
+            assert_eq!(fs::read(root.join(path)).unwrap(), bytes, "{path}");
+        }
+        assert_eq!(server.requests().len(), 6);
+        assert!(server.failures().is_empty(), "{:?}", server.failures());
+    }
+
+    #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+    async fn changed_framing_source_evidence_blocks_every_remaining_publication_write() {
+        let (temp, engine, server, command) = ready_framing().await;
+        let root = temp.path().join("project");
+        *engine.inner.publication_fault.lock().unwrap() = Some(("vision".into(), 0));
+        assert!(engine.run(command).await.is_err());
+        let pending_path = root.join(".qboot/execution/publication.json");
+        let bytes = fs::read(&pending_path).unwrap();
+        let frozen: serde_json::Value = serde_json::from_slice(&bytes).unwrap();
+        let outputs = frozen["body"]["writes"].as_array().unwrap();
+        let before: Vec<_> = outputs
+            .iter()
+            .map(|w| fs::read(root.join(w["path"].as_str().unwrap())).ok())
+            .collect();
+        let project = Project::load(&root).unwrap();
+        let run = &project.state.review["docs/interview/vision/round-01.md#analysis"].run_id;
+        let path = root.join(crate::review::ledger_path(run));
+        let changed = fs::read_to_string(&path).unwrap() + "\n# Outside evidence change\n";
+        fs::write(&path, &changed).unwrap();
+        let intent = crate::execution::publication::round::Intent::load(&root)
+            .unwrap()
+            .unwrap();
+        assert!(intent.apply(&root, |_| Ok(())).is_err());
+        for (output, original) in outputs.iter().zip(before) {
+            assert_eq!(
+                fs::read(root.join(output["path"].as_str().unwrap())).ok(),
+                original
+            );
+        }
+        assert_eq!(fs::read(&pending_path).unwrap(), bytes);
+        assert_eq!(fs::read_to_string(path).unwrap(), changed);
+        assert_eq!(server.requests().len(), 6);
+    }
 }

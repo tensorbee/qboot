@@ -1,0 +1,23 @@
+{
+  "scope": "Reviewed framing only; isolated playback prototype excluded",
+  "source_manifest_sha256": "dd3ac8ae6ecd5cba69156d7ea5b3efc07e51d26386ae418a64aa6d977deea645",
+  "source_inputs": 751,
+  "bundle_mib": 25.81,
+  "application_bytes": 26841408,
+  "application_sha256": "cd8aa3df6fdeb2d765a6c27c29bb379276b2f89db888617e70e4fe38a7288604",
+  "signature": "Local ad-hoc; strict verification passed",
+  "worker_sha256": "3da171bdfa4282ced9cfa719a7d05954a2e2cf8a6bcebd3f97a1703be52ca332",
+  "real_jobs": [
+    "PDF: two units",
+    "DOCX: three units"
+  ],
+  "excluded_claims": [
+    "GUI interaction",
+    "notarization",
+    "distribution signing",
+    "Windows/Linux desktop qualification",
+    "production generation activation",
+    "whole-feature Qwen qualification",
+    "isolated playback prototype"
+  ]
+}

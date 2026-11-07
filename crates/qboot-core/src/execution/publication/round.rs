@@ -72,7 +72,17 @@ fn layer(scope: &str) -> Result<Layer, CoreError> {
         .find(|&l| layer_key(l) == scope)
         .ok_or_else(|| refused("invalid question-publication layer"))
 }
-fn source_paths(scope: &str, round: u32, analysis: bool) -> BTreeSet<String> {
+fn source_paths(scope: &str, round: u32, kind: &str, run: &str) -> BTreeSet<String> {
+    if kind == "question_framing" {
+        return [
+            QUESTIONS.into(),
+            "docs/questions.md".into(),
+            IDS.into(),
+            interview::adhoc_path(scope),
+            review::pending_path(run),
+        ]
+        .into();
+    }
     let mut paths: BTreeSet<String> = [
         crate::hash::REQUIREMENTS.into(),
         "docs/requirements.md".into(),
@@ -86,7 +96,7 @@ fn source_paths(scope: &str, round: u32, analysis: bool) -> BTreeSet<String> {
         format!("{}/coverage.md", interview::dir(scope)),
     ]
     .into();
-    if analysis {
+    if kind == "answer_analysis" {
         paths.remove(&interview::round_path(scope, round));
     }
     paths
@@ -123,6 +133,34 @@ fn payloads(
     reason: Option<&str>,
 ) -> Result<Vec<CodeFile>, CoreError> {
     let mut ledger = ledger.clone();
+    if ledger.kind == "question_framing" {
+        let path = review::pending_path(&ledger.run_id);
+        let candidate = sources
+            .iter()
+            .find(|f| f.path == path)
+            .ok_or_else(|| refused("framing publication omitted its retained candidate"))?;
+        let token = ledger
+            .metadata_inputs
+            .get(&path)
+            .ok_or_else(|| refused("framing publication has no witnessed candidate destination"))?;
+        let mode = if token == "absent" {
+            0o600
+        } else {
+            token
+                .split_once(':')
+                .and_then(|(_, mode)| u32::from_str_radix(mode, 8).ok())
+                .filter(|mode| *mode <= 0o777)
+                .ok_or_else(|| refused("invalid framing candidate metadata witness"))?
+        };
+        ledger.metadata_inputs.insert(
+            path,
+            Fingerprint {
+                sha256: sha256_hex(candidate.content.as_bytes()),
+                mode,
+            }
+            .metadata_token(),
+        );
+    }
     ledger.written_outputs = sources
         .iter()
         .filter(|f| f.path.starts_with("docs/"))
@@ -149,9 +187,11 @@ fn payloads(
     if ledger.kind == "question_batch" {
         rec.rounds = round;
     }
-    rec.review_attempts = rec
-        .review_attempts
-        .max(u32::try_from(ledger.attempts.len()).unwrap_or(u32::MAX));
+    if ledger.kind != "question_framing" {
+        rec.review_attempts = rec
+            .review_attempts
+            .max(u32::try_from(ledger.attempts.len()).unwrap_or(u32::MAX));
+    }
     let mut files = sources;
     files.push(CodeFile {
         path: review::ledger_path(&ledger.run_id),
@@ -312,8 +352,18 @@ impl Intent {
     fn validate(&self) -> Result<(), CoreError> {
         layer(&self.scope)?;
         let analysis = self.review.kind == "answer_analysis";
+        let framing = self.review.kind == "question_framing";
         let artifact = interview::round_path(&self.scope, self.round);
-        let artifact = if analysis {
+        let artifact = if framing {
+            let key = self
+                .review
+                .artifact
+                .strip_prefix(".qboot/question-framing/")
+                .and_then(|p| p.strip_suffix(".json"))
+                .filter(|id| crate::knowledge::catalogue::valid_sha256(id))
+                .ok_or_else(|| refused("invalid framing artifact identity"))?;
+            format!(".qboot/question-framing/{key}.json")
+        } else if analysis {
             format!("{artifact}#analysis")
         } else {
             artifact
@@ -324,14 +374,24 @@ impl Intent {
                 .run
                 .bytes()
                 .all(|b| b.is_ascii_alphanumeric() || matches!(b, b'-' | b'_'))
-            || (self.round == 0 && !analysis)
+            || (self.round == 0 && !analysis && !framing)
             || self.round > 10000
             || self.metadata.len() > 4096
             || self.population.len() > 4096
             || !matches!(
                 self.review.kind.as_str(),
-                "question_batch" | "answer_analysis"
+                "question_batch" | "answer_analysis" | "question_framing"
             )
+            || (framing
+                && (self.round != 0
+                    || self.reason.is_some()
+                    || self.review.status != ReviewStatus::Accepted
+                    || !crate::operator_question::check(&self.value, "").is_empty()
+                    || self
+                        .review
+                        .attempts
+                        .last()
+                        .is_none_or(|a| a.findings.iter().any(|f| f.asks() || f.blocks()))))
             || analysis != self.summary.is_some()
             || self.summary.as_ref().is_some_and(|s| s.round != self.round)
             || self.review.scope != self.scope
@@ -375,7 +435,7 @@ impl Intent {
                 "reviewed question batch no longer matches its schema",
             ));
         }
-        let mut allowed = source_paths(&self.scope, self.round, analysis);
+        let mut allowed = source_paths(&self.scope, self.round, &self.review.kind, &self.run);
         if self
             .writes
             .iter()
@@ -405,6 +465,14 @@ impl Intent {
             ));
         }
         for source in &sources {
+            if framing
+                && source.path == review::pending_path(&self.run)
+                && serde_json::from_str::<Value>(&source.content).ok().as_ref() != Some(&self.value)
+            {
+                return Err(refused(
+                    "retained framing candidate differs from the accepted review",
+                ));
+            }
             if source.path == interview::round_path(&self.scope, self.round)
                 || source.path == interview::adhoc_path(&self.scope)
             {

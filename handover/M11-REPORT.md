@@ -1,5 +1,13 @@
 # M11 progress — Sprint 0, code loop and release
 
+Latest verified checkpoint, 7 November: reviewed finding-question publication passes
+full CI (961.1s, 413 core unit, 61 UI, 232 browser/performance checks), strict native
+signature and real embedded PDF/DOCX jobs against 751 matching inputs. See
+[`framing qualification`](work-in-progress/framed-question-generation-continuation/qualification.json).
+Production generation/typed activation and M11 remain open. A separate isolated
+playback prototype is unfinished and excluded from this qualification.
+
+
 Current continuation is on `m11-feature-design-proposals`; see
 [`work-in-progress/feature-design-continuation/README.md`](work-in-progress/feature-design-continuation/README.md).
 Approved-story packets, private reviewed LLD proposals and independent per-question
@@ -819,3 +827,11 @@ Latest quota/analysis checkpoint validation: full CI passed in 682.6s against
 strict native signature and real embedded PDF/DOCX jobs. See
 [`qualification`](work-in-progress/analysis-question-generation-continuation/qualification.json).
 This supersedes pending-validation statements for this slice only; M11 remains open.
+
+Reviewed finding-question continuation: [`record`](work-in-progress/framed-question-generation-continuation/README.md).
+Real AskFinding → mandatory framing reviews now commits actual question provenance,
+retained candidate and metadata together in the development fixture. All twelve
+interruption points, historical retry and changed-evidence controls pass; all core
+suites pass with 413 unit tests, plus strict lint. New full CI/native validation is
+not yet claimed for this later source. Production activation remains off, and
+M11 is still open.

@@ -133,7 +133,10 @@ impl Receipt {
             || !digest(&b.initialization)
             || !digest(&b.candidate)
             || !digest(&b.before_questions)
-            || !matches!(b.review_kind.as_str(), "question_batch" | "answer_analysis")
+            || !matches!(
+                b.review_kind.as_str(),
+                "question_batch" | "answer_analysis" | "question_framing"
+            )
             || (b.review_kind == "answer_analysis") != b.summary.is_some()
             || b.previous.as_ref().is_some_and(|p| !digest(p))
             || b.run.is_empty()
@@ -842,6 +845,27 @@ pub(crate) fn committed_question_outcome(
     ledger: &Ledger,
     value: &serde_json::Value,
 ) -> Result<Option<crate::engine::Outcome>, CoreError> {
+    committed_review_outcome_for(project, ledger, &crate::review::artifact_hash(value))
+}
+
+/// A finding may retain its real committed parent's evidence while later
+/// generation operations advance the shared journal. Never discard an observed
+/// prefix merely because a source ledger names it: verify that source operation.
+pub(crate) fn committed_review_outcome(
+    project: &Project,
+    ledger: &Ledger,
+) -> Result<Option<crate::engine::Outcome>, CoreError> {
+    let Some(attempt) = ledger.attempts.last() else {
+        return Ok(None);
+    };
+    committed_review_outcome_for(project, ledger, &attempt.artifact_hash)
+}
+
+fn committed_review_outcome_for(
+    project: &Project,
+    ledger: &Ledger,
+    candidate: &str,
+) -> Result<Option<crate::engine::Outcome>, CoreError> {
     if !enabled(project)? {
         return Ok(None);
     }
@@ -916,9 +940,7 @@ pub(crate) fn committed_question_outcome(
         before_checkpoint,
         receipt: operation.clone(),
     };
-    if !transition.matches_review(ledger)
-        || operation.body.candidate != crate::review::artifact_hash(value)
-    {
+    if !transition.matches_review(ledger) || operation.body.candidate != candidate {
         return Err(error(
             "generation retry changed the committed candidate or review identity",
         ));
@@ -928,6 +950,9 @@ pub(crate) fn committed_question_outcome(
         return Ok(Some(crate::engine::Outcome::Analysed {
             summary: summary.clone(),
         }));
+    }
+    if operation.body.review_kind == "question_framing" {
+        return Ok(Some(crate::engine::Outcome::Done));
     }
     let round_hash = operation
         .body

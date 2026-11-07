@@ -1680,7 +1680,7 @@ impl Engine {
         #[cfg(unix)]
         if project.catalogue.is_some()
             && (kind == Kind::QuestionBatch
-                || (kind == Kind::AnswerAnalysis
+                || (matches!(kind, Kind::AnswerAnalysis | Kind::QuestionFraming)
                     && crate::knowledge::store::generations::enabled(project)?))
         {
             context::merge_inputs(
