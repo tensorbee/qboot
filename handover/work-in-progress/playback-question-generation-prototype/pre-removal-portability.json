@@ -1,0 +1,17 @@
+{
+  "baseline": "f09d925",
+  "source_inputs": 753,
+  "changed_files": [
+    "crates/qboot-core/src/conduct.rs",
+    "crates/qboot-core/src/conduct/question_publication.rs",
+    "crates/qboot-core/src/execution/publication/round.rs",
+    "crates/qboot-core/src/knowledge/store/generations.rs"
+  ],
+  "archive_sha256": "5741d35a9a5580f80db33611f5c165ec3375135da294c197091fa5adb4e2de74",
+  "all_archived_file_bytes_match_tested_source": true,
+  "required_repository_configs": [
+    "clippy.toml",
+    "rustfmt.toml"
+  ],
+  "not_integrated": true
+}

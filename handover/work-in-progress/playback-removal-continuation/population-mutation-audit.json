@@ -1,0 +1,8 @@
+{
+  "mutation": "Skip current source-population guard only for batches containing removals",
+  "test_exit_code": 101,
+  "source_restored_byte_for_byte": true,
+  "source_sha256": "20e8cd3049840b9f6dae97b328f1275d221c4602e298b85916362a5a94a2fbf2",
+  "intended_counterexample": true,
+  "not_integrated": true
+}

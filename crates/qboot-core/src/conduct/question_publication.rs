@@ -107,6 +107,61 @@ impl Engine {
         Ok(Outcome::Analysed { summary })
     }
 
+    pub(super) fn publish_reviewed_diagrams(
+        &self,
+        value: Value,
+        ledger: Ledger,
+        reason: Option<String>,
+    ) -> Result<Outcome, CoreError> {
+        self.writable()?;
+        let project = Project::load(self.root())?;
+        if let Some(outcome) = crate::knowledge::store::generations::committed_question_outcome(
+            &project, &ledger, &value,
+        )? {
+            return Ok(outcome);
+        }
+        crate::execution::require_current(&ledger, self.root())?;
+        let set: crate::playback::DiagramSet =
+            serde_json::from_value(value.clone()).map_err(|e| refused(e.to_string()))?;
+        let scope = ledger.scope.clone();
+        let call = ledger
+            .attempts
+            .last()
+            .map(|a| a.call_id.as_str())
+            .unwrap_or_default();
+        let created = now_rfc3339();
+        let (mut changes, questions) =
+            crate::playback::apply(&project, layer_of(&scope)?, &set, call, &created);
+        if !changes
+            .files
+            .iter()
+            .any(|(p, _)| p == crate::project::QUESTIONS)
+        {
+            let original = crate::fsio::read_project_text(self.root(), crate::project::QUESTIONS)?
+                .ok_or_else(|| {
+                    refused("diagram publication requires its canonical question snapshot")
+                })?;
+            changes
+                .files
+                .push((crate::project::QUESTIONS.into(), original));
+        }
+        let intent = Intent::prepare(&project, value, ledger, changes, 0, created, reason, None)?;
+        let result = intent.apply(self.root(), |point| {
+            if let Some((path, content)) = intent.write_at_checkpoint(point) {
+                self.inner
+                    .tags
+                    .record(&self.root().join(path), content.as_bytes());
+            }
+            self.publication_checkpoint(&scope, point)
+        });
+        self.question_publication_changed(&intent);
+        result?;
+        Ok(Outcome::Drawn {
+            diagrams: set.diagrams.iter().map(|d| d.name.clone()).collect(),
+            questions,
+        })
+    }
+
     pub(super) fn question_publication_changed(&self, intent: &Intent) {
         if let Ok(project) = Project::load(self.root()) {
             *self
@@ -116,6 +171,15 @@ impl Engine {
                 .unwrap_or_else(|e| e.into_inner()) = project;
         }
         self.bump();
+        for path in intent.removed_paths() {
+            if crate::fsio::confined::ordinary_exists(self.root(), path).is_ok_and(|exists| !exists)
+            {
+                self.emit(Event::FileChanged {
+                    path: path.into(),
+                    origin: crate::engine::ChangeOrigin::Qboot,
+                });
+            }
+        }
         for (path, content) in intent.outputs() {
             if crate::fsio::read_project(self.root(), path, 16 * 1024 * 1024)
                 .is_ok_and(|b| b.as_deref() == Some(content.as_bytes()))
@@ -831,7 +895,13 @@ mod tests {
         let before_state = fs::read(root.join(crate::project::STATE)).unwrap();
         let project = Project::load(&root).unwrap();
         assert!(
-            crate::execution::publication::round::inputs(&project, "next-generation").is_err(),
+            crate::execution::publication::round::inputs(
+                &project,
+                "next-generation",
+                "question_batch",
+                "vision"
+            )
+            .is_err(),
             "reset private files must not create a new empty generation baseline before the next model call"
         );
         assert_eq!(
@@ -860,8 +930,13 @@ mod tests {
             fs::write(&state_path, state.write()).unwrap();
             let current = Project::load(&root).unwrap();
             assert!(
-                crate::execution::publication::round::inputs(&current, "another-generation")
-                    .is_err(),
+                crate::execution::publication::round::inputs(
+                    &current,
+                    "another-generation",
+                    "question_batch",
+                    "vision"
+                )
+                .is_err(),
                 "missing {key} must fail before author admission"
             );
             let store = crate::knowledge::store::Store::open_read(&root).unwrap();
@@ -1662,5 +1737,757 @@ mod tests {
         assert_eq!(fs::read(&pending_path).unwrap(), bytes);
         assert_eq!(fs::read_to_string(path).unwrap(), changed);
         assert_eq!(server.requests().len(), 6);
+    }
+
+    fn playback_value() -> serde_json::Value {
+        json!({"diagrams":[{"name":"context","kind":"graph","title":"Invitation context","graph":{"direction":"LR","nodes":[{"id":"coordinator","label":"Coordinator","kind":"actor","tags":["R-VIS-001"]},{"id":"application","label":"Pilot application","kind":"system","tags":["R-VIS-001","?tmp:1"]}],"edges":[{"id":"invites","from":"coordinator","to":"application","label":"sends invitations","tags":["R-VIS-001"]}]}}],"new_questions":[{"key":"tmp:1","category":"actors","question":"Who can cancel an invitation?","why":"Cancellation requires a clear owner.","recommendation_reason":"The coordinator already manages invitations.","proposed_default":"Coordinator","options":["Coordinator","Pilot user"]}],"not_drawn":[]})
+    }
+
+    async fn ready_playback(
+        value: serde_json::Value,
+        more: Vec<ScriptedCall>,
+    ) -> (tempfile::TempDir, Engine, MockServer) {
+        let mut analysis = analysis_value();
+        analysis["contradictions"] = json!([]);
+        let mut calls = vec![
+            ScriptedCall::new("interviewer", &batch().to_string()),
+            ScriptedCall::new("answer-analyst", &analysis.to_string()),
+            ScriptedCall::new("playback", &value.to_string()),
+        ];
+        calls.extend(more);
+        let (temp, engine, server) = setup(calls, "generation-fixture").await;
+        let root = temp.path().join("project");
+        let config =
+            fs::read_to_string(root.join("qboot.toml")).unwrap() + "\nanalysis=[]\ndiagrams=[]\n";
+        engine.write("qboot.toml", config.as_bytes()).unwrap();
+        engine.run(Command::Reload).await.unwrap();
+        engine
+            .run(Command::RunRound {
+                scope: "vision".into(),
+            })
+            .await
+            .unwrap();
+        engine
+            .run(Command::SetAnswer {
+                scope: "vision".into(),
+                qid: "Q-VIS-001".into(),
+                answer: "1".into(),
+            })
+            .await
+            .unwrap();
+        engine
+            .run(Command::IngestAnswers {
+                scope: "vision".into(),
+            })
+            .await
+            .unwrap();
+        engine
+            .run(Command::CloseInterview {
+                layer: Layer::Vision,
+                reason: Some("Architecture will settle the remaining category details.".into()),
+            })
+            .await
+            .unwrap();
+        (temp, engine, server)
+    }
+
+    #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+    async fn a_playback_question_records_its_actual_reviewed_generation() {
+        let (temp, engine, server) = ready_playback(playback_value(), vec![]).await;
+        let root = temp.path().join("project");
+        let outcome = engine
+            .run(Command::Playback {
+                layer: Layer::Vision,
+            })
+            .await
+            .unwrap();
+        assert!(matches!(outcome, crate::engine::Outcome::Drawn { .. }));
+        assert_eq!(server.requests().len(), 3);
+        assert!(server.failures().is_empty(), "{:?}", server.failures());
+        let project = Project::load(&root).unwrap();
+        let q = project
+            .questions
+            .items
+            .iter()
+            .find(|q| q.origin == "playback")
+            .unwrap();
+        assert!(
+            q.extra.contains_key("generation_operation"),
+            "a genuine playback question must bind its actual reviewed diagram operation"
+        );
+        assert!(
+            crate::knowledge::store::Store::open_read(&root)
+                .unwrap()
+                .generated_question_pair(&q.id, "vision")
+                .is_ok()
+        );
+    }
+
+    #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+    async fn playback_generation_recovers_every_output_without_redrawing() {
+        for point in 0..=13 {
+            let (temp, engine, server) = ready_playback(playback_value(), vec![]).await;
+            let root = temp.path().join("project");
+            let store = crate::knowledge::store::Store::open_read(&root).unwrap();
+            let old = store
+                .generated_question_pair("Q-VIS-001", "vision")
+                .unwrap();
+            *engine.inner.publication_fault.lock().unwrap() = Some(("vision".into(), point));
+            assert!(
+                engine
+                    .run(Command::Playback {
+                        layer: Layer::Vision
+                    })
+                    .await
+                    .is_err()
+            );
+            let pending = fs::read(root.join(".qboot/execution/publication.json")).unwrap();
+            let frozen: serde_json::Value = serde_json::from_slice(&pending).unwrap();
+            let outputs = frozen["body"]["writes"].as_array().unwrap();
+            assert_eq!(outputs.len(), 12);
+            let readonly = Engine::open(&root, true).unwrap();
+            assert_eq!(
+                fs::read(root.join(".qboot/execution/publication.json")).unwrap(),
+                pending
+            );
+            drop(readonly);
+            drop(engine);
+            let recovered = Engine::open(&root, false).unwrap();
+            for output in outputs {
+                assert_eq!(
+                    fs::read(root.join(output["path"].as_str().unwrap())).unwrap(),
+                    output["content"].as_str().unwrap().as_bytes()
+                );
+            }
+            assert!(!crate::execution::publication::pending(&root));
+            assert_eq!(
+                store
+                    .generated_question_pair("Q-VIS-001", "vision")
+                    .unwrap(),
+                old
+            );
+            assert!(store.generated_question_pair("Q-VIS-002", "vision").is_ok());
+            assert_eq!(server.requests().len(), 3);
+            assert!(server.failures().is_empty(), "{:?}", server.failures());
+            drop(recovered);
+        }
+    }
+
+    #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+    async fn playback_with_no_questions_commits_no_placeholder_pairs() {
+        let mut value = playback_value();
+        value["new_questions"] = json!([]);
+        value["diagrams"][0]["graph"]["nodes"][1]["tags"] = json!(["R-VIS-001"]);
+        let (temp, engine, server) = ready_playback(value, vec![]).await;
+        let outcome = engine
+            .run(Command::Playback {
+                layer: Layer::Vision,
+            })
+            .await
+            .unwrap();
+        assert!(
+            matches!(outcome,crate::engine::Outcome::Drawn{questions,..} if questions.is_empty())
+        );
+        let root = temp.path().join("project");
+        assert_eq!(Project::load(&root).unwrap().questions.items.len(), 1);
+        assert!(
+            crate::knowledge::store::Store::open_read(&root)
+                .unwrap()
+                .generated_question_pair("Q-VIS-001", "vision")
+                .is_ok()
+        );
+        assert_eq!(server.requests().len(), 3);
+    }
+
+    #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+    async fn playback_retry_preserves_later_answers_and_its_original_outcome() {
+        let value = playback_value();
+        let (temp, engine, server) = ready_playback(value.clone(), vec![]).await;
+        engine
+            .run(Command::Playback {
+                layer: Layer::Vision,
+            })
+            .await
+            .unwrap();
+        let root = temp.path().join("project");
+        let project = Project::load(&root).unwrap();
+        let run = &project.state.review["docs/diagrams/vision"].run_id;
+        let ledger: crate::review::Ledger = toml::from_str(
+            &fs::read_to_string(root.join(crate::review::ledger_path(run))).unwrap(),
+        )
+        .unwrap();
+        engine
+            .run(Command::SetAnswer {
+                scope: "vision".into(),
+                qid: "Q-VIS-002".into(),
+                answer: "2".into(),
+            })
+            .await
+            .unwrap();
+        let paths = [
+            QUESTIONS.to_string(),
+            crate::project::IDS.to_string(),
+            crate::project::STATE.to_string(),
+            crate::interview::adhoc_path("vision"),
+            "docs/diagrams/vision/context.json".into(),
+        ];
+        let before: Vec<_> = paths
+            .iter()
+            .map(|p| fs::read(root.join(p)).unwrap())
+            .collect();
+        let outcome = engine
+            .accepted(
+                crate::conduct::Kind::DiagramSet,
+                "vision",
+                value,
+                ledger,
+                None,
+            )
+            .unwrap();
+        assert!(
+            matches!(outcome,crate::engine::Outcome::Drawn{diagrams,questions} if diagrams==vec!["context"] && questions==vec!["Q-VIS-002"])
+        );
+        for (path, original) in paths.iter().zip(before) {
+            assert_eq!(fs::read(root.join(path)).unwrap(), original);
+        }
+        assert_eq!(server.requests().len(), 3);
+    }
+
+    fn redraw_value() -> serde_json::Value {
+        let mut value = playback_value();
+        value["new_questions"] = json!([]);
+        value["diagrams"][0]["graph"]["nodes"][1]["tags"] = json!(["R-VIS-001"]);
+        value["diagrams"][0]["graph"]["nodes"][1]["label"] = json!("Pilot invitation application");
+        value
+    }
+
+    #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+    async fn a_retained_diagram_redraw_recovers_its_history_and_notes() {
+        for point in 0..=12 {
+            let next = redraw_value();
+            let (temp, engine, server) = ready_playback(
+                playback_value(),
+                vec![ScriptedCall::new("playback", &next.to_string())],
+            )
+            .await;
+            engine
+                .run(Command::Playback {
+                    layer: Layer::Vision,
+                })
+                .await
+                .unwrap();
+            engine
+                .run(Command::MarkDiagram {
+                    layer: Layer::Vision,
+                    diagram: "context".into(),
+                    element: "node:application".into(),
+                    note: "Use the invitation application name.".into(),
+                })
+                .await
+                .unwrap();
+            let root = temp.path().join("project");
+            let original = fs::read(root.join("docs/diagrams/vision/context.json")).unwrap();
+            let store = crate::knowledge::store::Store::open_read(&root).unwrap();
+            let pair = store
+                .generated_question_pair("Q-VIS-002", "vision")
+                .unwrap();
+            *engine.inner.publication_fault.lock().unwrap() = Some(("vision".into(), point));
+            assert!(
+                engine
+                    .run(Command::Redraw {
+                        layer: Layer::Vision
+                    })
+                    .await
+                    .is_err()
+            );
+            let pending = fs::read(root.join(".qboot/execution/publication.json")).unwrap();
+            let frozen: serde_json::Value = serde_json::from_slice(&pending).unwrap();
+            let outputs = frozen["body"]["writes"].as_array().unwrap();
+            assert_eq!(outputs.len(), 11);
+            drop(engine);
+            let recovered = Engine::open(&root, false).unwrap();
+            for output in outputs {
+                assert_eq!(
+                    fs::read(root.join(output["path"].as_str().unwrap())).unwrap(),
+                    output["content"].as_str().unwrap().as_bytes()
+                );
+            }
+            assert_eq!(
+                fs::read(root.join(".qboot/diagrams/vision/context.v1.json")).unwrap(),
+                original
+            );
+            let notes: crate::formats::stores::Notes = toml::from_str(
+                &fs::read_to_string(root.join("docs/diagrams/vision/context.notes.toml")).unwrap(),
+            )
+            .unwrap();
+            assert_eq!(notes.items[0].resolved_in_version, 2);
+            assert_eq!(
+                store
+                    .generated_question_pair("Q-VIS-002", "vision")
+                    .unwrap(),
+                pair
+            );
+            assert_eq!(server.requests().len(), 4);
+            assert!(server.failures().is_empty(), "{:?}", server.failures());
+            drop(recovered);
+        }
+    }
+
+    #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+    async fn dropped_diagrams_commit_with_their_exact_retained_predecessors() {
+        let next = redraw_value();
+        let mut first = playback_value();
+        let mut optional = first["diagrams"][0].clone();
+        optional["name"] = json!("invitation");
+        first["diagrams"].as_array_mut().unwrap().push(optional);
+        let (temp, engine, server) = ready_playback(
+            first,
+            vec![ScriptedCall::new("playback", &next.to_string())],
+        )
+        .await;
+        engine
+            .run(Command::Playback {
+                layer: Layer::Vision,
+            })
+            .await
+            .unwrap();
+        let root = temp.path().join("project");
+        let originals: Vec<_> = ["context", "invitation"]
+            .iter()
+            .map(|name| fs::read(root.join(format!("docs/diagrams/vision/{name}.json"))).unwrap())
+            .collect();
+        let outcome = engine
+            .run(Command::Redraw {
+                layer: Layer::Vision,
+            })
+            .await
+            .unwrap();
+        assert!(
+            matches!(outcome,crate::engine::Outcome::Drawn{diagrams,..} if diagrams==vec!["context"])
+        );
+        for (name, original) in ["context", "invitation"].iter().zip(originals) {
+            assert_eq!(
+                fs::read(root.join(format!(".qboot/diagrams/vision/{name}.v1.json"))).unwrap(),
+                original
+            );
+        }
+        assert!(!root.join("docs/diagrams/vision/invitation.json").exists());
+        assert!(!root.join("docs/diagrams/vision/invitation.txt").exists());
+        assert!(!crate::execution::publication::pending(&root));
+        let project = Project::load(&root).unwrap();
+        assert!(
+            project
+                .state
+                .project
+                .artifact_removals
+                .contains("docs/diagrams/vision/invitation.json")
+        );
+        assert!(
+            !project
+                .state
+                .project
+                .artifact_writes
+                .contains_key("docs/diagrams/vision/invitation.json")
+        );
+        let run = &project.state.review["docs/diagrams/vision"].run_id;
+        let ledger: crate::review::Ledger = toml::from_str(
+            &fs::read_to_string(root.join(crate::review::ledger_path(run))).unwrap(),
+        )
+        .unwrap();
+        assert_eq!(
+            ledger.removed_outputs,
+            vec![
+                "docs/diagrams/vision/invitation.json",
+                "docs/diagrams/vision/invitation.txt"
+            ]
+        );
+        assert_eq!(server.requests().len(), 4);
+        assert!(server.failures().is_empty(), "{:?}", server.failures());
+    }
+
+    #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+    async fn existing_foreign_diagram_history_refuses_before_the_redraw_model_call() {
+        let next = redraw_value();
+        let (temp, engine, server) = ready_playback(
+            playback_value(),
+            vec![ScriptedCall::new("playback", &next.to_string())],
+        )
+        .await;
+        engine
+            .run(Command::Playback {
+                layer: Layer::Vision,
+            })
+            .await
+            .unwrap();
+        let root = temp.path().join("project");
+        let path = root.join(".qboot/diagrams/vision/context.v1.json");
+        fs::create_dir_all(path.parent().unwrap()).unwrap();
+        let foreign = b"outside retained history\n";
+        fs::write(&path, foreign).unwrap();
+        let original = fs::read(root.join("docs/diagrams/vision/context.json")).unwrap();
+        let error = engine
+            .run(Command::Redraw {
+                layer: Layer::Vision,
+            })
+            .await
+            .unwrap_err();
+        assert!(
+            error
+                .to_string()
+                .contains("history destination already exists"),
+            "{error}"
+        );
+        assert_eq!(server.requests().len(), 3);
+        assert_eq!(server.remaining(), 1);
+        assert_eq!(fs::read(path).unwrap(), foreign);
+        assert_eq!(
+            fs::read(root.join("docs/diagrams/vision/context.json")).unwrap(),
+            original
+        );
+        assert!(!crate::execution::publication::pending(&root));
+    }
+
+    async fn ready_dropped_playback() -> (tempfile::TempDir, Engine, MockServer) {
+        let next = redraw_value();
+        let mut first = playback_value();
+        let mut optional = first["diagrams"][0].clone();
+        optional["name"] = json!("invitation");
+        first["diagrams"].as_array_mut().unwrap().push(optional);
+        let (temp, engine, server) = ready_playback(
+            first,
+            vec![ScriptedCall::new("playback", &next.to_string())],
+        )
+        .await;
+        engine
+            .run(Command::Playback {
+                layer: Layer::Vision,
+            })
+            .await
+            .unwrap();
+        (temp, engine, server)
+    }
+
+    #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+    async fn diagram_removals_recover_every_write_delete_and_checkpoint_boundary() {
+        for point in 0..=14 {
+            let (temp, engine, server) = ready_dropped_playback().await;
+            let root = temp.path().join("project");
+            let store = crate::knowledge::store::Store::open_read(&root).unwrap();
+            let pair = store
+                .generated_question_pair("Q-VIS-002", "vision")
+                .unwrap();
+            *engine.inner.publication_fault.lock().unwrap() = Some(("vision".into(), point));
+            assert!(
+                engine
+                    .run(Command::Redraw {
+                        layer: Layer::Vision
+                    })
+                    .await
+                    .is_err(),
+                "point {point}"
+            );
+            let pending = fs::read(root.join(".qboot/execution/publication.json")).unwrap();
+            let frozen: serde_json::Value = serde_json::from_slice(&pending).unwrap();
+            let outputs = frozen["body"]["writes"].as_array().unwrap();
+            let removals = frozen["body"]["removals"].as_array().unwrap();
+            assert_eq!(outputs.len(), 11);
+            assert_eq!(removals.len(), 2);
+            let readonly = Engine::open(&root, true).unwrap();
+            assert_eq!(
+                fs::read(root.join(".qboot/execution/publication.json")).unwrap(),
+                pending
+            );
+            drop(readonly);
+            drop(engine);
+            let recovered = Engine::open(&root, false).unwrap();
+            for output in outputs {
+                assert_eq!(
+                    fs::read(root.join(output["path"].as_str().unwrap())).unwrap(),
+                    output["content"].as_str().unwrap().as_bytes(),
+                    "point {point}"
+                );
+            }
+            for removal in removals {
+                assert!(!root.join(removal["path"].as_str().unwrap()).exists());
+                let object = root.join(format!(
+                    ".qboot/knowledge/objects/{}",
+                    removal["before"]["sha256"].as_str().unwrap()
+                ));
+                assert_eq!(
+                    fs::read(object).unwrap(),
+                    removal["content"].as_str().unwrap().as_bytes()
+                );
+            }
+            assert_eq!(
+                store
+                    .generated_question_pair("Q-VIS-002", "vision")
+                    .unwrap(),
+                pair
+            );
+            assert!(!crate::execution::publication::pending(&root));
+            assert_eq!(server.requests().len(), 4);
+            assert!(server.failures().is_empty(), "{:?}", server.failures());
+            drop(recovered);
+        }
+    }
+
+    #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+    async fn a_foreign_diagram_edit_blocks_all_further_removal_publication() {
+        let (temp, engine, server) = ready_dropped_playback().await;
+        let root = temp.path().join("project");
+        *engine.inner.publication_fault.lock().unwrap() = Some(("vision".into(), 0));
+        assert!(
+            engine
+                .run(Command::Redraw {
+                    layer: Layer::Vision
+                })
+                .await
+                .is_err()
+        );
+        let path = root.join(".qboot/execution/publication.json");
+        let pending = fs::read(&path).unwrap();
+        let frozen: serde_json::Value = serde_json::from_slice(&pending).unwrap();
+        let outputs = frozen["body"]["writes"].as_array().unwrap();
+        let before: Vec<_> = outputs
+            .iter()
+            .map(|w| fs::read(root.join(w["path"].as_str().unwrap())).ok())
+            .collect();
+        let foreign = root.join("docs/diagrams/vision/invitation.json");
+        let changed = fs::read_to_string(&foreign).unwrap() + "\n";
+        fs::write(&foreign, &changed).unwrap();
+        let intent = crate::execution::publication::round::Intent::load(&root)
+            .unwrap()
+            .unwrap();
+        assert!(intent.apply(&root, |_| Ok(())).is_err());
+        for (output, original) in outputs.iter().zip(before) {
+            assert_eq!(
+                fs::read(root.join(output["path"].as_str().unwrap())).ok(),
+                original
+            );
+        }
+        assert_eq!(fs::read_to_string(foreign).unwrap(), changed);
+        assert!(root.join("docs/diagrams/vision/invitation.txt").exists());
+        assert_eq!(fs::read(path).unwrap(), pending);
+        assert_eq!(server.requests().len(), 4);
+    }
+
+    #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+    async fn a_missing_retained_removal_original_blocks_all_further_writes() {
+        let (temp, engine, server) = ready_dropped_playback().await;
+        let root = temp.path().join("project");
+        *engine.inner.publication_fault.lock().unwrap() = Some(("vision".into(), 0));
+        assert!(
+            engine
+                .run(Command::Redraw {
+                    layer: Layer::Vision
+                })
+                .await
+                .is_err()
+        );
+        let path = root.join(".qboot/execution/publication.json");
+        let pending = fs::read(&path).unwrap();
+        let frozen: serde_json::Value = serde_json::from_slice(&pending).unwrap();
+        let outputs = frozen["body"]["writes"].as_array().unwrap();
+        let before: Vec<_> = outputs
+            .iter()
+            .map(|w| fs::read(root.join(w["path"].as_str().unwrap())).ok())
+            .collect();
+        let removed = &frozen["body"]["removals"][1];
+        fs::remove_file(root.join(format!(
+            ".qboot/knowledge/objects/{}",
+            removed["before"]["sha256"].as_str().unwrap()
+        )))
+        .unwrap();
+        let intent = crate::execution::publication::round::Intent::load(&root)
+            .unwrap()
+            .unwrap();
+        assert!(intent.apply(&root, |_| Ok(())).is_err());
+        for (output, original) in outputs.iter().zip(before) {
+            assert_eq!(
+                fs::read(root.join(output["path"].as_str().unwrap())).ok(),
+                original
+            );
+        }
+        assert!(root.join("docs/diagrams/vision/invitation.json").exists());
+        assert!(root.join("docs/diagrams/vision/invitation.txt").exists());
+        assert_eq!(fs::read(path).unwrap(), pending);
+        assert_eq!(server.requests().len(), 4);
+    }
+
+    #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+    async fn a_missing_intent_cannot_adopt_a_previously_absent_removal_target() {
+        let (temp, engine, server) = ready_dropped_playback().await;
+        let root = temp.path().join("project");
+        *engine.inner.publication_fault.lock().unwrap() = Some(("vision".into(), 0));
+        assert!(
+            engine
+                .run(Command::Redraw {
+                    layer: Layer::Vision
+                })
+                .await
+                .is_err()
+        );
+        let path = root.join(".qboot/execution/publication.json");
+        let pending = fs::read(&path).unwrap();
+        let frozen: serde_json::Value = serde_json::from_slice(&pending).unwrap();
+        let outputs = frozen["body"]["writes"].as_array().unwrap();
+        let before: Vec<_> = outputs
+            .iter()
+            .map(|w| fs::read(root.join(w["path"].as_str().unwrap())).ok())
+            .collect();
+        let intent = crate::execution::publication::round::Intent::load(&root)
+            .unwrap()
+            .unwrap();
+        fs::remove_file(&path).unwrap();
+        fs::remove_file(root.join("docs/diagrams/vision/invitation.json")).unwrap();
+        assert!(intent.apply(&root, |_| Ok(())).is_err());
+        assert!(!path.exists());
+        for (output, original) in outputs.iter().zip(before) {
+            assert_eq!(
+                fs::read(root.join(output["path"].as_str().unwrap())).ok(),
+                original
+            );
+        }
+        assert!(root.join("docs/diagrams/vision/invitation.txt").exists());
+        assert_eq!(server.requests().len(), 4);
+    }
+
+    async fn dropped_glob_intent() -> (tempfile::TempDir, Engine, MockServer, serde_json::Value) {
+        let (temp, engine, server) = ready_dropped_playback().await;
+        let root = temp.path().join("project");
+        let template = crate::prompts::default_text("playback").unwrap();
+        let end = template[3..].find("+++").unwrap() + 3;
+        let source = format!(
+            "{}\n[[slot]]\nname = \"Reviewed diagram source set\"\nsource = \"glob:docs/diagrams/vision/*.json\"\npriority = 1\n{}",
+            &template[..end],
+            &template[end..]
+        );
+        engine
+            .write(".qboot/prompts/playback.md", source.as_bytes())
+            .unwrap();
+        engine.run(Command::Reload).await.unwrap();
+        *engine.inner.publication_fault.lock().unwrap() = Some(("vision".into(), 10));
+        assert!(
+            engine
+                .run(Command::Redraw {
+                    layer: Layer::Vision
+                })
+                .await
+                .is_err()
+        );
+        let pending: serde_json::Value = serde_json::from_slice(
+            &fs::read(root.join(".qboot/execution/publication.json")).unwrap(),
+        )
+        .unwrap();
+        assert!(pending["body"]["metadata"]["@glob:docs/diagrams/vision/*.json"].is_string());
+        assert!(
+            pending["body"]["population"]
+                .as_array()
+                .unwrap()
+                .iter()
+                .any(|p| p == "docs/diagrams/vision/invitation.json")
+        );
+        assert!(!root.join("docs/diagrams/vision/invitation.json").exists());
+        assert!(root.join("docs/diagrams/vision/invitation.txt").exists());
+        (temp, engine, server, pending)
+    }
+
+    #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+    async fn a_reviewed_glob_recovers_after_its_own_canonical_removal() {
+        let (temp, engine, server, pending) = dropped_glob_intent().await;
+        let root = temp.path().join("project");
+        drop(engine);
+        let recovered = Engine::open(&root, false).unwrap();
+        for output in pending["body"]["writes"].as_array().unwrap() {
+            assert_eq!(
+                fs::read(root.join(output["path"].as_str().unwrap())).unwrap(),
+                output["content"].as_str().unwrap().as_bytes()
+            );
+        }
+        assert!(!crate::execution::publication::pending(&root));
+        assert!(!root.join("docs/diagrams/vision/invitation.txt").exists());
+        assert_eq!(server.requests().len(), 4);
+        drop(recovered);
+    }
+
+    #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+    async fn a_foreign_glob_member_blocks_recovery_after_a_diagram_removal() {
+        let (temp, _engine, server, pending) = dropped_glob_intent().await;
+        let root = temp.path().join("project");
+        let outputs = pending["body"]["writes"].as_array().unwrap();
+        let before: Vec<_> = outputs
+            .iter()
+            .map(|w| fs::read(root.join(w["path"].as_str().unwrap())).ok())
+            .collect();
+        let foreign = root.join("docs/diagrams/vision/foreign.json");
+        let data = b"{\"unreviewed\":true}\n";
+        fs::write(&foreign, data).unwrap();
+        let intent = crate::execution::publication::round::Intent::load(&root)
+            .unwrap()
+            .unwrap();
+        assert!(
+            intent.apply(&root, |_| Ok(())).is_err(),
+            "a file never in the reviewed source set must block every remaining write"
+        );
+        for (output, original) in outputs.iter().zip(before) {
+            assert_eq!(
+                fs::read(root.join(output["path"].as_str().unwrap())).ok(),
+                original
+            );
+        }
+        assert_eq!(fs::read(foreign).unwrap(), data);
+        assert!(root.join("docs/diagrams/vision/invitation.txt").exists());
+        assert!(crate::execution::publication::pending(&root));
+        assert_eq!(server.requests().len(), 4);
+    }
+
+    #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+    async fn a_linked_removed_diagram_never_deletes_its_outside_target() {
+        let (temp, engine, server) = ready_dropped_playback().await;
+        let root = temp.path().join("project");
+        *engine.inner.publication_fault.lock().unwrap() = Some(("vision".into(), 0));
+        assert!(
+            engine
+                .run(Command::Redraw {
+                    layer: Layer::Vision
+                })
+                .await
+                .is_err()
+        );
+        let path = root.join(".qboot/execution/publication.json");
+        let pending = fs::read(&path).unwrap();
+        let frozen: serde_json::Value = serde_json::from_slice(&pending).unwrap();
+        let outputs = frozen["body"]["writes"].as_array().unwrap();
+        let before: Vec<_> = outputs
+            .iter()
+            .map(|w| fs::read(root.join(w["path"].as_str().unwrap())).ok())
+            .collect();
+        let target = root.join("docs/diagrams/vision/invitation.json");
+        let original = fs::read(&target).unwrap();
+        let outside = temp.path().join("outside.json");
+        fs::write(&outside, &original).unwrap();
+        fs::set_permissions(&outside, fs::metadata(&target).unwrap().permissions()).unwrap();
+        fs::remove_file(&target).unwrap();
+        std::os::unix::fs::symlink(&outside, &target).unwrap();
+        let intent = crate::execution::publication::round::Intent::load(&root)
+            .unwrap()
+            .unwrap();
+        assert!(intent.apply(&root, |_| Ok(())).is_err());
+        for (output, original) in outputs.iter().zip(before) {
+            assert_eq!(
+                fs::read(root.join(output["path"].as_str().unwrap())).ok(),
+                original
+            );
+        }
+        assert_eq!(fs::read(outside).unwrap(), original);
+        assert!(
+            fs::symlink_metadata(target)
+                .unwrap()
+                .file_type()
+                .is_symlink()
+        );
+        assert!(root.join("docs/diagrams/vision/invitation.txt").exists());
+        assert_eq!(fs::read(path).unwrap(), pending);
+        assert_eq!(server.requests().len(), 4);
     }
 }

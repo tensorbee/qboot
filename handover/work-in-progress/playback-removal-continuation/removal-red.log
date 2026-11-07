@@ -1,0 +1,20 @@
+   Compiling qboot-core v0.1.0 (/private/tmp/qboot-playback-producer-20261107/crates/qboot-core)
+   Compiling qboot-testkit v0.1.0 (/private/tmp/qboot-playback-producer-20261107/crates/qboot-testkit)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 5.83s
+     Running unittests src/lib.rs (/private/tmp/qboot-playback-producer-target-20261107/debug/deps/qboot_core-42371714ff1a0ef5)
+
+running 1 test
+
+thread 'conduct::question_publication::tests::dropped_diagrams_commit_with_their_exact_retained_predecessors' (3561969) panicked at crates/qboot-core/src/conduct/question_publication.rs:2057:14:
+called `Result::unwrap()` on an `Err` value: Refused("reviewed question publication needs current catalogue authority and no pending write")
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+test conduct::question_publication::tests::dropped_diagrams_commit_with_their_exact_retained_predecessors ... FAILED
+
+failures:
+
+failures:
+    conduct::question_publication::tests::dropped_diagrams_commit_with_their_exact_retained_predecessors
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 419 filtered out; finished in 1.47s
+
+error: test failed, to rerun pass `-p qboot-core --lib`

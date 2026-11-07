@@ -1680,12 +1680,19 @@ impl Engine {
         #[cfg(unix)]
         if project.catalogue.is_some()
             && (kind == Kind::QuestionBatch
-                || (matches!(kind, Kind::AnswerAnalysis | Kind::QuestionFraming)
-                    && crate::knowledge::store::generations::enabled(project)?))
+                || (matches!(
+                    kind,
+                    Kind::AnswerAnalysis | Kind::QuestionFraming | Kind::DiagramSet
+                ) && crate::knowledge::store::generations::enabled(project)?))
         {
             context::merge_inputs(
                 &mut metadata_inputs,
-                crate::execution::publication::round::inputs(project, &run_id)?,
+                crate::execution::publication::round::inputs(
+                    project,
+                    &run_id,
+                    kind.schema(),
+                    scope,
+                )?,
             )?;
         }
         if let Some(catalogue) = &project.catalogue {
@@ -2235,6 +2242,15 @@ impl Engine {
                 Outcome::Analysed { summary }
             }
             Kind::DiagramSet => {
+                #[cfg(unix)]
+                if project.catalogue.is_some()
+                    && crate::knowledge::store::generations::enabled(&project)?
+                {
+                    let outcome = self.publish_reviewed_diagrams(value, ledger, reason)?;
+                    drop(publication);
+                    self.reload();
+                    return Ok(outcome);
+                }
                 let set: crate::playback::DiagramSet = serde_json::from_value(value)
                     .map_err(|e| refused(format!("accepted diagrams: {e}")))?;
                 let layer = layer_of(&scope)?;

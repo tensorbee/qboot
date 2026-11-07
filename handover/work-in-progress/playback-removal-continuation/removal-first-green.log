@@ -1,0 +1,10 @@
+   Compiling qboot-core v0.1.0 (/private/tmp/qboot-playback-producer-20261107/crates/qboot-core)
+   Compiling qboot-testkit v0.1.0 (/private/tmp/qboot-playback-producer-20261107/crates/qboot-testkit)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 14.54s
+     Running unittests src/lib.rs (/private/tmp/qboot-playback-producer-target-20261107/debug/deps/qboot_core-42371714ff1a0ef5)
+
+running 1 test
+test conduct::question_publication::tests::dropped_diagrams_commit_with_their_exact_retained_predecessors ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 419 filtered out; finished in 1.60s
+

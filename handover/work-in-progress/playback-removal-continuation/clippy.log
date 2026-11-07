@@ -1,0 +1,4 @@
+    Blocking waiting for file lock on build directory
+    Checking qboot-core v0.1.0 (/private/tmp/qboot-playback-producer-20261107/crates/qboot-core)
+    Checking qboot-testkit v0.1.0 (/private/tmp/qboot-playback-producer-20261107/crates/qboot-testkit)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 33.50s

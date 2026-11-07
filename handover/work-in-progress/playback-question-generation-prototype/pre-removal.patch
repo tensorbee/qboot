@@ -1,0 +1,835 @@
+--- a/crates/qboot-core/src/conduct.rs
++++ b/crates/qboot-core/src/conduct.rs
+@@ -1680,12 +1680,19 @@
+         #[cfg(unix)]
+         if project.catalogue.is_some()
+             && (kind == Kind::QuestionBatch
+-                || (matches!(kind, Kind::AnswerAnalysis | Kind::QuestionFraming)
+-                    && crate::knowledge::store::generations::enabled(project)?))
++                || (matches!(
++                    kind,
++                    Kind::AnswerAnalysis | Kind::QuestionFraming | Kind::DiagramSet
++                ) && crate::knowledge::store::generations::enabled(project)?))
+         {
+             context::merge_inputs(
+                 &mut metadata_inputs,
+-                crate::execution::publication::round::inputs(project, &run_id)?,
++                crate::execution::publication::round::inputs(
++                    project,
++                    &run_id,
++                    kind.schema(),
++                    scope,
++                )?,
+             )?;
+         }
+         if let Some(catalogue) = &project.catalogue {
+@@ -2235,6 +2242,15 @@
+                 Outcome::Analysed { summary }
+             }
+             Kind::DiagramSet => {
++                #[cfg(unix)]
++                if project.catalogue.is_some()
++                    && crate::knowledge::store::generations::enabled(&project)?
++                {
++                    let outcome = self.publish_reviewed_diagrams(value, ledger, reason)?;
++                    drop(publication);
++                    self.reload();
++                    return Ok(outcome);
++                }
+                 let set: crate::playback::DiagramSet = serde_json::from_value(value)
+                     .map_err(|e| refused(format!("accepted diagrams: {e}")))?;
+                 let layer = layer_of(&scope)?;
+--- a/crates/qboot-core/src/conduct/question_publication.rs
++++ b/crates/qboot-core/src/conduct/question_publication.rs
+@@ -105,6 +105,63 @@
+             }
+         ));
+         Ok(Outcome::Analysed { summary })
++    }
++
++    pub(super) fn publish_reviewed_diagrams(
++        &self,
++        value: Value,
++        ledger: Ledger,
++        reason: Option<String>,
++    ) -> Result<Outcome, CoreError> {
++        self.writable()?;
++        let project = Project::load(self.root())?;
++        if let Some(outcome) = crate::knowledge::store::generations::committed_question_outcome(
++            &project, &ledger, &value,
++        )? {
++            return Ok(outcome);
++        }
++        crate::execution::require_current(&ledger, self.root())?;
++        let set: crate::playback::DiagramSet =
++            serde_json::from_value(value.clone()).map_err(|e| refused(e.to_string()))?;
++        let scope = ledger.scope.clone();
++        let call = ledger
++            .attempts
++            .last()
++            .map(|a| a.call_id.as_str())
++            .unwrap_or_default();
++        let created = now_rfc3339();
++        let (mut changes, questions) =
++            crate::playback::apply(&project, layer_of(&scope)?, &set, call, &created);
++        if !changes
++            .files
++            .iter()
++            .any(|(p, _)| p == crate::project::QUESTIONS)
++        {
++            let original = crate::fsio::read_project_text(self.root(), crate::project::QUESTIONS)?
++                .ok_or_else(|| {
++                    refused("diagram publication requires its canonical question snapshot")
++                })?;
++            changes
++                .files
++                .push((crate::project::QUESTIONS.into(), original));
++        }
++        let intent = Intent::prepare(&project, value, ledger, changes, 0, created, reason, None)?;
++        let outputs: Vec<_> = intent.outputs().collect();
++        let result = intent.apply(self.root(), |point| {
++            if point > 0 && point <= outputs.len() {
++                let (path, content) = outputs[point - 1];
++                self.inner
++                    .tags
++                    .record(&self.root().join(path), content.as_bytes());
++            }
++            self.publication_checkpoint(&scope, point)
++        });
++        self.question_publication_changed(&intent);
++        result?;
++        Ok(Outcome::Drawn {
++            diagrams: set.diagrams.iter().map(|d| d.name.clone()).collect(),
++            questions,
++        })
+     }
+ 
+     pub(super) fn question_publication_changed(&self, intent: &Intent) {
+@@ -831,7 +888,13 @@
+         let before_state = fs::read(root.join(crate::project::STATE)).unwrap();
+         let project = Project::load(&root).unwrap();
+         assert!(
+-            crate::execution::publication::round::inputs(&project, "next-generation").is_err(),
++            crate::execution::publication::round::inputs(
++                &project,
++                "next-generation",
++                "question_batch",
++                "vision"
++            )
++            .is_err(),
+             "reset private files must not create a new empty generation baseline before the next model call"
+         );
+         assert_eq!(
+@@ -860,8 +923,13 @@
+             fs::write(&state_path, state.write()).unwrap();
+             let current = Project::load(&root).unwrap();
+             assert!(
+-                crate::execution::publication::round::inputs(&current, "another-generation")
+-                    .is_err(),
++                crate::execution::publication::round::inputs(
++                    &current,
++                    "another-generation",
++                    "question_batch",
++                    "vision"
++                )
++                .is_err(),
+                 "missing {key} must fail before author admission"
+             );
+             let store = crate::knowledge::store::Store::open_read(&root).unwrap();
+@@ -1663,4 +1731,399 @@
+         assert_eq!(fs::read_to_string(path).unwrap(), changed);
+         assert_eq!(server.requests().len(), 6);
+     }
++
++    fn playback_value() -> serde_json::Value {
++        json!({"diagrams":[{"name":"context","kind":"graph","title":"Invitation context","graph":{"direction":"LR","nodes":[{"id":"coordinator","label":"Coordinator","kind":"actor","tags":["R-VIS-001"]},{"id":"application","label":"Pilot application","kind":"system","tags":["R-VIS-001","?tmp:1"]}],"edges":[{"id":"invites","from":"coordinator","to":"application","label":"sends invitations","tags":["R-VIS-001"]}]}}],"new_questions":[{"key":"tmp:1","category":"actors","question":"Who can cancel an invitation?","why":"Cancellation requires a clear owner.","recommendation_reason":"The coordinator already manages invitations.","proposed_default":"Coordinator","options":["Coordinator","Pilot user"]}],"not_drawn":[]})
++    }
++
++    async fn ready_playback(
++        value: serde_json::Value,
++        more: Vec<ScriptedCall>,
++    ) -> (tempfile::TempDir, Engine, MockServer) {
++        let mut analysis = analysis_value();
++        analysis["contradictions"] = json!([]);
++        let mut calls = vec![
++            ScriptedCall::new("interviewer", &batch().to_string()),
++            ScriptedCall::new("answer-analyst", &analysis.to_string()),
++            ScriptedCall::new("playback", &value.to_string()),
++        ];
++        calls.extend(more);
++        let (temp, engine, server) = setup(calls, "generation-fixture").await;
++        let root = temp.path().join("project");
++        let config =
++            fs::read_to_string(root.join("qboot.toml")).unwrap() + "\nanalysis=[]\ndiagrams=[]\n";
++        engine.write("qboot.toml", config.as_bytes()).unwrap();
++        engine.run(Command::Reload).await.unwrap();
++        engine
++            .run(Command::RunRound {
++                scope: "vision".into(),
++            })
++            .await
++            .unwrap();
++        engine
++            .run(Command::SetAnswer {
++                scope: "vision".into(),
++                qid: "Q-VIS-001".into(),
++                answer: "1".into(),
++            })
++            .await
++            .unwrap();
++        engine
++            .run(Command::IngestAnswers {
++                scope: "vision".into(),
++            })
++            .await
++            .unwrap();
++        engine
++            .run(Command::CloseInterview {
++                layer: Layer::Vision,
++                reason: Some("Architecture will settle the remaining category details.".into()),
++            })
++            .await
++            .unwrap();
++        (temp, engine, server)
++    }
++
++    #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
++    async fn a_playback_question_records_its_actual_reviewed_generation() {
++        let (temp, engine, server) = ready_playback(playback_value(), vec![]).await;
++        let root = temp.path().join("project");
++        let outcome = engine
++            .run(Command::Playback {
++                layer: Layer::Vision,
++            })
++            .await
++            .unwrap();
++        assert!(matches!(outcome, crate::engine::Outcome::Drawn { .. }));
++        assert_eq!(server.requests().len(), 3);
++        assert!(server.failures().is_empty(), "{:?}", server.failures());
++        let project = Project::load(&root).unwrap();
++        let q = project
++            .questions
++            .items
++            .iter()
++            .find(|q| q.origin == "playback")
++            .unwrap();
++        assert!(
++            q.extra.contains_key("generation_operation"),
++            "a genuine playback question must bind its actual reviewed diagram operation"
++        );
++        assert!(
++            crate::knowledge::store::Store::open_read(&root)
++                .unwrap()
++                .generated_question_pair(&q.id, "vision")
++                .is_ok()
++        );
++    }
++
++    #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
++    async fn playback_generation_recovers_every_output_without_redrawing() {
++        for point in 0..=13 {
++            let (temp, engine, server) = ready_playback(playback_value(), vec![]).await;
++            let root = temp.path().join("project");
++            let store = crate::knowledge::store::Store::open_read(&root).unwrap();
++            let old = store
++                .generated_question_pair("Q-VIS-001", "vision")
++                .unwrap();
++            *engine.inner.publication_fault.lock().unwrap() = Some(("vision".into(), point));
++            assert!(
++                engine
++                    .run(Command::Playback {
++                        layer: Layer::Vision
++                    })
++                    .await
++                    .is_err()
++            );
++            let pending = fs::read(root.join(".qboot/execution/publication.json")).unwrap();
++            let frozen: serde_json::Value = serde_json::from_slice(&pending).unwrap();
++            let outputs = frozen["body"]["writes"].as_array().unwrap();
++            assert_eq!(outputs.len(), 12);
++            let readonly = Engine::open(&root, true).unwrap();
++            assert_eq!(
++                fs::read(root.join(".qboot/execution/publication.json")).unwrap(),
++                pending
++            );
++            drop(readonly);
++            drop(engine);
++            let recovered = Engine::open(&root, false).unwrap();
++            for output in outputs {
++                assert_eq!(
++                    fs::read(root.join(output["path"].as_str().unwrap())).unwrap(),
++                    output["content"].as_str().unwrap().as_bytes()
++                );
++            }
++            assert!(!crate::execution::publication::pending(&root));
++            assert_eq!(
++                store
++                    .generated_question_pair("Q-VIS-001", "vision")
++                    .unwrap(),
++                old
++            );
++            assert!(store.generated_question_pair("Q-VIS-002", "vision").is_ok());
++            assert_eq!(server.requests().len(), 3);
++            assert!(server.failures().is_empty(), "{:?}", server.failures());
++            drop(recovered);
++        }
++    }
++
++    #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
++    async fn playback_with_no_questions_commits_no_placeholder_pairs() {
++        let mut value = playback_value();
++        value["new_questions"] = json!([]);
++        value["diagrams"][0]["graph"]["nodes"][1]["tags"] = json!(["R-VIS-001"]);
++        let (temp, engine, server) = ready_playback(value, vec![]).await;
++        let outcome = engine
++            .run(Command::Playback {
++                layer: Layer::Vision,
++            })
++            .await
++            .unwrap();
++        assert!(
++            matches!(outcome,crate::engine::Outcome::Drawn{questions,..} if questions.is_empty())
++        );
++        let root = temp.path().join("project");
++        assert_eq!(Project::load(&root).unwrap().questions.items.len(), 1);
++        assert!(
++            crate::knowledge::store::Store::open_read(&root)
++                .unwrap()
++                .generated_question_pair("Q-VIS-001", "vision")
++                .is_ok()
++        );
++        assert_eq!(server.requests().len(), 3);
++    }
++
++    #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
++    async fn playback_retry_preserves_later_answers_and_its_original_outcome() {
++        let value = playback_value();
++        let (temp, engine, server) = ready_playback(value.clone(), vec![]).await;
++        engine
++            .run(Command::Playback {
++                layer: Layer::Vision,
++            })
++            .await
++            .unwrap();
++        let root = temp.path().join("project");
++        let project = Project::load(&root).unwrap();
++        let run = &project.state.review["docs/diagrams/vision"].run_id;
++        let ledger: crate::review::Ledger = toml::from_str(
++            &fs::read_to_string(root.join(crate::review::ledger_path(run))).unwrap(),
++        )
++        .unwrap();
++        engine
++            .run(Command::SetAnswer {
++                scope: "vision".into(),
++                qid: "Q-VIS-002".into(),
++                answer: "2".into(),
++            })
++            .await
++            .unwrap();
++        let paths = [
++            QUESTIONS.to_string(),
++            crate::project::IDS.to_string(),
++            crate::project::STATE.to_string(),
++            crate::interview::adhoc_path("vision"),
++            "docs/diagrams/vision/context.json".into(),
++        ];
++        let before: Vec<_> = paths
++            .iter()
++            .map(|p| fs::read(root.join(p)).unwrap())
++            .collect();
++        let outcome = engine
++            .accepted(
++                crate::conduct::Kind::DiagramSet,
++                "vision",
++                value,
++                ledger,
++                None,
++            )
++            .unwrap();
++        assert!(
++            matches!(outcome,crate::engine::Outcome::Drawn{diagrams,questions} if diagrams==vec!["context"] && questions==vec!["Q-VIS-002"])
++        );
++        for (path, original) in paths.iter().zip(before) {
++            assert_eq!(fs::read(root.join(path)).unwrap(), original);
++        }
++        assert_eq!(server.requests().len(), 3);
++    }
++
++    fn redraw_value() -> serde_json::Value {
++        let mut value = playback_value();
++        value["new_questions"] = json!([]);
++        value["diagrams"][0]["graph"]["nodes"][1]["tags"] = json!(["R-VIS-001"]);
++        value["diagrams"][0]["graph"]["nodes"][1]["label"] = json!("Pilot invitation application");
++        value
++    }
++
++    #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
++    async fn a_retained_diagram_redraw_recovers_its_history_and_notes() {
++        for point in 0..=12 {
++            let next = redraw_value();
++            let (temp, engine, server) = ready_playback(
++                playback_value(),
++                vec![ScriptedCall::new("playback", &next.to_string())],
++            )
++            .await;
++            engine
++                .run(Command::Playback {
++                    layer: Layer::Vision,
++                })
++                .await
++                .unwrap();
++            engine
++                .run(Command::MarkDiagram {
++                    layer: Layer::Vision,
++                    diagram: "context".into(),
++                    element: "node:application".into(),
++                    note: "Use the invitation application name.".into(),
++                })
++                .await
++                .unwrap();
++            let root = temp.path().join("project");
++            let original = fs::read(root.join("docs/diagrams/vision/context.json")).unwrap();
++            let store = crate::knowledge::store::Store::open_read(&root).unwrap();
++            let pair = store
++                .generated_question_pair("Q-VIS-002", "vision")
++                .unwrap();
++            *engine.inner.publication_fault.lock().unwrap() = Some(("vision".into(), point));
++            assert!(
++                engine
++                    .run(Command::Redraw {
++                        layer: Layer::Vision
++                    })
++                    .await
++                    .is_err()
++            );
++            let pending = fs::read(root.join(".qboot/execution/publication.json")).unwrap();
++            let frozen: serde_json::Value = serde_json::from_slice(&pending).unwrap();
++            let outputs = frozen["body"]["writes"].as_array().unwrap();
++            assert_eq!(outputs.len(), 11);
++            drop(engine);
++            let recovered = Engine::open(&root, false).unwrap();
++            for output in outputs {
++                assert_eq!(
++                    fs::read(root.join(output["path"].as_str().unwrap())).unwrap(),
++                    output["content"].as_str().unwrap().as_bytes()
++                );
++            }
++            assert_eq!(
++                fs::read(root.join(".qboot/diagrams/vision/context.v1.json")).unwrap(),
++                original
++            );
++            let notes: crate::formats::stores::Notes = toml::from_str(
++                &fs::read_to_string(root.join("docs/diagrams/vision/context.notes.toml")).unwrap(),
++            )
++            .unwrap();
++            assert_eq!(notes.items[0].resolved_in_version, 2);
++            assert_eq!(
++                store
++                    .generated_question_pair("Q-VIS-002", "vision")
++                    .unwrap(),
++                pair
++            );
++            assert_eq!(server.requests().len(), 4);
++            assert!(server.failures().is_empty(), "{:?}", server.failures());
++            drop(recovered);
++        }
++    }
++
++    #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
++    async fn dropped_diagrams_refuse_before_any_unimplemented_removal_transition() {
++        let next = redraw_value();
++        let mut first = playback_value();
++        let mut optional = first["diagrams"][0].clone();
++        optional["name"] = json!("invitation");
++        first["diagrams"].as_array_mut().unwrap().push(optional);
++        let (temp, engine, server) = ready_playback(
++            first,
++            vec![ScriptedCall::new("playback", &next.to_string())],
++        )
++        .await;
++        engine
++            .run(Command::Playback {
++                layer: Layer::Vision,
++            })
++            .await
++            .unwrap();
++        let root = temp.path().join("project");
++        let paths = [
++            QUESTIONS,
++            crate::project::IDS,
++            crate::project::STATE,
++            "docs/diagrams/vision/context.json",
++            "docs/diagrams/vision/context.txt",
++            "docs/diagrams/vision/invitation.json",
++            "docs/diagrams/vision/invitation.txt",
++            crate::knowledge::store::generations::JOURNAL,
++            crate::knowledge::store::generations::CHECKPOINT,
++        ];
++        let before: Vec<_> = paths
++            .iter()
++            .map(|p| fs::read(root.join(p)).unwrap())
++            .collect();
++        let error = engine
++            .run(Command::Redraw {
++                layer: Layer::Vision,
++            })
++            .await
++            .unwrap_err();
++        assert!(
++            error
++                .to_string()
++                .contains("current catalogue authority and no pending write"),
++            "{error}"
++        );
++        for (path, original) in paths.iter().zip(before) {
++            assert_eq!(fs::read(root.join(path)).unwrap(), original);
++        }
++        assert!(
++            !root
++                .join(".qboot/diagrams/vision/invitation.v1.json")
++                .exists()
++        );
++        assert!(!crate::execution::publication::pending(&root));
++        assert_eq!(server.requests().len(), 4);
++        assert!(server.failures().is_empty(), "{:?}", server.failures());
++    }
++
++    #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
++    async fn existing_foreign_diagram_history_refuses_before_the_redraw_model_call() {
++        let next = redraw_value();
++        let (temp, engine, server) = ready_playback(
++            playback_value(),
++            vec![ScriptedCall::new("playback", &next.to_string())],
++        )
++        .await;
++        engine
++            .run(Command::Playback {
++                layer: Layer::Vision,
++            })
++            .await
++            .unwrap();
++        let root = temp.path().join("project");
++        let path = root.join(".qboot/diagrams/vision/context.v1.json");
++        fs::create_dir_all(path.parent().unwrap()).unwrap();
++        let foreign = b"outside retained history\n";
++        fs::write(&path, foreign).unwrap();
++        let original = fs::read(root.join("docs/diagrams/vision/context.json")).unwrap();
++        let error = engine
++            .run(Command::Redraw {
++                layer: Layer::Vision,
++            })
++            .await
++            .unwrap_err();
++        assert!(
++            error
++                .to_string()
++                .contains("history destination already exists"),
++            "{error}"
++        );
++        assert_eq!(server.requests().len(), 3);
++        assert_eq!(server.remaining(), 1);
++        assert_eq!(fs::read(path).unwrap(), foreign);
++        assert_eq!(
++            fs::read(root.join("docs/diagrams/vision/context.json")).unwrap(),
++            original
++        );
++        assert!(!crate::execution::publication::pending(&root));
++    }
+ }
+--- a/crates/qboot-core/src/execution/publication/round.rs
++++ b/crates/qboot-core/src/execution/publication/round.rs
+@@ -104,12 +104,29 @@
+ 
+ /// Pin private run destinations before the author starts. Public existing
+ /// outputs are already in the catalogue-bound input observations.
+-pub(crate) fn inputs(project: &Project, run: &str) -> Result<BTreeMap<String, String>, CoreError> {
++pub(crate) fn inputs(
++    project: &Project,
++    run: &str,
++    kind: &str,
++    scope: &str,
++) -> Result<BTreeMap<String, String>, CoreError> {
+     let mut budget = ReadBudget::new(IO_BUDGET);
+     let mut paths = vec![review::ledger_path(run), review::pending_path(run)];
+     if generations::enabled(project)? {
+         generations::require_current(project)?;
+         paths.extend([generations::CHECKPOINT.into(), generations::JOURNAL.into()]);
++    }
++    if kind == "diagram_set" {
++        let layer = layer(scope)?;
++        for old in crate::playback::diagrams(project, layer) {
++            let path = crate::playback::history_path(layer, &old.diagram.name, old.version);
++            if budget.inspect(&project.root, &path)?.is_some() {
++                return Err(refused(
++                    "diagram history destination already exists; outside history is preserved",
++                ));
++            }
++            paths.push(path);
++        }
+     }
+     paths
+         .into_iter()
+@@ -268,8 +285,23 @@
+             .map(|(path, content)| CodeFile { path, content })
+             .collect();
+         let mut files = payloads(&state, &ledger, sources, round, &created, reason.as_deref())?;
++        let drawings = if ledger.kind == "diagram_set" {
++            let set: crate::playback::DiagramSet =
++                serde_json::from_value(value.clone()).map_err(|e| refused(e.to_string()))?;
++            Some(set.diagrams.into_iter().map(|d| d.name).collect::<Vec<_>>())
++        } else {
++            None
++        };
+         let generation = generation
+-            .map(|g| g.finish(&project.root, &ledger, &files, summary.as_ref()))
++            .map(|g| {
++                g.finish(
++                    &project.root,
++                    &ledger,
++                    &files,
++                    summary.as_ref(),
++                    drawings.as_deref(),
++                )
++            })
+             .transpose()?;
+         if let Some(generation) = &generation {
+             files = generation.wrap(files)?;
+@@ -353,8 +385,16 @@
+         layer(&self.scope)?;
+         let analysis = self.review.kind == "answer_analysis";
+         let framing = self.review.kind == "question_framing";
++        let diagram = self.review.kind == "diagram_set";
+         let artifact = interview::round_path(&self.scope, self.round);
+-        let artifact = if framing {
++        let artifact = if diagram {
++            if crate::planning::scope_story(&self.scope).is_some() {
++                return Err(refused(
++                    "layer playback publication cannot adopt story wireframe authority",
++                ));
++            }
++            crate::playback::dir(layer(&self.scope)?)
++        } else if framing {
+             let key = self
+                 .review
+                 .artifact
+@@ -374,13 +414,13 @@
+                 .run
+                 .bytes()
+                 .all(|b| b.is_ascii_alphanumeric() || matches!(b, b'-' | b'_'))
+-            || (self.round == 0 && !analysis && !framing)
++            || (self.round == 0 && !analysis && !framing && !diagram)
+             || self.round > 10000
+             || self.metadata.len() > 4096
+             || self.population.len() > 4096
+             || !matches!(
+                 self.review.kind.as_str(),
+-                "question_batch" | "answer_analysis" | "question_framing"
++                "question_batch" | "answer_analysis" | "question_framing" | "diagram_set"
+             )
+             || (framing
+                 && (self.round != 0
+@@ -435,7 +475,11 @@
+                 "reviewed question batch no longer matches its schema",
+             ));
+         }
+-        let mut allowed = source_paths(&self.scope, self.round, &self.review.kind, &self.run);
++        let mut allowed = if diagram {
++            self.diagram_paths()?
++        } else {
++            source_paths(&self.scope, self.round, &self.review.kind, &self.run)
++        };
+         if self
+             .writes
+             .iter()
+@@ -499,6 +543,18 @@
+             self.reason.as_deref(),
+         )?;
+         if let Some(generation) = &self.generation {
++            let drawings = if diagram {
++                let set: crate::playback::DiagramSet = serde_json::from_value(self.value.clone())
++                    .map_err(|e| refused(e.to_string()))?;
++                Some(set.diagrams.into_iter().map(|d| d.name).collect::<Vec<_>>())
++            } else {
++                None
++            };
++            if generation.diagrams() != drawings.as_deref() {
++                return Err(refused(
++                    "generation diagram names differ from their frozen reviewed outcome",
++                ));
++            }
+             if generation.summary() != self.summary.as_ref() {
+                 return Err(refused(
+                     "generation summary differs from its frozen analysis outcome",
+@@ -552,6 +608,89 @@
+             ));
+         }
+         Ok(())
++    }
++    fn diagram_paths(&self) -> Result<BTreeSet<String>, CoreError> {
++        let set: crate::playback::DiagramSet =
++            serde_json::from_value(self.value.clone()).map_err(|e| refused(e.to_string()))?;
++        let directory = crate::playback::dir(layer(&self.scope)?);
++        let mut paths: BTreeSet<String> =
++            [QUESTIONS.into(), format!("{directory}/playback.toml")].into();
++        if !set.new_questions.is_empty() {
++            paths.extend([
++                IDS.into(),
++                "docs/questions.md".into(),
++                interview::adhoc_path(&self.scope),
++            ]);
++        }
++        for diagram in &set.diagrams {
++            let ir = format!("{directory}/{}.json", diagram.name);
++            let output = self
++                .writes
++                .iter()
++                .find(|w| w.path == ir)
++                .ok_or_else(|| refused("diagram publication omitted an envelope"))?;
++            let envelope: qboot_diagram::ir::Envelope =
++                serde_json::from_str(&output.content).map_err(|e| refused(e.to_string()))?;
++            if envelope.layer != self.scope
++                || envelope.qboot_diagram != crate::playback::ENVELOPE_VERSION
++                || envelope.version == 0
++                || envelope.diagram.name != diagram.name
++                || envelope.generated_by_call.as_deref()
++                    != self.review.attempts.last().map(|a| a.call_id.as_str())
++            {
++                return Err(refused(
++                    "diagram envelope differs from its actual reviewed producer",
++                ));
++            }
++            paths.insert(ir.clone());
++            paths.insert(format!("{directory}/{}.txt", diagram.name));
++            let notes = format!("{directory}/{}.notes.toml", diagram.name);
++            if self.writes.iter().any(|w| w.path == notes) {
++                paths.insert(notes);
++            }
++            if envelope.version == 1 {
++                if self.metadata.get(&ir).is_none_or(|s| s != "absent") {
++                    return Err(refused(
++                        "first diagram version has an existing envelope baseline",
++                    ));
++                }
++            } else {
++                let history = crate::playback::history_path(
++                    layer(&self.scope)?,
++                    &diagram.name,
++                    envelope.version - 1,
++                );
++                if self.metadata.get(&history).is_none_or(|t| t != "absent") {
++                    return Err(refused(
++                        "diagram history cannot adopt a pre-existing destination",
++                    ));
++                }
++                let archived = self
++                    .writes
++                    .iter()
++                    .find(|w| w.path == history)
++                    .ok_or_else(|| refused("diagram redraw omitted its retained predecessor"))?;
++                if self.metadata.get(&ir).and_then(|s| s.split(':').next())
++                    != Some(sha256_hex(archived.content.as_bytes()).as_str())
++                {
++                    return Err(refused(
++                        "diagram predecessor differs from the witnessed original",
++                    ));
++                }
++                let before: qboot_diagram::ir::Envelope =
++                    serde_json::from_str(&archived.content).map_err(|e| refused(e.to_string()))?;
++                if before.version.checked_add(1) != Some(envelope.version)
++                    || before.layer != self.scope
++                    || before.diagram.name != diagram.name
++                {
++                    return Err(refused(
++                        "diagram version does not follow its retained predecessor",
++                    ));
++                }
++                paths.insert(history);
++            }
++        }
++        Ok(paths)
+     }
+     fn compatible(&self, root: &Path, budget: &mut ReadBudget) -> Result<(), CoreError> {
+         if let Some(generation) = &self.generation {
+--- a/crates/qboot-core/src/knowledge/store/generations.rs
++++ b/crates/qboot-core/src/knowledge/store/generations.rs
+@@ -54,6 +54,8 @@
+     review_kind: String,
+     #[serde(default, skip_serializing_if = "Option::is_none")]
+     summary: Option<crate::interview::RoundSummary>,
++    #[serde(default, skip_serializing_if = "Option::is_none")]
++    diagrams: Option<Vec<String>>,
+     before_questions: String,
+     pairs: BTreeMap<String, String>,
+     outputs: BTreeMap<String, String>,
+@@ -135,9 +137,20 @@
+             || !digest(&b.before_questions)
+             || !matches!(
+                 b.review_kind.as_str(),
+-                "question_batch" | "answer_analysis" | "question_framing"
++                "question_batch" | "answer_analysis" | "question_framing" | "diagram_set"
+             )
+             || (b.review_kind == "answer_analysis") != b.summary.is_some()
++            || (b.review_kind == "diagram_set") != b.diagrams.is_some()
++            || b.diagrams.as_ref().is_some_and(|names| {
++                names.len() > 128
++                    || names.iter().collect::<BTreeSet<_>>().len() != names.len()
++                    || names.iter().any(|n| {
++                        n.is_empty()
++                            || n.len() > 128
++                            || n.contains('/')
++                            || crate::fsio::confined::validate_relative_path(n).is_err()
++                    })
++            })
+             || b.previous.as_ref().is_some_and(|p| !digest(p))
+             || b.run.is_empty()
+             || b.run.len() > 128
+@@ -429,6 +442,7 @@
+         ledger: &Ledger,
+         files: &[CodeFile],
+         summary: Option<&crate::interview::RoundSummary>,
++        diagrams: Option<&[String]>,
+     ) -> Result<Transition, CoreError> {
+         let outputs: BTreeMap<_, _> = files
+             .iter()
+@@ -453,6 +467,7 @@
+                 .clone(),
+             review_kind: ledger.kind.clone(),
+             summary: summary.cloned(),
++            diagrams: diagrams.map(<[String]>::to_vec),
+             before_questions: self.before_questions,
+             pairs: self.pairs,
+             outputs,
+@@ -566,6 +581,9 @@
+                 .attempts
+                 .last()
+                 .is_some_and(|a| a.artifact_hash == b.candidate)
++    }
++    pub(crate) fn diagrams(&self) -> Option<&[String]> {
++        self.receipt.body.diagrams.as_deref()
+     }
+     pub(crate) fn summary(&self) -> Option<&crate::interview::RoundSummary> {
+         self.receipt.body.summary.as_ref()
+@@ -954,6 +972,23 @@
+     if operation.body.review_kind == "question_framing" {
+         return Ok(Some(crate::engine::Outcome::Done));
+     }
++    if let Some(names) = &operation.body.diagrams {
++        let bytes = read(&format!(
++            ".qboot/knowledge/objects/{}",
++            operation.body.outputs[QUESTIONS]
++        ))?;
++        let questions: stores::Questions =
++            stores::parse(QUESTIONS, std::str::from_utf8(&bytes).map_err(io)?)?;
++        return Ok(Some(crate::engine::Outcome::Drawn {
++            diagrams: names.clone(),
++            questions: questions
++                .items
++                .into_iter()
++                .filter(|q| operation.body.pairs.contains_key(&q.id))
++                .map(|q| q.id)
++                .collect(),
++        }));
++    }
+     let round_hash = operation
+         .body
+         .outputs

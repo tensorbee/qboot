@@ -54,9 +54,13 @@ struct Body {
     review_kind: String,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     summary: Option<crate::interview::RoundSummary>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    diagrams: Option<Vec<String>>,
     before_questions: String,
     pairs: BTreeMap<String, String>,
     outputs: BTreeMap<String, String>,
+    #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
+    removed_outputs: BTreeMap<String, String>,
 }
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
@@ -135,9 +139,20 @@ impl Receipt {
             || !digest(&b.before_questions)
             || !matches!(
                 b.review_kind.as_str(),
-                "question_batch" | "answer_analysis" | "question_framing"
+                "question_batch" | "answer_analysis" | "question_framing" | "diagram_set"
             )
             || (b.review_kind == "answer_analysis") != b.summary.is_some()
+            || (b.review_kind == "diagram_set") != b.diagrams.is_some()
+            || b.diagrams.as_ref().is_some_and(|names| {
+                names.len() > 128
+                    || names.iter().collect::<BTreeSet<_>>().len() != names.len()
+                    || names.iter().any(|n| {
+                        n.is_empty()
+                            || n.len() > 128
+                            || n.contains('/')
+                            || crate::fsio::confined::validate_relative_path(n).is_err()
+                    })
+            })
             || b.previous.as_ref().is_some_and(|p| !digest(p))
             || b.run.is_empty()
             || b.run.len() > 128
@@ -146,13 +161,16 @@ impl Receipt {
                 .bytes()
                 .all(|c| c.is_ascii_alphanumeric() || matches!(c, b'-' | b'_'))
             || b.pairs.len() > 128
-            || b.outputs.len() > 256
+            || b.outputs.len() + b.removed_outputs.len() > 256
+            || b.removed_outputs.keys().any(|p| b.outputs.contains_key(p))
+            || (!b.removed_outputs.is_empty() && b.review_kind != "diagram_set")
             || !b.outputs.contains_key(QUESTIONS)
             || b.outputs
                 .values()
                 .chain(b.pairs.values())
+                .chain(b.removed_outputs.values())
                 .any(|h| !digest(h))
-            || b.outputs.keys().any(|p| {
+            || b.outputs.keys().chain(b.removed_outputs.keys()).any(|p| {
                 crate::fsio::confined::validate_relative_path(p).is_err()
                     || p == CHECKPOINT
                     || p == JOURNAL
@@ -429,6 +447,8 @@ impl Prepared {
         ledger: &Ledger,
         files: &[CodeFile],
         summary: Option<&crate::interview::RoundSummary>,
+        diagrams: Option<&[String]>,
+        removed: &BTreeMap<String, String>,
     ) -> Result<Transition, CoreError> {
         let outputs: BTreeMap<_, _> = files
             .iter()
@@ -453,9 +473,14 @@ impl Prepared {
                 .clone(),
             review_kind: ledger.kind.clone(),
             summary: summary.cloned(),
+            diagrams: diagrams.map(<[String]>::to_vec),
             before_questions: self.before_questions,
             pairs: self.pairs,
             outputs,
+            removed_outputs: removed
+                .iter()
+                .map(|(p, t)| (p.clone(), sha256_hex(t.as_bytes())))
+                .collect(),
         };
         let receipt = Receipt {
             id: json_hash(&body)?,
@@ -473,6 +498,15 @@ impl Prepared {
             store
                 .objects
                 .publish(&sha256_hex(f.content.as_bytes()), f.content.as_bytes())?;
+        }
+        for text in removed.values() {
+            total = total.saturating_add(text.len());
+            if total > 32 * 1024 * 1024 {
+                return Err(error("generation originals exceed their byte budget"));
+            }
+            store
+                .objects
+                .publish(&sha256_hex(text.as_bytes()), text.as_bytes())?;
         }
         store
             .objects
@@ -567,6 +601,12 @@ impl Transition {
                 .last()
                 .is_some_and(|a| a.artifact_hash == b.candidate)
     }
+    pub(crate) fn removed_outputs(&self) -> &BTreeMap<String, String> {
+        &self.receipt.body.removed_outputs
+    }
+    pub(crate) fn diagrams(&self) -> Option<&[String]> {
+        self.receipt.body.diagrams.as_deref()
+    }
     pub(crate) fn summary(&self) -> Option<&crate::interview::RoundSummary> {
         self.receipt.body.summary.as_ref()
     }
@@ -592,6 +632,9 @@ impl Transition {
         let b = &self.receipt.body;
         if object(&mut read, &self.receipt.id)? != encode(b)?.as_bytes() {
             return Err(error("retained generation operation differs"));
+        }
+        for id in b.removed_outputs.values() {
+            object(&mut read, id)?;
         }
         let original = object(&mut read, &b.before_questions)?;
         let original = std::str::from_utf8(&original).map_err(io)?;
@@ -953,6 +996,23 @@ fn committed_review_outcome_for(
     }
     if operation.body.review_kind == "question_framing" {
         return Ok(Some(crate::engine::Outcome::Done));
+    }
+    if let Some(names) = &operation.body.diagrams {
+        let bytes = read(&format!(
+            ".qboot/knowledge/objects/{}",
+            operation.body.outputs[QUESTIONS]
+        ))?;
+        let questions: stores::Questions =
+            stores::parse(QUESTIONS, std::str::from_utf8(&bytes).map_err(io)?)?;
+        return Ok(Some(crate::engine::Outcome::Drawn {
+            diagrams: names.clone(),
+            questions: questions
+                .items
+                .into_iter()
+                .filter(|q| operation.body.pairs.contains_key(&q.id))
+                .map(|q| q.id)
+                .collect(),
+        }));
     }
     let round_hash = operation
         .body

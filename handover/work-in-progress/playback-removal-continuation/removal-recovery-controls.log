@@ -1,0 +1,51 @@
+   Compiling qboot-core v0.1.0 (/private/tmp/qboot-playback-producer-20261107/crates/qboot-core)
+   Compiling qboot-testkit v0.1.0 (/private/tmp/qboot-playback-producer-20261107/crates/qboot-testkit)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 5.69s
+     Running unittests src/lib.rs (/private/tmp/qboot-playback-producer-target-20261107/debug/deps/qboot_core-42371714ff1a0ef5)
+
+running 38 tests
+test conduct::question_publication::tests::adding_a_contradiction_cannot_adopt_foreign_notes_in_an_existing_adhoc_round ... ok
+test conduct::question_publication::tests::a_missing_later_payload_blocks_all_further_round_writes ... ok
+test conduct::question_publication::tests::a_round_cannot_adopt_an_after_target_before_installing_its_intent ... ok
+test conduct::question_publication::tests::a_real_legacy_over_budget_intent_recovers_without_repeating_completed_writes ... ok
+test conduct::question_publication::tests::a_reviewed_round_records_the_actual_generated_pair ... ok
+test conduct::question_publication::tests::a_valid_replacement_pair_cannot_borrow_an_older_operation ... ok
+test conduct::question_publication::tests::an_explicit_question_review_override_keeps_its_real_authority ... ok
+test conduct::question_publication::tests::an_analysis_with_no_new_questions_commits_no_placeholder_pairs ... ok
+test conduct::question_publication::tests::an_analysis_contradiction_records_its_actual_reviewed_generation ... ok
+test conduct::question_publication::tests::an_explicit_analysis_override_publishes_its_actual_review_and_repaired_summary ... ok
+test conduct::question_publication::tests::a_historical_analysis_retry_preserves_later_answers_and_its_original_summary ... ok
+test conduct::question_publication::tests::analysis_of_a_real_adhoc_question_does_not_invent_a_numbered_round ... ok
+test conduct::question_publication::tests::a_playback_question_records_its_actual_reviewed_generation ... ok
+test conduct::question_publication::tests::a_framed_finding_records_its_actual_reviewed_generation ... ok
+test conduct::question_publication::tests::an_empty_generation_and_a_decorated_contradiction_preserve_actual_producer_bytes ... ok
+test conduct::question_publication::tests::a_historical_framing_retry_preserves_later_answers_and_does_not_reframe ... ok
+test conduct::question_publication::tests::a_foreign_diagram_edit_blocks_all_further_removal_publication ... ok
+test conduct::question_publication::tests::a_missing_intent_cannot_adopt_a_previously_absent_removal_target ... ok
+test conduct::question_publication::tests::a_missing_retained_removal_original_blocks_all_further_writes ... ok
+test conduct::question_publication::tests::an_oversized_read_population_cannot_leave_a_round_permanently_pending ... ok
+test conduct::question_publication::tests::changed_framing_source_evidence_blocks_every_remaining_publication_write ... ok
+test conduct::question_publication::tests::known_generation_head_is_required_and_reads_stay_on_the_held_project_root ... ok
+test conduct::question_publication::tests::generated_membership_is_required_even_for_registered_rows_and_retained_pairs ... ok
+test conduct::question_publication::tests::resetting_a_journal_and_checkpoint_cannot_reinitialize_known_generation_history ... ok
+test conduct::question_publication::tests::retrying_a_committed_generation_acknowledges_without_restoring_old_answers ... ok
+test conduct::question_publication::tests::existing_foreign_diagram_history_refuses_before_the_redraw_model_call ... ok
+test conduct::question_publication::tests::dropped_diagrams_commit_with_their_exact_retained_predecessors ... ok
+test conduct::question_publication::tests::playback_retry_preserves_later_answers_and_its_original_outcome ... ok
+test conduct::question_publication::tests::playback_with_no_questions_commits_no_placeholder_pairs ... ok
+test conduct::question_publication::tests::ordinary_projects_are_not_activated_and_copied_pairs_do_not_create_membership ... ok
+test conduct::question_publication::tests::damaged_generation_evidence_stops_before_any_additional_output ... ok
+test conduct::question_publication::tests::an_interrupted_reviewed_round_recovers_without_repeating_the_model ... ok
+test conduct::question_publication::tests::generation_and_complete_round_recover_at_every_output_boundary ... ok
+test conduct::question_publication::tests::a_retained_diagram_redraw_recovers_its_history_and_notes has been running for over 60 seconds
+test conduct::question_publication::tests::framed_question_publication_recovers_every_output_and_retained_candidate ... ok
+test conduct::question_publication::tests::analysis_question_publication_recovers_every_output_with_its_real_review has been running for over 60 seconds
+test conduct::question_publication::tests::analysis_question_publication_recovers_every_output_with_its_real_review ... ok
+test conduct::question_publication::tests::diagram_removals_recover_every_write_delete_and_checkpoint_boundary has been running for over 60 seconds
+test conduct::question_publication::tests::playback_generation_recovers_every_output_without_redrawing has been running for over 60 seconds
+test conduct::question_publication::tests::playback_generation_recovers_every_output_without_redrawing ... ok
+test conduct::question_publication::tests::a_retained_diagram_redraw_recovers_its_history_and_notes ... ok
+test conduct::question_publication::tests::diagram_removals_recover_every_write_delete_and_checkpoint_boundary ... ok
+
+test result: ok. 38 passed; 0 failed; 0 ignored; 0 measured; 386 filtered out; finished in 77.87s
+

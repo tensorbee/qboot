@@ -1,5 +1,16 @@
 # Continue qboot on another machine with Claude
 
+Latest verified playback checkpoint: real layer playback, retained redraws and
+guarded diagram removals pass full CI in 727.2s against 753 matching source/config
+inputs (427 core unit, 61 UI, 232 browser/performance checks; p95 4 ms). The
+25.94 MiB macOS app passes strict local signature and embedded PDF/DOCX checks.
+Independent population mutation, foreign-edit, missing-evidence and outside-target
+link controls pass. See [`playback qualification`](work-in-progress/playback-removal-continuation/qualification.json).
+Production generation/typed activation remains off. M11 is still open; next are
+complete document/automatic-finding and wireframe parents, direct finding origins,
+then typed intake, synthesis, feature microtasks and guarded sprint execution.
+
+
 Latest verified checkpoint, 7 November: reviewed finding-question publication passes
 full CI (961.1s, 413 core unit, 61 UI, 232 browser/performance checks), strict native
 signature and real embedded PDF/DOCX jobs against 751 matching inputs. See

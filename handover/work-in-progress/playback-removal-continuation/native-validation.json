@@ -1,0 +1,21 @@
+{
+  "source_manifest_sha256": "dd773d6cd1b8df10d4e904ee8d5faab1102d707434fc3b2b37d493245dafd384",
+  "source_inputs": 753,
+  "bundle_mib": 25.94,
+  "application_bytes": 26972816,
+  "application_sha256": "5366d7c81245f8a2be93141e616d180cd301da0356fadbd990345de74a9a47eb",
+  "signature": "Local ad-hoc; strict verification passed",
+  "worker_sha256": "3da171bdfa4282ced9cfa719a7d05954a2e2cf8a6bcebd3f97a1703be52ca332",
+  "real_jobs": [
+    "PDF: two units",
+    "DOCX: three units"
+  ],
+  "excluded_claims": [
+    "GUI interaction",
+    "notarization",
+    "distribution signing",
+    "Windows/Linux desktop qualification",
+    "production generation activation",
+    "whole-feature Qwen qualification"
+  ]
+}

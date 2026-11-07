@@ -1,0 +1,2110 @@
+    Blocking waiting for file lock on build directory
+   Compiling unicode-ident v1.0.27
+    Checking once_cell v1.21.4
+    Checking memchr v2.8.3
+    Checking itoa v1.0.18
+    Checking pin-project-lite v0.2.17
+    Checking cfg-if v1.0.5
+    Checking futures-core v0.3.34
+    Checking stable_deref_trait v1.2.1
+    Checking bytes v1.12.1
+    Checking smallvec v1.16.4
+    Checking bitflags v2.13.2
+    Checking libc v0.2.191
+    Checking serde_core v1.0.229
+    Checking futures-sink v0.3.34
+    Checking num-traits v0.2.19
+    Checking log v0.4.34
+    Checking percent-encoding v2.3.2
+   Compiling proc-macro2 v1.0.107
+    Checking slab v0.4.12
+    Checking futures-io v0.3.34
+    Checking futures-task v0.3.34
+    Checking writeable v0.6.4
+    Checking rand_core v0.10.1
+    Checking litemap v0.8.3
+    Checking futures-channel v0.3.34
+    Checking tracing-core v0.1.36
+    Checking utf8_iter v1.0.4
+    Checking zeroize v1.9.1
+    Checking zmij v1.0.23
+    Checking tower-service v0.3.3
+    Checking icu_normalizer_data v2.4.0
+    Checking icu_properties_data v2.4.0
+    Checking regex-syntax v0.8.11
+    Checking untrusted v0.9.0
+    Checking try-lock v0.2.5
+    Checking httparse v1.10.1
+   Compiling quote v1.0.47
+    Checking http v1.5.0
+    Checking form_urlencoded v1.2.2
+    Checking want v0.3.2
+    Checking sync_wrapper v1.0.2
+    Checking num-integer v0.1.47
+    Checking allocator-api2 v0.2.21
+    Checking atomic-waker v1.1.2
+    Checking rustls-pki-types v1.15.1
+   Compiling syn v3.0.9
+   Compiling syn v2.0.119
+   Compiling jobserver v0.1.35
+    Checking foldhash v0.2.0
+    Checking errno v0.3.14
+    Checking mio v1.2.4
+    Checking socket2 v0.6.5
+    Checking getrandom v0.4.3
+    Checking core-foundation-sys v0.8.7
+    Checking subtle v2.6.1
+    Checking equivalent v1.0.3
+    Checking tower-layer v0.3.3
+    Checking num-bigint v0.4.8
+    Checking httpdate v1.0.3
+    Checking signal-hook-registry v1.4.8
+    Checking num-iter v0.1.46
+    Checking http-body v1.1.0
+   Compiling cc v1.10.0
+    Checking hashbrown v0.17.1
+    Checking getrandom v0.3.4
+    Checking num-complex v0.4.6
+    Checking zerocopy v0.8.63
+    Checking aho-corasick v1.1.5
+    Checking ipnet v2.12.2
+    Checking base64 v0.23.1
+    Checking typenum v1.20.1
+    Checking scopeguard v1.2.0
+    Checking http-body-util v0.1.5
+    Checking security-framework-sys v2.17.0
+    Checking core-foundation v0.10.1
+    Checking lock_api v0.4.14
+    Checking parking_lot_core v0.9.12
+    Checking rustix v1.1.5
+    Checking chacha20 v0.10.2
+    Checking borrow-or-share v0.2.4
+    Checking serde_json v1.0.154
+    Checking fastrand v2.5.0
+    Checking bit-vec v0.8.0
+    Checking parking_lot v0.12.5
+    Checking micromap v0.3.0
+    Checking rand v0.10.3
+    Checking security-framework v3.7.0
+    Checking utf8parse v0.2.2
+   Compiling num-conv v0.2.2
+    Checking vsimd v0.8.0
+    Checking bit-set v0.8.0
+    Checking winnow v1.0.4
+    Checking outref v0.5.2
+   Compiling time-core v0.1.9
+    Checking bytecount v0.6.9
+    Checking num-cmp v0.1.0
+    Checking jsonschema-regex v0.60.2
+    Checking anstyle-parse v1.0.0
+   Compiling time-macros v0.2.32
+    Checking unicode-general-category v1.1.0
+    Checking toml_datetime v1.1.2+spec-1.1.0
+    Checking uuid-simd v0.8.0
+    Checking objc2-core-foundation v0.3.2
+    Checking is_terminal_polyfill v1.70.2
+    Checking regex-automata v0.4.18
+    Checking same-file v1.0.6
+    Checking colorchoice v1.0.5
+    Checking anstyle v1.0.14
+    Checking hybrid-array v0.4.15
+    Checking deranged v0.5.9
+    Checking data-encoding v2.11.1
+    Checking num-rational v0.4.2
+    Checking anstyle-query v1.1.5
+    Checking toml_writer v1.1.3+spec-1.1.0
+    Checking const-oid v0.10.2
+    Checking powerfmt v0.2.1
+    Checking anstream v1.0.0
+    Checking walkdir v2.5.0
+    Checking ulid v3.0.0
+   Compiling cmake v0.1.58
+    Checking num v0.4.3
+    Checking indexmap v2.14.2
+    Checking serde_spanned v1.1.2
+    Checking fraction v0.17.0
+    Checking cpufeatures v0.3.1
+    Checking notify-types v2.1.0
+    Checking ryu v1.0.23
+    Checking objc2-core-services v0.3.2
+    Checking mime v0.3.17
+    Checking unicase v2.10.0
+    Checking toml_parser v1.1.5+spec-1.1.0
+    Checking strsim v0.11.1
+    Checking clap_lex v1.1.1
+    Checking notify v8.2.1
+    Checking tempfile v3.27.0
+    Checking block-buffer v0.12.1
+    Checking crypto-common v0.2.2
+    Checking pulldown-cmark v0.13.5
+    Checking serde_path_to_error v0.1.20
+    Checking clap_builder v4.6.7
+    Checking wait-timeout v0.2.1
+    Checking quick-xml v0.42.0
+    Checking quick-error v1.2.3
+    Checking matchit v0.8.4
+    Checking fnv v1.0.7
+    Checking bit-vec v0.10.1
+    Checking similar v3.2.1
+    Checking hex v0.4.3
+    Checking toml v1.1.8+spec-1.1.0
+   Compiling aws-lc-sys v0.46.0
+    Checking rusty-fork v0.3.1
+    Checking bit-set v0.11.1
+    Checking anyhow v1.0.104
+    Checking console v0.16.6
+    Checking rand_xorshift v0.5.0
+    Checking similar v2.7.0
+    Checking toml_edit v0.25.17+spec-1.1.0
+    Checking core_detect v1.0.0
+    Checking yansi v1.0.1
+    Checking diff v0.1.13
+    Checking time v0.3.55
+    Checking digest v0.11.3
+    Checking unarray v0.1.4
+    Checking proptest v1.12.0
+    Checking sha2 v0.11.1
+    Checking pretty_assertions v1.4.1
+    Checking regex v1.13.1
+    Checking fancy-regex v0.19.2
+   Compiling synstructure v0.14.0
+   Compiling tracing-attributes v0.1.31
+   Compiling strum_macros v0.28.0
+   Compiling zerofrom-derive v0.1.8
+   Compiling yoke-derive v0.8.4
+   Compiling zerovec-derive v0.11.7
+   Compiling displaydoc v0.2.7
+   Compiling serde_derive v1.0.229
+   Compiling tokio-macros v2.7.2
+   Compiling futures-macro v0.3.34
+   Compiling ref-cast-impl v1.0.27
+   Compiling thiserror-impl v2.0.21
+   Compiling clap_derive v4.6.7
+    Checking tracing v0.1.44
+    Checking ref-cast v1.0.27
+    Checking zerofrom v0.1.8
+    Checking tokio v1.54.1
+    Checking futures-util v0.3.34
+    Checking strum v0.28.0
+    Checking thiserror v2.0.21
+    Checking clap v4.6.7
+    Checking axum-core v0.5.6
+    Checking serde v1.0.229
+    Checking yoke v0.8.4
+    Checking zerovec v0.11.9
+    Checking zerotrie v0.2.5
+    Checking futures-executor v0.3.34
+    Checking futures v0.3.34
+    Checking ahash v0.8.12
+    Checking fluent-uri v0.4.1
+    Checking email_address v0.2.9
+    Checking qboot-diagram v0.1.0 (/private/tmp/qboot-playback-producer-20261107/crates/qboot-diagram)
+    Checking jsonschema-value v0.60.2
+    Checking serde_urlencoded v0.7.1
+    Checking insta v1.49.0
+    Checking referencing v0.60.2
+    Checking tinystr v0.8.5
+    Checking icu_locale_core v2.4.0
+    Checking potential_utf v0.1.6
+    Checking jsonschema v0.60.2
+    Checking icu_collections v2.4.0
+    Checking icu_provider v2.4.0
+    Checking icu_properties v2.4.0
+    Checking icu_normalizer v2.4.0
+    Checking hyper v1.12.0
+    Checking tower v0.5.3
+    Checking tokio-util v0.7.20
+    Checking hyper-util v0.1.21
+    Checking idna_adapter v1.2.2
+    Checking idna v1.1.0
+    Checking url v2.5.8
+    Checking tower-http v0.6.11
+    Checking axum v0.8.9
+   Compiling aws-lc-rs v1.18.2
+   Compiling rustls v0.23.46
+    Checking rustls-webpki v0.103.16
+    Checking tokio-rustls v0.26.6
+    Checking rustls-platform-verifier v0.7.1
+    Checking hyper-rustls v0.27.10
+    Checking reqwest v0.13.5
+    Checking qboot-model v0.1.0 (/private/tmp/qboot-playback-producer-20261107/crates/qboot-model)
+    Checking qboot-core v0.1.0 (/private/tmp/qboot-playback-producer-20261107/crates/qboot-core)
+    Checking qboot-testkit v0.1.0 (/private/tmp/qboot-playback-producer-20261107/crates/qboot-testkit)
+error: used `expect()` on a `Result` value
+   --> crates/qboot-core/src/assets.rs:211:22
+    |
+211 |             for e in std::fs::read_dir(&d).expect("templates").flatten() {
+    |                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: if this value is an `Err`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#expect_used
+    = note: requested on the command line with `-D clippy::expect-used`
+
+error: used `expect()` on a `Result` value
+   --> crates/qboot-core/src/assets.rs:216:34
+    |
+216 |                     on_disk.push(p.strip_prefix(&dir).expect("rel").display().to_string());
+    |                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: if this value is an `Err`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#expect_used
+
+error: used `expect()` on a `Result` value
+  --> crates/qboot-core/src/capabilities.rs:89:19
+   |
+89 |         let dir = tempfile::tempdir().expect("tempdir");
+   |                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: if this value is an `Err`, it will panic
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#expect_used
+
+error: used `expect()` on a `Result` value
+  --> crates/qboot-core/src/capabilities.rs:94:9
+   |
+94 |         save(&path, &caps).expect("save");
+   |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: if this value is an `Err`, it will panic
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#expect_used
+
+error: used `expect()` on a `Result` value
+    --> crates/qboot-core/src/conduct.rs:3369:20
+     |
+3369 |         let root = tempfile::tempdir().expect("project");
+     |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+     |
+     = note: if this value is an `Err`, it will panic
+     = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#expect_used
+
+error: used `expect()` on a `Result` value
+    --> crates/qboot-core/src/conduct.rs:3370:23
+     |
+3370 |         let outside = tempfile::tempdir().expect("outside");
+     |                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+     |
+     = note: if this value is an `Err`, it will panic
+     = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#expect_used
+
+error: used `expect()` on a `Result` value
+    --> crates/qboot-core/src/conduct.rs:3371:9
+     |
+3371 |         fs::write(root.path().join("qboot.toml"), "[intake]\nname='remove'\n").expect("config");
+     |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+     |
+     = note: if this value is an `Err`, it will panic
+     = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#expect_used
+
+error: used `expect()` on a `Result` value
+    --> crates/qboot-core/src/conduct.rs:3372:22
+     |
+3372 |         let engine = Engine::open(root.path(), false).expect("open");
+     |                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+     |
+     = note: if this value is an `Err`, it will panic
+     = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#expect_used
+
+error: used `expect()` on a `Result` value
+    --> crates/qboot-core/src/conduct.rs:3373:9
+     |
+3373 |         fs::write(root.path().join("ordinary.md"), "ordinary").expect("ordinary");
+     |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+     |
+     = note: if this value is an `Err`, it will panic
+     = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#expect_used
+
+error: used `expect()` on a `Result` value
+    --> crates/qboot-core/src/conduct.rs:3374:9
+     |
+3374 | /         engine
+3375 | |             .apply(&Changes {
+3376 | |                 remove: vec!["ordinary.md".into(), "missing.md".into()],
+3377 | |                 ..Default::default()
+3378 | |             })
+3379 | |             .expect("ordinary removal");
+     | |_______________________________________^
+     |
+     = note: if this value is an `Err`, it will panic
+     = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#expect_used
+
+error: used `expect()` on a `Result` value
+    --> crates/qboot-core/src/conduct.rs:3382:9
+     |
+3382 |         fs::write(&sentinel, "retain outside").expect("outside");
+     |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+     |
+     = note: if this value is an `Err`, it will panic
+     = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#expect_used
+
+error: used `expect()` on a `Result` value
+    --> crates/qboot-core/src/conduct.rs:3383:9
+     |
+3383 |         symlink(outside.path(), root.path().join("redirect")).expect("parent link");
+     |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+     |
+     = note: if this value is an `Err`, it will panic
+     = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#expect_used
+
+error: used `expect()` on a `Result` value
+    --> crates/qboot-core/src/conduct.rs:3393:13
+     |
+3393 |             fs::read_to_string(sentinel).expect("retained"),
+     |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+     |
+     = note: if this value is an `Err`, it will panic
+     = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#expect_used
+
+error: used `expect()` on a `Result` value
+   --> crates/qboot-core/src/config.rs:933:19
+    |
+933 |         let dir = tempfile::tempdir().expect("tempdir");
+    |                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: if this value is an `Err`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#expect_used
+
+error: used `expect()` on a `Result` value
+   --> crates/qboot-core/src/config.rs:936:9
+    |
+936 | /         fs::write(
+937 | |             &user,
+938 | |             "[model.extra_body]\nnum_ctx = 32768\nreasoning_effort = \"high\"\n",
+939 | |         )
+940 | |         .expect("user");
+    | |_______________________^
+    |
+    = note: if this value is an `Err`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#expect_used
+
+error: used `expect()` on a `Result` value
+   --> crates/qboot-core/src/config.rs:941:9
+    |
+941 | / ...   fs::write(
+942 | | ...       &project,
+943 | | ...       "[model]\nname = \"qwen\"\n\n[model.temperature]\ninterviewer = 0.4\nreviewer = 5\n\n[model.extra_body]\nreasoning_effo...
+944 | | ...   )
+945 | | ...   .expect("project");
+    | |________________________^
+    |
+    = note: if this value is an `Err`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#expect_used
+
+error: used `expect()` on a `Result` value
+   --> crates/qboot-core/src/config.rs:972:19
+    |
+972 |         let dir = tempfile::tempdir().expect("tempdir");
+    |                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: if this value is an `Err`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#expect_used
+
+error: used `expect()` on a `Result` value
+   --> crates/qboot-core/src/config.rs:983:19
+    |
+983 |         let dir = tempfile::tempdir().expect("tempdir");
+    |                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: if this value is an `Err`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#expect_used
+
+error: used `expect()` on a `Result` value
+   --> crates/qboot-core/src/config.rs:985:9
+    |
+985 | /         fs::write(
+986 | |             &p.user,
+987 | |             "[model]\nname = \"user-model\"\ncontext_tokens = 65536\n",
+988 | |         )
+989 | |         .expect("w");
+    | |____________________^
+    |
+    = note: if this value is an `Err`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#expect_used
+
+error: used `expect()` on a `Result` value
+   --> crates/qboot-core/src/config.rs:990:9
+    |
+990 | /         fs::write(
+991 | |             p.project.as_ref().expect("p"),
+992 | |             "[model]\nname = \"project-model\"\n",
+993 | |         )
+994 | |         .expect("w");
+    | |____________________^
+    |
+    = note: if this value is an `Err`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#expect_used
+
+error: used `expect()` on an `Option` value
+   --> crates/qboot-core/src/config.rs:991:13
+    |
+991 |             p.project.as_ref().expect("p"),
+    |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: if this value is `None`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#expect_used
+
+error: used `expect()` on a `Result` value
+    --> crates/qboot-core/src/config.rs:1005:19
+     |
+1005 |         let dir = tempfile::tempdir().expect("tempdir");
+     |                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+     |
+     = note: if this value is an `Err`, it will panic
+     = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#expect_used
+
+error: used `expect()` on a `Result` value
+    --> crates/qboot-core/src/config.rs:1007:9
+     |
+1007 | / ...   fs::write(
+1008 | | ...       &p.user,
+1009 | | ...       "# my settings\n[model]\nname = \"qwen\"\ncontex_tokens = 1\nbudget_ratio = 2.0\n\n[ui]\ntheme = \"pink\"\n[interview]...
+1010 | | ...   )
+1011 | | ...   .expect("w");
+     | |__________________^
+     |
+     = note: if this value is an `Err`, it will panic
+     = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#expect_used
+
+error: used `expect()` on a `Result` value
+    --> crates/qboot-core/src/config.rs:1046:19
+     |
+1046 |         let dir = tempfile::tempdir().expect("tempdir");
+     |                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+     |
+     = note: if this value is an `Err`, it will panic
+     = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#expect_used
+
+error: used `expect()` on a `Result` value
+    --> crates/qboot-core/src/config.rs:1048:9
+     |
+1048 |         fs::write(&p.user, "[model]\nname = \"qwen\"\nbase_url = \n").expect("w");
+     |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+     |
+     = note: if this value is an `Err`, it will panic
+     = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#expect_used
+
+error: used `expect()` on a `Result` value
+    --> crates/qboot-core/src/config.rs:1059:19
+     |
+1059 |         let dir = tempfile::tempdir().expect("tempdir");
+     |                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+     |
+     = note: if this value is an `Err`, it will panic
+     = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#expect_used
+
+error: used `expect()` on a `Result` value
+    --> crates/qboot-core/src/config.rs:1062:9
+     |
+1062 |         fs::write(&file, original).expect("w");
+     |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+     |
+     = note: if this value is an `Err`, it will panic
+     = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#expect_used
+
+error: used `expect()` on a `Result` value
+    --> crates/qboot-core/src/config.rs:1063:9
+     |
+1063 | /         set(
+1064 | |             &file,
+1065 | |             "model.name",
+1066 | |             &SettingValue::Text("qwen3.8:27b".into()),
+1067 | |         )
+1068 | |         .expect("set");
+     | |______________________^
+     |
+     = note: if this value is an `Err`, it will panic
+     = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#expect_used
+
+error: used `expect()` on a `Result` value
+    --> crates/qboot-core/src/config.rs:1069:9
+     |
+1069 | /         set(
+1070 | |             &file,
+1071 | |             "model.context_tokens",
+1072 | |             &SettingValue::Number(32768.0),
+1073 | |         )
+1074 | |         .expect("set");
+     | |______________________^
+     |
+     = note: if this value is an `Err`, it will panic
+     = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#expect_used
+
+error: used `expect()` on a `Result` value
+    --> crates/qboot-core/src/config.rs:1075:9
+     |
+1075 |         set(&file, "ui.theme", &SettingValue::Text("system".into())).expect("set");
+     |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+     |
+     = note: if this value is an `Err`, it will panic
+     = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#expect_used
+
+error: used `expect()` on a `Result` value
+    --> crates/qboot-core/src/config.rs:1076:20
+     |
+1076 |         let text = fs::read_to_string(&file).expect("read");
+     |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+     |
+     = note: if this value is an `Err`, it will panic
+     = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#expect_used
+
+error: used `expect()` on a `Result` value
+    --> crates/qboot-core/src/config.rs:1082:22
+     |
+1082 |         let before = fs::read_to_string(&file).expect("read");
+     |                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+     |
+     = note: if this value is an `Err`, it will panic
+     = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#expect_used
+
+error: used `expect_err()` on a `Result` value
+    --> crates/qboot-core/src/config.rs:1084:13
+     |
+1084 |             set(&file, "model.context_tokens", &SettingValue::Number(100.0)).expect_err("invalid");
+     |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+     |
+     = note: if this value is an `Ok`, it will panic
+     = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#expect_used
+
+error: used `expect()` on a `Result` value
+    --> crates/qboot-core/src/config.rs:1091:13
+     |
+1091 |             fs::read_to_string(&file).expect("read"),
+     |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+     |
+     = note: if this value is an `Err`, it will panic
+     = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#expect_used
+
+error: used `expect()` on a `Result` value
+    --> crates/qboot-core/src/config.rs:1099:19
+     |
+1099 |         let dir = tempfile::tempdir().expect("tempdir");
+     |                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+     |
+     = note: if this value is an `Err`, it will panic
+     = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#expect_used
+
+error: used `expect()` on a `Result` value
+    --> crates/qboot-core/src/config.rs:1104:9
+     |
+1104 | /         set(
+1105 | |             &p.user,
+1106 | |             "ui.reduced_motion",
+1107 | |             &SettingValue::Text("true".into()),
+1108 | |         )
+1109 | |         .expect("set");
+     | |______________________^
+     |
+     = note: if this value is an `Err`, it will panic
+     = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#expect_used
+
+error: used `expect()` on a `Result` value
+    --> crates/qboot-core/src/config.rs:1110:9
+     |
+1110 |         set(&p.user, "ui.font_scale", &SettingValue::Number(1.15)).expect("set");
+     |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+     |
+     = note: if this value is an `Err`, it will panic
+     = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#expect_used
+
+error: used `expect()` on a `Result` value
+    --> crates/qboot-core/src/config.rs:1111:9
+     |
+1111 | /         set(
+1112 | |             &p.user,
+1113 | |             "model.server",
+1114 | |             &SettingValue::Text("ollama".into()),
+1115 | |         )
+1116 | |         .expect("set");
+     | |______________________^
+     |
+     = note: if this value is an `Err`, it will panic
+     = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#expect_used
+
+error: used `expect()` on an `Option` value
+    --> crates/qboot-core/src/config.rs:1130:57
+     |
+1130 |         let check = |k: &str, v: SettingValue| validate(descriptor(k).expect("d"), &v).is_ok();
+     |                                                         ^^^^^^^^^^^^^^^^^^^^^^^^^
+     |
+     = note: if this value is `None`, it will panic
+     = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#expect_used
+
+error: used `expect()` on a `Result` value
+    --> crates/qboot-core/src/config.rs:1163:19
+     |
+1163 |         let dir = tempfile::tempdir().expect("tempdir");
+     |                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+     |
+     = note: if this value is an `Err`, it will panic
+     = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#expect_used
+
+error: used `expect()` on an `Option` value
+    --> crates/qboot-core/src/config.rs:1188:21
+     |
+1188 |             let v = value_of(&s, d.key).expect(d.key);
+     |                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+     |
+     = note: if this value is `None`, it will panic
+     = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#expect_used
+
+error: used `expect()` on a `Result` value
+   --> crates/qboot-core/src/doctor.rs:297:32
+    |
+297 |         let schemas = Arc::new(SchemaStore::builtin().expect("schemas"));
+    |                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: if this value is an `Err`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#expect_used
+
+error: used `expect()` on a `Result` value
+   --> crates/qboot-core/src/doctor.rs:303:18
+    |
+303 |             &|c| seen.lock().expect("lock").push(c),
+    |                  ^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: if this value is an `Err`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#expect_used
+
+error: used `expect()` on a `Result` value
+   --> crates/qboot-core/src/doctor.rs:307:18
+    |
+307 |         (report, seen.into_inner().expect("lock"))
+    |                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: if this value is an `Err`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#expect_used
+
+error: used `expect()` on a `Result` value
+   --> crates/qboot-core/src/doctor.rs:312:22
+    |
+312 |           let server = MockServer::start_profile(MockProfile::ollama(32_768))
+    |  ______________________^
+313 | |             .await
+314 | |             .expect("mock");
+    | |___________________________^
+    |
+    = note: if this value is an `Err`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#expect_used
+
+error: used `expect()` on a `Result` value
+   --> crates/qboot-core/src/doctor.rs:315:19
+    |
+315 |         let dir = tempfile::tempdir().expect("tempdir");
+    |                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: if this value is an `Err`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#expect_used
+
+error: used `expect()` on an `Option` value
+   --> crates/qboot-core/src/doctor.rs:322:21
+    |
+322 |         let saved = capabilities::load(&caps_path(dir.path(), &c)).expect("saved");
+    |                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: if this value is `None`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#expect_used
+
+error: used `expect()` on a `Result` value
+   --> crates/qboot-core/src/doctor.rs:332:22
+    |
+332 |           let server = MockServer::start_profile(MockProfile::ollama(32_768))
+    |  ______________________^
+333 | |             .await
+334 | |             .expect("mock");
+    | |___________________________^
+    |
+    = note: if this value is an `Err`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#expect_used
+
+error: used `expect()` on a `Result` value
+   --> crates/qboot-core/src/doctor.rs:335:19
+    |
+335 |         let dir = tempfile::tempdir().expect("tempdir");
+    |                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: if this value is an `Err`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#expect_used
+
+error: used `expect()` on an `Option` value
+   --> crates/qboot-core/src/doctor.rs:337:21
+    |
+337 |           let model = report
+    |  _____________________^
+338 | |             .checks
+339 | |             .iter()
+340 | |             .find(|c| c.id == CheckId::Model)
+341 | |             .expect("model");
+    | |____________________________^
+    |
+    = note: if this value is `None`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#expect_used
+
+error: used `expect()` on an `Option` value
+   --> crates/qboot-core/src/doctor.rs:343:21
+    |
+343 |         let apply = model.apply.clone().expect("one-click fix");
+    |                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: if this value is `None`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#expect_used
+
+error: used `expect()` on a `Result` value
+   --> crates/qboot-core/src/doctor.rs:350:22
+    |
+350 |           let server = MockServer::start_profile(MockProfile::ollama(32_768))
+    |  ______________________^
+351 | |             .await
+352 | |             .expect("mock");
+    | |___________________________^
+    |
+    = note: if this value is an `Err`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#expect_used
+
+error: used `expect()` on a `Result` value
+   --> crates/qboot-core/src/doctor.rs:353:19
+    |
+353 |         let dir = tempfile::tempdir().expect("tempdir");
+    |                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: if this value is an `Err`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#expect_used
+
+error: used `expect()` on an `Option` value
+   --> crates/qboot-core/src/doctor.rs:355:19
+    |
+355 |           let ctx = report
+    |  ___________________^
+356 | |             .checks
+357 | |             .iter()
+358 | |             .find(|c| c.id == CheckId::Context)
+359 | |             .expect("ctx");
+    | |__________________________^
+    |
+    = note: if this value is `None`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#expect_used
+
+error: used `expect()` on a `Result` value
+   --> crates/qboot-core/src/doctor.rs:373:22
+    |
+373 |           let server = MockServer::start_profile(MockProfile::ollama(32_768))
+    |  ______________________^
+374 | |             .await
+375 | |             .expect("mock");
+    | |___________________________^
+    |
+    = note: if this value is an `Err`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#expect_used
+
+error: used `expect()` on a `Result` value
+   --> crates/qboot-core/src/engine.rs:834:19
+    |
+834 |         let dir = tempfile::tempdir().expect("project");
+    |                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: if this value is an `Err`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#expect_used
+
+error: used `expect()` on a `Result` value
+   --> crates/qboot-core/src/engine.rs:835:23
+    |
+835 |         let outside = tempfile::tempdir().expect("outside");
+    |                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: if this value is an `Err`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#expect_used
+
+error: used `expect()` on a `Result` value
+   --> crates/qboot-core/src/engine.rs:836:9
+    |
+836 | /         std::fs::write(dir.path().join("qboot.toml"), "[intake]\nname = 'links'\n")
+837 | |             .expect("config");
+    | |_____________________________^
+    |
+    = note: if this value is an `Err`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#expect_used
+
+error: used `expect()` on a `Result` value
+   --> crates/qboot-core/src/engine.rs:838:9
+    |
+838 |         std::fs::create_dir(dir.path().join("docs")).expect("docs");
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: if this value is an `Err`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#expect_used
+
+error: used `expect()` on a `Result` value
+   --> crates/qboot-core/src/engine.rs:840:9
+    |
+840 |         std::fs::write(&target, "outside sentinel").expect("sentinel");
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: if this value is an `Err`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#expect_used
+
+error: used `expect()` on a `Result` value
+   --> crates/qboot-core/src/engine.rs:841:22
+    |
+841 |         let engine = Engine::open(dir.path(), false).expect("open");
+    |                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: if this value is an `Err`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#expect_used
+
+error: used `expect()` on a `Result` value
+   --> crates/qboot-core/src/engine.rs:842:9
+    |
+842 |         symlink(&target, dir.path().join("docs/linked.md")).expect("link");
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: if this value is an `Err`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#expect_used
+
+error: used `expect()` on a `Result` value
+   --> crates/qboot-core/src/engine.rs:845:9
+    |
+845 |         symlink(outside.path(), dir.path().join("redirect")).expect("directory link");
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: if this value is an `Err`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#expect_used
+
+error: used `expect()` on a `Result` value
+   --> crates/qboot-core/src/engine.rs:850:13
+    |
+850 |             std::fs::read_to_string(&target).expect("sentinel"),
+    |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: if this value is an `Err`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#expect_used
+
+error: used `expect()` on a `Result` value
+   --> crates/qboot-core/src/engine.rs:853:9
+    |
+853 | /         engine
+854 | |             .write("docs/ordinary.md", b"safe")
+855 | |             .expect("ordinary write");
+    | |_____________________________________^
+    |
+    = note: if this value is an `Err`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#expect_used
+
+error: used `expect()` on a `Result` value
+   --> crates/qboot-core/src/engine.rs:857:13
+    |
+857 | /             engine
+858 | |                 .project()
+859 | |                 .view("docs/ordinary.md")
+860 | |                 .expect("view")
+    | |_______________________________^
+    |
+    = note: if this value is an `Err`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#expect_used
+
+error: used `expect()` on a `Result` value
+   --> crates/qboot-core/src/engine.rs:870:20
+    |
+870 |         let root = tempfile::tempdir().expect("project");
+    |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: if this value is an `Err`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#expect_used
+
+error: used `expect()` on a `Result` value
+   --> crates/qboot-core/src/engine.rs:871:23
+    |
+871 |         let outside = tempfile::tempdir().expect("outside");
+    |                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: if this value is an `Err`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#expect_used
+
+error: used `expect()` on a `Result` value
+   --> crates/qboot-core/src/engine.rs:872:9
+    |
+872 |         std::fs::write(root.path().join("qboot.toml"), "[intake]\nname='watch'\n").expect("config");
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: if this value is an `Err`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#expect_used
+
+error: used `expect()` on a `Result` value
+   --> crates/qboot-core/src/engine.rs:873:22
+    |
+873 |         let engine = Engine::open(root.path(), false).expect("open");
+    |                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: if this value is an `Err`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#expect_used
+
+error: used `expect()` on a `Result` value
+   --> crates/qboot-core/src/engine.rs:876:9
+    |
+876 |         std::fs::create_dir_all(path.parent().expect("parent")).expect("review dir");
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: if this value is an `Err`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#expect_used
+
+error: used `expect()` on an `Option` value
+   --> crates/qboot-core/src/engine.rs:876:33
+    |
+876 |         std::fs::create_dir_all(path.parent().expect("parent")).expect("review dir");
+    |                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: if this value is `None`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#expect_used
+
+error: used `expect()` on a `Result` value
+   --> crates/qboot-core/src/engine.rs:877:9
+    |
+877 |         std::fs::write(&path, b"{\"inside\":true}").expect("inside");
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: if this value is an `Err`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#expect_used
+
+error: used `expect()` on a `Result` value
+   --> crates/qboot-core/src/engine.rs:884:9
+    |
+884 |         std::fs::remove_file(&path).expect("remove");
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: if this value is an `Err`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#expect_used
+
+error: used `expect()` on a `Result` value
+   --> crates/qboot-core/src/engine.rs:886:9
+    |
+886 |         std::fs::write(&target, b"{\"outside\":true}").expect("secret");
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: if this value is an `Err`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#expect_used
+
+error: used `expect()` on a `Result` value
+   --> crates/qboot-core/src/engine.rs:887:9
+    |
+887 |         symlink(&target, &path).expect("link");
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: if this value is an `Err`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#expect_used
+
+error: used `expect()` on a `Result` value
+   --> crates/qboot-core/src/engine.rs:894:9
+    |
+894 |         std::fs::remove_file(&path).expect("remove link");
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: if this value is an `Err`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#expect_used
+
+error: used `expect()` on a `Result` value
+   --> crates/qboot-core/src/engine.rs:895:20
+    |
+895 |         let file = std::fs::File::create(&path).expect("create");
+    |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: if this value is an `Err`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#expect_used
+
+error: used `expect()` on a `Result` value
+   --> crates/qboot-core/src/engine.rs:896:9
+    |
+896 |         file.set_len(32 * 1024 * 1024 + 1).expect("sparse file");
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: if this value is an `Err`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#expect_used
+
+error: used `expect()` on a `Result` value
+   --> crates/qboot-core/src/formats/doc.rs:121:17
+    |
+121 |         let d = DocFile::parse("docs/vision.md", VISION, DocKind::Layer).expect("parse");
+    |                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: if this value is an `Err`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#expect_used
+
+error: used `expect_err()` on a `Result` value
+   --> crates/qboot-core/src/formats/doc.rs:136:17
+    |
+136 |           let e = DocFile::parse(
+    |  _________________^
+137 | |             "s.md",
+138 | |             "<!-- qboot:story epic=E-001 -->\n# S\n",
+139 | |             DocKind::Story,
+140 | |         )
+141 | |         .expect_err("id");
+    | |_________________________^
+    |
+    = note: if this value is an `Ok`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#expect_used
+
+error: used `expect_err()` on a `Result` value
+   --> crates/qboot-core/src/formats/doc.rs:143:17
+    |
+143 |         let e = DocFile::parse("s.md", "# S\n", DocKind::Task).expect_err("header");
+    |                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: if this value is an `Ok`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#expect_used
+
+error: used `expect()` on a `Result` value
+   --> crates/qboot-core/src/formats/markers.rs:329:17
+    |
+329 |         let m = Marked::parse("r.md", ROUND).expect("parse");
+    |                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: if this value is an `Err`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#expect_used
+
+error: used `expect()` on an `Option` value
+   --> crates/qboot-core/src/formats/markers.rs:340:17
+    |
+340 |         let q = m.first("question").expect("q");
+    |                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: if this value is `None`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#expect_used
+
+error: used `expect()` on a `Result` value
+   --> crates/qboot-core/src/formats/markers.rs:349:17
+    |
+349 |         let m = Marked::parse("r.md", ROUND).expect("parse");
+    |                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: if this value is an `Err`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#expect_used
+
+error: used `expect()` on a `Result` value
+   --> crates/qboot-core/src/formats/markers.rs:355:21
+    |
+355 |         let mut m = Marked::parse("r.md", ROUND).expect("parse");
+    |                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: if this value is an `Err`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#expect_used
+
+error: used `expect()` on a `Result` value
+   --> crates/qboot-core/src/formats/markers.rs:367:21
+    |
+367 |         let again = Marked::parse("r.md", &out).expect("reparse");
+    |                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: if this value is an `Err`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#expect_used
+
+error: used `expect_err()` on a `Result` value
+   --> crates/qboot-core/src/formats/markers.rs:407:21
+    |
+407 |             let e = Marked::parse("docs/x.md", text).expect_err(text);
+    |                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: if this value is an `Ok`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#expect_used
+
+error: used `expect()` on a `Result` value
+   --> crates/qboot-core/src/formats/markers.rs:416:17
+    |
+416 |         let m = Marked::parse("a.md", text).expect("parse");
+    |                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: if this value is an `Err`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#expect_used
+
+error: used `expect()` on a `Result` value
+   --> crates/qboot-core/src/formats/markers.rs:445:21
+    |
+445 |             let m = Marked::parse("p.md", &text).expect("parse");
+    |                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: if this value is an `Err`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#expect_used
+
+error: used `unwrap()` on a `Result` value
+   --> crates/qboot-core/src/formats/round.rs:263:33
+    |
+263 |                 let mut round = RoundFile::parse("round.md", ROUND).unwrap();
+    |                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: if this value is an `Err`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#unwrap_used
+    = note: requested on the command line with `-D clippy::unwrap-used`
+
+error: used `unwrap()` on a `Result` value
+   --> crates/qboot-core/src/formats/round.rs:273:25
+    |
+273 |         let mut round = RoundFile::parse("round.md", ROUND).unwrap();
+    |                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: if this value is an `Err`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#unwrap_used
+
+error: used `unwrap()` on a `Result` value
+   --> crates/qboot-core/src/formats/round.rs:274:9
+    |
+274 | /         round
+275 | |             .set_answer(
+276 | |                 "Q-VIS-007",
+277 | |                 &Answer::Free("Ordinary <!-- a note --> and `code`.\nUnicode: café.".into()),
+278 | |             )
+279 | |             .unwrap();
+    | |_____________________^
+    |
+    = note: if this value is an `Err`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#unwrap_used
+
+error: used `unwrap()` on a `Result` value
+   --> crates/qboot-core/src/formats/round.rs:280:22
+    |
+280 |         let parsed = RoundFile::parse("round.md", &round.write()).unwrap();
+    |                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: if this value is an `Err`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#unwrap_used
+
+error: used `unwrap()` on an `Option` value
+   --> crates/qboot-core/src/formats/round.rs:283:13
+    |
+283 |             parsed.answer("Q-VIS-007").unwrap().content,
+    |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: if this value is `None`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#unwrap_used
+
+error: used `expect()` on a `Result` value
+   --> crates/qboot-core/src/formats/round.rs:291:17
+    |
+291 |         let r = RoundFile::parse("round-02.md", ROUND).expect("parse");
+    |                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: if this value is an `Err`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#expect_used
+
+error: used `expect()` on a `Result` value
+   --> crates/qboot-core/src/formats/round.rs:323:21
+    |
+323 |         let mut r = RoundFile::parse("round-02.md", ROUND).expect("parse");
+    |                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: if this value is an `Err`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#expect_used
+
+error: used `expect()` on a `Result` value
+   --> crates/qboot-core/src/formats/round.rs:324:9
+    |
+324 |         r.set_answer("Q-VIS-007", &Answer::Skip).expect("set");
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: if this value is an `Err`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#expect_used
+
+error: used `expect()` on a `Result` value
+   --> crates/qboot-core/src/formats/round.rs:325:9
+    |
+325 | /         r.set_answer("Q-VIS-008", &Answer::Free("Vendor lock-in.".into()))
+326 | |             .expect("add");
+    | |__________________________^
+    |
+    = note: if this value is an `Err`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#expect_used
+
+error: used `expect()` on a `Result` value
+   --> crates/qboot-core/src/formats/round.rs:333:21
+    |
+333 |         let again = RoundFile::parse("round-02.md", &out).expect("reparse");
+    |                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: if this value is an `Err`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#expect_used
+
+error: used `expect_err()` on a `Result` value
+   --> crates/qboot-core/src/formats/round.rs:343:17
+    |
+343 |         let e = RoundFile::parse("r.md", "# x\n").expect_err("no header");
+    |                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: if this value is an `Ok`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#expect_used
+
+error: used `expect_err()` on a `Result` value
+   --> crates/qboot-core/src/formats/round.rs:345:17
+    |
+345 |           let e = RoundFile::parse("r.md", "<!-- qboot:round layer=vision number=two -->\n")
+    |  _________________^
+346 | |             .expect_err("number");
+    | |_________________________________^
+    |
+    = note: if this value is an `Ok`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#expect_used
+
+error: used `expect_err()` on a `Result` value
+   --> crates/qboot-core/src/formats/round.rs:348:17
+    |
+348 |           let e = RoundFile::parse(
+    |  _________________^
+349 | |             "r.md",
+350 | |             "<!-- qboot:round layer=vision number=1 -->\n\n<!-- qboot:answer id=Q-VIS-001 -->\n<!-- /qboot:answer -->\n",
+351 | |         )
+352 | |         .expect_err("orphan answer");
+    | |____________________________________^
+    |
+    = note: if this value is an `Ok`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#expect_used
+
+error: used `expect()` on a `Result` value
+   --> crates/qboot-core/src/formats/stores.rs:390:31
+    |
+390 |         let r: Requirements = parse("docs/requirements.toml", REQS).expect("parse");
+    |                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: if this value is an `Err`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#expect_used
+
+error: used `expect()` on a `Result` value
+   --> crates/qboot-core/src/formats/stores.rs:401:35
+    |
+401 |         let again: Requirements = parse("x", &written).expect("reparse");
+    |                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: if this value is an `Err`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#expect_used
+
+error: used `expect()` on a `Result` value
+   --> crates/qboot-core/src/formats/stores.rs:407:28
+    |
+407 |   ...   let q: Questions = parse(
+    |  __________________________^
+408 | | ...       "q",
+409 | | ...       "[[question]]\nid = \"Q-VIS-007\"\nlayer = \"vision\"\nround = 2\ncategory = \"success measures\"\npriority = 1\ntext =...
+410 | | ...   )
+411 | | ...   .expect("q");
+    | |__________________^
+    |
+    = note: if this value is an `Err`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#expect_used
+
+error: used `expect()` on a `Result` value
+   --> crates/qboot-core/src/formats/stores.rs:412:20
+    |
+412 |         assert_eq!(parse::<Questions>("q", &write(&q)).expect("q2"), q);
+    |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: if this value is an `Err`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#expect_used
+
+error: used `expect()` on a `Result` value
+   --> crates/qboot-core/src/formats/stores.rs:413:30
+    |
+413 |   ...   let a: Assumptions = parse(
+    |  ____________________________^
+414 | | ...       "a",
+415 | | ...       "[[assumption]]\nid = \"A-INTAKE-I6\"\nlayer = \"vision\"\ntext = \"t\"\nsource = \"intake:I6\"\nkind = \"intake-defaul...
+416 | | ...   )
+417 | | ...   .expect("a");
+    | |__________________^
+    |
+    = note: if this value is an `Err`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#expect_used
+
+error: used `expect()` on a `Result` value
+   --> crates/qboot-core/src/formats/stores.rs:418:20
+    |
+418 |         assert_eq!(parse::<Assumptions>("a", &write(&a)).expect("a2"), a);
+    |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: if this value is an `Err`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#expect_used
+
+error: used `expect()` on a `Result` value
+   --> crates/qboot-core/src/formats/stores.rs:419:27
+    |
+419 |   ...   let c: Coverage = parse(
+    |  _________________________^
+420 | | ...       "c",
+421 | | ...       "layer = \"vision\"\nround = 2\nstop_rule_met = false\n\n[[category]]\nname = \"top risks\"\nstatus = \"unknown\"\nevid...
+422 | | ...   )
+423 | | ...   .expect("c");
+    | |__________________^
+    |
+    = note: if this value is an `Err`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#expect_used
+
+error: used `expect()` on a `Result` value
+   --> crates/qboot-core/src/formats/stores.rs:424:20
+    |
+424 |         assert_eq!(parse::<Coverage>("c", &write(&c)).expect("c2"), c);
+    |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: if this value is an `Err`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#expect_used
+
+error: used `expect()` on a `Result` value
+   --> crates/qboot-core/src/formats/stores.rs:425:24
+    |
+425 |   ...   let n: Notes = parse(
+    |  ______________________^
+426 | | ...       "n",
+427 | | ...       "[[note]]\nelement = \"edge:export-store\"\ntext = \"wrong way\"\ncreated = \"2026-10-26T10:02:11Z\"\nresolved_in_versi...
+428 | | ...   )
+429 | | ...   .expect("n");
+    | |__________________^
+    |
+    = note: if this value is an `Err`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#expect_used
+
+error: used `expect()` on a `Result` value
+   --> crates/qboot-core/src/formats/stores.rs:430:20
+    |
+430 |         assert_eq!(parse::<Notes>("n", &write(&n)).expect("n2"), n);
+    |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: if this value is an `Err`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#expect_used
+
+error: used `expect_err()` on a `Result` value
+   --> crates/qboot-core/src/formats/stores.rs:435:17
+    |
+435 |           let e = parse::<Requirements>("r.toml", "[[requirement]]\nid = \"R-VIS-001\"\nlayer = 3\n")
+    |  _________________^
+436 | |             .expect_err("type");
+    | |_______________________________^
+    |
+    = note: if this value is an `Ok`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#expect_used
+
+error: used `expect_err()` on a `Result` value
+   --> crates/qboot-core/src/formats/stores.rs:438:17
+    |
+438 |           let e = parse::<Requirements>(
+    |  _________________^
+439 | |             "r.toml",
+440 | |             "[[requirement]]\nid = \"R-VIS-001\"\nlayer = \"vision\"\ntext = \"t\"\nstatus = \"done\"\n",
+441 | |         )
+442 | |         .expect_err("enum");
+    | |___________________________^
+    |
+    = note: if this value is an `Ok`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#expect_used
+
+error: used `expect_err()` on a `Result` value
+   --> crates/qboot-core/src/formats/stores.rs:445:17
+    |
+445 |   ...   let e = parse::<Requirements>(
+    |  _______________^
+446 | | ...       "r.toml",
+447 | | ...       "[[requirement]]\nid = \"R-VIS-001\"\nlayer = \"vision\"\ntext = \"t\"\n\n[[requirement]]\nid = \"R-VIS-001\"\nlayer = ...
+448 | | ...   )
+449 | | ...   .expect_err("dup");
+    | |________________________^
+    |
+    = note: if this value is an `Ok`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#expect_used
+
+error: used `expect()` on a `Result` value
+   --> crates/qboot-core/src/formats/views.rs:179:34
+    |
+179 |   ...   let reqs: Requirements = parse(
+    |  ________________________________^
+180 | | ...       "r",
+181 | | ...       "[[requirement]]\nid = \"R-VIS-001\"\nlayer = \"vision\"\ntext = \"Route documents | with audit\"\nsources = [\"Q-VIS-0...
+182 | | ...   )
+183 | | ...   .expect("reqs");
+    | |_____________________^
+    |
+    = note: if this value is an `Err`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#expect_used
+
+error: used `expect()` on a `Result` value
+   --> crates/qboot-core/src/formats/views.rs:184:29
+    |
+184 |   ...   let cov: Coverage = parse(
+    |  ___________________________^
+185 | | ...       "c",
+186 | | ...       "layer = \"vision\"\nround = 2\n\n[[category]]\nname = \"actors\"\nstatus = \"confirmed\"\nevidence = [\"R-VIS-001\"]\n",
+187 | | ...   )
+188 | | ...   .expect("cov");
+    | |____________________^
+    |
+    = note: if this value is an `Err`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#expect_used
+
+error: used `expect()` on a `Result` value
+   --> crates/qboot-core/src/fsio.rs:206:19
+    |
+206 |         let dir = tempfile::tempdir().expect("tempdir");
+    |                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: if this value is an `Err`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#expect_used
+
+error: used `expect()` on a `Result` value
+   --> crates/qboot-core/src/fsio.rs:209:9
+    |
+209 |         write_atomic(&path, b"one", Some(&tags)).expect("write");
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: if this value is an `Err`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#expect_used
+
+error: used `expect()` on a `Result` value
+   --> crates/qboot-core/src/fsio.rs:210:20
+    |
+210 |         assert_eq!(fs::read(&path).expect("read"), b"one");
+    |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: if this value is an `Err`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#expect_used
+
+error: used `expect()` on a `Result` value
+   --> crates/qboot-core/src/fsio.rs:211:55
+    |
+211 |         assert!(tags.matches_hash(&path, &sha256_hex(&fs::read(&path).expect("read"))));
+    |                                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: if this value is an `Err`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#expect_used
+
+error: used `expect()` on a `Result` value
+   --> crates/qboot-core/src/fsio.rs:212:9
+    |
+212 |         fs::write(&path, b"edited elsewhere").expect("external");
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: if this value is an `Err`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#expect_used
+
+error: used `expect()` on a `Result` value
+   --> crates/qboot-core/src/fsio.rs:213:56
+    |
+213 |         assert!(!tags.matches_hash(&path, &sha256_hex(&fs::read(&path).expect("read"))));
+    |                                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: if this value is an `Err`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#expect_used
+
+error: used `expect()` on a `Result` value
+   --> crates/qboot-core/src/fsio.rs:215:13
+    |
+215 |             fs::read_dir(dir.path().join("docs")).expect("ls").count() == 1,
+    |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: if this value is an `Err`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#expect_used
+
+error: used `expect()` on a `Result` value
+   --> crates/qboot-core/src/fsio.rs:222:19
+    |
+222 |         let dir = tempfile::tempdir().expect("tempdir");
+    |                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: if this value is an `Err`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#expect_used
+
+error: used `expect()` on an `Option` value
+   --> crates/qboot-core/src/fsio.rs:223:20
+    |
+223 |           let lock = ProjectLock::acquire(dir.path())
+    |  ____________________^
+224 | |             .expect("acquire")
+225 | |             .expect("writer");
+    | |_____________________________^
+    |
+    = note: if this value is `None`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#expect_used
+
+error: used `expect()` on a `Result` value
+   --> crates/qboot-core/src/fsio.rs:223:20
+    |
+223 |           let lock = ProjectLock::acquire(dir.path())
+    |  ____________________^
+224 | |             .expect("acquire")
+    | |______________________________^
+    |
+    = note: if this value is an `Err`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#expect_used
+
+error: used `expect()` on a `Result` value
+   --> crates/qboot-core/src/fsio.rs:226:25
+    |
+226 |         let inherited = lock._file.try_clone().expect("inherited description");
+    |                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: if this value is an `Err`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#expect_used
+
+error: used `expect()` on an `Option` value
+   --> crates/qboot-core/src/fsio.rs:228:20
+    |
+228 |           let next = ProjectLock::acquire(dir.path())
+    |  ____________________^
+229 | |             .expect("acquire")
+230 | |             .expect("parent released lock");
+    | |___________________________________________^
+    |
+    = note: if this value is `None`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#expect_used
+
+error: used `expect()` on a `Result` value
+   --> crates/qboot-core/src/fsio.rs:228:20
+    |
+228 |           let next = ProjectLock::acquire(dir.path())
+    |  ____________________^
+229 | |             .expect("acquire")
+    | |______________________________^
+    |
+    = note: if this value is an `Err`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#expect_used
+
+error: used `expect()` on a `Result` value
+   --> crates/qboot-core/src/fsio.rs:233:13
+    |
+233 | /             ProjectLock::acquire(dir.path())
+234 | |                 .expect("check lock")
+    | |_____________________________________^
+    |
+    = note: if this value is an `Err`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#expect_used
+
+error: used `expect()` on a `Result` value
+   --> crates/qboot-core/src/fsio.rs:242:19
+    |
+242 |         let dir = tempfile::tempdir().expect("tempdir");
+    |                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: if this value is an `Err`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#expect_used
+
+error: used `expect()` on a `Result` value
+   --> crates/qboot-core/src/fsio.rs:243:21
+    |
+243 |         let first = ProjectLock::acquire(dir.path()).expect("io");
+    |                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: if this value is an `Err`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#expect_used
+
+error: used `expect()` on a `Result` value
+   --> crates/qboot-core/src/fsio.rs:245:17
+    |
+245 |         assert!(ProjectLock::acquire(dir.path()).expect("io").is_none());
+    |                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: if this value is an `Err`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#expect_used
+
+error: used `expect()` on a `Result` value
+   --> crates/qboot-core/src/fsio.rs:247:21
+    |
+247 |         let again = ProjectLock::acquire(dir.path()).expect("io");
+    |                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: if this value is an `Err`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#expect_used
+
+error: used `expect()` on a `Result` value
+   --> crates/qboot-core/src/fsio.rs:254:20
+    |
+254 |         let root = tempfile::tempdir().expect("root");
+    |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: if this value is an `Err`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#expect_used
+
+error: used `expect()` on a `Result` value
+   --> crates/qboot-core/src/fsio.rs:255:23
+    |
+255 |         let outside = tempfile::tempdir().expect("outside");
+    |                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: if this value is an `Err`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#expect_used
+
+error: used `expect()` on a `Result` value
+   --> crates/qboot-core/src/fsio.rs:257:9
+    |
+257 |         fs::write(&sentinel, b"private original").expect("write sentinel");
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: if this value is an `Err`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#expect_used
+
+error: used `expect()` on a `Result` value
+   --> crates/qboot-core/src/fsio.rs:258:9
+    |
+258 |         fs::create_dir(root.path().join(".qboot")).expect("mkdir");
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: if this value is an `Err`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#expect_used
+
+error: used `expect()` on a `Result` value
+   --> crates/qboot-core/src/fsio.rs:259:9
+    |
+259 |         std::os::unix::fs::symlink(&sentinel, root.path().join(".qboot/lock")).expect("link");
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: if this value is an `Err`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#expect_used
+
+error: used `expect()` on a `Result` value
+   --> crates/qboot-core/src/fsio.rs:261:20
+    |
+261 |         assert_eq!(fs::read(&sentinel).expect("sentinel"), b"private original");
+    |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: if this value is an `Err`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#expect_used
+
+error: used `expect()` on a `Result` value
+   --> crates/qboot-core/src/fsio.rs:262:9
+    |
+262 |         fs::remove_file(root.path().join(".qboot/lock")).expect("remove link");
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: if this value is an `Err`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#expect_used
+
+error: used `expect()` on a `Result` value
+   --> crates/qboot-core/src/fsio.rs:263:9
+    |
+263 |         fs::hard_link(&sentinel, root.path().join(".qboot/lock")).expect("hard link");
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: if this value is an `Err`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#expect_used
+
+error: used `expect()` on a `Result` value
+   --> crates/qboot-core/src/fsio.rs:265:20
+    |
+265 |         assert_eq!(fs::read(&sentinel).expect("sentinel"), b"private original");
+    |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: if this value is an `Err`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#expect_used
+
+error: used `expect()` on a `Result` value
+   --> crates/qboot-core/src/hash.rs:193:19
+    |
+193 |         let dir = tempfile::tempdir().expect("tempdir");
+    |                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: if this value is an `Err`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#expect_used
+
+error: used `expect()` on a `Result` value
+   --> crates/qboot-core/src/hash.rs:196:13
+    |
+196 |             fs::create_dir_all(path.parent().expect("parent")).expect("mkdir");
+    |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: if this value is an `Err`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#expect_used
+
+error: used `expect()` on an `Option` value
+   --> crates/qboot-core/src/hash.rs:196:32
+    |
+196 |             fs::create_dir_all(path.parent().expect("parent")).expect("mkdir");
+    |                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: if this value is `None`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#expect_used
+
+error: used `expect()` on a `Result` value
+   --> crates/qboot-core/src/hash.rs:197:13
+    |
+197 |             fs::write(path, t).expect("write");
+    |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: if this value is an `Err`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#expect_used
+
+error: used `expect()` on a `Result` value
+   --> crates/qboot-core/src/hash.rs:229:21
+    |
+229 |         let bytes = artifact_bytes(dir.path(), "docs/requirements.toml#VIS").expect("bytes");
+    |                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: if this value is an `Err`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#expect_used
+
+error: used `expect()` on a `Result` value
+   --> crates/qboot-core/src/hash.rs:230:20
+    |
+230 |         let text = String::from_utf8(bytes).expect("utf8");
+    |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: if this value is an `Err`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#expect_used
+
+error: used `expect()` on a `Result` value
+   --> crates/qboot-core/src/hash.rs:241:25
+    |
+241 |         let (h1, per) = approval_hash(dir.path(), &arts).expect("hash");
+    |                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: if this value is an `Err`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#expect_used
+
+error: used `expect()` on a `Result` value
+   --> crates/qboot-core/src/hash.rs:246:21
+    |
+246 |         let mut t = fs::read_to_string(&reqs).expect("read");
+    |                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: if this value is an `Err`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#expect_used
+
+error: used `expect()` on a `Result` value
+   --> crates/qboot-core/src/hash.rs:250:9
+    |
+250 |         fs::write(&reqs, &t).expect("write");
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: if this value is an `Err`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#expect_used
+
+error: used `expect()` on a `Result` value
+   --> crates/qboot-core/src/hash.rs:251:20
+    |
+251 |         assert_eq!(approval_hash(dir.path(), &arts).expect("hash").0, h1);
+    |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: if this value is an `Err`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#expect_used
+
+error: used `expect()` on a `Result` value
+   --> crates/qboot-core/src/hash.rs:253:9
+    |
+253 |         fs::write(dir.path().join("docs/vision.md"), "changed").expect("write");
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: if this value is an `Err`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#expect_used
+
+error: used `expect()` on a `Result` value
+   --> crates/qboot-core/src/hash.rs:254:20
+    |
+254 |         assert_ne!(approval_hash(dir.path(), &arts).expect("hash").0, h1);
+    |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: if this value is an `Err`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#expect_used
+
+error: used `expect()` on a `Result` value
+  --> crates/qboot-core/src/ids.rs:75:20
+   |
+75 |         assert_eq!(Ids::parse("ids.toml", &text).expect("parse"), ids);
+   |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: if this value is an `Err`, it will panic
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#expect_used
+
+error: used `expect()` on a `Result` value
+   --> crates/qboot-core/src/intake.rs:746:22
+    |
+746 |         let intake = resolve(&minimal(), &d).expect("valid");
+    |                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: if this value is an `Err`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#expect_used
+
+error: used `expect()` on a `Result` value
+   --> crates/qboot-core/src/intake.rs:770:32
+    |
+770 |         let ids: Vec<String> = resolve(&answered, &d).expect("valid").defaulted;
+    |                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: if this value is an `Err`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#expect_used
+
+error: used `expect_err()` on a `Result` value
+   --> crates/qboot-core/src/intake.rs:794:20
+    |
+794 |         let errs = resolve(&bad, &IntakeDefaults::for_folder("x")).expect_err("invalid");
+    |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: if this value is an `Ok`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#expect_used
+
+error: used `expect()` on a `Result` value
+   --> crates/qboot-core/src/intake.rs:805:18
+    |
+805 |           let py = resolve(
+    |  __________________^
+806 | |             &IntakeAnswers {
+807 | |                 languages: vec!["python".into()],
+808 | |                 ..minimal()
+...   |
+812 | |         .expect("valid");
+    | |________________________^
+    |
+    = note: if this value is an `Err`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#expect_used
+
+error: used `expect()` on an `Option` value
+  --> crates/qboot-core/src/knowledge/input/evidence.rs:69:24
+   |
+69 |           let baseline = typed_input_evidence_version(&d[0], &d[1], &d[2], &d[3], None)
+   |  ________________________^
+70 | |             .expect("known valid digests");
+   | |__________________________________________^
+   |
+   = note: if this value is `None`, it will panic
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#expect_used
+
+error: used `expect()` on an `Option` value
+  --> crates/qboot-core/src/knowledge/input/evidence.rs:74:27
+   |
+74 |               let version = typed_input_evidence_version(
+   |  ___________________________^
+75 | |                 &changed[0],
+76 | |                 &changed[1],
+77 | |                 &changed[2],
+...  |
+81 | |             .expect("changed valid digest");
+   | |___________________________________________^
+   |
+   = note: if this value is `None`, it will panic
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#expect_used
+
+error: used `expect()` on an `Option` value
+   --> crates/qboot-core/src/knowledge/input/evidence.rs:131:13
+    |
+131 | /             typed_input_evidence_version(&digest, &digest, &digest, &digest, Some(&digest))
+132 | |                 .expect("all lowercase hex classes");
+    | |____________________________________________________^
+    |
+    = note: if this value is `None`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#expect_used
+
+error: used `unwrap()` on a `Result` value
+    --> crates/qboot-core/src/project.rs:1185:20
+     |
+1185 |         let root = tempfile::tempdir().unwrap();
+     |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+     |
+     = note: if this value is an `Err`, it will panic
+     = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#unwrap_used
+
+error: used `unwrap()` on a `Result` value
+    --> crates/qboot-core/src/project.rs:1187:9
+     |
+1187 |         std::fs::write(&config, "[intake]\nname='original'\n").unwrap();
+     |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+     |
+     = note: if this value is an `Err`, it will panic
+     = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#unwrap_used
+
+error: used `unwrap()` on a `Result` value
+    --> crates/qboot-core/src/project.rs:1188:22
+     |
+1188 |         let stable = Project::load_with(root.path(), || {}).unwrap();
+     |                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+     |
+     = note: if this value is an `Err`, it will panic
+     = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#unwrap_used
+
+error: used `unwrap()` on a `Result` value
+    --> crates/qboot-core/src/project.rs:1192:17
+     |
+1192 |                 std::fs::write(&config, "[intake]\nname='changed'\n").unwrap();
+     |                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+     |
+     = note: if this value is an `Err`, it will panic
+     = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#unwrap_used
+
+error: used `unwrap()` on a `Result` value
+    --> crates/qboot-core/src/project.rs:1197:9
+     |
+1197 |         std::fs::create_dir_all(requirements.parent().unwrap()).unwrap();
+     |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+     |
+     = note: if this value is an `Err`, it will panic
+     = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#unwrap_used
+
+error: used `unwrap()` on an `Option` value
+    --> crates/qboot-core/src/project.rs:1197:33
+     |
+1197 |         std::fs::create_dir_all(requirements.parent().unwrap()).unwrap();
+     |                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+     |
+     = note: if this value is `None`, it will panic
+     = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#unwrap_used
+
+error: used `unwrap()` on a `Result` value
+    --> crates/qboot-core/src/project.rs:1200:17
+     |
+1200 | /                 std::fs::write(&requirements, "# Created after parsing an absent store.\n")
+1201 | |                     .unwrap();
+     | |_____________________________^
+     |
+     = note: if this value is an `Err`, it will panic
+     = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#unwrap_used
+
+error: used `unwrap()` on a `Result` value
+    --> crates/qboot-core/src/project.rs:1207:17
+     |
+1207 |                 std::fs::remove_file(&requirements).unwrap();
+     |                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+     |
+     = note: if this value is an `Err`, it will panic
+     = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#unwrap_used
+
+error: used `expect()` on a `Result` value
+   --> crates/qboot-core/src/prompts.rs:427:13
+    |
+427 |             Prompt::parse("i.md", default_text("interviewer").unwrap_or_default()).expect("parse");
+    |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: if this value is an `Err`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#expect_used
+
+error: used `expect()` on a `Result` value
+   --> crates/qboot-core/src/prompts.rs:440:17
+    |
+440 |           let p = Prompt::parse("reviewer.md", default_text("reviewer").unwrap_or_default())
+    |  _________________^
+441 | |             .expect("parse");
+    | |____________________________^
+    |
+    = note: if this value is an `Err`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#expect_used
+
+error: used `expect_err()` on a `Result` value
+   --> crates/qboot-core/src/prompts.rs:462:17
+    |
+462 |         let e = Prompt::parse("x.md", bad).expect_err("source");
+    |                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: if this value is an `Ok`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#expect_used
+
+error: used `expect_err()` on a `Result` value
+   --> crates/qboot-core/src/prompts.rs:465:17
+    |
+465 |         let e = Prompt::parse("x.md", bad).expect_err("placeholder");
+    |                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: if this value is an `Ok`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#expect_used
+
+error: used `expect_err()` on a `Result` value
+   --> crates/qboot-core/src/prompts.rs:472:17
+    |
+472 |         let e = Prompt::parse("x.md", "+++\nrole = \"x\"\n+++\nno marker\n").expect_err("marker");
+    |                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: if this value is an `Ok`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#expect_used
+
+error: used `expect()` on a `Result` value
+   --> crates/qboot-core/src/prompts.rs:478:19
+    |
+478 |         let dir = tempfile::tempdir().expect("tempdir");
+    |                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: if this value is an `Err`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#expect_used
+
+error: used `expect()` on a `Result` value
+   --> crates/qboot-core/src/prompts.rs:482:9
+    |
+482 |         std::fs::create_dir_all(dir.path().join(PROMPTS_DIR)).expect("mkdir");
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: if this value is an `Err`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#expect_used
+
+error: used `expect()` on a `Result` value
+   --> crates/qboot-core/src/prompts.rs:483:9
+    |
+483 | /         std::fs::write(dir.path().join(PROMPTS_DIR).join("interviewer.md"), &custom)
+484 | |             .expect("write");
+    | |____________________________^
+    |
+    = note: if this value is an `Err`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#expect_used
+
+error: used `expect()` on a `Result` value
+   --> crates/qboot-core/src/prompts.rs:486:13
+    |
+486 | /             Prompt::load(dir.path(), "interviewer")
+487 | |                 .expect("load")
+    | |_______________________________^
+    |
+    = note: if this value is an `Err`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#expect_used
+
+error: used `expect()` on a `Result` value
+   --> crates/qboot-core/src/prompts.rs:493:13
+    |
+493 |             reset(dir.path(), Some("interviewer")).expect("reset"),
+    |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: if this value is an `Err`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#expect_used
+
+error: used `expect()` on a `Result` value
+   --> crates/qboot-core/src/snapshot.rs:357:20
+    |
+357 |         let json = serde_json::to_value(&view).expect("json");
+    |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: if this value is an `Err`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#expect_used
+
+error: used `expect()` on a `Result` value
+   --> crates/qboot-core/src/snapshot.rs:361:33
+    |
+361 |         let back: ProjectView = serde_json::from_value(json).expect("round trip");
+    |                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: if this value is an `Err`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#expect_used
+
+error: used `expect()` on a `Result` value
+   --> crates/qboot-core/src/state.rs:246:17
+    |
+246 |         let s = StateFile::parse(".qboot/state.toml", STATE).expect("parse");
+    |                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: if this value is an `Err`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#expect_used
+
+error: used `expect()` on a `Result` value
+   --> crates/qboot-core/src/state.rs:251:21
+    |
+251 |         let again = StateFile::parse("x", &s.write()).expect("reparse");
+    |                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: if this value is an `Err`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#expect_used
+
+error: used `expect_err()` on a `Result` value
+   --> crates/qboot-core/src/state.rs:257:17
+    |
+257 |         let e = StateFile::parse("s", "[layer.design]\nstate = \"approved\"\n").expect_err("layer");
+    |                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: if this value is an `Ok`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#expect_used
+
+error: used `expect_err()` on a `Result` value
+   --> crates/qboot-core/src/state.rs:259:17
+    |
+259 |         let e = StateFile::parse("s", "[layer.vision]\nstate = \"done\"\n").expect_err("state");
+    |                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: if this value is an `Ok`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#expect_used
+
+error: used `expect()` on a `Result` value
+   --> crates/qboot-core/src/state.rs:265:21
+    |
+265 |         let mut s = StateFile::parse("s", STATE).expect("parse");
+    |                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: if this value is an `Err`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#expect_used
+
+error: could not compile `qboot-core` (lib test) due to 190 previous errors

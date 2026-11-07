@@ -1,0 +1,24 @@
+{
+  "scope": "Additional repository configuration outside the original 751-file source manifest; original manifest and raw logs preserved",
+  "files": [
+    {
+      "path": "clippy.toml",
+      "sha256": "741d8b6cbd57d7b01ff8918083bbf313e281cce0dbdcb1ed669dc8cb84f44578",
+      "bytes": 58,
+      "unchanged_in": [
+        "08fa6ef",
+        "f09d925"
+      ]
+    },
+    {
+      "path": "rustfmt.toml",
+      "sha256": "f32d2f03b3f4b1e295c79ed49d543f1205c7dac7c3dc74f05a5a27af4fea0584",
+      "bytes": 17,
+      "unchanged_in": [
+        "08fa6ef",
+        "f09d925"
+      ]
+    }
+  ],
+  "ci": "The root integrated run used these actual unchanged checked-in files. The isolated copy initially omitted them; its first lint attempt is not a pass."
+}

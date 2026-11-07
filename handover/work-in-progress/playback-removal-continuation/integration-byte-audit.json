@@ -1,0 +1,15 @@
+{
+  "baseline": "f09d925",
+  "source_inputs": 753,
+  "changed_files": [
+    "crates/qboot-core/src/conduct.rs",
+    "crates/qboot-core/src/conduct/question_publication.rs",
+    "crates/qboot-core/src/execution/publication/round.rs",
+    "crates/qboot-core/src/knowledge/store/generations.rs"
+  ],
+  "archive_sha256": "285775bbea9e81e9478b63fc166f04e2c42452bf13830f48588cb2c219f5f18d",
+  "all_archived_and_integrated_bytes_match_tested_source": true,
+  "backend_core_units": 427,
+  "strict_clippy_seconds": 33.5,
+  "full_ci_native_for_integrated_source": "pending"
+}

@@ -1,0 +1,14 @@
+{
+  "removed": [
+    {
+      "path": "/private/tmp/qboot-playback-producer-20261107",
+      "bytes": 29957227
+    },
+    {
+      "path": "/private/tmp/qboot-playback-producer-target-20261107",
+      "bytes": 11917988640
+    }
+  ],
+  "source_archive_and_patch_verified": true,
+  "active_worktree_target_and_immutable_evidence_preserved": true
+}

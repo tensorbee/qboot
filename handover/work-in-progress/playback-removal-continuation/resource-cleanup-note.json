@@ -1,0 +1,10 @@
+{
+  "temporary_tree_measurement": "Sum of logical file bytes before removal; physical volume delta was not measured",
+  "docker_containers_preserved": 4,
+  "docker_images_inspected": 5,
+  "docker_volumes_inspected": 28,
+  "qboot_named_images_or_volumes": 0,
+  "docker_deletions": 0,
+  "git_worktrees": "Only the active f09d925 worktree; preserved",
+  "stopped_pilot": "preserved"
+}

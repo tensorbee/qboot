@@ -1,0 +1,20 @@
+   Compiling qboot-core v0.1.0 (/private/tmp/qboot-playback-producer-20261107/crates/qboot-core)
+   Compiling qboot-testkit v0.1.0 (/private/tmp/qboot-playback-producer-20261107/crates/qboot-testkit)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 3.98s
+     Running unittests src/lib.rs (/private/tmp/qboot-playback-producer-target-20261107/debug/deps/qboot_core-42371714ff1a0ef5)
+
+running 1 test
+
+thread 'conduct::question_publication::tests::a_foreign_glob_member_blocks_recovery_after_a_diagram_removal' (3593258) panicked at crates/qboot-core/src/conduct/question_publication.rs:2428:9:
+a file never in the reviewed source set must block every remaining write
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+test conduct::question_publication::tests::a_foreign_glob_member_blocks_recovery_after_a_diagram_removal ... FAILED
+
+failures:
+
+failures:
+    conduct::question_publication::tests::a_foreign_glob_member_blocks_recovery_after_a_diagram_removal
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 425 filtered out; finished in 1.68s
+
+error: test failed, to rerun pass `-p qboot-core --lib`

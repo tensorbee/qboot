@@ -1,0 +1,1645 @@
+--- a/crates/qboot-core/src/conduct.rs
++++ b/crates/qboot-core/src/conduct.rs
+@@ -1680,12 +1680,19 @@
+         #[cfg(unix)]
+         if project.catalogue.is_some()
+             && (kind == Kind::QuestionBatch
+-                || (matches!(kind, Kind::AnswerAnalysis | Kind::QuestionFraming)
+-                    && crate::knowledge::store::generations::enabled(project)?))
++                || (matches!(
++                    kind,
++                    Kind::AnswerAnalysis | Kind::QuestionFraming | Kind::DiagramSet
++                ) && crate::knowledge::store::generations::enabled(project)?))
+         {
+             context::merge_inputs(
+                 &mut metadata_inputs,
+-                crate::execution::publication::round::inputs(project, &run_id)?,
++                crate::execution::publication::round::inputs(
++                    project,
++                    &run_id,
++                    kind.schema(),
++                    scope,
++                )?,
+             )?;
+         }
+         if let Some(catalogue) = &project.catalogue {
+@@ -2235,6 +2242,15 @@
+                 Outcome::Analysed { summary }
+             }
+             Kind::DiagramSet => {
++                #[cfg(unix)]
++                if project.catalogue.is_some()
++                    && crate::knowledge::store::generations::enabled(&project)?
++                {
++                    let outcome = self.publish_reviewed_diagrams(value, ledger, reason)?;
++                    drop(publication);
++                    self.reload();
++                    return Ok(outcome);
++                }
+                 let set: crate::playback::DiagramSet = serde_json::from_value(value)
+                     .map_err(|e| refused(format!("accepted diagrams: {e}")))?;
+                 let layer = layer_of(&scope)?;
+--- a/crates/qboot-core/src/conduct/question_publication.rs
++++ b/crates/qboot-core/src/conduct/question_publication.rs
+@@ -107,6 +107,61 @@
+         Ok(Outcome::Analysed { summary })
+     }
+ 
++    pub(super) fn publish_reviewed_diagrams(
++        &self,
++        value: Value,
++        ledger: Ledger,
++        reason: Option<String>,
++    ) -> Result<Outcome, CoreError> {
++        self.writable()?;
++        let project = Project::load(self.root())?;
++        if let Some(outcome) = crate::knowledge::store::generations::committed_question_outcome(
++            &project, &ledger, &value,
++        )? {
++            return Ok(outcome);
++        }
++        crate::execution::require_current(&ledger, self.root())?;
++        let set: crate::playback::DiagramSet =
++            serde_json::from_value(value.clone()).map_err(|e| refused(e.to_string()))?;
++        let scope = ledger.scope.clone();
++        let call = ledger
++            .attempts
++            .last()
++            .map(|a| a.call_id.as_str())
++            .unwrap_or_default();
++        let created = now_rfc3339();
++        let (mut changes, questions) =
++            crate::playback::apply(&project, layer_of(&scope)?, &set, call, &created);
++        if !changes
++            .files
++            .iter()
++            .any(|(p, _)| p == crate::project::QUESTIONS)
++        {
++            let original = crate::fsio::read_project_text(self.root(), crate::project::QUESTIONS)?
++                .ok_or_else(|| {
++                    refused("diagram publication requires its canonical question snapshot")
++                })?;
++            changes
++                .files
++                .push((crate::project::QUESTIONS.into(), original));
++        }
++        let intent = Intent::prepare(&project, value, ledger, changes, 0, created, reason, None)?;
++        let result = intent.apply(self.root(), |point| {
++            if let Some((path, content)) = intent.write_at_checkpoint(point) {
++                self.inner
++                    .tags
++                    .record(&self.root().join(path), content.as_bytes());
++            }
++            self.publication_checkpoint(&scope, point)
++        });
++        self.question_publication_changed(&intent);
++        result?;
++        Ok(Outcome::Drawn {
++            diagrams: set.diagrams.iter().map(|d| d.name.clone()).collect(),
++            questions,
++        })
++    }
++
+     pub(super) fn question_publication_changed(&self, intent: &Intent) {
+         if let Ok(project) = Project::load(self.root()) {
+             *self
+@@ -116,6 +171,15 @@
+                 .unwrap_or_else(|e| e.into_inner()) = project;
+         }
+         self.bump();
++        for path in intent.removed_paths() {
++            if crate::fsio::confined::ordinary_exists(self.root(), path).is_ok_and(|exists| !exists)
++            {
++                self.emit(Event::FileChanged {
++                    path: path.into(),
++                    origin: crate::engine::ChangeOrigin::Qboot,
++                });
++            }
++        }
+         for (path, content) in intent.outputs() {
+             if crate::fsio::read_project(self.root(), path, 16 * 1024 * 1024)
+                 .is_ok_and(|b| b.as_deref() == Some(content.as_bytes()))
+@@ -831,7 +895,13 @@
+         let before_state = fs::read(root.join(crate::project::STATE)).unwrap();
+         let project = Project::load(&root).unwrap();
+         assert!(
+-            crate::execution::publication::round::inputs(&project, "next-generation").is_err(),
++            crate::execution::publication::round::inputs(
++                &project,
++                "next-generation",
++                "question_batch",
++                "vision"
++            )
++            .is_err(),
+             "reset private files must not create a new empty generation baseline before the next model call"
+         );
+         assert_eq!(
+@@ -860,8 +930,13 @@
+             fs::write(&state_path, state.write()).unwrap();
+             let current = Project::load(&root).unwrap();
+             assert!(
+-                crate::execution::publication::round::inputs(&current, "another-generation")
+-                    .is_err(),
++                crate::execution::publication::round::inputs(
++                    &current,
++                    "another-generation",
++                    "question_batch",
++                    "vision"
++                )
++                .is_err(),
+                 "missing {key} must fail before author admission"
+             );
+             let store = crate::knowledge::store::Store::open_read(&root).unwrap();
+@@ -1663,4 +1738,756 @@
+         assert_eq!(fs::read_to_string(path).unwrap(), changed);
+         assert_eq!(server.requests().len(), 6);
+     }
++
++    fn playback_value() -> serde_json::Value {
++        json!({"diagrams":[{"name":"context","kind":"graph","title":"Invitation context","graph":{"direction":"LR","nodes":[{"id":"coordinator","label":"Coordinator","kind":"actor","tags":["R-VIS-001"]},{"id":"application","label":"Pilot application","kind":"system","tags":["R-VIS-001","?tmp:1"]}],"edges":[{"id":"invites","from":"coordinator","to":"application","label":"sends invitations","tags":["R-VIS-001"]}]}}],"new_questions":[{"key":"tmp:1","category":"actors","question":"Who can cancel an invitation?","why":"Cancellation requires a clear owner.","recommendation_reason":"The coordinator already manages invitations.","proposed_default":"Coordinator","options":["Coordinator","Pilot user"]}],"not_drawn":[]})
++    }
++
++    async fn ready_playback(
++        value: serde_json::Value,
++        more: Vec<ScriptedCall>,
++    ) -> (tempfile::TempDir, Engine, MockServer) {
++        let mut analysis = analysis_value();
++        analysis["contradictions"] = json!([]);
++        let mut calls = vec![
++            ScriptedCall::new("interviewer", &batch().to_string()),
++            ScriptedCall::new("answer-analyst", &analysis.to_string()),
++            ScriptedCall::new("playback", &value.to_string()),
++        ];
++        calls.extend(more);
++        let (temp, engine, server) = setup(calls, "generation-fixture").await;
++        let root = temp.path().join("project");
++        let config =
++            fs::read_to_string(root.join("qboot.toml")).unwrap() + "\nanalysis=[]\ndiagrams=[]\n";
++        engine.write("qboot.toml", config.as_bytes()).unwrap();
++        engine.run(Command::Reload).await.unwrap();
++        engine
++            .run(Command::RunRound {
++                scope: "vision".into(),
++            })
++            .await
++            .unwrap();
++        engine
++            .run(Command::SetAnswer {
++                scope: "vision".into(),
++                qid: "Q-VIS-001".into(),
++                answer: "1".into(),
++            })
++            .await
++            .unwrap();
++        engine
++            .run(Command::IngestAnswers {
++                scope: "vision".into(),
++            })
++            .await
++            .unwrap();
++        engine
++            .run(Command::CloseInterview {
++                layer: Layer::Vision,
++                reason: Some("Architecture will settle the remaining category details.".into()),
++            })
++            .await
++            .unwrap();
++        (temp, engine, server)
++    }
++
++    #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
++    async fn a_playback_question_records_its_actual_reviewed_generation() {
++        let (temp, engine, server) = ready_playback(playback_value(), vec![]).await;
++        let root = temp.path().join("project");
++        let outcome = engine
++            .run(Command::Playback {
++                layer: Layer::Vision,
++            })
++            .await
++            .unwrap();
++        assert!(matches!(outcome, crate::engine::Outcome::Drawn { .. }));
++        assert_eq!(server.requests().len(), 3);
++        assert!(server.failures().is_empty(), "{:?}", server.failures());
++        let project = Project::load(&root).unwrap();
++        let q = project
++            .questions
++            .items
++            .iter()
++            .find(|q| q.origin == "playback")
++            .unwrap();
++        assert!(
++            q.extra.contains_key("generation_operation"),
++            "a genuine playback question must bind its actual reviewed diagram operation"
++        );
++        assert!(
++            crate::knowledge::store::Store::open_read(&root)
++                .unwrap()
++                .generated_question_pair(&q.id, "vision")
++                .is_ok()
++        );
++    }
++
++    #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
++    async fn playback_generation_recovers_every_output_without_redrawing() {
++        for point in 0..=13 {
++            let (temp, engine, server) = ready_playback(playback_value(), vec![]).await;
++            let root = temp.path().join("project");
++            let store = crate::knowledge::store::Store::open_read(&root).unwrap();
++            let old = store
++                .generated_question_pair("Q-VIS-001", "vision")
++                .unwrap();
++            *engine.inner.publication_fault.lock().unwrap() = Some(("vision".into(), point));
++            assert!(
++                engine
++                    .run(Command::Playback {
++                        layer: Layer::Vision
++                    })
++                    .await
++                    .is_err()
++            );
++            let pending = fs::read(root.join(".qboot/execution/publication.json")).unwrap();
++            let frozen: serde_json::Value = serde_json::from_slice(&pending).unwrap();
++            let outputs = frozen["body"]["writes"].as_array().unwrap();
++            assert_eq!(outputs.len(), 12);
++            let readonly = Engine::open(&root, true).unwrap();
++            assert_eq!(
++                fs::read(root.join(".qboot/execution/publication.json")).unwrap(),
++                pending
++            );
++            drop(readonly);
++            drop(engine);
++            let recovered = Engine::open(&root, false).unwrap();
++            for output in outputs {
++                assert_eq!(
++                    fs::read(root.join(output["path"].as_str().unwrap())).unwrap(),
++                    output["content"].as_str().unwrap().as_bytes()
++                );
++            }
++            assert!(!crate::execution::publication::pending(&root));
++            assert_eq!(
++                store
++                    .generated_question_pair("Q-VIS-001", "vision")
++                    .unwrap(),
++                old
++            );
++            assert!(store.generated_question_pair("Q-VIS-002", "vision").is_ok());
++            assert_eq!(server.requests().len(), 3);
++            assert!(server.failures().is_empty(), "{:?}", server.failures());
++            drop(recovered);
++        }
++    }
++
++    #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
++    async fn playback_with_no_questions_commits_no_placeholder_pairs() {
++        let mut value = playback_value();
++        value["new_questions"] = json!([]);
++        value["diagrams"][0]["graph"]["nodes"][1]["tags"] = json!(["R-VIS-001"]);
++        let (temp, engine, server) = ready_playback(value, vec![]).await;
++        let outcome = engine
++            .run(Command::Playback {
++                layer: Layer::Vision,
++            })
++            .await
++            .unwrap();
++        assert!(
++            matches!(outcome,crate::engine::Outcome::Drawn{questions,..} if questions.is_empty())
++        );
++        let root = temp.path().join("project");
++        assert_eq!(Project::load(&root).unwrap().questions.items.len(), 1);
++        assert!(
++            crate::knowledge::store::Store::open_read(&root)
++                .unwrap()
++                .generated_question_pair("Q-VIS-001", "vision")
++                .is_ok()
++        );
++        assert_eq!(server.requests().len(), 3);
++    }
++
++    #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
++    async fn playback_retry_preserves_later_answers_and_its_original_outcome() {
++        let value = playback_value();
++        let (temp, engine, server) = ready_playback(value.clone(), vec![]).await;
++        engine
++            .run(Command::Playback {
++                layer: Layer::Vision,
++            })
++            .await
++            .unwrap();
++        let root = temp.path().join("project");
++        let project = Project::load(&root).unwrap();
++        let run = &project.state.review["docs/diagrams/vision"].run_id;
++        let ledger: crate::review::Ledger = toml::from_str(
++            &fs::read_to_string(root.join(crate::review::ledger_path(run))).unwrap(),
++        )
++        .unwrap();
++        engine
++            .run(Command::SetAnswer {
++                scope: "vision".into(),
++                qid: "Q-VIS-002".into(),
++                answer: "2".into(),
++            })
++            .await
++            .unwrap();
++        let paths = [
++            QUESTIONS.to_string(),
++            crate::project::IDS.to_string(),
++            crate::project::STATE.to_string(),
++            crate::interview::adhoc_path("vision"),
++            "docs/diagrams/vision/context.json".into(),
++        ];
++        let before: Vec<_> = paths
++            .iter()
++            .map(|p| fs::read(root.join(p)).unwrap())
++            .collect();
++        let outcome = engine
++            .accepted(
++                crate::conduct::Kind::DiagramSet,
++                "vision",
++                value,
++                ledger,
++                None,
++            )
++            .unwrap();
++        assert!(
++            matches!(outcome,crate::engine::Outcome::Drawn{diagrams,questions} if diagrams==vec!["context"] && questions==vec!["Q-VIS-002"])
++        );
++        for (path, original) in paths.iter().zip(before) {
++            assert_eq!(fs::read(root.join(path)).unwrap(), original);
++        }
++        assert_eq!(server.requests().len(), 3);
++    }
++
++    fn redraw_value() -> serde_json::Value {
++        let mut value = playback_value();
++        value["new_questions"] = json!([]);
++        value["diagrams"][0]["graph"]["nodes"][1]["tags"] = json!(["R-VIS-001"]);
++        value["diagrams"][0]["graph"]["nodes"][1]["label"] = json!("Pilot invitation application");
++        value
++    }
++
++    #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
++    async fn a_retained_diagram_redraw_recovers_its_history_and_notes() {
++        for point in 0..=12 {
++            let next = redraw_value();
++            let (temp, engine, server) = ready_playback(
++                playback_value(),
++                vec![ScriptedCall::new("playback", &next.to_string())],
++            )
++            .await;
++            engine
++                .run(Command::Playback {
++                    layer: Layer::Vision,
++                })
++                .await
++                .unwrap();
++            engine
++                .run(Command::MarkDiagram {
++                    layer: Layer::Vision,
++                    diagram: "context".into(),
++                    element: "node:application".into(),
++                    note: "Use the invitation application name.".into(),
++                })
++                .await
++                .unwrap();
++            let root = temp.path().join("project");
++            let original = fs::read(root.join("docs/diagrams/vision/context.json")).unwrap();
++            let store = crate::knowledge::store::Store::open_read(&root).unwrap();
++            let pair = store
++                .generated_question_pair("Q-VIS-002", "vision")
++                .unwrap();
++            *engine.inner.publication_fault.lock().unwrap() = Some(("vision".into(), point));
++            assert!(
++                engine
++                    .run(Command::Redraw {
++                        layer: Layer::Vision
++                    })
++                    .await
++                    .is_err()
++            );
++            let pending = fs::read(root.join(".qboot/execution/publication.json")).unwrap();
++            let frozen: serde_json::Value = serde_json::from_slice(&pending).unwrap();
++            let outputs = frozen["body"]["writes"].as_array().unwrap();
++            assert_eq!(outputs.len(), 11);
++            drop(engine);
++            let recovered = Engine::open(&root, false).unwrap();
++            for output in outputs {
++                assert_eq!(
++                    fs::read(root.join(output["path"].as_str().unwrap())).unwrap(),
++                    output["content"].as_str().unwrap().as_bytes()
++                );
++            }
++            assert_eq!(
++                fs::read(root.join(".qboot/diagrams/vision/context.v1.json")).unwrap(),
++                original
++            );
++            let notes: crate::formats::stores::Notes = toml::from_str(
++                &fs::read_to_string(root.join("docs/diagrams/vision/context.notes.toml")).unwrap(),
++            )
++            .unwrap();
++            assert_eq!(notes.items[0].resolved_in_version, 2);
++            assert_eq!(
++                store
++                    .generated_question_pair("Q-VIS-002", "vision")
++                    .unwrap(),
++                pair
++            );
++            assert_eq!(server.requests().len(), 4);
++            assert!(server.failures().is_empty(), "{:?}", server.failures());
++            drop(recovered);
++        }
++    }
++
++    #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
++    async fn dropped_diagrams_commit_with_their_exact_retained_predecessors() {
++        let next = redraw_value();
++        let mut first = playback_value();
++        let mut optional = first["diagrams"][0].clone();
++        optional["name"] = json!("invitation");
++        first["diagrams"].as_array_mut().unwrap().push(optional);
++        let (temp, engine, server) = ready_playback(
++            first,
++            vec![ScriptedCall::new("playback", &next.to_string())],
++        )
++        .await;
++        engine
++            .run(Command::Playback {
++                layer: Layer::Vision,
++            })
++            .await
++            .unwrap();
++        let root = temp.path().join("project");
++        let originals: Vec<_> = ["context", "invitation"]
++            .iter()
++            .map(|name| fs::read(root.join(format!("docs/diagrams/vision/{name}.json"))).unwrap())
++            .collect();
++        let outcome = engine
++            .run(Command::Redraw {
++                layer: Layer::Vision,
++            })
++            .await
++            .unwrap();
++        assert!(
++            matches!(outcome,crate::engine::Outcome::Drawn{diagrams,..} if diagrams==vec!["context"])
++        );
++        for (name, original) in ["context", "invitation"].iter().zip(originals) {
++            assert_eq!(
++                fs::read(root.join(format!(".qboot/diagrams/vision/{name}.v1.json"))).unwrap(),
++                original
++            );
++        }
++        assert!(!root.join("docs/diagrams/vision/invitation.json").exists());
++        assert!(!root.join("docs/diagrams/vision/invitation.txt").exists());
++        assert!(!crate::execution::publication::pending(&root));
++        let project = Project::load(&root).unwrap();
++        assert!(
++            project
++                .state
++                .project
++                .artifact_removals
++                .contains("docs/diagrams/vision/invitation.json")
++        );
++        assert!(
++            !project
++                .state
++                .project
++                .artifact_writes
++                .contains_key("docs/diagrams/vision/invitation.json")
++        );
++        let run = &project.state.review["docs/diagrams/vision"].run_id;
++        let ledger: crate::review::Ledger = toml::from_str(
++            &fs::read_to_string(root.join(crate::review::ledger_path(run))).unwrap(),
++        )
++        .unwrap();
++        assert_eq!(
++            ledger.removed_outputs,
++            vec![
++                "docs/diagrams/vision/invitation.json",
++                "docs/diagrams/vision/invitation.txt"
++            ]
++        );
++        assert_eq!(server.requests().len(), 4);
++        assert!(server.failures().is_empty(), "{:?}", server.failures());
++    }
++
++    #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
++    async fn existing_foreign_diagram_history_refuses_before_the_redraw_model_call() {
++        let next = redraw_value();
++        let (temp, engine, server) = ready_playback(
++            playback_value(),
++            vec![ScriptedCall::new("playback", &next.to_string())],
++        )
++        .await;
++        engine
++            .run(Command::Playback {
++                layer: Layer::Vision,
++            })
++            .await
++            .unwrap();
++        let root = temp.path().join("project");
++        let path = root.join(".qboot/diagrams/vision/context.v1.json");
++        fs::create_dir_all(path.parent().unwrap()).unwrap();
++        let foreign = b"outside retained history\n";
++        fs::write(&path, foreign).unwrap();
++        let original = fs::read(root.join("docs/diagrams/vision/context.json")).unwrap();
++        let error = engine
++            .run(Command::Redraw {
++                layer: Layer::Vision,
++            })
++            .await
++            .unwrap_err();
++        assert!(
++            error
++                .to_string()
++                .contains("history destination already exists"),
++            "{error}"
++        );
++        assert_eq!(server.requests().len(), 3);
++        assert_eq!(server.remaining(), 1);
++        assert_eq!(fs::read(path).unwrap(), foreign);
++        assert_eq!(
++            fs::read(root.join("docs/diagrams/vision/context.json")).unwrap(),
++            original
++        );
++        assert!(!crate::execution::publication::pending(&root));
++    }
++
++    async fn ready_dropped_playback() -> (tempfile::TempDir, Engine, MockServer) {
++        let next = redraw_value();
++        let mut first = playback_value();
++        let mut optional = first["diagrams"][0].clone();
++        optional["name"] = json!("invitation");
++        first["diagrams"].as_array_mut().unwrap().push(optional);
++        let (temp, engine, server) = ready_playback(
++            first,
++            vec![ScriptedCall::new("playback", &next.to_string())],
++        )
++        .await;
++        engine
++            .run(Command::Playback {
++                layer: Layer::Vision,
++            })
++            .await
++            .unwrap();
++        (temp, engine, server)
++    }
++
++    #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
++    async fn diagram_removals_recover_every_write_delete_and_checkpoint_boundary() {
++        for point in 0..=14 {
++            let (temp, engine, server) = ready_dropped_playback().await;
++            let root = temp.path().join("project");
++            let store = crate::knowledge::store::Store::open_read(&root).unwrap();
++            let pair = store
++                .generated_question_pair("Q-VIS-002", "vision")
++                .unwrap();
++            *engine.inner.publication_fault.lock().unwrap() = Some(("vision".into(), point));
++            assert!(
++                engine
++                    .run(Command::Redraw {
++                        layer: Layer::Vision
++                    })
++                    .await
++                    .is_err(),
++                "point {point}"
++            );
++            let pending = fs::read(root.join(".qboot/execution/publication.json")).unwrap();
++            let frozen: serde_json::Value = serde_json::from_slice(&pending).unwrap();
++            let outputs = frozen["body"]["writes"].as_array().unwrap();
++            let removals = frozen["body"]["removals"].as_array().unwrap();
++            assert_eq!(outputs.len(), 11);
++            assert_eq!(removals.len(), 2);
++            let readonly = Engine::open(&root, true).unwrap();
++            assert_eq!(
++                fs::read(root.join(".qboot/execution/publication.json")).unwrap(),
++                pending
++            );
++            drop(readonly);
++            drop(engine);
++            let recovered = Engine::open(&root, false).unwrap();
++            for output in outputs {
++                assert_eq!(
++                    fs::read(root.join(output["path"].as_str().unwrap())).unwrap(),
++                    output["content"].as_str().unwrap().as_bytes(),
++                    "point {point}"
++                );
++            }
++            for removal in removals {
++                assert!(!root.join(removal["path"].as_str().unwrap()).exists());
++                let object = root.join(format!(
++                    ".qboot/knowledge/objects/{}",
++                    removal["before"]["sha256"].as_str().unwrap()
++                ));
++                assert_eq!(
++                    fs::read(object).unwrap(),
++                    removal["content"].as_str().unwrap().as_bytes()
++                );
++            }
++            assert_eq!(
++                store
++                    .generated_question_pair("Q-VIS-002", "vision")
++                    .unwrap(),
++                pair
++            );
++            assert!(!crate::execution::publication::pending(&root));
++            assert_eq!(server.requests().len(), 4);
++            assert!(server.failures().is_empty(), "{:?}", server.failures());
++            drop(recovered);
++        }
++    }
++
++    #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
++    async fn a_foreign_diagram_edit_blocks_all_further_removal_publication() {
++        let (temp, engine, server) = ready_dropped_playback().await;
++        let root = temp.path().join("project");
++        *engine.inner.publication_fault.lock().unwrap() = Some(("vision".into(), 0));
++        assert!(
++            engine
++                .run(Command::Redraw {
++                    layer: Layer::Vision
++                })
++                .await
++                .is_err()
++        );
++        let path = root.join(".qboot/execution/publication.json");
++        let pending = fs::read(&path).unwrap();
++        let frozen: serde_json::Value = serde_json::from_slice(&pending).unwrap();
++        let outputs = frozen["body"]["writes"].as_array().unwrap();
++        let before: Vec<_> = outputs
++            .iter()
++            .map(|w| fs::read(root.join(w["path"].as_str().unwrap())).ok())
++            .collect();
++        let foreign = root.join("docs/diagrams/vision/invitation.json");
++        let changed = fs::read_to_string(&foreign).unwrap() + "\n";
++        fs::write(&foreign, &changed).unwrap();
++        let intent = crate::execution::publication::round::Intent::load(&root)
++            .unwrap()
++            .unwrap();
++        assert!(intent.apply(&root, |_| Ok(())).is_err());
++        for (output, original) in outputs.iter().zip(before) {
++            assert_eq!(
++                fs::read(root.join(output["path"].as_str().unwrap())).ok(),
++                original
++            );
++        }
++        assert_eq!(fs::read_to_string(foreign).unwrap(), changed);
++        assert!(root.join("docs/diagrams/vision/invitation.txt").exists());
++        assert_eq!(fs::read(path).unwrap(), pending);
++        assert_eq!(server.requests().len(), 4);
++    }
++
++    #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
++    async fn a_missing_retained_removal_original_blocks_all_further_writes() {
++        let (temp, engine, server) = ready_dropped_playback().await;
++        let root = temp.path().join("project");
++        *engine.inner.publication_fault.lock().unwrap() = Some(("vision".into(), 0));
++        assert!(
++            engine
++                .run(Command::Redraw {
++                    layer: Layer::Vision
++                })
++                .await
++                .is_err()
++        );
++        let path = root.join(".qboot/execution/publication.json");
++        let pending = fs::read(&path).unwrap();
++        let frozen: serde_json::Value = serde_json::from_slice(&pending).unwrap();
++        let outputs = frozen["body"]["writes"].as_array().unwrap();
++        let before: Vec<_> = outputs
++            .iter()
++            .map(|w| fs::read(root.join(w["path"].as_str().unwrap())).ok())
++            .collect();
++        let removed = &frozen["body"]["removals"][1];
++        fs::remove_file(root.join(format!(
++            ".qboot/knowledge/objects/{}",
++            removed["before"]["sha256"].as_str().unwrap()
++        )))
++        .unwrap();
++        let intent = crate::execution::publication::round::Intent::load(&root)
++            .unwrap()
++            .unwrap();
++        assert!(intent.apply(&root, |_| Ok(())).is_err());
++        for (output, original) in outputs.iter().zip(before) {
++            assert_eq!(
++                fs::read(root.join(output["path"].as_str().unwrap())).ok(),
++                original
++            );
++        }
++        assert!(root.join("docs/diagrams/vision/invitation.json").exists());
++        assert!(root.join("docs/diagrams/vision/invitation.txt").exists());
++        assert_eq!(fs::read(path).unwrap(), pending);
++        assert_eq!(server.requests().len(), 4);
++    }
++
++    #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
++    async fn a_missing_intent_cannot_adopt_a_previously_absent_removal_target() {
++        let (temp, engine, server) = ready_dropped_playback().await;
++        let root = temp.path().join("project");
++        *engine.inner.publication_fault.lock().unwrap() = Some(("vision".into(), 0));
++        assert!(
++            engine
++                .run(Command::Redraw {
++                    layer: Layer::Vision
++                })
++                .await
++                .is_err()
++        );
++        let path = root.join(".qboot/execution/publication.json");
++        let pending = fs::read(&path).unwrap();
++        let frozen: serde_json::Value = serde_json::from_slice(&pending).unwrap();
++        let outputs = frozen["body"]["writes"].as_array().unwrap();
++        let before: Vec<_> = outputs
++            .iter()
++            .map(|w| fs::read(root.join(w["path"].as_str().unwrap())).ok())
++            .collect();
++        let intent = crate::execution::publication::round::Intent::load(&root)
++            .unwrap()
++            .unwrap();
++        fs::remove_file(&path).unwrap();
++        fs::remove_file(root.join("docs/diagrams/vision/invitation.json")).unwrap();
++        assert!(intent.apply(&root, |_| Ok(())).is_err());
++        assert!(!path.exists());
++        for (output, original) in outputs.iter().zip(before) {
++            assert_eq!(
++                fs::read(root.join(output["path"].as_str().unwrap())).ok(),
++                original
++            );
++        }
++        assert!(root.join("docs/diagrams/vision/invitation.txt").exists());
++        assert_eq!(server.requests().len(), 4);
++    }
++
++    async fn dropped_glob_intent() -> (tempfile::TempDir, Engine, MockServer, serde_json::Value) {
++        let (temp, engine, server) = ready_dropped_playback().await;
++        let root = temp.path().join("project");
++        let template = crate::prompts::default_text("playback").unwrap();
++        let end = template[3..].find("+++").unwrap() + 3;
++        let source = format!(
++            "{}\n[[slot]]\nname = \"Reviewed diagram source set\"\nsource = \"glob:docs/diagrams/vision/*.json\"\npriority = 1\n{}",
++            &template[..end],
++            &template[end..]
++        );
++        engine
++            .write(".qboot/prompts/playback.md", source.as_bytes())
++            .unwrap();
++        engine.run(Command::Reload).await.unwrap();
++        *engine.inner.publication_fault.lock().unwrap() = Some(("vision".into(), 10));
++        assert!(
++            engine
++                .run(Command::Redraw {
++                    layer: Layer::Vision
++                })
++                .await
++                .is_err()
++        );
++        let pending: serde_json::Value = serde_json::from_slice(
++            &fs::read(root.join(".qboot/execution/publication.json")).unwrap(),
++        )
++        .unwrap();
++        assert!(pending["body"]["metadata"]["@glob:docs/diagrams/vision/*.json"].is_string());
++        assert!(
++            pending["body"]["population"]
++                .as_array()
++                .unwrap()
++                .iter()
++                .any(|p| p == "docs/diagrams/vision/invitation.json")
++        );
++        assert!(!root.join("docs/diagrams/vision/invitation.json").exists());
++        assert!(root.join("docs/diagrams/vision/invitation.txt").exists());
++        (temp, engine, server, pending)
++    }
++
++    #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
++    async fn a_reviewed_glob_recovers_after_its_own_canonical_removal() {
++        let (temp, engine, server, pending) = dropped_glob_intent().await;
++        let root = temp.path().join("project");
++        drop(engine);
++        let recovered = Engine::open(&root, false).unwrap();
++        for output in pending["body"]["writes"].as_array().unwrap() {
++            assert_eq!(
++                fs::read(root.join(output["path"].as_str().unwrap())).unwrap(),
++                output["content"].as_str().unwrap().as_bytes()
++            );
++        }
++        assert!(!crate::execution::publication::pending(&root));
++        assert!(!root.join("docs/diagrams/vision/invitation.txt").exists());
++        assert_eq!(server.requests().len(), 4);
++        drop(recovered);
++    }
++
++    #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
++    async fn a_foreign_glob_member_blocks_recovery_after_a_diagram_removal() {
++        let (temp, _engine, server, pending) = dropped_glob_intent().await;
++        let root = temp.path().join("project");
++        let outputs = pending["body"]["writes"].as_array().unwrap();
++        let before: Vec<_> = outputs
++            .iter()
++            .map(|w| fs::read(root.join(w["path"].as_str().unwrap())).ok())
++            .collect();
++        let foreign = root.join("docs/diagrams/vision/foreign.json");
++        let data = b"{\"unreviewed\":true}\n";
++        fs::write(&foreign, data).unwrap();
++        let intent = crate::execution::publication::round::Intent::load(&root)
++            .unwrap()
++            .unwrap();
++        assert!(
++            intent.apply(&root, |_| Ok(())).is_err(),
++            "a file never in the reviewed source set must block every remaining write"
++        );
++        for (output, original) in outputs.iter().zip(before) {
++            assert_eq!(
++                fs::read(root.join(output["path"].as_str().unwrap())).ok(),
++                original
++            );
++        }
++        assert_eq!(fs::read(foreign).unwrap(), data);
++        assert!(root.join("docs/diagrams/vision/invitation.txt").exists());
++        assert!(crate::execution::publication::pending(&root));
++        assert_eq!(server.requests().len(), 4);
++    }
++
++    #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
++    async fn a_linked_removed_diagram_never_deletes_its_outside_target() {
++        let (temp, engine, server) = ready_dropped_playback().await;
++        let root = temp.path().join("project");
++        *engine.inner.publication_fault.lock().unwrap() = Some(("vision".into(), 0));
++        assert!(
++            engine
++                .run(Command::Redraw {
++                    layer: Layer::Vision
++                })
++                .await
++                .is_err()
++        );
++        let path = root.join(".qboot/execution/publication.json");
++        let pending = fs::read(&path).unwrap();
++        let frozen: serde_json::Value = serde_json::from_slice(&pending).unwrap();
++        let outputs = frozen["body"]["writes"].as_array().unwrap();
++        let before: Vec<_> = outputs
++            .iter()
++            .map(|w| fs::read(root.join(w["path"].as_str().unwrap())).ok())
++            .collect();
++        let target = root.join("docs/diagrams/vision/invitation.json");
++        let original = fs::read(&target).unwrap();
++        let outside = temp.path().join("outside.json");
++        fs::write(&outside, &original).unwrap();
++        fs::set_permissions(&outside, fs::metadata(&target).unwrap().permissions()).unwrap();
++        fs::remove_file(&target).unwrap();
++        std::os::unix::fs::symlink(&outside, &target).unwrap();
++        let intent = crate::execution::publication::round::Intent::load(&root)
++            .unwrap()
++            .unwrap();
++        assert!(intent.apply(&root, |_| Ok(())).is_err());
++        for (output, original) in outputs.iter().zip(before) {
++            assert_eq!(
++                fs::read(root.join(output["path"].as_str().unwrap())).ok(),
++                original
++            );
++        }
++        assert_eq!(fs::read(outside).unwrap(), original);
++        assert!(
++            fs::symlink_metadata(target)
++                .unwrap()
++                .file_type()
++                .is_symlink()
++        );
++        assert!(root.join("docs/diagrams/vision/invitation.txt").exists());
++        assert_eq!(fs::read(path).unwrap(), pending);
++        assert_eq!(server.requests().len(), 4);
++    }
+ }
+--- a/crates/qboot-core/src/execution/publication/round.rs
++++ b/crates/qboot-core/src/execution/publication/round.rs
+@@ -50,6 +50,15 @@
+     #[serde(default, skip_serializing_if = "Option::is_none")]
+     generation: Option<Transition>,
+     writes: Vec<Write>,
++    #[serde(default, skip_serializing_if = "Vec::is_empty")]
++    removals: Vec<Removal>,
++}
++#[derive(Serialize, Deserialize)]
++#[serde(deny_unknown_fields)]
++struct Removal {
++    path: String,
++    before: Fingerprint,
++    content: String,
+ }
+ #[derive(Serialize, Deserialize)]
+ #[serde(deny_unknown_fields)]
+@@ -104,12 +113,29 @@
+ 
+ /// Pin private run destinations before the author starts. Public existing
+ /// outputs are already in the catalogue-bound input observations.
+-pub(crate) fn inputs(project: &Project, run: &str) -> Result<BTreeMap<String, String>, CoreError> {
++pub(crate) fn inputs(
++    project: &Project,
++    run: &str,
++    kind: &str,
++    scope: &str,
++) -> Result<BTreeMap<String, String>, CoreError> {
+     let mut budget = ReadBudget::new(IO_BUDGET);
+     let mut paths = vec![review::ledger_path(run), review::pending_path(run)];
+     if generations::enabled(project)? {
+         generations::require_current(project)?;
+         paths.extend([generations::CHECKPOINT.into(), generations::JOURNAL.into()]);
++    }
++    if kind == "diagram_set" {
++        let layer = layer(scope)?;
++        for old in crate::playback::diagrams(project, layer) {
++            let path = crate::playback::history_path(layer, &old.diagram.name, old.version);
++            if budget.inspect(&project.root, &path)?.is_some() {
++                return Err(refused(
++                    "diagram history destination already exists; outside history is preserved",
++                ));
++            }
++            paths.push(path);
++        }
+     }
+     paths
+         .into_iter()
+@@ -131,6 +157,7 @@
+     round: u32,
+     created: &str,
+     reason: Option<&str>,
++    removals: &[Removal],
+ ) -> Result<Vec<CodeFile>, CoreError> {
+     let mut ledger = ledger.clone();
+     if ledger.kind == "question_framing" {
+@@ -166,7 +193,7 @@
+         .filter(|f| f.path.starts_with("docs/"))
+         .map(|f| (f.path.clone(), sha256_hex(f.content.as_bytes())))
+         .collect();
+-    ledger.removed_outputs.clear();
++    ledger.removed_outputs = removals.iter().map(|r| r.path.clone()).collect();
+     let mut state = before.clone();
+     generations::advance_state(&mut state, &ledger.run_id)?;
+     let record = ReviewRecord {
+@@ -212,6 +239,10 @@
+     }
+     if state.project.artifact_writes.len() > 8192 {
+         return Err(refused("framework write population exceeds its budget"));
++    }
++    for removal in removals {
++        state.project.artifact_writes.remove(&removal.path);
++        state.project.artifact_removals.insert(removal.path.clone());
+     }
+     state.refresh_phase();
+     files.push(CodeFile {
+@@ -235,7 +266,7 @@
+     ) -> Result<Self, CoreError> {
+         if super::pending(&project.root)
+             || project.catalogue.is_none()
+-            || !changes.remove.is_empty()
++            || (ledger.kind != "diagram_set" && !changes.remove.is_empty())
+         {
+             return Err(refused(
+                 "reviewed question publication needs current catalogue authority and no pending write",
+@@ -261,15 +292,67 @@
+                 "loaded question-publication state differs from its bytes",
+             ));
+         }
++        let mut removals = Vec::new();
++        for path in std::mem::take(&mut changes.remove) {
++            let actual = budget
++                .inspect(&project.root, &path)?
++                .ok_or_else(|| refused("diagram removal lost its original"))?;
++            let token = metadata_token(&actual);
++            if metadata.get(&path) != Some(&token)
++                || project
++                    .catalogue
++                    .as_ref()
++                    .and_then(|c| c.entry(&path))
++                    .and_then(|e| e.expected_hash.as_ref())
++                    != Some(&sha256_hex(&actual.bytes))
++            {
++                return Err(refused(
++                    "diagram removal cannot adopt changed or unregistered originals",
++                ));
++            }
++            let before = Fingerprint::of(&actual);
++            removals.push(Removal {
++                path,
++                before,
++                content: String::from_utf8(actual.bytes).map_err(|e| refused(e.to_string()))?,
++            });
++        }
+         let generation = Prepared::capture(project, &ledger.scope, &ledger.run_id, &mut changes)?;
+         let sources: Vec<_> = changes
+             .files
+             .into_iter()
+             .map(|(path, content)| CodeFile { path, content })
+             .collect();
+-        let mut files = payloads(&state, &ledger, sources, round, &created, reason.as_deref())?;
++        let mut files = payloads(
++            &state,
++            &ledger,
++            sources,
++            round,
++            &created,
++            reason.as_deref(),
++            &removals,
++        )?;
++        let drawings = if ledger.kind == "diagram_set" {
++            let set: crate::playback::DiagramSet =
++                serde_json::from_value(value.clone()).map_err(|e| refused(e.to_string()))?;
++            Some(set.diagrams.into_iter().map(|d| d.name).collect::<Vec<_>>())
++        } else {
++            None
++        };
+         let generation = generation
+-            .map(|g| g.finish(&project.root, &ledger, &files, summary.as_ref()))
++            .map(|g| {
++                g.finish(
++                    &project.root,
++                    &ledger,
++                    &files,
++                    summary.as_ref(),
++                    drawings.as_deref(),
++                    &removals
++                        .iter()
++                        .map(|r| (r.path.clone(), r.content.clone()))
++                        .collect(),
++                )
++            })
+             .transpose()?;
+         if let Some(generation) = &generation {
+             files = generation.wrap(files)?;
+@@ -338,6 +421,7 @@
+             population,
+             generation,
+             writes,
++            removals,
+         };
+         intent.validate()?;
+         intent.compatible(&project.root, &mut budget)?;
+@@ -349,12 +433,36 @@
+             .iter()
+             .map(|w| (w.path.as_str(), w.content.as_str()))
+     }
++    pub(crate) fn write_at_checkpoint(&self, point: usize) -> Option<(&str, &str)> {
++        let mut ordinal = 0;
++        for write in &self.writes {
++            if write.path == STATE {
++                ordinal += self.removals.len();
++            }
++            ordinal += 1;
++            if ordinal == point {
++                return Some((&write.path, &write.content));
++            }
++        }
++        None
++    }
++    pub(crate) fn removed_paths(&self) -> impl Iterator<Item = &str> {
++        self.removals.iter().map(|r| r.path.as_str())
++    }
+     fn validate(&self) -> Result<(), CoreError> {
+         layer(&self.scope)?;
+         let analysis = self.review.kind == "answer_analysis";
+         let framing = self.review.kind == "question_framing";
++        let diagram = self.review.kind == "diagram_set";
+         let artifact = interview::round_path(&self.scope, self.round);
+-        let artifact = if framing {
++        let artifact = if diagram {
++            if crate::planning::scope_story(&self.scope).is_some() {
++                return Err(refused(
++                    "layer playback publication cannot adopt story wireframe authority",
++                ));
++            }
++            crate::playback::dir(layer(&self.scope)?)
++        } else if framing {
+             let key = self
+                 .review
+                 .artifact
+@@ -374,13 +482,13 @@
+                 .run
+                 .bytes()
+                 .all(|b| b.is_ascii_alphanumeric() || matches!(b, b'-' | b'_'))
+-            || (self.round == 0 && !analysis && !framing)
++            || (self.round == 0 && !analysis && !framing && !diagram)
+             || self.round > 10000
+             || self.metadata.len() > 4096
+             || self.population.len() > 4096
+             || !matches!(
+                 self.review.kind.as_str(),
+-                "question_batch" | "answer_analysis" | "question_framing"
++                "question_batch" | "answer_analysis" | "question_framing" | "diagram_set"
+             )
+             || (framing
+                 && (self.round != 0
+@@ -413,6 +521,27 @@
+             ));
+         }
+         let before = StateFile::parse(STATE, &self.before_state)?;
++        let writes: BTreeSet<_> = self.writes.iter().map(|w| w.path.as_str()).collect();
++        let mut removed = BTreeSet::new();
++        if self.writes.len() + self.removals.len() > 256 {
++            return Err(refused(
++                "question publication population exceeds its action budget",
++            ));
++        }
++        for removal in &self.removals {
++            confined::validate_relative_path(&removal.path)?;
++            if !diagram
++                || !removed.insert(&removal.path)
++                || writes.contains(removal.path.as_str())
++                || removal.before.mode > 0o777
++                || removal.content.len() > LIMIT
++                || removal.before.sha256 != sha256_hex(removal.content.as_bytes())
++                || self.metadata.get(&removal.path) != Some(&removal.before.metadata_token())
++                || before.project.artifact_writes.get(&removal.path) != Some(&removal.before.sha256)
++            {
++                return Err(refused("invalid or unowned frozen diagram removal"));
++            }
++        }
+         if before.project.catalogue_version != Some(1)
+             || (before
+                 .project
+@@ -435,7 +564,11 @@
+                 "reviewed question batch no longer matches its schema",
+             ));
+         }
+-        let mut allowed = source_paths(&self.scope, self.round, &self.review.kind, &self.run);
++        let mut allowed = if diagram {
++            self.diagram_paths()?
++        } else {
++            source_paths(&self.scope, self.round, &self.review.kind, &self.run)
++        };
+         if self
+             .writes
+             .iter()
+@@ -497,8 +630,31 @@
+             self.round,
+             &self.created,
+             self.reason.as_deref(),
++            &self.removals,
+         )?;
+         if let Some(generation) = &self.generation {
++            let removed: BTreeMap<_, _> = self
++                .removals
++                .iter()
++                .map(|r| (r.path.clone(), r.before.sha256.clone()))
++                .collect();
++            if generation.removed_outputs() != &removed {
++                return Err(refused(
++                    "generation removed originals differ from the frozen transition",
++                ));
++            }
++            let drawings = if diagram {
++                let set: crate::playback::DiagramSet = serde_json::from_value(self.value.clone())
++                    .map_err(|e| refused(e.to_string()))?;
++                Some(set.diagrams.into_iter().map(|d| d.name).collect::<Vec<_>>())
++            } else {
++                None
++            };
++            if generation.diagrams() != drawings.as_deref() {
++                return Err(refused(
++                    "generation diagram names differ from their frozen reviewed outcome",
++                ));
++            }
+             if generation.summary() != self.summary.as_ref() {
+                 return Err(refused(
+                     "generation summary differs from its frozen analysis outcome",
+@@ -552,6 +708,139 @@
+             ));
+         }
+         Ok(())
++    }
++    fn diagram_paths(&self) -> Result<BTreeSet<String>, CoreError> {
++        let set: crate::playback::DiagramSet =
++            serde_json::from_value(self.value.clone()).map_err(|e| refused(e.to_string()))?;
++        let directory = crate::playback::dir(layer(&self.scope)?);
++        let mut paths: BTreeSet<String> =
++            [QUESTIONS.into(), format!("{directory}/playback.toml")].into();
++        if !set.new_questions.is_empty() {
++            paths.extend([
++                IDS.into(),
++                "docs/questions.md".into(),
++                interview::adhoc_path(&self.scope),
++            ]);
++        }
++        for diagram in &set.diagrams {
++            let ir = format!("{directory}/{}.json", diagram.name);
++            let output = self
++                .writes
++                .iter()
++                .find(|w| w.path == ir)
++                .ok_or_else(|| refused("diagram publication omitted an envelope"))?;
++            let envelope: qboot_diagram::ir::Envelope =
++                serde_json::from_str(&output.content).map_err(|e| refused(e.to_string()))?;
++            if envelope.layer != self.scope
++                || envelope.qboot_diagram != crate::playback::ENVELOPE_VERSION
++                || envelope.version == 0
++                || envelope.diagram.name != diagram.name
++                || envelope.generated_by_call.as_deref()
++                    != self.review.attempts.last().map(|a| a.call_id.as_str())
++            {
++                return Err(refused(
++                    "diagram envelope differs from its actual reviewed producer",
++                ));
++            }
++            paths.insert(ir.clone());
++            paths.insert(format!("{directory}/{}.txt", diagram.name));
++            let notes = format!("{directory}/{}.notes.toml", diagram.name);
++            if self.writes.iter().any(|w| w.path == notes) {
++                paths.insert(notes);
++            }
++            if envelope.version == 1 {
++                if self.metadata.get(&ir).is_none_or(|s| s != "absent") {
++                    return Err(refused(
++                        "first diagram version has an existing envelope baseline",
++                    ));
++                }
++            } else {
++                let history = crate::playback::history_path(
++                    layer(&self.scope)?,
++                    &diagram.name,
++                    envelope.version - 1,
++                );
++                if self.metadata.get(&history).is_none_or(|t| t != "absent") {
++                    return Err(refused(
++                        "diagram history cannot adopt a pre-existing destination",
++                    ));
++                }
++                let archived = self
++                    .writes
++                    .iter()
++                    .find(|w| w.path == history)
++                    .ok_or_else(|| refused("diagram redraw omitted its retained predecessor"))?;
++                if self.metadata.get(&ir).and_then(|s| s.split(':').next())
++                    != Some(sha256_hex(archived.content.as_bytes()).as_str())
++                {
++                    return Err(refused(
++                        "diagram predecessor differs from the witnessed original",
++                    ));
++                }
++                let before: qboot_diagram::ir::Envelope =
++                    serde_json::from_str(&archived.content).map_err(|e| refused(e.to_string()))?;
++                if before.version.checked_add(1) != Some(envelope.version)
++                    || before.layer != self.scope
++                    || before.diagram.name != diagram.name
++                {
++                    return Err(refused(
++                        "diagram version does not follow its retained predecessor",
++                    ));
++                }
++                paths.insert(history);
++            }
++        }
++        let current: BTreeSet<_> = set.diagrams.iter().map(|d| d.name.as_str()).collect();
++        let mut deleted = BTreeSet::new();
++        for removal in &self.removals {
++            let name = removal
++                .path
++                .strip_prefix(&format!("{directory}/"))
++                .and_then(|s| s.strip_suffix(".json"));
++            if let Some(name) = name {
++                if current.contains(name) {
++                    return Err(refused("diagram cannot be written and dropped together"));
++                }
++                let original: qboot_diagram::ir::Envelope =
++                    serde_json::from_str(&removal.content).map_err(|e| refused(e.to_string()))?;
++                if original.layer != self.scope
++                    || original.diagram.name != name
++                    || original.version == 0
++                {
++                    return Err(refused(
++                        "removed diagram original differs from its canonical identity",
++                    ));
++                }
++                let text = format!("{directory}/{name}.txt");
++                if !self.removals.iter().any(|r| r.path == text) {
++                    return Err(refused("diagram drop omitted its text removal"));
++                }
++                let history =
++                    crate::playback::history_path(layer(&self.scope)?, name, original.version);
++                if self.metadata.get(&history).is_none_or(|t| t != "absent")
++                    || self
++                        .writes
++                        .iter()
++                        .find(|w| w.path == history)
++                        .is_none_or(|w| w.content != removal.content)
++                {
++                    return Err(refused(
++                        "dropped diagram has no exact new retained predecessor",
++                    ));
++                }
++                paths.insert(history);
++                deleted.insert(removal.path.clone());
++                deleted.insert(text);
++            }
++        }
++        if deleted.len() != self.removals.len()
++            || self.removals.iter().any(|r| !deleted.contains(&r.path))
++        {
++            return Err(refused(
++                "diagram removal population is not complete canonical pairs",
++            ));
++        }
++        Ok(paths)
+     }
+     fn compatible(&self, root: &Path, budget: &mut ReadBudget) -> Result<(), CoreError> {
+         if let Some(generation) = &self.generation {
+@@ -579,6 +868,13 @@
+                 .as_ref()
+                 == Some(&checkpoint.after)
+             {
++                for removal in &self.removals {
++                    if budget.inspect(root, &removal.path)?.is_some() {
++                        return Err(refused(
++                            "committed generation checkpoint precedes an unfinished removal",
++                        ));
++                    }
++                }
+                 for write in &self.writes {
+                     if budget
+                         .inspect(root, &write.path)?
+@@ -596,6 +892,17 @@
+         }
+         let batch = Batch::new(root, &self.run, &self.writes)?;
+         batch.require_compatible(budget)?;
++        for removal in &self.removals {
++            if budget
++                .inspect(root, &removal.path)?
++                .as_ref()
++                .is_some_and(|f| Fingerprint::of(f) != removal.before)
++            {
++                return Err(refused(
++                    "diagram removal target changed outside the recorded publication",
++                ));
++            }
++        }
+         // Check the entire retained population before any further rename. A
+         // missing payload is legitimate only after that target reached its
+         // recorded result; recovery never reconstructs private originals.
+@@ -616,7 +923,12 @@
+                 ));
+             }
+         }
+-        let outputs: BTreeSet<_> = self.writes.iter().map(|w| w.path.as_str()).collect();
++        let outputs: BTreeSet<_> = self
++            .writes
++            .iter()
++            .map(|w| w.path.as_str())
++            .chain(self.removals.iter().map(|r| r.path.as_str()))
++            .collect();
+         let mut population = None;
+         for (path, expected) in &self.metadata {
+             if outputs.contains(path.as_str()) {
+@@ -627,6 +939,14 @@
+                     let mut current = confined::artifact_files(root)?;
+                     current
+                         .retain(|p| !outputs.contains(p.as_str()) || self.population.contains(p));
++                    for removal in &self.removals {
++                        if self.population.contains(&removal.path)
++                            && !current.contains(&removal.path)
++                        {
++                            current.push(removal.path.clone());
++                        }
++                    }
++                    current.sort();
+                     population = Some(current);
+                 }
+                 let pattern = path.strip_prefix("@glob:");
+@@ -674,6 +994,11 @@
+             after_bytes += write.content.len();
+             needed.push(current.as_ref().map(Fingerprint::of).as_ref() != Some(&write.after));
+         }
++        for removal in &self.removals {
++            maximum_targets += budget
++                .inspect(root, &removal.path)?
++                .map_or(0, |f| f.bytes.len());
++        }
+         let before = budget.remaining();
+         self.compatible(root, budget)?;
+         let measured = before - budget.remaining();
+@@ -689,7 +1014,7 @@
+                     0
+                 })
+             });
+-        let checks = needed.iter().filter(|&&needed| needed).count() + 1;
++        let checks = needed.iter().filter(|&&needed| needed).count() + self.removals.len() + 1;
+         let required = compatibility
+             .and_then(|n| n.checked_mul(checks))
+             // Each write reads its target twice and its payload once. Final
+@@ -762,6 +1087,19 @@
+                         ));
+                     }
+                 }
++                for removal in &self.removals {
++                    if budget
++                        .inspect(root, &removal.path)?
++                        .as_ref()
++                        .map(Fingerprint::of)
++                        .as_ref()
++                        != Some(&removal.before)
++                    {
++                        return Err(refused(
++                            "diagram original changed before its removal intent was installed",
++                        ));
++                    }
++                }
+                 let needed = self.admit_complete(root, encoded.len(), &mut budget)?;
+                 confined::write_new(root, INTENT, &encoded, 0o600, None)?;
+                 needed
+@@ -780,15 +1118,44 @@
+         };
+         checkpoint(0)?;
+         let batch = Batch::new(root, &self.run, &self.writes)?;
++        let mut point = 0;
+         for (n, needed) in needed.into_iter().enumerate() {
++            if self.writes[n].path == STATE {
++                for removal in &self.removals {
++                    self.compatible(root, &mut budget)?;
++                    if let Some(actual) = budget.inspect(root, &removal.path)? {
++                        if Fingerprint::of(&actual) != removal.before {
++                            return Err(refused(
++                                "diagram original changed immediately before removal",
++                            ));
++                        }
++                        // Recheck after the complete population pass, directly before unlink.
++                        if budget
++                            .inspect(root, &removal.path)?
++                            .as_ref()
++                            .map(Fingerprint::of)
++                            .as_ref()
++                            != Some(&removal.before)
++                        {
++                            return Err(refused(
++                                "diagram removal target changed during validation",
++                            ));
++                        }
++                        confined::remove(root, &removal.path)?;
++                    }
++                    point += 1;
++                    checkpoint(point)?;
++                }
++            }
+             if needed {
+                 self.compatible(root, &mut budget)?;
+                 batch.publish(n, false, &mut budget)?;
+             }
+-            checkpoint(n + 1)?;
++            point += 1;
++            checkpoint(point)?;
+         }
+         self.compatible(root, &mut budget)?;
+-        checkpoint(self.writes.len() + 1)?;
++        checkpoint(point + 1)?;
+         // Verify all after tokens before unlinking the durable recovery point.
+         for write in &self.writes {
+             if budget
+@@ -801,6 +1168,11 @@
+                 return Err(refused("question output changed before completion"));
+             }
+         }
++        for removal in &self.removals {
++            if budget.inspect(root, &removal.path)?.is_some() {
++                return Err(refused("diagram removal changed before completion"));
++            }
++        }
+         confined::remove(root, INTENT)?;
+         batch.verify_and_cleanup(&mut budget)?;
+         Ok(())
+--- a/crates/qboot-core/src/knowledge/store/generations.rs
++++ b/crates/qboot-core/src/knowledge/store/generations.rs
+@@ -54,9 +54,13 @@
+     review_kind: String,
+     #[serde(default, skip_serializing_if = "Option::is_none")]
+     summary: Option<crate::interview::RoundSummary>,
++    #[serde(default, skip_serializing_if = "Option::is_none")]
++    diagrams: Option<Vec<String>>,
+     before_questions: String,
+     pairs: BTreeMap<String, String>,
+     outputs: BTreeMap<String, String>,
++    #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
++    removed_outputs: BTreeMap<String, String>,
+ }
+ #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+ #[serde(deny_unknown_fields)]
+@@ -135,9 +139,20 @@
+             || !digest(&b.before_questions)
+             || !matches!(
+                 b.review_kind.as_str(),
+-                "question_batch" | "answer_analysis" | "question_framing"
++                "question_batch" | "answer_analysis" | "question_framing" | "diagram_set"
+             )
+             || (b.review_kind == "answer_analysis") != b.summary.is_some()
++            || (b.review_kind == "diagram_set") != b.diagrams.is_some()
++            || b.diagrams.as_ref().is_some_and(|names| {
++                names.len() > 128
++                    || names.iter().collect::<BTreeSet<_>>().len() != names.len()
++                    || names.iter().any(|n| {
++                        n.is_empty()
++                            || n.len() > 128
++                            || n.contains('/')
++                            || crate::fsio::confined::validate_relative_path(n).is_err()
++                    })
++            })
+             || b.previous.as_ref().is_some_and(|p| !digest(p))
+             || b.run.is_empty()
+             || b.run.len() > 128
+@@ -146,13 +161,16 @@
+                 .bytes()
+                 .all(|c| c.is_ascii_alphanumeric() || matches!(c, b'-' | b'_'))
+             || b.pairs.len() > 128
+-            || b.outputs.len() > 256
++            || b.outputs.len() + b.removed_outputs.len() > 256
++            || b.removed_outputs.keys().any(|p| b.outputs.contains_key(p))
++            || (!b.removed_outputs.is_empty() && b.review_kind != "diagram_set")
+             || !b.outputs.contains_key(QUESTIONS)
+             || b.outputs
+                 .values()
+                 .chain(b.pairs.values())
++                .chain(b.removed_outputs.values())
+                 .any(|h| !digest(h))
+-            || b.outputs.keys().any(|p| {
++            || b.outputs.keys().chain(b.removed_outputs.keys()).any(|p| {
+                 crate::fsio::confined::validate_relative_path(p).is_err()
+                     || p == CHECKPOINT
+                     || p == JOURNAL
+@@ -429,6 +447,8 @@
+         ledger: &Ledger,
+         files: &[CodeFile],
+         summary: Option<&crate::interview::RoundSummary>,
++        diagrams: Option<&[String]>,
++        removed: &BTreeMap<String, String>,
+     ) -> Result<Transition, CoreError> {
+         let outputs: BTreeMap<_, _> = files
+             .iter()
+@@ -453,9 +473,14 @@
+                 .clone(),
+             review_kind: ledger.kind.clone(),
+             summary: summary.cloned(),
++            diagrams: diagrams.map(<[String]>::to_vec),
+             before_questions: self.before_questions,
+             pairs: self.pairs,
+             outputs,
++            removed_outputs: removed
++                .iter()
++                .map(|(p, t)| (p.clone(), sha256_hex(t.as_bytes())))
++                .collect(),
+         };
+         let receipt = Receipt {
+             id: json_hash(&body)?,
+@@ -473,6 +498,15 @@
+             store
+                 .objects
+                 .publish(&sha256_hex(f.content.as_bytes()), f.content.as_bytes())?;
++        }
++        for text in removed.values() {
++            total = total.saturating_add(text.len());
++            if total > 32 * 1024 * 1024 {
++                return Err(error("generation originals exceed their byte budget"));
++            }
++            store
++                .objects
++                .publish(&sha256_hex(text.as_bytes()), text.as_bytes())?;
+         }
+         store
+             .objects
+@@ -567,6 +601,12 @@
+                 .last()
+                 .is_some_and(|a| a.artifact_hash == b.candidate)
+     }
++    pub(crate) fn removed_outputs(&self) -> &BTreeMap<String, String> {
++        &self.receipt.body.removed_outputs
++    }
++    pub(crate) fn diagrams(&self) -> Option<&[String]> {
++        self.receipt.body.diagrams.as_deref()
++    }
+     pub(crate) fn summary(&self) -> Option<&crate::interview::RoundSummary> {
+         self.receipt.body.summary.as_ref()
+     }
+@@ -592,6 +632,9 @@
+         let b = &self.receipt.body;
+         if object(&mut read, &self.receipt.id)? != encode(b)?.as_bytes() {
+             return Err(error("retained generation operation differs"));
++        }
++        for id in b.removed_outputs.values() {
++            object(&mut read, id)?;
+         }
+         let original = object(&mut read, &b.before_questions)?;
+         let original = std::str::from_utf8(&original).map_err(io)?;
+@@ -954,6 +997,23 @@
+     if operation.body.review_kind == "question_framing" {
+         return Ok(Some(crate::engine::Outcome::Done));
+     }
++    if let Some(names) = &operation.body.diagrams {
++        let bytes = read(&format!(
++            ".qboot/knowledge/objects/{}",
++            operation.body.outputs[QUESTIONS]
++        ))?;
++        let questions: stores::Questions =
++            stores::parse(QUESTIONS, std::str::from_utf8(&bytes).map_err(io)?)?;
++        return Ok(Some(crate::engine::Outcome::Drawn {
++            diagrams: names.clone(),
++            questions: questions
++                .items
++                .into_iter()
++                .filter(|q| operation.body.pairs.contains_key(&q.id))
++                .map(|q| q.id)
++                .collect(),
++        }));
++    }
+     let round_hash = operation
+         .body
+         .outputs

@@ -50,6 +50,15 @@ pub(crate) struct Intent {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     generation: Option<Transition>,
     writes: Vec<Write>,
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    removals: Vec<Removal>,
+}
+#[derive(Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+struct Removal {
+    path: String,
+    before: Fingerprint,
+    content: String,
 }
 #[derive(Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
@@ -104,12 +113,29 @@ fn source_paths(scope: &str, round: u32, kind: &str, run: &str) -> BTreeSet<Stri
 
 /// Pin private run destinations before the author starts. Public existing
 /// outputs are already in the catalogue-bound input observations.
-pub(crate) fn inputs(project: &Project, run: &str) -> Result<BTreeMap<String, String>, CoreError> {
+pub(crate) fn inputs(
+    project: &Project,
+    run: &str,
+    kind: &str,
+    scope: &str,
+) -> Result<BTreeMap<String, String>, CoreError> {
     let mut budget = ReadBudget::new(IO_BUDGET);
     let mut paths = vec![review::ledger_path(run), review::pending_path(run)];
     if generations::enabled(project)? {
         generations::require_current(project)?;
         paths.extend([generations::CHECKPOINT.into(), generations::JOURNAL.into()]);
+    }
+    if kind == "diagram_set" {
+        let layer = layer(scope)?;
+        for old in crate::playback::diagrams(project, layer) {
+            let path = crate::playback::history_path(layer, &old.diagram.name, old.version);
+            if budget.inspect(&project.root, &path)?.is_some() {
+                return Err(refused(
+                    "diagram history destination already exists; outside history is preserved",
+                ));
+            }
+            paths.push(path);
+        }
     }
     paths
         .into_iter()
@@ -131,6 +157,7 @@ fn payloads(
     round: u32,
     created: &str,
     reason: Option<&str>,
+    removals: &[Removal],
 ) -> Result<Vec<CodeFile>, CoreError> {
     let mut ledger = ledger.clone();
     if ledger.kind == "question_framing" {
@@ -166,7 +193,7 @@ fn payloads(
         .filter(|f| f.path.starts_with("docs/"))
         .map(|f| (f.path.clone(), sha256_hex(f.content.as_bytes())))
         .collect();
-    ledger.removed_outputs.clear();
+    ledger.removed_outputs = removals.iter().map(|r| r.path.clone()).collect();
     let mut state = before.clone();
     generations::advance_state(&mut state, &ledger.run_id)?;
     let record = ReviewRecord {
@@ -213,6 +240,10 @@ fn payloads(
     if state.project.artifact_writes.len() > 8192 {
         return Err(refused("framework write population exceeds its budget"));
     }
+    for removal in removals {
+        state.project.artifact_writes.remove(&removal.path);
+        state.project.artifact_removals.insert(removal.path.clone());
+    }
     state.refresh_phase();
     files.push(CodeFile {
         path: STATE.into(),
@@ -235,7 +266,7 @@ impl Intent {
     ) -> Result<Self, CoreError> {
         if super::pending(&project.root)
             || project.catalogue.is_none()
-            || !changes.remove.is_empty()
+            || (ledger.kind != "diagram_set" && !changes.remove.is_empty())
         {
             return Err(refused(
                 "reviewed question publication needs current catalogue authority and no pending write",
@@ -261,15 +292,67 @@ impl Intent {
                 "loaded question-publication state differs from its bytes",
             ));
         }
+        let mut removals = Vec::new();
+        for path in std::mem::take(&mut changes.remove) {
+            let actual = budget
+                .inspect(&project.root, &path)?
+                .ok_or_else(|| refused("diagram removal lost its original"))?;
+            let token = metadata_token(&actual);
+            if metadata.get(&path) != Some(&token)
+                || project
+                    .catalogue
+                    .as_ref()
+                    .and_then(|c| c.entry(&path))
+                    .and_then(|e| e.expected_hash.as_ref())
+                    != Some(&sha256_hex(&actual.bytes))
+            {
+                return Err(refused(
+                    "diagram removal cannot adopt changed or unregistered originals",
+                ));
+            }
+            let before = Fingerprint::of(&actual);
+            removals.push(Removal {
+                path,
+                before,
+                content: String::from_utf8(actual.bytes).map_err(|e| refused(e.to_string()))?,
+            });
+        }
         let generation = Prepared::capture(project, &ledger.scope, &ledger.run_id, &mut changes)?;
         let sources: Vec<_> = changes
             .files
             .into_iter()
             .map(|(path, content)| CodeFile { path, content })
             .collect();
-        let mut files = payloads(&state, &ledger, sources, round, &created, reason.as_deref())?;
+        let mut files = payloads(
+            &state,
+            &ledger,
+            sources,
+            round,
+            &created,
+            reason.as_deref(),
+            &removals,
+        )?;
+        let drawings = if ledger.kind == "diagram_set" {
+            let set: crate::playback::DiagramSet =
+                serde_json::from_value(value.clone()).map_err(|e| refused(e.to_string()))?;
+            Some(set.diagrams.into_iter().map(|d| d.name).collect::<Vec<_>>())
+        } else {
+            None
+        };
         let generation = generation
-            .map(|g| g.finish(&project.root, &ledger, &files, summary.as_ref()))
+            .map(|g| {
+                g.finish(
+                    &project.root,
+                    &ledger,
+                    &files,
+                    summary.as_ref(),
+                    drawings.as_deref(),
+                    &removals
+                        .iter()
+                        .map(|r| (r.path.clone(), r.content.clone()))
+                        .collect(),
+                )
+            })
             .transpose()?;
         if let Some(generation) = &generation {
             files = generation.wrap(files)?;
@@ -338,6 +421,7 @@ impl Intent {
             population,
             generation,
             writes,
+            removals,
         };
         intent.validate()?;
         intent.compatible(&project.root, &mut budget)?;
@@ -349,12 +433,36 @@ impl Intent {
             .iter()
             .map(|w| (w.path.as_str(), w.content.as_str()))
     }
+    pub(crate) fn write_at_checkpoint(&self, point: usize) -> Option<(&str, &str)> {
+        let mut ordinal = 0;
+        for write in &self.writes {
+            if write.path == STATE {
+                ordinal += self.removals.len();
+            }
+            ordinal += 1;
+            if ordinal == point {
+                return Some((&write.path, &write.content));
+            }
+        }
+        None
+    }
+    pub(crate) fn removed_paths(&self) -> impl Iterator<Item = &str> {
+        self.removals.iter().map(|r| r.path.as_str())
+    }
     fn validate(&self) -> Result<(), CoreError> {
         layer(&self.scope)?;
         let analysis = self.review.kind == "answer_analysis";
         let framing = self.review.kind == "question_framing";
+        let diagram = self.review.kind == "diagram_set";
         let artifact = interview::round_path(&self.scope, self.round);
-        let artifact = if framing {
+        let artifact = if diagram {
+            if crate::planning::scope_story(&self.scope).is_some() {
+                return Err(refused(
+                    "layer playback publication cannot adopt story wireframe authority",
+                ));
+            }
+            crate::playback::dir(layer(&self.scope)?)
+        } else if framing {
             let key = self
                 .review
                 .artifact
@@ -374,13 +482,13 @@ impl Intent {
                 .run
                 .bytes()
                 .all(|b| b.is_ascii_alphanumeric() || matches!(b, b'-' | b'_'))
-            || (self.round == 0 && !analysis && !framing)
+            || (self.round == 0 && !analysis && !framing && !diagram)
             || self.round > 10000
             || self.metadata.len() > 4096
             || self.population.len() > 4096
             || !matches!(
                 self.review.kind.as_str(),
-                "question_batch" | "answer_analysis" | "question_framing"
+                "question_batch" | "answer_analysis" | "question_framing" | "diagram_set"
             )
             || (framing
                 && (self.round != 0
@@ -413,6 +521,27 @@ impl Intent {
             ));
         }
         let before = StateFile::parse(STATE, &self.before_state)?;
+        let writes: BTreeSet<_> = self.writes.iter().map(|w| w.path.as_str()).collect();
+        let mut removed = BTreeSet::new();
+        if self.writes.len() + self.removals.len() > 256 {
+            return Err(refused(
+                "question publication population exceeds its action budget",
+            ));
+        }
+        for removal in &self.removals {
+            confined::validate_relative_path(&removal.path)?;
+            if !diagram
+                || !removed.insert(&removal.path)
+                || writes.contains(removal.path.as_str())
+                || removal.before.mode > 0o777
+                || removal.content.len() > LIMIT
+                || removal.before.sha256 != sha256_hex(removal.content.as_bytes())
+                || self.metadata.get(&removal.path) != Some(&removal.before.metadata_token())
+                || before.project.artifact_writes.get(&removal.path) != Some(&removal.before.sha256)
+            {
+                return Err(refused("invalid or unowned frozen diagram removal"));
+            }
+        }
         if before.project.catalogue_version != Some(1)
             || (before
                 .project
@@ -435,7 +564,11 @@ impl Intent {
                 "reviewed question batch no longer matches its schema",
             ));
         }
-        let mut allowed = source_paths(&self.scope, self.round, &self.review.kind, &self.run);
+        let mut allowed = if diagram {
+            self.diagram_paths()?
+        } else {
+            source_paths(&self.scope, self.round, &self.review.kind, &self.run)
+        };
         if self
             .writes
             .iter()
@@ -497,8 +630,31 @@ impl Intent {
             self.round,
             &self.created,
             self.reason.as_deref(),
+            &self.removals,
         )?;
         if let Some(generation) = &self.generation {
+            let removed: BTreeMap<_, _> = self
+                .removals
+                .iter()
+                .map(|r| (r.path.clone(), r.before.sha256.clone()))
+                .collect();
+            if generation.removed_outputs() != &removed {
+                return Err(refused(
+                    "generation removed originals differ from the frozen transition",
+                ));
+            }
+            let drawings = if diagram {
+                let set: crate::playback::DiagramSet = serde_json::from_value(self.value.clone())
+                    .map_err(|e| refused(e.to_string()))?;
+                Some(set.diagrams.into_iter().map(|d| d.name).collect::<Vec<_>>())
+            } else {
+                None
+            };
+            if generation.diagrams() != drawings.as_deref() {
+                return Err(refused(
+                    "generation diagram names differ from their frozen reviewed outcome",
+                ));
+            }
             if generation.summary() != self.summary.as_ref() {
                 return Err(refused(
                     "generation summary differs from its frozen analysis outcome",
@@ -553,6 +709,139 @@ impl Intent {
         }
         Ok(())
     }
+    fn diagram_paths(&self) -> Result<BTreeSet<String>, CoreError> {
+        let set: crate::playback::DiagramSet =
+            serde_json::from_value(self.value.clone()).map_err(|e| refused(e.to_string()))?;
+        let directory = crate::playback::dir(layer(&self.scope)?);
+        let mut paths: BTreeSet<String> =
+            [QUESTIONS.into(), format!("{directory}/playback.toml")].into();
+        if !set.new_questions.is_empty() {
+            paths.extend([
+                IDS.into(),
+                "docs/questions.md".into(),
+                interview::adhoc_path(&self.scope),
+            ]);
+        }
+        for diagram in &set.diagrams {
+            let ir = format!("{directory}/{}.json", diagram.name);
+            let output = self
+                .writes
+                .iter()
+                .find(|w| w.path == ir)
+                .ok_or_else(|| refused("diagram publication omitted an envelope"))?;
+            let envelope: qboot_diagram::ir::Envelope =
+                serde_json::from_str(&output.content).map_err(|e| refused(e.to_string()))?;
+            if envelope.layer != self.scope
+                || envelope.qboot_diagram != crate::playback::ENVELOPE_VERSION
+                || envelope.version == 0
+                || envelope.diagram.name != diagram.name
+                || envelope.generated_by_call.as_deref()
+                    != self.review.attempts.last().map(|a| a.call_id.as_str())
+            {
+                return Err(refused(
+                    "diagram envelope differs from its actual reviewed producer",
+                ));
+            }
+            paths.insert(ir.clone());
+            paths.insert(format!("{directory}/{}.txt", diagram.name));
+            let notes = format!("{directory}/{}.notes.toml", diagram.name);
+            if self.writes.iter().any(|w| w.path == notes) {
+                paths.insert(notes);
+            }
+            if envelope.version == 1 {
+                if self.metadata.get(&ir).is_none_or(|s| s != "absent") {
+                    return Err(refused(
+                        "first diagram version has an existing envelope baseline",
+                    ));
+                }
+            } else {
+                let history = crate::playback::history_path(
+                    layer(&self.scope)?,
+                    &diagram.name,
+                    envelope.version - 1,
+                );
+                if self.metadata.get(&history).is_none_or(|t| t != "absent") {
+                    return Err(refused(
+                        "diagram history cannot adopt a pre-existing destination",
+                    ));
+                }
+                let archived = self
+                    .writes
+                    .iter()
+                    .find(|w| w.path == history)
+                    .ok_or_else(|| refused("diagram redraw omitted its retained predecessor"))?;
+                if self.metadata.get(&ir).and_then(|s| s.split(':').next())
+                    != Some(sha256_hex(archived.content.as_bytes()).as_str())
+                {
+                    return Err(refused(
+                        "diagram predecessor differs from the witnessed original",
+                    ));
+                }
+                let before: qboot_diagram::ir::Envelope =
+                    serde_json::from_str(&archived.content).map_err(|e| refused(e.to_string()))?;
+                if before.version.checked_add(1) != Some(envelope.version)
+                    || before.layer != self.scope
+                    || before.diagram.name != diagram.name
+                {
+                    return Err(refused(
+                        "diagram version does not follow its retained predecessor",
+                    ));
+                }
+                paths.insert(history);
+            }
+        }
+        let current: BTreeSet<_> = set.diagrams.iter().map(|d| d.name.as_str()).collect();
+        let mut deleted = BTreeSet::new();
+        for removal in &self.removals {
+            let name = removal
+                .path
+                .strip_prefix(&format!("{directory}/"))
+                .and_then(|s| s.strip_suffix(".json"));
+            if let Some(name) = name {
+                if current.contains(name) {
+                    return Err(refused("diagram cannot be written and dropped together"));
+                }
+                let original: qboot_diagram::ir::Envelope =
+                    serde_json::from_str(&removal.content).map_err(|e| refused(e.to_string()))?;
+                if original.layer != self.scope
+                    || original.diagram.name != name
+                    || original.version == 0
+                {
+                    return Err(refused(
+                        "removed diagram original differs from its canonical identity",
+                    ));
+                }
+                let text = format!("{directory}/{name}.txt");
+                if !self.removals.iter().any(|r| r.path == text) {
+                    return Err(refused("diagram drop omitted its text removal"));
+                }
+                let history =
+                    crate::playback::history_path(layer(&self.scope)?, name, original.version);
+                if self.metadata.get(&history).is_none_or(|t| t != "absent")
+                    || self
+                        .writes
+                        .iter()
+                        .find(|w| w.path == history)
+                        .is_none_or(|w| w.content != removal.content)
+                {
+                    return Err(refused(
+                        "dropped diagram has no exact new retained predecessor",
+                    ));
+                }
+                paths.insert(history);
+                deleted.insert(removal.path.clone());
+                deleted.insert(text);
+            }
+        }
+        if deleted.len() != self.removals.len()
+            || self.removals.iter().any(|r| !deleted.contains(&r.path))
+        {
+            return Err(refused(
+                "diagram removal population is not complete canonical pairs",
+            ));
+        }
+        Ok(paths)
+    }
     fn compatible(&self, root: &Path, budget: &mut ReadBudget) -> Result<(), CoreError> {
         if let Some(generation) = &self.generation {
             generation.verify_retained(|path| {
@@ -579,6 +868,13 @@ impl Intent {
                 .as_ref()
                 == Some(&checkpoint.after)
             {
+                for removal in &self.removals {
+                    if budget.inspect(root, &removal.path)?.is_some() {
+                        return Err(refused(
+                            "committed generation checkpoint precedes an unfinished removal",
+                        ));
+                    }
+                }
                 for write in &self.writes {
                     if budget
                         .inspect(root, &write.path)?
@@ -596,6 +892,17 @@ impl Intent {
         }
         let batch = Batch::new(root, &self.run, &self.writes)?;
         batch.require_compatible(budget)?;
+        for removal in &self.removals {
+            if budget
+                .inspect(root, &removal.path)?
+                .as_ref()
+                .is_some_and(|f| Fingerprint::of(f) != removal.before)
+            {
+                return Err(refused(
+                    "diagram removal target changed outside the recorded publication",
+                ));
+            }
+        }
         // Check the entire retained population before any further rename. A
         // missing payload is legitimate only after that target reached its
         // recorded result; recovery never reconstructs private originals.
@@ -616,7 +923,12 @@ impl Intent {
                 ));
             }
         }
-        let outputs: BTreeSet<_> = self.writes.iter().map(|w| w.path.as_str()).collect();
+        let outputs: BTreeSet<_> = self
+            .writes
+            .iter()
+            .map(|w| w.path.as_str())
+            .chain(self.removals.iter().map(|r| r.path.as_str()))
+            .collect();
         let mut population = None;
         for (path, expected) in &self.metadata {
             if outputs.contains(path.as_str()) {
@@ -627,6 +939,14 @@ impl Intent {
                     let mut current = confined::artifact_files(root)?;
                     current
                         .retain(|p| !outputs.contains(p.as_str()) || self.population.contains(p));
+                    for removal in &self.removals {
+                        if self.population.contains(&removal.path)
+                            && !current.contains(&removal.path)
+                        {
+                            current.push(removal.path.clone());
+                        }
+                    }
+                    current.sort();
                     population = Some(current);
                 }
                 let pattern = path.strip_prefix("@glob:");
@@ -674,6 +994,11 @@ impl Intent {
             after_bytes += write.content.len();
             needed.push(current.as_ref().map(Fingerprint::of).as_ref() != Some(&write.after));
         }
+        for removal in &self.removals {
+            maximum_targets += budget
+                .inspect(root, &removal.path)?
+                .map_or(0, |f| f.bytes.len());
+        }
         let before = budget.remaining();
         self.compatible(root, budget)?;
         let measured = before - budget.remaining();
@@ -689,7 +1014,7 @@ impl Intent {
                     0
                 })
             });
-        let checks = needed.iter().filter(|&&needed| needed).count() + 1;
+        let checks = needed.iter().filter(|&&needed| needed).count() + self.removals.len() + 1;
         let required = compatibility
             .and_then(|n| n.checked_mul(checks))
             // Each write reads its target twice and its payload once. Final
@@ -762,6 +1087,19 @@ impl Intent {
                         ));
                     }
                 }
+                for removal in &self.removals {
+                    if budget
+                        .inspect(root, &removal.path)?
+                        .as_ref()
+                        .map(Fingerprint::of)
+                        .as_ref()
+                        != Some(&removal.before)
+                    {
+                        return Err(refused(
+                            "diagram original changed before its removal intent was installed",
+                        ));
+                    }
+                }
                 let needed = self.admit_complete(root, encoded.len(), &mut budget)?;
                 confined::write_new(root, INTENT, &encoded, 0o600, None)?;
                 needed
@@ -780,15 +1118,44 @@ impl Intent {
         };
         checkpoint(0)?;
         let batch = Batch::new(root, &self.run, &self.writes)?;
+        let mut point = 0;
         for (n, needed) in needed.into_iter().enumerate() {
+            if self.writes[n].path == STATE {
+                for removal in &self.removals {
+                    self.compatible(root, &mut budget)?;
+                    if let Some(actual) = budget.inspect(root, &removal.path)? {
+                        if Fingerprint::of(&actual) != removal.before {
+                            return Err(refused(
+                                "diagram original changed immediately before removal",
+                            ));
+                        }
+                        // Recheck after the complete population pass, directly before unlink.
+                        if budget
+                            .inspect(root, &removal.path)?
+                            .as_ref()
+                            .map(Fingerprint::of)
+                            .as_ref()
+                            != Some(&removal.before)
+                        {
+                            return Err(refused(
+                                "diagram removal target changed during validation",
+                            ));
+                        }
+                        confined::remove(root, &removal.path)?;
+                    }
+                    point += 1;
+                    checkpoint(point)?;
+                }
+            }
             if needed {
                 self.compatible(root, &mut budget)?;
                 batch.publish(n, false, &mut budget)?;
             }
-            checkpoint(n + 1)?;
+            point += 1;
+            checkpoint(point)?;
         }
         self.compatible(root, &mut budget)?;
-        checkpoint(self.writes.len() + 1)?;
+        checkpoint(point + 1)?;
         // Verify all after tokens before unlinking the durable recovery point.
         for write in &self.writes {
             if budget
@@ -799,6 +1166,11 @@ impl Intent {
                 != Some(&write.after)
             {
                 return Err(refused("question output changed before completion"));
+            }
+        }
+        for removal in &self.removals {
+            if budget.inspect(root, &removal.path)?.is_some() {
+                return Err(refused("diagram removal changed before completion"));
             }
         }
         confined::remove(root, INTENT)?;
