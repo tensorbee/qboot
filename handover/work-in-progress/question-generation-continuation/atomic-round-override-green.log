@@ -1,0 +1,13 @@
+   Compiling qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+   Compiling qboot-testkit v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-testkit)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 6.77s
+     Running unittests src/lib.rs (target/debug/deps/qboot_core-42371714ff1a0ef5)
+
+running 4 tests
+test conduct::question_publication::tests::a_round_cannot_adopt_an_after_target_before_installing_its_intent ... ok
+test conduct::question_publication::tests::a_missing_later_payload_blocks_all_further_round_writes ... ok
+test conduct::question_publication::tests::an_explicit_question_review_override_keeps_its_real_authority ... ok
+test conduct::question_publication::tests::an_interrupted_reviewed_round_recovers_without_repeating_the_model ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 386 filtered out; finished in 8.91s
+

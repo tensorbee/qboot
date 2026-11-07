@@ -1,0 +1,5 @@
+{
+  "mutation": "remove the committed operation pair-membership comparison",
+  "test_exit_code": 101,
+  "source_restored_sha256": "330affa0c66d975eb3a419c18ff165a0a3c0119d6eb5f90fab985b166beb82bd"
+}

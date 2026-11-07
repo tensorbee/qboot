@@ -259,6 +259,22 @@ impl Engine {
             .publication
             .lock()
             .unwrap_or_else(|e| e.into_inner());
+        if let Some(intent) = execution::publication::round::Intent::load(self.root())? {
+            let outputs: Vec<_> = intent.outputs().collect();
+            let result = intent.apply(self.root(), |point| {
+                if point > 0 && point <= outputs.len() {
+                    let (path, content) = outputs[point - 1];
+                    self.inner
+                        .tags
+                        .record(&self.root().join(path), content.as_bytes());
+                }
+                Ok(())
+            });
+            self.question_publication_changed(&intent);
+            result?;
+            self.emit(Event::Notice {level:NoticeLevel::Good,text:"Finished saving the previously reviewed interview. No model calls were repeated.".into()});
+            return Ok(true);
+        }
         let Some(intent) = Intent::load(self.root())? else {
             return Ok(false);
         };

@@ -10,6 +10,27 @@ pass: 386 core, 61 UI, 232 browser/performance, p95 = 4 ms; real PDF/DOCX jobs.
 Feature UI, canonical answer activation, microtasks, assurance and sprint closure
 remain open. Do not reapply the old isolated resolver patch to this branch.
 
+## Current question-generation continuation, 7 November
+
+See [`work-in-progress/question-generation-continuation/README.md`](work-in-progress/question-generation-continuation/README.md).
+Reviewed RunRound publication now freezes producer files, IDS, coverage, actual
+review ledger/report and STATE in the shared recovery slot. A separate, init-backed
+development fixture exercises immutable pair/operation retention and a generation
+journal/checkpoint with a matching STATE sequence/head. Fifteen focused tests pass,
+including 15 ordinary and 17 generation interruption boundaries, negative membership,
+history-reset, affected-round ownership and held-root controls. A single-check mutation proves the independent
+membership test rejects an uncommitted replacement pair. Full CI passes
+against 750 inputs: 401 core, 61 UI and 232 browser/performance checks; p95 7 ms.
+The native development bundle passes strict local signature and real embedded
+PDF/DOCX jobs. Partial/interrupted candidates remain separate. Production
+generation/typed activation remains off.
+
+Next: cover every genuine question producer and lifecycle/successor write, then
+implement typed answer/clear/correction projection, event-aware analysis and complete
+Engine/IPC/editor binding. Source synthesis, feature microtasks, skill/guard selection,
+Qwen-only automatic target execution, sprint review/close and remaining UI/platform
+acceptance remain open. The original pilot stays stopped.
+
 ## Verified decision-packet integration, 7 November
 
 Checkpoint: `research/decision-packet-and-question-assessment/` (738 sources,

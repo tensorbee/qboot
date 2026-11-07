@@ -175,6 +175,22 @@ impl Catalogue {
                 "known document tracking authority is missing or unsupported",
             ));
         }
+        let generation_anchor = init
+            .body
+            .created
+            .contains_key(crate::knowledge::store::generations::CHECKPOINT)
+            || init
+                .body
+                .created
+                .contains_key(crate::knowledge::store::generations::JOURNAL);
+        let generation_marker = state.project.extra.get("question_generation_version");
+        if generation_anchor != generation_marker.is_some()
+            || generation_marker.is_some_and(|v| v.as_integer() != Some(1))
+        {
+            return Err(fail(
+                "known question-generation authority is missing or unsupported",
+            ));
+        }
         let mut result = Self {
             authority_state: authority_state(state)?,
             ..Default::default()

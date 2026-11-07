@@ -29,6 +29,7 @@ use crate::{
 pub mod checkpoint;
 mod documents;
 mod extraction;
+pub(crate) mod generations;
 pub mod inputs;
 pub use documents::DocumentReceiptPage;
 mod presence;

@@ -1,0 +1,14 @@
+{
+  "retained_source_failure_directories": [
+    "sources-Sources-large-disa-64c12-rvations-and-absent-workers-webkit",
+    "sources-Sources-large-extr-bccd6-ally-with-the-model-offline-webkit",
+    "sources-Sources-large-show-777c7-a-completed-scan-extraction-webkit",
+    "sources-Sources-large-show-ebf05-script-timestamp-provenance-webkit",
+    "sources-Sources-small-disa-e8b4f-rvations-and-absent-workers-webkit",
+    "sources-Sources-small-extr-20499-ally-with-the-model-offline-webkit",
+    "sources-Sources-small-rest-b1174-ory-without-a-removal-claim-webkit",
+    "sources-Sources-small-show-cd978-a-completed-scan-extraction-webkit",
+    "sources-Sources-small-show-fb4c4-script-timestamp-provenance-webkit"
+  ],
+  "reason": "Preserve raw error contexts and expected/actual/diff images before reviewing updated receipt-hash baselines."
+}

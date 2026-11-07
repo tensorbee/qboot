@@ -1,0 +1,15 @@
+{
+  "matching_source_inputs": 750,
+  "source_manifest_sha256": "4c18a1cce2c9417f46e2a513c251182a57236658990649486aa4e3360239cc9f",
+  "full_ci_log_sha256": "45912d917fd24fe64155c96623ea4f79eb321c31740ace4fa7e602683d791d81",
+  "full_ci_exit": 0,
+  "seconds": 659.6,
+  "core_unit_tests": 401,
+  "ui_unit_tests": 61,
+  "browser_and_performance_checks": 232,
+  "key_to_frame_p95_ms": 7,
+  "thousand_row_scroll_fps": 59.97,
+  "max_dom_rows": 38,
+  "visual_baselines_reviewed": 11,
+  "limits": "Development checks on this host; no whole-feature Qwen, older hardware or cross-platform qualification."
+}

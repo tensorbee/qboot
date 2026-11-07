@@ -7,6 +7,8 @@ mod feature;
 #[cfg(unix)]
 mod publication;
 mod question_framing;
+#[cfg(unix)]
+mod question_publication;
 mod sprint;
 
 use std::sync::Arc;
@@ -1400,6 +1402,18 @@ impl Engine {
                     inputs.remove(&review::ledger_path(&ledger.run_id));
                     inputs.remove(&review::report_path(&ledger));
                     crate::execution::publication::require_metadata(self.root(), &inputs)?;
+                    #[cfg(unix)]
+                    if kind == Kind::QuestionBatch {
+                        // The escalated ledger is an output of the earlier
+                        // attempt. Pin its current bytes at this explicit
+                        // operator transition, rather than reuse its original
+                        // pre-author absence as the publication baseline.
+                        let path = review::ledger_path(&ledger.run_id);
+                        let file =
+                            crate::fsio::confined::inspect(self.root(), &path, 32 * 1024 * 1024)?
+                                .ok_or_else(|| refused("review ledger is missing"))?;
+                        inputs.insert(path, crate::execution::publication::metadata_token(&file));
+                    }
                     let state = crate::fsio::confined::inspect(
                         self.root(),
                         crate::project::STATE,
@@ -1660,6 +1674,13 @@ impl Engine {
         } else {
             Default::default()
         };
+        #[cfg(unix)]
+        if kind == Kind::QuestionBatch && project.catalogue.is_some() {
+            context::merge_inputs(
+                &mut metadata_inputs,
+                crate::execution::publication::round::inputs(project, &run_id)?,
+            )?;
+        }
         if let Some(catalogue) = &project.catalogue {
             catalogue.require_current(self.root(), &project.state)?;
             metadata_inputs.extend(catalogue.metadata.clone());
@@ -2147,6 +2168,15 @@ impl Engine {
                 }
             }
             Kind::QuestionBatch => {
+                #[cfg(unix)]
+                if project.catalogue.is_some() {
+                    let outcome = self.publish_reviewed_round(value, ledger, reason)?;
+                    // This kind has no automatic finding-question or backlog
+                    // transition postlude; the complete round is already saved.
+                    drop(publication);
+                    self.reload();
+                    return Ok(outcome);
+                }
                 let batch: QuestionBatch = serde_json::from_value(value)
                     .map_err(|e| refused(format!("accepted batch: {e}")))?;
                 let (c, ids) = interview::apply_batch(&project, &scope, &batch, &now_rfc3339());

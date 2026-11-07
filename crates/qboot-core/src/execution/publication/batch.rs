@@ -50,7 +50,7 @@ impl ReadBudget {
     pub(crate) fn new(bytes: usize) -> Self {
         Self { remaining: bytes }
     }
-    fn inspect(
+    pub(crate) fn inspect(
         &mut self,
         root: &Path,
         path: &str,

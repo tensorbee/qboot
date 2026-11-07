@@ -234,8 +234,15 @@ UI and microtask authority path, without broadening execution_scope implicitly.
    checks. Qualify on a fresh real project without frontier-authored target cards
    or frontier-repaired target code.
 
-Typed-answer activation, generation write authority, displayed-version submission
-authority and recoverable canonical answer projection remain unfinished. Existing
+The subsequent question-generation continuation is recorded in
+`handover/work-in-progress/question-generation-continuation/README.md`.
+Actual reviewed-round publication and init-backed generation provenance are now
+implemented for an isolated development fixture, including complete write recovery
+and a STATE-bound prefix. Production generation/typed activation is still off;
+other genuine producers have not yet been routed through the protocol.
+
+Typed-answer activation, generation authority across all producers, displayed-version
+submission authority and recoverable canonical answer projection remain unfinished. Existing
 pairing/store/fragment primitives are data only. Do not reinterpret legacy category
 rows as typed receipts or claim saved answer projections are original raw submissions.
 The contract is in `handover/research/typed-answer-projection-20261106.md` and spec 17.

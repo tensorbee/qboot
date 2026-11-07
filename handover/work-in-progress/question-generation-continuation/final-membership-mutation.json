@@ -1,0 +1,5 @@
+{
+  "mutation": "Remove only committed operation pair-membership comparison after the STATE and affected-round ownership guards were added.",
+  "test_exit_code": 101,
+  "source_restored_sha256": "b62cc945bf3fa0303f2820f5b62c43de5f4d759e78d6e6b6004965b3adf16ac6"
+}

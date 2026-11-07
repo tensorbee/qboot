@@ -1,0 +1,9 @@
+{
+  "purpose": "Stop this owned validation candidate before adding the newly identified STATE generation-prefix guard; not a CI pass.",
+  "root_pid": 81407,
+  "signalled_owned_processes": [
+    81407,
+    81481,
+    91365
+  ]
+}

@@ -66,6 +66,14 @@ impl DesignInputs {
             ),
             ("feature_design_conduct", include_str!("conduct/feature.rs")),
             (
+                "question_round_publication",
+                include_str!("execution/publication/round.rs"),
+            ),
+            (
+                "question_publication_conduct",
+                include_str!("conduct/question_publication.rs"),
+            ),
+            (
                 "feature_review_admission",
                 include_str!("review/feature_admission.rs"),
             ),
@@ -137,6 +145,10 @@ impl DesignInputs {
                 include_str!("knowledge/store/question_pairs.rs"),
             ),
             ("typed_question_row", include_str!("knowledge/input/row.rs")),
+            (
+                "question_generation_store",
+                include_str!("knowledge/store/generations.rs"),
+            ),
             (
                 "typed_input_evidence",
                 include_str!("knowledge/input/evidence.rs"),

@@ -1,0 +1,20 @@
+   Compiling qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+   Compiling qboot-testkit v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-testkit)
+error[E0433]: cannot find `EscalationAction` in `engine`
+   --> crates/qboot-core/src/conduct/question_publication.rs:256:106
+    |
+256 | ...d.clone(), action:crate::engine::EscalationAction::AcceptOverride {reason:"The invitation label is already suitable for the pilo...
+    |                                     ^^^^^^^^^^^^^^^^ could not find `EscalationAction` in `engine`
+    |
+help: consider importing this enum
+    |
+ 66 +     use crate::conduct::EscalationAction;
+    |
+help: if you import `EscalationAction`, refer to it directly
+    |
+256 -         let result = engine.run(Command::ResolveEscalation {run_id:run_id.clone(), action:crate::engine::EscalationAction::AcceptOverride {reason:"The invitation label is already suitable for the pilot.".into()}}).await;
+256 +         let result = engine.run(Command::ResolveEscalation {run_id:run_id.clone(), action:EscalationAction::AcceptOverride {reason:"The invitation label is already suitable for the pilot.".into()}}).await;
+    |
+
+For more information about this error, try `rustc --explain E0433`.
+error: could not compile `qboot-core` (lib test) due to 1 previous error

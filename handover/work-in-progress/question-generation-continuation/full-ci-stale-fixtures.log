@@ -1,0 +1,56 @@
+Prepared debug extractor for aarch64-apple-darwin: 12446416 bytes, bbde2d79a624f3f6a960d4fbc84da4c0f2ad30a855d1456bd63ee803727491c3
+== fmt ==
+== clippy ==
+    Checking qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+   Compiling qboot-app v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-app)
+    Checking qboot-testkit v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-testkit)
+    Checking qboot-extract-worker v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-extract-worker)
+    Checking qboot-model v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-model)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 41.07s
+== test ==
+   Compiling qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+   Compiling qboot-app v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-app)
+   Compiling qboot-testkit v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-testkit)
+   Compiling qboot-extract-worker v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-extract-worker)
+   Compiling qboot-model v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-model)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 48.97s
+     Running unittests src/lib.rs (target/debug/deps/qboot_app-c525d0b26af5f78a)
+
+running 6 tests
+test notifications::tests::notices_respect_focus_and_the_users_setting ... ok
+test menu::tests::menu_ids_round_trip ... ok
+test prefs::tests::invalid_or_out_of_range_values_fall_back ... ok
+test prefs::tests::round_trip_preserves_unknown_tables ... ok
+test projects::source_job_tests::source_jobs_are_window_scoped_cancelled_on_close_and_cleared_only_by_their_owner ... ok
+test extractor::tests::prepared_application_payload_is_pinned_and_tampering_is_rejected ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.25s
+
+     Running unittests src/main.rs (target/debug/deps/qboot_app-16102d22fe6b138d)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/bindings.rs (target/debug/deps/bindings-0dac04fe3dd0dee3)
+
+running 1 test
+test bindings_are_up_to_date ... FAILED
+
+failures:
+
+---- bindings_are_up_to_date stdout ----
+
+thread 'bindings_are_up_to_date' (2434802) panicked at crates/qboot-app/tests/bindings.rs:1369:13:
+/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-app/../../app/src/ipc/fixtures.gen.ts is out of date: run `cargo xtask bindings`
+line 4144: saved "      \"version\": 13,"; generated "      \"version\": 14,"
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    bindings_are_up_to_date
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 22.66s
+
+error: test failed, to rerun pass `-p qboot-app --test bindings`
+Error: ci step `test` failed (exit status: 101)

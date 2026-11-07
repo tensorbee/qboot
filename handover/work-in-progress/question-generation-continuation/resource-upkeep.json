@@ -1,0 +1,9 @@
+{
+  "owned_temporary_image_review_cache_removed": "/private/tmp/qboot-generation-image-review",
+  "removed_bytes": 78669504,
+  "obsolete_qboot_stacks_found": 0,
+  "unused_qboot_worktrees_found": 0,
+  "other_project_running_containers_preserved": 6,
+  "active_volume_available": "about 1 TiB",
+  "scope": "Only this completed temporary image-review cache was removed; active build caches, other projects, pilot, bundles and immutable evidence preserved."
+}

@@ -1,0 +1,12 @@
+{
+  "purpose": "Stop owned validation before the new dirty affected-round regression and ownership guard; not a complete CI pass.",
+  "root_pids": [
+    25632
+  ],
+  "signalled_owned_processes": [
+    25632,
+    37018,
+    37020,
+    37435
+  ]
+}

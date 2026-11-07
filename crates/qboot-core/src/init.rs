@@ -122,6 +122,25 @@ pub fn config_toml(intake: &Intake) -> String {
 
 /// Create the project. Refused when `root` already is one.
 pub fn init(root: &Path, intake: &Intake, options: &InitOptions) -> Result<InitReport, CoreError> {
+    init_inner(root, intake, options, false)
+}
+
+// An isolated generation fixture must have actual initialization evidence.
+// Production activation waits for every question producer and typed intake.
+#[cfg(all(test, unix))]
+pub(crate) fn init_generation_fixture(
+    root: &Path,
+    intake: &Intake,
+) -> Result<InitReport, CoreError> {
+    init_inner(root, intake, &InitOptions::default(), true)
+}
+
+fn init_inner(
+    root: &Path,
+    intake: &Intake,
+    options: &InitOptions,
+    generation: bool,
+) -> Result<InitReport, CoreError> {
     if is_project(root) {
         return Err(CoreError::AlreadyInitialised(root.display().to_string()));
     }
@@ -164,6 +183,22 @@ pub fn init(root: &Path, intake: &Intake, options: &InitOptions) -> Result<InitR
     let mut state = StateFile::default();
     state.project.catalogue_version = Some(1);
     state.project.knowledge_version = Some(1);
+    if generation {
+        state
+            .project
+            .extra
+            .insert("question_generation_version".into(), 1.into());
+        state
+            .project
+            .extra
+            .insert("question_generation_sequence".into(), 0.into());
+        #[cfg(unix)]
+        {
+            use crate::knowledge::store::generations;
+            plan.required(generations::CHECKPOINT, &generations::initial()?)?;
+            plan.required(generations::JOURNAL, "")?;
+        }
+    }
     state.refresh_phase();
     plan.required(STATE, &state.write())?;
     plan.required(IDS, &Ids::default().write())?;

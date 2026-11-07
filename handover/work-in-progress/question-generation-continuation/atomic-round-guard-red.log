@@ -1,0 +1,28 @@
+   Compiling qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+   Compiling qboot-testkit v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-testkit)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 7.73s
+     Running unittests src/lib.rs (target/debug/deps/qboot_core-42371714ff1a0ef5)
+
+running 3 tests
+
+thread 'conduct::question_publication::tests::a_missing_later_payload_blocks_all_further_round_writes' (2276476) panicked at crates/qboot-core/src/conduct/question_publication.rs:207:13:
+assertion `left == right` failed: no writes before all required payloads are verified
+  left: Some([35, 32, 86, 105, 115, 105, 111, 110, 32, 194, 183, 32, 82, 111, 117, 110, 100, 32, 48, 49, 10, 10, 60, 33, 45, 45, 32, 113, 98, 111, 111, 116, 58, 114, 111, 117, 110, 100, 32, 108, 97, 121, 101, 114, 61, 118, 105, 115, 105, 111, 110, 32, 110, 117, 109, 98, 101, 114, 61, 49, 32, 99, 114, 101, 97, 116, 101, 100, 61, 50, 48, 50, 54, 45, 49, 49, 45, 48, 55, 84, 49, 57, 58, 49, 49, 58, 53, 49, 90, 32, 45, 45, 62, 10, 10, 60, 33, 45, 45, 32, 113, 98, 111, 111, 116, 58, 113, 117, 101, 115, 116, 105, 111, 110, 32, 105, 100, 61, 81, 45, 86, 73, 83, 45, 48, 48, 49, 32, 99, 97, 116, 101, 103, 111, 114, 121, 61, 97, 99, 116, 111, 114, 115, 32, 112, 114, 105, 111, 114, 105, 116, 121, 61, 49, 32, 45, 45, 62, 10, 42, 42, 87, 104, 111, 32, 115, 101, 110, 100, 115, 32, 105, 110, 118, 105, 116, 97, 116, 105, 111, 110, 115, 63, 42, 42, 10, 10, 87, 104, 121, 58, 32, 84, 104, 105, 115, 32, 100, 101, 116, 101, 114, 109, 105, 110, 101, 115, 32, 114, 101, 115, 112, 111, 110, 115, 105, 98, 105, 108, 105, 116, 121, 46, 10, 10, 87, 104, 121, 32, 116, 104, 105, 115, 32, 105, 115, 32, 114, 101, 99, 111, 109, 109, 101, 110, 100, 101, 100, 58, 32, 67, 111, 111, 114, 100, 105, 110, 97, 116, 111, 114, 115, 32, 109, 97, 110, 97, 103, 101, 32, 105, 110, 118, 105, 116, 97, 116, 105, 111, 110, 115, 46, 10, 80, 114, 111, 112, 111, 115, 101, 100, 32, 100, 101, 102, 97, 117, 108, 116, 58, 32, 67, 111, 111, 114, 100, 105, 110, 97, 116, 111, 114, 10, 79, 112, 116, 105, 111, 110, 115, 58, 32, 67, 111, 111, 114, 100, 105, 110, 97, 116, 111, 114, 32, 194, 183, 32, 80, 105, 108, 111, 116, 32, 117, 115, 101, 114, 10, 60, 33, 45, 45, 32, 47, 113, 98, 111, 111, 116, 58, 113, 117, 101, 115, 116, 105, 111, 110, 32, 45, 45, 62, 10, 10, 60, 33, 45, 45, 32, 113, 98, 111, 111, 116, 58, 97, 110, 115, 119, 101, 114, 32, 105, 100, 61, 81, 45, 86, 73, 83, 45, 48, 48, 49, 32, 45, 45, 62, 10, 60, 33, 45, 45, 32, 47, 113, 98, 111, 111, 116, 58, 97, 110, 115, 119, 101, 114, 32, 45, 45, 62, 10])
+ right: None
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+thread 'conduct::question_publication::tests::a_round_cannot_adopt_an_after_target_before_installing_its_intent' (2276477) panicked at crates/qboot-core/src/conduct/question_publication.rs:188:9:
+a foreign matching output must not be adopted as an unpublished baseline
+test conduct::question_publication::tests::a_missing_later_payload_blocks_all_further_round_writes ... FAILED
+test conduct::question_publication::tests::a_round_cannot_adopt_an_after_target_before_installing_its_intent ... FAILED
+test conduct::question_publication::tests::an_interrupted_reviewed_round_recovers_without_repeating_the_model ... ok
+
+failures:
+
+failures:
+    conduct::question_publication::tests::a_missing_later_payload_blocks_all_further_round_writes
+    conduct::question_publication::tests::a_round_cannot_adopt_an_after_target_before_installing_its_intent
+
+test result: FAILED. 1 passed; 2 failed; 0 ignored; 0 measured; 386 filtered out; finished in 8.11s
+
+error: test failed, to rerun pass `-p qboot-core --lib`

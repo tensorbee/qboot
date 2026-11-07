@@ -1,0 +1,39 @@
+   Compiling qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+   Compiling qboot-testkit v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-testkit)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 8.91s
+     Running unittests src/lib.rs (target/debug/deps/qboot_core-42371714ff1a0ef5)
+
+running 8 tests
+
+thread 'conduct::question_publication::tests::retrying_a_committed_generation_acknowledges_without_restoring_old_answers' (2399463) panicked at crates/qboot-core/src/conduct/question_publication.rs:355:14:
+called `Result::unwrap()` on an `Err` value: Parse(ParseError { code: "knowledge.store.integrity", path: ".qboot/knowledge", line: 1, message: "No such file or directory (os error 2)" })
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+test conduct::question_publication::tests::retrying_a_committed_generation_acknowledges_without_restoring_old_answers ... FAILED
+
+thread 'conduct::question_publication::tests::generated_membership_is_required_even_for_registered_rows_and_retained_pairs' (2399461) panicked at crates/qboot-core/src/conduct/question_publication.rs:355:14:
+called `Result::unwrap()` on an `Err` value: Parse(ParseError { code: "knowledge.store.integrity", path: ".qboot/knowledge", line: 1, message: "No such file or directory (os error 2)" })
+
+thread 'conduct::question_publication::tests::a_reviewed_round_records_the_actual_generated_pair' (2399457) panicked at crates/qboot-core/src/conduct/question_publication.rs:322:14:
+called `Result::unwrap()` on an `Err` value: Parse(ParseError { code: "knowledge.store.integrity", path: ".qboot/knowledge", line: 1, message: "No such file or directory (os error 2)" })
+
+thread 'conduct::question_publication::tests::generation_and_complete_round_recover_at_every_output_boundary' (2399462) panicked at crates/qboot-core/src/conduct/question_publication.rs:478:84:
+called `Result::unwrap()` on an `Err` value: Os { code: 2, kind: NotFound, message: "No such file or directory" }
+test conduct::question_publication::tests::a_reviewed_round_records_the_actual_generated_pair ... FAILED
+test conduct::question_publication::tests::generation_and_complete_round_recover_at_every_output_boundary ... FAILED
+test conduct::question_publication::tests::generated_membership_is_required_even_for_registered_rows_and_retained_pairs ... FAILED
+test conduct::question_publication::tests::a_round_cannot_adopt_an_after_target_before_installing_its_intent ... ok
+test conduct::question_publication::tests::a_missing_later_payload_blocks_all_further_round_writes ... ok
+test conduct::question_publication::tests::an_explicit_question_review_override_keeps_its_real_authority ... ok
+test conduct::question_publication::tests::an_interrupted_reviewed_round_recovers_without_repeating_the_model ... ok
+
+failures:
+
+failures:
+    conduct::question_publication::tests::a_reviewed_round_records_the_actual_generated_pair
+    conduct::question_publication::tests::generated_membership_is_required_even_for_registered_rows_and_retained_pairs
+    conduct::question_publication::tests::generation_and_complete_round_recover_at_every_output_boundary
+    conduct::question_publication::tests::retrying_a_committed_generation_acknowledges_without_restoring_old_answers
+
+test result: FAILED. 4 passed; 4 failed; 0 ignored; 0 measured; 386 filtered out; finished in 9.87s
+
+error: test failed, to rerun pass `-p qboot-core --lib`

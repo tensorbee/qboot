@@ -1,0 +1,868 @@
+//! Recoverable publication of reviewed questions and their complete metadata.
+
+use super::*;
+use crate::execution::publication::round::Intent;
+
+impl Engine {
+    pub(super) fn publish_reviewed_round(
+        &self,
+        value: Value,
+        ledger: Ledger,
+        reason: Option<String>,
+    ) -> Result<Outcome, CoreError> {
+        self.writable()?;
+        let project = Project::load(self.root())?;
+        if let Some((round, questions)) =
+            crate::knowledge::store::generations::committed_round(&project, &ledger, &value)?
+        {
+            return Ok(Outcome::Round { round, questions });
+        }
+        crate::execution::require_current(&ledger, self.root())?;
+        let scope = ledger.scope.clone();
+        let batch: QuestionBatch =
+            serde_json::from_value(value.clone()).map_err(|e| refused(e.to_string()))?;
+        let round = interview::last_round(&project, &scope).map_or(1, |(n, _)| n + 1);
+        let created = now_rfc3339();
+        let (changes, questions) = interview::apply_batch(&project, &scope, &batch, &created);
+        let intent = Intent::prepare(&project, value, ledger, changes, round, created, reason)?;
+        let outputs: Vec<_> = intent.outputs().collect();
+        let result = intent.apply(self.root(), |point| {
+            if point > 0 && point <= outputs.len() {
+                let (path, content) = outputs[point - 1];
+                self.inner
+                    .tags
+                    .record(&self.root().join(path), content.as_bytes());
+            }
+            self.publication_checkpoint(&scope, point)
+        });
+        self.question_publication_changed(&intent);
+        if let Err(error) = result {
+            self.emit(Event::Notice {level:NoticeLevel::Warning,text:"Saving the reviewed interview was interrupted. Reload or reopen to recover; outside edits will be preserved.".into()});
+            return Err(error);
+        }
+        Ok(Outcome::Round { round, questions })
+    }
+
+    pub(super) fn question_publication_changed(&self, intent: &Intent) {
+        if let Ok(project) = Project::load(self.root()) {
+            *self
+                .inner
+                .project
+                .write()
+                .unwrap_or_else(|e| e.into_inner()) = project;
+        }
+        self.bump();
+        for (path, content) in intent.outputs() {
+            if crate::fsio::read_project(self.root(), path, 16 * 1024 * 1024)
+                .is_ok_and(|b| b.as_deref() == Some(content.as_bytes()))
+            {
+                self.emit(Event::FileChanged {
+                    path: path.into(),
+                    origin: crate::engine::ChangeOrigin::Qboot,
+                });
+            }
+        }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    #![allow(clippy::unwrap_used)]
+    use crate::{
+        Layer,
+        engine::{Command, Engine},
+        init::{InitOptions, init},
+        intake::{IntakeAnswers, IntakeDefaults, resolve},
+        project::{Project, QUESTIONS},
+    };
+    use qboot_model::{Capabilities, Client, ModelConfig, SchemaStore, ServerProfile};
+    use qboot_testkit::mock::{MockServer, Scenario, ScriptedCall};
+    use serde_json::json;
+    use std::{fs, sync::Arc};
+
+    fn batch() -> serde_json::Value {
+        json!({"questions":[{"key":"tmp:1","category":"actors","question":"Who sends invitations?","why":"This determines responsibility.","recommendation_reason":"Coordinators manage invitations.","proposed_default":"Coordinator","options":["Coordinator","Pilot user"],"priority":1,"blocks":[]}],"contradictions":[],"coverage_view":[]})
+    }
+    async fn setup(
+        calls: Vec<ScriptedCall>,
+        lenses: &str,
+    ) -> (tempfile::TempDir, Engine, MockServer) {
+        let temp = tempfile::tempdir().unwrap();
+        let root = temp.path().join("project");
+        let intake = resolve(
+            &IntakeAnswers {
+                purpose: Some("Track onboarding progress.".into()),
+                users: vec!["Coordinator: sends invitations".into()],
+                project_type: Some("cli".into()),
+                ..Default::default()
+            },
+            &IntakeDefaults::for_folder("project"),
+        )
+        .unwrap();
+        if lenses == "generation-fixture" {
+            crate::init::init_generation_fixture(&root, &intake).unwrap();
+        } else {
+            init(&root, &intake, &InitOptions::default()).unwrap();
+        }
+        let lenses = if lenses == "generation-fixture" {
+            "[]"
+        } else {
+            lenses
+        };
+        let config = root.join("qboot.toml");
+        fs::write(
+            &config,
+            format!(
+                "{}\n[review.lenses]\noperator_questions={lenses}\n",
+                fs::read_to_string(&config).unwrap()
+            ),
+        )
+        .unwrap();
+        let server = MockServer::start(Scenario::new(calls)).await.unwrap();
+        let engine = Engine::open(&root, false).unwrap();
+        let client = Client::new(
+            ModelConfig {
+                base_url: server.base_url(),
+                ..Default::default()
+            },
+            Capabilities::for_profile(ServerProfile::LlamaCpp),
+            Arc::new(SchemaStore::builtin().unwrap()),
+        )
+        .unwrap();
+        engine.set_model(Some(Arc::new(client)));
+        engine
+            .run(Command::StartLayer {
+                layer: Layer::Vision,
+            })
+            .await
+            .unwrap();
+        (temp, engine, server)
+    }
+    async fn interrupted(point: usize) -> (tempfile::TempDir, Engine, MockServer) {
+        let (temp, engine, server) = setup(
+            vec![ScriptedCall::new("interviewer", &batch().to_string())],
+            "[]",
+        )
+        .await;
+        let root = temp.path().join("project");
+        let before = fs::read(root.join(QUESTIONS)).unwrap();
+        *engine.inner.publication_fault.lock().unwrap() = Some(("vision".into(), point));
+        let result = engine
+            .run(Command::RunRound {
+                scope: "vision".into(),
+            })
+            .await;
+        assert!(
+            result.is_err(),
+            "a publication interruption must not report a completed round: {result:?}"
+        );
+        if point == 0 {
+            assert_eq!(fs::read(root.join(QUESTIONS)).unwrap(), before);
+        }
+        assert!(crate::execution::publication::pending(&root));
+        (temp, engine, server)
+    }
+
+    #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+    async fn an_interrupted_reviewed_round_recovers_without_repeating_the_model() {
+        // Ten producer files plus the ledger, report and final STATE.
+        for point in 0..=14 {
+            let (temp, engine, server) = interrupted(point).await;
+            let root = temp.path().join("project");
+            let pending = fs::read(root.join(".qboot/execution/publication.json")).unwrap();
+            let intent: serde_json::Value = serde_json::from_slice(&pending).unwrap();
+            let outputs = intent["body"]["writes"].as_array().unwrap();
+            assert_eq!(outputs.len(), 13);
+            let readonly = Engine::open(&root, true).unwrap();
+            assert_eq!(
+                fs::read(root.join(".qboot/execution/publication.json")).unwrap(),
+                pending
+            );
+            drop(readonly);
+            drop(engine);
+            let reopened = Engine::open(&root, false).unwrap();
+            assert!(!crate::execution::publication::pending(&root));
+            for output in outputs {
+                assert_eq!(
+                    fs::read(root.join(output["path"].as_str().unwrap())).unwrap(),
+                    output["content"].as_str().unwrap().as_bytes()
+                );
+            }
+            let project = Project::load(&root).unwrap();
+            assert_eq!(project.questions.items.len(), 1);
+            assert_eq!(project.state.get(Layer::Vision).rounds, 1);
+            assert!(project.registered_artifact("docs/interview/vision/round-01.md"));
+            drop(reopened);
+            drop(Engine::open(&root, false).unwrap());
+            assert_eq!(server.requests().len(), 1);
+            assert!(server.failures().is_empty(), "{:?}", server.failures());
+            assert_eq!(server.remaining(), 0);
+        }
+    }
+
+    #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+    async fn a_round_cannot_adopt_an_after_target_before_installing_its_intent() {
+        let (temp, _engine, _server) = interrupted(0).await;
+        let root = temp.path().join("project");
+        let path = root.join(".qboot/execution/publication.json");
+        let bytes = fs::read(&path).unwrap();
+        let frozen: serde_json::Value = serde_json::from_slice(&bytes).unwrap();
+        let intent = crate::execution::publication::round::Intent::load(&root)
+            .unwrap()
+            .unwrap();
+        fs::remove_file(&path).unwrap();
+        let output = frozen["body"]["writes"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .find(|w| w["before"].is_null())
+            .unwrap();
+        let target = root.join(output["path"].as_str().unwrap());
+        fs::create_dir_all(target.parent().unwrap()).unwrap();
+        fs::write(&target, output["content"].as_str().unwrap()).unwrap();
+        let before_questions = fs::read(root.join(QUESTIONS)).unwrap();
+        assert!(
+            intent.apply(&root, |_| Ok(())).is_err(),
+            "a foreign matching output must not be adopted as an unpublished baseline"
+        );
+        assert!(!path.exists());
+        assert_eq!(fs::read(root.join(QUESTIONS)).unwrap(), before_questions);
+        assert_eq!(
+            fs::read(target).unwrap(),
+            output["content"].as_str().unwrap().as_bytes()
+        );
+    }
+
+    #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+    async fn a_missing_later_payload_blocks_all_further_round_writes() {
+        let (temp, _engine, _server) = interrupted(0).await;
+        let root = temp.path().join("project");
+        let path = root.join(".qboot/execution/publication.json");
+        let bytes = fs::read(&path).unwrap();
+        let frozen: serde_json::Value = serde_json::from_slice(&bytes).unwrap();
+        let outputs = frozen["body"]["writes"].as_array().unwrap();
+        let before: Vec<_> = outputs
+            .iter()
+            .map(|w| fs::read(root.join(w["path"].as_str().unwrap())).ok())
+            .collect();
+        fs::remove_file(root.join(outputs.last().unwrap()["payload"].as_str().unwrap())).unwrap();
+        let intent = crate::execution::publication::round::Intent::load(&root)
+            .unwrap()
+            .unwrap();
+        assert!(intent.apply(&root, |_| Ok(())).is_err());
+        for (output, original) in outputs.iter().zip(before) {
+            assert_eq!(
+                fs::read(root.join(output["path"].as_str().unwrap())).ok(),
+                original,
+                "no writes before all required payloads are verified"
+            );
+        }
+        assert_eq!(fs::read(path).unwrap(), bytes);
+    }
+
+    #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+    async fn an_explicit_question_review_override_keeps_its_real_authority() {
+        let original = batch();
+        let mut repaired = original.clone();
+        repaired["questions"][0]["why"] = json!("This assigns invitation responsibility.");
+        let critique = json!({"lens":"prose","findings":[{"severity":"blocking","claim":"Use a more specific invitation label.","evidence":{"kind":"excerpt","doc":"questions","excerpt":"Who sends invitations?"},"fix":"Use the project invitation label."}]}).to_string();
+        let (temp, engine, server) = setup(
+            vec![
+                ScriptedCall::new("interviewer", &original.to_string()),
+                ScriptedCall::new("reviewer", &critique),
+                ScriptedCall::new("repairer", &repaired.to_string()),
+                ScriptedCall::new("reviewer", &critique),
+            ],
+            "[\"prose\"]",
+        )
+        .await;
+        let result = engine
+            .run(Command::RunRound {
+                scope: "vision".into(),
+            })
+            .await
+            .unwrap();
+        let crate::engine::Outcome::Escalated { run_id, .. } = result else {
+            panic!("expected a real critique-only escalation: {result:?}")
+        };
+        let result = engine
+            .run(Command::ResolveEscalation {
+                run_id: run_id.clone(),
+                action: crate::conduct::EscalationAction::AcceptOverride {
+                    reason: "The invitation label is already suitable for the pilot.".into(),
+                },
+            })
+            .await;
+        assert!(
+            matches!(result, Ok(crate::engine::Outcome::Round { .. })),
+            "explicit override must publish its reviewed candidate: {result:?}"
+        );
+        let project = Project::load(&temp.path().join("project")).unwrap();
+        assert_eq!(project.questions.items.len(), 1);
+        assert_eq!(
+            project.state.review["docs/interview/vision/round-01.md"].status,
+            crate::review::ReviewStatus::Overridden
+        );
+        assert_eq!(server.requests().len(), 4);
+        assert!(server.failures().is_empty(), "{:?}", server.failures());
+    }
+
+    #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+    async fn a_reviewed_round_records_the_actual_generated_pair() {
+        let (temp, engine, server) = setup(
+            vec![ScriptedCall::new("interviewer", &batch().to_string())],
+            "generation-fixture",
+        )
+        .await;
+        engine
+            .run(Command::RunRound {
+                scope: "vision".into(),
+            })
+            .await
+            .unwrap();
+        let root = temp.path().join("project");
+        let project = Project::load(&root).unwrap();
+        let row = &project.questions.items[0];
+        assert!(
+            row.extra
+                .get("generation_operation")
+                .and_then(toml::Value::as_str)
+                .is_some(),
+            "an anchored reviewed round must record its real generation operation"
+        );
+        assert!(
+            row.extra
+                .get("generation_pair")
+                .and_then(toml::Value::as_str)
+                .is_some(),
+            "an anchored reviewed round must bind the actual displayed question block"
+        );
+        assert_eq!(server.requests().len(), 1);
+    }
+
+    async fn generated() -> (tempfile::TempDir, Engine, MockServer) {
+        let fixture = setup(
+            vec![ScriptedCall::new("interviewer", &batch().to_string())],
+            "generation-fixture",
+        )
+        .await;
+        fixture
+            .1
+            .run(Command::RunRound {
+                scope: "vision".into(),
+            })
+            .await
+            .unwrap();
+        fixture
+    }
+
+    #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+    async fn generated_membership_is_required_even_for_registered_rows_and_retained_pairs() {
+        let (temp, engine, _server) = generated().await;
+        let root = temp.path().join("project");
+        let original = fs::read(root.join(QUESTIONS)).unwrap();
+        let project = Project::load(&root).unwrap();
+        let qid = &project.questions.items[0].id;
+        let store = crate::knowledge::store::Store::open_read(&root).unwrap();
+        let pair = store.generated_question_pair(qid, "vision").unwrap();
+        assert_eq!(pair.question().why, project.questions.items[0].why);
+        assert!(
+            pair.block()
+                .contains("Why this is recommended: Coordinators manage invitations.")
+        );
+        assert!(store.generated_question_pair(qid, "contracts").is_err());
+        for mutation in ["operation", "meaning", "duplicate"] {
+            let mut questions = project.questions.clone();
+            match mutation {
+                "operation" => {
+                    questions.items[0].extra.insert(
+                        "generation_operation".into(),
+                        "copied-uncommitted-operation".into(),
+                    );
+                }
+                "meaning" => {
+                    questions.items[0].proposed_default = "Pilot user".into();
+                }
+                _ => {
+                    questions.items.push(questions.items[0].clone());
+                }
+            }
+            engine
+                .write(
+                    QUESTIONS,
+                    crate::formats::stores::write(&questions).as_bytes(),
+                )
+                .unwrap();
+            assert!(
+                store.generated_question_pair(qid, "vision").is_err(),
+                "{mutation} must not gain authority from registration or retained pair bytes"
+            );
+            engine.write(QUESTIONS, &original).unwrap();
+            assert_eq!(store.generated_question_pair(qid, "vision").unwrap(), pair);
+        }
+        engine
+            .run(Command::SetAnswer {
+                scope: "vision".into(),
+                qid: qid.clone(),
+                answer: "1".into(),
+            })
+            .await
+            .unwrap();
+        assert_eq!(
+            store.generated_question_pair(qid, "vision").unwrap(),
+            pair,
+            "answer/status-only writes preserve generation"
+        );
+    }
+
+    #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+    async fn retrying_a_committed_generation_acknowledges_without_restoring_old_answers() {
+        let (temp, engine, server) = generated().await;
+        let root = temp.path().join("project");
+        let project = Project::load(&root).unwrap();
+        let row = &project.questions.items[0];
+        let run = row.extra["generation_operation"].as_str().unwrap();
+        let ledger: crate::review::Ledger = toml::from_str(
+            &fs::read_to_string(root.join(crate::review::ledger_path(run))).unwrap(),
+        )
+        .unwrap();
+        engine
+            .run(Command::SetAnswer {
+                scope: "vision".into(),
+                qid: row.id.clone(),
+                answer: "1".into(),
+            })
+            .await
+            .unwrap();
+        let paths = [
+            QUESTIONS,
+            crate::project::IDS,
+            crate::project::STATE,
+            "docs/interview/vision/round-01.md",
+            ".qboot/knowledge/generations.jsonl",
+            ".qboot/knowledge/generations.json",
+        ];
+        let before: Vec<_> = paths
+            .iter()
+            .map(|p| fs::read(root.join(p)).unwrap())
+            .collect();
+        let outcome = engine.publish_reviewed_round(batch(), ledger, None);
+        assert!(
+            matches!(outcome, Ok(crate::engine::Outcome::Round { round: 1, .. })),
+            "committed generation retries must precede stale source checks: {outcome:?}"
+        );
+        for (path, bytes) in paths.iter().zip(before) {
+            assert_eq!(fs::read(root.join(path)).unwrap(), bytes);
+        }
+        assert_eq!(server.requests().len(), 1);
+    }
+
+    #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+    async fn generation_and_complete_round_recover_at_every_output_boundary() {
+        for point in 0..=16 {
+            let (temp, engine, server) = setup(
+                vec![ScriptedCall::new("interviewer", &batch().to_string())],
+                "generation-fixture",
+            )
+            .await;
+            let root = temp.path().join("project");
+            *engine.inner.publication_fault.lock().unwrap() = Some(("vision".into(), point));
+            assert!(
+                engine
+                    .run(Command::RunRound {
+                        scope: "vision".into()
+                    })
+                    .await
+                    .is_err()
+            );
+            let pending = fs::read(root.join(".qboot/execution/publication.json")).unwrap();
+            let frozen: serde_json::Value = serde_json::from_slice(&pending).unwrap();
+            let outputs = frozen["body"]["writes"].as_array().unwrap();
+            assert_eq!(outputs.len(), 15);
+            let store = crate::knowledge::store::Store::open_read(&root).unwrap();
+            assert!(
+                store
+                    .generated_question_pair("Q-VIS-001", "vision")
+                    .is_err()
+            );
+            drop(store);
+            drop(Engine::open(&root, true).unwrap());
+            assert_eq!(
+                fs::read(root.join(".qboot/execution/publication.json")).unwrap(),
+                pending
+            );
+            drop(engine);
+            drop(Engine::open(&root, false).unwrap());
+            assert!(!crate::execution::publication::pending(&root));
+            for output in outputs {
+                assert_eq!(
+                    fs::read(root.join(output["path"].as_str().unwrap())).unwrap(),
+                    output["content"].as_str().unwrap().as_bytes()
+                );
+            }
+            let store = crate::knowledge::store::Store::open_read(&root).unwrap();
+            let pair = store
+                .generated_question_pair("Q-VIS-001", "vision")
+                .unwrap();
+            assert_eq!(pair.question().text, "Who sends invitations?");
+            assert_eq!(server.requests().len(), 1);
+            assert!(server.failures().is_empty(), "{:?}", server.failures());
+        }
+    }
+
+    #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+    async fn damaged_generation_evidence_stops_before_any_additional_output() {
+        use std::os::unix::fs::{PermissionsExt, symlink};
+        for damage in [
+            "object",
+            "object_mode",
+            "payload",
+            "payload_link",
+            "journal_tail",
+            "early_checkpoint",
+        ] {
+            let (temp, engine, server) = setup(
+                vec![ScriptedCall::new("interviewer", &batch().to_string())],
+                "generation-fixture",
+            )
+            .await;
+            let root = temp.path().join("project");
+            *engine.inner.publication_fault.lock().unwrap() = Some(("vision".into(), 0));
+            assert!(
+                engine
+                    .run(Command::RunRound {
+                        scope: "vision".into()
+                    })
+                    .await
+                    .is_err()
+            );
+            let pending = fs::read(root.join(".qboot/execution/publication.json")).unwrap();
+            let frozen: serde_json::Value = serde_json::from_slice(&pending).unwrap();
+            let outputs = frozen["body"]["writes"].as_array().unwrap();
+            let object = root.join(".qboot/knowledge/objects").join(
+                frozen["body"]["generation"]["receipt"]["id"]
+                    .as_str()
+                    .unwrap(),
+            );
+            let payload = root.join(outputs[outputs.len() - 2]["payload"].as_str().unwrap());
+            match damage {
+                "object" => {
+                    fs::remove_file(&object).unwrap();
+                }
+                "object_mode" => {
+                    fs::set_permissions(&object, fs::Permissions::from_mode(0o644)).unwrap();
+                }
+                "payload" => {
+                    fs::remove_file(&payload).unwrap();
+                }
+                "payload_link" => {
+                    fs::remove_file(&payload).unwrap();
+                    symlink(&object, &payload).unwrap();
+                }
+                "journal_tail" => {
+                    fs::write(
+                        root.join(".qboot/knowledge/generations.jsonl"),
+                        b"foreign tail\n",
+                    )
+                    .unwrap();
+                }
+                _ => {
+                    let cp = outputs.last().unwrap();
+                    fs::write(
+                        root.join(cp["path"].as_str().unwrap()),
+                        cp["content"].as_str().unwrap(),
+                    )
+                    .unwrap();
+                }
+            }
+            let before: Vec<_> = outputs
+                .iter()
+                .map(|w| fs::read(root.join(w["path"].as_str().unwrap())).ok())
+                .collect();
+            let intent = crate::execution::publication::round::Intent::load(&root)
+                .unwrap()
+                .unwrap();
+            assert!(intent.apply(&root, |_| Ok(())).is_err(), "{damage}");
+            for (output, original) in outputs.iter().zip(before) {
+                assert_eq!(
+                    fs::read(root.join(output["path"].as_str().unwrap())).ok(),
+                    original,
+                    "{damage} must preserve every destination"
+                );
+            }
+            assert_eq!(
+                fs::read(root.join(".qboot/execution/publication.json")).unwrap(),
+                pending
+            );
+            assert_eq!(server.requests().len(), 1);
+        }
+    }
+
+    #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+    async fn an_empty_generation_and_a_decorated_contradiction_preserve_actual_producer_bytes() {
+        let mut contradiction = batch();
+        contradiction["contradictions"] = json!([{"between":["A-INTAKE-I6","A-INTAKE-I7"],"explanation":"The intake defaults need confirmation.","question":"Which deployment should the pilot use?","why":"Deployment determines the integration boundary.","proposed_default":"Local pilot","options":["Local pilot","Hosted pilot"],"recommendation_reason":"A local pilot keeps the initial deployment simple."}]);
+        for batch in [
+            json!({"questions":[],"contradictions":[],"coverage_view":[]}),
+            contradiction,
+        ] {
+            let (temp, engine, server) = setup(
+                vec![ScriptedCall::new("interviewer", &batch.to_string())],
+                "generation-fixture",
+            )
+            .await;
+            engine
+                .run(Command::RunRound {
+                    scope: "vision".into(),
+                })
+                .await
+                .unwrap();
+            let root = temp.path().join("project");
+            let project = Project::load(&root).unwrap();
+            let count = if batch["questions"].as_array().unwrap().is_empty() {
+                0
+            } else {
+                2
+            };
+            assert_eq!(project.questions.items.len(), count);
+            let journal =
+                fs::read_to_string(root.join(".qboot/knowledge/generations.jsonl")).unwrap();
+            let receipt: serde_json::Value = serde_json::from_str(journal.trim_end()).unwrap();
+            assert_eq!(receipt["body"]["pairs"].as_object().unwrap().len(), count);
+            if count > 0 {
+                let row = project
+                    .questions
+                    .items
+                    .iter()
+                    .find(|q| q.origin == "contradiction")
+                    .unwrap();
+                let store = crate::knowledge::store::Store::open_read(&root).unwrap();
+                let pair = store.generated_question_pair(&row.id, "vision").unwrap();
+                assert!(pair.block().contains("(A-INTAKE-I6, A-INTAKE-I7)"));
+                assert!(!pair.question().why.contains("(A-INTAKE-I6, A-INTAKE-I7)"));
+                let round =
+                    fs::read_to_string(root.join("docs/interview/vision/adhoc.md")).unwrap();
+                assert_eq!(
+                    crate::knowledge::generation::question_block_fragment(&round, &row.id).unwrap(),
+                    pair.block()
+                );
+            }
+            assert_eq!(server.requests().len(), 1);
+        }
+    }
+
+    #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+    async fn ordinary_projects_are_not_activated_and_copied_pairs_do_not_create_membership() {
+        let (source, _engine, _) = generated().await;
+        let source_root = source.path().join("project");
+        let source_store = crate::knowledge::store::Store::open_read(&source_root).unwrap();
+        let pair = source_store
+            .generated_question_pair("Q-VIS-001", "vision")
+            .unwrap();
+        let (target, engine, _) = setup(vec![], "generation-fixture").await;
+        let root = target.path().join("project");
+        let mut store = crate::knowledge::store::Store::open_write(&root).unwrap();
+        store.capture_question_pair(&pair).unwrap();
+        drop(store);
+        let source_project = Project::load(&source_root).unwrap();
+        engine
+            .write(
+                QUESTIONS,
+                crate::formats::stores::write(&source_project.questions).as_bytes(),
+            )
+            .unwrap();
+        engine
+            .write(
+                "docs/interview/vision/round-01.md",
+                &fs::read(source_root.join("docs/interview/vision/round-01.md")).unwrap(),
+            )
+            .unwrap();
+        let store = crate::knowledge::store::Store::open_read(&root).unwrap();
+        assert!(
+            store
+                .generated_question_pair("Q-VIS-001", "vision")
+                .is_err(),
+            "a copied immutable pair and registered row are not a committed operation"
+        );
+        assert_eq!(
+            fs::read(root.join(".qboot/knowledge/generations.jsonl")).unwrap(),
+            b""
+        );
+        let (ordinary, engine, server) = setup(
+            vec![ScriptedCall::new("interviewer", &batch().to_string())],
+            "[]",
+        )
+        .await;
+        engine
+            .run(Command::RunRound {
+                scope: "vision".into(),
+            })
+            .await
+            .unwrap();
+        let root = ordinary.path().join("project");
+        assert!(!root.join(".qboot/knowledge/generations.json").exists());
+        let project = Project::load(&root).unwrap();
+        assert!(
+            !project.questions.items[0]
+                .extra
+                .contains_key("generation_operation")
+        );
+        assert_eq!(server.requests().len(), 1);
+    }
+
+    #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+    async fn a_valid_replacement_pair_cannot_borrow_an_older_operation() {
+        let (temp, engine, _) = generated().await;
+        let root = temp.path().join("project");
+        let project = Project::load(&root).unwrap();
+        let qid = &project.questions.items[0].id;
+        let original = crate::knowledge::store::Store::open_read(&root)
+            .unwrap()
+            .generated_question_pair(qid, "vision")
+            .unwrap();
+        let round_path = "docs/interview/vision/round-01.md";
+        let changed_round = fs::read_to_string(root.join(round_path))
+            .unwrap()
+            .replace("Why: This", "Why:  This");
+        let replacement = crate::knowledge::generation::QuestionPairEvidence::from_round(
+            original.question().clone(),
+            original.answer_ref(),
+            &changed_round,
+        )
+        .unwrap();
+        assert_ne!(replacement.id(), original.id());
+        let mut store = crate::knowledge::store::Store::open_write(&root).unwrap();
+        store.capture_question_pair(&replacement).unwrap();
+        drop(store);
+        let mut questions = project.questions.clone();
+        questions.items[0]
+            .extra
+            .insert("generation_pair".into(), replacement.id().into());
+        engine
+            .write(
+                QUESTIONS,
+                crate::formats::stores::write(&questions).as_bytes(),
+            )
+            .unwrap();
+        engine.write(round_path, changed_round.as_bytes()).unwrap();
+        let store = crate::knowledge::store::Store::open_read(&root).unwrap();
+        assert!(
+            store.generated_question_pair(qid, "vision").is_err(),
+            "a valid pair with the same meaning and registered current block still needs membership in its own committed operation"
+        );
+    }
+
+    #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+    async fn resetting_a_journal_and_checkpoint_cannot_reinitialize_known_generation_history() {
+        let (temp, _engine, _) = generated().await;
+        let root = temp.path().join("project");
+        let checkpoint = root.join(".qboot/knowledge/generations.json");
+        let journal = root.join(".qboot/knowledge/generations.jsonl");
+        fs::write(
+            &checkpoint,
+            crate::knowledge::store::generations::initial().unwrap(),
+        )
+        .unwrap();
+        fs::write(&journal, "").unwrap();
+        let before_state = fs::read(root.join(crate::project::STATE)).unwrap();
+        let project = Project::load(&root).unwrap();
+        assert!(
+            crate::execution::publication::round::inputs(&project, "next-generation").is_err(),
+            "reset private files must not create a new empty generation baseline before the next model call"
+        );
+        assert_eq!(
+            fs::read(root.join(crate::project::STATE)).unwrap(),
+            before_state
+        );
+        assert_eq!(fs::read(journal).unwrap(), b"");
+        assert_eq!(
+            fs::read(checkpoint).unwrap(),
+            crate::knowledge::store::generations::initial()
+                .unwrap()
+                .as_bytes()
+        );
+    }
+
+    #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+    async fn known_generation_head_is_required_and_reads_stay_on_the_held_project_root() {
+        let (temp, engine, _) = generated().await;
+        let root = temp.path().join("project");
+        let state_path = root.join(crate::project::STATE);
+        let original_state = fs::read(&state_path).unwrap();
+        let project = Project::load(&root).unwrap();
+        for key in ["question_generation_sequence", "question_generation_head"] {
+            let mut state = project.state.clone();
+            state.project.extra.remove(key);
+            fs::write(&state_path, state.write()).unwrap();
+            let current = Project::load(&root).unwrap();
+            assert!(
+                crate::execution::publication::round::inputs(&current, "another-generation")
+                    .is_err(),
+                "missing {key} must fail before author admission"
+            );
+            let store = crate::knowledge::store::Store::open_read(&root).unwrap();
+            assert!(
+                store
+                    .generated_question_pair("Q-VIS-001", "vision")
+                    .is_err()
+            );
+            fs::write(&state_path, &original_state).unwrap();
+        }
+        drop(engine);
+        let store = crate::knowledge::store::Store::open_read(&root).unwrap();
+        let original_pair = store
+            .generated_question_pair("Q-VIS-001", "vision")
+            .unwrap();
+        fs::rename(&root, temp.path().join("retained-project")).unwrap();
+        fs::create_dir_all(root.join("docs")).unwrap();
+        fs::write(root.join(QUESTIONS), "foreign replacement root").unwrap();
+        assert_eq!(
+            store
+                .generated_question_pair("Q-VIS-001", "vision")
+                .unwrap(),
+            original_pair
+        );
+        assert_eq!(
+            fs::read_to_string(root.join(QUESTIONS)).unwrap(),
+            "foreign replacement root"
+        );
+    }
+
+    #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+    async fn adding_a_contradiction_cannot_adopt_foreign_notes_in_an_existing_adhoc_round() {
+        let mut question_batch = batch();
+        question_batch["questions"] = json!([]);
+        question_batch["contradictions"] = json!([{"between":["A-INTAKE-I6","A-INTAKE-I7"],"explanation":"The intake defaults need confirmation.","question":"Which deployment should the pilot use?","why":"Deployment determines the integration boundary.","proposed_default":"Local pilot","options":["Local pilot","Hosted pilot"],"recommendation_reason":"A local pilot keeps the initial deployment simple."}]);
+        let (temp, engine, server) = setup(
+            vec![ScriptedCall::new(
+                "interviewer",
+                &question_batch.to_string(),
+            )],
+            "generation-fixture",
+        )
+        .await;
+        let root = temp.path().join("project");
+        let adhoc = "docs/interview/vision/adhoc.md";
+        let original =
+            crate::formats::round::render("Vision", "vision", 0, "2026-11-07T12:00:00Z", &[]);
+        engine.write(adhoc, original.as_bytes()).unwrap();
+        let foreign = original + "\nOutside meeting note: awaiting operator clarification.\n";
+        fs::write(root.join(adhoc), &foreign).unwrap();
+        engine.run(Command::Reload).await.unwrap();
+        let before = fs::read(root.join(QUESTIONS)).unwrap();
+        let outcome = engine
+            .run(Command::RunRound {
+                scope: "vision".into(),
+            })
+            .await;
+        assert_eq!(server.requests().len(), 1);
+        assert!(server.failures().is_empty(), "{:?}", server.failures());
+        assert!(
+            outcome.is_err(),
+            "question generation must not register outside whole-round bytes as a reviewed framework output: {outcome:?}"
+        );
+        assert_eq!(fs::read_to_string(root.join(adhoc)).unwrap(), foreign);
+        assert_eq!(fs::read(root.join(QUESTIONS)).unwrap(), before);
+        assert!(!crate::execution::publication::pending(&root));
+    }
+}
