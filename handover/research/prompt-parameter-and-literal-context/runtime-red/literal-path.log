@@ -1,0 +1,22 @@
+   Compiling qboot-core v0.1.0 (/private/tmp/qboot-m11-feature-capability-work/crates/qboot-core)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1.10s
+     Running tests/code_loop.rs (target/debug/deps/code_loop-32db8d222e8ee08a)
+
+running 1 test
+test code_paths_with_braces_remain_literal_in_every_model_call ... FAILED
+
+failures:
+
+---- code_paths_with_braces_remain_literal_in_every_model_call stdout ----
+
+thread 'code_paths_with_braces_remain_literal_in_every_model_call' (67183821) panicked at crates/qboot-core/tests/code_loop.rs:117:48:
+called `Result::unwrap()` on an `Err` value: Refused("implementer task template needs parameter `round`; this call was not sent")
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    code_paths_with_braces_remain_literal_in_every_model_call
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 19 filtered out; finished in 3.14s
+
+error: test failed, to rerun pass `-p qboot-core --test code_loop`

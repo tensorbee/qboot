@@ -1,0 +1,13 @@
+   Compiling qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+   Compiling qboot-testkit v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-testkit)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 3.55s
+     Running unittests src/lib.rs (target/debug/deps/qboot_core-e446ebdbd02bca98)
+
+running 4 tests
+test engine::documents::tests::degraded_read_only_or_missing_checkpoint_cannot_refresh_or_adopt_history ... ok
+test engine::documents::tests::framework_writes_do_not_recursively_become_sources_and_ownership_changes_invalidate_cache ... ok
+test engine::documents::tests::engine_tracking_preserves_originals_and_invalidates_stale_observations ... ok
+test engine::documents::tests::native_watcher_reconciles_nested_sources_and_removals_without_a_model ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 276 filtered out; finished in 1.44s
+

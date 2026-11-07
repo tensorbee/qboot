@@ -1,0 +1,21 @@
+   Compiling qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+   Compiling qboot-testkit v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-testkit)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 5.46s
+     Running unittests src/lib.rs (target/debug/deps/qboot_core-42371714ff1a0ef5)
+
+running 12 tests
+test knowledge::store::inputs::tests::linked_or_special_input_metadata_cannot_redirect_or_block_access ... ok
+test knowledge::store::inputs::tests::known_missing_or_malformed_input_checkpoints_are_never_recreated ... ok
+test knowledge::store::inputs::tests::unrecorded_event_after_an_intent_is_preserved_and_cannot_be_adopted ... ok
+test knowledge::store::inputs::tests::authority_drift_after_event_preserves_the_old_checkpoint_and_pending_intent ... ok
+test knowledge::store::inputs::tests::held_project_descriptor_cannot_be_redirected_by_replacing_its_old_path ... ok
+test knowledge::store::inputs::tests::conflicting_request_ids_stale_predecessors_and_unactivated_stores_are_refused ... ok
+test knowledge::store::inputs::tests::a_new_committed_event_has_a_new_citation_version_even_when_raw_receipt_is_reused ... ok
+test knowledge::store::inputs::tests::uncommitted_capture_is_not_an_input_and_known_anchor_or_tail_loss_is_detected ... ok
+test knowledge::store::inputs::tests::repeated_receipts_do_not_allow_a_fabricated_original_byte_count ... ok
+test knowledge::store::inputs::tests::admission_cannot_append_an_event_that_exceeds_reopening_budget ... ok
+test knowledge::store::inputs::tests::information_events_are_committed_and_idempotency_precedes_later_predecessors ... ok
+test knowledge::store::inputs::tests::each_interrupted_input_commit_recovers_only_its_recorded_request_once ... ok
+
+test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 302 filtered out; finished in 0.44s
+

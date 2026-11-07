@@ -1,0 +1,56 @@
+{
+  "format": "qboot-developer-first-candidate-blocks-addendum-v1",
+  "attribution": "Independent Codex development evaluation, not user approval or Qwen output. Saved outside the model project; never provided as model input.",
+  "relationship": {
+    "assessment_file": "developer-first-candidate-assessment.json",
+    "assessment_sha256": "cf10b8c62eb66297a8a096ff5de3fb4dd633d8467bf4890fe63ce8ebfe99d6ce",
+    "author_call": "/tmp/qboot-m11-automatic-packet-gen001-20261107/project/.qboot/log/calls/20261107T010356-interviewer-01M6SRH6CCHQN4C0A202WJ5GCP.json",
+    "author_call_sha256": "db0d254ca6e4959e3e869fea228bcbac054d3a8062611cdc0eb26c8722f44d38",
+    "candidate_pointer": "/questions/0/blocks/2",
+    "candidate_value": "architecture:actors"
+  },
+  "source_contract": {
+    "prompt_quote": "`blocks` names what cannot be written until this is answered, as \"<layer>:<category>\".",
+    "architecture_base_categories": [
+      "containers",
+      "data stores",
+      "communication",
+      "deployment",
+      "trust boundaries",
+      "failure and recovery",
+      "observability",
+      "performance targets"
+    ],
+    "sensitive_categories": [
+      "security",
+      "privacy",
+      "audit"
+    ],
+    "sources": [
+      {
+        "path": "assets/prompts/interviewer.md",
+        "sha256": "1b06960c0a7d8dea9deca8ac6e2874ea37389da86b67ea7753c5c4c9313634dd"
+      },
+      {
+        "path": "crates/qboot-core/src/context.rs",
+        "sha256": "3a4d20c04facaeb5db2bd032ea9e34f9cf37e492792c5378b0b92bf81b1bdde8"
+      },
+      {
+        "path": "spec/05-schemas/question_batch.schema.json",
+        "sha256": "007d51bf5ce0b955b9e19fd6cdf613b05d5e22e37f2e643f54eadf1151e7bcb9"
+      },
+      {
+        "path": "crates/qboot-core/src/validators.rs",
+        "sha256": "60f6ae4dee7c8c8d95980d7246dabe25812ea38c246c3a3311bae57135bebfbe"
+      }
+    ]
+  },
+  "finding": {
+    "result": "invalid_category_reference_under_prompt_contract",
+    "explanation": "The architecture layer has no actors category, including its sensitive-data additions. The emitted architecture:actors reference therefore does not identify an existing Architecture category.",
+    "enforcement_limit": "The question_batch JSON schema bounds blocks as short_text entries; current question validation does not validate blocks against the layer/category catalogue. This is a prompt-contract/taxonomy mismatch, not a claim that the current encoded JSON schema rejects the candidate.",
+    "severity": "additional concrete development-quality defect"
+  },
+  "assessment_boundary": "Only the first author candidate and source contracts were independently inspected. No reviewer output or final candidate was read for this assessment; parent separately reports that the candidate was accepted unchanged.",
+  "mutations": "No model project, call log, candidate, source file or immutable evaluation fixture was modified."
+}

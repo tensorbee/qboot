@@ -1,0 +1,13 @@
+error: failed to get `lopdf` as a dependency of package `qboot-extract-worker v0.1.0 (/work/crates/qboot-extract-worker)`
+
+Caused by:
+  failed to load source for dependency `lopdf`
+
+Caused by:
+  unable to update registry `crates-io`
+
+Caused by:
+  download of lo/pd/lopdf failed
+
+Caused by:
+  [6] Could not resolve hostname (Could not resolve host: index.crates.io)

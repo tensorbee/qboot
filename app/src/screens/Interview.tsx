@@ -3,8 +3,11 @@
 
 import { useEffect, useRef, useState } from "react";
 
+import { QuestionCardView } from "../components/QuestionCard";
+export { QuestionCardView } from "../components/QuestionCard";
+
 import { Dialog } from "../components/Dialog";
-import { Badge, Card, Kbd, StatusIcon, TitleMeta } from "../components/primitives";
+import { Card, Kbd, StatusIcon, TitleMeta } from "../components/primitives";
 import { Tooltip } from "../components/Tooltip";
 import type {
   Escalation,
@@ -18,7 +21,6 @@ import {
   afterAnswer,
   analyse,
   answer,
-  answerLine,
   closeInterview,
   isAnswered,
   modelBlocked,
@@ -87,132 +89,6 @@ function StartPanel({ view, layer }: { view: ProjectView; layer: Layer }) {
 }
 
 // ── question cards ───────────────────────────────────────────────────────
-
-function QuestionCardView({
-  q,
-  index,
-  selected,
-  writable,
-  onSelect,
-  onAnswer,
-}: {
-  q: QuestionCard;
-  index: number;
-  selected: boolean;
-  writable: boolean;
-  onSelect: () => void;
-  onAnswer: (text: string) => void;
-}) {
-  const answered = isAnswered(q);
-  const ref = useRef<HTMLElement>(null);
-  useEffect(() => {
-    if (selected) ref.current?.scrollIntoView({ block: "nearest" });
-  }, [selected]);
-  const titleId = `q-${q.id}`;
-  return (
-    <article
-      ref={ref}
-      className={`qcard${selected ? " qcard-selected" : ""}${answered ? " qcard-answered" : ""}`}
-      aria-labelledby={titleId}
-      aria-current={selected ? "true" : undefined}
-      data-question={q.id}
-    >
-      <header className="qcard-head">
-        {/* Stretched over the card: clicking anywhere selects it. */}
-        <button className="qcard-select mono" aria-pressed={selected} onClick={onSelect}>
-          {q.id} · {q.category}
-        </button>
-        <span className="qcard-head-right">
-          {q.mandatory && <Badge tone="warning">must answer</Badge>}
-          <span className="mono faint">P{q.priority}</span>
-        </span>
-      </header>
-      <p className="qcard-text selectable" id={titleId}>
-        <span className="visually-hidden">Question {index + 1}: </span>
-        {q.text}
-      </p>
-      {!answered && (q.why || q.proposedDefault) && (
-        <dl className="qcard-facts">
-          {q.why && (
-            <>
-              <dt>Why</dt>
-              <dd className="selectable">{q.why}</dd>
-            </>
-          )}
-          {q.proposedDefault && (
-            <>
-              <dt>Default</dt>
-              <dd className="selectable">{q.proposedDefault}</dd>
-            </>
-          )}
-        </dl>
-      )}
-      {!answered && q.options.length > 0 && (
-        <div className="qcard-options" role="group" aria-label="Options">
-          {q.options.map((o, i) => (
-            <button
-              key={o}
-              className="button button-ghost qcard-option"
-              disabled={!writable}
-              onClick={(e) => {
-                e.stopPropagation();
-                onAnswer(`option: ${o}`);
-              }}
-            >
-              <span className="kbd">{i + 1}</span> {o}
-            </button>
-          ))}
-        </div>
-      )}
-      {answered && (
-        <p className="qcard-answer">
-          <StatusIcon status="approved" size={12} label="answered" />
-          <span className={q.answerKind === "free" ? "selectable" : "mono"}>{answerLine(q)}</span>
-        </p>
-      )}
-      {q.answerProblem && (
-        <p className="qcard-problem" role="alert">
-          <StatusIcon status="failed" size={12} label="" />
-          {q.answerProblem}
-        </p>
-      )}
-      {!answered && writable && selected && (
-        <div className="qcard-actions">
-          <button
-            className="button button-ghost"
-            onClick={(e) => {
-              e.stopPropagation();
-              useUi.getState().setAnswerTarget(q.id);
-              useUi.getState().setFocus("composer");
-            }}
-          >
-            Answer <Kbd shortcut="Enter" />
-          </button>
-          {q.proposedDefault && (
-            <button
-              className="button button-ghost"
-              onClick={(e) => {
-                e.stopPropagation();
-                onAnswer("default");
-              }}
-            >
-              Default <Kbd shortcut="D" />
-            </button>
-          )}
-          <button
-            className="button button-ghost"
-            onClick={(e) => {
-              e.stopPropagation();
-              onAnswer("skip");
-            }}
-          >
-            Skip <Kbd shortcut="S" />
-          </button>
-        </div>
-      )}
-    </article>
-  );
-}
 
 // ── round summary ────────────────────────────────────────────────────────
 
@@ -430,7 +306,48 @@ export function EscalationCard({ e }: { e: Escalation }) {
   useEffect(() => {
     if (reasonOpen) reasonField.current?.focus();
   }, [reasonOpen]);
+  const tasks = useUi((s) => s.boot?.project?.project.sprint0?.tasks);
+  const previousTask =
+    e.scope.startsWith("code:") &&
+    !tasks?.some((task) => e.scope.startsWith(`code:${task.card.id}:`));
   const blocked = modelBlocked();
+  if (previousTask)
+    return (
+      <section className="escalation" aria-label="Historical review">
+        <h2>Review retained from a previous plan</h2>
+        <p className="muted">
+          {e.artifact} · {e.stopText}. Its task is no longer in the active plan.
+        </p>
+        <button className="button" onClick={() => useUi.getState().showFile(e.report)}>
+          Open review report
+        </button>
+      </section>
+    );
+  if (e.kind === "code_change" && e.stop === "operator_decision") {
+    return (
+      <section className="escalation" aria-label="Design decision needed">
+        <h2>Settle the design decision first</h2>
+        <p className="muted">
+          The review needs your decision before tests or code can be accepted. Record it in the
+          design, then approve a replacement plan. A code repair cannot choose the answer for you.
+        </p>
+        <div className="escalation-actions">
+          <button
+            className="button"
+            onClick={() => {
+              useUi.getState().select("contracts");
+              useUi.getState().setFocus("main");
+            }}
+          >
+            Review design
+          </button>
+          <button className="button" onClick={() => useUi.getState().showFile(e.report)}>
+            Open review report
+          </button>
+        </div>
+      </section>
+    );
+  }
   const kind = e.kind.replace("_", " ");
   return (
     <section className="escalation" aria-label="Review needs you">
@@ -678,7 +595,7 @@ export function Interview({
       if (key === "j" || key === "ArrowDown") move(1);
       else if (key === "k" || key === "ArrowUp") move(-1);
       else if (key === "Enter" && can) {
-        ui.setAnswerTarget(current.id);
+        ui.setAnswerTarget(current.id, active.scope);
         ui.setFocus("composer");
       } else if (key === "d" && can && current.proposedDefault) answerQ(current, "default");
       else if (key === "D" && writable) setAllDefaults(true);
@@ -783,6 +700,7 @@ export function Interview({
             <QuestionCardView
               key={q.id}
               q={q}
+              scope={layer}
               index={i}
               selected={current?.id === q.id}
               writable={writable}

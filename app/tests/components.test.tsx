@@ -63,9 +63,11 @@ describe("Sidebar", () => {
     act(() => {
       fireEvent.keyDown(list, { key: "End" });
     });
-    expect(useUi.getState().selected).toBe("sprint0");
-    expect(screen.getByRole("option", { name: /Sprint 0/ }).getAttribute("aria-selected")).toBe(
+    expect(useUi.getState().selected).toBe("calls");
+    expect(screen.getByRole("option", { name: /Calls/ }).getAttribute("aria-selected")).toBe(
       "true",
     );
+    act(() => fireEvent.keyDown(list, { key: "ArrowUp" }));
+    expect(useUi.getState().selected).toBe("sprint0");
   });
 });

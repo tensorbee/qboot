@@ -1,0 +1,64 @@
+{
+  "assessment_record": {
+    "artifactHash": "eac9276d30d4e8409c042cc8b91127231ba60f5f1dc8c41808d532ee3ff608da",
+    "callId": "01M6SVYH9F4930DVJGYEE0EDNM",
+    "derivedChecks": [],
+    "inputsHash": "81f5c182bd1aa0cbda50cf2c63574853711dacae8909d1681cc5c4ea68edd945",
+    "responseHash": "50516516a2f3048bd2924c7b88c0b3563c0d29b6dc4a7f8fc9813830c9c90a97",
+    "responseJson": "{\"findings\":[],\"lens\":\"prose\",\"question_checks\":[{\"explanation\":\"The question is clear, direct, and asks a single decision. The three options are distinct, concrete interaction models (user self-service, coordinator-only, hybrid read-only-user). Each option's primary label is quoted from its own text. No option bundles an unrelated policy decision beyond its core\",\"options\":[{\"extra_commitments\":[],\"index\":0,\"primary_answer\":[\"check off their own items\"]},{\"extra_commitments\":[],\"index\":1,\"primary_answer\":[\"marks items as done on behalf of each pilot user\"]},{\"extra_commitments\":[],\"index\":2,\"primary_answer\":[\"only the coordinator can mark items done\"]}],\"primary_axis\":\"the interaction model for completing checklist items\",\"question_path\":\"/questions/0\",\"ruling\":\"pass\"}]}",
+    "rule": "question-projection-v1",
+    "schemaHash": "328309f3a85222a3322ab7162d006f3481bd381a804059cb9126f4be292f868e"
+  },
+  "attempts": 2,
+  "call_id": "01M6SVYH9F4930DVJGYEE0EDNM",
+  "checked_findings": [],
+  "deadline": false,
+  "decoded_event_capture": {
+    "bytes": 113894,
+    "format": "Decoded ModelEvent NDJSON; partial text, not exact SSE transport",
+    "io_error": null,
+    "max_bytes": 1048576,
+    "truncated": false
+  },
+  "derived_findings": [],
+  "elapsed_ms": 184991,
+  "forced_abort": false,
+  "parsed": {
+    "findings": [],
+    "lens": "prose",
+    "question_checks": [
+      {
+        "explanation": "The question is clear, direct, and asks a single decision. The three options are distinct, concrete interaction models (user self-service, coordinator-only, hybrid read-only-user). Each option's primary label is quoted from its own text. No option bundles an unrelated policy decision beyond its core",
+        "options": [
+          {
+            "extra_commitments": [],
+            "index": 0,
+            "primary_answer": [
+              "check off their own items"
+            ]
+          },
+          {
+            "extra_commitments": [],
+            "index": 1,
+            "primary_answer": [
+              "marks items as done on behalf of each pilot user"
+            ]
+          },
+          {
+            "extra_commitments": [],
+            "index": 2,
+            "primary_answer": [
+              "only the coordinator can mark items done"
+            ]
+          }
+        ],
+        "primary_axis": "the interaction model for completing checklist items",
+        "question_path": "/questions/0",
+        "ruling": "pass"
+      }
+    ]
+  },
+  "protocol_change": "System task plus required question_assessment response schema; no candidate/inputs/settings changes",
+  "qualification": "Review-only development regression; complete anchored projections are not proof of semantic truth or a coding/generation qualification.",
+  "same_user_and_settings_on_first_request": true
+}

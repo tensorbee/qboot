@@ -132,3 +132,27 @@ until v2.
 - When unsure, ask (questions) or tag `?tmp:N` — never fill a gap with a guess
   presented as fact.
 - English, plain words, short sentences.
+
+`question-framer` produces `question_framing` for a verified review finding that
+has no complete current framing. Exact finding/candidate context is required and
+untruncated. Faithfulness and prose review are mandatory, and a new unresolved
+blocking decision cannot be accepted as completed framing. All question-producing
+roles use the shared five-field framing contract; Vision interviews ask about
+business intent before implementation choices.
+
+## Opt-in Vision decision packets
+
+`[interview].vision_decision_packets = true` enables the development packet workflow
+for Vision only; absence means false. It selects the first unresolved canonical
+category and freezes current intake, saved answers and required source versions.
+Existing round and response limits are unchanged. This is not automatic feature
+LLD/task generation or typed-answer activation.
+
+An unmodified built-in interviewer uses the packet automatically. A customized
+interviewer must declare an `interview:decision` slot; preparation replaces it with
+the exact private packet file. Compatible additional literal/data sources remain
+mandatory. Unsupported dynamic sources refuse. A literal `interview:decision`
+reaching ordinary assembly refuses, including disabled mode, other scopes and
+secondary roles; it must never silently become `(none)`. Repair/review prompts
+receive the bound packet as mandatory `review:inputs`. Exact-question prose
+assessments and their limitations are specified in spec/15.

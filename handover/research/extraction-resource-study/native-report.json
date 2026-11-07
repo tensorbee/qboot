@@ -1,0 +1,94 @@
+{
+  "source_sha256": "da1e8e7a55723698da7dbade17f07f1f555f0dfdde0c7781ad8fca78c5496e85",
+  "binary_sha256": "5e8f5d0025e99975758299c3a8a82a23c084a4d31ddfbb89091fe8deb348855c",
+  "experiments": [
+    {
+      "resource": "as",
+      "limit_mib": 64,
+      "pid": 47345,
+      "returncode": 0,
+      "parent_killed": false,
+      "elapsed_seconds": 0.0566,
+      "stdout": "before As Rlimit { current: None, maximum: None }\nset As Err(Os { code: 22, kind: InvalidInput, message: \"Invalid argument\" })\nafter As Rlimit { current: None, maximum: None }\ntouched_mib=8\ntouched_mib=16\ntouched_mib=24\ntouched_mib=32\ntouched_mib=40\ntouched_mib=48\ntouched_mib=56\ntouched_mib=64\ntouched_mib=72\ntouched_mib=80\ntouched_mib=88\ntouched_mib=96\ntouched_mib=104\ntouched_mib=112\ntouched_mib=120\ntouched_mib=128\nreached_independent_cap_mib=128 configured=false elapsed_ms=51\n",
+      "stderr": ""
+    },
+    {
+      "resource": "as",
+      "limit_mib": 256,
+      "pid": 47346,
+      "returncode": 0,
+      "parent_killed": false,
+      "elapsed_seconds": 0.0567,
+      "stdout": "before As Rlimit { current: None, maximum: None }\nset As Err(Os { code: 22, kind: InvalidInput, message: \"Invalid argument\" })\nafter As Rlimit { current: None, maximum: None }\ntouched_mib=8\ntouched_mib=16\ntouched_mib=24\ntouched_mib=32\ntouched_mib=40\ntouched_mib=48\ntouched_mib=56\ntouched_mib=64\ntouched_mib=72\ntouched_mib=80\ntouched_mib=88\ntouched_mib=96\ntouched_mib=104\ntouched_mib=112\ntouched_mib=120\ntouched_mib=128\nreached_independent_cap_mib=128 configured=false elapsed_ms=51\n",
+      "stderr": ""
+    },
+    {
+      "resource": "as",
+      "limit_mib": 512,
+      "pid": 47348,
+      "returncode": 0,
+      "parent_killed": false,
+      "elapsed_seconds": 0.0564,
+      "stdout": "before As Rlimit { current: None, maximum: None }\nset As Err(Os { code: 22, kind: InvalidInput, message: \"Invalid argument\" })\nafter As Rlimit { current: None, maximum: None }\ntouched_mib=8\ntouched_mib=16\ntouched_mib=24\ntouched_mib=32\ntouched_mib=40\ntouched_mib=48\ntouched_mib=56\ntouched_mib=64\ntouched_mib=72\ntouched_mib=80\ntouched_mib=88\ntouched_mib=96\ntouched_mib=104\ntouched_mib=112\ntouched_mib=120\ntouched_mib=128\nreached_independent_cap_mib=128 configured=false elapsed_ms=50\n",
+      "stderr": ""
+    },
+    {
+      "resource": "as",
+      "limit_mib": 1024,
+      "pid": 47349,
+      "returncode": 0,
+      "parent_killed": false,
+      "elapsed_seconds": 0.0571,
+      "stdout": "before As Rlimit { current: None, maximum: None }\nset As Err(Os { code: 22, kind: InvalidInput, message: \"Invalid argument\" })\nafter As Rlimit { current: None, maximum: None }\ntouched_mib=8\ntouched_mib=16\ntouched_mib=24\ntouched_mib=32\ntouched_mib=40\ntouched_mib=48\ntouched_mib=56\ntouched_mib=64\ntouched_mib=72\ntouched_mib=80\ntouched_mib=88\ntouched_mib=96\ntouched_mib=104\ntouched_mib=112\ntouched_mib=120\ntouched_mib=128\nreached_independent_cap_mib=128 configured=false elapsed_ms=51\n",
+      "stderr": ""
+    },
+    {
+      "resource": "as",
+      "limit_mib": 1048576,
+      "pid": 47350,
+      "returncode": 0,
+      "parent_killed": false,
+      "elapsed_seconds": 0.0567,
+      "stdout": "before As Rlimit { current: None, maximum: None }\nset As Ok(())\nafter As Rlimit { current: Some(1099511627776), maximum: Some(1099511627776) }\ntouched_mib=8\ntouched_mib=16\ntouched_mib=24\ntouched_mib=32\ntouched_mib=40\ntouched_mib=48\ntouched_mib=56\ntouched_mib=64\ntouched_mib=72\ntouched_mib=80\ntouched_mib=88\ntouched_mib=96\ntouched_mib=104\ntouched_mib=112\ntouched_mib=120\ntouched_mib=128\nreached_independent_cap_mib=128 configured=true elapsed_ms=51\n",
+      "stderr": ""
+    },
+    {
+      "resource": "data",
+      "limit_mib": 64,
+      "pid": 47351,
+      "returncode": 0,
+      "parent_killed": false,
+      "elapsed_seconds": 0.0568,
+      "stdout": "before Data Rlimit { current: None, maximum: None }\nset Data Err(Os { code: 22, kind: InvalidInput, message: \"Invalid argument\" })\nafter Data Rlimit { current: None, maximum: None }\ntouched_mib=8\ntouched_mib=16\ntouched_mib=24\ntouched_mib=32\ntouched_mib=40\ntouched_mib=48\ntouched_mib=56\ntouched_mib=64\ntouched_mib=72\ntouched_mib=80\ntouched_mib=88\ntouched_mib=96\ntouched_mib=104\ntouched_mib=112\ntouched_mib=120\ntouched_mib=128\nreached_independent_cap_mib=128 configured=false elapsed_ms=51\n",
+      "stderr": ""
+    },
+    {
+      "resource": "data",
+      "limit_mib": 256,
+      "pid": 47354,
+      "returncode": 0,
+      "parent_killed": false,
+      "elapsed_seconds": 0.0568,
+      "stdout": "before Data Rlimit { current: None, maximum: None }\nset Data Err(Os { code: 22, kind: InvalidInput, message: \"Invalid argument\" })\nafter Data Rlimit { current: None, maximum: None }\ntouched_mib=8\ntouched_mib=16\ntouched_mib=24\ntouched_mib=32\ntouched_mib=40\ntouched_mib=48\ntouched_mib=56\ntouched_mib=64\ntouched_mib=72\ntouched_mib=80\ntouched_mib=88\ntouched_mib=96\ntouched_mib=104\ntouched_mib=112\ntouched_mib=120\ntouched_mib=128\nreached_independent_cap_mib=128 configured=false elapsed_ms=51\n",
+      "stderr": ""
+    },
+    {
+      "resource": "data",
+      "limit_mib": 1048576,
+      "pid": 47355,
+      "returncode": 0,
+      "parent_killed": false,
+      "elapsed_seconds": 0.0572,
+      "stdout": "before Data Rlimit { current: None, maximum: None }\nset Data Ok(())\nafter Data Rlimit { current: Some(1099511627776), maximum: Some(1099511627776) }\ntouched_mib=8\ntouched_mib=16\ntouched_mib=24\ntouched_mib=32\ntouched_mib=40\ntouched_mib=48\ntouched_mib=56\ntouched_mib=64\ntouched_mib=72\ntouched_mib=80\ntouched_mib=88\ntouched_mib=96\ntouched_mib=104\ntouched_mib=112\ntouched_mib=120\ntouched_mib=128\nreached_independent_cap_mib=128 configured=true elapsed_ms=51\n",
+      "stderr": ""
+    }
+  ],
+  "baseline": {
+    "pid": 47341,
+    "ps_returncode": 0,
+    "rss_vsz_kib": "1632 435299632",
+    "returncode_after_owned_cleanup": -9,
+    "stdout": "ready\n",
+    "stderr": ""
+  }
+}

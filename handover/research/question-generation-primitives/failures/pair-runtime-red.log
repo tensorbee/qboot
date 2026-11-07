@@ -1,0 +1,67 @@
+   Compiling qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+warning: unused imports: `AnswerBinding` and `catalogue::valid_sha256`
+ --> crates/qboot-core/src/knowledge/generation.rs:3:21
+  |
+3 | use super::{input::{AnswerBinding, QuestionContext}, catalogue::valid_sha256};
+  |                     ^^^^^^^^^^^^^                    ^^^^^^^^^^^^^^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused imports: `formats::markers::Marked` and `hash::sha256_hex`
+ --> crates/qboot-core/src/knowledge/generation.rs:4:32
+  |
+4 | use crate::{error::ParseError, formats::markers::Marked, hash::sha256_hex};
+  |                                ^^^^^^^^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^
+
+warning: constant `DOMAIN` is never used
+ --> crates/qboot-core/src/knowledge/generation.rs:9:7
+  |
+9 | const DOMAIN: &str = "qboot-question-generation-pair-v1";
+  |       ^^^^^^
+  |
+  = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: associated items `metadata` and `decode` are never used
+  --> crates/qboot-core/src/knowledge/generation.rs:39:19
+   |
+28 | impl QuestionPairEvidence {
+   | ------------------------- associated items in this implementation
+...
+39 |     pub(crate) fn metadata(&self) -> Result<Vec<u8>, ParseError> {
+   |                   ^^^^^^^^
+...
+42 |     pub(crate) fn decode(id: &str, metadata: &[u8], block: &[u8]) -> Result<Self, ParseError> {
+   |                   ^^^^^^
+
+   Compiling qboot-testkit v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-testkit)
+warning: `qboot-core` (lib) generated 4 warnings (run `cargo fix --lib -p qboot-core` to apply 2 suggestions)
+warning: unused import: `formats::markers::Marked`
+ --> crates/qboot-core/src/knowledge/generation.rs:4:32
+  |
+4 | use crate::{error::ParseError, formats::markers::Marked, hash::sha256_hex};
+  |                                ^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: `qboot-core` (lib test) generated 3 warnings (2 duplicates) (run `cargo fix --lib -p qboot-core --tests` to apply 1 suggestion)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 22.32s
+     Running unittests src/lib.rs (target/debug/deps/qboot_core-42371714ff1a0ef5)
+
+running 2 tests
+
+thread 'knowledge::generation::tests::exact_decorated_block_and_semantic_context_round_trip_without_reconstruction' (63576788) panicked at crates/qboot-core/src/knowledge/generation.rs:64:87:
+called `Result::unwrap()` on an `Err` value: ParseError { code: "knowledge.question_pair", path: "knowledge", line: 1, message: "question pair capture is not implemented" }
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+thread 'knowledge::generation::tests::malformed_mismatched_and_over_budget_pairs_cannot_be_retained_as_valid_data' (63576789) panicked at crates/qboot-core/src/knowledge/generation.rs:89:87:
+called `Result::unwrap()` on an `Err` value: ParseError { code: "knowledge.question_pair", path: "knowledge", line: 1, message: "question pair capture is not implemented" }
+test knowledge::generation::tests::exact_decorated_block_and_semantic_context_round_trip_without_reconstruction ... FAILED
+test knowledge::generation::tests::malformed_mismatched_and_over_budget_pairs_cannot_be_retained_as_valid_data ... FAILED
+
+failures:
+
+failures:
+    knowledge::generation::tests::exact_decorated_block_and_semantic_context_round_trip_without_reconstruction
+    knowledge::generation::tests::malformed_mismatched_and_over_budget_pairs_cannot_be_retained_as_valid_data
+
+test result: FAILED. 0 passed; 2 failed; 0 ignored; 0 measured; 327 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `-p qboot-core --lib`

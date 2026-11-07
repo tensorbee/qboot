@@ -1,0 +1,20 @@
+   Compiling qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+   Compiling qboot-testkit v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-testkit)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 5.54s
+     Running unittests src/lib.rs (target/debug/deps/qboot_core-42371714ff1a0ef5)
+
+running 1 test
+
+thread 'contracts_check::tests::recursive_assignment_syntax_is_refused_before_entering_the_parser' (62758500) panicked at crates/qboot-core/src/contracts_check.rs:1498:9:
+StepResult { ending: Exited, exit_code: None, stdout: "\nrunning 1 test\n", stderr: "\nthread '<unknown>' (62758519) has overflowed its stack\nfatal runtime error: stack overflow, aborting\n", truncated: false, elapsed: 12.517375ms }
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+test contracts_check::tests::recursive_assignment_syntax_is_refused_before_entering_the_parser ... FAILED
+
+failures:
+
+failures:
+    contracts_check::tests::recursive_assignment_syntax_is_refused_before_entering_the_parser
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 315 filtered out; finished in 0.01s
+
+error: test failed, to rerun pass `-p qboot-core --lib`

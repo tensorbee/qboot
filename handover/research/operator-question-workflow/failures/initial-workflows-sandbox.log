@@ -1,0 +1,117 @@
+   Compiling qboot-core v0.1.0 (/private/tmp/qboot-m11-feature-capability-work/crates/qboot-core)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 4.12s
+     Running tests/code_loop.rs (target/debug/deps/code_loop-32db8d222e8ee08a)
+
+running 18 tests
+test an_authorized_rewrite_preserves_other_tests_and_handles_rust_literals ... ok
+test approved_dispute_schema_accepts_no_code_but_rejects_mixed_responses ... ok
+test a_repair_that_weakens_frozen_tests_escalates_immediately ... FAILED
+test outside_edits_after_planning_cannot_become_a_new_task_baseline ... FAILED
+test reapproving_a_changed_design_does_not_revalidate_old_execution ... FAILED
+test a_metadata_destination_failure_cannot_partially_publish_reviewed_source ... FAILED
+test a_failing_counterexample_is_audited_before_it_joins_frozen_tests ... FAILED
+test edits_during_author_or_blind_review_preserve_the_candidate_without_accepting_it ... FAILED
+test implementer_cannot_change_frozen_tests_or_escape_the_task ... ok
+test an_escalated_audit_resumes_without_losing_the_disputed_candidate ... FAILED
+test changed_audit_subjects_and_cache_mappings_refuse_before_resume_or_reuse ... FAILED
+test a_failed_first_auditor_call_leaves_no_dangling_cache_and_reopens_without_lost_work ... FAILED
+test blind_contract_review_repairs_a_wrong_expectation_before_test_freeze ... FAILED
+test an_operator_decision_cannot_freeze_tests_or_accept_implementation ... FAILED
+test normal_code_loop_freezes_red_tests_before_accepting_implementation ... FAILED
+test an_upheld_dispute_rewrites_tests_and_must_pass_red_first_again ... FAILED
+test audit_requests_require_a_ruling_and_keep_the_same_schema_and_rust_facts_on_repair ... FAILED
+test red_first_requires_a_real_discovered_failure_from_the_stub ... ok
+
+failures:
+
+---- a_repair_that_weakens_frozen_tests_escalates_immediately stdout ----
+
+thread 'a_repair_that_weakens_frozen_tests_escalates_immediately' (66089104) panicked at crates/qboot-core/tests/code_loop.rs:83:10:
+called `Result::unwrap()` on an `Err` value: Operation not permitted (os error 1)
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- outside_edits_after_planning_cannot_become_a_new_task_baseline stdout ----
+
+thread 'outside_edits_after_planning_cannot_become_a_new_task_baseline' (66089116) panicked at crates/qboot-core/tests/code_loop.rs:83:10:
+called `Result::unwrap()` on an `Err` value: Operation not permitted (os error 1)
+
+---- reapproving_a_changed_design_does_not_revalidate_old_execution stdout ----
+
+thread 'reapproving_a_changed_design_does_not_revalidate_old_execution' (66089117) panicked at crates/qboot-core/tests/code_loop.rs:83:10:
+called `Result::unwrap()` on an `Err` value: Operation not permitted (os error 1)
+
+---- a_metadata_destination_failure_cannot_partially_publish_reviewed_source stdout ----
+
+thread 'a_metadata_destination_failure_cannot_partially_publish_reviewed_source' (66089103) panicked at crates/qboot-core/tests/code_loop.rs:83:10:
+called `Result::unwrap()` on an `Err` value: Operation not permitted (os error 1)
+
+---- a_failing_counterexample_is_audited_before_it_joins_frozen_tests stdout ----
+
+thread 'a_failing_counterexample_is_audited_before_it_joins_frozen_tests' (66089102) panicked at crates/qboot-core/tests/code_loop.rs:83:10:
+called `Result::unwrap()` on an `Err` value: Operation not permitted (os error 1)
+
+---- edits_during_author_or_blind_review_preserve_the_candidate_without_accepting_it stdout ----
+
+thread 'edits_during_author_or_blind_review_preserve_the_candidate_without_accepting_it' (66089113) panicked at crates/qboot-core/tests/code_loop.rs:83:10:
+called `Result::unwrap()` on an `Err` value: Operation not permitted (os error 1)
+
+---- an_escalated_audit_resumes_without_losing_the_disputed_candidate stdout ----
+
+thread 'an_escalated_audit_resumes_without_losing_the_disputed_candidate' (66089106) panicked at crates/qboot-core/tests/code_loop.rs:83:10:
+called `Result::unwrap()` on an `Err` value: Operation not permitted (os error 1)
+
+---- changed_audit_subjects_and_cache_mappings_refuse_before_resume_or_reuse stdout ----
+
+thread 'changed_audit_subjects_and_cache_mappings_refuse_before_resume_or_reuse' (66089112) panicked at crates/qboot-core/tests/code_loop.rs:83:10:
+called `Result::unwrap()` on an `Err` value: Operation not permitted (os error 1)
+
+---- a_failed_first_auditor_call_leaves_no_dangling_cache_and_reopens_without_lost_work stdout ----
+
+thread 'a_failed_first_auditor_call_leaves_no_dangling_cache_and_reopens_without_lost_work' (66089101) panicked at crates/qboot-core/tests/code_loop.rs:83:10:
+called `Result::unwrap()` on an `Err` value: Operation not permitted (os error 1)
+
+---- blind_contract_review_repairs_a_wrong_expectation_before_test_freeze stdout ----
+
+thread 'blind_contract_review_repairs_a_wrong_expectation_before_test_freeze' (66089111) panicked at crates/qboot-core/tests/code_loop.rs:83:10:
+called `Result::unwrap()` on an `Err` value: Operation not permitted (os error 1)
+
+---- an_operator_decision_cannot_freeze_tests_or_accept_implementation stdout ----
+
+thread 'an_operator_decision_cannot_freeze_tests_or_accept_implementation' (66089107) panicked at crates/qboot-core/tests/code_loop.rs:83:10:
+called `Result::unwrap()` on an `Err` value: Operation not permitted (os error 1)
+
+---- normal_code_loop_freezes_red_tests_before_accepting_implementation stdout ----
+
+thread 'normal_code_loop_freezes_red_tests_before_accepting_implementation' (66089115) panicked at crates/qboot-core/tests/code_loop.rs:83:10:
+called `Result::unwrap()` on an `Err` value: Operation not permitted (os error 1)
+
+---- an_upheld_dispute_rewrites_tests_and_must_pass_red_first_again stdout ----
+
+thread 'an_upheld_dispute_rewrites_tests_and_must_pass_red_first_again' (66089108) panicked at crates/qboot-core/tests/code_loop.rs:83:10:
+called `Result::unwrap()` on an `Err` value: Operation not permitted (os error 1)
+
+---- audit_requests_require_a_ruling_and_keep_the_same_schema_and_rust_facts_on_repair stdout ----
+
+thread 'audit_requests_require_a_ruling_and_keep_the_same_schema_and_rust_facts_on_repair' (66089110) panicked at crates/qboot-core/tests/code_loop.rs:83:10:
+called `Result::unwrap()` on an `Err` value: Operation not permitted (os error 1)
+
+
+failures:
+    a_failed_first_auditor_call_leaves_no_dangling_cache_and_reopens_without_lost_work
+    a_failing_counterexample_is_audited_before_it_joins_frozen_tests
+    a_metadata_destination_failure_cannot_partially_publish_reviewed_source
+    a_repair_that_weakens_frozen_tests_escalates_immediately
+    an_escalated_audit_resumes_without_losing_the_disputed_candidate
+    an_operator_decision_cannot_freeze_tests_or_accept_implementation
+    an_upheld_dispute_rewrites_tests_and_must_pass_red_first_again
+    audit_requests_require_a_ruling_and_keep_the_same_schema_and_rust_facts_on_repair
+    blind_contract_review_repairs_a_wrong_expectation_before_test_freeze
+    changed_audit_subjects_and_cache_mappings_refuse_before_resume_or_reuse
+    edits_during_author_or_blind_review_preserve_the_candidate_without_accepting_it
+    normal_code_loop_freezes_red_tests_before_accepting_implementation
+    outside_edits_after_planning_cannot_become_a_new_task_baseline
+    reapproving_a_changed_design_does_not_revalidate_old_execution
+
+test result: FAILED. 4 passed; 14 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.81s
+
+error: test failed, to rerun pass `-p qboot-core --test code_loop`

@@ -1,0 +1,13 @@
+   Compiling qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+   Compiling qboot-testkit v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-testkit)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 8.82s
+     Running unittests src/lib.rs (target/debug/deps/qboot_core-42371714ff1a0ef5)
+
+running 4 tests
+test knowledge::store::question_pairs::tests::retained_pair_is_immutable_reopenable_and_does_not_become_a_user_source ... ok
+test knowledge::store::question_pairs::tests::pair_object_or_block_tampering_links_and_read_budgets_fail_closed ... ok
+test knowledge::store::question_pairs::tests::failed_partial_reads_exhaust_the_shared_budget_before_any_retry ... ok
+test knowledge::store::question_pairs::tests::interrupted_immutable_publication_retries_without_promoting_or_overwriting ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 335 filtered out; finished in 0.10s
+

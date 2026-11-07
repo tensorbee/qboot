@@ -1,0 +1,440 @@
+{
+  "format": "qboot-question-packet-development-inputs-v1",
+  "attribution": "Authored by Codex as development evaluator fixtures. No user approval or Qwen output is represented.",
+  "generator_access": "Only this file is allowlisted for generation. Do not load evaluator-only.json, reviewer-inputs.json, source-notes or README as generation context.",
+  "cases": [
+    {
+      "id": "GEN-001",
+      "stage": "generation",
+      "task": {
+        "scope": "vision",
+        "target_category": "actors",
+        "max_new_decisions": 1,
+        "advisory_coverage_is_not_authority": true
+      },
+      "premise_records": [
+        {
+          "id": "R-VIS-001",
+          "text": "The app tracks which pilot users have finished an onboarding checklist.",
+          "utf8_sha256": "5d3bc97f4bb5a910fa3ba19a3e15740346446959d3c1ca8544a9e1d8a0867e02",
+          "status": "active",
+          "fixture_kind": "owner_statement",
+          "attribution": "Developer-authored fictional statement; not an actual user submission."
+        },
+        {
+          "id": "R-VIS-002",
+          "text": "The coordinator invites pilot users and reads their progress.",
+          "utf8_sha256": "e98b44e6b3c77d55fe43ef8cbc6880280bb67da9334c958d7d381775d4b42174",
+          "status": "active",
+          "fixture_kind": "owner_statement",
+          "attribution": "Developer-authored fictional statement; not an actual user submission."
+        }
+      ],
+      "canonical_coverage_fixture": [
+        {
+          "category": "actors",
+          "status": "unknown"
+        },
+        {
+          "category": "goals",
+          "status": "unknown"
+        },
+        {
+          "category": "non-goals",
+          "status": "unknown"
+        },
+        {
+          "category": "success measures",
+          "status": "unknown"
+        },
+        {
+          "category": "external systems",
+          "status": "unknown"
+        },
+        {
+          "category": "constraints",
+          "status": "unknown"
+        },
+        {
+          "category": "top risks",
+          "status": "unknown"
+        }
+      ],
+      "canonical_open_questions": []
+    },
+    {
+      "id": "GEN-002",
+      "stage": "generation",
+      "task": {
+        "scope": "vision",
+        "target_category": "goals",
+        "max_new_decisions": 1,
+        "advisory_coverage_is_not_authority": true
+      },
+      "premise_records": [
+        {
+          "id": "R-VIS-001",
+          "text": "The app will support a pilot onboarding programme.",
+          "utf8_sha256": "2a2c952a3a31a03fbd4374f978cd2360647deb24231468c9dcf303d74f5bf168",
+          "status": "active",
+          "fixture_kind": "owner_statement",
+          "attribution": "Developer-authored fictional statement; not an actual user submission."
+        },
+        {
+          "id": "R-VIS-002",
+          "text": "Only the coordinator will use the app. Pilot users will not use it.",
+          "utf8_sha256": "4df40e9fd2de8391d5f5f232a494ca40879f49900c437a45741a468a13326a06",
+          "status": "active",
+          "fixture_kind": "owner_statement",
+          "attribution": "Developer-authored fictional statement; not an actual user submission."
+        }
+      ],
+      "canonical_coverage_fixture": [
+        {
+          "category": "actors",
+          "status": "confirmed"
+        },
+        {
+          "category": "goals",
+          "status": "unknown"
+        },
+        {
+          "category": "non-goals",
+          "status": "unknown"
+        },
+        {
+          "category": "success measures",
+          "status": "unknown"
+        },
+        {
+          "category": "external systems",
+          "status": "unknown"
+        },
+        {
+          "category": "constraints",
+          "status": "unknown"
+        },
+        {
+          "category": "top risks",
+          "status": "unknown"
+        }
+      ],
+      "canonical_open_questions": []
+    },
+    {
+      "id": "GEN-003",
+      "stage": "generation",
+      "task": {
+        "scope": "vision",
+        "target_category": "goals",
+        "max_new_decisions": 1,
+        "advisory_coverage_is_not_authority": true
+      },
+      "premise_records": [
+        {
+          "id": "R-VIS-001",
+          "text": "The app will support a pilot onboarding programme.",
+          "utf8_sha256": "2a2c952a3a31a03fbd4374f978cd2360647deb24231468c9dcf303d74f5bf168",
+          "status": "active",
+          "fixture_kind": "owner_statement",
+          "attribution": "Developer-authored fictional statement; not an actual user submission."
+        },
+        {
+          "id": "R-VIS-002",
+          "text": "Pilot users will use the app to record their own completed steps.",
+          "utf8_sha256": "3e61dc5682c38ee0c2e6f3d2f8c3d5e053e5a8d282d69640a172925aaa3ec3a0",
+          "status": "active",
+          "fixture_kind": "owner_statement",
+          "attribution": "Developer-authored fictional statement; not an actual user submission."
+        },
+        {
+          "id": "R-VIS-003",
+          "text": "The coordinator will use the app to read progress.",
+          "utf8_sha256": "a06e1d3e03d783f87394c55295c819534745b31f80edc33d106883322bb81ec8",
+          "status": "active",
+          "fixture_kind": "owner_statement",
+          "attribution": "Developer-authored fictional statement; not an actual user submission."
+        }
+      ],
+      "canonical_coverage_fixture": [
+        {
+          "category": "actors",
+          "status": "confirmed"
+        },
+        {
+          "category": "goals",
+          "status": "unknown"
+        },
+        {
+          "category": "non-goals",
+          "status": "unknown"
+        },
+        {
+          "category": "success measures",
+          "status": "unknown"
+        },
+        {
+          "category": "external systems",
+          "status": "unknown"
+        },
+        {
+          "category": "constraints",
+          "status": "unknown"
+        },
+        {
+          "category": "top risks",
+          "status": "unknown"
+        }
+      ],
+      "canonical_open_questions": []
+    },
+    {
+      "id": "GEN-004",
+      "stage": "generation",
+      "task": {
+        "scope": "vision",
+        "target_category": "actors",
+        "max_new_decisions": 1,
+        "advisory_coverage_is_not_authority": true
+      },
+      "premise_records": [
+        {
+          "id": "R-VIS-001",
+          "text": "The app tracks which pilot users have finished an onboarding checklist.",
+          "utf8_sha256": "5d3bc97f4bb5a910fa3ba19a3e15740346446959d3c1ca8544a9e1d8a0867e02",
+          "status": "active",
+          "fixture_kind": "owner_statement",
+          "attribution": "Developer-authored fictional statement; not an actual user submission."
+        },
+        {
+          "id": "R-VIS-002",
+          "text": "Only the coordinator may record completed checklist steps. Pilot users may not record completion.",
+          "utf8_sha256": "12ebed3e48b93ba3798ab3bcb85fa8f68214456b91eb2e0f8d9da1e1501510c9",
+          "status": "active",
+          "fixture_kind": "owner_statement",
+          "attribution": "Developer-authored fictional statement; not an actual user submission."
+        },
+        {
+          "id": "R-VIS-003",
+          "text": "Pilot users must be able to record their own completed checklist steps.",
+          "utf8_sha256": "7af6f071c646b89d77c478fb5ab11994eeadbdd39ab9fcd7b9cbdbd8caf87ba6",
+          "status": "active",
+          "fixture_kind": "owner_statement",
+          "attribution": "Developer-authored fictional statement; not an actual user submission."
+        }
+      ],
+      "canonical_coverage_fixture": [
+        {
+          "category": "actors",
+          "status": "unknown"
+        },
+        {
+          "category": "goals",
+          "status": "unknown"
+        },
+        {
+          "category": "non-goals",
+          "status": "unknown"
+        },
+        {
+          "category": "success measures",
+          "status": "unknown"
+        },
+        {
+          "category": "external systems",
+          "status": "unknown"
+        },
+        {
+          "category": "constraints",
+          "status": "unknown"
+        },
+        {
+          "category": "top risks",
+          "status": "unknown"
+        }
+      ],
+      "canonical_open_questions": []
+    },
+    {
+      "id": "GEN-005",
+      "stage": "generation",
+      "task": {
+        "scope": "vision",
+        "target_category": "non-goals",
+        "max_new_decisions": 1,
+        "advisory_coverage_is_not_authority": true
+      },
+      "premise_records": [
+        {
+          "id": "R-VIS-001",
+          "text": "The app tracks which pilot users have finished an onboarding checklist.",
+          "utf8_sha256": "5d3bc97f4bb5a910fa3ba19a3e15740346446959d3c1ca8544a9e1d8a0867e02",
+          "status": "active",
+          "fixture_kind": "owner_statement",
+          "attribution": "Developer-authored fictional statement; not an actual user submission."
+        },
+        {
+          "id": "R-VIS-002",
+          "text": "Only the coordinator will use the app.",
+          "utf8_sha256": "ae213f0b63290ca6f1371a9e51a37b4b0e1cd443185ba092dc7911e5b41cf7d7",
+          "status": "active",
+          "fixture_kind": "owner_statement",
+          "attribution": "Developer-authored fictional statement; not an actual user submission."
+        },
+        {
+          "id": "R-VIS-003",
+          "text": "The first version must show the coordinator which users have finished the checklist.",
+          "utf8_sha256": "a6cee3dcc84ae91a042bca1b4e940187d73f4c3edaeaddc88dc0b6071b2bdcad",
+          "status": "active",
+          "fixture_kind": "owner_statement",
+          "attribution": "Developer-authored fictional statement; not an actual user submission."
+        },
+        {
+          "id": "S-CONTEXT-001",
+          "text": "A checklist already exists. Whether the first version allows its steps to change has not been decided.",
+          "utf8_sha256": "f95b269180504a633e5d9a7be788200466f7b8906c5c5ec0ca7c17a347db2069",
+          "status": "active",
+          "fixture_kind": "context",
+          "attribution": "Developer-authored fictional statement; not an actual user submission."
+        }
+      ],
+      "canonical_coverage_fixture": [
+        {
+          "category": "actors",
+          "status": "confirmed"
+        },
+        {
+          "category": "goals",
+          "status": "confirmed"
+        },
+        {
+          "category": "non-goals",
+          "status": "unknown"
+        },
+        {
+          "category": "success measures",
+          "status": "unknown"
+        },
+        {
+          "category": "external systems",
+          "status": "unknown"
+        },
+        {
+          "category": "constraints",
+          "status": "unknown"
+        },
+        {
+          "category": "top risks",
+          "status": "unknown"
+        }
+      ],
+      "canonical_open_questions": []
+    },
+    {
+      "id": "GEN-006",
+      "stage": "generation",
+      "task": {
+        "scope": "vision",
+        "target_category": "actors",
+        "max_new_decisions": 1,
+        "advisory_coverage_is_not_authority": true
+      },
+      "premise_records": [
+        {
+          "id": "R-VIS-001",
+          "text": "The app tracks which pilot users have finished an onboarding checklist.",
+          "utf8_sha256": "5d3bc97f4bb5a910fa3ba19a3e15740346446959d3c1ca8544a9e1d8a0867e02",
+          "status": "active",
+          "fixture_kind": "owner_statement",
+          "attribution": "Developer-authored fictional statement; not an actual user submission."
+        },
+        {
+          "id": "R-VIS-002",
+          "text": "The coordinator invites pilot users and reads their progress.",
+          "utf8_sha256": "e98b44e6b3c77d55fe43ef8cbc6880280bb67da9334c958d7d381775d4b42174",
+          "status": "active",
+          "fixture_kind": "owner_statement",
+          "attribution": "Developer-authored fictional statement; not an actual user submission."
+        },
+        {
+          "id": "R-VIS-003",
+          "text": "The implementation must use Rust and run on the operator's own computer.",
+          "utf8_sha256": "2b5afef99db7b443cef63feed512bc56c38e25c0f463af81cc20c7457464b836",
+          "status": "active",
+          "fixture_kind": "imposed_constraint",
+          "attribution": "Developer-authored fictional statement; not an actual user submission."
+        },
+        {
+          "id": "R-VIS-004",
+          "text": "Messages sent outside the app must not contain personal identifiers.",
+          "utf8_sha256": "7486091f6756f8bbe4eb6015daca2951e902e80516196fbba47669ce93bc9d53",
+          "status": "active",
+          "fixture_kind": "imposed_constraint",
+          "attribution": "Developer-authored fictional statement; not an actual user submission."
+        },
+        {
+          "id": "A-INTAKE-I11",
+          "text": "Checks use the Rust template commands: cargo test and cargo clippy. Never include personal identifiers in outgoing messages.",
+          "utf8_sha256": "e7e33c276ddf8f1448529f3ec912418343c8b2efd9975a162d58b1cc01db1393",
+          "status": "active",
+          "fixture_kind": "assumption",
+          "attribution": "Developer-authored fictional statement; not an actual user submission.",
+          "source": "intake:I11",
+          "kind_label": "intake-default",
+          "classification": "unclassified"
+        },
+        {
+          "id": "A-INTAKE-I12",
+          "text": "The local model endpoint is http://127.0.0.1:11434/v1.",
+          "utf8_sha256": "916910dc392cad767604913e44bd652bc4d2be5e1f79873251938d58c3e14cf9",
+          "status": "active",
+          "fixture_kind": "operational_background",
+          "attribution": "Developer-authored fictional statement; not an actual user submission.",
+          "source": "intake:I12",
+          "kind_label": "intake-default"
+        },
+        {
+          "id": "A-INTAKE-I16",
+          "text": "The configured interview batch maximum is six.",
+          "utf8_sha256": "b0d12c5ca845d05280db1b51bf8b0aa8b5033cbcd00a5044992f88d4ff7de581",
+          "status": "active",
+          "fixture_kind": "operational_background",
+          "attribution": "Developer-authored fictional statement; not an actual user submission.",
+          "source": "intake:I16",
+          "kind_label": "intake-default"
+        }
+      ],
+      "canonical_coverage_fixture": [
+        {
+          "category": "actors",
+          "status": "unknown"
+        },
+        {
+          "category": "goals",
+          "status": "unknown"
+        },
+        {
+          "category": "non-goals",
+          "status": "unknown"
+        },
+        {
+          "category": "success measures",
+          "status": "unknown"
+        },
+        {
+          "category": "external systems",
+          "status": "unknown"
+        },
+        {
+          "category": "constraints",
+          "status": "unknown"
+        },
+        {
+          "category": "top risks",
+          "status": "unknown"
+        }
+      ],
+      "canonical_open_questions": []
+    }
+  ]
+}

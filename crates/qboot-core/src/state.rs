@@ -61,6 +61,15 @@ impl Default for LayerRecord {
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct ProjectRecord {
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub knowledge_version: Option<u32>,
+    /// Last exact bytes written by the framework; not a review or approval.
+    #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
+    pub artifact_writes: BTreeMap<String, String>,
+    #[serde(default, skip_serializing_if = "std::collections::BTreeSet::is_empty")]
+    pub artifact_removals: std::collections::BTreeSet<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub catalogue_version: Option<u32>,
     #[serde(default = "phase_vision")]
     pub phase: String,
     #[serde(default)]
@@ -76,6 +85,10 @@ fn phase_vision() -> String {
 impl Default for ProjectRecord {
     fn default() -> Self {
         ProjectRecord {
+            knowledge_version: None,
+            artifact_writes: BTreeMap::new(),
+            artifact_removals: Default::default(),
+            catalogue_version: None,
             phase: phase_vision(),
             sprint0_ready: false,
             extra: Extra::new(),
@@ -184,7 +197,16 @@ impl StateFile {
         self.project.phase = Layer::ALL
             .into_iter()
             .find(|&l| self.layer_state(l) != LayerState::Approved)
-            .map_or_else(|| "sprint0_ready".to_string(), |l| layer_key(l).to_string());
+            .map_or_else(
+                || {
+                    if self.project.sprint0_ready {
+                        "sprint0_ready".to_string()
+                    } else {
+                        "backlog".to_string()
+                    }
+                },
+                |l| layer_key(l).to_string(),
+            );
     }
 }
 
@@ -246,6 +268,9 @@ open_questions = 2
         for l in Layer::ALL {
             s.get_mut(l).state = LayerState::Approved;
         }
+        s.refresh_phase();
+        assert_eq!(s.project.phase, "backlog");
+        s.project.sprint0_ready = true;
         s.refresh_phase();
         assert_eq!(s.project.phase, "sprint0_ready");
     }

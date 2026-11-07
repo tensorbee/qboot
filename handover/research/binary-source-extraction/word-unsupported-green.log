@@ -1,0 +1,20 @@
+   Compiling qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+   Compiling qboot-extract-worker v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-extract-worker)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 2.24s
+     Running unittests src/lib.rs (target/debug/deps/qboot_extract_worker-f74168a33a9f746c)
+
+running 11 tests
+test xml::tests::declared_legacy_encodings_cannot_silently_change_source_meaning ... ok
+test xml::tests::entity_processing_and_xml_resource_limits_fail_closed ... ok
+test xml::tests::unsupported_word_content_and_invalid_main_structure_cannot_claim_complete ... ok
+test xml::tests::hidden_and_dynamic_content_is_explicitly_incomplete ... ok
+test docx::tests::namespaced_body_headers_and_footnotes_retain_exact_paragraph_anchors ... ok
+test docx::tests::tables_are_explicitly_partial_and_revisions_or_unsafe_members_are_not_accepted ... ok
+test docx::tests::missing_referenced_stories_and_invalid_main_parts_cannot_claim_complete_extraction ... ok
+test pdf::tests::inline_images_without_xobjects_cannot_claim_complete_extraction ... ok
+test docx::tests::archive_population_and_actual_xml_decompression_are_bounded ... ok
+test pdf::tests::real_pdf_text_has_original_page_anchors_and_unicode ... ok
+test pdf::tests::image_only_and_mixed_pdf_pages_never_claim_complete_text ... ok
+
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+

@@ -272,7 +272,7 @@ export function Playback({
           .find((x) => x.element === selected)
           ?.tags.find((t) => t.startsWith("?Q-"));
         if (!q) return;
-        s.setAnswerTarget(q.slice(1));
+        s.setAnswerTarget(q.slice(1), layer);
         s.setFocus("composer");
       } else return;
       e.preventDefault();
@@ -382,7 +382,11 @@ export function Playback({
             shortcut="mod+Enter"
             onClick={() => void draft(layer)}
           >
-            {busy === "draft" ? "Drafting documents…" : "Draft documents"}
+            {layer === "backlog"
+              ? "Begin refinement"
+              : busy === "draft"
+                ? "Drafting documents…"
+                : "Draft documents"}
           </ActionButton>
         </span>
       </div>

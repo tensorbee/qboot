@@ -1,0 +1,101 @@
+[
+  {
+    "name": "source-readonly-large",
+    "bbox": [
+      272,
+      408,
+      732,
+      521
+    ],
+    "before": "e06e11471fdac1fd6b42d94247e165953f0f3e136db01a17e4049b7c4781a999",
+    "after": "42cb8e09022053d790c5d6e74290ce4d96e3d1b9377de75f86b74e894abc4664"
+  },
+  {
+    "name": "source-pdf-large",
+    "bbox": [
+      272,
+      299,
+      732,
+      412
+    ],
+    "before": "b0bfad6ad2b8a6b9721f87ca43a6d0cfa0d9b30be95c862972cba64fc2cf32c2",
+    "after": "87ec468bcc58aa7d29ca6222494bd5794505f6d552ddb6f1a62d34fe6c88a804"
+  },
+  {
+    "name": "source-managed-history-large",
+    "bbox": [
+      272,
+      332,
+      732,
+      445
+    ],
+    "before": "36584680091e8ec2ecb561dd61f5f5126da632722fd2bdf750ed77e41b980ccb",
+    "after": "d70fc64896a99057f29921ae523d980c126fb350f25de4ff47aaa5a51ce0ad84"
+  },
+  {
+    "name": "source-partial-large",
+    "bbox": [
+      272,
+      299,
+      732,
+      412
+    ],
+    "before": "a4539767e1a27627711219fae1e3029bacef1ada3fad85fb76711ab7df0ebc7b",
+    "after": "252e96b20e4c154fc18d9c9669da4c04b825266037fa4d9a620863c83c601e8f"
+  },
+  {
+    "name": "source-readonly-small",
+    "bbox": [
+      88,
+      408,
+      548,
+      521
+    ],
+    "before": "2e09672386d093cd42a8a0e047c04938e14e6db528badf0c666b72d34df1ffa9",
+    "after": "f535cb526320e1db4d0ff9640fe8383eb3db9c743ddde55a989c3a2ad491525c"
+  },
+  {
+    "name": "source-pdf-small",
+    "bbox": [
+      88,
+      299,
+      548,
+      412
+    ],
+    "before": "e76e3304fa434e7479d573a8663dcb1b8e21235df389dace12437c2e1ce81fcb",
+    "after": "796d9ada268b7dd99ab7c33b59ddb8ab87f0fb1354244e508875e0a07611eecf"
+  },
+  {
+    "name": "source-managed-history-small",
+    "bbox": [
+      88,
+      332,
+      548,
+      445
+    ],
+    "before": "28c7288deb5130f2314dce40d4a92f9efeb67c33fc22af70c714ed9ebc6162c5",
+    "after": "a0d4d73c03e4915844c9f70898a6445a28bca818023a61e07eecc472bf24507a"
+  },
+  {
+    "name": "source-partial-small",
+    "bbox": [
+      88,
+      299,
+      548,
+      412
+    ],
+    "before": "b5621f1dde273ad72fd5f4f4f22c438fc2bc6edea1b9ffe13d2dcc8dfb2b060a",
+    "after": "d8e3f0cc5ce5dd5b915d0aa07b273eba0f38d2121fcb9c9fa240a0af36e288e9"
+  },
+  {
+    "name": "source-docx-small",
+    "bbox": [
+      89,
+      299,
+      541,
+      412
+    ],
+    "before": "141f2077e187ef1a9e5a440754b1be9ec8ad92252e3924127e233110c817b35a",
+    "after": "4f6364da18726293944f8e9a9dd2fbbabc733c0bd0e42e690f86ad2135a5d9e8"
+  }
+]

@@ -1,0 +1,23 @@
+   Compiling qboot-extract-worker v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-extract-worker)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.66s
+     Running tests/process.rs (target/debug/deps/process-488a2ed66a1d25f9)
+
+running 1 test
+test dropping_an_extraction_future_terminates_its_owned_process_group ... FAILED
+
+failures:
+
+---- dropping_an_extraction_future_terminates_its_owned_process_group stdout ----
+
+thread 'dropping_an_extraction_future_terminates_its_owned_process_group' (61541551) panicked at crates/qboot-extract-worker/tests/process.rs:182:13:
+aborted extraction left owned processes running: 47774 47775
+
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    dropping_an_extraction_future_terminates_its_owned_process_group
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 3 filtered out; finished in 3.29s
+
+error: test failed, to rerun pass `-p qboot-extract-worker --test process`

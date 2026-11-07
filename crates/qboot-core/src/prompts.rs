@@ -2,13 +2,13 @@
 //! system prompt, then `=== TASK ===` and the task template. Projects carry
 //! their own copies in `.qboot/prompts/`; Settings › Prompts restores defaults.
 
-use std::fs;
 use std::path::Path;
 
 use serde::{Deserialize, Serialize};
 
 use crate::assets;
 use crate::error::{CoreError, ParseError};
+#[cfg(not(unix))]
 use crate::fsio::write_atomic;
 
 pub const PROMPTS_DIR: &str = ".qboot/prompts";
@@ -37,6 +37,7 @@ pub const PLACEHOLDERS: &[&str] = &[
 
 /// Slot sources (spec/08 README). `{param}` parts are filled at assembly.
 pub const SOURCES: &[&str] = &[
+    "interview:decision",
     "intake",
     "conventions",
     "lessons",
@@ -118,6 +119,8 @@ fn max_tokens() -> u32 {
 /// A loaded, validated prompt.
 #[derive(Debug, Clone, PartialEq)]
 pub struct Prompt {
+    /// Exact on-disk template version, including an absent project override.
+    pub source_version: Option<(String, String)>,
     pub role: String,
     /// Schema name, or `@artifact` (repairer) resolved at call time.
     pub schema: Option<String>,
@@ -189,12 +192,13 @@ impl Prompt {
                 ));
             }
         }
+        let templates = format!("{system}\n{task}");
         let mut from = 0;
-        while let Some(open) = task[from..].find("{{").map(|i| i + from) {
-            let Some(close) = task[open..].find("}}").map(|i| i + open) else {
+        while let Some(open) = templates[from..].find("{{").map(|i| i + from) {
+            let Some(close) = templates[open..].find("}}").map(|i| i + open) else {
                 break;
             };
-            let name = &task[open + 2..close];
+            let name = &templates[open + 2..close];
             if !PLACEHOLDERS.contains(&name) {
                 return Err(err(
                     line_of(text, &format!("{{{{{name}}}}}")),
@@ -207,6 +211,7 @@ impl Prompt {
             from = close + 2;
         }
         Ok(Prompt {
+            source_version: None,
             role: fm.role,
             schema: fm.schema,
             validator: fm.validator,
@@ -222,22 +227,105 @@ impl Prompt {
     pub fn load(root: &Path, role: &str) -> Result<Prompt, CoreError> {
         let name = file_name(role);
         let rel = format!("{PROMPTS_DIR}/{name}");
-        match fs::read_to_string(root.join(&rel)) {
-            Ok(text) => Ok(Prompt::parse(&rel, &text)?),
-            Err(_) => {
+        match crate::fsio::confined::inspect(root, &rel, 32 * 1024 * 1024)? {
+            Some(file) => {
+                let text = std::str::from_utf8(&file.bytes)
+                    .map_err(|_| CoreError::Refused(format!("prompt {rel} is not UTF-8")))?;
+                let mut prompt = Prompt::parse(&rel, text)?;
+                prompt.source_version =
+                    Some((rel, crate::execution::publication::metadata_token(&file)));
+                Ok(prompt)
+            }
+            None => {
                 let text = default_text(role)
                     .ok_or_else(|| CoreError::Refused(format!("no prompt for role `{role}`")))?;
-                Ok(Prompt::parse(&format!("assets/prompts/{name}"), text)?)
+                let mut prompt = Prompt::parse(&format!("assets/prompts/{name}"), text)?;
+                prompt.source_version = Some((rel, "absent".into()));
+                Ok(prompt)
             }
         }
     }
 
     /// The task text with placeholders filled.
     pub fn task_text(&self, params: &[(&str, String)]) -> String {
-        params.iter().fold(self.task.clone(), |acc, (k, v)| {
-            acc.replace(&format!("{{{{{k}}}}}"), v)
-        })
+        interpolate(&self.task, params)
     }
+
+    /// System instructions use the same declared parameters as the task. In
+    /// particular the review lens instructions must reach the model, not remain
+    /// an unresolved `{{lens_instructions}}` token.
+    pub fn system_text(&self, params: &[(&str, String)]) -> String {
+        interpolate(&self.system, params)
+    }
+
+    /// Check the template itself, before interpolation or source reads. Values
+    /// and source documents may contain literal braces; they are never scanned.
+    pub(crate) fn require_parameters(&self, params: &[(&str, String)]) -> Result<(), CoreError> {
+        for (section, template) in [("system", &self.system), ("task", &self.task)] {
+            let mut rest = template.as_str();
+            while let Some(open) = rest.find("{{") {
+                let Some(close) = rest[open..].find("}}").map(|i| i + open) else {
+                    return Err(CoreError::Refused(format!(
+                        "{} {section} template has an unfinished parameter; this call was not sent",
+                        self.role
+                    )));
+                };
+                let key = &rest[open + 2..close];
+                if !params.iter().any(|(name, _)| *name == key) {
+                    return Err(CoreError::Refused(format!(
+                        "{} {section} template needs parameter `{key}`; this call was not sent",
+                        self.role
+                    )));
+                }
+                rest = &rest[close + 2..];
+            }
+        }
+        Ok(())
+    }
+
+    /// A custom review/repair template cannot omit or truncate required inputs.
+    pub(crate) fn require_review_inputs(&mut self) {
+        let mut found = false;
+        for slot in self
+            .slots
+            .iter_mut()
+            .filter(|s| s.source == "review:inputs")
+        {
+            slot.priority = 1;
+            slot.truncate = None;
+            found = true;
+        }
+        if !found {
+            self.slots.push(Slot {
+                name: "Required review inputs".into(),
+                source: "review:inputs".into(),
+                priority: 1,
+                truncate: None,
+            });
+        }
+    }
+}
+
+/// One pass over the template: text supplied as a value is never reinterpreted
+/// as another template, regardless of the parameter order.
+fn interpolate(template: &str, params: &[(&str, String)]) -> String {
+    let mut out = String::new();
+    let mut rest = template;
+    while let Some(open) = rest.find("{{") {
+        out.push_str(&rest[..open]);
+        let Some(close) = rest[open..].find("}}").map(|i| i + open) else {
+            out.push_str(&rest[open..]);
+            return out;
+        };
+        let key = &rest[open + 2..close];
+        match params.iter().find(|(k, _)| *k == key) {
+            Some((_, value)) => out.push_str(value),
+            None => out.push_str(&rest[open..close + 2]),
+        }
+        rest = &rest[close + 2..];
+    }
+    out.push_str(rest);
+    out
 }
 
 pub fn default_text(role: &str) -> Option<&'static str> {
@@ -274,7 +362,10 @@ pub fn statuses(root: &Path) -> Vec<PromptStatus> {
 
 /// Whether the project's copy differs from the shipped default.
 pub fn is_customised(root: &Path, role: &str) -> bool {
-    let current = fs::read_to_string(root.join(PROMPTS_DIR).join(file_name(role))).ok();
+    let current =
+        crate::fsio::read_project_text(root, &format!("{PROMPTS_DIR}/{}", file_name(role)))
+            .ok()
+            .flatten();
     current.as_deref() != default_text(role)
 }
 
@@ -286,6 +377,14 @@ pub fn reset(root: &Path, role: Option<&str>) -> Result<Vec<String>, CoreError> 
         if role.is_some_and(|wanted| wanted != r) {
             continue;
         }
+        #[cfg(unix)]
+        crate::fsio::confined::write(
+            root,
+            &format!("{PROMPTS_DIR}/{name}"),
+            text.as_bytes(),
+            None,
+        )?;
+        #[cfg(not(unix))]
         write_atomic(&root.join(PROMPTS_DIR).join(name), text.as_bytes(), None)?;
         done.push(r.to_string());
     }
@@ -323,6 +422,27 @@ mod tests {
         assert!(
             task.starts_with("Write round 2 of the vision interview"),
             "{task}"
+        );
+    }
+
+    #[test]
+    fn system_parameters_are_validated_and_values_are_not_nested_templates() {
+        let p = Prompt::parse("reviewer.md", default_text("reviewer").unwrap_or_default())
+            .expect("parse");
+        let system = p.system_text(&[
+            ("lens", "prose".into()),
+            ("lens_instructions", "Preserve obligations.".into()),
+        ]);
+        assert!(system.contains("Your lens: prose.\nPreserve obligations."));
+        assert!(!system.contains("{{lens"));
+        let bad = "+++\nrole = \"x\"\n+++\nUse {{unknown}}\n=== TASK ===\nt\n";
+        assert!(Prompt::parse("x.md", bad).is_err());
+        assert_eq!(
+            interpolate(
+                "{{layer}} {{round}}",
+                &[("layer", "{{round}}".into()), ("round", "2".into())]
+            ),
+            "{{round}} 2"
         );
     }
 

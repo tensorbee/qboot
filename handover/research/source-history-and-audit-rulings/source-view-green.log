@@ -1,0 +1,14 @@
+   Compiling qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+   Compiling qboot-testkit v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-testkit)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 9.43s
+     Running unittests src/lib.rs (target/debug/deps/qboot_core-42371714ff1a0ef5)
+
+running 5 tests
+test engine::source_views::tests::inactive_queries_do_not_create_a_store_or_adopt_legacy_documents ... ok
+test engine::source_views::tests::corrupt_checkpoint_is_paused_without_read_side_repair ... ok
+test engine::source_views::tests::restoring_registered_bytes_preserves_history_without_claiming_the_file_was_removed ... ok
+test engine::source_views::tests::selected_history_is_retained_across_corrections_removals_and_read_only_reopen ... ok
+test engine::source_views::tests::preview_and_pages_are_bounded_and_capture_tails_are_not_observed_versions ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 345 filtered out; finished in 2.24s
+

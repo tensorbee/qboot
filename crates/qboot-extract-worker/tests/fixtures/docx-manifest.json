@@ -1,0 +1,14 @@
+{
+  "kind": "real generated OPC/WordprocessingML structural fixtures",
+  "oracle": "Python XML/ZIP validation",
+  "files": {
+    "missing-header.docx": "3db218f8be879ee7bfe484bdc4d311634e64abf35471275bbf6764853533eea3",
+    "missing-note.docx": "4bb65f155dba3d994f0f036f5f3475ec9666e35f9afbfd55708906af57db2af9",
+    "revision.docx": "bb36664ae29f5f3a6665ce92bad2d9de6d1699006891ae184aeecdab2dcab9e7",
+    "simple.docx": "ec5d6a16c466d670b325c1cf2a39c19b9dc2ed98b433f4ab513fa7aa666c99c3",
+    "table.docx": "4e91572cd02d083f60cc52aa015a7d1167e03bd7114b4d44c250994c3e5747a0",
+    "traversal.docx": "355c06abe807c58b82c95d40c5a839ecaa3f81b5ec98229ee8657a54d86a5773",
+    "wrong-main-root.docx": "10709179a7fe1622d698c7cce2d8012d5cc23086c040b84039e91a6e8b58d5a9",
+    "wrong-main-type.docx": "a1a2f9a4bac402c77b8ecee8ec34610c61a2c2c4d5924b9290dc122e73c6dff6"
+  }
+}

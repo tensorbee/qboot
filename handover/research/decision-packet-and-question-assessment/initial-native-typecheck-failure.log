@@ -1,0 +1,13 @@
+$ tauri build --bundles app --no-sign --ci
+        Warn --no-sign flag detected: Signing will be skipped.
+        Info `tauri-build` dependency has workspace inheritance enabled. The features array won't be automatically rewritten. Expected features: []
+        Info `tauri` dependency has workspace inheritance enabled. The features array won't be automatically rewritten. Expected features: []
+        Info Looking up installed tauri packages to check mismatched versions...
+     Running beforeBuildCommand `cargo xtask extractor --tauri && pnpm -C app build`
+Prepared release extractor for aarch64-apple-darwin: 2286688 bytes, 6d69459c2f9a6837f5fa0db834de771671dc7a51380e033da29b6cc440ed1a87
+$ tsc --noEmit && vite build
+src/ipc/bindings.gen.ts(402,29): error TS2304: Cannot find name 'AssessmentRecord'.
+[ELIFECYCLE] Command failed with exit code 2.
+beforeBuildCommand `cargo xtask extractor --tauri && pnpm -C app build` failed with exit code 2
+       Error beforeBuildCommand `cargo xtask extractor --tauri && pnpm -C app build` failed with exit code 2
+[ELIFECYCLE] Command failed with exit code 1.

@@ -1,0 +1,191 @@
+   Compiling proc-macro2 v1.0.107
+   Compiling log v0.4.34
+   Compiling quote v1.0.47
+   Compiling serde_core v1.0.229
+   Compiling smallvec v1.16.4
+   Compiling dunce v1.0.5
+   Compiling bitflags v2.13.2
+   Compiling serde v1.0.229
+   Compiling futures-io v0.3.34
+   Compiling slab v0.4.12
+   Compiling tracing-core v0.1.36
+   Compiling serde_json v1.0.154
+   Compiling zerocopy v0.8.63
+   Compiling rustix v1.1.5
+   Compiling heck v0.5.0
+   Compiling linux-raw-sys v0.12.1
+   Compiling regex-automata v0.4.18
+   Compiling time-macros v0.2.32
+   Compiling deranged v0.5.9
+   Compiling aws-lc-sys v0.46.0
+   Compiling mio v1.2.4
+   Compiling parking_lot_core v0.9.12
+   Compiling notify-types v2.1.0
+   Compiling inotify v0.11.5
+   Compiling pulldown-cmark v0.13.5
+   Compiling parking_lot v0.12.5
+   Compiling notify v8.2.1
+   Compiling syn v2.0.119
+   Compiling time v0.3.55
+   Compiling syn v3.0.9
+   Compiling toml_datetime v1.1.2+spec-1.1.0
+   Compiling serde_spanned v1.1.2
+   Compiling serde_path_to_error v0.1.20
+   Compiling toml v1.1.8+spec-1.1.0
+   Compiling toml_edit v0.25.17+spec-1.1.0
+   Compiling tempfile v3.27.0
+   Compiling rusty-fork v0.3.1
+   Compiling regex v1.13.1
+   Compiling fancy-regex v0.19.2
+   Compiling proptest v1.12.0
+   Compiling synstructure v0.14.0
+   Compiling tracing-attributes v0.1.31
+   Compiling strum_macros v0.28.0
+   Compiling zerofrom-derive v0.1.8
+   Compiling yoke-derive v0.8.4
+   Compiling zerovec-derive v0.11.7
+   Compiling displaydoc v0.2.7
+   Compiling serde_derive v1.0.229
+   Compiling tokio-macros v2.7.2
+   Compiling futures-macro v0.3.34
+   Compiling ref-cast-impl v1.0.27
+   Compiling thiserror-impl v2.0.21
+   Compiling clap_derive v4.6.7
+   Compiling ref-cast v1.0.27
+   Compiling tracing v0.1.44
+   Compiling futures-util v0.3.34
+   Compiling tokio v1.54.1
+   Compiling axum-core v0.5.6
+   Compiling zerofrom v0.1.8
+   Compiling yoke v0.8.4
+   Compiling zerovec v0.11.9
+   Compiling zerotrie v0.2.5
+   Compiling thiserror v2.0.21
+   Compiling strum v0.28.0
+   Compiling tinystr v0.8.5
+   Compiling potential_utf v0.1.6
+   Compiling clap v4.6.7
+   Compiling icu_collections v2.4.0
+   Compiling icu_locale_core v2.4.0
+   Compiling icu_provider v2.4.0
+   Compiling icu_normalizer v2.4.0
+   Compiling icu_properties v2.4.0
+   Compiling ahash v0.8.12
+   Compiling fluent-uri v0.4.1
+   Compiling email_address v0.2.9
+   Compiling qboot-diagram v0.1.0 (/work/crates/qboot-diagram)
+   Compiling serde_urlencoded v0.7.1
+   Compiling insta v1.49.0
+   Compiling futures-executor v0.3.34
+   Compiling jsonschema-value v0.60.2
+   Compiling futures v0.3.34
+   Compiling aws-lc-rs v1.18.2
+   Compiling rustls v0.23.46
+   Compiling referencing v0.60.2
+   Compiling idna_adapter v1.2.2
+   Compiling idna v1.1.0
+   Compiling url v2.5.8
+   Compiling jsonschema v0.60.2
+   Compiling rustls-webpki v0.103.16
+   Compiling hyper v1.12.0
+   Compiling tower v0.5.3
+   Compiling tokio-util v0.7.20
+   Compiling tower-http v0.6.11
+   Compiling hyper-util v0.1.21
+   Compiling axum v0.8.9
+   Compiling tokio-rustls v0.26.6
+   Compiling rustls-platform-verifier v0.7.1
+   Compiling hyper-rustls v0.27.10
+   Compiling reqwest v0.13.5
+   Compiling qboot-model v0.1.0 (/work/crates/qboot-model)
+   Compiling qboot-core v0.1.0 (/work/crates/qboot-core)
+   Compiling qboot-testkit v0.1.0 (/work/crates/qboot-testkit)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 35.49s
+     Running unittests src/lib.rs (target/debug/deps/qboot_core-723ef77101d13dea)
+
+running 33 tests
+test knowledge::catalogue::hashes::tests::independent_accepts_lowercase_hex ... ok
+test knowledge::catalogue::hashes::tests::independent_rejects_wrong_lengths ... ok
+test knowledge::catalogue::hashes::tests::independent_rejects_noncanonical_characters ... ok
+test knowledge::catalogue::paths::tests::independent_accepts_lexically_safe_paths ... ok
+test knowledge::catalogue::paths::tests::independent_enforces_utf8_byte_boundaries ... ok
+test knowledge::catalogue::paths::tests::independent_rejects_invalid_paths ... ok
+test knowledge::information_id::tests::independent_checks_byte_length_boundaries ... ok
+test knowledge::information_id::tests::independent_accepts_plausible_information_ids ... ok
+test knowledge::information_id::tests::independent_rejects_unicode_whitespace_and_path_ids ... ok
+test knowledge::information_id::tests::independent_checks_every_ascii_byte_class ... ok
+test knowledge::scan::tests::failed_reads_consume_the_aggregate_budget_and_stop_further_reads ... ok
+test knowledge::scan::tests::descriptor_open_rejects_a_link_even_without_the_earlier_type_check ... ok
+test knowledge::store::presence::admission_tests::ownership_version_changes_are_recorded_and_observation_stamps_cannot_cross_epochs ... ok
+test knowledge::store::tests::admission_preserves_replayability_and_capacity_does_not_block_idempotence ... ok
+test knowledge::store::presence::prefix_advance_tests::a_damaged_presence_index_does_not_erase_access_to_retained_evidence ... ok
+test knowledge::store::tests::dropping_the_writer_unlocks_even_if_a_spawn_inherited_its_descriptor ... ok
+test knowledge::store::checkpoint::tests::a_changed_checkpoint_or_foreign_intent_is_preserved_and_never_adopted ... ok
+test knowledge::store::presence::tests::missing_tail_is_detected_with_an_expected_head_and_generation_exhaustion_stops ... ok
+test knowledge::store::checkpoint::tests::failed_authority_preserves_liveness_and_read_only_inspection_writes_nothing ... ok
+test knowledge::store::tests::an_object_without_a_receipt_is_uncommitted_and_can_be_reused_after_a_crash ... ok
+test knowledge::store::presence::predecessor_tests::refresh_cannot_adopt_a_truncated_presence_tail_as_a_new_baseline ... ok
+test knowledge::store::presence::tests::changed_watch_generation_retains_captures_but_never_commits_stale_liveness ... ok
+test knowledge::store::presence::supersession_tests::rehashing_cannot_revive_a_superseded_capture_inside_the_recorded_prefix ... ok
+test knowledge::store::presence::admission_tests::journal_admission_is_bounded_and_capacity_does_not_break_idempotence ... ok
+test knowledge::store::presence::tests::unreported_changes_and_incomplete_confirmation_cannot_remove_known_sources ... ok
+test knowledge::store::presence::prefix_advance_tests::advancing_a_capture_prefix_also_revalidates_entries_not_in_the_delta ... ok
+test knowledge::store::presence::tests::interrupted_presence_publication_requires_reopen_and_replays_exactly_once ... ok
+test knowledge::store::presence::tests::rehashed_foreign_receipts_and_impossible_removals_are_refused ... ok
+test knowledge::store::presence::batch_tests::a_batch_still_rejects_predecessor_damage_before_committing_presence ... ok
+test knowledge::store::checkpoint::tests::uncertain_presence_publication_keeps_a_recoverable_exact_intent ... ok
+test knowledge::store::checkpoint::tests::reopening_recovers_each_exact_document_checkpoint_boundary ... ok
+test knowledge::store::tests::post_publication_errors_poison_the_writer_and_reopening_does_not_fork ... ok
+test knowledge::store::presence::batch_tests::an_unchanged_refresh_validates_history_twice_not_once_per_document ... ok
+
+test result: ok. 33 passed; 0 failed; 0 ignored; 0 measured; 252 filtered out; finished in 0.68s
+
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.10s
+     Running unittests src/lib.rs (target/debug/deps/qboot_core-723ef77101d13dea)
+
+running 4 tests
+test engine::documents::tests::degraded_read_only_or_missing_checkpoint_cannot_refresh_or_adopt_history ... ok
+test engine::documents::tests::engine_tracking_preserves_originals_and_invalidates_stale_observations ... ok
+test engine::documents::tests::framework_writes_do_not_recursively_become_sources_and_ownership_changes_invalidate_cache ... ok
+test engine::documents::tests::native_watcher_reconciles_nested_sources_and_removals_without_a_model ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 281 filtered out; finished in 0.51s
+
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.10s
+     Running unittests src/lib.rs (target/debug/deps/qboot_core-723ef77101d13dea)
+
+running 1 test
+test project::tests::parsed_bytes_and_absence_cannot_be_rebound_to_a_later_read ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 284 filtered out; finished in 0.00s
+
+   Compiling qboot-core v0.1.0 (/work/crates/qboot-core)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 5.40s
+     Running tests/catalogue.rs (target/debug/deps/catalogue-065ef0f3c096c329)
+
+running 5 tests
+test corrupt_initialization_authority_never_falls_back_to_directory_globs ... ok
+test canonical_loading_and_sidebar_listing_do_not_eagerly_read_uploaded_binary_content ... ok
+test missing_known_authority_or_invalid_members_cannot_shrink_the_catalogue ... ok
+test unregistered_workflow_shaped_references_are_not_domain_inputs ... ok
+test references_in_contract_folders_do_not_join_or_invalidate_approved_design ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.20s
+
+     Running tests/context.rs (target/debug/deps/context-51e240b84fbddf74)
+
+running 3 tests
+test expanded_system_instructions_count_toward_the_call_budget ... ok
+test explicit_files_outside_the_sidebar_are_read_and_witnessed_without_adoption ... ok
+test explicit_sources_keep_exact_bytes_missing_inputs_and_glob_population ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/knowledge_checkpoint.rs (target/debug/deps/knowledge_checkpoint-6c55227d88fc766a)
+
+running 2 tests
+test a_tracked_reopen_cannot_adopt_a_truncated_presence_tail ... ok
+test a_tracked_reopen_refuses_a_missing_or_corrupt_checkpoint ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+

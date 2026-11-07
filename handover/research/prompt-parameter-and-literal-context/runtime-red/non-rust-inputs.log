@@ -1,0 +1,26 @@
+   Compiling qboot-core v0.1.0 (/private/tmp/qboot-m11-feature-capability-work/crates/qboot-core)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1.78s
+     Running tests/code_loop.rs (target/debug/deps/code_loop-32db8d222e8ee08a)
+
+running 1 test
+test non_rust_test_repairs_cannot_omit_the_approved_task_inputs ... FAILED
+
+failures:
+
+---- non_rust_test_repairs_cannot_omit_the_approved_task_inputs stdout ----
+
+thread 'non_rust_test_repairs_cannot_omit_the_approved_task_inputs' (67241549) panicked at crates/qboot-core/tests/code_loop.rs:148:5:
+# Context
+
+# Task
+Fix test code.
+
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    non_rust_test_repairs_cannot_omit_the_approved_task_inputs
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 20 filtered out; finished in 1.99s
+
+error: test failed, to rerun pass `-p qboot-core --test code_loop`

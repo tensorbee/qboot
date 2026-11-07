@@ -1,0 +1,23 @@
+   Compiling qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+   Compiling qboot-testkit v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-testkit)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 20.26s
+     Running unittests src/lib.rs (target/debug/deps/qboot_core-42371714ff1a0ef5)
+
+running 1 test
+test knowledge::store::inputs::tests::repeated_receipts_do_not_allow_a_fabricated_original_byte_count ... FAILED
+
+failures:
+
+---- knowledge::store::inputs::tests::repeated_receipts_do_not_allow_a_fabricated_original_byte_count stdout ----
+
+thread 'knowledge::store::inputs::tests::repeated_receipts_do_not_allow_a_fabricated_original_byte_count' (62438795) panicked at crates/qboot-core/src/knowledge/store/inputs.rs:683:9:
+rehashed metadata falsely described its retained raw input
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    knowledge::store::inputs::tests::repeated_receipts_do_not_allow_a_fabricated_original_byte_count
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 302 filtered out; finished in 0.05s
+
+error: test failed, to rerun pass `-p qboot-core --lib`

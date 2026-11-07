@@ -1,0 +1,342 @@
+[WebServer] (node:30702) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] $ vite build --mode e2e --outDir dist-e2e
+[WebServer] (node:30720) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] [plugin builtin:vite-reporter] 
+[WebServer] (!) Some chunks are larger than 500 kB after minification. Consider:
+[WebServer] - Using dynamic import() to code-split the application
+[WebServer] - Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+[WebServer] - Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+[WebServer] (node:30733) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] $ vite preview --mode e2e --outDir dist-e2e --port 4317 --strictPort
+[WebServer] (node:30751) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 20 tests using 9 workers
+
+(node:30772) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:30771) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:30770) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:30767) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:30768) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:30775) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:30773) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:30769) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:30774) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘   4 [webkit] › e2e/sources.spec.ts:130:5 › Sources large › shows DOCX paragraph and transcript timestamp provenance (1.0s)
+  ✘   3 [webkit] › e2e/sources.spec.ts:96:5 › Sources large › shows partial coverage and flags a completed scan extraction (1.0s)
+  ✘   7 [webkit] › e2e/sources.spec.ts:68:5 › Sources large › retains prior text and provenance after correction and removal (1.0s)
+  ✘   2 [webkit] › e2e/sources.spec.ts:205:5 › Sources large › untracked binary paths keep original-file actions in activated projects (1.0s)
+  ✘   9 [webkit] › e2e/sources.spec.ts:149:5 › Sources large › disables mutation for retained observations and absent workers (1.0s)
+  ✘   8 [webkit] › e2e/sources.spec.ts:41:5 › Sources large › extracts a selected PDF locally with the model offline (1.0s)
+  ✘   1 [webkit] › e2e/sources.spec.ts:114:5 › Sources large › cancels without replacing the retained source (1.0s)
+  ✘   6 [webkit] › e2e/sources.spec.ts:167:5 › Sources large › failed and stale jobs cannot attach text to an old selection (1.0s)
+A snapshot doesn't exist at /Users/atulsharma/Documents/projects/tensorbee/qboot/app/e2e/__screenshots__/sources.spec.ts/binary-metadata-large.png, writing actual.
+(node:30883) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:30885) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:30884) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:30888) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:30886) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:30889) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:30887) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:30890) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   5 [webkit] › e2e/sources.spec.ts:188:5 › Sources large › legacy binary viewing uses metadata without activating Sources (1.9s)
+  ✘  10 [webkit] › e2e/sources.spec.ts:220:5 › Sources large › restored registered files show retained history without a removal claim (794ms)
+A snapshot doesn't exist at /Users/atulsharma/Documents/projects/tensorbee/qboot/app/e2e/__screenshots__/sources.spec.ts/binary-metadata-small.png, writing actual.
+A snapshot doesn't exist at /Users/atulsharma/Documents/projects/tensorbee/qboot/app/e2e/__screenshots__/sources.spec.ts/source-partial-small.png, writing actual.
+A snapshot doesn't exist at /Users/atulsharma/Documents/projects/tensorbee/qboot/app/e2e/__screenshots__/sources.spec.ts/source-docx-small.png, writing actual.
+A snapshot doesn't exist at /Users/atulsharma/Documents/projects/tensorbee/qboot/app/e2e/__screenshots__/sources.spec.ts/source-readonly-small.png, writing actual.
+A snapshot doesn't exist at /Users/atulsharma/Documents/projects/tensorbee/qboot/app/e2e/__screenshots__/sources.spec.ts/source-removed-history-small.png, writing actual.
+(node:30980) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+A snapshot doesn't exist at /Users/atulsharma/Documents/projects/tensorbee/qboot/app/e2e/__screenshots__/sources.spec.ts/source-cancel-small.png, writing actual.
+A snapshot doesn't exist at /Users/atulsharma/Documents/projects/tensorbee/qboot/app/e2e/__screenshots__/sources.spec.ts/source-transcript-small.png, writing actual.
+A snapshot doesn't exist at /Users/atulsharma/Documents/projects/tensorbee/qboot/app/e2e/__screenshots__/sources.spec.ts/source-pdf-small.png, writing actual.
+  ✓  18 [webkit] › e2e/sources.spec.ts:188:5 › Sources small › legacy binary viewing uses metadata without activating Sources (1.0s)
+  ✓  11 [webkit] › e2e/sources.spec.ts:68:5 › Sources small › retains prior text and provenance after correction and removal (1.4s)
+  ✓  14 [webkit] › e2e/sources.spec.ts:114:5 › Sources small › cancels without replacing the retained source (1.4s)
+A snapshot doesn't exist at /Users/atulsharma/Documents/projects/tensorbee/qboot/app/e2e/__screenshots__/sources.spec.ts/source-scan-small.png, writing actual.
+  ✓  15 [webkit] › e2e/sources.spec.ts:130:5 › Sources small › shows DOCX paragraph and transcript timestamp provenance (1.6s)
+  ✓  12 [webkit] › e2e/sources.spec.ts:41:5 › Sources small › extracts a selected PDF locally with the model offline (1.8s)
+A snapshot doesn't exist at /Users/atulsharma/Documents/projects/tensorbee/qboot/app/e2e/__screenshots__/sources.spec.ts/source-worker-missing-small.png, writing actual.
+A snapshot doesn't exist at /Users/atulsharma/Documents/projects/tensorbee/qboot/app/e2e/__screenshots__/sources.spec.ts/source-managed-history-small.png, writing actual.
+  ✓  16 [webkit] › e2e/sources.spec.ts:96:5 › Sources small › shows partial coverage and flags a completed scan extraction (1.9s)
+  ✓  19 [webkit] › e2e/sources.spec.ts:205:5 › Sources small › untracked binary paths keep original-file actions in activated projects (786ms)
+  ✓  13 [webkit] › e2e/sources.spec.ts:149:5 › Sources small › disables mutation for retained observations and absent workers (2.1s)
+  ✓  20 [webkit] › e2e/sources.spec.ts:220:5 › Sources small › restored registered files show retained history without a removal claim (882ms)
+  ✓  17 [webkit] › e2e/sources.spec.ts:167:5 › Sources small › failed and stale jobs cannot attach text to an old selection (3.0s)
+
+
+  1) [webkit] › e2e/sources.spec.ts:41:5 › Sources large › extracts a selected PDF locally with the model offline 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByRole('heading', { name: 'Sources', exact: true })
+    Expected: visible
+    Error: strict mode violation: getByRole('heading', { name: 'Sources', exact: true }) resolved to 2 elements:
+        1) <h1>Sources</h1> aka getByRole('main', { name: 'Sources' }).getByRole('heading', { name: 'Sources' })
+        2) <h2>Sources</h2> aka getByRole('complementary', { name: 'Inspector' }).getByRole('heading', { name: 'Sources' })
+
+    Call log:
+      - Expect "toBeVisible" getByRole('heading', { name: 'Sources', exact: true }) with timeout 5000ms
+      - waiting for getByRole('heading', { name: 'Sources', exact: true })
+
+
+      26 |   await page.goto(`/?window=demo&project=sources&model=offline${query}`);
+      27 |   await page.getByRole("option", { name: "Sources", exact: true }).click();
+    > 28 |   await expect(page.getByRole("heading", { name: "Sources", exact: true })).toBeVisible();
+         |                                                                             ^
+      29 |   await page.evaluate(() => document.fonts.ready);
+      30 | }
+      31 | async function openSource(page: Page, path: string) {
+        at openSources (/Users/atulsharma/Documents/projects/tensorbee/qboot/app/e2e/sources.spec.ts:28:77)
+        at /Users/atulsharma/Documents/projects/tensorbee/qboot/app/e2e/sources.spec.ts:42:7
+
+    Error Context: test-results/sources-Sources-large-extr-bccd6-ally-with-the-model-offline-webkit/error-context.md
+
+  2) [webkit] › e2e/sources.spec.ts:68:5 › Sources large › retains prior text and provenance after correction and removal 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByRole('heading', { name: 'Sources', exact: true })
+    Expected: visible
+    Error: strict mode violation: getByRole('heading', { name: 'Sources', exact: true }) resolved to 2 elements:
+        1) <h1>Sources</h1> aka getByRole('main', { name: 'Sources' }).getByRole('heading', { name: 'Sources' })
+        2) <h2>Sources</h2> aka getByRole('complementary', { name: 'Inspector' }).getByRole('heading', { name: 'Sources' })
+
+    Call log:
+      - Expect "toBeVisible" getByRole('heading', { name: 'Sources', exact: true }) with timeout 5000ms
+      - waiting for getByRole('heading', { name: 'Sources', exact: true })
+
+
+      26 |   await page.goto(`/?window=demo&project=sources&model=offline${query}`);
+      27 |   await page.getByRole("option", { name: "Sources", exact: true }).click();
+    > 28 |   await expect(page.getByRole("heading", { name: "Sources", exact: true })).toBeVisible();
+         |                                                                             ^
+      29 |   await page.evaluate(() => document.fonts.ready);
+      30 | }
+      31 | async function openSource(page: Page, path: string) {
+        at openSources (/Users/atulsharma/Documents/projects/tensorbee/qboot/app/e2e/sources.spec.ts:28:77)
+        at /Users/atulsharma/Documents/projects/tensorbee/qboot/app/e2e/sources.spec.ts:69:7
+
+    Error Context: test-results/sources-Sources-large-reta-e8261-fter-correction-and-removal-webkit/error-context.md
+
+  3) [webkit] › e2e/sources.spec.ts:96:5 › Sources large › shows partial coverage and flags a completed scan extraction 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByRole('heading', { name: 'Sources', exact: true })
+    Expected: visible
+    Error: strict mode violation: getByRole('heading', { name: 'Sources', exact: true }) resolved to 2 elements:
+        1) <h1>Sources</h1> aka getByRole('main', { name: 'Sources' }).getByRole('heading', { name: 'Sources' })
+        2) <h2>Sources</h2> aka getByRole('complementary', { name: 'Inspector' }).getByRole('heading', { name: 'Sources' })
+
+    Call log:
+      - Expect "toBeVisible" getByRole('heading', { name: 'Sources', exact: true }) with timeout 5000ms
+      - waiting for getByRole('heading', { name: 'Sources', exact: true })
+
+
+      26 |   await page.goto(`/?window=demo&project=sources&model=offline${query}`);
+      27 |   await page.getByRole("option", { name: "Sources", exact: true }).click();
+    > 28 |   await expect(page.getByRole("heading", { name: "Sources", exact: true })).toBeVisible();
+         |                                                                             ^
+      29 |   await page.evaluate(() => document.fonts.ready);
+      30 | }
+      31 | async function openSource(page: Page, path: string) {
+        at openSources (/Users/atulsharma/Documents/projects/tensorbee/qboot/app/e2e/sources.spec.ts:28:77)
+        at /Users/atulsharma/Documents/projects/tensorbee/qboot/app/e2e/sources.spec.ts:97:7
+
+    Error Context: test-results/sources-Sources-large-show-777c7-a-completed-scan-extraction-webkit/error-context.md
+
+  4) [webkit] › e2e/sources.spec.ts:114:5 › Sources large › cancels without replacing the retained source 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByRole('heading', { name: 'Sources', exact: true })
+    Expected: visible
+    Error: strict mode violation: getByRole('heading', { name: 'Sources', exact: true }) resolved to 2 elements:
+        1) <h1>Sources</h1> aka getByRole('main', { name: 'Sources' }).getByRole('heading', { name: 'Sources' })
+        2) <h2>Sources</h2> aka getByRole('complementary', { name: 'Inspector' }).getByRole('heading', { name: 'Sources' })
+
+    Call log:
+      - Expect "toBeVisible" getByRole('heading', { name: 'Sources', exact: true }) with timeout 5000ms
+      - waiting for getByRole('heading', { name: 'Sources', exact: true })
+
+
+      26 |   await page.goto(`/?window=demo&project=sources&model=offline${query}`);
+      27 |   await page.getByRole("option", { name: "Sources", exact: true }).click();
+    > 28 |   await expect(page.getByRole("heading", { name: "Sources", exact: true })).toBeVisible();
+         |                                                                             ^
+      29 |   await page.evaluate(() => document.fonts.ready);
+      30 | }
+      31 | async function openSource(page: Page, path: string) {
+        at openSources (/Users/atulsharma/Documents/projects/tensorbee/qboot/app/e2e/sources.spec.ts:28:77)
+        at /Users/atulsharma/Documents/projects/tensorbee/qboot/app/e2e/sources.spec.ts:115:7
+
+    Error Context: test-results/sources-Sources-large-canc-10fce-placing-the-retained-source-webkit/error-context.md
+
+  5) [webkit] › e2e/sources.spec.ts:130:5 › Sources large › shows DOCX paragraph and transcript timestamp provenance 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByRole('heading', { name: 'Sources', exact: true })
+    Expected: visible
+    Error: strict mode violation: getByRole('heading', { name: 'Sources', exact: true }) resolved to 2 elements:
+        1) <h1>Sources</h1> aka getByRole('main', { name: 'Sources' }).getByRole('heading', { name: 'Sources' })
+        2) <h2>Sources</h2> aka getByRole('complementary', { name: 'Inspector' }).getByRole('heading', { name: 'Sources' })
+
+    Call log:
+      - Expect "toBeVisible" getByRole('heading', { name: 'Sources', exact: true }) with timeout 5000ms
+      - waiting for getByRole('heading', { name: 'Sources', exact: true })
+
+
+      26 |   await page.goto(`/?window=demo&project=sources&model=offline${query}`);
+      27 |   await page.getByRole("option", { name: "Sources", exact: true }).click();
+    > 28 |   await expect(page.getByRole("heading", { name: "Sources", exact: true })).toBeVisible();
+         |                                                                             ^
+      29 |   await page.evaluate(() => document.fonts.ready);
+      30 | }
+      31 | async function openSource(page: Page, path: string) {
+        at openSources (/Users/atulsharma/Documents/projects/tensorbee/qboot/app/e2e/sources.spec.ts:28:77)
+        at /Users/atulsharma/Documents/projects/tensorbee/qboot/app/e2e/sources.spec.ts:131:7
+
+    Error Context: test-results/sources-Sources-large-show-ebf05-script-timestamp-provenance-webkit/error-context.md
+
+  6) [webkit] › e2e/sources.spec.ts:149:5 › Sources large › disables mutation for retained observations and absent workers 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByRole('heading', { name: 'Sources', exact: true })
+    Expected: visible
+    Error: strict mode violation: getByRole('heading', { name: 'Sources', exact: true }) resolved to 2 elements:
+        1) <h1>Sources</h1> aka getByRole('main', { name: 'Sources' }).getByRole('heading', { name: 'Sources' })
+        2) <h2>Sources</h2> aka getByRole('complementary', { name: 'Inspector' }).getByRole('heading', { name: 'Sources' })
+
+    Call log:
+      - Expect "toBeVisible" getByRole('heading', { name: 'Sources', exact: true }) with timeout 5000ms
+      - waiting for getByRole('heading', { name: 'Sources', exact: true })
+
+
+      26 |   await page.goto(`/?window=demo&project=sources&model=offline${query}`);
+      27 |   await page.getByRole("option", { name: "Sources", exact: true }).click();
+    > 28 |   await expect(page.getByRole("heading", { name: "Sources", exact: true })).toBeVisible();
+         |                                                                             ^
+      29 |   await page.evaluate(() => document.fonts.ready);
+      30 | }
+      31 | async function openSource(page: Page, path: string) {
+        at openSources (/Users/atulsharma/Documents/projects/tensorbee/qboot/app/e2e/sources.spec.ts:28:77)
+        at /Users/atulsharma/Documents/projects/tensorbee/qboot/app/e2e/sources.spec.ts:150:7
+
+    Error Context: test-results/sources-Sources-large-disa-64c12-rvations-and-absent-workers-webkit/error-context.md
+
+  7) [webkit] › e2e/sources.spec.ts:167:5 › Sources large › failed and stale jobs cannot attach text to an old selection 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByRole('heading', { name: 'Sources', exact: true })
+    Expected: visible
+    Error: strict mode violation: getByRole('heading', { name: 'Sources', exact: true }) resolved to 2 elements:
+        1) <h1>Sources</h1> aka getByRole('main', { name: 'Sources' }).getByRole('heading', { name: 'Sources' })
+        2) <h2>Sources</h2> aka getByRole('complementary', { name: 'Inspector' }).getByRole('heading', { name: 'Sources' })
+
+    Call log:
+      - Expect "toBeVisible" getByRole('heading', { name: 'Sources', exact: true }) with timeout 5000ms
+      - waiting for getByRole('heading', { name: 'Sources', exact: true })
+
+
+      26 |   await page.goto(`/?window=demo&project=sources&model=offline${query}`);
+      27 |   await page.getByRole("option", { name: "Sources", exact: true }).click();
+    > 28 |   await expect(page.getByRole("heading", { name: "Sources", exact: true })).toBeVisible();
+         |                                                                             ^
+      29 |   await page.evaluate(() => document.fonts.ready);
+      30 | }
+      31 | async function openSource(page: Page, path: string) {
+        at openSources (/Users/atulsharma/Documents/projects/tensorbee/qboot/app/e2e/sources.spec.ts:28:77)
+        at /Users/atulsharma/Documents/projects/tensorbee/qboot/app/e2e/sources.spec.ts:168:7
+
+    Error Context: test-results/sources-Sources-large-fail-83457-ch-text-to-an-old-selection-webkit/error-context.md
+
+  8) [webkit] › e2e/sources.spec.ts:205:5 › Sources large › untracked binary paths keep original-file actions in activated projects 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByRole('heading', { name: 'Sources', exact: true })
+    Expected: visible
+    Error: strict mode violation: getByRole('heading', { name: 'Sources', exact: true }) resolved to 2 elements:
+        1) <h1>Sources</h1> aka getByRole('main', { name: 'Sources' }).getByRole('heading', { name: 'Sources' })
+        2) <h2>Sources</h2> aka getByRole('complementary', { name: 'Inspector' }).getByRole('heading', { name: 'Sources' })
+
+    Call log:
+      - Expect "toBeVisible" getByRole('heading', { name: 'Sources', exact: true }) with timeout 5000ms
+      - waiting for getByRole('heading', { name: 'Sources', exact: true })
+
+
+      26 |   await page.goto(`/?window=demo&project=sources&model=offline${query}`);
+      27 |   await page.getByRole("option", { name: "Sources", exact: true }).click();
+    > 28 |   await expect(page.getByRole("heading", { name: "Sources", exact: true })).toBeVisible();
+         |                                                                             ^
+      29 |   await page.evaluate(() => document.fonts.ready);
+      30 | }
+      31 | async function openSource(page: Page, path: string) {
+        at openSources (/Users/atulsharma/Documents/projects/tensorbee/qboot/app/e2e/sources.spec.ts:28:77)
+        at /Users/atulsharma/Documents/projects/tensorbee/qboot/app/e2e/sources.spec.ts:208:7
+
+    Error Context: test-results/sources-Sources-large-untr-94e75-tions-in-activated-projects-webkit/error-context.md
+
+  9) [webkit] › e2e/sources.spec.ts:220:5 › Sources large › restored registered files show retained history without a removal claim 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByRole('heading', { name: 'Sources', exact: true })
+    Expected: visible
+    Error: strict mode violation: getByRole('heading', { name: 'Sources', exact: true }) resolved to 2 elements:
+        1) <h1>Sources</h1> aka getByRole('main', { name: 'Sources' }).getByRole('heading', { name: 'Sources' })
+        2) <h2>Sources</h2> aka getByRole('complementary', { name: 'Inspector' }).getByRole('heading', { name: 'Sources' })
+
+    Call log:
+      - Expect "toBeVisible" getByRole('heading', { name: 'Sources', exact: true }) with timeout 5000ms
+      - waiting for getByRole('heading', { name: 'Sources', exact: true })
+
+
+      26 |   await page.goto(`/?window=demo&project=sources&model=offline${query}`);
+      27 |   await page.getByRole("option", { name: "Sources", exact: true }).click();
+    > 28 |   await expect(page.getByRole("heading", { name: "Sources", exact: true })).toBeVisible();
+         |                                                                             ^
+      29 |   await page.evaluate(() => document.fonts.ready);
+      30 | }
+      31 | async function openSource(page: Page, path: string) {
+        at openSources (/Users/atulsharma/Documents/projects/tensorbee/qboot/app/e2e/sources.spec.ts:28:77)
+        at /Users/atulsharma/Documents/projects/tensorbee/qboot/app/e2e/sources.spec.ts:223:7
+
+    Error Context: test-results/sources-Sources-large-rest-bda38-ory-without-a-removal-claim-webkit/error-context.md
+
+  9 failed
+    [webkit] › e2e/sources.spec.ts:41:5 › Sources large › extracts a selected PDF locally with the model offline 
+    [webkit] › e2e/sources.spec.ts:68:5 › Sources large › retains prior text and provenance after correction and removal 
+    [webkit] › e2e/sources.spec.ts:96:5 › Sources large › shows partial coverage and flags a completed scan extraction 
+    [webkit] › e2e/sources.spec.ts:114:5 › Sources large › cancels without replacing the retained source 
+    [webkit] › e2e/sources.spec.ts:130:5 › Sources large › shows DOCX paragraph and transcript timestamp provenance 
+    [webkit] › e2e/sources.spec.ts:149:5 › Sources large › disables mutation for retained observations and absent workers 
+    [webkit] › e2e/sources.spec.ts:167:5 › Sources large › failed and stale jobs cannot attach text to an old selection 
+    [webkit] › e2e/sources.spec.ts:205:5 › Sources large › untracked binary paths keep original-file actions in activated projects 
+    [webkit] › e2e/sources.spec.ts:220:5 › Sources large › restored registered files show retained history without a removal claim 
+  11 passed (6.5s)

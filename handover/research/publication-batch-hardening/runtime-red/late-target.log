@@ -1,0 +1,25 @@
+   Compiling qboot-core v0.1.0 (/private/tmp/qboot-m11-feature-capability-work/crates/qboot-core)
+   Compiling qboot-testkit v0.1.0 (/private/tmp/qboot-m11-feature-capability-work/crates/qboot-testkit)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 10.22s
+     Running unittests src/lib.rs (target/debug/deps/qboot_core-42371714ff1a0ef5)
+
+running 3 tests
+test execution::publication::batch::admission_tests::repeated_observations_share_one_quota_and_zero_refuses_before_io ... ok
+test execution::publication::batch::admission_tests::a_foreign_edit_while_preparing_the_payload_is_preserved ... FAILED
+test execution::publication::batch::admission_tests::untrusted_serialized_layouts_do_not_produce_an_admitted_batch ... ok
+
+failures:
+
+---- execution::publication::batch::admission_tests::a_foreign_edit_while_preparing_the_payload_is_preserved stdout ----
+
+thread 'execution::publication::batch::admission_tests::a_foreign_edit_while_preparing_the_payload_is_preserved' (66799919) panicked at crates/qboot-core/src/execution/publication/batch.rs:496:9:
+payload verification must not hide a later external edit: Ok(())
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    execution::publication::batch::admission_tests::a_foreign_edit_while_preparing_the_payload_is_preserved
+
+test result: FAILED. 2 passed; 1 failed; 0 ignored; 0 measured; 362 filtered out; finished in 0.04s
+
+error: test failed, to rerun pass `-p qboot-core --lib`

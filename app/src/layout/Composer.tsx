@@ -76,13 +76,34 @@ export const Composer = forwardRef<ComposerHandle, { mode: LayoutMode; hasProjec
 
     /** `⏎` with a question addressed: write the answer, then go to the next one. */
     const submitAnswer = (qid: string, value: string) => {
+      const submission = ui().captureComposer();
+      const selectedAtSubmit = ui().selectedQuestion;
       const interview = interviewOf();
+      const boundScope = ui().answerScope;
+      if (boundScope && boundScope !== interview?.scope) {
+        void answer(boundScope, qid, value).then((ok) => {
+          if (!ok) return;
+          if (
+            !ui().completeComposer(submission, value) ||
+            ui().selectedQuestion !== selectedAtSubmit
+          )
+            return;
+          ui().setAnswerTarget(null);
+          ui().setFocus("main");
+        });
+        return;
+      }
+
       const playback = ui().boot?.project?.project.playback;
       if (!interview && playback) {
         // A `?Q` on a diagram: written into its file; analysed after Reopen.
         void answer(playback.layer, qid, value).then((ok) => {
           if (!ok) return;
-          ui().submitComposer(value);
+          if (
+            !ui().completeComposer(submission, value) ||
+            ui().selectedQuestion !== selectedAtSubmit
+          )
+            return;
           ui().setAnswerTarget(null);
           ui().setFocus("main");
         });
@@ -91,10 +112,11 @@ export const Composer = forwardRef<ComposerHandle, { mode: LayoutMode; hasProjec
       if (!interview) return;
       void answer(interview.scope, qid, value).then((ok) => {
         if (!ok) return;
-        ui().submitComposer(value);
+        if (!ui().completeComposer(submission, value) || ui().selectedQuestion !== selectedAtSubmit)
+          return;
         const next = afterAnswer(interview.questions, qid);
         ui().selectQuestion(next ?? qid);
-        ui().setAnswerTarget(next);
+        ui().setAnswerTarget(next, interview.scope);
         if (!next) ui().setFocus("main");
       });
     };
@@ -108,9 +130,10 @@ export const Composer = forwardRef<ComposerHandle, { mode: LayoutMode; hasProjec
       }
       const playback = ui().boot?.project?.project.playback;
       if (noteTarget && playback && !value.startsWith("/")) {
+        const submission = ui().captureComposer();
         void mark(playback.layer, noteTarget.diagram, noteTarget.element, value).then((ok) => {
           if (!ok) return;
-          ui().submitComposer(value);
+          if (!ui().completeComposer(submission, value)) return;
           ui().setNoteTarget(null);
           ui().setFocus("main");
         });

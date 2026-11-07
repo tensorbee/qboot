@@ -154,6 +154,20 @@ impl Client {
         schemas: Arc<SchemaStore>,
         policy: RetryPolicy,
     ) -> Result<Client, ModelError> {
+        for field in [
+            "model",
+            "messages",
+            "max_tokens",
+            "max_completion_tokens",
+            "response_format",
+            "stream",
+            "stream_options",
+            "n",
+        ] {
+            if cfg.extra_body.contains_key(field) {
+                return Err(ModelError::ReservedField(field.into()));
+            }
+        }
         let http = reqwest::Client::builder()
             .connect_timeout(policy.connect_timeout)
             .build()
@@ -190,6 +204,19 @@ impl Client {
         events: &EventSink,
         cancel: CancellationToken,
     ) -> Result<ChatResult<T>, ModelError> {
+        self.chat_json_scoped(req, validator, events, cancel, None)
+            .await
+    }
+
+    /// The workflow scope is audit metadata only; it is never sent to the model.
+    pub async fn chat_json_scoped<T: DeserializeOwned>(
+        &self,
+        req: ChatRequest,
+        validator: &dyn SemanticValidator<T>,
+        events: &EventSink,
+        cancel: CancellationToken,
+        scope: Option<&str>,
+    ) -> Result<ChatResult<T>, ModelError> {
         if let Some(name) = &req.schema
             && self.schemas.bundled(name).is_none()
         {
@@ -199,6 +226,7 @@ impl Client {
         let started = Instant::now();
         let mut log = CallLog {
             call_id: call_id.0.clone(),
+            scope: scope.map(str::to_string),
             role: req.role.clone(),
             schema: req.schema.clone(),
             model: self.cfg.name.clone(),

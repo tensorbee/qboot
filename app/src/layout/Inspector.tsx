@@ -17,11 +17,13 @@ import {
   TitleMeta,
   type Status,
 } from "../components/primitives";
+import { QuestionCardView } from "../components/QuestionCard";
 import { ReviewPanel } from "../components/ReviewPanel";
 import { askFinding, redraft } from "../lib/drafting";
 import { shortTime } from "../lib/format";
-import { answerCategory, modelBlocked } from "../lib/interview";
+import { answer, answerCategory, modelBlocked } from "../lib/interview";
 import { ModelPanel } from "../screens/ModelPanel";
+import { reopen } from "../lib/playback";
 import { useUi } from "../store/ui";
 import { LAYER_NAMES, LAYERS, itemName, layerOf, layerStatus, stateLabel } from "./project";
 
@@ -47,6 +49,7 @@ function AskablePanel({
 }) {
   const [selected, setSelected] = useState<number | null>(null);
   const readOnly = useUi((s) => s.boot?.readOnly ?? true);
+  const askingBusy = useUi((s) => s.busy !== null);
   const current = selected !== null && selected < (panel?.findings.length ?? 0) ? selected : null;
   return (
     <ReviewPanel
@@ -60,8 +63,9 @@ function AskablePanel({
           <div className="inspector-actions">
             <button
               className="button"
+              disabled={askingBusy}
               onClick={() =>
-                void askFinding(layer, current, artifact).then((o) => o && setSelected(null))
+                void askFinding(layer, current, panel).then((o) => o && setSelected(null))
               }
             >
               Ask me instead
@@ -278,7 +282,7 @@ function PlaybackDetails({ view, layer }: { view: ProjectView; layer: Layer }) {
               <button
                 className="button"
                 onClick={() => {
-                  useUi.getState().setAnswerTarget(open.slice(1));
+                  useUi.getState().setAnswerTarget(open.slice(1), layer);
                   useUi.getState().setFocus("composer");
                 }}
               >
@@ -371,7 +375,11 @@ function DocumentDetails({ view, layer }: { view: ProjectView; layer: Layer }) {
               >
                 Repair this <Kbd shortcut="F" />
               </button>
-              <button className="button" onClick={() => void askFinding(layer, finding)}>
+              <button
+                className="button"
+                disabled={blocked !== null}
+                onClick={() => void askFinding(layer, finding, dv.review)}
+              >
                 Ask me instead <Kbd shortcut="Q" />
               </button>
             </div>
@@ -403,10 +411,98 @@ function DocumentDetails({ view, layer }: { view: ProjectView; layer: Layer }) {
   );
 }
 
+function StoryDetails() {
+  const story = useUi((s) => s.storyView);
+  if (!story) return null;
+  return (
+    <>
+      <div className="inspector-group">
+        <SectionLabel>{story.summary.id}</SectionLabel>
+        <Row k="Priority">{story.summary.priority}</Row>
+        <Row k="Epic">{story.summary.epicTitle}</Row>
+        <Row k="Dependencies">{story.summary.dependsOn.join(", ") || "—"}</Row>
+        <Row k="Open questions">{story.summary.openQuestions}</Row>
+      </div>
+      <CoverageTable interview={story.interview} />
+      {story.gates.map((g) => (
+        <div className="inspector-group" key={g.gate}>
+          <SectionLabel>
+            {g.gate} · {g.title}
+          </SectionLabel>
+          <p className="small">{g.summary}</p>
+          {g.items.map((item, i) => (
+            <p className="small tone-warning" key={i}>
+              {item.message}
+            </p>
+          ))}
+        </div>
+      ))}
+      {story.reviews.map((panel) => (
+        <ReviewPanel key={panel.artifact} panel={panel} artifact={panel.artifact} />
+      ))}
+    </>
+  );
+}
+
+/** Resolve full framing from Rust's canonical row/answer-block pairing. */
+function OpenDecisions({ view, layer }: { view: ProjectView; layer: Layer }) {
+  const selected = useUi((s) => s.selectedQuestion);
+  const readOnly = useUi((s) => s.boot?.readOnly || s.boot?.demo);
+  const busy = useUi((s) => s.busy !== null);
+  const questions = view.project.openQuestions.filter((q) => q.scope === layer);
+  const state = layerOf(view, layer)?.state;
+  if (questions.length === 0 || view.project.interview?.scope === layer) return null;
+  const canAnswer = state === "interviewing" || state === "playback";
+  const canReopen = state === "drafting" || state === "review";
+  return (
+    <div className="inspector-group">
+      <SectionLabel>Open decisions</SectionLabel>
+      {canReopen && (
+        <>
+          <p className="muted small">
+            Reopen the interview to answer these questions and analyse your decisions.
+          </p>
+          <button
+            className="button"
+            disabled={Boolean(readOnly) || busy}
+            onClick={() => void reopen(layer)}
+          >
+            Reopen interview to answer
+          </button>
+        </>
+      )}
+      <div className="qcards">
+        {questions.map((q, i) =>
+          q.card ? (
+            <QuestionCardView
+              key={q.id}
+              q={q.card}
+              scope={q.scope}
+              index={i}
+              selected={selected === q.id}
+              writable={!readOnly && canAnswer}
+              onSelect={() => useUi.getState().selectQuestion(q.id)}
+              onAnswer={(text) => void answer(q.scope, q.id, text)}
+            />
+          ) : (
+            <div className="question" key={q.id}>
+              <span className="chip chip-open mono">?{q.id}</span>
+              <p className="selectable">{q.text}</p>
+              <p className="muted small">
+                This older question has no matching answer block. Inspect its source before
+                answering.
+              </p>
+            </div>
+          ),
+        )}
+      </div>
+    </div>
+  );
+}
+
 function LayerDetails({ view, layer }: { view: ProjectView; layer: Layer }) {
   const snap = layerOf(view, layer);
   if (!snap) return null;
-  const questions = view.project.openQuestions.filter((q) => q.layer === layer);
   const cov = snap.coverage;
   const prev = LAYERS[LAYERS.indexOf(layer) - 1];
   const interview = view.project.interview?.scope === layer ? view.project.interview : null;
@@ -445,17 +541,6 @@ function LayerDetails({ view, layer }: { view: ProjectView; layer: Layer }) {
         />
       )}
       <Reviews view={view} layer={layer} />
-      {!interview && questions.length > 0 && (
-        <div className="inspector-group">
-          <SectionLabel>Open questions</SectionLabel>
-          {questions.map((q) => (
-            <div key={q.id} className="question">
-              <span className="chip chip-open mono">?{q.id}</span>
-              <p className="muted selectable">{q.text}</p>
-            </div>
-          ))}
-        </div>
-      )}
       {snap.state === "not_started" && (
         <p className="muted">
           {prev ? `Starts after ${LAYER_NAMES[prev]} is approved.` : "Starts after intake."}
@@ -476,6 +561,8 @@ export function Inspector({
 }) {
   const selected = useUi((s) => s.selected);
   const focused = useUi((s) => s.focus === "inspector");
+  const story = useUi((s) => s.selectedStory);
+  const codeTask = useUi((s) => s.selectedCodeTask);
   const title = selected === "home" ? "Inspector" : itemName(selected);
   return (
     <aside
@@ -487,29 +574,54 @@ export function Inspector({
     >
       <div className="pane-title">
         <h2>{title}</h2>
-        {selected !== "home" && selected !== "sprint0" && (
-          <TitleMeta cells={[`R${layerOf(view, selected)?.rounds ?? 0}`]} />
-        )}
+        {selected !== "home" &&
+          selected !== "sprint0" &&
+          selected !== "calls" &&
+          selected !== "sources" && (
+            <TitleMeta cells={[`R${layerOf(view, selected)?.rounds ?? 0}`]} />
+          )}
       </div>
       <div className="pane-body" role="region" tabIndex={0} aria-label="Inspector content">
         <ModelPanel />
+        {selected === "backlog" && !story && view.project.backlog?.review && (
+          <ReviewPanel panel={view.project.backlog.review} artifact="backlog/backlog.toml" />
+        )}
         {selected === "home" && <ProjectDetails view={view} />}
         {selected !== "home" &&
+          selected !== "calls" &&
+          selected !== "sources" &&
           selected !== "sprint0" &&
-          (view.project.playback?.layer === selected ? (
+          (selected === "backlog" && story ? (
+            <StoryDetails />
+          ) : view.project.playback?.layer === selected ? (
             <PlaybackDetails view={view} layer={selected} />
           ) : view.project.drafting?.layer === selected ? (
             <DocumentDetails view={view} layer={selected} />
           ) : (
             <LayerDetails view={view} layer={selected} />
           ))}
+        {LAYERS.some((layer) => layer === selected) && !story && (
+          <OpenDecisions view={view} layer={selected as Layer} />
+        )}
         {selected === "sprint0" && (
           <>
             <div className="inspector-state">
               <StatusIcon status={view.project.sprint0Ready ? "approved" : "not-started"} />
               <span>{view.project.sprint0Ready ? "ready" : "not ready"}</span>
             </div>
-            <p className="muted">The walking-skeleton plan is made after Backlog is approved.</p>
+            <p className="muted">
+              {view.project.sprint0?.blocked ??
+                "Tests are frozen before implementation. Each code change runs in an isolated verification workspace."}
+            </p>
+            {(
+              view.project.sprint0?.tasks.find((t) => t.card.id === codeTask)?.reviews ??
+              (view.project.sprint0?.proposal && !view.project.sprint0.proposal.approved
+                ? view.project.sprint0.proposal.reviews
+                : view.project.sprint0?.reviews) ??
+              []
+            ).map((p) => (
+              <ReviewPanel key={p.artifact} panel={p} artifact={p.artifact} />
+            ))}
           </>
         )}
       </div>

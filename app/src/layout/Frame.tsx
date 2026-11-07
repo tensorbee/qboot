@@ -5,8 +5,12 @@ import { ErrorBoundary } from "../components/ErrorBoundary";
 import type { Boot } from "../ipc/bindings.gen";
 import { layoutMode, type LayoutMode } from "../lib/layout";
 import { useUi, type Region } from "../store/ui";
+import { Calls } from "../screens/Calls";
+import { Sprint0 } from "../screens/Sprint0";
 import { LAYOUT } from "../theme/tokens";
 import { FileViewer } from "../screens/FileViewer";
+import { Sources } from "../screens/Sources";
+import { Backlog } from "../screens/Backlog";
 import { Home } from "../screens/Home";
 import { Interview } from "../screens/Interview";
 import { Document } from "../screens/Document";
@@ -105,13 +109,21 @@ export function Frame({ boot }: { boot: Boot }) {
             aria-label={
               openFile
                 ? "File"
-                : interviewLayer
-                  ? "Interview"
-                  : playbackLayer
-                    ? "Playback"
-                    : documentLayer
-                      ? "Document review"
-                      : "Home"
+                : selected === "sources"
+                  ? "Sources"
+                  : selected === "calls"
+                    ? "Calls"
+                    : selected === "sprint0"
+                      ? "Sprint 0"
+                      : selected === "backlog" && view.project.backlog
+                        ? "Backlog"
+                        : interviewLayer
+                          ? "Interview"
+                          : playbackLayer
+                            ? "Playback"
+                            : documentLayer
+                              ? "Document review"
+                              : "Home"
             }
           >
             {boot.readOnly && !boot.demo && (
@@ -123,7 +135,34 @@ export function Frame({ boot }: { boot: Boot }) {
             )}
             {openFile ? (
               <ErrorBoundary screen="File">
-                <FileViewer path={openFile.path} line={openFile.line} />
+                {view.project.documentTrackingEnabled &&
+                openFile.path.startsWith("docs/") &&
+                (openFile.binary ||
+                  view.project.files.some(
+                    (file) => file.path === openFile.path && file.kind === "binary",
+                  )) ? (
+                  <Sources key={openFile.path} initialPath={openFile.path} />
+                ) : (
+                  <FileViewer key={openFile.path} path={openFile.path} line={openFile.line} />
+                )}
+              </ErrorBoundary>
+            ) : selected === "sources" && view.project.documentTrackingEnabled ? (
+              <ErrorBoundary screen="Sources">
+                <Sources />
+              </ErrorBoundary>
+            ) : selected === "sprint0" ? (
+              <ErrorBoundary screen="Sprint 0">
+                <Sprint0 view={view} readOnly={boot.readOnly} />
+              </ErrorBoundary>
+            ) : selected === "calls" ? (
+              <ErrorBoundary screen="Calls">
+                <Calls />
+              </ErrorBoundary>
+            ) : selected === "backlog" &&
+              view.project.backlog &&
+              ["drafting", "review", "approved", "stale"].includes(layerState ?? "") ? (
+              <ErrorBoundary screen="Backlog">
+                <Backlog view={view} readOnly={boot.readOnly} />
               </ErrorBoundary>
             ) : documentLayer ? (
               <ErrorBoundary screen={`${LAYER_NAMES[documentLayer]} document review`}>

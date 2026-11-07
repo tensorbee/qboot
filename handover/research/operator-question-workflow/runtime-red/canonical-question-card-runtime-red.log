@@ -1,0 +1,24 @@
+   Compiling qboot-core v0.1.0 (/private/tmp/qboot-m11-feature-capability-work/crates/qboot-core)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 3.13s
+     Running tests/operator_questions.rs (target/debug/deps/operator_questions-5bca16e60916759e)
+
+running 1 test
+test questions_outside_the_active_interview_expose_the_same_canonical_card ... FAILED
+
+failures:
+
+---- questions_outside_the_active_interview_expose_the_same_canonical_card stdout ----
+
+thread 'questions_outside_the_active_interview_expose_the_same_canonical_card' (65759997) panicked at crates/qboot-core/tests/operator_questions.rs:231:5:
+assertion `left == right` failed
+  left: Null
+ right: "vision"
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    questions_outside_the_active_interview_expose_the_same_canonical_card
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 6 filtered out; finished in 0.01s
+
+error: test failed, to rerun pass `-p qboot-core --test operator_questions`

@@ -5,6 +5,7 @@ import { create } from "zustand";
 
 import type {
   Boot,
+  StoryView,
   DiagramView,
   DocumentView,
   InitStart,
@@ -19,13 +20,13 @@ import type {
   SettingsView,
   UiSettings,
 } from "../ipc/bindings.gen";
-import { inTauri, ipc } from "../ipc/client";
+import { errorMessage, inTauri, ipc } from "../ipc/client";
 import type { LayoutMode } from "../lib/layout";
 import { clamp } from "../lib/layout";
 import { applyTheme, resolveTheme } from "../theme/theme";
 import { LAYOUT, THEME_NAMES, type ThemeName, type ThemeSetting } from "../theme/tokens";
 
-export type NavItem = "home" | Layer | "sprint0";
+export type NavItem = "home" | Layer | "sprint0" | "calls" | "sources";
 export type Region = "sidebar" | "main" | "composer" | "inspector";
 export type Overlay =
   | null
@@ -69,6 +70,7 @@ export interface Activity {
 export type Busy =
   | null
   | "start"
+  | "ask"
   | "round"
   | "ingest"
   | "resolve"
@@ -85,7 +87,12 @@ export const NAV_ITEMS: NavItem[] = [
   "contracts",
   "backlog",
   "sprint0",
+  "calls",
 ];
+
+export function visibleNavItems(view: ProjectView | null | undefined): NavItem[] {
+  return view?.project.documentTrackingEnabled ? [...NAV_ITEMS, "sources"] : NAV_ITEMS;
+}
 
 export const TOAST_MAX = 3;
 
@@ -93,14 +100,24 @@ export const isThemeSetting = (v: string | null | undefined): v is ThemeSetting 
   v === "system" || THEME_NAMES.some((t) => t === v);
 export const ZOOM_RANGE = [0.85, 1.4] as const;
 
+interface ComposerDraft {
+  text: string;
+  revision: number;
+}
+export interface ComposerSubmission extends ComposerDraft {
+  context: string;
+}
+
 interface UiState {
+  sourceRevision: number;
+  bumpSources: () => void;
   boot: Boot | null;
   /** Live model status from Rust (header pill, spec/09 §3.4). */
   model: ModelStatus | null;
   /** Last settings read from Rust; null until the Settings sheet loads them. */
   settings: SettingsView | null;
   /** The file shown in the main region, and the line to bring into view. */
-  openFile: { path: string; line: number | null } | null;
+  openFile: { path: string; line: number | null; binary?: boolean } | null;
   /** The init wizard, when the Welcome window shows it. */
   init: InitStart | null;
   /** A folder Rust offered to initialise (not a project) or open (already one). */
@@ -113,6 +130,7 @@ interface UiState {
   themePinned: boolean;
   themeSetting: ThemeSetting;
   theme: ThemeName;
+  themeSaving: boolean;
   zoom: number;
   focus: Region;
   sidebarHidden: boolean;
@@ -121,9 +139,18 @@ interface UiState {
   inspectorOverlay: boolean;
   panes: PaneWidths;
   selected: NavItem;
+  selectedStory: string | null;
+  selectedCodeTask: string | null;
+  selectCodeTask: (id: string | null) => void;
+  storyView: StoryView | null;
+  setStoryView: (storyView: StoryView | null) => void;
+  selectStory: (id: string | null) => void;
   overlay: Overlay;
   toasts: Toast[];
   composer: { text: string; history: string[]; recall: number | null };
+  composerDrafts: Record<string, ComposerDraft>;
+  composerClock: number;
+  composerRevision: number;
   activity: Activity | null;
   /** The review loop around the running call (spec/15 §3). */
   review: Progress | null;
@@ -134,6 +161,7 @@ interface UiState {
   coverageFilter: string | null;
   /** The question the composer answers (spec/09 §5.6 `⏎`). */
   answerTarget: string | null;
+  answerScope: string | null;
   selectedQuestion: string | null;
   /** Playback (spec/09 §5.7): the diagram shown, its selected element, the views. */
   diagramChoice: string | null;
@@ -172,6 +200,7 @@ interface UiState {
   setSettings: (settings: SettingsView) => void;
   applyUiSettings: (ui: UiSettings) => void;
   setTheme: (setting: ThemeSetting) => void;
+  chooseTheme: (setting: ThemeSetting) => void;
   toggleTheme: () => void;
   refreshTheme: () => void;
   zoomBy: (step: number) => void;
@@ -188,6 +217,8 @@ interface UiState {
   dismissToast: (id: number) => void;
   setComposer: (text: string) => void;
   submitComposer: (text: string) => void;
+  captureComposer: () => ComposerSubmission;
+  completeComposer: (submission: ComposerSubmission, committed: string) => boolean;
   recall: (direction: -1 | 1) => void;
   requestQuit: () => void;
   requestClose: () => void;
@@ -196,7 +227,7 @@ interface UiState {
   setBusy: (busy: Busy) => void;
   setSummary: (summary: RoundSummary | null) => void;
   setCoverageFilter: (category: string | null) => void;
-  setAnswerTarget: (qid: string | null) => void;
+  setAnswerTarget: (qid: string | null, scope?: string) => void;
   selectQuestion: (qid: string | null) => void;
   setDiagramChoice: (name: string | null) => void;
   setDiagramSelected: (element: string | null) => void;
@@ -213,6 +244,46 @@ interface UiState {
   setDiagramView: (view: DiagramView | null) => void;
 }
 
+function composerContext(
+  s: Pick<UiState, "answerTarget" | "answerScope" | "noteTarget" | "redraftTarget">,
+): string {
+  if (s.answerTarget) return `answer:${s.answerScope ?? ""}:${s.answerTarget}`;
+  if (s.noteTarget) return `note:${s.noteTarget.diagram}/${s.noteTarget.element}`;
+  if (s.redraftTarget) return `redraft:${s.redraftTarget}`;
+  return "general";
+}
+
+function switchComposer(
+  state: UiState,
+  target: Pick<UiState, "answerTarget" | "answerScope" | "noteTarget" | "redraftTarget">,
+) {
+  const before = composerContext(state);
+  const after = composerContext(target);
+  if (before === after) return target;
+  const composerDrafts = {
+    ...state.composerDrafts,
+    [before]: { text: state.composer.text, revision: state.composerRevision },
+  };
+  const clock = state.composerClock + 1;
+  return {
+    ...target,
+    composerDrafts,
+    composerClock: clock,
+    composerRevision: composerDrafts[after]?.revision ?? clock,
+    composer: { ...state.composer, text: composerDrafts[after]?.text ?? "", recall: null },
+  };
+}
+
+function hasDrafts(state: UiState): boolean {
+  const active = composerContext(state);
+  return (
+    Boolean(state.composer.text.trim()) ||
+    Object.entries(state.composerDrafts).some(
+      ([key, draft]) => key !== active && Boolean(draft.text.trim()),
+    )
+  );
+}
+
 let nextToast = 1;
 
 const persist = (panes: PaneWidths) => {
@@ -220,6 +291,8 @@ const persist = (panes: PaneWidths) => {
 };
 
 export const useUi = create<UiState>()((set, get) => ({
+  sourceRevision: 0,
+  bumpSources: () => set((state) => ({ sourceRevision: state.sourceRevision + 1 })),
   boot: null,
   model: null,
   settings: null,
@@ -231,6 +304,7 @@ export const useUi = create<UiState>()((set, get) => ({
   themePinned: false,
   themeSetting: "tensorbee-dark",
   theme: "tensorbee-dark",
+  themeSaving: false,
   zoom: 1,
   focus: "main",
   sidebarHidden: false,
@@ -238,15 +312,26 @@ export const useUi = create<UiState>()((set, get) => ({
   inspectorOverlay: false,
   panes: { sidebar: LAYOUT.sidebar.default, inspector: LAYOUT.inspector.default },
   selected: "home",
+  selectedStory: null,
+  selectedCodeTask: null,
+  selectCodeTask: (selectedCodeTask) => set({ selectedCodeTask, openFile: null }),
+  storyView: null,
+  setStoryView: (storyView) => set({ storyView }),
+  selectStory: (selectedStory) =>
+    set({ selectedStory, selected: "backlog", openFile: null, storyView: null }),
   overlay: null,
   toasts: [],
   composer: { text: "", history: [], recall: null },
+  composerDrafts: {},
+  composerClock: 0,
+  composerRevision: 0,
   activity: null,
   review: null,
   busy: null,
   summary: null,
   coverageFilter: null,
   answerTarget: null,
+  answerScope: null,
   selectedQuestion: null,
   diagramChoice: null,
   diagramSelected: null,
@@ -271,7 +356,19 @@ export const useUi = create<UiState>()((set, get) => ({
     if (!boot?.project || view.project.version < boot.project.project.version) return;
     set({ boot: { ...boot, project: view } });
   },
-  showFile: (path, line = null) => set({ openFile: { path, line }, focus: "main" }),
+  showFile: (path, line = null) =>
+    set({
+      openFile: {
+        path,
+        line,
+        ...(get().boot?.project?.project.files.some(
+          (file) => file.path === path && file.kind === "binary",
+        )
+          ? { binary: true }
+          : {}),
+      },
+      focus: "main",
+    }),
   closeFile: () => set({ openFile: null }),
   bumpFile: (path) =>
     set((s) => ({
@@ -305,15 +402,25 @@ export const useUi = create<UiState>()((set, get) => ({
     applyTheme(theme);
     set({ themeSetting, theme });
   },
+  chooseTheme: (setting) => {
+    if (get().themeSaving || setting === get().themeSetting) return;
+    const previous = get().themeSetting;
+    set({ themeSaving: true });
+    get().setTheme(setting);
+    ipc
+      .settingsSet("ui.theme", setting)
+      .then((settings) => get().setSettings(settings))
+      .catch((e) => {
+        get().setTheme(previous);
+        get().pushToast("critical", `Could not save theme: ${errorMessage(e)}`);
+      })
+      .finally(() => set({ themeSaving: false }));
+  },
   toggleTheme: () => {
+    if (get().themeSaving) return;
     const next = get().theme === "tensorbee-light" ? "tensorbee-dark" : "tensorbee-light";
-    get().setTheme(next);
+    get().chooseTheme(next);
     get().pushToast("info", `Theme · ${next}`);
-    if (inTauri())
-      ipc
-        .settingsSet("ui.theme", next)
-        .then((v) => set({ settings: v }))
-        .catch(() => {});
   },
   refreshTheme: () => get().setTheme(get().themeSetting),
 
@@ -350,7 +457,7 @@ export const useUi = create<UiState>()((set, get) => ({
     set({ panes: clamped });
     if (save) persist(clamped);
   },
-  select: (selected) => set({ selected, openFile: null }),
+  select: (selected) => set({ selected, openFile: null, selectedStory: null }),
 
   open: (overlay) => set({ overlay }),
   close: () => set({ overlay: null }),
@@ -359,27 +466,75 @@ export const useUi = create<UiState>()((set, get) => ({
     set((s) => ({ toasts: [...s.toasts, { id: nextToast++, level, text }].slice(-TOAST_MAX) })),
   dismissToast: (id) => set((s) => ({ toasts: s.toasts.filter((t) => t.id !== id) })),
 
-  setComposer: (text) => set((s) => ({ composer: { ...s.composer, text, recall: null } })),
-  submitComposer: (text) =>
-    set((s) => ({ composer: { text: "", history: [...s.composer.history, text], recall: null } })),
+  setComposer: (text) =>
+    set((s) => {
+      const revision = s.composerClock + 1;
+      return {
+        composer: { ...s.composer, text, recall: null },
+        composerClock: revision,
+        composerRevision: revision,
+      };
+    }),
+  captureComposer: () => {
+    const s = get();
+    return { context: composerContext(s), text: s.composer.text, revision: s.composerRevision };
+  },
+  completeComposer: (submission, committed) => {
+    let activeUnchanged = false;
+    set((s) => {
+      const saved = s.composerDrafts[submission.context];
+      const removeSaved = saved?.text === submission.text && saved.revision === submission.revision;
+      const composerDrafts = Object.fromEntries(
+        Object.entries(s.composerDrafts).filter(
+          ([context]) => !removeSaved || context !== submission.context,
+        ),
+      );
+      activeUnchanged =
+        composerContext(s) === submission.context &&
+        s.composer.text === submission.text &&
+        s.composerRevision === submission.revision;
+      const history = [...s.composer.history, committed];
+      if (!activeUnchanged) return { composerDrafts, composer: { ...s.composer, history } };
+      const revision = s.composerClock + 1;
+      return {
+        composerDrafts,
+        composer: { text: "", history, recall: null },
+        composerClock: revision,
+        composerRevision: revision,
+      };
+    });
+    return activeUnchanged;
+  },
+  submitComposer: (text) => {
+    get().completeComposer(get().captureComposer(), text);
+  },
   recall: (direction) =>
     set((s) => {
       const { history, recall } = s.composer;
+      const revision = s.composerClock + 1;
       if (history.length === 0) return s;
       const i = recall === null ? (direction < 0 ? history.length - 1 : null) : recall + direction;
       if (i === null || i >= history.length)
-        return { composer: { ...s.composer, text: "", recall: null } };
+        return {
+          composer: { ...s.composer, text: "", recall: null },
+          composerClock: revision,
+          composerRevision: revision,
+        };
       const at = clamp(i, 0, history.length - 1);
-      return { composer: { ...s.composer, text: history[at] ?? "", recall: at } };
+      return {
+        composer: { ...s.composer, text: history[at] ?? "", recall: at },
+        composerClock: revision,
+        composerRevision: revision,
+      };
     }),
 
   // Unsent composer text is confirmed before it is lost (spec/09 §7.1).
   requestQuit: () => {
-    if (get().composer.text.trim()) set({ overlay: "confirm-quit" });
+    if (hasDrafts(get())) set({ overlay: "confirm-quit" });
     else if (inTauri()) ipc.quitApp().catch(() => {});
   },
   requestClose: () => {
-    if (get().composer.text.trim()) set({ overlay: "confirm-close" });
+    if (hasDrafts(get())) set({ overlay: "confirm-close" });
     else if (inTauri()) ipc.closeWindow().catch(() => {});
   },
 
@@ -440,20 +595,34 @@ export const useUi = create<UiState>()((set, get) => ({
   setBusy: (busy) => set(busy ? { busy } : { busy, review: null }),
   setSummary: (summary) => set({ summary }),
   setCoverageFilter: (coverageFilter) => set({ coverageFilter }),
-  setAnswerTarget: (answerTarget) => set({ answerTarget, noteTarget: null }),
+  setAnswerTarget: (answerTarget, scope) =>
+    set((s) =>
+      switchComposer(s, {
+        answerTarget,
+        answerScope: answerTarget ? (scope ?? null) : null,
+        noteTarget: null,
+        redraftTarget: null,
+      }),
+    ),
   selectQuestion: (selectedQuestion) => set({ selectedQuestion }),
   setDiagramChoice: (diagramChoice) =>
     set({ diagramChoice, diagramSelected: null, diffView: false }),
   setDiagramSelected: (diagramSelected) => set({ diagramSelected }),
   toggleDiffView: () => set((s) => ({ diffView: !s.diffView, textView: false })),
   toggleTextView: () => set((s) => ({ textView: !s.textView, diffView: false })),
-  setNoteTarget: (noteTarget) => set({ noteTarget, answerTarget: null }),
+  setNoteTarget: (noteTarget) =>
+    set((s) =>
+      switchComposer(s, { noteTarget, answerTarget: null, answerScope: null, redraftTarget: null }),
+    ),
   setDiagramView: (diagramView) => set({ diagramView }),
   setDocChoice: (docChoice) => set({ docChoice, docFinding: null, docTag: null }),
   setDocView: (docView) => set({ docView }),
   setDocFinding: (docFinding) => set({ docFinding, docTag: null }),
   setDocTag: (docTag) => set({ docTag }),
-  setRedraftTarget: (redraftTarget) => set({ redraftTarget }),
+  setRedraftTarget: (redraftTarget) =>
+    set((s) =>
+      switchComposer(s, { redraftTarget, answerTarget: null, answerScope: null, noteTarget: null }),
+    ),
   openApproval: (approveLayer) => set({ approveLayer, overlay: "approve" }),
   flashApproved: (justApproved) => {
     set({ justApproved });

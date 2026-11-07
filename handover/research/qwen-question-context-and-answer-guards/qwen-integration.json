@@ -1,0 +1,11 @@
+{
+  "archive": "handover/research/local-qwen-dogfood/question-context-row-20261106.tar.gz",
+  "archive_sha256": "3288e6ab324733d314e0e7617c6090c18ba7110a6f76e335e8275666c1f4c6e7",
+  "original_source_sha256": "53e72ae34d4e136353d82544f8b4077b9da09dafd3d5ede295fc87f99ec56f86",
+  "function_text_unchanged": true,
+  "adaptation": "module-local use crate as qboot_core; oracle imports and formatting only",
+  "measured_run_calls": 9,
+  "max_measured_input_tokens": 3022,
+  "original_pilot": "untouched; remains stopped",
+  "scope": "pure semantic adapter used in actual snapshots; no typed activation or canonical authority"
+}

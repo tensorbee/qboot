@@ -1,0 +1,23 @@
+   Compiling qboot-core v0.1.0 (/private/tmp/qboot-m11-feature-capability-work/crates/qboot-core)
+   Compiling qboot-testkit v0.1.0 (/private/tmp/qboot-m11-feature-capability-work/crates/qboot-testkit)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 4.95s
+     Running unittests src/lib.rs (target/debug/deps/qboot_core-c093d739408c88a4)
+
+running 1 test
+test execution::plan::tests::shared_plan_acceptance_still_rejects_a_task_state_with_another_identity ... FAILED
+
+failures:
+
+---- execution::plan::tests::shared_plan_acceptance_still_rejects_a_task_state_with_another_identity stdout ----
+
+thread 'execution::plan::tests::shared_plan_acceptance_still_rejects_a_task_state_with_another_identity' (65048743) panicked at crates/qboot-core/src/execution/plan.rs:390:9:
+a retained record cannot impersonate another existing approved task
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    execution::plan::tests::shared_plan_acceptance_still_rejects_a_task_state_with_another_identity
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 356 filtered out; finished in 4.62s
+
+error: test failed, to rerun pass `-p qboot-core --lib`

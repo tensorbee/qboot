@@ -1,0 +1,7 @@
+Prepared debug extractor for aarch64-apple-darwin: 12446048 bytes, d76623044cd8639b8d5bcacc9008d187d2165e834814768f6c5ff7d419aabcb8
+
+running 1 test
+test bindings_are_up_to_date has been running for over 60 seconds
+.
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 60.76s
+

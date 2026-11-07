@@ -1,0 +1,23 @@
+   Compiling qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+   Compiling qboot-testkit v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-testkit)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 5.05s
+     Running tests/replanning.rs (target/debug/deps/replanning-a521580c2088d508)
+
+running 1 test
+test a_rust_plan_prototype_must_survive_the_actual_stub_transform_before_approval ... FAILED
+
+failures:
+
+---- a_rust_plan_prototype_must_survive_the_actual_stub_transform_before_approval stdout ----
+
+thread 'a_rust_plan_prototype_must_survive_the_actual_stub_transform_before_approval' (62575735) panicked at crates/qboot-core/tests/replanning.rs:648:5:
+planner accepted the same missing-semicolon prototype rejected in Qwen dogfooding
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    a_rust_plan_prototype_must_survive_the_actual_stub_transform_before_approval
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 6 filtered out; finished in 0.48s
+
+error: test failed, to rerun pass `-p qboot-core --test replanning`

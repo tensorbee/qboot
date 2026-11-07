@@ -1,0 +1,21 @@
+Prepared debug extractor for aarch64-apple-darwin: 12445872 bytes, b4db77852c5d087ecdf4f3e3170a58e0f46dc3fbf168195b0b477b03534beaee
+
+running 1 test
+bindings_are_up_to_date --- FAILED
+
+failures:
+
+---- bindings_are_up_to_date stdout ----
+
+thread 'bindings_are_up_to_date' (63800360) panicked at crates/qboot-app/tests/bindings.rs:320:10:
+mock: Operation not permitted (os error 1)
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    bindings_are_up_to_date
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.51s
+
+error: test failed, to rerun pass `-p qboot-app --test bindings`
+Error: bindings failed

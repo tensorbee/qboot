@@ -1,0 +1,23 @@
+{
+  "purpose": "Read-only assurance registry research; source files were inspected, not executed",
+  "captured_at": "2026-11-05T18:45:15.993790+00:00",
+  "repository": "/Users/atulsharma/Documents/projects/swat-source/aml-cleanroom",
+  "head": "ac65e77da42c8dbab9ba94ddced14aaa95835721",
+  "files": [
+    {
+      "path": "scripts/state_machine_evidence_check.py",
+      "bytes": 59914,
+      "sha256": "dba84ff76751319055219e0ba301ac96e94e702794de1740ec360efaf68aff2c"
+    },
+    {
+      "path": "scripts/guard_sweep.py",
+      "bytes": 176098,
+      "sha256": "10ad0825a73b6dbab9c28a0ab34abbe25d1e449f635e0ef0477421300fd026af"
+    },
+    {
+      "path": "scripts/sync_agent_skills.py",
+      "bytes": 7739,
+      "sha256": "818aeb3d947abafe1e372b5cb8b06699232b58bf2c311f19e93cc1a1069d5dcf"
+    }
+  ]
+}

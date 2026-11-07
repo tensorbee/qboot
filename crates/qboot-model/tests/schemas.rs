@@ -26,6 +26,35 @@ fn every_schema_compiles() {
 }
 
 #[test]
+fn audit_rulings_require_a_decision_without_requiring_one_from_a_repairer_dispute() {
+    let s = store();
+    let dispute = serde_json::json!({"test_name":"unicode_prefix", "spec_ref":"R-CON-001", "reason":"The byte boundary preserves the accent."});
+    assert!(s.validate("test_dispute", &dispute).unwrap().is_empty());
+    assert!(
+        !s.validate("test_audit", &dispute)
+            .expect("dedicated audit schema")
+            .is_empty()
+    );
+    let mut ruling = dispute.clone();
+    ruling["spec_excerpt"] = "Preserve every original byte.".into();
+    ruling["ruling"] = "upheld".into();
+    assert!(s.validate("test_audit", &ruling).unwrap().is_empty());
+    for value in [
+        serde_json::Value::Null,
+        serde_json::json!(""),
+        serde_json::json!("maybe"),
+    ] {
+        ruling["ruling"] = value;
+        assert!(!s.validate("test_audit", &ruling).unwrap().is_empty());
+    }
+    ruling["ruling"] = "rejected".into();
+    ruling["spec_excerpt"] = "".into();
+    assert!(s.validate("test_audit", &ruling).unwrap().is_empty());
+    ruling["unknown"] = true.into();
+    assert!(!s.validate("test_audit", &ruling).unwrap().is_empty());
+}
+
+#[test]
 fn every_output_schema_has_a_valid_sample() {
     let s = store();
     let mut checked = 0;

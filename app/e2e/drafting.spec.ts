@@ -1,5 +1,7 @@
 import { expect, test, type Page } from "@playwright/test";
 
+import { draftReviewBoot } from "../src/ipc/fixtures.gen";
+
 import { SIZES, expectAccessible } from "./helpers";
 
 /** The pilot project with the vision document in review (fixtures from real
@@ -114,10 +116,19 @@ test.describe("document review actions", () => {
     await page.keyboard.press("j");
     await page.keyboard.press("q");
     await page.keyboard.press("f");
+    const panel = draftReviewBoot.project?.project.drafting?.review;
+    if (!panel?.findings[0]) throw new Error("Fixture needs a displayed finding");
     await expect
       .poll(async () => (await calls(page)).filter((c) => (c as { type: string }).type !== "check"))
       .toEqual([
-        { type: "ask_finding", layer: "vision", finding: 0, artifact: null },
+        {
+          type: "ask_finding",
+          layer: "vision",
+          finding: 0,
+          artifact: panel.artifact,
+          expectedRunId: panel.runId,
+          expectedFinding: panel.findings[0],
+        },
         { type: "redraft", layer: "vision", note: null, finding: 0 },
       ]);
   });

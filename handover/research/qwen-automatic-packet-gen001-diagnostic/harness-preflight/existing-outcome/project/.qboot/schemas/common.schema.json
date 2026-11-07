@@ -1,0 +1,139 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "qboot/common.schema.json",
+  "title": "Shared definitions",
+  "$defs": {
+    "layer": {
+      "enum": [
+        "vision",
+        "architecture",
+        "contracts",
+        "backlog",
+        "story"
+      ]
+    },
+    "qid": {
+      "type": "string",
+      "pattern": "^Q-(VIS|ARC|CON|BLG|STY)-[0-9]{3}$"
+    },
+    "rid": {
+      "type": "string",
+      "pattern": "^R-(VIS|ARC|CON|BLG|STY)-[0-9]{3}$"
+    },
+    "aid": {
+      "type": "string",
+      "pattern": "^A-((VIS|ARC|CON|BLG|STY)-[0-9]{3}|INTAKE-I[0-9]{1,2})$"
+    },
+    "adr": {
+      "type": "string",
+      "pattern": "^ADR-[0-9]{4}$"
+    },
+    "tmp": {
+      "type": "string",
+      "pattern": "^tmp:[0-9]{1,3}$"
+    },
+    "trace_id": {
+      "type": "string",
+      "pattern": "^(R-(VIS|ARC|CON|BLG|STY)-[0-9]{3}|A-((VIS|ARC|CON|BLG|STY)-[0-9]{3}|INTAKE-I[0-9]{1,2})|ADR-[0-9]{4}|tmp:[0-9]{1,3})$"
+    },
+    "tag": {
+      "description": "Diagram element tag: a trace id, an existing open question (?Q-...), or a new open question declared in the same output (?tmp:N). AC tags (AC1) are allowed for story-scope wireframes; the semantic validator rejects them in other diagrams.",
+      "type": "string",
+      "pattern": "^((R-(VIS|ARC|CON|BLG|STY)-[0-9]{3})|(A-((VIS|ARC|CON|BLG|STY)-[0-9]{3}|INTAKE-I[0-9]{1,2}))|(ADR-[0-9]{4})|(\\?Q-(VIS|ARC|CON|BLG|STY)-[0-9]{3})|(\\?tmp:[0-9]{1,3})|(AC[0-9]{1,2}))$"
+    },
+    "short_text": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 300
+    },
+    "long_text": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4000
+    },
+    "new_question": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "key",
+        "category",
+        "question",
+        "why",
+        "proposed_default",
+        "options",
+        "recommendation_reason"
+      ],
+      "properties": {
+        "key": {
+          "$ref": "#/$defs/tmp"
+        },
+        "category": {
+          "$ref": "#/$defs/short_text"
+        },
+        "question": {
+          "$ref": "#/$defs/short_text"
+        },
+        "why": {
+          "$ref": "#/$defs/short_text",
+          "description": "What this decision changes or unblocks, in plain English."
+        },
+        "proposed_default": {
+          "$ref": "#/$defs/short_text",
+          "description": "Exactly one offered option; never an answer until the operator submits it."
+        },
+        "options": {
+          "$ref": "#/$defs/question_options"
+        },
+        "recommendation_reason": {
+          "$ref": "#/$defs/short_text",
+          "description": "Why this exact offered choice is recommended for this project, in plain English. This is separate from the decision impact."
+        }
+      }
+    },
+    "review_ref": {
+      "description": "What review evidence may cite (spec/15 §5): a trace id, a story acceptance criterion (STORY-NNN/AC1), or a state transition (transition:<diagram>/<id>).",
+      "type": "string",
+      "pattern": "^(R-(VIS|ARC|CON|BLG|STY)-[0-9]{3}|A-((VIS|ARC|CON|BLG|STY)-[0-9]{3}|INTAKE-I[0-9]{1,2})|ADR-[0-9]{4}|STORY-[0-9]{3}/AC[0-9]{1,2}|transition:[a-z][a-z0-9-]{0,47}/[a-z][a-z0-9_-]{0,31})$"
+    },
+    "question_options": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 6,
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/short_text"
+      }
+    },
+    "operator_question": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "question",
+        "why",
+        "proposed_default",
+        "options",
+        "recommendation_reason"
+      ],
+      "properties": {
+        "question": {
+          "$ref": "#/$defs/short_text"
+        },
+        "why": {
+          "$ref": "#/$defs/short_text",
+          "description": "What this decision changes or unblocks, in plain English."
+        },
+        "proposed_default": {
+          "$ref": "#/$defs/short_text",
+          "description": "Exactly one offered option; never an answer until the operator submits it."
+        },
+        "options": {
+          "$ref": "#/$defs/question_options"
+        },
+        "recommendation_reason": {
+          "$ref": "#/$defs/short_text",
+          "description": "Why this exact offered choice is recommended for this project, in plain English. This is separate from the decision impact."
+        }
+      }
+    }
+  }
+}

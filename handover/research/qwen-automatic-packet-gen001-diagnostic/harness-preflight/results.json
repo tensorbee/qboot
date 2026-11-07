@@ -1,0 +1,14 @@
+[
+  {
+    "case": "existing-outcome",
+    "exit": 1,
+    "calls": 0,
+    "stderr": "Error: Os { code: 17, kind: AlreadyExists, message: \"File exists\" }"
+  },
+  {
+    "case": "changed-config",
+    "exit": 1,
+    "calls": 0,
+    "stderr": "Error: \"seeded diagnostic inputs changed\""
+  }
+]

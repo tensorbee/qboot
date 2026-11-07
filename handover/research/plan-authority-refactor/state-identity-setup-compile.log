@@ -1,0 +1,33 @@
+   Compiling qboot-core v0.1.0 (/private/tmp/qboot-m11-feature-capability-work/crates/qboot-core)
+   Compiling qboot-testkit v0.1.0 (/private/tmp/qboot-m11-feature-capability-work/crates/qboot-testkit)
+error[E0061]: this function takes 2 arguments but 1 argument was supplied
+   --> crates/qboot-core/src/execution/plan.rs:359:52
+    |
+359 |   ...   let (root, engine, server, run_id, hash) = proposal_with_second(vec![
+    |  __________________________________________________^^^^^^^^^^^^^^^^^^^^-
+360 | | ...       ScriptedCall::new("test-writer", &json!({"files":[{"path":"tests/add.rs","content":"// R-CON-001: arithmetic addition.\...
+361 | | ...       clear("spec_conformance"),
+362 | | ...       ScriptedCall::new("implementer", &json!({"files":[{"path":"src/lib.rs","content":"pub fn add(a: i32, b: i32) -> i32 { a...
+363 | | ...       clear("spec_conformance"),
+364 | | ...       clear("edge_cases"),
+365 | | ...   ]).await;
+    | |________- argument #2 of type `bool` is missing
+    |
+note: function defined here
+   --> crates/qboot-core/src/execution/plan.rs:238:14
+    |
+238 |     async fn proposal_with_second(
+    |              ^^^^^^^^^^^^^^^^^^^^
+239 |         extra: Vec<ScriptedCall>,
+240 |         second: bool,
+    |         ------------
+help: provide the argument
+    |
+359 |         let (root, engine, server, run_id, hash) = proposal_with_second(vec![
+...
+364 |             clear("edge_cases"),
+365 ~         ], /* bool */).await;
+    |
+
+For more information about this error, try `rustc --explain E0061`.
+error: could not compile `qboot-core` (lib test) due to 1 previous error

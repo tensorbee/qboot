@@ -1,0 +1,18 @@
+{
+  "calls": 9,
+  "total_model_ms": 526781,
+  "roles": [
+    "interviewer",
+    "reviewer",
+    "reviewer",
+    "repairer",
+    "reviewer",
+    "reviewer",
+    "repairer",
+    "reviewer",
+    "reviewer"
+  ],
+  "qualified": false,
+  "accepted_questions": 0,
+  "accepted_helpers": 6
+}

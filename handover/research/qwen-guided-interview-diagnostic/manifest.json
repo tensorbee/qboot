@@ -1,0 +1,71 @@
+{
+  "version": 1,
+  "captured_at": "2026-11-06T22:04:07.655438+00:00",
+  "qualified": false,
+  "new_accepted_helpers": 0,
+  "original_pilot_retried": false,
+  "calls": 7,
+  "base_archive_sha256": "08594857e9d65bf1da0c2822bc524ed908188152766f4b14c0c115215e398917",
+  "evidence": [
+    {
+      "path": "README.md",
+      "bytes": 2937,
+      "sha256": "97d0c71402f8fb5034418f9392d621f3596eed81644cebbe2aca401b55bd1614"
+    },
+    {
+      "path": "calls.json",
+      "bytes": 2306,
+      "sha256": "2242bcc5f26425ae8d9956dac1f2e9955a2d1ee2ce8cc6271db5620048ed70ef"
+    },
+    {
+      "path": "first-project.tar.gz",
+      "bytes": 30854,
+      "sha256": "8fbdd8ab361edba84d23778537fdb1b87d425c7795434be10505457a6a010bed"
+    },
+    {
+      "path": "interview_try.bin",
+      "bytes": 70924016,
+      "sha256": "f2c8074cfbb725b2eec3c38c41289366246ba4bd8efc58270d40b5181bcce27d"
+    },
+    {
+      "path": "low-project.tar.gz",
+      "bytes": 72359,
+      "sha256": "7ab2ba9855cc8ea6b997837ea0b970dcafd0c6a1df348b956c814dd51114dbd5"
+    },
+    {
+      "path": "qboot-m11-guided-interview-model-inventory.json",
+      "bytes": 446,
+      "sha256": "c1af0eb077ab788a54d810343904920e6048dbc8529d4bc84c423050d7f33aba"
+    },
+    {
+      "path": "qboot-m11-guided-interview-model-show.json",
+      "bytes": 27948,
+      "sha256": "178d91ea7119341e59f41a86746271caaf590e0884f6bf6f30e1f22c2fe4d90b"
+    },
+    {
+      "path": "qboot-m11-guided-interview-running-model.json",
+      "bytes": 198,
+      "sha256": "4e999df5d9706fceb5c8ead95f59fc7c0754fec3250f1c00d89a37545af31a3c"
+    },
+    {
+      "path": "qboot-m11-qwen-guided-interview-first.log",
+      "bytes": 888,
+      "sha256": "deb3aaa074f348db29242920766820740c34b98b33504be5c8ba32215aa417cb"
+    },
+    {
+      "path": "qboot-m11-qwen-guided-interview-low.log",
+      "bytes": 8626,
+      "sha256": "8eb74c54c089bc2bac04a849338df97bbce78b42294e98521fa3e500edaf60e7"
+    },
+    {
+      "path": "source-hashes.json",
+      "bytes": 19267,
+      "sha256": "ce293266b09fb24d6b985f43174657251e4aede394468d68c7ce83d7fc06d9c9"
+    },
+    {
+      "path": "sources.tar.gz",
+      "bytes": 435104,
+      "sha256": "0ecbee8bd02d82f2d308898b250bf0b615525b190a7ac8a8fd86fa786df5065a"
+    }
+  ]
+}

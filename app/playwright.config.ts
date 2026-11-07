@@ -19,7 +19,21 @@ export default defineConfig({
     timezoneId: "UTC",
     locale: "en-GB",
   },
-  projects: [{ name: "webkit", use: { ...devices["Desktop Safari"], deviceScaleFactor: 2 } }],
+  projects: [
+    {
+      name: "webkit",
+      testIgnore: /perf\.spec\.ts/,
+      use: { ...devices["Desktop Safari"], deviceScaleFactor: 2 },
+    },
+    {
+      name: "performance",
+      testMatch: /perf\.spec\.ts/,
+      dependencies: ["webkit"],
+      workers: 1,
+      fullyParallel: false,
+      use: { ...devices["Desktop Safari"], deviceScaleFactor: 2 },
+    },
+  ],
   webServer: {
     command: "pnpm build:e2e && pnpm preview:e2e",
     url: "http://localhost:4317",

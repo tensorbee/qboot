@@ -1,0 +1,24 @@
+   Compiling qboot-model v0.1.0 (/private/tmp/qboot-m11-feature-capability-work/crates/qboot-model)
+   Compiling qboot-core v0.1.0 (/private/tmp/qboot-m11-feature-capability-work/crates/qboot-core)
+   Compiling qboot-testkit v0.1.0 (/private/tmp/qboot-m11-feature-capability-work/crates/qboot-testkit)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 28.98s
+     Running tests/client.rs (target/debug/deps/client-464c4adf77e5b26e)
+
+running 1 test
+test server_extras_cannot_replace_the_bound_prompt_model_schema_or_output_limits ... FAILED
+
+failures:
+
+---- server_extras_cannot_replace_the_bound_prompt_model_schema_or_output_limits stdout ----
+
+thread 'server_extras_cannot_replace_the_bound_prompt_model_schema_or_output_limits' (65985746) panicked at crates/qboot-model/tests/client.rs:599:22:
+server extras replaced the framework field model
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    server_extras_cannot_replace_the_bound_prompt_model_schema_or_output_limits
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 21 filtered out; finished in 0.03s
+
+error: test failed, to rerun pass `-p qboot-model --test client`

@@ -1,0 +1,32 @@
+{
+  "scope": "Isolated approved-story resolver only; not integrated into verified main application. Apply to the current handoff base in a separate working branch.",
+  "patch_sha256": "8af112af6213dc7cded391e3cff1ca332ffaaaf2adf74610d95438b33619494b",
+  "verified": "git apply --check, scratch application, all five output hashes match",
+  "files": [
+    {
+      "path": "crates/qboot-core/src/feature_design.rs",
+      "before_sha256": null,
+      "after_sha256": "2de1a77640382f4c1ed1cc1c2510b3179c9e0cf6b73f74b6bb13bad8642f3c6a"
+    },
+    {
+      "path": "crates/qboot-core/tests/feature_design_sources.rs",
+      "before_sha256": null,
+      "after_sha256": "4ec549bd1acad9a737fc46eec36be833fb5884ef51600141e60bd168b78d6819"
+    },
+    {
+      "path": "crates/qboot-core/src/lib.rs",
+      "before_sha256": "362688b582e9526e64f7a745fd4f2429bdc95d74e573e95cc2a0a74334fdd1d4",
+      "after_sha256": "0aeb420488ba023da45a510317be37bf4664ae00fde8b9248c7ca0dd407ae9ad"
+    },
+    {
+      "path": "crates/qboot-core/src/planning.rs",
+      "before_sha256": "b78ac3add4ec3e4101fd3dd0ff9faec238319d2e7248d2f2a6df91da5cc37ff6",
+      "after_sha256": "e3a9f0711ce3ea57ffed26321aa517a4a33af49a7113ca8c5c3e73d4adbcde3c"
+    },
+    {
+      "path": "crates/qboot-core/src/execution.rs",
+      "before_sha256": "02ead6e71bf6bf3ee8a466db3d1002419334ad65905f4b973f71fcd00c93599c",
+      "after_sha256": "26b9a93d386a0fdc60eafcfd5d0347bf4e4acd30057fca62fd9f54fd61f645d6"
+    }
+  ]
+}

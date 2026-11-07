@@ -1,0 +1,11 @@
+
+running 5 tests
+test retries_only_typed_observation_or_exact_selection_admission_refusals ... ok
+Explicit source revalidation after guarded refusal: .qboot/knowledge:1: watch observation changed; revalidate sources before acceptance
+test stale_selected_receipt_or_inventory_head_refuses_before_the_worker_is_launched ... ok
+test an_unchanged_source_requires_a_fresh_selection_after_a_guarded_worker_refusal ... ok
+test extracted_document_is_published_with_a_durable_inventory_checkpoint ... ok
+test a_changed_document_cannot_receive_an_old_result_and_only_one_job_runs ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 5.72s
+

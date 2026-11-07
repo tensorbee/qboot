@@ -1,0 +1,18 @@
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.12s
+     Running tests/decision_packets.rs (target/debug/deps/decision_packets-3473da5a14979056)
+
+running 1 test
+
+thread 'packet_prose_review_cannot_accept_without_option_assessment' (67972690) panicked at crates/qboot-core/tests/decision_packets.rs:83:5:
+review without its required assessment was accepted: Round { round: 1, questions: ["Q-VIS-001"] }
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+test packet_prose_review_cannot_accept_without_option_assessment ... FAILED
+
+failures:
+
+failures:
+    packet_prose_review_cannot_accept_without_option_assessment
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 12 filtered out; finished in 0.41s
+
+error: test failed, to rerun pass `-p qboot-core --test decision_packets`

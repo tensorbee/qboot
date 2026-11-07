@@ -9,6 +9,8 @@ async function openInterview(page: Page, variant: string, query = "") {
   await page.evaluate(() => document.fonts.ready);
   await page.keyboard.press("ControlOrMeta+1");
   await expect(page.getByRole("main", { name: "Interview" })).toBeVisible();
+  // Inspect the interview itself rather than the narrow-window sidebar overlay.
+  await page.keyboard.press("Escape");
 }
 
 const calls = (page: Page) =>

@@ -1,0 +1,6 @@
+initialised /tmp/qboot-m11-qwen-refined-questions-20261106
+model qwen3.8:27b at http://127.0.0.1:11434/v1 · extra_body {}
+
+G3 does not pass after 0 rounds in 0 s
+  - unknown: actors, goals, non-goals, success measures, external systems, constraints, top risks
+  - no round has been analysed yet

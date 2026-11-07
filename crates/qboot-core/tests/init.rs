@@ -236,3 +236,180 @@ fn rust_skeleton_passes_g12_and_a_broken_build_stays_in_the_workspace() {
         "workspace removed"
     );
 }
+
+#[test]
+fn existing_document_collisions_are_preserved_before_any_initialization_write() {
+    let dir = tempfile::tempdir().expect("project");
+    fs::create_dir(dir.path().join("docs")).expect("docs");
+    let path = dir.path().join("docs/requirements.md");
+    fs::write(&path, "Original uploaded requirements.\n").expect("original");
+    let before = snapshot(dir.path());
+    let intake = resolve(&answers(), &IntakeDefaults::for_folder("collision")).expect("intake");
+    let result = init(dir.path(), &intake, &InitOptions::default());
+    assert_eq!(
+        fs::read_to_string(&path).expect("retained"),
+        "Original uploaded requirements.\n",
+        "initialization cannot overwrite an existing source"
+    );
+    assert!(
+        result.is_err(),
+        "reserved-document collisions must be reported"
+    );
+    assert_eq!(
+        snapshot(dir.path()),
+        before,
+        "preflight failure writes nothing"
+    );
+}
+
+#[cfg(unix)]
+#[test]
+fn initialization_rejects_linked_document_parents_without_outside_writes() {
+    use std::os::unix::fs::symlink;
+    let dir = tempfile::tempdir().expect("project");
+    let outside = tempfile::tempdir().expect("outside");
+    fs::write(outside.path().join("requirements.md"), "outside sentinel\n").expect("sentinel");
+    let before = snapshot(outside.path());
+    symlink(outside.path(), dir.path().join("docs")).expect("link");
+    let intake = resolve(&answers(), &IntakeDefaults::for_folder("linked")).expect("intake");
+    let result = init(dir.path(), &intake, &InitOptions::default());
+    assert_eq!(
+        snapshot(outside.path()),
+        before,
+        "no document path can redirect initialization"
+    );
+    assert!(result.is_err());
+    assert!(!dir.path().join("qboot.toml").exists());
+    assert!(!dir.path().join("CONVENTIONS.md").exists());
+}
+
+#[test]
+fn init_receipt_proves_created_bytes_without_adopting_kept_or_appended_files() {
+    use qboot_core::hash::sha256_hex;
+    let dir = tempfile::tempdir().expect("project");
+    fs::write(dir.path().join("CONVENTIONS.md"), "My conventions.\n").expect("kept");
+    let ignore = b"target/\n";
+    fs::write(dir.path().join(".gitignore"), ignore).expect("ignore");
+    let intake = resolve(&answers(), &IntakeDefaults::for_folder("receipt")).expect("intake");
+    let report = init(dir.path(), &intake, &InitOptions::default()).expect("init");
+    let receipt: serde_json::Value = serde_json::from_slice(
+        &fs::read(dir.path().join(".qboot/knowledge/init.json")).expect("durable init receipt"),
+    )
+    .expect("json");
+    let body = &receipt["body"];
+    assert_eq!(
+        body["created"]["qboot.toml"],
+        sha256_hex(&fs::read(dir.path().join("qboot.toml")).expect("config"))
+    );
+    assert!(body["created"]["CONVENTIONS.md"].is_null());
+    assert!(
+        body["created"][".gitignore"].is_null(),
+        "appending user content does not confer whole-file ownership"
+    );
+    assert_eq!(body["appended"][".gitignore"]["before"], sha256_hex(ignore));
+    assert_eq!(
+        body["appended"][".gitignore"]["after"],
+        sha256_hex(&fs::read(dir.path().join(".gitignore")).expect("merged"))
+    );
+    assert!(report.kept.contains(&"CONVENTIONS.md".into()));
+    assert!(
+        report
+            .written
+            .contains(&".qboot/knowledge/init.json".into())
+    );
+}
+
+#[test]
+fn receipts_keep_authored_hashes_after_edits_and_reject_tampering_or_missing_evidence() {
+    use qboot_core::{hash::sha256_hex, init::receipt};
+    let dir = tempfile::tempdir().expect("project");
+    let intake = resolve(&answers(), &IntakeDefaults::for_folder("evidence")).expect("intake");
+    assert!(receipt::load(dir.path()).expect("missing").is_none());
+    init(dir.path(), &intake, &InitOptions::default()).expect("init");
+    let stored = receipt::load(dir.path()).expect("load").expect("receipt");
+    let original =
+        stored.created_hashes().expect("validated receipt")["docs/requirements.md"].clone();
+    fs::write(dir.path().join("docs/requirements.md"), "new source").expect("edit");
+    assert_eq!(
+        receipt::load(dir.path())
+            .expect("load")
+            .expect("receipt")
+            .created_hashes()
+            .expect("validated receipt")["docs/requirements.md"],
+        original
+    );
+    assert_ne!(original, sha256_hex(b"new source"));
+    assert!(stored.body.executable.contains("scripts/check.sh"));
+    let path = dir.path().join(receipt::PATH);
+    let raw = fs::read(&path).expect("receipt bytes");
+    let mut tampered: serde_json::Value = serde_json::from_slice(&raw).expect("json");
+    tampered["body"]["created"]["docs/requirements.md"] = sha256_hex(b"new source").into();
+    fs::write(&path, serde_json::to_vec_pretty(&tampered).expect("json")).expect("tamper");
+    assert!(
+        receipt::load(dir.path()).is_err(),
+        "changed bytes cannot become an authored write"
+    );
+    for bad in ["../escape", "docs/requirements.toml#VIS", "/absolute"] {
+        let mut tampered = stored.clone();
+        tampered.body.created.insert(bad.into(), sha256_hex(b"x"));
+        tampered.id = sha256_hex(&serde_json::to_vec(&tampered.body).expect("hash"));
+        assert!(
+            tampered.validate().is_err(),
+            "even a rehashed record cannot grant invalid physical paths: {bad}"
+        );
+    }
+    fs::write(&path, &raw).expect("restore");
+    fs::File::create(&path)
+        .expect("sparse")
+        .set_len(receipt::LIMIT as u64 + 1)
+        .expect("oversize");
+    assert!(receipt::load(dir.path()).is_err());
+    fs::remove_file(&path).expect("remove");
+    assert!(
+        receipt::load(dir.path()).expect("absent").is_none(),
+        "never infer missing receipts from matching generated headers"
+    );
+}
+
+#[cfg(unix)]
+#[test]
+fn linked_gitignore_and_oversized_capabilities_fail_before_project_writes() {
+    use std::os::unix::fs::symlink;
+    let intake = resolve(&answers(), &IntakeDefaults::for_folder("guards")).expect("intake");
+    let outside = tempfile::tempdir().expect("outside");
+    let target = outside.path().join("ignore");
+    fs::write(&target, "outside").expect("sentinel");
+    for hard in [false, true] {
+        let dir = tempfile::tempdir().expect("project");
+        if hard {
+            fs::hard_link(&target, dir.path().join(".gitignore")).expect("hardlink");
+        } else {
+            symlink(&target, dir.path().join(".gitignore")).expect("link");
+        }
+        assert!(init(dir.path(), &intake, &InitOptions::default()).is_err());
+        assert!(!dir.path().join("qboot.toml").exists());
+        assert!(!dir.path().join("CONVENTIONS.md").exists());
+        assert_eq!(fs::read_to_string(&target).expect("outside"), "outside");
+    }
+    let dir = tempfile::tempdir().expect("project");
+    let caps = outside.path().join("caps");
+    fs::File::create(&caps)
+        .expect("caps")
+        .set_len(1024 * 1024 + 1)
+        .expect("large");
+    assert!(
+        init(
+            dir.path(),
+            &intake,
+            &InitOptions {
+                git_init: false,
+                capabilities: Some(caps)
+            }
+        )
+        .is_err()
+    );
+    assert!(
+        snapshot(dir.path()).is_empty(),
+        "capabilities are admitted before mutations"
+    );
+}

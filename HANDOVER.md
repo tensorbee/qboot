@@ -1,4 +1,592 @@
+# M10 approved — M11 in progress
+
+**Machine transfer, 7 November:** start with
+[`handover/CLAUDE-TRANSFER.md`](handover/CLAUDE-TRANSFER.md). It includes portable
+recovery commands and the current stopped-pilot instructions. This file retains
+older diary entries whose resume commands are historical. The user has now
+explicitly authorized a transfer commit; older “no Git refs changed” entries
+describe their original checkpoints, not this transfer.
+
+Latest frozen checkpoint: `handover/research/decision-packet-and-question-assessment/`.
+The default-off Vision workflow now selects and freezes exact decision context,
+current intake and saved answers for author/repair/review, with guarded category
+references, resume and custom sources. Unprepared interview:decision slots refuse
+instead of silently becoming (none). Complete passing/failing assessments are
+bound to exact question/candidate/input/response/schema versions and retained even
+when source freshness blocks publication. Derived projection failures block after
+admission without coaching a negative response into pass. These checks establish
+traceability and declared consistency, not semantic truth.
+
+Full CI passes in 465.4s: 375 core, 47 interview, 21 code-loop, seven context,
+sixteen packet, ten question-contract, 61 UI and 232 browser/performance checks
+plus the remaining required suites, strict lint, bindings and schemas. Offline
+Linux passes 543 selected tests and strict lint with all 350 inputs matching,
+networking disabled and its container stopped. The 25.01 MiB local native app passes
+strict ad-hoc verification and real embedded-worker PDF/DOCX jobs. The checkpoint
+binds 738 sources and 131 evidence files. Ten renewed Sources images change only
+receipt/version hash text. The missing TypeScript record export was caught by real
+CI/native failures, fixed and rechecked; the failures are retained. App SHA256:
+`146d5ea76afce575510c6b83f6dd14b4f331a9fb00ef69796e34d4967f5d8760`.
+
+The previous `prompt-parameter-and-literal-context/` checkpoint remains immutable
+(729 sources, 86 evidence files; CI 890.9s, Linux 518). Its parameter admission,
+literal brace context, common project facts and required cross-language code
+review/repair inputs remain in place.
+
+The earlier `publication-batch-hardening/` checkpoint remains immutable (729 sources,
+95 evidence files; CI 1010.7s; offline Linux 510). Admitted shared batches validate
+layout/hash/mode/size, share explicit caller-owned quotas and recheck targets after
+payload validation immediately before rename. Legacy wire/# paths/reconstruction
+remain supported. These are observations, not external-editor compare-and-swap.
+
+Paired exact-question v2 Qwen controls are frozen at
+`research/qwen-question-axis-controls/`: the known mixed decision blocks in
+127.447s (two attempts); a valid combined actor set passes in 38.316s (one attempt).
+Earlier failed prompt-only and first structured controls remain immutable. These
+are development controls, not unseen-domain reliability. A fresh real Engine run
+completed in 318.829s, repaired a real category-reference error and published one
+unanswered question with a saved assessment. Independent wording quality remains
+ambiguous: defined outside the app adds a mechanism constraint beyond denying
+coordinator editing. Its 738-source/78-evidence result is frozen at
+`research/qwen-automatic-guarded-packet-gen001/`; do not count a clear question or
+coding pass. Four logical calls used six transport attempts. No owner answer,
+design approval or pilot resume occurred. Accepted coding-helper count stays six.
+
+The next source contract is `research/feature-design-source-contract-20261107.md`:
+a reviewed feature LLD proposal from exact approved story/upstream bytes, separate
+from approved backlog mutation, task generation and execution. It must pin loaded
+parsed anchors as well as fresh workspace witnesses; StageInputs equality alone
+can still carry stale in-memory intake/name. The approved-story resolver is now implemented only in the isolated stage;
+`research/feature-design-source-prototype/` freezes 740 sources and eleven evidence
+files, with 474 selected backend/workflow tests and strict lint passing. Its real
+loaded-hash guard-removal red is restored exactly. It grants no execution authority
+and is not a full feature packet/proposal. Root remains unchanged at the verified
+checkpoint above. Typed answers, feature LLD/microtasks and M11 completion remain open.
+
+Previous resolver/native revalidation checkpoint: `research/plan-authority-refactor/`
+(718 sources, full CI 639.7s, offline Linux 429 selected tests). It remains immutable.
+
+The private plan/task authority refactor is integrated in five Rust files. It
+reads/hashes/parses exact approved card bytes, shares bounded read quota, binds
+handles to one borrowed Project snapshot, reuses one fresh plan for task-view
+acceptance and refuses task-state IDs that disagree with their filenames. Seven
+focused guards have actual red/green and independent mutation evidence. This is
+still a partial Sprint 0 resolver seam, not feature planning or sprint close.
+
+Late initialization-era native watcher events correctly invalidate stale worker
+results. Positive integration tests now explicitly reobserve/select after only
+precisely classified watch refusals, within one original deadline. A controlled
+real-worker handshake proves that branch. Wrong-head and wrong-receipt negatives
+must reach the exact selection guard; each independent guard removal really
+launches a child and fails the test. Production invalidation remains unchanged.
+
+Sources/history/extraction and strict test-audit rulings remain available from the
+preceding immutable `source-history-and-audit-rulings/` checkpoint (717 sources,
+48 evidence files). The twelve renewed Sources baselines change only actual
+extractor-identity/receipt hashes; no screenshot masking/tolerance was added.
+
+The existing question workflow is now integrated and fully checked. Every new
+model question requires two to six unambiguous choices, an exact recommended
+choice, impact and an explicit recommendation reason. Existing model producers
+retain these fields. Fix-only findings use reviewed framing bound to the displayed
+run/finding and current original inputs. Unanswered execution decisions stop test
+freezing and code acceptance. Canonical answer locations control reads, writes and
+analysis context; scoped draft revisions survive navigation and delayed responses.
+The missing project_type runtime parameter and reserved model extra-body fields
+have actual red/green coverage. Displayed-fingerprint submission authority,
+typed-answer journal activation and execution-question-to-design conversation
+remain unfinished. The typed-argv/raw-output runner prototype remains parked.
+
+Three additional real-Qwen diagnostics are frozen separately. The broad two-question
+prompt saved weak questions despite reviews; the refined prompt correctly stopped
+on repeated truncated output. A manually narrowed decision packet produced a clearer
+single-axis question after Qwen corrected an exact-choice mismatch. One granularity
+ambiguity remains. This supports the next bounded packet/answer-binding work; it
+does not qualify automatic decomposition, document ambiguity, feature LLD/tasks or
+frontier-level target code. No manually rewritten answer counted as a model pass.
+
+Current priority is the user's clarified objective: qboot itself turns broad
+intent and document ambiguities into Qwen-led questions in plain English, reviewed
+LLD and precise microtasks. Every question offers choices, a recommendation with
+its reason, and free entry. A fresh real feature qualification must not rely on
+frontier-authored task rewrites or implementation repairs. Feature planning,
+sprint review/close, knowledge synthesis and typed answer activation remain open.
+
+Accepted Qwen helper count remains six. No ninth helper fixture has been created.
+The eighth stopped at test-audit escalation; the original pilot remains stopped
+and untouched. No Git refs changed. The resolver LLD is
+`handover/research/feature-plan-resolver-20261106.md`.
+
+Earlier generation-pair checkpoint: `research/question-generation-primitives/`
+(680 sources; full CI 758.2s, 401 Linux checks, 23.87 MiB native app).
+The verified checkpoint adds bounded question/context pairing data, exact
+whole-round fragment capture and immutable Store retention/loading as data-only
+primitives. Focused tests cover decorated bodies/CRLF, reference and
+header mismatch, tampering, budgets, read-only access and interrupted publication.
+A real budget-debit mutation fails and was restored. Producing-write authority,
+generation registry/index and recoverable answer projection remain unwired.
+The seventh isolated Qwen experiment stopped at planning after a verified prose
+cutoff and unchanged-4000-token review exhaustion; no plan/code was approved.
+Its failed run is archived. The fragment routine is parent-written and passes
+the five prewritten independent oracle groups; accepted Qwen-helper count stays
+six. New task-carder/repairer prose guidance respects existing field caps. The
+subsequent, simpler fixture cannot establish a causal reliability improvement.
+Generation-time
+write authority and recoverable typed answer projection remain unfinished.
+
+Latest verified continuation: answer-block marker injection was
+reproduced by an executable red and is rejected before mutation. The sixth real
+Qwen helper passed its exact frozen pipeline, was independently reviewed and is
+integrated unchanged via a module-local crate alias. Its four oracles pass; actual
+QuestionCard snapshots carry semantic fingerprints with a red-to-green Engine
+regression. These fingerprints confer no write authority or typed activation.
+Declared package/lib names, Rust test namespace guidance and literal mandatory
+configuration slots address observed context failures. Focused checks pass;
+Linux passes 389 tests plus lint, and the native app rebuilt in 3m02s (23.84 MiB)
+with signature and embedded-worker smoke checks. Full CI passes in 493.4s
+(327 core, 41 interview, 19 worker, 42 UI unit, 212 browser/performance). Frozen
+proof: `handover/research/qwen-question-context-and-answer-guards/` (677 source
+hashes/archive, 23 evidence hashes). Original failures, both normal Qwen compiler
+repairs and the 676-source fixture archive remain retained.
+The next canonical answer-projection LLD is
+`handover/research/typed-answer-projection-20261106.md`. Continue with genuine
+generation-time row/block pairing receipts and recoverable typed answer/clear
+projection before activation. All earlier checkpoints below remain historical.
+
+Earlier verified typed-primitives checkpoint: typed question-premise bindings and
+an information-only committed-input journal are implemented as backend primitives.
+The fifth real Qwen helper is independently reviewed and integrated; its function
+body is unchanged apart from imports. Focused binding/evidence/journal tests pass,
+including five crash boundaries, idempotency/CAS, byte budgets and descriptor-bound recovery.
+Rust plan prototypes now pass bounded syntax admission through the execution stub
+transform. Code author/test/repair/reviewer calls receive pinned manifest facts;
+custom prompts cannot omit or truncate those mandatory inputs. Real subprocess
+regressions cover parser stack limits, and witness mutation checks fail as expected.
+Linux passes 321 core plus 21 code-loop/plan tests and lint. Full CI passes in
+407.1s (321 core, 39 interview, 19 worker, 42 UI unit, 212 browser/performance).
+The native app rebuilt in 2m36s (23.73 MiB), passed local ad-hoc/strict signing and
+executed both real fixtures through its exact embedded worker. Immutable proof:
+`handover/research/typed-input-primitives-and-code-context/` (676 source hashes,
+source archive and 29 evidence hashes). The Linux filesystem-clock precondition
+failure, unchanged assertions and intermediate stale-payload refusal are retained.
+Typed activation, canonical answer projection, packets/proposals and UI remain
+unwired. The 399s CI/native/Linux numbers below describe the frozen checkpoint;
+use the newest separate proof above for the current verified source state.
+
+Frozen binary checkpoint: binary evidence, a bounded real PDF/DOCX worker, embedded
+app payload and generation-checked Engine publication are implemented in the
+backend. Four actual local Qwen helpers have now been independently reviewed
+and integrated through qboot's real task/test/red-first/frozen-review workflow.
+The frozen checkpoint CI passes in 399.0s (295 core unit, 39 interview, 19 worker,
+42 UI unit, 212 browser/performance checks), and Linux passes 128 selected checks
+plus lint offline. The native app rebuilt in 2m04s (23.59 MiB), passed local ad-hoc/strict signing
+checks, and its embedded worker executed both real fixtures. Frozen proof:
+`handover/research/binary-source-extraction/` (672 source hashes/archive and 36
+evidence hashes). Earlier checkpoint counts below remain historical. See `handover/research/binary-source-extraction/README.md`.
+Automatic cited proposals/questions, intake UI and the small-task workflow remain
+unfinished. Keep the original pilot stopped; no current-project Git actions.
+
+Earlier verified continuation (6 November): a trusted catalogue
+now separates evidenced canonical artefacts/framework writes from incoming
+references in new projects. Exact successful write hashes survive failed redrafts
+and discard. Uploaded files cannot gain authority through location or headers,
+shrink approved membership, or be overwritten by a new draft. Ordinary prompt
+reads now retain exact file/template versions, optional absence and glob
+populations; parsing hashes come from parsed bytes. Overrides validate the exact
+observed state rather than adopting a later state's token.
+
+New initializations include an explicit document-tracking marker and empty durable
+checkpoint. Engine reconciliation runs after coalesced native watcher batches,
+uses docs-only evidenced ownership, preserves originals/versions and rejects stale
+observations or degraded watching. A before/after checkpoint intent permits exact
+recovery across journal/checkpoint interruption. Missing/corrupt known checkpoints
+and lost journal tails block adoption. This is backend tracking; automatic cited
+proposals/questions, binary extraction and intake UI remain unfinished. Existing
+projects are not silently migrated.
+
+Two local Qwen helpers were accepted through real qboot task/test/red-first/frozen
+implementation/review loops, independently inspected and integrated. Failures and
+prompt refinements are retained in `handover/research/local-qwen-dogfood/`. Those
+fixtures were transparently orchestrator-approved, not human-approved designs.
+A third current-source/current-default-prompt fixture passed all seven real model
+calls on its first attempt and its independently reviewed code is integrated. The paused real pilot
+has not been resumed. No current-project Git commit/merge/tag/push was performed.
+
+Full CI passes in **315.7s**, including **285 core unit**, **42 Vitest** and **212
+browser/performance** checks. Linux passes **48** selected checks. The macOS app
+rebuilt in **3m04s**, **21.10 MiB**, with local ad-hoc signing and strict verification.
+Exact proof: `handover/research/trusted-catalogue-and-document-tracking/` (633 source
+hashes and 15 evidence hashes). Continue into binary source evidence/extraction,
+cited proposals/questions/UI and the small-task workflow; M11 remains incomplete.
+
+Earlier continuation (6 November): initialization now preserves pre-existing
+originals and retains exact successful-write evidence. A bounded create/keep/append
+plan and its receipt are validated before project file publication. Fixed-path
+collisions, links, oversized capabilities and invalid populations stop before data
+writes; exclusive creation also preserves destinations appearing after preflight.
+Existing templates remain unowned. Existing `.gitignore` is amended through a held
+append descriptor, with conflict checks and a durable pending record that blocks
+blind retry after an uncertain append.
+
+`.qboot/knowledge/init.json` records created hashes, executable scripts, kept paths
+and append before/suffix/after hashes without adopting mixed user content. Later
+edits do not refresh the recorded hashes. This is successful-write evidence, not
+authenticated history, human design approval or a multi-file transaction. I/O
+failures can leave partial files; no automatic partial-init recovery is implemented.
+
+Full CI passes in **346.0s**: **266 core unit tests**, remaining Rust/integration/
+snapshot/binding/schema checks, **42 Vitest** and **212 browser/performance** checks.
+Linux passes **15** selected initialization checks, including the generated Rust
+skeleton's G12 build. The macOS app renewed in **2m11s**, **20.47 MiB**, with local
+ad-hoc signing and strict verification. Exact proof and hashes:
+`handover/research/init-write-provenance/`.
+
+M11 remains incomplete. Next is the trusted catalogue consuming this evidence and
+accepted document/diagram outputs across canonical enumeration, parsing, badges
+and intake. Existing approval membership must stay protected; the legacy-document
+adoption choice is still pending. Guided cited drafts/questions, binary extraction
+and the small-task workflow remain unfinished. Keep the real pilot stopped.
+
+Earlier continuation (6 November): file watching and editor repair are hardened.
+Native callbacks invalidate document observations before debounce; a bounded,
+no-follow metadata census replaces content polling and exposes internal readiness.
+Queues, batches and notification comparisons have finite budgets. Pending repair,
+audit-context and recovery reads use confined access; removals cannot cross linked
+parents. Active repairs use their recorded byte baseline rather than an advisory
+hash cache. One worker per registration retains notifications during checks and
+rejects stale registrations, avoiding missed edits and notification-driven task floods.
+
+Final full CI passes in **329.2s**: **259 core unit tests**, remaining Rust/
+integration/snapshot/binding/schema checks, **42 Vitest** and **212 browser/performance**
+checks. Linux passes **49** selected watcher, Engine, interview, removal and recovery
+checks. The refreshed macOS app built in **2m05s**, **20.37 MiB**; local ad-hoc signing
+and strict signature verification pass. Evidence, behavioral/mutation failures and
+exact source/binary hashes: `handover/research/watcher-confinement/`.
+
+M11 remains incomplete. The watcher boundary now exists, but Engine document
+ownership/reconciliation, cited drafting/questions, extraction and the smaller-task
+workflow are unfinished. Next is a trusted artefact catalogue that keeps canonical
+membership separate from byte ownership; see
+`handover/research/trusted-artifact-catalogue-design.md`. The legacy-document adoption
+choice is awaiting the user's answer. Preserve originals during initialization and
+do not grant canonical/owned status from folder or header heuristics. Keep the real
+pilot stopped; its existing pending candidate remains untouched.
+
+Earlier backend checkpoint (5 November): document-presence reconciliation is implemented under
+`.qboot/knowledge/presence/`, separate from retained source captures. It preserves
+versions across nested changes/removals/restoration, distinguishes ownership matches
+from missing sources, rejects stale/superseded/foreign receipts and lost known heads,
+and bounds journal admission/replay. Private batches validate history twice rather
+than per document; direct captures still validate their complete predecessor.
+
+Full CI passed in **273.6s**: **246 core unit tests**, remaining integrations and
+Rust/snapshot/binding/schema checks, **42 Vitest**, **212 browser/performance** checks.
+Linux passes 17 store/presence unit cases and 32 knowledge/presence/scanner/store/
+transcript integrations (including Linux's extra FIFO check). The renewed macOS
+app built in **2m00s**, **20.37 MiB**, and local ad-hoc/strict signature verification
+passes. Evidence and exact hashes: `handover/research/document-presence/`.
+
+The presence journal remains a backend component. The continuation above adds its
+raw watcher prerequisite. Trusted ownership derivation, canonical/reference
+classification, information/answer intake, cited proposals/questions, binary
+extraction and Knowledge UI remain unfinished. Renames are
+currently recorded as removal plus a distinct addition; trusted relocation lineage
+is pending. Read `handover/research/document-presence-design.md` before wiring it.
+The legacy watcher/pending-read boundary is hardened in the continuation above.
+The next bridge must not grant ownership through source markers or the contracts glob.
+
+Earlier continuation (5 November): Sprint 0 now produces a reviewed **proposal**, reserves fresh
+TASK IDs and waits for explicit approval of its exact preview. Approval and Run
+are separate commands. Initial/replacement activation uses the durable publication
+protocol, preserving the original model ledger, existing source/tests/task records
+and an inline predecessor plan/card/history archive with a linked approval receipt.
+Legacy plans lacking execution witnesses can be archived without inventing proof.
+Stale previews or workflow state, changed allocator/history/task inputs, duplicate
+approval, malformed records and retired task Run/resume/escalation actions stop.
+
+Frozen-test guards now reject removed review pointers and ledger/state/output
+mismatches. Historical task-state versions stay pinned after replacement, so editing
+an old ledger cannot silently shrink the protected population. Code/test publication
+retains exact before/after recovery and active-call metadata checks. Publication
+requires one project filesystem; this is recoverable multi-file saving, not an
+atomic filesystem snapshot or authenticated history.
+
+Final full CI passed in 357.2 seconds: 233 core unit tests, all 14 code-loop and
+six proposal/replacement integration tests, remaining Rust/snapshot/binding/schema
+checks, 42 Vitest and 212 browser/performance checks. Linux renewal passes three
+plan recovery/retired-resume cases, 14 code-loop, six proposal/replacement and seven
+code/test publication cases. The macOS development app rebuilt in 2m14s at 20.37
+MiB. Its local ad-hoc bundle signature was repaired after build and strict
+verification passes; this is not Developer ID signing or notarization. Native UI
+interaction, old Mac/M1 acceptance and updated Linux release bundles remain pending.
+
+Evidence, red failures, final logs and exact source/binary checksums are retained
+in `handover/research/sprint-plan-approval/`. Current app:
+`target/release/bundle/macos/qboot.app`. Earlier packages and logs below are
+checkpoint history. No commit, merge, tag or push was performed.
+
+This completes the existing Sprint 0 approval/replacement foundation, not expanded
+M11. Feature LLD, 150-line/6,000-token microtasks, evolving skill/guard registries,
+knowledge intake/extraction/UI, microscope/sprint review/close and platform renewal
+remain unfinished in `handover/M11-EXECUTION-PLAN.md`. Keep the real pilot paused;
+its original failed AC00 run and pending candidate remain untouched. Next knowledge
+integration notes are in `handover/research/knowledge-integration-next-slice.md`.
+
+The user approved M10 on 5 November 2026 after reviewing the completed report
+and the disclosed G8 gaps. All four M10 acceptance criteria and the two-story
+demo pass. This is milestone approval, not a bypass of pilot backlog gates.
+M11 may proceed; see [handover/M11-REPORT.md](handover/M11-REPORT.md) for progress.
+
+On 5 November the user expanded M11 to adapt `aml-cleanroom`'s sprint workflow
+for projects created/managed by qboot, using qboot's UI/files and useful
+compatibility exports. This is an explicit scope extension, not merely a study.
+The reference repository remains read-only. The user approved autonomous execution
+of an approved plan, stopping for unresolved decisions, failed guards or exhausted
+repairs. Sprint close updates records only; Git actions remain explicit. Skills
+and guards evolve through reviewed proposals; policy/behaviour changes need the
+user's decision. Security and workflow changes require guards. The earlier
+brief instruction to ignore this request was explicitly reversed by the user.
+
+The user also requested guided knowledge intake in each generated project's
+`docs/` and subdirectories, with documents, question answers and volunteered
+information feeding the same artefact-refinement conversation. Automatically
+create cited drafts; approved vision/HLD/contracts/policy changes still require
+approval. Initial formats: Markdown, text, text-based PDF, DOCX and timestamped
+transcripts; scans/audio are flagged for extraction. Provenance, prose quality,
+tone and meaning-preserving edits are mandatory considerations. Specs 16 and 17
+record the extension. The user explicitly requested research in parallel with
+implementation and practical ideas, and a visible saved theme switcher.
+
+Pre-extension M11 checkpoint verification: full CI passed in 139.6 seconds (40 Vitest, 203 WebKit,
+strict Rust checks, snapshots, schemas and bindings), with a subsequent strict
+Clippy pass for the scale benchmark. The private unsigned macOS app and verified
+DMG are built under target/release/bundle. Ubuntu 22.04 ARM64 workspace/package
+build and unprivileged native first-frame smoke passed; the resulting Debian
+package also rendered on Ubuntu 24.04. Older macOS versions, M1 performance,
+complete scale-memory/native IPC timing and notification interaction remain
+unverified. The reference study does not imply those acceptance items passed.
+
+The later theme/prose checkpoint passed full CI in 156.1 seconds: 42 Vitest,
+207 WebKit/performance checks, strict Rust, snapshots, schemas and bindings. The
+visible theme selector persists Dark/Light/High contrast/System on Welcome and
+project headers. Default document review includes prose; system-template
+expansion and its budget accounting are fixed and tested. Subsequent knowledge
+scanner/store/transcript work passed full CI in 196.4 seconds, including a fix
+for inherited-descriptor lock release in both source-store and project locks.
+The next checkpoint adds descriptor-relative Engine writes/viewer/prompt/approval
+reads, bounded artifact enumeration and execution input witnesses. Red-first
+regressions reproduced stale-plan reuse and linked-path acceptance. Twelve
+code-loop tests and two execution-policy tests pass, including edits during
+author/reviewer calls, approved test revisions and changed helper/lockfile inputs.
+The first full run found missing nested IPC type exports at TS typecheck; those
+exports were added. Command-runner output is now bounded before UI delivery and
+incomplete output cannot pass. Continuous-output timeout/cancel regressions pass.
+Full CI for this next checkpoint passed in 215.2 seconds:
+`/tmp/qboot-m11-guards-ci.log` (223 core unit tests, 12 code-loop and two execution
+integration checks, the remaining Rust suites, 42 Vitest and 207 browser/performance
+checks, strict lint, bindings, snapshots and schemas). Ubuntu 22.04 passed the
+14 execution/code-loop checks and 220 core tests before the runner delta; all nine
+updated runner checks then passed separately. Earlier native packages predate these
+guards. The `.app` rebuilt successfully in 1m54s (19.22 MiB) in
+`/tmp/qboot-m11-guards-native-build.log`.
+
+A subsequent red-first regression found that an outside source edit after plan
+acceptance could become a new task baseline. The follow-up now records exact
+plan/card outputs and replays an ordered accepted test/code write history from
+the original plan inputs. Missing predecessors and restored pre-task files block
+continuation; replays do not filter history by current task acceptance. Operational
+`planning.run_code_loop` changes are normalised, preserving other configuration.
+Thirteen code-loop/two execution checks pass, including disputes/counterexamples
+and history tampering, on Mac and Ubuntu 22.04 (`/tmp/qboot-m11-history-linux.log`).
+Full CI for this newest source passed in 217.0 seconds in
+`/tmp/qboot-m11-history-ci.log`, including all 42 Vitest and 207 browser/performance
+checks. Its current `.app` rebuilt in 1m54s (19.85 MiB) in
+`/tmp/qboot-m11-history-native-build.log`. Red-first, final CI and Linux logs plus
+exact source hashes are retained under `handover/research/execution-guards/`.
+Multi-file write-intent recovery and a reviewed replan operation remain
+unfinished; incomplete publication fails closed. See the execution plan and M11
+report for those limitations. Knowledge intake is not yet
+wired to Engine/UI or PDF/DOCX extraction; do not present it as completed.
+
+The isolated M11 pilot is /tmp/qboot-m11-pilot. STORY-003 closed through G3 with
+no override, has three accepted wireframes and 40 reviewed tests including both
+reset transitions. The user approved
+all three email choices: delete delivered queue records but retain operational
+logs; queue every failed send; defer on DB failure without advancing retry state.
+All six STORY-005 answers passed normal analysis. Its empty follow-up round closed
+normally through G3 and test-list generation/review completed successfully; see
+/tmp/qboot-m11-story005-tests.log. All backlog approval gates then passed (G8 has
+all transitions covered; G13 has 37 reviewed artefacts), and normal approval
+succeeded in /tmp/qboot-m11-backlog-approve.log. No bypass was used.
+The real Sprint 0 plan subsequently stopped after two task-carder attempts with
+the same invalid AC00 trace on the SMTP smoke test. No plan or code was accepted.
+The user explicitly chose to keep this pilot stopped until the smaller-task
+workflow is ready, then revisit it. Preserve pending run
+20261105161608-task_cards-5537; do not retry or edit that candidate meanwhile.
+The user also approved per-task verification: red-first for code/config/guards;
+applicable guards plus citation, prose and meaning reviews for docs/skills.
+M10 checkpoint archives remain unchanged.
+
+The following paragraphs describe the preserved historical M10 checkpoint.
+
+On 5 November 2026 the user explicitly chose option 1 for Q-STY-013: import and
+reuse the approved API types through pilot_app_core, signatures unchanged. This
+choice is recorded and passed normal answer analysis plus blind contradiction
+review on attempt 1 (run 20261105102810-answer_analysis-6225). Do not ask again.
+Both STORY-001 and STORY-002 are now Carded, interviews closed, no open questions:
+10 wireframes, 39 planned tests, five accepted task cards. Current cards remain
+TASK-001/002 and TASK-006/007/008; TASK-003/004/005 were replaced previously.
+
+Final gate proof passes G4/G5/G6/G7/G9/G10/G11/G13. G13 counts 28 reviewed
+artifacts, and G11 verifies three unchanged approved layers. G8 independently
+reports exactly four genuine later-story gaps: queued_to_retrying,
+retrying_to_failed_max, done_to_pending_reset and in_progress_to_pending_reset.
+Backlog remains Review and unapproved. Do not invent coverage or bypass G8.
+No Sprint 0, pilot implementation or performance-test execution has run.
+
+SetAnswer initially refused because the story interview was closed. The normal
+Refine/Interview command reopened it, then SetAnswer and IngestAnswers succeeded.
+The model recorded R-STY-016–018 from the user's choice without superseding or
+retiring upstream entries. The existing recorded G3-close authorization was used
+again because the analysis added three requirements; all categories were already
+confirmed and no open question remained. No M10 review override was used.
+
+A restored macOS archive exposed 872 AppleDouble metadata sidecars as project
+files, causing false unreviewed-file failures and upstream invalidation. Removed
+only magic-verified metadata. A typed, locked recovery helper restored the original
+upstream approval records only after every artifact list, per-file hash and full
+approval hash matched. Backlog and current review records were retained. Evidence,
+state backups and helper source are bundled; the native helper binary is excluded.
+The refreshed resume archive contains no AppleDouble files and was rechecked from
+a fresh extraction. Original progress and M9 archives remain checksum-verified.
+
+Final full source CI passed previously in 237.5 seconds: 206 core unit tests,
+12 planning integration tests, 40 Vitest, 194 Playwright, schemas and bindings.
+The 5 November source check additionally passed Rust workspace tests, Vitest,
+TypeScript, frontend lint and formatting; Playwright/full CI were not rerun.
+Completion changed pilot data, evidence and handover documentation only.
+M10 totals: 75 completed client logs / 81 HTTP attempts, approximately 9225.7
+seconds summed client time. Two completion calls used 57.539 seconds total.
+
+Working pilot: /tmp/qboot-m10-complete.zsj0w9op/pilot-m10. Portable recovery:
+handover/pilot-m10-resume.tar.gz and its SHA-256 file. Verify the checksum, extract
+into a fresh directory, then follow the report's read-only reproduction commands.
+Current proof is evidence/m10-completion-proof.json, STORY-001-completed.json,
+STORY-002-completed.json and backlog-gates-completed.log inside the archive.
+Earlier refused commands and checkpoints remain audited. Preserve the unchanged
+pilot-m10-progress baseline. No commit was requested or performed.
+
+The earlier STORY-001 acceptance-race recovery and frozen R-CON-011 scope recovery
+remain documented in the report and original evidence. Original accepted artifacts,
+model logs and proposals are preserved. Do not rerun or replace the accepted cards
+without new evidence. Model service configuration and unrelated projects were not
+changed. The M10 boundary was approved by the user; preserve its recovery archive.
+
+---
+
 # qboot M9 handover
+
+## Final continuation on 30 October 2026
+
+The remaining handover demo work is finished. Read
+[handover/M9-REPORT.md](handover/M9-REPORT.md) for the acceptance checklist, every
+human intervention, model limitations and known implementation gaps. **The user
+approved M9 on 30 October 2026**, with those deviations disclosed. M10 is next;
+no M10 implementation work has started.
+
+Contracts was approved at **2026-10-30 08:50:47 UTC**, after the user explicitly
+selected a recorded human override for run `20261029231406-spec_draft-8057`.
+This is a one-run exception to spec/15 section 3.4's restriction on overriding
+blocking model findings. It does not change the general policy. The ledger and
+state.toml retain `status = "overridden"` and the full reason. The model did not
+converge: attempt 6 still had 12 model-only blockers after all deterministic
+checks passed. Finding severities were retained; no deterministic failure or test was bypassed.
+
+Approval gates **G4/G5/G6/G7/G11/G13 passed**, and **D6 Contracts compile (warn-only)**
+actually compiled two Rust blocks against two stub types (DateTime and Utc), with
+no compiler problems or skip. A preserved portable scratch crate was separately
+checked with cargo. G5 counted 37 statements, G6 five documents, G13 nine reviewed
+artifacts. G7 has three list-rendering warnings. Approval froze 14 artifacts under:
+
+```text
+sha256:3960650d5823c4e43f19694804a02430566a03793a1348064547d9ac53dbc8bd
+```
+
+Approval report: `docs/reports/20261030-085047-approve-contracts.md` in the pilot.
+Vision and architecture hashes match the original handover below. Backlog is
+`not_started`; project.phase points to backlog only because it is the next layer.
+No M10 commands or implementation work were performed.
+
+The user selected Coordinator reset through POST /api/progress/{user_id}/reset,
+including completed steps; email sign-in links establishing the SameSite=Strict
+cookie with the existing 14-day AuthToken expiry; and public GET /health exposing
+only overall health, with details in logs. These were recorded through reviewed
+answer analysis. A follow-up direct category answer preserved the five original
+API endpoints alongside reset. The user then chose a hard capacity of **100 queued
+emails**, rejecting another enqueue with HTTP 503, separate from the health
+threshold above 20. The latter is recorded in the human-edited queue contract and
+decision evidence. No machine-owned store was edited by hand.
+
+The original draft run `20261027235126-spec_draft-90bf` was deliberately archived
+and discarded when it blocked analysis of the user's new answers. Do not resume
+that old run. The latest stored JSON, accepted Markdown, ledgers and all model
+request/output logs are in the newer archive. Human edits, pilot-only prompt and
+output-budget tuning, discarded/resumed runs and G3 close overrides are listed
+in the report. The seven regenerated diagrams are reviewed/accepted, with known
+clipped route labels and an omitted successful-email outcome disclosed.
+
+Full continuation CI passed in **465.1 seconds**, Rust 1.97.1, 40 Vitest tests and
+179 Playwright tests, with no screenshot baseline changes. No application source,
+specification, tests, bindings or shipped prompts changed in this continuation.
+Known gaps remain: D6 runs at approval rather than Verify; the engine enforces only
+an ER minimum rather than conditional state/sequence diagrams; manual-resume schema
+limits were not fully checked; and model evidence location does not prove logical
+validity. Linux packaging/visual baselines remain unverified.
+
+The destination's same-named Qwen uses llama.cpp instead of the source MLX runner.
+It served 262,144 tokens during calls, while qboot's configured context/budget
+remained 32,768. No Ollama service setting or model definition was changed.
+Continuation logs record 48 client calls / 49 HTTP attempts, with 3,695.4 seconds
+of client time. This was a substantially human-assisted demo, not unattended model
+success. No qboot demo/CI process was left running by this continuation; the model
+service and other projects' active Compose stacks were left alone.
+
+### Restore the approved pilot
+
+The original `handover/pilot-m9.tar.gz` is unchanged. To restore the latest approved
+state, use the newer archive in a fresh directory:
+
+```sh
+shasum -a 256 -c handover/pilot-m9-resume.sha256
+mkdir -p /tmp/qboot-m9-approved
+tar -xzf handover/pilot-m9-resume.tar.gz -C /tmp/qboot-m9-approved
+```
+
+This yields pilot-m9/ and evidence/. Scratch build outputs, locks and nested Git
+metadata are excluded. The D6 source is preserved separately under
+`evidence/d6-approved-scratch/`; helper source is under `evidence/helper/` (adjust
+its dependency paths for a different checkout before building).
+
+### Housekeeping preference and cleanup
+
+The user requested periodic removal of unused worktrees, Docker stacks/volumes and
+space reclamation. Check during long runs and at milestone boundaries; inspect
+before deleting and preserve active work and data. No recurring job was created.
+
+This repository had only the main worktree and no stale worktree metadata.
+Removed about 4 GB of incremental/temporary helper build cache while preserving
+working drivers and a helper binary at /tmp/qboot-m9-tools/bin/qboot-m9-helper.
+Docker's two active Compose projects, all named/nonempty volumes and images were
+preserved. An initial broad prune was rejected by automatic approval review; a
+read-only, network-disabled helper then verified all 79 selected old unattached
+anonymous volumes were empty. Their narrower non-force removal was approved and
+removed all 79. Pruning unused build cache older than seven days reclaimed 0 B.
+No Docker stack was stopped.
+
+## Original transfer handover
+
+Historical M9 material follows. Do not execute its resume instructions for the
+current stopped M11 pilot; follow `handover/CLAUDE-TRANSFER.md` instead.
 
 Saved on 29 October 2026 after the user asked to stop work, commit it, and continue on another machine. The source, specifications, generated bindings, tests, visual baselines, and portable pilot archive belong in the `tensorbee/qboot` repository. The repository is private.
 

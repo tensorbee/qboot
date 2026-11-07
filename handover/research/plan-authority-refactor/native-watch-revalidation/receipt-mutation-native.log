@@ -1,0 +1,21 @@
+
+running 1 test
+PROBE epoch "/private/var/folders/n9/76v1nks11xnf4m09p5hsnrsm0000gn/T/.tmp2xH8pA" caller=crates/qboot-core/src/engine/watch.rs:153:16 before=Ok(WatchStamp { session: "knowledge-watch-01M6S9N7SCC6PBDV7PA8D4ZMJ3", generation: 0 })
+PROBE epoch "/private/var/folders/n9/76v1nks11xnf4m09p5hsnrsm0000gn/T/.tmp2xH8pA" caller=crates/qboot-core/src/engine/watch.rs:327:24 before=Ok(WatchStamp { session: "knowledge-watch-01M6S9N7SCC6PBDV7PA8D4ZMJ3", generation: 1 })
+PROBE epoch "/private/var/folders/n9/76v1nks11xnf4m09p5hsnrsm0000gn/T/.tmp2xH8pA" caller=crates/qboot-core/src/engine/watch.rs:77:18 before=Ok(WatchStamp { session: "knowledge-watch-01M6S9N7SCC6PBDV7PA8D4ZMJ3", generation: 2 })
+PROBE epoch "/private/var/folders/n9/76v1nks11xnf4m09p5hsnrsm0000gn/T/.tmpVbwK6n" caller=crates/qboot-core/src/engine/watch.rs:153:16 before=Ok(WatchStamp { session: "knowledge-watch-01M6S9N88HJ7YGETR4RBFSHHMT", generation: 0 })
+PROBE epoch "/private/var/folders/n9/76v1nks11xnf4m09p5hsnrsm0000gn/T/.tmpVbwK6n" caller=crates/qboot-core/src/engine/watch.rs:327:24 before=Ok(WatchStamp { session: "knowledge-watch-01M6S9N88HJ7YGETR4RBFSHHMT", generation: 1 })
+PROBE epoch "/private/var/folders/n9/76v1nks11xnf4m09p5hsnrsm0000gn/T/.tmpVbwK6n" caller=crates/qboot-core/src/engine/watch.rs:77:18 before=Ok(WatchStamp { session: "knowledge-watch-01M6S9N88HJ7YGETR4RBFSHHMT", generation: 2 })
+
+thread 'stale_selected_receipt_or_inventory_head_refuses_before_the_worker_is_launched' (65442813) panicked at crates/qboot-extract-worker/tests/engine.rs:224:13:
+stale selection launched the child worker
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+test stale_selected_receipt_or_inventory_head_refuses_before_the_worker_is_launched ... FAILED
+
+failures:
+
+failures:
+    stale_selected_receipt_or_inventory_head_refuses_before_the_worker_is_launched
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 4 filtered out; finished in 3.97s
+

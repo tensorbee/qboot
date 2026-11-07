@@ -1,0 +1,23 @@
+   Compiling qboot-core v0.1.0 (/private/tmp/qboot-m11-feature-capability-work/crates/qboot-core)
+   Compiling qboot-testkit v0.1.0 (/private/tmp/qboot-m11-feature-capability-work/crates/qboot-testkit)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 7.52s
+     Running unittests src/lib.rs (target/debug/deps/qboot_core-42371714ff1a0ef5)
+
+running 1 test
+test review::question_assessment::tests::a_projection_cannot_rewrite_the_asked_question_as_a_broader_matter ... FAILED
+
+failures:
+
+---- review::question_assessment::tests::a_projection_cannot_rewrite_the_asked_question_as_a_broader_matter stdout ----
+
+thread 'review::question_assessment::tests::a_projection_cannot_rewrite_the_asked_question_as_a_broader_matter' (68089085) panicked at crates/qboot-core/src/review/question_assessment.rs:422:9:
+the assessment must be bound to the exact question, not a paraphrased broader decision
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    review::question_assessment::tests::a_projection_cannot_rewrite_the_asked_question_as_a_broader_matter
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 374 filtered out; finished in 0.03s
+
+error: test failed, to rerun pass `-p qboot-core --lib`

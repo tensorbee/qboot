@@ -1,0 +1,21 @@
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.48s
+     Running tests/decision_packets.rs (target/debug/deps/decision_packets-3473da5a14979056)
+
+running 1 test
+test packet_targets_use_the_existing_trimmed_case_insensitive_category_rule ... FAILED
+
+failures:
+
+---- packet_targets_use_the_existing_trimmed_case_insensitive_category_rule stdout ----
+
+thread 'packet_targets_use_the_existing_trimmed_case_insensitive_category_rule' (67733978) panicked at crates/qboot-core/tests/decision_packets.rs:567:5:
+Escalated { run_id: "20261107011945-question_batch-05c8", artifact: "docs/interview/vision/round-01.md" }
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    packet_targets_use_the_existing_trimmed_case_insensitive_category_rule
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 11 filtered out; finished in 4.45s
+
+error: test failed, to rerun pass `-p qboot-core --test decision_packets`

@@ -2,10 +2,12 @@ import { describe, expect, it } from "vitest";
 
 import {
   approvedBoot,
+  demoBoot,
   draftReviewBoot,
   interviewAnalysedBoot,
   interviewAnsweredBoot,
   playbackBoot,
+  sourcesBoot,
   staleBoot,
 } from "../src/ipc/fixtures.gen";
 import { COMMANDS, availableCommands, parseCommand } from "../src/lib/commands";
@@ -98,6 +100,7 @@ describe("commands", () => {
     const ids = () => availableCommands(true).map((c) => c.id);
     // No open file, no stale layer, no interview: those are hidden, everything else shows.
     const hidden = [
+      "sources",
       "open-in-editor",
       "recheck",
       "start-layer",
@@ -110,6 +113,10 @@ describe("commands", () => {
       "cancel-call",
     ];
     expect(ids()).toEqual(COMMANDS.map((c) => c.id).filter((id) => !hidden.includes(id)));
+    useUi.setState({ boot: sourcesBoot });
+    expect(ids()).toContain("sources");
+    useUi.setState({ boot: demoBoot });
+    expect(ids()).not.toContain("sources");
     // Interview commands follow the round: analyse when all answered, then next round.
     useUi.setState({ boot: interviewAnsweredBoot });
     expect(ids()).toContain("analyse-answers");

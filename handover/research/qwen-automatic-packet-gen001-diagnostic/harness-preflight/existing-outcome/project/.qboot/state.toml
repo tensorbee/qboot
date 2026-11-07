@@ -1,0 +1,17 @@
+schema_version = 1
+
+[project]
+knowledge_version = 1
+catalogue_version = 1
+phase = "vision"
+sprint0_ready = false
+
+[project.artifact_writes]
+"docs/interview/vision/coverage.md" = "d90c5a7362c3148958a07d619425062385996934677457c0d13fe422a96e317e"
+"docs/interview/vision/coverage.toml" = "5dda0ddcf5954103d1a61e262be4bd11a363e6d1d2e8da2329e0986f3078ef68"
+
+[layer.vision]
+state = "interviewing"
+rounds = 0
+review_attempts = 0
+open_questions = 0

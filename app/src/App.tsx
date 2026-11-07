@@ -2,17 +2,20 @@ import { useEffect } from "react";
 
 import { TooltipProvider } from "./components/Tooltip";
 import { Toasts } from "./components/Toasts";
+import { ThemeSwitcher } from "./components/ThemeSwitcher";
 import {
   inTauri,
   ipc,
   onAppError,
   onCopyText,
   onEngine,
+  onSourceServiceChanged,
   onInitStart,
   onModelStatus,
   onOffer,
   onSettingsChanged,
   onSnapshot,
+  onNotificationScreen,
 } from "./ipc/client";
 import type { Event as EngineEvent } from "./ipc/bindings.gen";
 import { LAYER_NAMES } from "./layout/project";
@@ -36,7 +39,9 @@ function WelcomeWindow() {
   const init = useUi((s) => s.init);
   return (
     <div className="welcome-window">
-      <div className={`welcome-drag${inset ? " header-inset" : ""}`} data-tauri-drag-region />
+      <div className={`welcome-drag${inset ? " header-inset" : ""}`} data-tauri-drag-region>
+        <ThemeSwitcher />
+      </div>
       {init ? (
         <main className="wiz-main-region" data-region="main" tabIndex={-1} aria-label="New project">
           <InitWizard key={init.path} start={init} />
@@ -55,7 +60,11 @@ function WelcomeWindow() {
 function onEngineEvent(e: EngineEvent) {
   const ui = useUi.getState();
   switch (e.type) {
+    case "documents_changed":
+      ui.bumpSources();
+      break;
     case "file_changed":
+      if (e.path.startsWith("docs/") || e.path === ".qboot/state.toml") ui.bumpSources();
       ui.bumpFile(e.path);
       // A file on screen changed outside qboot: it reloads (no local edits to keep).
       if (e.origin === "external" && ui.openFile?.path === e.path)
@@ -108,7 +117,14 @@ export function App() {
       onModelStatus(ui().setModel),
       onSettingsChanged(ui().setSettings),
       onSnapshot(ui().setProject),
+      onNotificationScreen((screen) => {
+        if (screen !== "init") {
+          ui().select(screen);
+          ui().setFocus("main");
+        }
+      }),
       onEngine(onEngineEvent),
+      onSourceServiceChanged(() => useUi.getState().bumpSources()),
       onCopyText((text) => {
         navigator.clipboard
           .writeText(text)

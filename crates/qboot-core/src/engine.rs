@@ -4,18 +4,20 @@
 use std::collections::{BTreeMap, BTreeSet};
 use std::path::{Path, PathBuf};
 use std::sync::atomic::{AtomicU64, Ordering};
-use std::sync::mpsc;
-use std::sync::{Arc, Mutex, RwLock, Weak};
-use std::time::{Duration, Instant};
+use std::sync::{Arc, Mutex, RwLock};
+use std::time::Duration;
 
-use notify::{RecommendedWatcher, RecursiveMode, Watcher};
+mod documents;
+pub mod source_views;
+mod watch;
 use serde::{Deserialize, Serialize};
 use tokio::sync::broadcast;
+use watch::Watchers;
 
 use crate::error::CoreError;
-use crate::fsio::{ProjectLock, WriteTags, write_atomic};
+use crate::fsio::{ProjectLock, WriteTags};
 use crate::gates::{self, GateReport};
-use crate::project::{ARTIFACT_DIRS, FileView, IGNORED_DIRS, Project, REPORTS, STATE};
+use crate::project::{FileView, IGNORED_DIRS, Project, REPORTS, STATE};
 use crate::runner::process::Stream;
 use crate::snapshot::{ActivityEntry, ActivityKind, Layer, LayerState, ProjectSnapshot};
 use crate::workflow::{Guards, Trigger, transition};
@@ -50,6 +52,8 @@ pub enum NoticeLevel {
 #[serde(tag = "type", rename_all = "snake_case")]
 #[cfg_attr(feature = "ts", derive(ts_rs::TS))]
 pub enum Event {
+    /// Document reconciliation/extraction completed; refetch guarded source views.
+    DocumentsChanged,
     /// A line of output from a check command (G12), as it arrives.
     CommandOutput {
         stream: Stream,
@@ -118,6 +122,29 @@ pub enum Command {
         layer: Layer,
         reason: Option<String>,
     },
+    Split,
+    Refine {
+        story: String,
+        step: crate::planning::RefineStep,
+    },
+    CloseStoryInterview {
+        story: String,
+        reason: Option<String>,
+    },
+    ReviewBacklog,
+    PlanSprint0,
+    ProposeSprint0,
+    ApproveSprint0 {
+        run_id: String,
+        hash: String,
+    },
+    RunCodeTask {
+        task_id: String,
+    },
+    ReorderStory {
+        story: String,
+        before: Option<String>,
+    },
     AnswerCategory {
         scope: String,
         category: String,
@@ -167,6 +194,8 @@ pub enum Command {
         layer: Layer,
         finding: u32,
         artifact: Option<String>,
+        expected_run_id: String,
+        expected_finding: Box<crate::review::FindingRecord>,
     },
     /// Run the approval gates without approving (the approval dialog).
     ApprovalGates {
@@ -190,6 +219,10 @@ pub enum Command {
 )]
 #[cfg_attr(feature = "ts", derive(ts_rs::TS))]
 pub enum Outcome {
+    PlanProposed {
+        run_id: String,
+        hash: String,
+    },
     Checked {
         reports: Vec<GateReport>,
         /// The report file, relative to the project.
@@ -237,14 +270,27 @@ pub enum Outcome {
     Done,
 }
 
-struct Watchers {
-    _native: RecommendedWatcher,
-    poll: notify::PollWatcher,
-    polled: BTreeSet<PathBuf>,
-}
-
-/// How often the artifact files are polled (the 1 s budget of spec/12 M3).
+/// Interval between fallback metadata observations; a census may itself overrun.
 pub const POLL_INTERVAL: Duration = Duration::from_millis(250);
+
+pub(crate) struct PendingFix {
+    pub(crate) handle: Option<tokio::runtime::Handle>,
+    pub(crate) hash: String,
+    pub(crate) registration: String,
+    pub(crate) checking: bool,
+    pub(crate) dirty: bool,
+}
+impl PendingFix {
+    pub(crate) fn new(handle: Option<tokio::runtime::Handle>, hash: String) -> Self {
+        Self {
+            handle,
+            hash,
+            registration: qboot_model::CallId::new().0,
+            checking: false,
+            dirty: false,
+        }
+    }
+}
 
 pub(crate) struct Inner {
     root: PathBuf,
@@ -253,16 +299,24 @@ pub(crate) struct Inner {
     pub(crate) project: RwLock<Project>,
     version: AtomicU64,
     events: broadcast::Sender<Event>,
-    tags: WriteTags,
+    pub(crate) tags: WriteTags,
     session: Mutex<Vec<ActivityEntry>>,
     watcher: Mutex<Option<Watchers>>,
+    pub(crate) knowledge_epoch: Arc<crate::knowledge::store::WatchEpoch>,
+    documents: Mutex<Option<documents::Observation>>,
+    document_job: tokio::sync::Semaphore,
+    pub(crate) watch_health: Arc<Mutex<watch::Health>>,
     /// The last snapshot and the version it was built for.
     cache: Mutex<Option<ProjectSnapshot>>,
     pub(crate) model: RwLock<Option<Arc<qboot_model::Client>>>,
     /// The running model task, for `Cancel`.
     pub(crate) task: Mutex<Option<tokio_util::sync::CancellationToken>>,
     /// Escalations the user is fixing by hand, and where to resume them.
-    pub(crate) fixing: Mutex<BTreeMap<String, Option<tokio::runtime::Handle>>>,
+    pub(crate) fixing: Mutex<BTreeMap<String, PendingFix>>,
+    pub(crate) publication: Mutex<()>,
+    commands: tokio::sync::Mutex<()>,
+    #[cfg(test)]
+    pub(crate) publication_fault: Mutex<Option<(String, usize)>>,
 }
 
 #[derive(Clone)]
@@ -319,13 +373,23 @@ impl Engine {
                 tags: WriteTags::default(),
                 session: Mutex::new(Vec::new()),
                 watcher: Mutex::new(None),
+                knowledge_epoch: Arc::new(crate::knowledge::store::WatchEpoch::default()),
+                documents: Mutex::new(None),
+                document_job: tokio::sync::Semaphore::new(1),
+                watch_health: Arc::default(),
                 cache: Mutex::new(None),
                 model: RwLock::new(None),
                 task: Mutex::new(None),
                 fixing: Mutex::new(BTreeMap::new()),
+                publication: Mutex::new(()),
+                commands: tokio::sync::Mutex::new(()),
+                #[cfg(test)]
+                publication_fault: Mutex::new(None),
             }),
         };
         // G11 runs on start (spec/06).
+        #[cfg(unix)]
+        engine.recover_publication()?;
         engine.apply_g11();
         Ok(engine)
     }
@@ -385,13 +449,58 @@ impl Engine {
         if self.inner.read_only {
             return Err(CoreError::ReadOnly);
         }
-        write_atomic(&self.inner.root.join(rel), bytes, Some(&self.inner.tags))?;
+        let tracked =
+            rel.starts_with("docs/") || rel.starts_with("backlog/") || rel.starts_with("sprints/");
+        let current = self.project().clone();
+        let modern = current.catalogue.is_some();
+        let known = current.registered_artifact(rel);
+        if modern
+            && tracked
+            && !current.state.project.artifact_writes.contains_key(rel)
+            && current.state.project.artifact_writes.len() >= 8192
+        {
+            return Err(CoreError::Refused(
+                "framework write registry exceeds its budget".into(),
+            ));
+        }
+        #[cfg(unix)]
+        if modern && tracked && !known {
+            if crate::fsio::confined::ordinary_exists(&self.inner.root, rel)? {
+                return Err(CoreError::Refused(format!(
+                    "{rel} is an unregistered source. Adopt it explicitly before changing it."
+                )));
+            }
+            self.inner.tags.record(&self.inner.root.join(rel), bytes);
+            crate::fsio::confined::write_new(&self.inner.root, rel, bytes, 0o666, None)?;
+        } else {
+            crate::fsio::confined::write(&self.inner.root, rel, bytes, Some(&self.inner.tags))?;
+        }
+        #[cfg(not(unix))]
+        crate::fsio::write_atomic(
+            &crate::project::safe_join(&self.inner.root, rel)?,
+            bytes,
+            Some(&self.inner.tags),
+        )?;
         self.inner
             .project
             .write()
             .unwrap_or_else(|e| e.into_inner())
             .hashes
             .insert(rel.to_string(), crate::hash::sha256_hex(bytes));
+        if modern && tracked {
+            let mut state = self.project().state.clone();
+            state.project.artifact_removals.remove(rel);
+            state
+                .project
+                .artifact_writes
+                .insert(rel.into(), crate::hash::sha256_hex(bytes));
+            self.write(STATE, state.write().as_bytes())?;
+            self.inner
+                .project
+                .write()
+                .unwrap_or_else(|e| e.into_inner())
+                .state = state;
+        }
         // Reported now; the watcher then sees unchanged content and skips it.
         self.emit(Event::FileChanged {
             path: rel.to_string(),
@@ -401,22 +510,33 @@ impl Engine {
     }
 
     pub(crate) fn reload(&self) {
-        match Project::load(&self.inner.root) {
-            Ok(p) => {
-                *self
-                    .inner
-                    .project
-                    .write()
-                    .unwrap_or_else(|e| e.into_inner()) = p
-            }
-            Err(e) => self.emit(Event::Notice {
+        if let Err(error) = self.reload_checked() {
+            self.emit(Event::Notice {
                 level: NoticeLevel::Critical,
-                text: e.to_string(),
-            }),
+                text: error.to_string(),
+            });
         }
+    }
+    fn reload_checked(&self) -> Result<(), CoreError> {
+        let _publication = self
+            .inner
+            .publication
+            .lock()
+            .unwrap_or_else(|e| e.into_inner());
+        let project = Project::load(&self.inner.root)?;
+        if self.project().catalogue.is_some() && project.catalogue.is_none() {
+            return Err(CoreError::Refused(
+                "active artefact catalogue authority disappeared".into(),
+            ));
+        }
+        *self
+            .inner
+            .project
+            .write()
+            .unwrap_or_else(|e| e.into_inner()) = project;
         self.apply_g11();
         self.bump();
-        self.ensure_polled();
+        Ok(())
     }
 
     /// Run G11 and apply its moves: written to `state.toml` when writable,
@@ -456,6 +576,20 @@ impl Engine {
     }
 
     pub async fn run(&self, cmd: Command) -> Result<Outcome, CoreError> {
+        // Cancel must stay available while a serialized command awaits a model.
+        let _command = if matches!(&cmd, Command::Cancel) {
+            None
+        } else {
+            Some(self.inner.commands.lock().await)
+        };
+        #[cfg(unix)]
+        if !matches!(&cmd, Command::Cancel) {
+            self.recover_publication()?;
+        }
+        if !matches!(&cmd, Command::Cancel | Command::Reload) && self.project().catalogue.is_some()
+        {
+            self.reload_checked()?;
+        }
         match cmd {
             Command::Reload => {
                 self.reload();
@@ -511,7 +645,20 @@ impl Engine {
             Command::RunRound { scope } => self.run_round(&scope).await,
             Command::SetAnswer { scope, qid, answer } => self.set_answer(&scope, &qid, &answer),
             Command::IngestAnswers { scope } => self.ingest(&scope).await,
-            Command::CloseInterview { layer, reason } => self.close_interview(layer, reason),
+            Command::CloseInterview { layer, reason } => self.close_interview(layer, reason).await,
+            Command::Split => self.split_backlog().await,
+            Command::Refine { story, step } => self.refine_story(&story, step).await,
+            Command::CloseStoryInterview { story, reason } => {
+                self.close_story_interview(&story, reason)
+            }
+            Command::ReviewBacklog => self.review_backlog(),
+            Command::PlanSprint0 => self.plan_sprint0().await,
+            Command::ProposeSprint0 => self.propose_sprint0().await,
+            Command::ApproveSprint0 { run_id, hash } => self.approve_sprint0(&run_id, &hash),
+            Command::RunCodeTask { task_id } => self.run_code_task(&task_id).await,
+            Command::ReorderStory { story, before } => {
+                self.reorder_story(&story, before.as_deref())
+            }
             Command::AnswerCategory {
                 scope,
                 category,
@@ -541,7 +688,18 @@ impl Engine {
                 layer,
                 finding,
                 artifact,
-            } => self.ask_finding(layer, finding, artifact),
+                expected_run_id,
+                expected_finding,
+            } => {
+                self.ask_finding(
+                    layer,
+                    finding,
+                    artifact,
+                    &expected_run_id,
+                    &expected_finding,
+                )
+                .await
+            }
             Command::ApprovalGates { layer } => self.approval(layer, false),
             Command::Approve { layer } => self.approval(layer, true),
             Command::ResetPrompts { role } => {
@@ -580,6 +738,54 @@ impl Engine {
         }
     }
 
+    /// The editor watcher is another command entry point. Recheck after waiting:
+    /// a queued change must not restart a review already completed by recovery.
+    pub(crate) async fn resume_edited_artifact(
+        &self,
+        run_id: &str,
+        registration: &str,
+    ) -> Result<Outcome, CoreError> {
+        let _command = self.inner.commands.lock().await;
+        #[cfg(unix)]
+        self.recover_publication()?;
+        if !self
+            .inner
+            .fixing
+            .lock()
+            .unwrap_or_else(|e| e.into_inner())
+            .get(run_id)
+            .is_some_and(|fix| fix.registration == registration)
+        {
+            return Ok(Outcome::Done);
+        }
+        let ledger = crate::review::load_ledger(self.root(), run_id)?;
+        if ledger.status != crate::review::ReviewStatus::NeedsHuman {
+            self.inner
+                .fixing
+                .lock()
+                .unwrap_or_else(|e| e.into_inner())
+                .remove(run_id);
+            return Ok(Outcome::Done);
+        }
+        let bytes = crate::fsio::require_project(
+            self.root(),
+            &crate::review::pending_path(run_id),
+            32 * 1024 * 1024,
+        )?;
+        let hash = crate::hash::sha256_hex(&bytes);
+        if self
+            .inner
+            .fixing
+            .lock()
+            .unwrap_or_else(|e| e.into_inner())
+            .get(run_id)
+            .is_some_and(|fix| fix.hash == hash)
+        {
+            return Ok(Outcome::Done);
+        }
+        self.resume(ledger, None, Some(bytes)).await
+    }
+
     pub(crate) fn push_activity(&self, text: String) {
         let mut s = self.inner.session.lock().unwrap_or_else(|e| e.into_inner());
         s.insert(
@@ -592,186 +798,99 @@ impl Engine {
         );
         s.truncate(SESSION_ACTIVITY);
     }
-
-    /// Start watching the project's files. Changes are debounced, tagged as
-    /// external or qboot's own, reloaded and checked by G11.
-    pub fn watch(&self) -> Result<(), CoreError> {
-        let io = |e: notify::Error| CoreError::Io {
-            path: self.inner.root.display().to_string(),
-            message: e.to_string(),
-        };
-        let (tx, rx) = mpsc::channel::<PathBuf>();
-        let handler = |tx: mpsc::Sender<PathBuf>| {
-            move |res: notify::Result<notify::Event>| {
-                if let Ok(event) = res
-                    && !matches!(event.kind, notify::EventKind::Access(_))
-                {
-                    for p in event.paths {
-                        let _ = tx.send(p);
-                    }
-                }
-            }
-        };
-        // The OS watcher is the fast path, but its latency is not bounded
-        // (FSEvents was measured at 30 ms–5 s under load). Polling the
-        // artifact files every 250 ms bounds it; duplicates are dropped by
-        // content hash in `on_changes`.
-        let mut native = notify::recommended_watcher(handler(tx.clone())).map_err(io)?;
-        native
-            .watch(&self.inner.root, RecursiveMode::Recursive)
-            .map_err(io)?;
-        let poll = notify::PollWatcher::new(
-            handler(tx),
-            // Compare contents: the poller's mtimes have one-second resolution,
-            // so two edits within a second would otherwise look like one.
-            notify::Config::default()
-                .with_poll_interval(POLL_INTERVAL)
-                .with_compare_contents(true),
-        )
-        .map_err(io)?;
-        *self.inner.watcher.lock().unwrap_or_else(|e| e.into_inner()) = Some(Watchers {
-            _native: native,
-            poll,
-            polled: BTreeSet::new(),
-        });
-        self.ensure_polled();
-        let weak: Weak<Inner> = Arc::downgrade(&self.inner);
-        std::thread::Builder::new()
-            .name("qboot-watch".into())
-            .spawn(move || watch_loop(&rx, &weak))
-            .map_err(|e| CoreError::Io {
-                path: "watcher thread".into(),
-                message: e.to_string(),
-            })?;
-        Ok(())
-    }
-
-    /// Poll the project root (new folders), each artifact folder that exists
-    /// and `state.toml`. Called again after reloads to pick up new folders.
-    fn ensure_polled(&self) {
-        let root = &self.inner.root;
-        let mut guard = self.inner.watcher.lock().unwrap_or_else(|e| e.into_inner());
-        let Some(w) = guard.as_mut() else { return };
-        let mut targets = vec![
-            (root.clone(), RecursiveMode::NonRecursive),
-            (root.join(STATE), RecursiveMode::NonRecursive),
-        ];
-        for dir in ARTIFACT_DIRS {
-            targets.push((root.join(dir), RecursiveMode::Recursive));
-        }
-        for (path, mode) in targets {
-            if path.exists() && !w.polled.contains(&path) {
-                match w.poll.watch(&path, mode) {
-                    Ok(()) => {
-                        w.polled.insert(path);
-                    }
-                    Err(e) => tracing::warn!("polling {}: {e}", path.display()),
-                }
-            }
-        }
-    }
-
-    /// Process changed absolute paths (the watcher calls this; tests may too).
-    pub fn on_changes(&self, paths: &BTreeSet<PathBuf>) {
-        let root = &self.inner.root;
-        tracing::debug!(?paths, root = %root.display(), "watcher batch");
-        let mut changed = Vec::new();
-        for abs in paths {
-            let Ok(rel) = abs.strip_prefix(root) else {
-                continue;
-            };
-            let rel_s = rel.to_string_lossy().replace('\\', "/");
-            if rel_s.starts_with(crate::review::REVIEW_DIR) && rel_s.ends_with(".artifact.json") {
-                // "Fix it myself": the user saved the escalated artifact.
-                let current = std::fs::read(abs).ok().map(|b| crate::hash::sha256_hex(&b));
-                if current.is_some() && self.project().hashes.get(&rel_s) != current.as_ref() {
-                    if let Some(h) = current {
-                        self.inner
-                            .project
-                            .write()
-                            .unwrap_or_else(|e| e.into_inner())
-                            .hashes
-                            .insert(rel_s.clone(), h);
-                    }
-                    self.on_pending_changed(&rel_s);
-                }
-                continue;
-            }
-            if ignored(&rel_s) || abs.is_dir() {
-                continue;
-            }
-            // Unchanged content (metadata events, replays of old events).
-            let current = std::fs::read(abs).ok().map(|b| crate::hash::sha256_hex(&b));
-            if self.project().hashes.get(&rel_s) == current.as_ref() {
-                continue;
-            }
-            let origin = if self.inner.tags.is_ours(abs) {
-                ChangeOrigin::Qboot
-            } else {
-                ChangeOrigin::External
-            };
-            changed.push((rel_s, origin));
-        }
-        if changed.is_empty() {
-            return;
-        }
-        let at = now_rfc3339();
-        for (path, origin) in &changed {
-            if *origin == ChangeOrigin::External && path != STATE {
-                let mut s = self.inner.session.lock().unwrap_or_else(|e| e.into_inner());
-                s.insert(
-                    0,
-                    ActivityEntry {
-                        at: at.clone(),
-                        kind: ActivityKind::ExternalEdit,
-                        text: format!("{path} edited outside qboot"),
-                    },
-                );
-                s.truncate(SESSION_ACTIVITY);
-            }
-            self.emit(Event::FileChanged {
-                path: path.clone(),
-                origin: *origin,
-            });
-        }
-        // Our own writes already updated memory; reload only for outside edits.
-        if changed.iter().any(|(_, o)| *o == ChangeOrigin::External) {
-            self.reload();
-        }
-    }
 }
 
 /// Paths the watcher ignores: hidden scratch, logs, temp files.
 fn ignored(rel: &str) -> bool {
     let first = rel.split('/').next().unwrap_or("");
     let name = rel.rsplit('/').next().unwrap_or("");
-    (IGNORED_DIRS.contains(&first) && !rel.starts_with(".qboot/state.toml"))
+    (IGNORED_DIRS.contains(&first)
+        && !rel.starts_with(".qboot/state.toml")
+        && !(rel.starts_with(".qboot/code/") && rel.ends_with(".toml")))
         || name.starts_with('.') && name.ends_with(".tmp")
         || rel.starts_with(".qboot/log")
         || rel.is_empty()
 }
 
-fn watch_loop(rx: &mpsc::Receiver<PathBuf>, inner: &Weak<Inner>) {
-    while let Ok(first) = rx.recv() {
-        let mut batch = BTreeSet::from([first]);
-        let deadline = Instant::now() + DEBOUNCE;
-        while let Some(left) = deadline.checked_duration_since(Instant::now()) {
-            match rx.recv_timeout(left) {
-                Ok(p) => {
-                    batch.insert(p);
-                }
-                Err(mpsc::RecvTimeoutError::Timeout) => break,
-                Err(mpsc::RecvTimeoutError::Disconnected) => return,
-            }
-        }
-        let Some(inner) = inner.upgrade() else { return };
-        Engine { inner }.on_changes(&batch);
-    }
-}
-
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[cfg(unix)]
+    #[test]
+    fn project_writes_and_views_refuse_outside_links() {
+        use std::os::unix::fs::symlink;
+        let dir = tempfile::tempdir().expect("project");
+        let outside = tempfile::tempdir().expect("outside");
+        std::fs::write(dir.path().join("qboot.toml"), "[intake]\nname = 'links'\n")
+            .expect("config");
+        std::fs::create_dir(dir.path().join("docs")).expect("docs");
+        let target = outside.path().join("secret.md");
+        std::fs::write(&target, "outside sentinel").expect("sentinel");
+        let engine = Engine::open(dir.path(), false).expect("open");
+        symlink(&target, dir.path().join("docs/linked.md")).expect("link");
+        assert!(engine.write("docs/linked.md", b"overwrite").is_err());
+        assert!(engine.project().view("docs/linked.md").is_err());
+        symlink(outside.path(), dir.path().join("redirect")).expect("directory link");
+        assert!(engine.write("redirect/new.md", b"escape").is_err());
+        assert!(!outside.path().join("new.md").exists());
+        assert!(engine.write("../escape.md", b"escape").is_err());
+        assert_eq!(
+            std::fs::read_to_string(&target).expect("sentinel"),
+            "outside sentinel"
+        );
+        engine
+            .write("docs/ordinary.md", b"safe")
+            .expect("ordinary write");
+        assert_eq!(
+            engine
+                .project()
+                .view("docs/ordinary.md")
+                .expect("view")
+                .text,
+            "safe"
+        );
+    }
+
+    #[cfg(unix)]
+    #[test]
+    fn pending_notifications_reject_links_and_oversized_files_before_hashing() {
+        use std::os::unix::fs::symlink;
+        let root = tempfile::tempdir().expect("project");
+        let outside = tempfile::tempdir().expect("outside");
+        std::fs::write(root.path().join("qboot.toml"), "[intake]\nname='watch'\n").expect("config");
+        let engine = Engine::open(root.path(), false).expect("open");
+        let rel = ".qboot/review/watched.artifact.json";
+        let path = engine.root().join(rel);
+        std::fs::create_dir_all(path.parent().expect("parent")).expect("review dir");
+        std::fs::write(&path, b"{\"inside\":true}").expect("inside");
+        engine.on_changes(&BTreeSet::from([path.clone()]));
+        assert_eq!(
+            engine.project().hashes.get(rel),
+            Some(&crate::hash::sha256_hex(b"{\"inside\":true}")),
+            "positive control observes the ordinary file"
+        );
+        std::fs::remove_file(&path).expect("remove");
+        let target = outside.path().join("secret.json");
+        std::fs::write(&target, b"{\"outside\":true}").expect("secret");
+        symlink(&target, &path).expect("link");
+        engine.on_changes(&BTreeSet::from([path.clone()]));
+        assert_ne!(
+            engine.project().hashes.get(rel),
+            Some(&crate::hash::sha256_hex(b"{\"outside\":true}")),
+            "watching cannot import a hash from outside the project"
+        );
+        std::fs::remove_file(&path).expect("remove link");
+        let file = std::fs::File::create(&path).expect("create");
+        file.set_len(32 * 1024 * 1024 + 1).expect("sparse file");
+        let before = engine.project().hashes.get(rel).cloned();
+        engine.on_changes(&BTreeSet::from([path]));
+        assert_eq!(
+            engine.project().hashes.get(rel),
+            before.as_ref(),
+            "an over-budget pending artifact cannot enter the hash cache"
+        );
+    }
 
     #[test]
     fn ignores_scratch_and_logs() {

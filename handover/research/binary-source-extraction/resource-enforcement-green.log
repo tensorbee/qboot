@@ -1,0 +1,12 @@
+    Blocking waiting for file lock on build directory
+   Compiling qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+   Compiling qboot-extract-worker v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-extract-worker)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 12.89s
+     Running tests/limits.rs (target/debug/deps/limits-4ff89da9b35142a1)
+
+running 2 tests
+test resource_probe_child ... ok
+test installed_limits_really_refuse_allocation_and_terminate_cpu_work ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.01s
+

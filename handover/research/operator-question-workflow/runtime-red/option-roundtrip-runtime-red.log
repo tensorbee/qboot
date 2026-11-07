@@ -1,0 +1,22 @@
+   Compiling qboot-core v0.1.0 (/private/tmp/qboot-m11-feature-capability-work/crates/qboot-core)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1.71s
+     Running tests/operator_questions.rs (target/debug/deps/operator_questions-6fd70388f2d64195)
+
+running 1 test
+test generated_choices_match_the_answer_parsers_unambiguous_labels ... FAILED
+
+failures:
+
+---- generated_choices_match_the_answer_parsers_unambiguous_labels stdout ----
+
+thread 'generated_choices_match_the_answer_parsers_unambiguous_labels' (66105702) panicked at crates/qboot-core/tests/operator_questions.rs:320:9:
+accepted choices that cannot round-trip through Answer::parse: {"category":"actors","key":"tmp:1","options":[" Wait ","Refuse"],"proposed_default":" Wait ","question":"Who should receive the progress reminder?","recommendation_reason":"I recommend the assigned user because they can complete the pending steps.","why":"This decides who receives email. I recommend the assigned user because they can complete the pending steps."}
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    generated_choices_match_the_answer_parsers_unambiguous_labels
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 8 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `-p qboot-core --test operator_questions`

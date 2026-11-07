@@ -1,0 +1,24 @@
+   Compiling qboot-core v0.1.0 (/private/tmp/qboot-m11-feature-capability-work/crates/qboot-core)
+   Compiling qboot-testkit v0.1.0 (/private/tmp/qboot-m11-feature-capability-work/crates/qboot-testkit)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 4.75s
+     Running tests/decision_packets.rs (target/debug/deps/decision_packets-3473da5a14979056)
+
+running 15 tests
+test freshness_escalation_preserves_completed_question_assessment ... ok
+test packet_limits_match_effective_engine_limits ... ok
+test legacy_rounds_keep_their_existing_batch_behavior ... ok
+test packet_targets_use_the_existing_trimmed_case_insensitive_category_rule ... ok
+test an_opted_in_round_receives_a_frozen_automatically_selected_decision ... ok
+test packet_intake_uses_current_configured_facts_and_labels_the_initial_view ... ok
+test custom_repair_and_review_prompts_cannot_omit_the_bound_packet ... ok
+test an_empty_packet_result_does_not_confirm_unknown_coverage ... ok
+test packet_mode_keeps_the_existing_round_cap_and_stops_before_another_call ... ok
+test later_packets_retain_the_saved_owner_answer_for_author_repair_and_both_reviews ... ok
+test a_well_formed_negative_projection_blocks_once_and_retains_its_witness ... ok
+test a_resumed_packet_reuses_the_original_target_and_refuses_changed_sources ... ok
+test targeted_rounds_repair_multiple_decisions_and_wrong_categories ... ok
+test blocked_categories_must_name_real_scopes_and_categories ... ok
+test packet_prose_review_cannot_accept_without_option_assessment ... ok
+
+test result: ok. 15 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 6.60s
+

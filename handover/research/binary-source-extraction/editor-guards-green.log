@@ -1,0 +1,10 @@
+   Compiling qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.81s
+     Running tests/interview.rs (target/debug/deps/interview-4bd63056bece5642)
+
+running 2 tests
+test editor_catch_up_can_accept_an_edit_before_its_notification_updates_the_hash_cache ... ok
+test editor_repair_stays_registered_when_a_real_prompt_input_changes_during_setup ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 36 filtered out; finished in 0.74s
+

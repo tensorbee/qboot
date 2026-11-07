@@ -1,0 +1,52 @@
+layer = "vision"
+round = 1
+stop_rule_met = false
+
+[[category]]
+name = "actors"
+status = "unknown"
+evidence = []
+asked = ["Q-VIS-001"]
+open_questions = ["Q-VIS-001"]
+
+[[category]]
+name = "goals"
+status = "unknown"
+evidence = []
+asked = []
+open_questions = []
+
+[[category]]
+name = "non-goals"
+status = "unknown"
+evidence = []
+asked = []
+open_questions = []
+
+[[category]]
+name = "success measures"
+status = "unknown"
+evidence = []
+asked = []
+open_questions = []
+
+[[category]]
+name = "external systems"
+status = "unknown"
+evidence = []
+asked = []
+open_questions = []
+
+[[category]]
+name = "constraints"
+status = "unknown"
+evidence = []
+asked = []
+open_questions = []
+
+[[category]]
+name = "top risks"
+status = "unknown"
+evidence = []
+asked = []
+open_questions = []

@@ -66,6 +66,7 @@ const STEPS: &[Step] = &[
 
 pub fn run(root: &Path) -> Result<()> {
     let started = Instant::now();
+    super::extractor::prepare(root, false, None)?;
     for step in STEPS {
         eprintln!("== {} ==", step.name);
         let program = if step.program == "cargo" {
@@ -90,6 +91,7 @@ pub fn run(root: &Path) -> Result<()> {
 
 /// Write (or with `check`, verify) `app/src/ipc/{bindings,fixtures}.gen.ts`.
 pub fn bindings(root: &Path, check: bool) -> Result<()> {
+    super::extractor::prepare(root, false, None)?;
     let mut cmd = Command::new(env!("CARGO"));
     cmd.args(["test", "-q", "-p", "qboot-app", "--test", "bindings"])
         .current_dir(root);

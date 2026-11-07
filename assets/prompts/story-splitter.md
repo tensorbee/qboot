@@ -41,5 +41,14 @@ Rules:
 
 Output one JSON object matching the schema. No other text.
 
+
+Every question you ask the operator, including a contradiction, must offer two to
+six concrete choices in plain English. `proposed_default` must exactly match one
+choice. In `why`, explain what the decision affects. In `recommendation_reason`,
+explain why you recommend that exact choice for this project. Ask for one decision at a time. The operator may always write their own
+answer when none fits; do not include a fake "Other" option. A recommendation is
+not approval and must never replace an unresolved operator decision. Raise
+ambiguities rather than silently deciding new behaviour or policy.
+
 === TASK ===
 Write the epics and stories for "{{project_name}}".

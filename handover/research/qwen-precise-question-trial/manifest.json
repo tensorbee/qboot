@@ -1,0 +1,32 @@
+{
+  "captured_at": "2026-11-06T22:25:03.733515+00:00",
+  "qualified": false,
+  "accepted_helpers": 6,
+  "evidence": [
+    {
+      "path": "README.md",
+      "bytes": 1445,
+      "sha256": "fe48b97ec78a90dd8575ba2dc576a4d8e484eb30fb8d16bdac1e5099f00e1fcb"
+    },
+    {
+      "path": "init.log",
+      "bytes": 296,
+      "sha256": "06acf5f1140efe7afd6dc2bd5e47f985daab57b4b1c7500e31fc8402d3e22356"
+    },
+    {
+      "path": "planning_try.bin",
+      "bytes": 72331952,
+      "sha256": "550beac8b4ec7e25418f74f99e9694ac754883f07f0251080cd0945bd4886b56"
+    },
+    {
+      "path": "project.tar.gz",
+      "bytes": 40431,
+      "sha256": "e0491af4bfbb5a3e8b8e44f3fb36eaac1988031e53e15cbbdb615b9a067065e4"
+    },
+    {
+      "path": "run.log",
+      "bytes": 14071,
+      "sha256": "106d19a8cc37aa4f2fcfadddc0706c25af33bc62b7f030663b0272a2f490b9d6"
+    }
+  ]
+}

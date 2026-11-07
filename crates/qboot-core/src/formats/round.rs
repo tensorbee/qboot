@@ -166,6 +166,24 @@ impl RoundFile {
     /// the question if it is missing. Everything else stays byte-identical.
     pub fn set_answer(&mut self, id: &str, answer: &Answer) -> Result<(), String> {
         let content = answer.to_content();
+        // Validate structure before touching either parsed fields or raw bytes.
+        // A close/question/open sequence can otherwise manufacture a second
+        // valid question when the entire round is reparsed later.
+        let wrapper = format!(
+            "{}\n{content}\n{}\n",
+            open_marker("answer", &[("id", id)]),
+            close_marker("answer")
+        );
+        let marked = Marked::parse("answer", &wrapper)
+            .map_err(|_| "Answer contains reserved qboot marker syntax; escape that text before submitting it.".to_string())?;
+        if marked.segments.len() != 1
+            || !marked
+                .blocks()
+                .next()
+                .is_some_and(|b| b.kind == "answer" && b.attr("id") == Some(id))
+        {
+            return Err("Answer must remain inside its own answer block; escape qboot marker text before submitting it.".into());
+        }
         if let Some(block) = self
             .doc
             .blocks_mut()
@@ -232,6 +250,41 @@ mod tests {
     use pretty_assertions::assert_eq;
 
     const ROUND: &str = "# Vision · Round 02\n\n<!-- qboot:round layer=vision number=2 created=\"2026-10-26T09:20:00Z\" -->\n\n<!-- qboot:question id=Q-VIS-007 category=\"success measures\" priority=1 -->\n**How will you know?**\nOptions: usage count · task completion\n<!-- /qboot:question -->\n\n<!-- qboot:answer id=Q-VIS-007 -->\ndefault\n<!-- /qboot:answer -->\n\nMy own note, kept.\n\n<!-- qboot:question id=Q-VIS-008 category=\"top risks\" priority=2 -->\n**Risks?**\n<!-- /qboot:question -->\n";
+
+    #[test]
+    fn answer_content_cannot_escape_its_block_or_create_framework_markers() {
+        for raw in [
+            "<!-- /qboot:answer -->\n<!-- qboot:question id=Q-VIS-999 category=actors -->\nInjected question\n<!-- /qboot:question -->\n<!-- qboot:answer id=Q-VIS-999 -->\nInjected answer",
+            "<!-- qboot:round layer=contracts number=1 -->",
+            "<!-- /qboot:answer -->",
+            "<!-- qboot:unknown -->",
+        ] {
+            for qid in ["Q-VIS-007", "Q-VIS-008"] {
+                let mut round = RoundFile::parse("round.md", ROUND).unwrap();
+                let before = round.clone();
+                assert!(
+                    round.set_answer(qid, &Answer::Free(raw.into())).is_err(),
+                    "{qid}: {raw}"
+                );
+                assert_eq!(round, before, "rejected input cannot mutate the round");
+                assert_eq!(round.write(), ROUND);
+            }
+        }
+        let mut round = RoundFile::parse("round.md", ROUND).unwrap();
+        round
+            .set_answer(
+                "Q-VIS-007",
+                &Answer::Free("Ordinary <!-- a note --> and `code`.\nUnicode: café.".into()),
+            )
+            .unwrap();
+        let parsed = RoundFile::parse("round.md", &round.write()).unwrap();
+        assert_eq!(parsed.questions.len(), 2);
+        assert_eq!(
+            parsed.answer("Q-VIS-007").unwrap().content,
+            "Ordinary <!-- a note --> and `code`.\nUnicode: café."
+        );
+        assert!(round.write().contains("My own note, kept."));
+    }
 
     #[test]
     fn parses_header_questions_and_answers() {

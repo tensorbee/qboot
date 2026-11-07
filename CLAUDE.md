@@ -5,6 +5,11 @@ TypeScript front end) that bootstraps software projects so they can be developed
 incrementally by a *local* Qwen model. The full specification is in `spec/`. Read this
 file first, then the spec files in numeric order before writing any code.
 
+For continuation after the 7 November machine transfer, also read
+[`handover/CLAUDE-TRANSFER.md`](handover/CLAUDE-TRANSFER.md). It records the latest
+verified checkpoint, settled user decisions, portable isolated work and stopped
+pilot. M11 remains open; historical resume commands do not supersede that handover.
+
 ## How to work
 
 1. **Milestones, one at a time.** `spec/12-milestones.md` defines M0–M11. Implement

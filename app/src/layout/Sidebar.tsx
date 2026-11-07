@@ -1,10 +1,10 @@
-import { House } from "lucide-react";
+import { Files as SourcesIcon, History, House } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
 import { SectionLabel, StatusIcon } from "../components/primitives";
 import { Tooltip } from "../components/Tooltip";
 import type { ProjectView } from "../ipc/bindings.gen";
-import { NAV_ITEMS, useUi, type NavItem } from "../store/ui";
+import { visibleNavItems, useUi, type NavItem } from "../store/ui";
 import { FileTree } from "./FileTree";
 import { itemName, itemStatus, layerOf } from "./project";
 
@@ -12,7 +12,10 @@ function Row({ view, item, compact }: { view: ProjectView; item: NavItem; compac
   const selected = useUi((s) => s.selected === item);
   const select = useUi((s) => s.select);
   const status = itemStatus(view, item);
-  const rounds = item !== "home" && item !== "sprint0" ? (layerOf(view, item)?.rounds ?? 0) : 0;
+  const rounds =
+    item !== "home" && item !== "sprint0" && item !== "calls" && item !== "sources"
+      ? (layerOf(view, item)?.rounds ?? 0)
+      : 0;
   const row = (
     <button
       className={`nav-row${selected ? " nav-row-selected" : ""}`}
@@ -20,7 +23,10 @@ function Row({ view, item, compact }: { view: ProjectView; item: NavItem; compac
       aria-selected={selected}
       aria-label={compact ? itemName(item) : undefined}
       data-item={item}
-      onClick={() => select(item)}
+      onClick={() => {
+        select(item);
+        useUi.getState().setFocus("main");
+      }}
       onDoubleClick={() => {
         select(item);
         useUi.getState().setFocus("main");
@@ -29,6 +35,10 @@ function Row({ view, item, compact }: { view: ProjectView; item: NavItem; compac
     >
       {status ? (
         <StatusIcon status={status} size={14} />
+      ) : item === "sources" ? (
+        <SourcesIcon size={14} aria-hidden className="tone-muted" />
+      ) : item === "calls" ? (
+        <History size={14} aria-hidden className="tone-muted" />
       ) : (
         <House size={14} aria-hidden className="tone-muted" />
       )}
@@ -36,24 +46,31 @@ function Row({ view, item, compact }: { view: ProjectView; item: NavItem; compac
       {!compact && rounds > 0 && <span className="nav-detail tabular">R{rounds}</span>}
     </button>
   );
-  return compact ? <Tooltip content={itemName(item)}>{row}</Tooltip> : row;
+  return (
+    <Tooltip content={itemName(item)} disabled={!compact}>
+      {row}
+    </Tooltip>
+  );
 }
 
 function NavList({ view, compact }: { view: ProjectView; compact: boolean }) {
   return (
     <>
       <Row view={view} item="home" compact={compact} />
-      {compact ? <div className="nav-gap" /> : <SectionLabel>Layers</SectionLabel>}
-      {NAV_ITEMS.slice(1).map((item) => (
-        <Row key={item} view={view} item={item} compact={compact} />
-      ))}
+      <SectionLabel>Layers</SectionLabel>
+      {visibleNavItems(view)
+        .slice(1)
+        .map((item) => (
+          <Row key={item} view={view} item={item} compact={compact} />
+        ))}
     </>
   );
 }
 
 /** Keyboard selection: ↑/↓, j/k, Home/End; ⏎ moves focus to main. */
-function onNavKey(e: React.KeyboardEvent) {
+function onNavKey(e: React.KeyboardEvent, view: ProjectView) {
   const ui = useUi.getState();
+  const NAV_ITEMS = visibleNavItems(view);
   const i = NAV_ITEMS.indexOf(ui.selected);
   const go = (n: number) => {
     e.preventDefault();
@@ -94,7 +111,7 @@ export function Sidebar({ view, width }: { view: ProjectView; width: number }) {
         className="nav-list"
         data-region="sidebar"
         tabIndex={-1}
-        onKeyDown={onNavKey}
+        onKeyDown={(e) => onNavKey(e, view)}
       >
         <NavList view={view} compact={false} />
       </div>
@@ -108,15 +125,28 @@ export function Rail({ view, width }: { view: ProjectView; width: number }) {
   const focused = useUi((s) => s.focus === "sidebar");
   const [hover, setHover] = useState(false);
   const timer = useRef<number | undefined>(undefined);
+  const suppressHover = useRef(false);
   useEffect(() => () => window.clearTimeout(timer.current), []);
   const expanded = focused || hover;
   return (
     <div
       className="rail-slot"
+      onClickCapture={(e) => {
+        if ((e.target as HTMLElement).closest("[data-item]")) {
+          suppressHover.current = true;
+          window.clearTimeout(timer.current);
+          setHover(false);
+          useUi.getState().setFocus("main");
+        }
+      }}
       onMouseEnter={() => {
-        timer.current = window.setTimeout(() => setHover(true), 150);
+        if (!suppressHover.current)
+          timer.current = window.setTimeout(() => {
+            if (!suppressHover.current) setHover(true);
+          }, 150);
       }}
       onMouseLeave={() => {
+        suppressHover.current = false;
         window.clearTimeout(timer.current);
         setHover(false);
       }}
@@ -132,7 +162,7 @@ export function Rail({ view, width }: { view: ProjectView; width: number }) {
           className="nav-list"
           data-region="sidebar"
           tabIndex={-1}
-          onKeyDown={onNavKey}
+          onKeyDown={(e) => onNavKey(e, view)}
         >
           <NavList view={view} compact={!expanded} />
         </div>

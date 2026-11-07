@@ -1,0 +1,29 @@
+{
+  "cases": [
+    {
+      "case": "budget-debit",
+      "exit": 101,
+      "runtime_failure": true
+    },
+    {
+      "case": "snapshot-binding",
+      "exit": 101,
+      "runtime_failure": true
+    },
+    {
+      "case": "shared-task-identity",
+      "exit": 101,
+      "runtime_failure": true
+    }
+  ],
+  "restored": [
+    {
+      "path": "crates/qboot-core/src/execution/plan.rs",
+      "sha256": "520f5584e6edf720e3f3ad28091e20b7566005ffe675c65047c7abf7410ebc48"
+    },
+    {
+      "path": "crates/qboot-core/src/code_loop.rs",
+      "sha256": "ad8cbffee42e09fed10417b86f62ee9a8891fe844d89695088697388122e0bab"
+    }
+  ]
+}

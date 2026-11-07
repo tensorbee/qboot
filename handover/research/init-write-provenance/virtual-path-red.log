@@ -1,0 +1,57 @@
+   Compiling qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+   Compiling qboot-testkit v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-testkit)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 4.05s
+     Running tests/init.rs (target/debug/deps/init-4a98d4a83cdf9ab3)
+
+running 3 tests
+test init_receipt_proves_created_bytes_without_adopting_kept_or_appended_files ... ok
+test init_keeps_existing_files_and_appends_to_gitignore ... ok
+test init_writes_a_loadable_project_and_refuses_twice ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 5 filtered out; finished in 0.51s
+
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.12s
+     Running tests/init.rs (target/debug/deps/init-4a98d4a83cdf9ab3)
+
+running 1 test
+test receipts_keep_authored_hashes_after_edits_and_reject_tampering_or_missing_evidence ... FAILED
+
+failures:
+
+---- receipts_keep_authored_hashes_after_edits_and_reject_tampering_or_missing_evidence stdout ----
+
+thread 'receipts_keep_authored_hashes_after_edits_and_reject_tampering_or_missing_evidence' (60111080) panicked at crates/qboot-core/tests/init.rs:354:9:
+even a rehashed record cannot grant invalid physical paths: docs/requirements.toml#VIS
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    receipts_keep_authored_hashes_after_edits_and_reject_tampering_or_missing_evidence
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 7 filtered out; finished in 0.20s
+
+error: test failed, to rerun pass `-p qboot-core --test init`
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.11s
+     Running tests/init.rs (target/debug/deps/init-4a98d4a83cdf9ab3)
+
+running 1 test
+test linked_gitignore_and_oversized_capabilities_fail_before_project_writes ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 7 filtered out; finished in 0.00s
+
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.10s
+     Running tests/init.rs (target/debug/deps/init-4a98d4a83cdf9ab3)
+
+running 1 test
+test existing_document_collisions_are_preserved_before_any_initialization_write ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 7 filtered out; finished in 0.00s
+
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.10s
+     Running tests/init.rs (target/debug/deps/init-4a98d4a83cdf9ab3)
+
+running 1 test
+test initialization_rejects_linked_document_parents_without_outside_writes ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 7 filtered out; finished in 0.00s
+

@@ -1,7 +1,4 @@
 {
-  "files": [
-    { "path": "crates/docs/src/service.rs", "content": "pub struct DocService;\n" }
-  ],
   "dispute": {
     "test_name": "submit_notifies_two_reviewers",
     "spec_ref": "STORY-012/AC1",

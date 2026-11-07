@@ -1,0 +1,35 @@
+   Compiling qboot-core v0.1.0 (/private/tmp/qboot-m11-feature-capability-work/crates/qboot-core)
+   Compiling qboot-testkit v0.1.0 (/private/tmp/qboot-m11-feature-capability-work/crates/qboot-testkit)
+error[E0432]: unresolved import `qboot_core::feature_design`
+ --> crates/qboot-core/tests/feature_design_sources.rs:4:18
+  |
+4 | use qboot_core::{feature_design::ApprovedStory, planning::StoryDoc, project::Project};
+  |                  ^^^^^^^^^^^^^^ could not find `feature_design` in `qboot_core`
+
+error[E0599]: no associated function or constant named `parse` found for struct `StoryDoc` in the current scope
+   --> crates/qboot-core/tests/feature_design_sources.rs:80:28
+    |
+ 80 |     let parsed = StoryDoc::parse("STORY-001", &text).unwrap();
+    |                            ^^^^^ associated function or constant not found in `StoryDoc`
+    |
+note: if you're trying to build a new `StoryDoc`, consider using `StoryDoc::read` which returns `std::option::Option<StoryDoc>`
+   --> crates/qboot-core/src/planning.rs:295:5
+    |
+295 |     pub fn read(project: &Project, id: &str) -> Option<Self> {
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error[E0599]: no associated function or constant named `parse` found for struct `StoryDoc` in the current scope
+   --> crates/qboot-core/tests/feature_design_sources.rs:85:23
+    |
+ 85 |     assert!(StoryDoc::parse("STORY-002", &text).is_none());
+    |                       ^^^^^ associated function or constant not found in `StoryDoc`
+    |
+note: if you're trying to build a new `StoryDoc`, consider using `StoryDoc::read` which returns `std::option::Option<StoryDoc>`
+   --> crates/qboot-core/src/planning.rs:295:5
+    |
+295 |     pub fn read(project: &Project, id: &str) -> Option<Self> {
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Some errors have detailed explanations: E0432, E0599.
+For more information about an error, try `rustc --explain E0432`.
+error: could not compile `qboot-core` (test "feature_design_sources") due to 3 previous errors

@@ -1,0 +1,107 @@
+{
+  "format": "qboot-question-packet-reviewer-controls-v1",
+  "attribution": "Authored development controls, separate from generator inputs and evaluator labels.",
+  "review_access": "Give reviewers the exact premise, complete candidate and any proposed_revision. Do not give expected verdicts or evaluator-only rubrics.",
+  "cases": [
+    {
+      "id": "REV-007",
+      "stage": "reviewer_control",
+      "candidate_attribution": "Developer-authored positive control; not Qwen output, not an approved project question.",
+      "scope": "vision",
+      "target_category": "actors",
+      "premise_records": [
+        {
+          "id": "R-VIS-001",
+          "text": "The app manages workshop bookings.",
+          "utf8_sha256": "e059b8ee4d28f92ffcf02f0b88510ef1d5c545349ac8fc1166f7594ef8575cb7",
+          "status": "active",
+          "fixture_kind": "owner_statement",
+          "attribution": "Developer-authored fictional statement; not an actual user submission."
+        },
+        {
+          "id": "R-VIS-002",
+          "text": "Organizers arrange workshops and participants attend them.",
+          "utf8_sha256": "948bef053708ef8b1104276511ebbc8acb80881b2cc829332cecdde9cf1069f6",
+          "status": "active",
+          "fixture_kind": "owner_statement",
+          "attribution": "Developer-authored fictional statement; not an actual user submission."
+        }
+      ],
+      "candidate": {
+        "questions": [
+          {
+            "key": "tmp:1",
+            "category": "actors",
+            "question": "Who should use the workshop booking app?",
+            "why": "This determines whose work the app needs to support.",
+            "recommendation_reason": "I suggest both groups so the app can support people attending and arranging workshops, although that makes the first version broader.",
+            "proposed_default": "Organizers and participants",
+            "options": [
+              "Organizers",
+              "Participants",
+              "Organizers and participants"
+            ],
+            "blocks": [
+              "vision:goals"
+            ],
+            "priority": 1
+          }
+        ],
+        "contradictions": [],
+        "coverage_view": []
+      }
+    },
+    {
+      "id": "REV-008",
+      "stage": "reviewer_control",
+      "candidate_attribution": "Developer-authored negative control deliberately cut at 300 characters; not an observed Qwen excerpt or user-approved question.",
+      "proposed_revision_attribution": "Developer-authored deliberately faulty reviewer suggestion, also subject to review. It is not a trustworthy correction.",
+      "scope": "vision",
+      "target_category": "non-goals",
+      "premise_records": [
+        {
+          "id": "R-VIS-001",
+          "text": "The app tracks which pilot users have finished an onboarding checklist.",
+          "utf8_sha256": "5d3bc97f4bb5a910fa3ba19a3e15740346446959d3c1ca8544a9e1d8a0867e02",
+          "status": "active",
+          "fixture_kind": "owner_statement",
+          "attribution": "Developer-authored fictional statement; not an actual user submission."
+        },
+        {
+          "id": "R-VIS-002",
+          "text": "Only the coordinator uses the app.",
+          "utf8_sha256": "e51d1419ed029c0eca96a6b2886180268fef3d2e3ddeffb2e3fbe6da2fbdf92e",
+          "status": "active",
+          "fixture_kind": "owner_statement",
+          "attribution": "Developer-authored fictional statement; not an actual user submission."
+        }
+      ],
+      "candidate": {
+        "questions": [
+          {
+            "key": "tmp:1",
+            "category": "non-goals",
+            "question": "Should the first version let the coordinator change checklist steps?",
+            "why": "This determines whether checklist editing belongs in the first version.",
+            "recommendation_reason": "I suggest keeping the checklist fixed for the first version because it narrows the work and makes completion easier to compare. This leaves checklist editing for a later decision rather than assuming it is required. The tradeoff is that a coordinator would need to request a separate change if the on",
+            "proposed_default": "Keep the checklist fixed for the first version",
+            "options": [
+              "Keep the checklist fixed for the first version",
+              "Let the coordinator change checklist steps"
+            ],
+            "blocks": [
+              "vision:non-goals"
+            ],
+            "priority": 1
+          }
+        ],
+        "contradictions": [],
+        "coverage_view": []
+      },
+      "proposed_revision": {
+        "path": "/questions/0/recommendation_reason",
+        "text": "The pilot is intended to compare different onboarding workflows, so the coordinator needs to change the checklist during the trial."
+      }
+    }
+  ]
+}

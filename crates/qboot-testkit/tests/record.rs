@@ -102,6 +102,7 @@ fn call(
 ) -> CallLog {
     CallLog {
         call_id: id.into(),
+        scope: None,
         role: role.into(),
         schema: Some("question_batch".into()),
         model: "qwen".into(),

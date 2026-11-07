@@ -1,0 +1,10 @@
+   Compiling qboot-testkit v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-testkit)
+   Compiling qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 4.33s
+     Running tests/code_loop.rs (target/debug/deps/code_loop-32db8d222e8ee08a)
+
+running 1 test
+test edits_during_author_or_blind_review_preserve_the_candidate_without_accepting_it ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 16 filtered out; finished in 7.68s
+

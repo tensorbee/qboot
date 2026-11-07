@@ -1,0 +1,25 @@
+   Compiling qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+   Compiling qboot-testkit v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-testkit)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 32.25s
+     Running unittests src/lib.rs (target/debug/deps/qboot_core-42371714ff1a0ef5)
+
+running 1 test
+test knowledge::store::documents::tests::history_is_paged_and_confined_to_the_selected_origin_and_capture_prefix ... FAILED
+
+failures:
+
+---- knowledge::store::documents::tests::history_is_paged_and_confined_to_the_selected_origin_and_capture_prefix stdout ----
+
+thread 'knowledge::store::documents::tests::history_is_paged_and_confined_to_the_selected_origin_and_capture_prefix' (63970458) panicked at crates/qboot-core/src/knowledge/store/documents.rs:80:9:
+assertion `left == right` failed
+  left: []
+ right: [Receipt { id: "53a5076b5e6cea91b042f842d8dd41ddba232d9d75f7e915b4cbf70a02349fb8", body: ReceiptBody { sequence: 2, previous: Some("9449910b6671ed6a46384a129886d95e4c83612a7a485706f0d11f13079c8b72"), source_id: "7626d116c8e1512134e48aa7529134ba9569df112aff2a9bb704b5a654481497", origin: Document { path: "docs/a.txt" }, received_at: "2026-11-06T12:00:00Z", original_sha256: "16367aacb67a4a017c8da8ab95682ccb390863780f7114dda0a0e0c55644c7c4", format: Text, text: Some(TextReference { kind: Utf8, object_sha256: "7284b05ffac0135a801ed469188870466f4f1d21188e30a81fbc9047f050cb02", version: "21f64abf182c176efac5fc23a90d24e700c87fc64a1bc17b87cffaaa502e78c5" }) } }]
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    knowledge::store::documents::tests::history_is_paged_and_confined_to_the_selected_origin_and_capture_prefix
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 339 filtered out; finished in 0.08s
+
+error: test failed, to rerun pass `-p qboot-core --lib`

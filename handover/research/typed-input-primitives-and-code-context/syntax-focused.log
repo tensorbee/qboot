@@ -1,0 +1,17 @@
+   Compiling qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+   Compiling qboot-testkit v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-testkit)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 4.20s
+     Running unittests src/lib.rs (target/debug/deps/qboot_core-42371714ff1a0ef5)
+
+running 8 tests
+test contracts_check::tests::stubs_plain_and_generic ... ok
+test contracts_check::tests::check_skips_when_there_are_no_rust_blocks ... ok
+test contracts_check::tests::missing_names_reads_cargo_json ... ok
+test contracts_check::tests::extract_rewrites_signatures_and_maps_lines ... ok
+test contracts_check::tests::task_stub_syntax_preserves_unknown_types_and_rejects_incomplete_or_excessive_input ... ok
+test contracts_check::tests::recursive_syntax_is_refused_before_entering_the_parser ... ok
+test contracts_check::tests::check_reports_a_type_error_at_the_doc_line ... ok
+test contracts_check::tests::check_stubs_undefined_types ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 312 filtered out; finished in 0.17s
+

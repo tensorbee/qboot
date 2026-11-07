@@ -1,0 +1,384 @@
+{
+  "activity": [
+    {
+      "at": "2026-11-07T01:05:28Z",
+      "kind": "gate_passed",
+      "text": "question batch round-01 accepted after 1 attempt"
+    }
+  ],
+  "backlog": null,
+  "documentTrackingEnabled": true,
+  "drafting": null,
+  "escalations": [],
+  "files": [
+    {
+      "badge": "none",
+      "kind": "markdown",
+      "layer": null,
+      "path": "CONVENTIONS.md"
+    },
+    {
+      "badge": "generated",
+      "kind": "markdown",
+      "layer": null,
+      "path": "docs/assumptions.md"
+    },
+    {
+      "badge": "none",
+      "kind": "toml",
+      "layer": null,
+      "path": "docs/assumptions.toml"
+    },
+    {
+      "badge": "none",
+      "kind": "markdown",
+      "layer": null,
+      "path": "docs/diagrams/conventions.md"
+    },
+    {
+      "badge": "generated",
+      "kind": "markdown",
+      "layer": null,
+      "path": "docs/intake.md"
+    },
+    {
+      "badge": "generated",
+      "kind": "markdown",
+      "layer": "vision",
+      "path": "docs/interview/vision/coverage.md"
+    },
+    {
+      "badge": "none",
+      "kind": "toml",
+      "layer": "vision",
+      "path": "docs/interview/vision/coverage.toml"
+    },
+    {
+      "badge": "none",
+      "kind": "markdown",
+      "layer": "vision",
+      "path": "docs/interview/vision/round-01.md"
+    },
+    {
+      "badge": "generated",
+      "kind": "markdown",
+      "layer": null,
+      "path": "docs/questions.md"
+    },
+    {
+      "badge": "none",
+      "kind": "toml",
+      "layer": null,
+      "path": "docs/questions.toml"
+    },
+    {
+      "badge": "generated",
+      "kind": "markdown",
+      "layer": null,
+      "path": "docs/reports/reviews/20261107-010528-round-01.md"
+    },
+    {
+      "badge": "generated",
+      "kind": "markdown",
+      "layer": null,
+      "path": "docs/requirements.md"
+    },
+    {
+      "badge": "none",
+      "kind": "toml",
+      "layer": null,
+      "path": "docs/requirements.toml"
+    },
+    {
+      "badge": "none",
+      "kind": "markdown",
+      "layer": null,
+      "path": "lessons.md"
+    },
+    {
+      "badge": "none",
+      "kind": "toml",
+      "layer": null,
+      "path": "qboot.toml"
+    },
+    {
+      "badge": "none",
+      "kind": "text",
+      "layer": null,
+      "path": "scripts/check.sh"
+    }
+  ],
+  "interview": {
+    "allAnswered": false,
+    "analysisReview": null,
+    "batchSize": 6,
+    "capReached": false,
+    "coverage": [
+      {
+        "asked": [
+          "Q-VIS-001"
+        ],
+        "evidence": [],
+        "name": "actors",
+        "openQuestions": [
+          "Q-VIS-001"
+        ],
+        "status": "unknown"
+      },
+      {
+        "asked": [],
+        "evidence": [],
+        "name": "goals",
+        "openQuestions": [],
+        "status": "unknown"
+      },
+      {
+        "asked": [],
+        "evidence": [],
+        "name": "non-goals",
+        "openQuestions": [],
+        "status": "unknown"
+      },
+      {
+        "asked": [],
+        "evidence": [],
+        "name": "success measures",
+        "openQuestions": [],
+        "status": "unknown"
+      },
+      {
+        "asked": [],
+        "evidence": [],
+        "name": "external systems",
+        "openQuestions": [],
+        "status": "unknown"
+      },
+      {
+        "asked": [],
+        "evidence": [],
+        "name": "constraints",
+        "openQuestions": [],
+        "status": "unknown"
+      },
+      {
+        "asked": [],
+        "evidence": [],
+        "name": "top risks",
+        "openQuestions": [],
+        "status": "unknown"
+      }
+    ],
+    "ingested": false,
+    "maxRounds": 6,
+    "questions": [
+      {
+        "answer": "",
+        "answerKind": "unanswered",
+        "answerProblem": null,
+        "blocks": [
+          "vision:goals",
+          "vision:non-goals",
+          "architecture:actors"
+        ],
+        "category": "actors",
+        "file": "docs/interview/vision/round-01.md",
+        "id": "Q-VIS-001",
+        "mandatory": false,
+        "options": [
+          "Pilot users log in and check off their own items.",
+          "The coordinator marks items as done on behalf of each pilot user.",
+          "Pilot users log in and view their checklist, but only the coordinator can mark items done."
+        ],
+        "origin": "interview",
+        "priority": 1,
+        "proposedDefault": "Pilot users log in and check off their own items.",
+        "questionFingerprint": "98d757dd098117ac12ce6123f5dffa8c1349232d9974f4c8cdb178bd17c26e96",
+        "text": "Who marks a checklist item as finished for a pilot user?",
+        "why": "This decides whether the app needs a user-facing interface (login, checklist view, check-off action) or only a coordinator-facing interface where the coordinator records progress on behalf of each pilot user. It shapes the entire surface area of the first version.\n\nWhy this is recommended: The purpose says the app tracks which pilot users have *finished* a checklist, which reads as the users completing it themselves. Choosing this keeps the coordinator's job to just inviting and reading a summary, which matches the stated user description. The tradeoff is that it requires a user login"
+      }
+    ],
+    "round": 1,
+    "scope": "vision",
+    "stopRuleMet": false,
+    "stopRuleProblems": [
+      "unknown: actors, goals, non-goals, success measures, external systems, constraints, top risks",
+      "no round has been analysed yet"
+    ]
+  },
+  "layers": [
+    {
+      "approvedAt": null,
+      "changed": [],
+      "coverage": {
+        "assumed": 0,
+        "confirmed": 0,
+        "unknown": 7
+      },
+      "impact": [],
+      "layer": "vision",
+      "overrides": [],
+      "rounds": 1,
+      "state": "interviewing"
+    },
+    {
+      "approvedAt": null,
+      "changed": [],
+      "coverage": {
+        "assumed": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "impact": [],
+      "layer": "architecture",
+      "overrides": [],
+      "rounds": 0,
+      "state": "not_started"
+    },
+    {
+      "approvedAt": null,
+      "changed": [],
+      "coverage": {
+        "assumed": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "impact": [],
+      "layer": "contracts",
+      "overrides": [],
+      "rounds": 0,
+      "state": "not_started"
+    },
+    {
+      "approvedAt": null,
+      "changed": [],
+      "coverage": {
+        "assumed": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "impact": [],
+      "layer": "backlog",
+      "overrides": [],
+      "rounds": 0,
+      "state": "not_started"
+    }
+  ],
+  "name": "packet-gen001",
+  "openQuestions": [
+    {
+      "card": {
+        "answer": "",
+        "answerKind": "unanswered",
+        "answerProblem": null,
+        "blocks": [
+          "vision:goals",
+          "vision:non-goals",
+          "architecture:actors"
+        ],
+        "category": "actors",
+        "file": "docs/interview/vision/round-01.md",
+        "id": "Q-VIS-001",
+        "mandatory": false,
+        "options": [
+          "Pilot users log in and check off their own items.",
+          "The coordinator marks items as done on behalf of each pilot user.",
+          "Pilot users log in and view their checklist, but only the coordinator can mark items done."
+        ],
+        "origin": "interview",
+        "priority": 1,
+        "proposedDefault": "Pilot users log in and check off their own items.",
+        "questionFingerprint": "98d757dd098117ac12ce6123f5dffa8c1349232d9974f4c8cdb178bd17c26e96",
+        "text": "Who marks a checklist item as finished for a pilot user?",
+        "why": "This decides whether the app needs a user-facing interface (login, checklist view, check-off action) or only a coordinator-facing interface where the coordinator records progress on behalf of each pilot user. It shapes the entire surface area of the first version.\n\nWhy this is recommended: The purpose says the app tracks which pilot users have *finished* a checklist, which reads as the users completing it themselves. Choosing this keeps the coordinator's job to just inviting and reading a summary, which matches the stated user description. The tradeoff is that it requires a user login"
+      },
+      "id": "Q-VIS-001",
+      "layer": "vision",
+      "scope": "vision",
+      "text": "Who marks a checklist item as finished for a pilot user?"
+    }
+  ],
+  "playback": null,
+  "problems": [],
+  "prompts": [
+    {
+      "customised": false,
+      "role": "answer-analyst"
+    },
+    {
+      "customised": false,
+      "role": "implementer"
+    },
+    {
+      "customised": false,
+      "role": "interviewer"
+    },
+    {
+      "customised": false,
+      "role": "playback"
+    },
+    {
+      "customised": false,
+      "role": "question-framer"
+    },
+    {
+      "customised": false,
+      "role": "repairer"
+    },
+    {
+      "customised": false,
+      "role": "reviewer"
+    },
+    {
+      "customised": false,
+      "role": "spec-writer"
+    },
+    {
+      "customised": false,
+      "role": "story-splitter"
+    },
+    {
+      "customised": false,
+      "role": "task-carder"
+    },
+    {
+      "customised": false,
+      "role": "test-auditor"
+    },
+    {
+      "customised": false,
+      "role": "test-lister"
+    },
+    {
+      "customised": false,
+      "role": "test-writer"
+    },
+    {
+      "customised": false,
+      "role": "wireframer"
+    }
+  ],
+  "reviews": [
+    {
+      "artifact": "docs/interview/vision/round-01.md",
+      "reason": null,
+      "runId": "20261107010356-question_batch-17e3",
+      "status": "accepted"
+    }
+  ],
+  "root": "/private/tmp/qboot-m11-automatic-packet-gen001-20261107/project",
+  "sprint0": {
+    "automated": true,
+    "blocked": "Approve all four design layers before planning Sprint 0.",
+    "blocks": [],
+    "gates": [],
+    "planned": false,
+    "planningBlocked": "Approve all four design layers before planning Sprint 0.",
+    "proposal": null,
+    "proposalError": null,
+    "ready": false,
+    "reviews": [],
+    "tasks": []
+  },
+  "sprint0Ready": false,
+  "version": 3
+}

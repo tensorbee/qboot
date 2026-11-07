@@ -1,0 +1,23 @@
+   Compiling qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+   Compiling qboot-testkit v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-testkit)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 4.33s
+     Running unittests src/lib.rs (target/debug/deps/qboot_core-e446ebdbd02bca98)
+
+running 1 test
+test engine::watch::tests::a_queued_worker_cannot_resume_a_replacement_repair_registration ... FAILED
+
+failures:
+
+---- engine::watch::tests::a_queued_worker_cannot_resume_a_replacement_repair_registration stdout ----
+
+thread 'engine::watch::tests::a_queued_worker_cannot_resume_a_replacement_repair_registration' (59188891) panicked at crates/qboot-core/src/engine/watch.rs:655:18:
+called `Result::unwrap()` on an `Err` value: Refused("review ledger is missing")
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    engine::watch::tests::a_queued_worker_cannot_resume_a_replacement_repair_registration
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 258 filtered out; finished in 0.01s
+
+error: test failed, to rerun pass `-p qboot-core --lib`

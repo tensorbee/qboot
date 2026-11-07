@@ -1,0 +1,20 @@
+   Compiling qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+   Compiling qboot-testkit v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-testkit)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 7.94s
+     Running unittests src/lib.rs (target/debug/deps/qboot_core-42371714ff1a0ef5)
+
+running 1 test
+
+thread 'conduct::code::configuration::tests::pinned_configuration_is_literal_data_and_fully_charged_to_the_author_budget' (63294345) panicked at crates/qboot-core/src/conduct/code/configuration.rs:209:9:
+configuration bytes must never become template syntax
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+test conduct::code::configuration::tests::pinned_configuration_is_literal_data_and_fully_charged_to_the_author_budget ... FAILED
+
+failures:
+
+failures:
+    conduct::code::configuration::tests::pinned_configuration_is_literal_data_and_fully_charged_to_the_author_budget
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 326 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `-p qboot-core --lib`

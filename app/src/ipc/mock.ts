@@ -20,6 +20,7 @@
 
 import { mockIPC, mockWindows } from "@tauri-apps/api/mocks";
 import { emit } from "@tauri-apps/api/event";
+import { sourceMock } from "./sourceMock";
 
 import type {
   Boot,
@@ -41,6 +42,16 @@ import type {
   SettingsView,
 } from "./bindings.gen";
 import {
+  sourcesBoot,
+  sourceProjects,
+  callList,
+  callDetails,
+  sprintPlannedBoot,
+  sprintProposedBoot,
+  sprintStaleProposalBoot,
+  sprintReadyBoot,
+  backlogBoot,
+  backlogStories,
   approvalFail,
   approvalPass,
   approvedBoot,
@@ -88,6 +99,8 @@ declare global {
       open: (path: string) => Promise<void>;
       /** Start the init wizard with the fixture folder. */
       init: () => Promise<void>;
+      /** Apply a real-core source observation and emit its refetch event. */
+      sources: (stage: string) => Promise<void>;
       /** A settings file changed outside qboot: the field's saved value changes. */
       externalSetting: (key: string, value: SettingValue) => Promise<void>;
     };
@@ -268,6 +281,7 @@ const INTERVIEW_BOOTS: Record<string, Boot> = {
   redrawn: playbackRedrawnBoot,
   drafting: draftReviewBoot,
   approved: approvedBoot,
+  backlog: backlogBoot,
 };
 
 /** What the interviewer streams in a mocked call (the start of a batch). */
@@ -279,7 +293,7 @@ const STREAM = `{
       "question": "Who sends invitations to pilot users?",
       "why": "Decides who needs an account and what they can do.",
       "proposed_default": "Only the pilot coordinator.",
-      "options": [],
+      "options": ["Only the pilot coordinator.", "Coordinators and team managers."],
       "blocks": [],
       "priority": 1
     },
@@ -300,25 +314,40 @@ export function installMockIpc(): void {
   const params = new URLSearchParams(location.search);
   const model = status(params.get("model"));
   const variant = params.get("project");
+  const sourceService = sourceMock(params);
   const g12Mode = params.get("g12");
   const callMode = params.get("call");
   const base =
-    params.get("window") === "welcome"
-      ? welcomeBoot
-      : variant && INTERVIEW_BOOTS[variant]
-        ? INTERVIEW_BOOTS[variant]
-        : variant === "broken"
-          ? brokenBoot
-          : variant === "stale"
-            ? staleBoot
-            : variant === "locked"
-              ? lockedBoot
-              : demoBoot;
+    variant === "sources"
+      ? sourcesBoot
+      : params.get("window") === "welcome"
+        ? welcomeBoot
+        : variant && INTERVIEW_BOOTS[variant]
+          ? INTERVIEW_BOOTS[variant]
+          : variant === "broken"
+            ? brokenBoot
+            : variant === "sprint-stale-proposal"
+              ? sprintStaleProposalBoot
+              : variant === "sprint-proposed"
+                ? sprintProposedBoot
+                : variant === "sprint-planned"
+                  ? sprintPlannedBoot
+                  : variant === "sprint-ready"
+                    ? sprintReadyBoot
+                    : variant === "stale"
+                      ? staleBoot
+                      : variant === "locked"
+                        ? lockedBoot
+                        : demoBoot;
   const boot: Boot = structuredClone({ ...base, model });
+  const sourceProject = sourceProjects[params.get("sourceState") ?? "before"];
+  if (variant === "sources" && sourceProject) boot.project = structuredClone(sourceProject);
+  if (variant === "sources" && params.get("sourceState") === "retained") boot.readOnly = true;
   const check: Outcome = variant === "stale" || variant === "locked" ? staleCheck : demoCheck;
   let recent = structuredClone(recentProjects);
 
   function view(path: string): FileView | Promise<never> {
+    if (variant === "sources") return sourceService.viewFile(path);
     if (variant === "broken" && path === brokenFile.path) return brokenFile;
     if ((variant === "stale" || variant === "locked") && path === staleArchitecture.path)
       return staleArchitecture;
@@ -522,6 +551,26 @@ export function installMockIpc(): void {
 
   const outcome = params.get("doctor");
   let settings: SettingsView = structuredClone(defaultSettings);
+  // The demo uses browser storage in place of Rust's saved user config. Keep
+  // this out of the production bundle, just like the rest of mocked IPC.
+  const themeKey = "qboot.demo.theme";
+  let savedTheme: string | null = null;
+  try {
+    savedTheme = localStorage.getItem(themeKey);
+  } catch {
+    // A sandboxed browser may deny storage. Reading defaults is still useful;
+    // an attempted save below reports its failure through the normal IPC path.
+  }
+  if (
+    savedTheme &&
+    ["tensorbee-dark", "tensorbee-light", "high-contrast", "system"].includes(savedTheme)
+  ) {
+    settings.ui.theme = savedTheme;
+    settings.fields = settings.fields.map((f) =>
+      f.key === "ui.theme" ? { ...f, value: savedTheme, source: "user" } : f,
+    );
+    boot.ui.theme = savedTheme;
+  }
   const log: MockLog = { calls: [] };
   const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
@@ -567,7 +616,11 @@ export function installMockIpc(): void {
           const error = validate(settings, key, value);
           if (error) return Promise.reject({ code: "config.invalid", message: error });
           const ui = { ...settings.ui };
-          if (key === "ui.theme") ui.theme = String(value);
+          if (key === "ui.theme") {
+            localStorage.setItem(themeKey, String(value));
+            ui.theme = String(value);
+            boot.ui.theme = String(value);
+          }
           if (key === "ui.font_scale") ui.fontScale = Number(value);
           if (key === "ui.reduced_motion")
             ui.reducedMotion = value === "true" ? "on" : value === "false" ? "off" : "system";
@@ -586,8 +639,47 @@ export function installMockIpc(): void {
           return doctor();
         case "project_view":
           return view((args as { path: string }).path);
+        case "project_sources":
+          return sourceService.sources(
+            (args as { cursor: import("./bindings.gen").SourceCursor | null }).cursor,
+          );
+        case "project_source":
+          return sourceService.source(
+            (args as { selection: import("./bindings.gen").SourceSelection }).selection,
+          );
+        case "project_source_path":
+          return sourceService.sourcePath((args as { path: string }).path);
+        case "project_refresh_sources":
+          return sourceService.refresh();
+        case "project_extract_source":
+          return sourceService.extract(
+            (args as { selection: import("./bindings.gen").SourceSelection }).selection,
+          );
+        case "project_cancel_source_extraction":
+          return sourceService.cancel();
+        case "project_calls":
+          return params.get("calls") === "empty"
+            ? { calls: [], problems: [] }
+            : params.get("calls") === "many"
+              ? {
+                  calls: Array.from({ length: 1000 }, (_, i) => ({
+                    ...callList.calls[0],
+                    id: `call-${i}`,
+                    path: `call-${i}.json`,
+                  })),
+                  problems: [],
+                }
+              : callList;
+        case "project_call":
+          return callDetails[(args as { file: string }).file] ?? Object.values(callDetails)[0];
+        case "project_export_call":
+          return "/tmp/qboot-exported-scenario";
+        case "project_export_diagrams":
+          return { directory: "/tmp/qboot-diagrams", files: 3, unavailable: [] };
         case "project_diagram":
           return kinds ? galleryView((args as { name: string }).name) : diagramView;
+        case "project_story":
+          return backlogStories[(args as { id: string }).id];
         case "project_document":
           return draftDocument;
         case "project_run": {
@@ -595,6 +687,22 @@ export function installMockIpc(): void {
             args as { command: { type: string; layer?: string; qid?: string; answer?: string } }
           ).command;
           if (command.type === "check") return check;
+          if (
+            command.type === "propose_sprint0" ||
+            (command.type === "plan_sprint0" && !boot.project?.project.sprint0?.planned)
+          ) {
+            if (!sprintProposedBoot.project) throw new Error("Missing proposal fixture");
+            return push(sprintProposedBoot.project).then(() => ({ type: "done" }));
+          }
+          if (command.type === "approve_sprint0") {
+            if (!sprintPlannedBoot.project) throw new Error("Missing approved plan fixture");
+            return push(sprintPlannedBoot.project).then(() => ({ type: "done" }));
+          }
+          if (command.type === "plan_sprint0" || command.type === "run_code_task") {
+            const next = sprintReadyBoot.project;
+            if (!next) throw new Error("Missing Sprint 0 fixture");
+            return push(next).then(() => ({ type: "done" }));
+          }
           if (command.type === "recheck" && command.layer)
             return recheck(command.layer).then(() => ({ type: "done" }));
           if (command.type === "set_answer" && command.qid)
@@ -664,6 +772,10 @@ export function installMockIpc(): void {
     emit: (event, payload) => emit(event, payload),
     open: (path) => import("../store/ui").then((m) => m.useUi.getState().showFile(path)),
     init: () => import("../store/ui").then((m) => m.useUi.getState().openInit(initStart)),
+    sources: async (stage) => {
+      await sourceService.change(stage);
+      if (sourceProjects[stage]) await push(sourceProjects[stage]);
+    },
     externalSetting: async (key, value) => {
       settings = {
         ...settings,

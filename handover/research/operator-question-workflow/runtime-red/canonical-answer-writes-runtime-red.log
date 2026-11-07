@@ -1,0 +1,24 @@
+   Compiling qboot-core v0.1.0 (/private/tmp/qboot-m11-feature-capability-work/crates/qboot-core)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 3.92s
+     Running tests/operator_questions.rs (target/debug/deps/operator_questions-6fd70388f2d64195)
+
+running 1 test
+test canonical_answer_reference_controls_writes_and_ingestion ... FAILED
+
+failures:
+
+---- canonical_answer_reference_controls_writes_and_ingestion stdout ----
+
+thread 'canonical_answer_reference_controls_writes_and_ingestion' (66124578) panicked at crates/qboot-core/tests/operator_questions.rs:350:5:
+assertion `left == right` failed: a historical ID match must never receive the current answer
+  left: "docs/interview/vision/round-01.md"
+ right: "docs/interview/vision/adhoc.md"
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    canonical_answer_reference_controls_writes_and_ingestion
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 9 filtered out; finished in 0.02s
+
+error: test failed, to rerun pass `-p qboot-core --test operator_questions`

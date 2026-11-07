@@ -271,6 +271,22 @@ the review loop with their lenses (spec/15 §2).
 
 ## M11 — Sprint 0, calls log, polish, release
 
+**Scope extension approved on 5 November 2026:** adapt the sprint workflow from
+the user's `aml-cleanroom` project for projects created and managed by qboot.
+Include detailed small-context task execution, design and microscope reviews,
+sprint review and closure, incremental HLD/LLD refinement, project-specific
+technology/domain skills and evolving deterministic validation scripts. Keep
+qboot's interface and canonical files, adding compatibility exports where useful.
+The reference project is studied read-only. The user approved autonomous execution
+after sprint-plan approval, stopping for unresolved decisions, failed guards or
+exhausted repairs. Closing a sprint updates delivery/design records only; Git
+commit, merge, tag and push remain separate explicit actions. Skills and guards
+evolve through proposal and review alongside features; changes to approved
+behaviour/policy require the user. Security and workflow changes require guards.
+Detailed extension requirements are in `spec/16-sprint-execution.md`.
+Guided document/conversation intake, cited drafts and maintained project knowledge
+are specified in `spec/17-project-knowledge.md`, also within the approved extension.
+
 **Build**: `PlanSprint0`, `sprints/sprint-0/plan.md`, `sprint0_ready`; the **code
 loop** (spec/15 §2, §4) for Sprint 0 task cards when D17 is on: stub generation from
 contract signatures, `test-writer` → red first → freeze → `implementer` → Verify →

@@ -1,0 +1,16 @@
+   Compiling qboot-core v0.1.0 (/private/tmp/qboot-m11-feature-capability-work/crates/qboot-core)
+   Compiling qboot-testkit v0.1.0 (/private/tmp/qboot-m11-feature-capability-work/crates/qboot-testkit)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 9.49s
+     Running unittests src/lib.rs (target/debug/deps/qboot_core-c093d739408c88a4)
+
+running 7 tests
+test execution::plan::tests::member_reads_share_one_byte_budget_and_refuse_before_io_when_exhausted ... ok
+test execution::plan::tests::a_reviewed_proposal_is_not_an_executable_plan ... ok
+test execution::plan::tests::a_backlog_copy_cannot_replace_the_approved_card ... ok
+test execution::plan::tests::explicit_approval_resolves_exact_cards_without_changing_the_backlog ... ok
+test execution::plan::tests::resolving_a_plan_cannot_rebase_outside_edits ... ok
+test execution::plan::tests::a_resolved_task_cannot_be_used_for_another_project ... ok
+test execution::plan::tests::shared_plan_acceptance_still_rejects_a_task_state_with_another_identity ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 350 filtered out; finished in 5.80s
+

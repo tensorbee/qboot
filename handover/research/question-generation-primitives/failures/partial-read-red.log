@@ -1,0 +1,22 @@
+   Compiling qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+   Compiling qboot-testkit v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-testkit)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 11.39s
+     Running unittests src/lib.rs (target/debug/deps/qboot_core-42371714ff1a0ef5)
+
+running 1 test
+
+thread 'knowledge::store::question_pairs::tests::failed_partial_reads_exhaust_the_shared_budget_before_any_retry' (63702019) panicked at crates/qboot-core/src/knowledge/store/question_pairs.rs:81:13:
+assertion `left == right` failed: uncertain consumption must not become reusable quota
+  left: 229376
+ right: 0
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+test knowledge::store::question_pairs::tests::failed_partial_reads_exhaust_the_shared_budget_before_any_retry ... FAILED
+
+failures:
+
+failures:
+    knowledge::store::question_pairs::tests::failed_partial_reads_exhaust_the_shared_budget_before_any_retry
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 338 filtered out; finished in 0.03s
+
+error: test failed, to rerun pass `-p qboot-core --lib`

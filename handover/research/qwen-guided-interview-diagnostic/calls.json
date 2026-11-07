@@ -1,0 +1,107 @@
+[
+  {
+    "file": "20261106T212509-interviewer-01M6SC0JRDH6R9K76YCY4QT4XW.json",
+    "role": "interviewer",
+    "status": "failed",
+    "error_code": "model.reasoning_exhausted",
+    "attempts": 1,
+    "usage": [
+      {
+        "prompt_tokens": 955,
+        "completion_tokens": 3000,
+        "estimated": false
+      }
+    ],
+    "total_ms": 206507
+  },
+  {
+    "file": "20261106T213133-interviewer-01M6SCC9WGVMSRPNM82HCZ8TXZ.json",
+    "role": "interviewer",
+    "status": "ok",
+    "error_code": null,
+    "attempts": 1,
+    "usage": [
+      {
+        "prompt_tokens": 981,
+        "completion_tokens": 2508,
+        "estimated": false
+      }
+    ],
+    "total_ms": 156054
+  },
+  {
+    "file": "20261106T213409-repairer-01M6SCH29R3MWVDHSJP84BZKYJ.json",
+    "role": "repairer",
+    "status": "ok",
+    "error_code": null,
+    "attempts": 1,
+    "usage": [
+      {
+        "prompt_tokens": 2396,
+        "completion_tokens": 1986,
+        "estimated": false
+      }
+    ],
+    "total_ms": 101328
+  },
+  {
+    "file": "20261106T213550-reviewer-01M6SCM58YPTV7A57NBMVNCNHX.json",
+    "role": "reviewer",
+    "status": "ok",
+    "error_code": null,
+    "attempts": 1,
+    "usage": [
+      {
+        "prompt_tokens": 2320,
+        "completion_tokens": 2220,
+        "estimated": false
+      }
+    ],
+    "total_ms": 152335
+  },
+  {
+    "file": "20261106T213822-reviewer-01M6SCRT2C9FSSPJ25M15F0C9A.json",
+    "role": "reviewer",
+    "status": "ok",
+    "error_code": null,
+    "attempts": 1,
+    "usage": [
+      {
+        "prompt_tokens": 2436,
+        "completion_tokens": 2406,
+        "estimated": false
+      }
+    ],
+    "total_ms": 146014
+  },
+  {
+    "file": "20261106T214049-answer-analyst-01M6SCX96DAT10KXAJPFQTRXP5.json",
+    "role": "answer-analyst",
+    "status": "ok",
+    "error_code": null,
+    "attempts": 1,
+    "usage": [
+      {
+        "prompt_tokens": 2246,
+        "completion_tokens": 3150,
+        "estimated": false
+      }
+    ],
+    "total_ms": 160167
+  },
+  {
+    "file": "20261106T214329-reviewer-01M6SD25N10DQK4C4NGH0TA72N.json",
+    "role": "reviewer",
+    "status": "ok",
+    "error_code": null,
+    "attempts": 1,
+    "usage": [
+      {
+        "prompt_tokens": 3275,
+        "completion_tokens": 2776,
+        "estimated": false
+      }
+    ],
+    "total_ms": 183017
+  }
+]

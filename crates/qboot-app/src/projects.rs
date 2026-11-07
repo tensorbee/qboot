@@ -22,11 +22,52 @@ use crate::{model, prefs, windows};
 pub const EVENT_ENGINE: &str = "engine";
 pub const EVENT_SNAPSHOT: &str = "snapshot";
 pub const EVENT_COPY: &str = "copy_text";
+pub const EVENT_SOURCE_SERVICE: &str = "source_service_changed";
 const RECENT_MAX: usize = 10;
+
+#[cfg(test)]
+#[allow(clippy::unwrap_used)]
+mod source_job_tests {
+    use super::*;
+    #[test]
+    fn source_jobs_are_window_scoped_cancelled_on_close_and_cleared_only_by_their_owner() {
+        let a = tempfile::tempdir().unwrap();
+        let b = tempfile::tempdir().unwrap();
+        qboot_testkit::sprint0::write_project(a.path()).unwrap();
+        qboot_testkit::sprint0::write_project(b.path()).unwrap();
+        let projects = Projects::default();
+        for (label, root) in [("a", a.path()), ("b", b.path())] {
+            projects.lock().insert(
+                label.into(),
+                ProjectWindow {
+                    engine: Engine::open(root, true).unwrap(),
+                    demo: false,
+                    source_job: None,
+                },
+            );
+        }
+        let (_, id, token_a) = projects.begin_source_job("a").unwrap();
+        let (_, _, token_b) = projects.begin_source_job("b").unwrap();
+        assert!(projects.begin_source_job("a").is_err());
+        projects.cancel_source_job("a").unwrap();
+        assert!(token_a.is_cancelled());
+        assert!(!token_b.is_cancelled());
+        projects.finish_source_job("a", "another job");
+        assert!(projects.source_job_running("a"));
+        projects.finish_source_job("a", &id);
+        assert!(!projects.source_job_running("a"));
+        projects.remove("b");
+        assert!(token_b.is_cancelled());
+        assert!(!projects.source_job_running("b"));
+        assert!(projects.begin_source_job("b").is_err());
+        assert!(projects.cancel_source_job("unknown").is_err());
+    }
+}
 
 pub struct ProjectWindow {
     pub engine: Engine,
     pub demo: bool,
+    source_job: Option<(String, tokio_util::sync::CancellationToken)>,
 }
 
 #[derive(Default)]
@@ -48,7 +89,56 @@ impl Projects {
     }
 
     pub fn remove(&self, label: &str) {
-        self.lock().remove(label);
+        if let Some(window) = self.lock().remove(label)
+            && let Some((_, token)) = window.source_job
+        {
+            token.cancel();
+        }
+    }
+
+    fn begin_source_job(
+        &self,
+        label: &str,
+    ) -> Result<(Engine, String, tokio_util::sync::CancellationToken), IpcError> {
+        let mut windows = self.lock();
+        let window = windows
+            .get_mut(label)
+            .ok_or_else(|| IpcError::new("app.no_project", "this window has no project"))?;
+        if window.source_job.is_some() {
+            return Err(IpcError::new(
+                "app.source_busy",
+                "another document extraction is running",
+            ));
+        }
+        let id = qboot_model::CallId::new().0;
+        let token = tokio_util::sync::CancellationToken::new();
+        window.source_job = Some((id.clone(), token.clone()));
+        Ok((window.engine.clone(), id, token))
+    }
+    fn finish_source_job(&self, label: &str, id: &str) {
+        if let Some(window) = self.lock().get_mut(label)
+            && window
+                .source_job
+                .as_ref()
+                .is_some_and(|(current, _)| current == id)
+        {
+            window.source_job = None;
+        }
+    }
+    fn cancel_source_job(&self, label: &str) -> Result<(), IpcError> {
+        let windows = self.lock();
+        let window = windows
+            .get(label)
+            .ok_or_else(|| IpcError::new("app.no_project", "this window has no project"))?;
+        if let Some((_, token)) = &window.source_job {
+            token.cancel();
+        }
+        Ok(())
+    }
+    fn source_job_running(&self, label: &str) -> bool {
+        self.lock()
+            .get(label)
+            .is_some_and(|window| window.source_job.is_some())
     }
 
     /// The window already showing `root`, if any.
@@ -100,6 +190,7 @@ pub fn open_project(app: &AppHandle, path: &Path, demo: bool) -> Result<(), IpcE
         ProjectWindow {
             engine: engine.clone(),
             demo,
+            source_job: None,
         },
     );
     let title = if demo {
@@ -149,6 +240,24 @@ fn forward(app: AppHandle, label: String, engine: &Engine) {
             };
             let mut settings_touched = false;
             for e in &batch {
+                if let Event::Model {
+                    activity: qboot_core::conduct::ModelActivity::Finished { elapsed_ms, .. },
+                } = e
+                    && *elapsed_ms > 10_000
+                {
+                    let snapshot = engine.snapshot();
+                    let screen = snapshot
+                        .current_layer()
+                        .map(crate::notifications::NotificationScreen::from)
+                        .unwrap_or(crate::notifications::NotificationScreen::Sprint0);
+                    crate::notifications::post(
+                        &app,
+                        &label,
+                        screen,
+                        "Model call finished",
+                        &format!("{} · open qboot to inspect the result", snapshot.name),
+                    );
+                }
                 match e {
                     Event::StateChanged { layer, from, to } => {
                         tracing::info!(window = %label, %layer, ?from, ?to, "layer moved");
@@ -230,14 +339,233 @@ fn engine_for(projects: &Projects, window: &str) -> Result<Engine, IpcError> {
 
 // ── commands ─────────────────────────────────────────────────────────────
 
+#[derive(Debug, Clone, Serialize, Deserialize, TS)]
+#[serde(rename_all = "camelCase")]
+pub struct SourceServiceView {
+    pub sources: qboot_core::engine::source_views::DocumentSources,
+    pub worker_available: bool,
+    pub worker_problem: Option<String>,
+    pub extraction_running: bool,
+}
+
+#[tauri::command]
+pub async fn project_sources(
+    window: Window,
+    projects: State<'_, Projects>,
+    extractor: State<'_, crate::extractor::State>,
+    cursor: Option<qboot_core::engine::source_views::SourceCursor>,
+) -> Result<SourceServiceView, IpcError> {
+    let engine = engine_for(&projects, window.label())?;
+    let worker_problem = extractor.worker().err().map(|e| e.to_string());
+    let sources = tokio::task::spawn_blocking(move || engine.document_sources(cursor))
+        .await
+        .map_err(|e| IpcError::new("app.sources", e))?
+        .map_err(err)?;
+    Ok(SourceServiceView {
+        sources,
+        worker_available: worker_problem.is_none(),
+        worker_problem,
+        extraction_running: projects.source_job_running(window.label()),
+    })
+}
+
+#[tauri::command]
+pub async fn project_source(
+    window: Window,
+    projects: State<'_, Projects>,
+    selection: qboot_core::engine::source_views::SourceSelection,
+    before: Option<u64>,
+) -> Result<qboot_core::engine::source_views::DocumentSource, IpcError> {
+    let engine = engine_for(&projects, window.label())?;
+    tokio::task::spawn_blocking(move || engine.document_source(selection, before))
+        .await
+        .map_err(|e| IpcError::new("app.sources", e))?
+        .map_err(err)
+}
+
+#[tauri::command]
+pub async fn project_source_path(
+    window: Window,
+    projects: State<'_, Projects>,
+    path: String,
+) -> Result<qboot_core::engine::source_views::DocumentSource, IpcError> {
+    let engine = engine_for(&projects, window.label())?;
+    tokio::task::spawn_blocking(move || engine.document_source_path(&path))
+        .await
+        .map_err(|e| IpcError::new("app.sources", e))?
+        .map_err(err)
+}
+
+#[tauri::command]
+pub async fn project_refresh_sources(
+    window: Window,
+    projects: State<'_, Projects>,
+) -> Result<(), IpcError> {
+    let engine = engine_for(&projects, window.label())?;
+    tokio::task::spawn_blocking(move || engine.refresh_document_inventory().map(|_| ()))
+        .await
+        .map_err(|e| IpcError::new("app.sources", e))?
+        .map_err(err)
+}
+
+struct SourceJobGuard {
+    app: AppHandle,
+    label: String,
+    id: String,
+    token: tokio_util::sync::CancellationToken,
+}
+impl Drop for SourceJobGuard {
+    fn drop(&mut self) {
+        self.token.cancel();
+        self.app
+            .state::<Projects>()
+            .finish_source_job(&self.label, &self.id);
+        let _ = self.app.emit_to(&self.label, EVENT_SOURCE_SERVICE, ());
+    }
+}
+
+#[tauri::command]
+pub async fn project_extract_source(
+    app: AppHandle,
+    window: Window,
+    projects: State<'_, Projects>,
+    selection: qboot_core::engine::source_views::SourceSelection,
+) -> Result<(), IpcError> {
+    let (engine, id, token) = projects.begin_source_job(window.label())?;
+    let _guard = SourceJobGuard {
+        app: app.clone(),
+        label: window.label().into(),
+        id,
+        token: token.clone(),
+    };
+    let _ = app.emit_to(window.label(), EVENT_SOURCE_SERVICE, ());
+    let worker = app
+        .state::<crate::extractor::State>()
+        .worker()
+        .map_err(err)?;
+    engine
+        .extract_selected_document(
+            &selection,
+            &worker,
+            &qboot_core::knowledge::extractor::Policy::default(),
+            token,
+        )
+        .await
+        .map(|_| ())
+        .map_err(err)
+}
+
+#[tauri::command]
+pub fn project_cancel_source_extraction(
+    window: Window,
+    projects: State<'_, Projects>,
+) -> Result<(), IpcError> {
+    projects.cancel_source_job(window.label())
+}
+
+#[tauri::command]
+pub fn project_calls(
+    window: Window,
+    projects: State<'_, Projects>,
+) -> Result<qboot_core::calls::CallList, IpcError> {
+    engine_for(&projects, window.label())?.calls().map_err(err)
+}
+
+#[tauri::command]
+pub fn project_call(
+    window: Window,
+    projects: State<'_, Projects>,
+    file: String,
+) -> Result<qboot_core::calls::CallDetail, IpcError> {
+    engine_for(&projects, window.label())?
+        .call(&file)
+        .map_err(err)
+}
+
+#[tauri::command]
+pub async fn project_export_call(
+    app: AppHandle,
+    window: Window,
+    projects: State<'_, Projects>,
+    file: String,
+) -> Result<Option<String>, IpcError> {
+    let engine = engine_for(&projects, window.label())?;
+    let (tx, rx) = tokio::sync::oneshot::channel();
+    app.dialog()
+        .file()
+        .set_title("Export call as a test scenario")
+        .pick_folder(move |folder| {
+            let _ = tx.send(folder.and_then(|f| f.into_path().ok()));
+        });
+    let destination = rx.await.map_err(|e| IpcError::new("app.dialog", e))?;
+    let Some(destination) = destination else {
+        return Ok(None);
+    };
+    tokio::task::spawn_blocking(move || {
+        engine
+            .export_call(&file, &destination)
+            .map(Some)
+            .map_err(err)
+    })
+    .await
+    .map_err(|e| IpcError::new("app.export", e))?
+}
+
 #[tauri::command]
 pub async fn project_run(
+    app: AppHandle,
     window: Window,
     projects: State<'_, Projects>,
     command: Command,
 ) -> Result<Outcome, IpcError> {
     let engine = engine_for(&projects, window.label())?;
-    engine.run(command).await.map_err(err)
+    let result = engine.run(command).await.map_err(err);
+    if let Ok(outcome) = &result {
+        let reports = match outcome {
+            Outcome::Checked { reports, .. } | Outcome::ApprovalCheck { reports, .. } => {
+                Some(reports)
+            }
+            _ => None,
+        };
+        if let Some(reports) = reports {
+            let passed = reports.iter().all(|r| r.passed);
+            crate::notifications::post(
+                &app,
+                window.label(),
+                crate::notifications::NotificationScreen::Home,
+                "Checks finished",
+                if passed {
+                    "All required checks passed."
+                } else {
+                    "Some checks need attention. Open qboot to inspect the gate report."
+                },
+            );
+        }
+    }
+    result
+}
+
+#[tauri::command]
+pub async fn project_export_diagrams(
+    app: AppHandle,
+    window: Window,
+    projects: State<'_, Projects>,
+) -> Result<Option<qboot_core::export::DiagramExport>, IpcError> {
+    let engine = engine_for(&projects, window.label())?;
+    let (tx, rx) = tokio::sync::oneshot::channel();
+    app.dialog()
+        .file()
+        .set_title("Export diagrams as text, DOT and Mermaid")
+        .pick_folder(move |folder| {
+            let _ = tx.send(folder.and_then(|f| f.into_path().ok()));
+        });
+    let destination = rx.await.map_err(|e| IpcError::new("app.dialog", e))?;
+    let Some(destination) = destination else {
+        return Ok(None);
+    };
+    tokio::task::spawn_blocking(move || engine.export_diagrams(&destination).map(Some).map_err(err))
+        .await
+        .map_err(|e| IpcError::new("app.export", e))?
 }
 
 #[tauri::command]
@@ -479,4 +807,15 @@ pub fn on_context_menu(app: &AppHandle, id: &str) -> bool {
         notify_error(app, &e);
     }
     true
+}
+
+#[tauri::command]
+pub fn project_story(
+    window: Window,
+    projects: State<'_, Projects>,
+    id: String,
+) -> Result<qboot_core::planning::StoryView, IpcError> {
+    engine_for(&projects, window.label())?
+        .story(&id)
+        .map_err(err)
 }

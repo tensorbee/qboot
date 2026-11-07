@@ -1,0 +1,622 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "qboot/diagram_set.schema.json",
+  "title": "Playback drafter output: diagrams in qboot's diagram IR",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "diagrams",
+    "new_questions",
+    "not_drawn"
+  ],
+  "properties": {
+    "diagrams": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 8,
+      "items": {
+        "$ref": "#/$defs/diagram"
+      }
+    },
+    "new_questions": {
+      "description": "Open questions introduced on diagram elements as ?tmp:N tags.",
+      "type": "array",
+      "maxItems": 12,
+      "items": {
+        "$ref": "common.schema.json#/$defs/new_question"
+      }
+    },
+    "not_drawn": {
+      "description": "Active requirements of the layer that no diagram element cites, each with the reason it is not drawn (G13a, spec/15 §8).",
+      "type": "array",
+      "maxItems": 60,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "reason"
+        ],
+        "properties": {
+          "id": {
+            "$ref": "common.schema.json#/$defs/rid"
+          },
+          "reason": {
+            "type": "string",
+            "maxLength": 160
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "eid": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_-]{0,31}$",
+      "description": "Stable element id; reused across redraws."
+    },
+    "tags": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 4,
+      "items": {
+        "$ref": "common.schema.json#/$defs/tag"
+      }
+    },
+    "label": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 40
+    },
+    "diagram": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "kind",
+        "title"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]{0,47}$"
+        },
+        "kind": {
+          "enum": [
+            "graph",
+            "sequence",
+            "state",
+            "er",
+            "wireframe"
+          ]
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 70
+        },
+        "graph": {
+          "$ref": "#/$defs/graph"
+        },
+        "sequence": {
+          "$ref": "#/$defs/sequence"
+        },
+        "state": {
+          "$ref": "#/$defs/state"
+        },
+        "er": {
+          "$ref": "#/$defs/er"
+        },
+        "wireframe": {
+          "$ref": "#/$defs/wireframe"
+        }
+      },
+      "oneOf": [
+        {
+          "properties": {
+            "kind": {
+              "const": "graph"
+            }
+          },
+          "required": [
+            "graph"
+          ]
+        },
+        {
+          "properties": {
+            "kind": {
+              "const": "sequence"
+            }
+          },
+          "required": [
+            "sequence"
+          ]
+        },
+        {
+          "properties": {
+            "kind": {
+              "const": "state"
+            }
+          },
+          "required": [
+            "state"
+          ]
+        },
+        {
+          "properties": {
+            "kind": {
+              "const": "er"
+            }
+          },
+          "required": [
+            "er"
+          ]
+        },
+        {
+          "properties": {
+            "kind": {
+              "const": "wireframe"
+            }
+          },
+          "required": [
+            "wireframe"
+          ]
+        }
+      ]
+    },
+    "graph": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "direction",
+        "nodes",
+        "edges"
+      ],
+      "properties": {
+        "direction": {
+          "enum": [
+            "LR",
+            "TB"
+          ]
+        },
+        "groups": {
+          "type": "array",
+          "maxItems": 4,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "label",
+              "tags"
+            ],
+            "properties": {
+              "id": {
+                "$ref": "#/$defs/eid"
+              },
+              "label": {
+                "$ref": "#/$defs/label"
+              },
+              "tags": {
+                "$ref": "#/$defs/tags"
+              }
+            }
+          }
+        },
+        "nodes": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 12,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "label",
+              "kind",
+              "tags"
+            ],
+            "properties": {
+              "id": {
+                "$ref": "#/$defs/eid"
+              },
+              "label": {
+                "$ref": "#/$defs/label"
+              },
+              "kind": {
+                "enum": [
+                  "actor",
+                  "system",
+                  "external",
+                  "container",
+                  "store",
+                  "queue",
+                  "screen",
+                  "component"
+                ]
+              },
+              "group": {
+                "$ref": "#/$defs/eid"
+              },
+              "tags": {
+                "$ref": "#/$defs/tags"
+              }
+            }
+          }
+        },
+        "edges": {
+          "type": "array",
+          "maxItems": 20,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "from",
+              "to",
+              "tags"
+            ],
+            "properties": {
+              "id": {
+                "$ref": "#/$defs/eid"
+              },
+              "from": {
+                "$ref": "#/$defs/eid"
+              },
+              "to": {
+                "$ref": "#/$defs/eid"
+              },
+              "label": {
+                "type": "string",
+                "maxLength": 30
+              },
+              "style": {
+                "enum": [
+                  "sync",
+                  "async",
+                  "data"
+                ]
+              },
+              "tags": {
+                "$ref": "#/$defs/tags"
+              }
+            }
+          }
+        }
+      }
+    },
+    "sequence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "participants",
+        "messages"
+      ],
+      "properties": {
+        "participants": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 6,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "label",
+              "tags"
+            ],
+            "properties": {
+              "id": {
+                "$ref": "#/$defs/eid"
+              },
+              "label": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 14
+              },
+              "tags": {
+                "$ref": "#/$defs/tags"
+              }
+            }
+          }
+        },
+        "messages": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 16,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "from",
+              "to",
+              "label",
+              "kind",
+              "tags"
+            ],
+            "properties": {
+              "id": {
+                "$ref": "#/$defs/eid"
+              },
+              "from": {
+                "$ref": "#/$defs/eid"
+              },
+              "to": {
+                "$ref": "#/$defs/eid"
+              },
+              "label": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 28
+              },
+              "kind": {
+                "enum": [
+                  "call",
+                  "return",
+                  "async"
+                ]
+              },
+              "tags": {
+                "$ref": "#/$defs/tags"
+              }
+            }
+          }
+        }
+      }
+    },
+    "state": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "entity",
+        "states",
+        "transitions"
+      ],
+      "properties": {
+        "entity": {
+          "$ref": "#/$defs/label"
+        },
+        "states": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 10,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "label",
+              "tags"
+            ],
+            "properties": {
+              "id": {
+                "$ref": "#/$defs/eid"
+              },
+              "label": {
+                "$ref": "#/$defs/label"
+              },
+              "initial": {
+                "type": "boolean"
+              },
+              "terminal": {
+                "type": "boolean"
+              },
+              "tags": {
+                "$ref": "#/$defs/tags"
+              }
+            }
+          }
+        },
+        "transitions": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 20,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "from",
+              "to",
+              "event",
+              "tags"
+            ],
+            "properties": {
+              "id": {
+                "$ref": "#/$defs/eid"
+              },
+              "from": {
+                "$ref": "#/$defs/eid"
+              },
+              "to": {
+                "$ref": "#/$defs/eid"
+              },
+              "event": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 24
+              },
+              "guard": {
+                "type": "string",
+                "maxLength": 30
+              },
+              "tags": {
+                "$ref": "#/$defs/tags"
+              }
+            }
+          }
+        }
+      }
+    },
+    "er": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "entities",
+        "relations"
+      ],
+      "properties": {
+        "entities": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 8,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "label",
+              "fields",
+              "tags"
+            ],
+            "properties": {
+              "id": {
+                "$ref": "#/$defs/eid"
+              },
+              "label": {
+                "$ref": "#/$defs/label"
+              },
+              "tags": {
+                "$ref": "#/$defs/tags"
+              },
+              "fields": {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 14,
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "name",
+                    "type"
+                  ],
+                  "properties": {
+                    "name": {
+                      "type": "string",
+                      "maxLength": 24
+                    },
+                    "type": {
+                      "type": "string",
+                      "maxLength": 20
+                    },
+                    "key": {
+                      "enum": [
+                        "pk",
+                        "fk",
+                        "none"
+                      ]
+                    },
+                    "tags": {
+                      "type": "array",
+                      "maxItems": 2,
+                      "items": {
+                        "$ref": "common.schema.json#/$defs/tag"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "relations": {
+          "type": "array",
+          "maxItems": 14,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "from",
+              "to",
+              "cardinality",
+              "tags"
+            ],
+            "properties": {
+              "id": {
+                "$ref": "#/$defs/eid"
+              },
+              "from": {
+                "$ref": "#/$defs/eid"
+              },
+              "to": {
+                "$ref": "#/$defs/eid"
+              },
+              "cardinality": {
+                "enum": [
+                  "1-1",
+                  "1-n",
+                  "n-1",
+                  "n-n"
+                ]
+              },
+              "label": {
+                "type": "string",
+                "maxLength": 24
+              },
+              "tags": {
+                "$ref": "#/$defs/tags"
+              }
+            }
+          }
+        }
+      }
+    },
+    "wireframe": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "screen",
+        "lines",
+        "annotations"
+      ],
+      "properties": {
+        "screen": {
+          "$ref": "#/$defs/label"
+        },
+        "lines": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 30,
+          "items": {
+            "type": "string",
+            "maxLength": 74
+          }
+        },
+        "annotations": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 20,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "line",
+              "label",
+              "tags"
+            ],
+            "properties": {
+              "id": {
+                "$ref": "#/$defs/eid"
+              },
+              "line": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 29
+              },
+              "label": {
+                "type": "string",
+                "maxLength": 30
+              },
+              "tags": {
+                "$ref": "#/$defs/tags"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

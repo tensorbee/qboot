@@ -1,0 +1,15 @@
+{
+  "source_sha256": "43c0ed2066ef88d192aecd1619a6f567f7cc8da2c09a93ec82412747f4a3168f",
+  "binary_sha256": "20262b1635def55e8a47ce98bfd064e64ad0cdb7558f6153d843f96d0a7e5deb",
+  "pid": 48812,
+  "soft_cpu_seconds": 1,
+  "hard_cpu_seconds": 2,
+  "returncode": -24,
+  "parent_timeout_seconds": 3.5,
+  "parent_killed": false,
+  "elapsed_seconds": 1.0062,
+  "user_cpu_seconds": 0.9976,
+  "system_cpu_seconds": 0.0036,
+  "stdout": "before Cpu Rlimit { current: None, maximum: None }\nset Cpu Ok(())\nafter Cpu Rlimit { current: Some(1), maximum: Some(2) }\n",
+  "stderr": ""
+}

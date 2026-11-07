@@ -1,0 +1,53 @@
+   Compiling qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+warning: constant `PAGE` is never used
+  --> crates/qboot-core/src/engine/source_views.rs:12:7
+   |
+12 | const PAGE: usize = 50;
+   |       ^^^^
+   |
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+   Compiling qboot-testkit v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-testkit)
+warning: `qboot-core` (lib) generated 1 warning
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 20.09s
+     Running unittests src/lib.rs (target/debug/deps/qboot_core-42371714ff1a0ef5)
+
+running 4 tests
+test engine::source_views::tests::inactive_queries_do_not_create_a_store_or_adopt_legacy_documents ... FAILED
+test engine::source_views::tests::corrupt_checkpoint_is_paused_without_read_side_repair ... FAILED
+test engine::source_views::tests::selected_history_is_retained_across_corrections_removals_and_read_only_reopen ... FAILED
+test engine::source_views::tests::preview_and_pages_are_bounded_and_capture_tails_are_not_observed_versions ... FAILED
+
+failures:
+
+---- engine::source_views::tests::inactive_queries_do_not_create_a_store_or_adopt_legacy_documents stdout ----
+
+thread 'engine::source_views::tests::inactive_queries_do_not_create_a_store_or_adopt_legacy_documents' (64051355) panicked at crates/qboot-core/src/engine/source_views.rs:211:50:
+called `Result::unwrap()` on an `Err` value: Refused("document projection is not implemented")
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- engine::source_views::tests::corrupt_checkpoint_is_paused_without_read_side_repair stdout ----
+
+thread 'engine::source_views::tests::corrupt_checkpoint_is_paused_without_read_side_repair' (64051354) panicked at crates/qboot-core/src/engine/source_views.rs:280:50:
+called `Result::unwrap()` on an `Err` value: Refused("document projection is not implemented")
+
+---- engine::source_views::tests::selected_history_is_retained_across_corrections_removals_and_read_only_reopen stdout ----
+
+thread 'engine::source_views::tests::selected_history_is_retained_across_corrections_removals_and_read_only_reopen' (64051357) panicked at crates/qboot-core/src/engine/source_views.rs:224:50:
+called `Result::unwrap()` on an `Err` value: Refused("document projection is not implemented")
+
+---- engine::source_views::tests::preview_and_pages_are_bounded_and_capture_tails_are_not_observed_versions stdout ----
+
+thread 'engine::source_views::tests::preview_and_pages_are_bounded_and_capture_tails_are_not_observed_versions' (64051356) panicked at crates/qboot-core/src/engine/source_views.rs:261:49:
+called `Result::unwrap()` on an `Err` value: Refused("document projection is not implemented")
+
+
+failures:
+    engine::source_views::tests::corrupt_checkpoint_is_paused_without_read_side_repair
+    engine::source_views::tests::inactive_queries_do_not_create_a_store_or_adopt_legacy_documents
+    engine::source_views::tests::preview_and_pages_are_bounded_and_capture_tails_are_not_observed_versions
+    engine::source_views::tests::selected_history_is_retained_across_corrections_removals_and_read_only_reopen
+
+test result: FAILED. 0 passed; 4 failed; 0 ignored; 0 measured; 345 filtered out; finished in 1.85s
+
+error: test failed, to rerun pass `-p qboot-core --lib`

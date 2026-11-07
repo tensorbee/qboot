@@ -3,7 +3,6 @@
 //! Pure: every function returns the files to write; the engine writes them.
 
 use std::collections::BTreeMap;
-use std::fs;
 
 use serde::{Deserialize, Serialize};
 
@@ -24,6 +23,8 @@ pub struct BatchQuestion {
     pub category: String,
     pub question: String,
     pub why: String,
+    #[serde(default)]
+    pub recommendation_reason: String,
     pub proposed_default: String,
     #[serde(default)]
     pub options: Vec<String>,
@@ -37,6 +38,14 @@ pub struct Contradiction {
     pub between: Vec<String>,
     pub explanation: String,
     pub question: String,
+    #[serde(default)]
+    pub why: String,
+    #[serde(default)]
+    pub recommendation_reason: String,
+    #[serde(default)]
+    pub proposed_default: String,
+    #[serde(default)]
+    pub options: Vec<String>,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
@@ -132,7 +141,9 @@ pub fn earlier_contradictions(
         .questions
         .items
         .iter()
-        .filter(|q| q.layer == scope && q.origin == "contradiction")
+        .filter(|q| {
+            crate::planning::in_scope(&q.layer, &q.story, scope) && q.origin == "contradiction"
+        })
         .filter(|q| q.status == "open" || q.status == "skipped")
         .map(|q| crate::validators::EarlierContradiction {
             qid: q.id.clone(),
@@ -152,7 +163,10 @@ pub fn earlier_contradictions(
 }
 
 pub fn dir(scope: &str) -> String {
-    format!("docs/interview/{scope}")
+    crate::planning::scope_story(scope).map_or_else(
+        || format!("docs/interview/{scope}"),
+        |id| format!("docs/interview/story/{id}"),
+    )
 }
 
 pub fn round_path(scope: &str, n: u32) -> String {
@@ -186,7 +200,10 @@ pub fn code(scope: &str) -> &'static str {
 }
 
 fn read_round(project: &Project, rel: &str) -> Option<RoundFile> {
-    let text = fs::read_to_string(project.root.join(rel)).ok()?;
+    if !project.registered_artifact(rel) {
+        return None;
+    }
+    let text = crate::fsio::read_project_text(&project.root, rel).ok()??;
     RoundFile::parse(rel, &text).ok()
 }
 
@@ -197,7 +214,10 @@ pub fn rounds(project: &Project, scope: &str) -> Vec<(u32, RoundFile)> {
         .files
         .iter()
         .filter(|f| f.starts_with(&prefix) && f.ends_with(".md"))
-        .filter_map(|f| read_round(project, f))
+        .filter_map(|f| {
+            read_round(project, f)
+                .filter(|r| r.layer == scope && r.number > 0 && *f == round_path(scope, r.number))
+        })
         .map(|r| (r.number, r))
         .collect();
     out.sort_by_key(|(n, _)| *n);
@@ -209,64 +229,92 @@ pub fn last_round(project: &Project, scope: &str) -> Option<(u32, RoundFile)> {
 }
 
 pub fn adhoc(project: &Project, scope: &str) -> Option<RoundFile> {
-    read_round(project, &adhoc_path(scope))
+    read_round(project, &adhoc_path(scope)).filter(|r| r.layer == scope && r.number == 0)
 }
 
-/// Answer content per question ID, from every round file of the scope.
+/// Whether a parsed question belongs to this exact canonical answer location.
+/// An ID retained in history does not authorize an answer read or write.
+pub fn owns_question(
+    project: &Project,
+    scope: &str,
+    path: &str,
+    round: &RoundFile,
+    qid: &str,
+) -> bool {
+    let mut rows = project.questions.items.iter().filter(|q| q.id == qid);
+    let Some(row) = rows.next() else {
+        return false;
+    };
+    rows.next().is_none()
+        && crate::planning::in_scope(&row.layer, &row.story, scope)
+        && row.answer_ref == format!("{path}#{qid}")
+        && round.layer == scope
+        && if round.number == 0 {
+            path == adhoc_path(scope)
+        } else {
+            path == round_path(scope, round.number)
+        }
+        && round.questions.iter().filter(|q| q.id == qid).count() == 1
+        && round.answer(qid).is_some()
+}
+
+/// Answer content from canonical locations only, never historical ID matches.
 pub fn answers(project: &Project, scope: &str) -> BTreeMap<String, String> {
     rounds(project, scope)
         .into_iter()
-        .map(|(_, r)| r)
-        .chain(adhoc(project, scope))
-        .flat_map(|r| r.answers.into_iter().map(|a| (a.id, a.content)))
+        .map(|(n, r)| (round_path(scope, n), r))
+        .chain(adhoc(project, scope).map(|r| (adhoc_path(scope), r)))
+        .flat_map(|(path, r)| {
+            r.answers
+                .iter()
+                .filter(|a| owns_question(project, scope, &path, &r, &a.id))
+                .map(|a| (a.id.clone(), a.content.clone()))
+                .collect::<Vec<_>>()
+        })
         .collect()
 }
 
-/// The file holding a question's answer block.
+/// The exact canonical file holding a question's answer block. No ID fallback.
 pub fn file_of(project: &Project, scope: &str, qid: &str) -> Option<(String, RoundFile)> {
-    for (n, r) in rounds(project, scope) {
-        if r.questions.iter().any(|q| q.id == qid) {
-            return Some((round_path(scope, n), r));
-        }
+    let row = project.questions.items.iter().find(|q| q.id == qid)?;
+    let (path, fragment) = row.answer_ref.split_once('#')?;
+    if fragment != qid || !path.starts_with(&format!("{}/", dir(scope))) {
+        return None;
     }
-    let adhoc = adhoc(project, scope)?;
-    adhoc
-        .questions
-        .iter()
-        .any(|q| q.id == qid)
-        .then(|| (adhoc_path(scope), adhoc))
+    let round = read_round(project, path)?;
+    owns_question(project, scope, path, &round, qid).then(|| (path.to_string(), round))
 }
 
 /// The questions whose answers the next analysis takes: the last round plus
 /// ad-hoc questions still open in the store.
 pub fn pending(project: &Project, scope: &str) -> Vec<(String, String)> {
-    let mut out = Vec::new();
-    if let Some((_, r)) = last_round(project, scope) {
-        for q in &r.questions {
-            let a = r
-                .answer(&q.id)
-                .map(|a| a.content.clone())
-                .unwrap_or_default();
-            out.push((q.id.clone(), a));
-        }
-    }
-    if let Some(r) = adhoc(project, scope) {
-        for q in &r.questions {
-            let open = project
-                .questions
-                .items
+    last_round(project, scope)
+        .map(|(n, r)| (round_path(scope, n), r, false))
+        .into_iter()
+        .chain(adhoc(project, scope).map(|r| (adhoc_path(scope), r, true)))
+        .flat_map(|(path, r, is_adhoc)| {
+            r.questions
                 .iter()
-                .any(|s| s.id == q.id && s.status == "open");
-            if open {
-                let a = r
-                    .answer(&q.id)
-                    .map(|a| a.content.clone())
-                    .unwrap_or_default();
-                out.push((q.id.clone(), a));
-            }
-        }
-    }
-    out
+                .filter(|q| owns_question(project, scope, &path, &r, &q.id))
+                .filter(|q| {
+                    !is_adhoc
+                        || project
+                            .questions
+                            .items
+                            .iter()
+                            .any(|s| s.id == q.id && s.status == "open")
+                })
+                .map(|q| {
+                    (
+                        q.id.clone(),
+                        r.answer(&q.id)
+                            .map(|a| a.content.clone())
+                            .unwrap_or_default(),
+                    )
+                })
+                .collect::<Vec<_>>()
+        })
+        .collect()
 }
 
 // ── writing ──────────────────────────────────────────────────────────────
@@ -331,15 +379,18 @@ pub fn start(project: &Project, scope: &str) -> Changes {
     c
 }
 
+pub fn coverage_for<'a>(project: &'a Project, scope: &str) -> Option<&'a Coverage> {
+    match crate::planning::scope_story(scope) {
+        Some(id) => project.story_coverage.get(id),
+        None => Layer::ALL
+            .into_iter()
+            .find(|l| crate::state::layer_key(*l) == scope)
+            .and_then(|l| project.coverage.get(&l)),
+    }
+}
+
 fn coverage_of(project: &Project, scope: &str) -> Coverage {
-    project
-        .coverage
-        .get(
-            &Layer::ALL
-                .into_iter()
-                .find(|l| crate::state::layer_key(*l) == scope)
-                .unwrap_or(Layer::Vision),
-        )
+    coverage_for(project, scope)
         .cloned()
         .unwrap_or_else(|| Coverage {
             layer: scope.into(),
@@ -372,23 +423,33 @@ fn add_contradictions(
             category: "contradictions".into(),
             priority: 1,
             text: k.question.clone(),
-            why: format!("{} ({})", k.explanation, k.between.join(", ")),
-            default: String::new(),
-            options: Vec::new(),
+            why: format!(
+                "{} ({})",
+                crate::operator_question::canonical_why(
+                    &format!("{} {}", k.explanation, k.why),
+                    &k.recommendation_reason
+                ),
+                k.between.join(", ")
+            ),
+            default: k.proposed_default.clone(),
+            options: k.options.clone(),
             blocks: Vec::new(),
             answer: String::new(),
         });
         p.questions.items.push(Question {
             id: id.clone(),
-            layer: scope.into(),
-            story: String::new(),
+            layer: crate::planning::scope_parts(scope).0.into(),
+            story: crate::planning::scope_parts(scope).1.into(),
             round,
             category: "contradictions".into(),
             priority: 1,
             text: k.question.clone(),
-            why: k.explanation.clone(),
-            proposed_default: String::new(),
-            options: Vec::new(),
+            why: crate::operator_question::canonical_why(
+                format!("{} {}", k.explanation, k.why).trim(),
+                &k.recommendation_reason,
+            ),
+            proposed_default: k.proposed_default.clone(),
+            options: k.options.clone(),
             blocks: Vec::new(),
             mandatory: true,
             origin: "contradiction".into(),
@@ -439,7 +500,7 @@ pub fn apply_batch(
             category: q.category.trim().to_lowercase(),
             priority: q.priority,
             text: q.question.clone(),
-            why: q.why.clone(),
+            why: crate::operator_question::canonical_why(&q.why, &q.recommendation_reason),
             default: q.proposed_default.clone(),
             options: q.options.clone(),
             blocks: q.blocks.clone(),
@@ -447,13 +508,13 @@ pub fn apply_batch(
         });
         p.questions.items.push(Question {
             id: id.clone(),
-            layer: scope.into(),
-            story: String::new(),
+            layer: crate::planning::scope_parts(scope).0.into(),
+            story: crate::planning::scope_parts(scope).1.into(),
             round: n,
             category: q.category.trim().to_lowercase(),
             priority: q.priority,
             text: q.question.clone(),
-            why: q.why.clone(),
+            why: crate::operator_question::canonical_why(&q.why, &q.recommendation_reason),
             proposed_default: q.proposed_default.clone(),
             options: q.options.clone(),
             blocks: q.blocks.clone(),
@@ -487,8 +548,60 @@ pub fn apply_batch(
         &mut c,
     ));
     refresh_open(&p, scope, &mut coverage);
+    if batch.questions.is_empty() && batch.contradictions.is_empty() {
+        mark_empty_round(&p, scope, &mut coverage);
+    }
     c.stores(&p, &ids, scope, Some(&coverage));
     (c, made)
+}
+
+fn mark_empty_round(project: &Project, scope: &str, coverage: &mut Coverage) {
+    // An accepted empty question batch cannot introduce requirements. There is
+    // nothing to send to the analyst, but coverage and mandatory questions still
+    // have to pass G3 in full.
+    coverage
+        .extra
+        .insert(LAST_NEW.into(), toml::Value::Integer(0));
+    let mut after = project.clone();
+    if let Some(id) = crate::planning::scope_story(scope) {
+        after.story_coverage.insert(id.into(), coverage.clone());
+    } else if let Some(layer) = Layer::ALL
+        .into_iter()
+        .find(|l| crate::state::layer_key(*l) == scope)
+    {
+        after.coverage.insert(layer, coverage.clone());
+    }
+    coverage.stop_rule_met = crate::gates::g3(&after, scope).passed;
+}
+
+/// Upgrade an empty round accepted by an older qboot version through the normal
+/// Ingest command. No answers or requirements are invented and no model runs.
+pub fn complete_empty_round(project: &Project, scope: &str) -> Option<(Changes, RoundSummary)> {
+    let (n, round) = last_round(project, scope)?;
+    if !round.questions.is_empty()
+        || project
+            .questions
+            .items
+            .iter()
+            .any(|q| crate::planning::in_scope(&q.layer, &q.story, scope) && q.status == "open")
+    {
+        return None;
+    }
+    let mut coverage = coverage_of(project, scope);
+    mark_empty_round(project, scope, &mut coverage);
+    let mut changes = Changes::default();
+    changes.put(coverage_path(scope), stores::write(&coverage));
+    changes.put(
+        format!("{}/coverage.md", dir(scope)),
+        views::coverage(&coverage),
+    );
+    Some((
+        changes,
+        RoundSummary {
+            round: n,
+            ..RoundSummary::default()
+        },
+    ))
 }
 
 /// Each category's `open_questions` from the store.
@@ -498,7 +611,11 @@ fn refresh_open(p: &Project, scope: &str, coverage: &mut Coverage) {
             .questions
             .items
             .iter()
-            .filter(|q| q.layer == scope && q.status == "open" && cat_eq(&q.category, &k.name))
+            .filter(|q| {
+                crate::planning::in_scope(&q.layer, &q.story, scope)
+                    && q.status == "open"
+                    && cat_eq(&q.category, &k.name)
+            })
             .map(|q| q.id.clone())
             .collect();
     }
@@ -547,7 +664,7 @@ pub struct CoverageChange {
 }
 
 /// The round summary card (spec/09 §5.6).
-#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
 #[cfg_attr(feature = "ts", derive(ts_rs::TS))]
 pub struct RoundSummary {
@@ -596,8 +713,8 @@ pub fn apply_analysis(
         keys.insert(r.key.clone(), id.clone());
         p.requirements.items.push(Requirement {
             id: id.clone(),
-            layer: scope.into(),
-            story: String::new(),
+            layer: crate::planning::scope_parts(scope).0.into(),
+            story: crate::planning::scope_parts(scope).1.into(),
             text: r.text.clone(),
             sources: r.sources.clone(),
             status: "active".into(),
@@ -612,7 +729,11 @@ pub fn apply_analysis(
     }
     for s in &a.superseded {
         let by = keys.get(&s.by).cloned().unwrap_or_else(|| s.by.clone());
-        if let Some(old) = p.requirements.items.iter_mut().find(|r| r.id == s.old) {
+        if let Some(old) = p.requirements.items.iter_mut().find(|r| {
+            r.id == s.old
+                && r.status == "active"
+                && crate::planning::in_scope(&r.layer, &r.story, scope)
+        }) {
             old.status = "superseded".into();
             old.superseded_by = by.clone();
             summary.superseded.push(SupersededItem {
@@ -626,8 +747,8 @@ pub fn apply_analysis(
         let id = ids.next(&format!("A-{}", code(scope)));
         p.assumptions.items.push(Assumption {
             id: id.clone(),
-            layer: scope.into(),
-            story: String::new(),
+            layer: crate::planning::scope_parts(scope).0.into(),
+            story: crate::planning::scope_parts(scope).1.into(),
             text: x.text.clone(),
             source: x.source.clone(),
             kind: if x.kind == "skipped" {
@@ -644,12 +765,11 @@ pub fn apply_analysis(
         });
     }
     for r in &a.retired {
-        if let Some(x) = p
-            .assumptions
-            .items
-            .iter_mut()
-            .find(|x| x.id == r.id && x.status == "active")
-        {
+        if let Some(x) = p.assumptions.items.iter_mut().find(|x| {
+            x.id == r.id
+                && x.status == "active"
+                && crate::planning::in_scope(&x.layer, &x.story, scope)
+        }) {
             x.status = "retired".into();
             x.extra.insert(
                 "retired_reason".into(),
@@ -745,6 +865,10 @@ pub fn apply_analysis(
         .find(|l| crate::state::layer_key(*l) == scope)
     {
         after.coverage.insert(layer, coverage.clone());
+    } else if let Some(id) = crate::planning::scope_story(scope) {
+        after
+            .story_coverage
+            .insert(id.to_string(), coverage.clone());
     }
     coverage.stop_rule_met = crate::gates::g3(&after, scope).passed;
     c.stores(&p, &ids, scope, Some(&coverage));
@@ -776,8 +900,8 @@ pub fn answer_category(
     };
     p.questions.items.push(Question {
         id: id.clone(),
-        layer: scope.into(),
-        story: String::new(),
+        layer: crate::planning::scope_parts(scope).0.into(),
+        story: crate::planning::scope_parts(scope).1.into(),
         round,
         category: category.into(),
         priority: 1,
@@ -825,6 +949,10 @@ pub enum AnswerKind {
 #[cfg_attr(feature = "ts", derive(ts_rs::TS))]
 pub struct QuestionCard {
     pub id: String,
+    /// The displayed semantics; this alone grants no canonical write authority.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    #[cfg_attr(feature = "ts", ts(optional))]
+    pub question_fingerprint: Option<String>,
     pub category: String,
     pub priority: u32,
     pub text: String,
@@ -929,6 +1057,11 @@ pub fn view(project: &Project, scope: &str) -> InterviewView {
             let Some(s) = project.questions.items.iter().find(|s| s.id == q.id) else {
                 continue;
             };
+            // IDs alone do not establish membership in the displayed source.
+            // Preserve old rows, but pair only their exact canonical answer ref.
+            if !owns_question(project, scope, path, r, &q.id) {
+                continue;
+            }
             let open = s.status == "open";
             if *is_adhoc && !open {
                 continue;
@@ -946,6 +1079,8 @@ pub fn view(project: &Project, scope: &str) -> InterviewView {
             };
             questions.push(QuestionCard {
                 id: s.id.clone(),
+                question_fingerprint: crate::knowledge::input::question_context_from_row(s, scope)
+                    .and_then(|context| context.fingerprint().ok()),
                 category: s.category.clone(),
                 priority: s.priority,
                 text: s.text.clone(),

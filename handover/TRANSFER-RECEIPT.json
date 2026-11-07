@@ -1,0 +1,28 @@
+{
+  "scope": "Documentation and portable recovery additions after the verified application checkpoint; no production source changes.",
+  "verified_checkpoint": "handover/research/decision-packet-and-question-assessment/manifest.json",
+  "source_census_documentation_changes": [
+    {
+      "path": ".gitignore",
+      "before_sha256": "bd98a350fa9a1a2920a73c79128979937ae5ebc2b06b2f1b0dd6de6672ea39c3",
+      "after_sha256": "68592dbbca1359e24c5750617a5f1549c6af4fa3b52a06cb3a66fcaf54f50ea9"
+    },
+    {
+      "path": "CLAUDE.md",
+      "before_sha256": "dc87db72b2e594bf7851d887b31dce0861ac3c51eee9abbd19b4dfa5eb337abc",
+      "after_sha256": "e7acd040a2e11bd625564b4e82e8d13b41349ec5a4d85fc3c737cf41712d1f21"
+    },
+    {
+      "path": "README.md",
+      "before_sha256": "2a4583473f98db0c12577c63625d54e8fd1bf75d941e18b7bc9a28884d2e82bc",
+      "after_sha256": "1ca52f1cf1d0e59497ed951a21dbac1a833036ba24e98614085f46bb85d1e0b0"
+    }
+  ],
+  "immutable_evidence_hashes_verified": 131,
+  "prototype_patch": "handover/work-in-progress/feature-design-source.patch",
+  "prototype_validation": "git apply --check passes against current main working tree; scratch application output hashes verified separately.",
+  "pilot_export": "handover/pilot-m11-stopped.manifest.json",
+  "test_note": "Application code is unchanged from full CI 465.4s, Linux 543 selected tests and native signature/extractor validation; transfer documentation/archives were checked separately.",
+  "pre_transfer_git_head": "95fda65e54ef8fe67e285a8afbc1b5bdef78e0f8",
+  "whitespace_check": "Active source and handover prose checked; raw immutable research logs, unified patch payload and PDF fixtures excluded from whitespace normalization."
+}

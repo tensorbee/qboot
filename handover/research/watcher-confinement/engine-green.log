@@ -1,0 +1,14 @@
+    Blocking waiting for file lock on build directory
+   Compiling qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1.38s
+     Running tests/engine.rs (target/debug/deps/engine-b2d30f52ec5d0e07)
+
+running 5 tests
+test demo_files_round_trip_byte_for_byte ... ok
+test parse_errors_are_reported_with_file_and_line ... ok
+test a_second_open_is_read_only_until_the_first_closes ... ok
+test qboot_writes_are_tagged_and_check_writes_a_report ... ok
+test external_edit_moves_layers_within_one_second ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.29s
+

@@ -1,0 +1,15 @@
+   Compiling qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+   Compiling qboot-testkit v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-testkit)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 6.53s
+     Running unittests src/lib.rs (target/debug/deps/qboot_core-42371714ff1a0ef5)
+
+running 6 tests
+test conduct::code::configuration::tests::declarations_preserve_inheritance_without_inventing_effective_configuration ... ok
+test conduct::code::configuration::tests::facts_refuse_changed_removed_inserted_and_nonordinary_manifests ... ok
+test conduct::code::configuration::tests::pinned_configuration_is_literal_data_and_fully_charged_to_the_author_budget ... ok
+test conduct::code::configuration::tests::manifest_and_task_admission_bounds_fail_closed ... ok
+test conduct::code::configuration::tests::custom_code_prompts_cannot_drop_mandatory_inputs_to_fit_a_budget ... ok
+test conduct::code::configuration::tests::aggregate_reads_and_emitted_facts_share_bounded_admission ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 321 filtered out; finished in 0.03s
+

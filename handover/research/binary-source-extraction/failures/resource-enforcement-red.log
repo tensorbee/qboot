@@ -1,0 +1,19 @@
+   Compiling qboot-extract-worker v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-extract-worker)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1.05s
+     Running tests/limits.rs (target/debug/deps/limits-4ff89da9b35142a1)
+
+running 1 test
+
+thread 'installed_limits_really_refuse_allocation_and_terminate_cpu_work' (61531055) panicked at crates/qboot-extract-worker/tests/limits.rs:47:28:
+Output { status: ExitStatus(unix_wait_status(25856)), stdout: "\nrunning 1 test\ninstalled\ntest resource_probe_child ... FAILED\n\nfailures:\n\nfailures:\n    resource_probe_child\n\ntest result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s\n\n", stderr: "\nthread 'resource_probe_child' (61531057) panicked at crates/qboot-extract-worker/tests/limits.rs:17:9:\nallocation exceeded the installed headroom\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\n" }
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+test installed_limits_really_refuse_allocation_and_terminate_cpu_work ... FAILED
+
+failures:
+
+failures:
+    installed_limits_really_refuse_allocation_and_terminate_cpu_work
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.01s
+
+error: test failed, to rerun pass `-p qboot-extract-worker --test limits`

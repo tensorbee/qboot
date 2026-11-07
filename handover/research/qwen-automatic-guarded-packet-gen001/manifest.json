@@ -1,0 +1,396 @@
+{
+  "source_count": 738,
+  "evidence_files": 78,
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 2743,
+      "sha256": "b0dc5e5f1af3c5b404f50d244157137d0f48c00d9c6539b522c194096dded4e7"
+    },
+    {
+      "path": "binary.json",
+      "bytes": 134,
+      "sha256": "819b93369cb984945c0e9123e4f63db322ca254d58d9c4f6dbe8933dc95dd152"
+    },
+    {
+      "path": "calls-summary.json",
+      "bytes": 3407,
+      "sha256": "be535147270086bc4e63e63aefaf41e195f0e014fe6a5890358feb3dcd856c6e"
+    },
+    {
+      "path": "independent-assessment.json",
+      "bytes": 1261,
+      "sha256": "dde2b9adf639131ceb3b37674333c5895affac8e944454ef38c58d560a6a3acd"
+    },
+    {
+      "path": "model-after/ps.json",
+      "bytes": 316,
+      "sha256": "a12a164469e95bcaf7d46a4022eaaf83743decf0e0b01295925e7fc8ae76e215"
+    },
+    {
+      "path": "model-after/tags.json",
+      "bytes": 383,
+      "sha256": "6dcb9c59ff1e73a95cca9d4164550d605dd83b621627d7e329ae730d90f3e5e2"
+    },
+    {
+      "path": "model-after/version.json",
+      "bytes": 27,
+      "sha256": "8047f43099d42520582f27c6fbccb41c5eb01a21501a6ed1f9c9d41db2c8a2f5"
+    },
+    {
+      "path": "model-before/ps.json",
+      "bytes": 317,
+      "sha256": "a9d98ec2324df7223f2db94b6d2a52333677eb679c7fd2758698ef31c40de8cc"
+    },
+    {
+      "path": "model-before/tags.json",
+      "bytes": 383,
+      "sha256": "6dcb9c59ff1e73a95cca9d4164550d605dd83b621627d7e329ae730d90f3e5e2"
+    },
+    {
+      "path": "model-before/version.json",
+      "bytes": 27,
+      "sha256": "8047f43099d42520582f27c6fbccb41c5eb01a21501a6ed1f9c9d41db2c8a2f5"
+    },
+    {
+      "path": "outcome.json",
+      "bytes": 242,
+      "sha256": "7335cba5ccf6a171e8812260a9c6ba919c9d0c8b451d9e5ce236293e6aec310d"
+    },
+    {
+      "path": "project/.gitignore",
+      "bytes": 44,
+      "sha256": "4fe8086891ea821e20614bd7285fdf3ebf06ed55ca4c8dde308694eb93759e3f"
+    },
+    {
+      "path": "project/.qboot/ids.toml",
+      "bytes": 23,
+      "sha256": "ff103d025af12ef43547508901a9372e8d494dca5be252fdd45b30d2de39567c"
+    },
+    {
+      "path": "project/.qboot/knowledge/documents.json",
+      "bytes": 268,
+      "sha256": "2b3a98e65b31863ad0fab3fbf1db0560f38b356c0268ee6f818ca78b589858f4"
+    },
+    {
+      "path": "project/.qboot/knowledge/init.json",
+      "bytes": 5460,
+      "sha256": "db0cc91e2593ddd3de65c958c0e61c1ab9959c9061640ad90e10d279e3d43866"
+    },
+    {
+      "path": "project/.qboot/lock",
+      "bytes": 6,
+      "sha256": "a63e7a36dc690d5b4e0cfc6b6f57ccf40492b8a04dffb34112f9ef75fb893322"
+    },
+    {
+      "path": "project/.qboot/log/calls/20261107T021526-interviewer-01M6SWM3NVB61DA26XBXD71BX0.json",
+      "bytes": 27834,
+      "sha256": "8df4f49fbefbe6cf46425e76de1c287e037b8f3d8740c094909dd6f72ba4fa43"
+    },
+    {
+      "path": "project/.qboot/log/calls/20261107T021613-repairer-01M6SWNJ61H5GH15WJDKAZPB3A.json",
+      "bytes": 26467,
+      "sha256": "03e2ae13eda84e5eae7a322b097b1d94ae9c66b2045308bd88c7f6949d27f504"
+    },
+    {
+      "path": "project/.qboot/log/calls/20261107T021647-reviewer-01M6SWPJQ5ZWNZKTSJSVF7AC37.json",
+      "bytes": 30282,
+      "sha256": "cc380531d3178bd50b52b2fb4dd839030ac3660b223a047379e1d70c2861394f"
+    },
+    {
+      "path": "project/.qboot/log/calls/20261107T021733-reviewer-01M6SWR07YN1050S9ZWWA7GG64.json",
+      "bytes": 124881,
+      "sha256": "fde0ba4524bc90de79bf9746ca9af49a3a7c6a3cf10652a3ebe3a767efc29314"
+    },
+    {
+      "path": "project/.qboot/prompts/answer-analyst.md",
+      "bytes": 2795,
+      "sha256": "f67b055074a5797755a33b60dedda6e06ab840b07ab47242f9163e6ea3737d44"
+    },
+    {
+      "path": "project/.qboot/prompts/implementer.md",
+      "bytes": 1305,
+      "sha256": "a908d5cb52532fc4a05a7ae250a413e89c90526dac98e7b595ba93748f6ed778"
+    },
+    {
+      "path": "project/.qboot/prompts/interviewer.md",
+      "bytes": 4625,
+      "sha256": "1b06960c0a7d8dea9deca8ac6e2874ea37389da86b67ea7753c5c4c9313634dd"
+    },
+    {
+      "path": "project/.qboot/prompts/playback.md",
+      "bytes": 2783,
+      "sha256": "5d098088d91ce6962c81a03f37a87bf9026ce0259e0f3453a98b920bc1c4bdfe"
+    },
+    {
+      "path": "project/.qboot/prompts/question-framer.md",
+      "bytes": 1250,
+      "sha256": "567a76b29cc9819ed581e42e9c71defd7bd4039f64471909cbb936a25ff1b134"
+    },
+    {
+      "path": "project/.qboot/prompts/repairer.md",
+      "bytes": 2571,
+      "sha256": "147b592433a509c6ad7538c487206aed417dde794c23ca91710d94919d443dee"
+    },
+    {
+      "path": "project/.qboot/prompts/reviewer.md",
+      "bytes": 3967,
+      "sha256": "271a2c0ae75060caa93450c8ff62810615dc25c43579d8859eacef2feae21db3"
+    },
+    {
+      "path": "project/.qboot/prompts/spec-writer.md",
+      "bytes": 2068,
+      "sha256": "150887947bd75a96cdc8500de4e05b6673dea93b8a29d8be8ab7ada2696c759c"
+    },
+    {
+      "path": "project/.qboot/prompts/story-splitter.md",
+      "bytes": 1925,
+      "sha256": "133715a39aac01c02f5420c1d2d483a2a416d7947b14b782907be65b8dcb664c"
+    },
+    {
+      "path": "project/.qboot/prompts/task-carder.md",
+      "bytes": 2339,
+      "sha256": "7db3d878ac788c1a7dc2973101c7ac851a586ef4642390df562bf8051e4e120b"
+    },
+    {
+      "path": "project/.qboot/prompts/test-auditor.md",
+      "bytes": 1163,
+      "sha256": "f32430ca07559fda695dd4e9a7151d61d75196ab18ff47f6e54924f4cd56710a"
+    },
+    {
+      "path": "project/.qboot/prompts/test-lister.md",
+      "bytes": 1023,
+      "sha256": "facd1e263052db020e9b4f5927cd23565b7274169806b4eedaa64769c9af52c8"
+    },
+    {
+      "path": "project/.qboot/prompts/test-writer.md",
+      "bytes": 1721,
+      "sha256": "147bf09acb244a660cb9705b9aadd1c0b2c0be0c4daa6a993949164c281a0bb6"
+    },
+    {
+      "path": "project/.qboot/prompts/wireframer.md",
+      "bytes": 1860,
+      "sha256": "977162ef64d50607b32288ced2e04a5fcefcaffae53dd35c5ff7822dba87a9ae"
+    },
+    {
+      "path": "project/.qboot/review/20261107021526-question_batch-1c9d.decision-packet.json",
+      "bytes": 7257,
+      "sha256": "a1314cabb4484fe883a98df0be2648fd72eaa454616e54b45ca4927c2c7737d3"
+    },
+    {
+      "path": "project/.qboot/review/20261107021526-question_batch-1c9d.toml",
+      "bytes": 5498,
+      "sha256": "1c19dce1a8ac2d884b91071c4851a5adb1dd071cfc59bf58255771a62f2f42b5"
+    },
+    {
+      "path": "project/.qboot/schemas/answer_analysis.schema.json",
+      "bytes": 2948,
+      "sha256": "fc8232bc3389a1f9579a528da94995bfb114b7e8094864b113f8fb3fff65f7fa"
+    },
+    {
+      "path": "project/.qboot/schemas/code_change.schema.json",
+      "bytes": 1645,
+      "sha256": "8ea6c7fb77d86086eba23d144159a69eacf666bfffbb27fdf8d343df01d46ab2"
+    },
+    {
+      "path": "project/.qboot/schemas/common.schema.json",
+      "bytes": 4417,
+      "sha256": "592d0333fe4b625d984fb6a633bd2c5d5213f7adfa95306462de3eb039d185ff"
+    },
+    {
+      "path": "project/.qboot/schemas/diagram_set.schema.json",
+      "bytes": 14476,
+      "sha256": "037f1bbe4781b78b5d9a97a5d2825eb215dfae257161fbb11d53d991a5c808cc"
+    },
+    {
+      "path": "project/.qboot/schemas/question_assessment.schema.json",
+      "bytes": 3271,
+      "sha256": "7157dee415fc95bbf80e3961cde8e79681e97d99359916d5d0bd9f76f1a1e01c"
+    },
+    {
+      "path": "project/.qboot/schemas/question_batch.schema.json",
+      "bytes": 3781,
+      "sha256": "007d51bf5ce0b955b9e19fd6cdf613b05d5e22e37f2e643f54eadf1151e7bcb9"
+    },
+    {
+      "path": "project/.qboot/schemas/question_framing.schema.json",
+      "bytes": 213,
+      "sha256": "d2c96cc87b1cc751886a1aebc9163da3baed7f7553f01059edae4c4ebae90826"
+    },
+    {
+      "path": "project/.qboot/schemas/review_findings.schema.json",
+      "bytes": 4815,
+      "sha256": "7e23bfd1e59ce550c60529c1335346f7c4a9c6cf1e668bb5575caaaf34fd98fd"
+    },
+    {
+      "path": "project/.qboot/schemas/spec_draft.schema.json",
+      "bytes": 3435,
+      "sha256": "e05616ed11df5649cf41ee97a5206b0c9d845316e925cc69874ac23b82e0767a"
+    },
+    {
+      "path": "project/.qboot/schemas/story_set.schema.json",
+      "bytes": 2446,
+      "sha256": "be002daa63a15791daea38a84e06f46d3a20289360f2ad147c6a9fcf3fc4a451"
+    },
+    {
+      "path": "project/.qboot/schemas/task_cards.schema.json",
+      "bytes": 2446,
+      "sha256": "93ca1dacff052e522d31d5827f42de6c044211c62bf03ddeb374cefdc264b71e"
+    },
+    {
+      "path": "project/.qboot/schemas/test_audit.schema.json",
+      "bytes": 881,
+      "sha256": "9438c86a9445c1798a4e56f2ed58977fd4bc7e879970732b7734670258d9f4db"
+    },
+    {
+      "path": "project/.qboot/schemas/test_dispute.schema.json",
+      "bytes": 784,
+      "sha256": "af378f16af8a50e67e39d01defb15003b6cebf6830300cb4f238842f33335bf2"
+    },
+    {
+      "path": "project/.qboot/schemas/test_list.schema.json",
+      "bytes": 1397,
+      "sha256": "8c89de779083d347beb9346957065e0bf359bd8dfc6dfbb96f2334ea72bd49c1"
+    },
+    {
+      "path": "project/.qboot/state.toml",
+      "bytes": 1356,
+      "sha256": "943dfaaa269095004bec16ff9a665b982a6a291b2b67fc57042d687647d4f4be"
+    },
+    {
+      "path": "project/CONVENTIONS.md",
+      "bytes": 1590,
+      "sha256": "08a21c5523588850e7aed002e7f7d2996d20c524217b651e0c3397bc1126ccf6"
+    },
+    {
+      "path": "project/Cargo.toml",
+      "bytes": 88,
+      "sha256": "e794af4b117f0f011d8f720eacd5731398a91f065c269028e4d923d2607e376b"
+    },
+    {
+      "path": "project/crates/packet-gen001/Cargo.toml",
+      "bytes": 148,
+      "sha256": "ec8f44981748fc3ff3c57db34d24ca60c2e515dd65b4ece41bb658aaa46875f4"
+    },
+    {
+      "path": "project/crates/packet-gen001/src/main.rs",
+      "bytes": 89,
+      "sha256": "bd363de3b7a32c4e4641c6316cd8748f3cd0580fd7671ad3b6db504746492d95"
+    },
+    {
+      "path": "project/crates/packet-gen001-core/Cargo.toml",
+      "bytes": 116,
+      "sha256": "d4305e428b39452bc51bd980eebdaa957fbd321ed1336d9028dbd0c5f723276a"
+    },
+    {
+      "path": "project/crates/packet-gen001-core/src/lib.rs",
+      "bytes": 262,
+      "sha256": "5be434c19dea8e9866ec60b3c174391d36c60473691c040b09778f55b7a2c98b"
+    },
+    {
+      "path": "project/docs/assumptions.md",
+      "bytes": 1312,
+      "sha256": "0060bcafd86834cb85b1d2ac9496223cb11a9581326dac663042165fdefa2087"
+    },
+    {
+      "path": "project/docs/assumptions.toml",
+      "bytes": 1984,
+      "sha256": "b02a93e867d06adb0ba4e7bcf7c43bd016bc7cd778c223c781b1738ad2b0271e"
+    },
+    {
+      "path": "project/docs/diagrams/conventions.md",
+      "bytes": 3096,
+      "sha256": "d26cd768dc4d7b18ffb9b7091a0eb07c6fb5d50120e82df1a1dc7cb15679d946"
+    },
+    {
+      "path": "project/docs/intake.md",
+      "bytes": 424,
+      "sha256": "eeab4a2257f93d124696f859f743564147c53e42710c53107ef5592bf70a7802"
+    },
+    {
+      "path": "project/docs/interview/vision/coverage.md",
+      "bytes": 407,
+      "sha256": "badbc40c473e91873ff6b03b6c0daccaade96ef50fa490e36a5f6b6d95a92063"
+    },
+    {
+      "path": "project/docs/interview/vision/coverage.toml",
+      "bytes": 759,
+      "sha256": "c2d9b16374eea6d37a7ef76bda6e79b0cb39b42786506f4e45b491a00200497f"
+    },
+    {
+      "path": "project/docs/interview/vision/round-01.md",
+      "bytes": 1334,
+      "sha256": "a8470a20da372d85c46e3de6842fb994418fc0330635921f45979fea021743bb"
+    },
+    {
+      "path": "project/docs/questions.md",
+      "bytes": 366,
+      "sha256": "a862df9c6cba9da715731fad38743b079474f5ff09300fe8e79e6ada1f10c020"
+    },
+    {
+      "path": "project/docs/questions.toml",
+      "bytes": 1324,
+      "sha256": "5bdab24429189159994b8a575a63d510a57a5ab0be67a7215583b1abfdbd312e"
+    },
+    {
+      "path": "project/docs/reports/reviews/20261107-021613-round-01.md",
+      "bytes": 718,
+      "sha256": "73df81a8ed225525814acf573f8544fdd6493a7151655eb8d8a7fb91a0ab0112"
+    },
+    {
+      "path": "project/docs/requirements.md",
+      "bytes": 88,
+      "sha256": "1fd0b5c908652dfa2fff8ac080845f3356bbeef207f81ce7cb29561c755d272d"
+    },
+    {
+      "path": "project/docs/requirements.toml",
+      "bytes": 17,
+      "sha256": "f5b09cc614f15557e422a5c6760ecb4e52cea2e2d6988ef8fad857efb06d21d4"
+    },
+    {
+      "path": "project/lessons.md",
+      "bytes": 104,
+      "sha256": "341ef5385de703fb04f4eaae676424388e67abe95cc6fad5bd9649a97b1faff1"
+    },
+    {
+      "path": "project/qboot.toml",
+      "bytes": 987,
+      "sha256": "92ac39984840a82c0384bd1201556f5ddb978458ef0eceaece20596bd329302b"
+    },
+    {
+      "path": "project/scripts/check.sh",
+      "bytes": 448,
+      "sha256": "6aecfddc2ca4512b248fbd07b8bb0c2876260f160edc233ae100fa52b53a2130"
+    },
+    {
+      "path": "run.log",
+      "bytes": 5279,
+      "sha256": "9390696a575221163d1401a6deff0986297e15954b48a9f185fcba81e9cd6cdd"
+    },
+    {
+      "path": "seed.log",
+      "bytes": 71,
+      "sha256": "e83c51e83c569a966640cfa21902ab82d675e796f114f482a7bca98e9d7f173d"
+    },
+    {
+      "path": "setup.json",
+      "bytes": 2960,
+      "sha256": "1776bc51791aa6b5de1b56dbd519ccb3949c7bef0012e5c4bff502e5b077d4d9"
+    },
+    {
+      "path": "snapshot.json",
+      "bytes": 10206,
+      "sha256": "57e331dc40a2bfe2b1f5fda68ad63c858a6ae480bc6e43a9ed2f1c1a5a3d9c66"
+    },
+    {
+      "path": "sources.json",
+      "bytes": 138508,
+      "sha256": "23951f666130577c66acf2e3930f4bfe65ade7f3289688b6433dba9444a99da6"
+    },
+    {
+      "path": "sources.tar.gz",
+      "bytes": 20107984,
+      "sha256": "d5a0f9123e8c87a1edbd009c690dfb2d7962659623de9f6ec2707be62b88e93a"
+    }
+  ]
+}

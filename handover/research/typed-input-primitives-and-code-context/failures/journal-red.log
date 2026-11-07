@@ -1,0 +1,101 @@
+   Compiling qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+warning: constant `CHECKPOINT` is never used
+ --> crates/qboot-core/src/knowledge/store/inputs.rs:5:7
+  |
+5 | const CHECKPOINT: &str = "inputs.json";
+  |       ^^^^^^^^^^
+  |
+  = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: constant `PENDING` is never used
+ --> crates/qboot-core/src/knowledge/store/inputs.rs:6:7
+  |
+6 | const PENDING: &str = "input-pending.json";
+  |       ^^^^^^^
+
+warning: constant `JOURNAL_BYTES` is never used
+ --> crates/qboot-core/src/knowledge/store/inputs.rs:8:7
+  |
+8 | const JOURNAL_BYTES: usize = 16 * 1024 * 1024;
+  |       ^^^^^^^^^^^^^
+
+warning: method `sha256` is never used
+  --> crates/qboot-core/src/knowledge/store/inputs.rs:63:8
+   |
+39 | impl InformationRequest {
+   | ----------------------- method in this implementation
+...
+63 |     fn sha256(&self) -> Result<String, CoreError> {
+   |        ^^^^^^
+
+warning: struct `InputEventBody` is never constructed
+  --> crates/qboot-core/src/knowledge/store/inputs.rs:69:8
+   |
+69 | struct InputEventBody {
+   |        ^^^^^^^^^^^^^^
+
+warning: struct `InputEvent` is never constructed
+  --> crates/qboot-core/src/knowledge/store/inputs.rs:82:8
+   |
+82 | struct InputEvent {
+   |        ^^^^^^^^^^
+
+warning: struct `InputIntent` is never constructed
+  --> crates/qboot-core/src/knowledge/store/inputs.rs:96:8
+   |
+96 | struct InputIntent {
+   |        ^^^^^^^^^^^
+
+warning: function `decode` is never used
+   --> crates/qboot-core/src/knowledge/store/inputs.rs:120:4
+    |
+120 | fn decode<T: Serialize + serde::de::DeserializeOwned>(bytes: &[u8]) -> Result<T, CoreError> {
+    |    ^^^^^^
+
+warning: method `require` is never used
+   --> crates/qboot-core/src/knowledge/store/inputs.rs:136:8
+    |
+127 | impl InputCheckpoint {
+    | -------------------- method in this implementation
+...
+136 |     fn require(&self, inventory: &InputInventory) -> Result<(), CoreError> {
+    |        ^^^^^^^
+
+   Compiling qboot-testkit v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-testkit)
+warning: `qboot-core` (lib) generated 9 warnings
+warning: `qboot-core` (lib test) generated 9 warnings (9 duplicates)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 15.31s
+     Running unittests src/lib.rs (target/debug/deps/qboot_core-42371714ff1a0ef5)
+
+running 3 tests
+test knowledge::store::inputs::tests::information_events_are_committed_and_idempotency_precedes_later_predecessors ... FAILED
+test knowledge::store::inputs::tests::conflicting_request_ids_stale_predecessors_and_unactivated_stores_are_refused ... FAILED
+test knowledge::store::inputs::tests::uncommitted_capture_is_not_an_input_and_known_anchor_or_tail_loss_is_detected ... FAILED
+
+failures:
+
+---- knowledge::store::inputs::tests::information_events_are_committed_and_idempotency_precedes_later_predecessors stdout ----
+
+thread 'knowledge::store::inputs::tests::information_events_are_committed_and_idempotency_precedes_later_predecessors' (62337365) panicked at crates/qboot-core/src/knowledge/store/inputs.rs:185:14:
+called `Result::unwrap()` on an `Err` value: Parse(ParseError { code: "knowledge.store.integrity", path: ".qboot/knowledge", line: 1, message: "not implemented" })
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- knowledge::store::inputs::tests::conflicting_request_ids_stale_predecessors_and_unactivated_stores_are_refused stdout ----
+
+thread 'knowledge::store::inputs::tests::conflicting_request_ids_stale_predecessors_and_unactivated_stores_are_refused' (62337364) panicked at crates/qboot-core/src/knowledge/store/inputs.rs:219:14:
+called `Result::unwrap()` on an `Err` value: Parse(ParseError { code: "knowledge.store.integrity", path: ".qboot/knowledge", line: 1, message: "not implemented" })
+
+---- knowledge::store::inputs::tests::uncommitted_capture_is_not_an_input_and_known_anchor_or_tail_loss_is_detected stdout ----
+
+thread 'knowledge::store::inputs::tests::uncommitted_capture_is_not_an_input_and_known_anchor_or_tail_loss_is_detected' (62337366) panicked at crates/qboot-core/src/knowledge/store/inputs.rs:254:38:
+called `Result::unwrap()` on an `Err` value: Parse(ParseError { code: "knowledge.store.integrity", path: ".qboot/knowledge", line: 1, message: "not implemented" })
+
+
+failures:
+    knowledge::store::inputs::tests::conflicting_request_ids_stale_predecessors_and_unactivated_stores_are_refused
+    knowledge::store::inputs::tests::information_events_are_committed_and_idempotency_precedes_later_predecessors
+    knowledge::store::inputs::tests::uncommitted_capture_is_not_an_input_and_known_anchor_or_tail_loss_is_detected
+
+test result: FAILED. 0 passed; 3 failed; 0 ignored; 0 measured; 298 filtered out; finished in 0.04s
+
+error: test failed, to rerun pass `-p qboot-core --lib`

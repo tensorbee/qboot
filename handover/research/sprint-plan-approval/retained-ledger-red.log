@@ -1,0 +1,20 @@
+   Compiling qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+   Compiling qboot-testkit v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-testkit)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 15.61s
+     Running tests/replanning.rs (target/debug/deps/replanning-f9aa33234b6d5a97)
+
+running 1 test
+
+thread 'replacement_preserves_accepted_work_and_archives_its_observed_predecessor' (58101829) panicked at crates/qboot-core/tests/replanning.rs:464:5:
+a historical ledger edit cannot silently shrink the frozen-test population
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+test replacement_preserves_accepted_work_and_archives_its_observed_predecessor ... FAILED
+
+failures:
+
+failures:
+    replacement_preserves_accepted_work_and_archives_its_observed_predecessor
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 5 filtered out; finished in 10.10s
+
+error: test failed, to rerun pass `-p qboot-core --test replanning`

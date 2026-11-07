@@ -4,4 +4,8 @@
 .DS_Store
 /target/
 /node_modules/
+/.pnpm-store/
 /handover/*.bundle
+/handover/*.bundle.sha256
+
+/crates/qboot-app/.extract-worker/

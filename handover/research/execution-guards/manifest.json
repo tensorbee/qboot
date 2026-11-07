@@ -1,0 +1,290 @@
+{
+  "captured_at": "2026-11-05T18:49:04.881039+00:00",
+  "meaning": "First four logs intentionally fail before fixes; final CI and Linux logs pass. Source hashes identify this dirty-workspace checkpoint, not an authenticated release.",
+  "logs": [
+    {
+      "path": "engine-boundary-red.log",
+      "original_log": "/tmp/qboot-m11-engine-boundary-red.log",
+      "bytes": 1510,
+      "sha256": "f311f0af8f3b2058b0e929920ff993890a56745962abee494afbe15d2398d892"
+    },
+    {
+      "path": "design-freshness-red.log",
+      "original_log": "/tmp/qboot-m11-freshness-red.log",
+      "bytes": 1067,
+      "sha256": "176bbb61be2ec6413204786221a8e59b84cd5b8d100d24d0d76ecc18b7652464"
+    },
+    {
+      "path": "command-output-red.log",
+      "original_log": "/tmp/qboot-m11-runner-red.log",
+      "bytes": 1191,
+      "sha256": "2055917b256e8c5fdda677de5848155682ee38b1dd437b9372e30620c88e63f0"
+    },
+    {
+      "path": "between-tasks-red.log",
+      "original_log": "/tmp/qboot-m11-plan-baseline-red.log",
+      "bytes": 1066,
+      "sha256": "9f4ac8bfb14cabac506a3e3297dad4865336895ab37bccb0e76e63bb24edbb16"
+    },
+    {
+      "path": "full-ci.log",
+      "original_log": "/tmp/qboot-m11-history-ci.log",
+      "bytes": 93785,
+      "sha256": "fd03fa411946f8a1fff0e9cef40b603009e6ddb9635bb36c165e21bdd6c55c0a"
+    },
+    {
+      "path": "linux-execution.log",
+      "original_log": "/tmp/qboot-m11-history-linux.log",
+      "bytes": 4981,
+      "sha256": "d8641adaeee08eb786808ec7b1c7cacd2194e26fbc91d614fcfcc3ccb9379b40"
+    },
+    {
+      "path": "linux-runner.log",
+      "original_log": "/tmp/qboot-m11-runner-linux.log",
+      "bytes": 4351,
+      "sha256": "9b5c80c21d86b3937fb212bccab69f3233216ca2e3072047c5ecff507bf8b8ff"
+    },
+    {
+      "path": "native-build.log",
+      "original_log": "/tmp/qboot-m11-history-native-build.log",
+      "bytes": 3583,
+      "sha256": "d6c15c492b81c430a198908a8225cf5779cfb7d6d1bda0bd45b64a9791662431"
+    }
+  ],
+  "sources": [
+    {
+      "path": "Cargo.lock",
+      "sha256": "0885ce0adc4948d8509d83e7a166ba3f6ad819ee40d1bc46c8700f91db7959df"
+    },
+    {
+      "path": "crates/qboot-core/src/assets.rs",
+      "sha256": "67dc6486e6eceeb8dabf529460aa120996d86e554a2f3adb23ccd8538cf2c69f"
+    },
+    {
+      "path": "crates/qboot-core/src/blocks.rs",
+      "sha256": "302593f1a7f13f6a871b5d2d8b4ea7c00a5afb267b418a4189b5a6abe9462376"
+    },
+    {
+      "path": "crates/qboot-core/src/calls.rs",
+      "sha256": "5c0b2eeb0b4ee4806140682ce00c3b44bae758492dfeb0ebfd1dc92f33b457aa"
+    },
+    {
+      "path": "crates/qboot-core/src/capabilities.rs",
+      "sha256": "b409ee868238666c66476172f00c7b84b473e6e1ddfe32f1ec2cf356515351dc"
+    },
+    {
+      "path": "crates/qboot-core/src/code_loop.rs",
+      "sha256": "def104e50a5c9e44a091d413f522748937661daf437ef2c0be5aa47d2a71591d"
+    },
+    {
+      "path": "crates/qboot-core/src/conduct/code.rs",
+      "sha256": "95bd9816ea969d05d9138059f380c68cda00fe6ba685b38e1a3773e14288489b"
+    },
+    {
+      "path": "crates/qboot-core/src/conduct.rs",
+      "sha256": "ae788ede1db14b050c7a19da14176290a7e675c48b92afc53671bcd9e79572b1"
+    },
+    {
+      "path": "crates/qboot-core/src/config.rs",
+      "sha256": "66a22ffc54acbd19db2ee9eb9495568bc993bbb884c8e9431f672eb00fa99b01"
+    },
+    {
+      "path": "crates/qboot-core/src/context.rs",
+      "sha256": "35c0cc27fe1b3a458b2c7f1134289b5dd6369eb4d9586d2a2cadf17391bdc814"
+    },
+    {
+      "path": "crates/qboot-core/src/contracts_check.rs",
+      "sha256": "dac42098235f6afe146b210a49991525703895f69e25b2a2d24cd28f1bca2b58"
+    },
+    {
+      "path": "crates/qboot-core/src/docs.rs",
+      "sha256": "9dffb6387627f0f1bb772bbc5644507b25168449cac36bbbbd07a6c1d9871736"
+    },
+    {
+      "path": "crates/qboot-core/src/doctor.rs",
+      "sha256": "98535678e4188337e648cd326742d3dfd9522b5f4928e7564b913a56489f26ed"
+    },
+    {
+      "path": "crates/qboot-core/src/drafting.rs",
+      "sha256": "d0602252ebf15161ece8bb2f0f8a1d515a883796897a55c22d48f7f743080ca2"
+    },
+    {
+      "path": "crates/qboot-core/src/engine.rs",
+      "sha256": "0b4c7ded3c03310eb0e50c24b6f77b7ed8a1c19ac835cf080735d5651a40f091"
+    },
+    {
+      "path": "crates/qboot-core/src/error.rs",
+      "sha256": "36c62bfcef1a34bd527aa87ae7039020c7bd505f737701756deb7c1e74d36dbf"
+    },
+    {
+      "path": "crates/qboot-core/src/evidence.rs",
+      "sha256": "3194622a7ff7818218c0e397791a4c87be15f6a27f1a4275d8d86a977a4c91f9"
+    },
+    {
+      "path": "crates/qboot-core/src/execution.rs",
+      "sha256": "070e1d0730f60a7d75dfec5e96d156aef4140cf3768c79be37ac1276cb378c53"
+    },
+    {
+      "path": "crates/qboot-core/src/export.rs",
+      "sha256": "476b38aaf7c401d9a404d144a7ae8d7afd79666778624fa4340c06fbe5dbd61c"
+    },
+    {
+      "path": "crates/qboot-core/src/formats/doc.rs",
+      "sha256": "62212c8f2a50bb16e7a8d2872e8ecea35870879164be478bde1dc5daa0f571c5"
+    },
+    {
+      "path": "crates/qboot-core/src/formats/markers.rs",
+      "sha256": "68609c522e845afee1ed8c8fbbeb3419c1c782916e056980e82eda72822dc471"
+    },
+    {
+      "path": "crates/qboot-core/src/formats/mod.rs",
+      "sha256": "0a1e04ee4420ae53bc8595f4e1b7ce558614665973160d965e247f2e487013c8"
+    },
+    {
+      "path": "crates/qboot-core/src/formats/round.rs",
+      "sha256": "0b4f8c73d6e3afdc871b6f9dc429c0de241d10ae0139f8ccc8e37fcd93b8ee95"
+    },
+    {
+      "path": "crates/qboot-core/src/formats/stores.rs",
+      "sha256": "6e79f0965d3642fa1b4fda2a88bd0c3981f6cd5a937982e14dea4cd76519337a"
+    },
+    {
+      "path": "crates/qboot-core/src/formats/trace.rs",
+      "sha256": "02e2843380e3a6972e734d9faac03470f91d2f06c4d7390d7861f983f4be2c9d"
+    },
+    {
+      "path": "crates/qboot-core/src/formats/views.rs",
+      "sha256": "abcb8ea88b33772fc3b812e19b5de09dc58e9be83550c538b27720626edd644b"
+    },
+    {
+      "path": "crates/qboot-core/src/fsio/confined.rs",
+      "sha256": "f3a758c4a3d2bc8dbb318e119bc0af0d6dbf0ed8535397451591a7198d4bd5ed"
+    },
+    {
+      "path": "crates/qboot-core/src/fsio.rs",
+      "sha256": "f48651a57a5ac78fcf2c91fe894a953fef2d88938f25ec4f2291200167c903bb"
+    },
+    {
+      "path": "crates/qboot-core/src/gates.rs",
+      "sha256": "ac0787a374ae7874a9b8dfbd1804d370ab45b6910e6a90ace10efd6a11a44e96"
+    },
+    {
+      "path": "crates/qboot-core/src/hash.rs",
+      "sha256": "b7384ba992b4ef0e568a6513573f43d7998da32e93653c2b7c5375ff9dd52ca8"
+    },
+    {
+      "path": "crates/qboot-core/src/ids.rs",
+      "sha256": "de03f7317b2ce189c90cf4cb4b5cfc79503a07b873ccd24b1e1ffdfa5b50314e"
+    },
+    {
+      "path": "crates/qboot-core/src/init.rs",
+      "sha256": "957c200cda39fbb9b76f4c0ad6cf4f68512599d2c980b28cf64a188426c61f03"
+    },
+    {
+      "path": "crates/qboot-core/src/intake.rs",
+      "sha256": "9c00cd117a44587c925eb4b988f805ec8e849f777bd5c4e84c6f78924ab2c868"
+    },
+    {
+      "path": "crates/qboot-core/src/interview.rs",
+      "sha256": "ac2277da29fe64341f3fcb478c1771923ee565dbf6dc3caa0f0d08699ac85f0a"
+    },
+    {
+      "path": "crates/qboot-core/src/knowledge/scan.rs",
+      "sha256": "d0faace7267753a1fe4b6dc151a60ab8bbfeba82c0d0056be4cb78a7325e6509"
+    },
+    {
+      "path": "crates/qboot-core/src/knowledge/store.rs",
+      "sha256": "6794738e32abeb5e0e51d10e89fa6fe38c18ce921ddf6034bd983f9cd0983203"
+    },
+    {
+      "path": "crates/qboot-core/src/knowledge/transcript.rs",
+      "sha256": "3a132267a90916e0c2277ebe8b68ad55f2f4162da9847a096a199bf2a01f8ac0"
+    },
+    {
+      "path": "crates/qboot-core/src/knowledge.rs",
+      "sha256": "702edd3bb6a8505f37de4ffbfc830fe5629c6ffa1f56106e7aaefd6e4a32cc2d"
+    },
+    {
+      "path": "crates/qboot-core/src/lib.rs",
+      "sha256": "57283e1f209d6baf02a04dd83f87516cc6e324c5b92b04c4c7ca0e0bf8e68546"
+    },
+    {
+      "path": "crates/qboot-core/src/planning/artifacts.rs",
+      "sha256": "684cd917bf5af8c9bce3e0f45b15772945d289002febc084875c1d85339de4d6"
+    },
+    {
+      "path": "crates/qboot-core/src/planning/gates.rs",
+      "sha256": "37c4538f8382b20e72ea52cbc5c03a546f389425ed35e6d715dc01ddce7acee7"
+    },
+    {
+      "path": "crates/qboot-core/src/planning.rs",
+      "sha256": "5a7c3ea4a88a77467dc578fc26d33730005fbdb9f98c1c6d0f95c86d8b31655e"
+    },
+    {
+      "path": "crates/qboot-core/src/playback.rs",
+      "sha256": "3d97dfc7253eecaaf617929777e7619465ada53f328eb94df936c3403a28d4be"
+    },
+    {
+      "path": "crates/qboot-core/src/project.rs",
+      "sha256": "98fc3e57f5fa6edec4dc9c2ab6acc0ee0fba5f04e782c5ddef1f59e5f4665924"
+    },
+    {
+      "path": "crates/qboot-core/src/prompts.rs",
+      "sha256": "d457f1d771e3b61027cc89693334563842c77497f84443e001d52b66be4a27d8"
+    },
+    {
+      "path": "crates/qboot-core/src/review.rs",
+      "sha256": "59685140dc691d8132f7a733ca701b6e5b521d8044d08320bc0487585c50a2dd"
+    },
+    {
+      "path": "crates/qboot-core/src/runner/digest.rs",
+      "sha256": "c875ff0d80ca75c2aeb216546c8ce614542019912fdb2b281cb8ada770967f4c"
+    },
+    {
+      "path": "crates/qboot-core/src/runner/mod.rs",
+      "sha256": "7dce34c2ca85610a669f638094f7810d177d116cfd488c7c3f8d280a9a37ec2b"
+    },
+    {
+      "path": "crates/qboot-core/src/runner/process.rs",
+      "sha256": "ec09f7b674281bf149714fea956ed03fbe8aab747ea78f894d2bd3566a4b4395"
+    },
+    {
+      "path": "crates/qboot-core/src/runner/workspace.rs",
+      "sha256": "c86d8248690c719c5f4e42ab148c2e4c0131ed8c1756ee0846369aadd7a8fe60"
+    },
+    {
+      "path": "crates/qboot-core/src/snapshot.rs",
+      "sha256": "00f1458a0d7000c2832df75da9836b6d8bd9f5a97da4774d8403a9a3b4bc50bd"
+    },
+    {
+      "path": "crates/qboot-core/src/sprint0.rs",
+      "sha256": "d77b318c138b1d47256451b9ae007765c6738c14a7a593abf2f5f8132c110aef"
+    },
+    {
+      "path": "crates/qboot-core/src/state.rs",
+      "sha256": "ebf97c4b42ba9d225c43c9b4fbe7866407514533637832531d3cd0d363ea0253"
+    },
+    {
+      "path": "crates/qboot-core/src/validators.rs",
+      "sha256": "3c400c729db6ff94c547ed7f6c1dd873625fc199ca19c9aecb8fafe6cf32d678"
+    },
+    {
+      "path": "crates/qboot-core/src/workflow.rs",
+      "sha256": "26bba93aefdf1d829a90a0a1cc76b320c46de0668a270abb55ffa105cf87685d"
+    },
+    {
+      "path": "crates/qboot-core/tests/code_loop.rs",
+      "sha256": "17b09aa987cd52d4b9c0dcb5062ba36aa507ed65f0eab3220e6b70f42e5a76d8"
+    },
+    {
+      "path": "crates/qboot-core/tests/execution.rs",
+      "sha256": "3321e98ac1046faf3f2c5be2ac29f83b34f24209dbfb3e4d086e7c9f89127541"
+    }
+  ],
+  "native_executables": [
+    {
+      "path": "target/release/bundle/macos/qboot.app/Contents/MacOS/qboot-app",
+      "sha256": "bda3d6a69668d7b14725400f2a288c364ca3edcc989701d5d1fe77ccddd9e239"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+   Compiling qboot-core v0.1.0 (/private/tmp/qboot-m11-feature-capability-work/crates/qboot-core)
+   Compiling qboot-testkit v0.1.0 (/private/tmp/qboot-m11-feature-capability-work/crates/qboot-testkit)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 8.89s
+     Running unittests src/lib.rs (target/debug/deps/qboot_core-42371714ff1a0ef5)
+
+running 1 test
+test execution::publication::batch::legacy_path_tests::legacy_code_filename_with_hash_is_not_treated_as_a_document_fragment ... FAILED
+
+failures:
+
+---- execution::publication::batch::legacy_path_tests::legacy_code_filename_with_hash_is_not_treated_as_a_document_fragment stdout ----
+
+thread 'execution::publication::batch::legacy_path_tests::legacy_code_filename_with_hash_is_not_treated_as_a_document_fragment' (66874069) panicked at crates/qboot-core/src/execution/publication/batch.rs:642:10:
+called `Result::unwrap()` on an `Err` value: Refused("publication target is not a canonical non-staging path")
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    execution::publication::batch::legacy_path_tests::legacy_code_filename_with_hash_is_not_treated_as_a_document_fragment
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 366 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `-p qboot-core --lib`

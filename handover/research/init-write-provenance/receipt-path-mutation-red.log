@@ -1,0 +1,32 @@
+   Compiling qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+warning: unused import: `Component`
+ --> crates/qboot-core/src/init/receipt.rs:6:12
+  |
+6 |     path::{Component, Path},
+  |            ^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+   Compiling qboot-testkit v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-testkit)
+warning: `qboot-core` (lib) generated 1 warning (run `cargo fix --lib -p qboot-core` to apply 1 suggestion)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 2.52s
+     Running tests/init.rs (target/debug/deps/init-4a98d4a83cdf9ab3)
+
+running 1 test
+test receipts_keep_authored_hashes_after_edits_and_reject_tampering_or_missing_evidence ... FAILED
+
+failures:
+
+---- receipts_keep_authored_hashes_after_edits_and_reject_tampering_or_missing_evidence stdout ----
+
+thread 'receipts_keep_authored_hashes_after_edits_and_reject_tampering_or_missing_evidence' (60154752) panicked at crates/qboot-core/tests/init.rs:356:9:
+even a rehashed record cannot grant invalid physical paths: ../escape
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    receipts_keep_authored_hashes_after_edits_and_reject_tampering_or_missing_evidence
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 7 filtered out; finished in 0.22s
+
+error: test failed, to rerun pass `-p qboot-core --test init`

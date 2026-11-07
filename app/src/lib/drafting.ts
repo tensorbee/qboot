@@ -1,7 +1,7 @@
 // Draft, review and approve (spec/03 §5, spec/09 §5.8–5.9): each sends one engine
 // command; documents, gates and the snapshot come back from Rust.
 
-import type { Layer, Outcome } from "../ipc/bindings.gen";
+import type { Layer, Outcome, ReviewPanel } from "../ipc/bindings.gen";
 import { errorMessage, ipc } from "../ipc/client";
 import { LAYER_NAMES } from "../layout/project";
 import { useUi, type Busy } from "../store/ui";
@@ -44,15 +44,29 @@ export const redraft = (layer: Layer, note: string | null, finding: number | nul
     drafted(layer, o),
   );
 
-/** `artifact`: the review record the finding belongs to (default: the main document). */
-export const askFinding = (layer: Layer, finding: number, artifact: string | null = null) =>
-  send(null, () => ipc.run({ type: "ask_finding", layer, finding, artifact })).then((o) => {
-    if (o)
-      useUi
-        .getState()
-        .pushToast("info", "Added as an open question; answer it in the interview after Reopen");
-    return o;
-  });
+/** Bind the exact displayed finding, so an updated panel cannot retarget the click. */
+export async function askFinding(layer: Layer, finding: number, panel: ReviewPanel | null) {
+  const expectedFinding = panel?.findings[finding];
+  if (!panel || !expectedFinding) {
+    useUi.getState().pushToast("warning", "Reload the review and select a finding first");
+    return null;
+  }
+  const outcome = await send("ask", () =>
+    ipc.run({
+      type: "ask_finding",
+      layer,
+      finding,
+      artifact: panel.artifact,
+      expectedRunId: panel.runId,
+      expectedFinding,
+    }),
+  );
+  if (outcome?.type === "done")
+    useUi.getState().pushToast("info", "Question recorded; open the interview to answer it");
+  else if (outcome?.type === "escalated")
+    useUi.getState().pushToast("warning", "Question framing needs review; no question was added");
+  return outcome;
+}
 
 /** The approval gates without approving (the dialog's first step). */
 export const approvalGates = (layer: Layer) =>

@@ -1,6 +1,6 @@
 ---
 source: crates/qboot-core/tests/interview.rs
-assertion_line: 352
+assertion_line: 466
 expression: golden
 ---
 === docs/requirements.toml
@@ -170,9 +170,12 @@ round = 1
 category = "actors"
 priority = 1
 text = "Who invites the pilot users?"
-why = "It decides how we handle actors."
+why = """
+It decides how we handle actors.
+
+Why this is recommended: I recommend this choice because it keeps the fixture within its stated pilot scope."""
 proposed_default = "The usual choice for actors."
-options = []
+options = ["The usual choice for actors.", "A different approach to actors."]
 blocks = []
 mandatory = false
 origin = "interview"
@@ -186,9 +189,12 @@ round = 1
 category = "goals"
 priority = 1
 text = "What must a coordinator see at a glance?"
-why = "It decides how we handle goals."
+why = """
+It decides how we handle goals.
+
+Why this is recommended: I recommend this choice because it keeps the fixture within its stated pilot scope."""
 proposed_default = "The usual choice for goals."
-options = []
+options = ["The usual choice for goals.", "A different approach to goals."]
 blocks = []
 mandatory = false
 origin = "interview"
@@ -202,9 +208,12 @@ round = 1
 category = "non-goals"
 priority = 1
 text = "Should onboarding content be authored here?"
-why = "It decides how we handle non-goals."
+why = """
+It decides how we handle non-goals.
+
+Why this is recommended: I recommend this choice because it keeps the fixture within its stated pilot scope."""
 proposed_default = "The usual choice for non-goals."
-options = []
+options = ["The usual choice for non-goals.", "A different approach to non-goals."]
 blocks = []
 mandatory = false
 origin = "interview"
@@ -218,9 +227,12 @@ round = 1
 category = "success measures"
 priority = 1
 text = "What completion rate counts as success?"
-why = "It decides how we handle success measures."
+why = """
+It decides how we handle success measures.
+
+Why this is recommended: I recommend this choice because it keeps the fixture within its stated pilot scope."""
 proposed_default = "The usual choice for success measures."
-options = []
+options = ["The usual choice for success measures.", "A different approach to success measures."]
 blocks = []
 mandatory = false
 origin = "interview"
@@ -234,9 +246,12 @@ round = 1
 category = "external systems"
 priority = 1
 text = "Which system sends the invitations?"
-why = "It decides how we handle external systems."
+why = """
+It decides how we handle external systems.
+
+Why this is recommended: I recommend this choice because it keeps the fixture within its stated pilot scope."""
 proposed_default = "The usual choice for external systems."
-options = []
+options = ["The usual choice for external systems.", "A different approach to external systems."]
 blocks = []
 mandatory = false
 origin = "interview"
@@ -250,9 +265,12 @@ round = 1
 category = "constraints"
 priority = 1
 text = "Must it run without a network connection?"
-why = "It decides how we handle constraints."
+why = """
+It decides how we handle constraints.
+
+Why this is recommended: I recommend this choice because it keeps the fixture within its stated pilot scope."""
 proposed_default = "The usual choice for constraints."
-options = []
+options = ["The usual choice for constraints.", "A different approach to constraints."]
 blocks = []
 mandatory = false
 origin = "interview"
@@ -266,9 +284,12 @@ round = 2
 category = "top risks"
 priority = 1
 text = "What is the biggest risk to the pilot?"
-why = "It decides how we handle top risks."
+why = """
+It decides how we handle top risks.
+
+Why this is recommended: I recommend this choice because it keeps the fixture within its stated pilot scope."""
 proposed_default = "The usual choice for top risks."
-options = []
+options = ["The usual choice for top risks.", "A different approach to top risks."]
 blocks = []
 mandatory = false
 origin = "interview"
@@ -282,9 +303,12 @@ round = 3
 category = "constraints"
 priority = 1
 text = "Is there a deadline for the pilot?"
-why = "It decides how we handle constraints."
+why = """
+It decides how we handle constraints.
+
+Why this is recommended: I recommend this choice because it keeps the fixture within its stated pilot scope."""
 proposed_default = "The usual choice for constraints."
-options = []
+options = ["The usual choice for constraints.", "A different approach to constraints."]
 blocks = []
 mandatory = false
 origin = "interview"
@@ -355,7 +379,10 @@ open_questions = []
 **Is there a deadline for the pilot?**
 
 Why: It decides how we handle constraints.
+
+Why this is recommended: I recommend this choice because it keeps the fixture within its stated pilot scope.
 Proposed default: The usual choice for constraints.
+Options: The usual choice for constraints. · A different approach to constraints.
 <!-- /qboot:question -->
 
 <!-- qboot:answer id=Q-VIS-008 -->

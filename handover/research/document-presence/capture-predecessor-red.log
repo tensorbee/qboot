@@ -1,0 +1,22 @@
+   Compiling qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1.35s
+     Running tests/knowledge_store.rs (target/debug/deps/knowledge_store-078eed06e166da11)
+
+running 1 test
+test changed_content_cannot_append_after_a_known_capture_prefix_is_damaged ... FAILED
+
+failures:
+
+---- changed_content_cannot_append_after_a_known_capture_prefix_is_damaged stdout ----
+
+thread 'changed_content_cannot_append_after_a_known_capture_prefix_is_damaged' (58391526) panicked at crates/qboot-core/tests/knowledge_store.rs:229:9:
+deleted_receipt cannot become the predecessor of another accepted receipt
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    changed_content_cannot_append_after_a_known_capture_prefix_is_damaged
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 7 filtered out; finished in 0.03s
+
+error: test failed, to rerun pass `-p qboot-core --test knowledge_store`

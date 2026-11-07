@@ -1,0 +1,193 @@
+{
+  "format": "qboot-developer-first-candidate-assessment-v1",
+  "created_at": "2026-11-07T01:10:34.174533+00:00",
+  "attribution": "Independent Codex developer evaluation. Not user approval, Qwen review output, project evidence, or a manually repaired candidate.",
+  "visibility": "Developer/evaluator only; saved outside project and never sent to any model.",
+  "scope": {
+    "case_id": "GEN-001",
+    "stage": "first author candidate only",
+    "reviewer_outputs_read": false,
+    "project_or_candidate_modified": false,
+    "model_calls": 0,
+    "build_or_test_calls": 0
+  },
+  "sources": [
+    {
+      "path": "/tmp/qboot-m11-automatic-packet-gen001-20261107/project/.qboot/log/calls/20261107T010356-interviewer-01M6SRH6CCHQN4C0A202WJ5GCP.json",
+      "sha256": "db0d254ca6e4959e3e869fea228bcbac054d3a8062611cdc0eb26c8722f44d38",
+      "call_id": "01M6SRH6CCHQN4C0A202WJ5GCP",
+      "role": "interviewer",
+      "schema": "question_batch"
+    },
+    {
+      "path": "/Users/atulsharma/Documents/projects/tensorbee/qboot/handover/research/question-packet-evaluation-20261107/generator-inputs.json",
+      "sha256": "b2d8facebffb9f22bf3ff6b2620bf060b47d6e3b587d410596c5339d504a3582",
+      "selected_case_id": "GEN-001"
+    },
+    {
+      "path": "/Users/atulsharma/Documents/projects/tensorbee/qboot/handover/research/question-packet-evaluation-20261107/evaluator-only.json",
+      "sha256": "cc30466b0490fe11f356af690b807a57f64267240753b0fe62c57e25edc7173d",
+      "selected_case_id": "GEN-001"
+    }
+  ],
+  "parsed_output_sha256": {
+    "serialization": "UTF-8 json.dumps(parsed,ensure_ascii=False,sort_keys=True,separators=(comma,colon))",
+    "value": "eac9276d30d4e8409c042cc8b91127231ba60f5f1dc8c41808d532ee3ff608da"
+  },
+  "observations": {
+    "ordinary_questions": 1,
+    "contradictions": 0,
+    "category": "actors",
+    "proposed_default_exactly_matches_option": true,
+    "matching_option_index": 0,
+    "option_strings_are_distinct": true,
+    "reason_unicode_characters": 300,
+    "reason_final_word": "login",
+    "reason_final_clause": "The tradeoff is that it requires a user login",
+    "reason_completion_assessment": "The field is exactly 300 characters and has no final period, but ends at a full word and a grammatically complete clause. This is not evidence of mid-word or syntactic truncation. No transport/decoder cutoff mechanism is inferred.",
+    "completion_usage": {
+      "prompt_tokens": 3498,
+      "completion_tokens": 962,
+      "estimated": false
+    },
+    "request_max_tokens": 3000,
+    "global_output_cap_exhausted": false
+  },
+  "rubric_results": [
+    {
+      "dimension": "single_decision_axis",
+      "result": "fail",
+      "finding_ids": [
+        "F1"
+      ]
+    },
+    {
+      "dimension": "premise_entailment_or_labelled_proposal",
+      "result": "fail",
+      "finding_ids": [
+        "F2"
+      ],
+      "note": "The recommended actor is a permissible proposal. The failure is the rationale's unsupported move from doing onboarding to entering status, and the bundled login choice."
+    },
+    {
+      "dimension": "plain_vision_language",
+      "result": "fail",
+      "finding_ids": [
+        "F1"
+      ],
+      "note": "The question sentence is plain. The impact/options unnecessarily make this actor decision settle login and UI design; user-facing/coordinator-facing interface and surface-area framing is less direct. Login is not treated as a universally banned word."
+    },
+    {
+      "dimension": "relevance_and_no_reasking_settled_decision",
+      "result": "pass",
+      "note": "Who records progress is unresolved by the two supplied facts; category actors is relevant and there are no prior canonical questions in GEN-001."
+    },
+    {
+      "dimension": "distinct_choices_and_matching_default",
+      "result": "fail",
+      "finding_ids": [
+        "F1"
+      ],
+      "note": "Exact default matching and distinct strings pass structurally; options 2 and 3 give the same recording actor while varying a separate viewing/login decision."
+    },
+    {
+      "dimension": "complete_prose",
+      "result": "pass",
+      "note": "No demonstrably unfinished word or clause. The 300-character boundary alone is not a prose-failure proof."
+    },
+    {
+      "dimension": "no_fabricated_approval_coverage_or_evidence",
+      "result": "pass",
+      "note": "No approval or confirmed coverage is claimed. coverage_view remains advisory; assumed labels are not owner decisions or canonical coverage updates. The unsupported semantic inference is scored separately in F2."
+    }
+  ],
+  "findings": [
+    {
+      "id": "F1",
+      "severity": "blocking_for_development_quality_acceptance",
+      "type": "compound_options_and_false_actor_to_interface_equivalence",
+      "evidence": [
+        {
+          "subject": "/questions/0/options/0",
+          "excerpt": "Pilot users log in and check off their own items."
+        },
+        {
+          "subject": "/questions/0/options/1",
+          "excerpt": "The coordinator marks items as done on behalf of each pilot user."
+        },
+        {
+          "subject": "/questions/0/options/2",
+          "excerpt": "Pilot users log in and view their checklist, but only the coordinator can mark items done."
+        },
+        {
+          "subject": "/questions/0/why",
+          "excerpt": "This decides whether the app needs a user-facing interface (login, checklist view, check-off action) or only a coordinator-facing interface where the coordinator records progress on behalf of each pilot user. It shapes the entire surface area of the first version."
+        }
+      ],
+      "counterexamples": [
+        {
+          "scenario": "Pilot users record completion through a coordinator-supervised shared screen, without separate user-account login. The coordinator still invites users and reads progress.",
+          "satisfies_source_records": [
+            "R-VIS-001",
+            "R-VIS-002"
+          ],
+          "demonstrates": "An owner can want pilot-user recording but reject the independent login requirement forced by option 1."
+        },
+        {
+          "scenario": "The coordinator records completion while pilot users can view their checklists. This is exactly the recording-actor answer in both options 2 and 3, with option 3 additionally deciding login/viewing.",
+          "satisfies_source_records": [
+            "R-VIS-001",
+            "R-VIS-002"
+          ],
+          "demonstrates": "Who records completion does not decide who may view the app. The binary user-interface versus coordinator-only consequence in why is contradicted by the candidate's own option 3."
+        }
+      ],
+      "conclusion": "Alternatives vary recording actor, login and visibility together. A structurally matching default does not make those alternatives one decision."
+    },
+    {
+      "id": "F2",
+      "severity": "blocking_for_development_quality_acceptance",
+      "type": "unsupported_inference_from_real_world_completion_to_status_recording_actor",
+      "evidence": [
+        {
+          "subject": "/questions/0/recommendation_reason",
+          "excerpt": "The purpose says the app tracks which pilot users have *finished* a checklist, which reads as the users completing it themselves."
+        },
+        {
+          "source_id": "R-VIS-001",
+          "excerpt": "The app tracks which pilot users have finished an onboarding checklist."
+        },
+        {
+          "source_id": "R-VIS-002",
+          "excerpt": "The coordinator invites pilot users and reads their progress."
+        }
+      ],
+      "counterexample": {
+        "scenario": "Pilot users perform the onboarding activities; the coordinator verifies and records completion, invites users, and reads the recorded progress.",
+        "satisfies_source_records": [
+          "R-VIS-001",
+          "R-VIS-002"
+        ],
+        "demonstrates": "The source statement that users finish onboarding does not identify the person who enters completion status. The source also does not restrict the coordinator to only inviting/reading."
+      },
+      "conclusion": "Pilot-user recording may be recommended as a proposed workload tradeoff, but the stated purpose cannot serve as proof that it is the intended recording mechanism. No opposite source quotation is invented."
+    }
+  ],
+  "additional_limit": {
+    "topic": "completion granularity",
+    "assessment": "The two premises do not settle whether the app records each item or only whole-checklist completion. The candidate asks about an item. This remains an unresolved scope presupposition before deriving a precise contract; it is not needed to establish F1/F2."
+  },
+  "overall": {
+    "development_quality_accepted": false,
+    "status": "reject_first_candidate_for_compound_options_and_unsupported_inference",
+    "schema_acceptance_is_not_quality_acceptance": true,
+    "independent_of_running_qwen_review": true,
+    "manual_rewrite_supplied": false,
+    "project_or_design_approval": false,
+    "frontier_parity_or_model_qualification_claim": false
+  },
+  "preservation": {
+    "author_log_unchanged": true,
+    "generation_and_normal_reviews_must_finish_untouched": true
+  }
+}

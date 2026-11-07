@@ -1,0 +1,22 @@
+[
+  {
+    "section": "docs/requirements.toml",
+    "unchanged_except_added_recommendation_reason": true
+  },
+  {
+    "section": "docs/assumptions.toml",
+    "unchanged_except_added_recommendation_reason": true
+  },
+  {
+    "section": "docs/questions.toml",
+    "unchanged_except_added_recommendation_reason": true
+  },
+  {
+    "section": "docs/interview/vision/coverage.toml",
+    "unchanged_except_added_recommendation_reason": true
+  },
+  {
+    "section": "docs/interview/vision/round-03.md",
+    "unchanged_except_added_recommendation_reason": true
+  }
+]

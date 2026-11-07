@@ -1,0 +1,4 @@
+    Checking qboot-model v0.1.0 (/private/tmp/qboot-m11-feature-capability-work/crates/qboot-model)
+    Checking qboot-core v0.1.0 (/private/tmp/qboot-m11-feature-capability-work/crates/qboot-core)
+    Checking qboot-testkit v0.1.0 (/private/tmp/qboot-m11-feature-capability-work/crates/qboot-testkit)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 26.20s

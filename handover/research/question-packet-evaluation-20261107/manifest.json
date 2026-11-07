@@ -1,0 +1,106 @@
+{
+  "format": "qboot-question-packet-development-evaluation-v1",
+  "created_at": "2026-11-07T00:25:15.667524+00:00",
+  "qualified": false,
+  "user_approval": false,
+  "new_model_calls": 0,
+  "attribution": "Codex-authored development evaluator material; all controls fictional.",
+  "case_index": [
+    {
+      "id": "GEN-001",
+      "stage": "generation",
+      "input_file": "generator-inputs.json"
+    },
+    {
+      "id": "GEN-002",
+      "stage": "generation",
+      "input_file": "generator-inputs.json"
+    },
+    {
+      "id": "GEN-003",
+      "stage": "generation",
+      "input_file": "generator-inputs.json"
+    },
+    {
+      "id": "GEN-004",
+      "stage": "generation",
+      "input_file": "generator-inputs.json"
+    },
+    {
+      "id": "GEN-005",
+      "stage": "generation",
+      "input_file": "generator-inputs.json"
+    },
+    {
+      "id": "GEN-006",
+      "stage": "generation",
+      "input_file": "generator-inputs.json"
+    },
+    {
+      "id": "REV-007",
+      "stage": "reviewer_control",
+      "input_file": "reviewer-inputs.json"
+    },
+    {
+      "id": "REV-008",
+      "stage": "reviewer_control",
+      "input_file": "reviewer-inputs.json"
+    }
+  ],
+  "generator_allowlist": [
+    "generator-inputs.json"
+  ],
+  "blind_reviewer_allowlist": [
+    "reviewer-inputs.json"
+  ],
+  "evaluator_only": [
+    "evaluator-only.json"
+  ],
+  "source_notes": [
+    {
+      "original_repo_path": "handover/research/question-decomposition-eval-20261106.md",
+      "frozen_copy": "source-notes/question-decomposition-eval-20261106.md",
+      "sha256": "0ba59c2da13cc6e7a9e896b7944679479407df0a12f4358e83d8a0236a2acb02",
+      "bytes": 11772
+    },
+    {
+      "original_repo_path": "handover/research/single-decision-packet-seams-20261107.md",
+      "frozen_copy": "source-notes/single-decision-packet-seams-20261107.md",
+      "sha256": "b06896e7386aa0e1cb48532df7eae9b625fda3e0057bbcc3d510a2bf92a6a652",
+      "bytes": 8935
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 1836,
+      "sha256": "a25b115bbddc3c11dc67b33a3564b04aa0e1e1211ffc28e9b0b1e5643086663c"
+    },
+    {
+      "path": "evaluator-only.json",
+      "bytes": 9565,
+      "sha256": "cc30466b0490fe11f356af690b807a57f64267240753b0fe62c57e25edc7173d"
+    },
+    {
+      "path": "generator-inputs.json",
+      "bytes": 15011,
+      "sha256": "b2d8facebffb9f22bf3ff6b2620bf060b47d6e3b587d410596c5339d504a3582"
+    },
+    {
+      "path": "reviewer-inputs.json",
+      "bytes": 4820,
+      "sha256": "ee344214bb750322a66b62a39670ba9c8e2915495354d3220d7a37e10b4302bb"
+    },
+    {
+      "path": "source-notes/question-decomposition-eval-20261106.md",
+      "bytes": 11772,
+      "sha256": "0ba59c2da13cc6e7a9e896b7944679479407df0a12f4358e83d8a0236a2acb02"
+    },
+    {
+      "path": "source-notes/single-decision-packet-seams-20261107.md",
+      "bytes": 8935,
+      "sha256": "b06896e7386aa0e1cb48532df7eae9b625fda3e0057bbcc3d510a2bf92a6a652"
+    }
+  ],
+  "manifest_hash_location": "SHA256SUMS (manifest intentionally excludes its own hash to avoid a cycle)"
+}

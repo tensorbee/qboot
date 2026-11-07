@@ -365,6 +365,75 @@ fn is_rust_lang(lang: &str) -> bool {
     lang.eq_ignore_ascii_case("rust") || lang.eq_ignore_ascii_case("rs")
 }
 
+/// Validate the same transformed Rust declarations used by executable stubs.
+/// This checks bounded syntax, not type resolution or successful compilation.
+pub(crate) fn stub_syntax(code: &str) -> Result<(), String> {
+    if code.len() > 32 * 1024 {
+        return Err("Rust contract exceeds the stub-syntax byte budget".into());
+    }
+    // Count raw punctuation conservatively, including comments and literals.
+    // The extraction lexer skips those and treats numeric dot-runs as one token;
+    // neither behavior is a safe admission bound for syn's recursive AST.
+    let mut complexity = code
+        .bytes()
+        .filter(|b| b.is_ascii_punctuation() && *b != b'_')
+        .count();
+    if complexity > 32 {
+        return Err("Rust contract expression/type complexity exceeds the stub-syntax budget; split the task".into());
+    }
+    let tokens = tokenize(code);
+    if tokens.len() > 2048 {
+        return Err("Rust contract exceeds the stub-syntax token budget; split the task".into());
+    }
+    let mut depth = 0usize;
+    for token in tokens {
+        match token.kind {
+            Kind::LBrace | Kind::LParen | Kind::LBracket => {
+                depth += 1;
+                if depth > 64 {
+                    return Err("Rust contract nesting exceeds the stub-syntax budget".into());
+                }
+            }
+            Kind::RBrace | Kind::RParen | Kind::RBracket => depth = depth.saturating_sub(1),
+            Kind::Ident
+                if code.get(token.start..token.end).is_some_and(|s| {
+                    matches!(
+                        s,
+                        "return"
+                            | "yield"
+                            | "break"
+                            | "dyn"
+                            | "impl"
+                            | "for"
+                            | "async"
+                            | "move"
+                            | "const"
+                            | "unsafe"
+                            | "try"
+                    )
+                }) =>
+            {
+                complexity += 1
+            }
+            _ => {}
+        }
+        if complexity > 32 {
+            return Err("Rust contract expression/type complexity exceeds the stub-syntax budget; split the task".into());
+        }
+    }
+    let lines = code
+        .lines()
+        .enumerate()
+        .map(|(i, line)| (i as u32 + 1, line.to_string()))
+        .collect::<Vec<_>>();
+    let source = compile_block(&lines)
+        .into_iter()
+        .map(|(_, line)| line)
+        .collect::<Vec<_>>()
+        .join("\n");
+    syn::parse_file(&source).map(|_|()).map_err(|e|format!("Rust contract cannot form a syntactic stub: {e}. Complete function prototypes with ';' and preserve the approved signature"))
+}
+
 /// Make one block's lines compilable.
 ///
 /// Line-based, with brace depth: no Rust parser. A `fn` signature (the `;` that
@@ -1395,6 +1464,98 @@ struct CargoSpan {
 #[cfg(test)]
 #[allow(clippy::expect_used, clippy::unwrap_used)]
 mod tests {
+    #[cfg(unix)]
+    #[test]
+    fn recursive_syntax_is_refused_before_entering_the_parser() {
+        const NAME: &str =
+            "contracts_check::tests::recursive_syntax_is_refused_before_entering_the_parser";
+        if std::env::var("QBOOT_STUB_SYNTAX_CHILD").as_deref() == Ok("1") {
+            std::thread::Builder::new()
+                .stack_size(2 * 1024 * 1024)
+                .spawn(|| {
+                    for code in [
+                        format!("pub type T = {}i32;", "&".repeat(16)),
+                        format!("pub type T = {}i32{};", "Box<".repeat(15), ">".repeat(15)),
+                        format!("pub type T = {}();", "fn()->".repeat(5)),
+                        format!("pub fn f() {{ a{}; }}", ".0".repeat(20)),
+                    ] {
+                        assert!(
+                            super::stub_syntax(&code).is_ok(),
+                            "bounded syntax remains admissible"
+                        );
+                    }
+                    for operator in [
+                        "=", "+=", "-=", "*=", "/=", "%=", "^=", "&=", "|=", "<<=", ">>=",
+                    ] {
+                        let code = format!(
+                            "pub fn f() {{ {}0; }}",
+                            format!("a {operator} ").repeat(256)
+                        );
+                        let error = super::stub_syntax(&code)
+                            .expect_err("recursive syntax must be refused");
+                        assert!(error.contains("complexity"), "{operator}: {error}");
+                    }
+                    for code in [
+                        format!("pub fn f() {{ a{}; }}", ".0".repeat(15000)),
+                        format!("pub fn f() {{ 0{}; }}", ".0".repeat(15000)),
+                        format!("pub type T = {}();", "fn()->".repeat(64)),
+                        format!("pub type T = {}i32;", "&".repeat(64)),
+                        format!("pub type T = {}i32;", "*const ".repeat(64)),
+                        format!("pub type T = {}i32{};", "Box<".repeat(48), ">".repeat(48)),
+                        format!(
+                            "pub type T = {}i32{};",
+                            "dyn Trait<Assoc=".repeat(48),
+                            ">".repeat(48)
+                        ),
+                    ] {
+                        let error =
+                            super::stub_syntax(&code).expect_err("recursive types must be refused");
+                        assert!(error.contains("complexity"), "{error}");
+                    }
+                })
+                .unwrap()
+                .join()
+                .unwrap();
+            return;
+        }
+        // Isolate a parser regression: an abort must fail this test, rather than
+        // kill the entire suite. The ordinary runner bounds output/time/processes.
+        let executable = std::env::current_exe().unwrap();
+        let quoted = executable.to_str().unwrap().replace('\'', "'\\''");
+        let dir = tempfile::tempdir().unwrap();
+        let result = crate::runner::process::run(
+            &format!(
+                "ulimit -c 0; QBOOT_STUB_SYNTAX_CHILD=1 exec '{quoted}' --exact {NAME} --nocapture"
+            ),
+            dir.path(),
+            std::time::Duration::from_secs(10),
+            &tokio_util::sync::CancellationToken::new(),
+            &mut |_, _| {},
+        );
+        assert!(result.passed(), "{result:?}");
+    }
+
+    #[test]
+    fn task_stub_syntax_preserves_unknown_types_and_rejects_incomplete_or_excessive_input() {
+        for code in [
+            "pub fn load(input: DomainInput) -> Result<DomainOutput, DomainError>;",
+            "pub fn typed<'a>(value: &'a str) -> Option<&'a str>;",
+        ] {
+            assert!(super::stub_syntax(code).is_ok(), "{code}");
+        }
+        for code in [
+            "pub fn f() -> bool",
+            "pub fn f() -> bool // a comment with a fake ;",
+            "pub fn f( -> bool;",
+        ] {
+            assert!(super::stub_syntax(code).is_err(), "{code}");
+        }
+        let nested = format!("pub fn f() {{ {}0{} }}", "(".repeat(100), ")".repeat(100));
+        assert!(super::stub_syntax(&nested).is_err());
+        let prefix = format!("pub fn f() -> {}i32;", "&".repeat(200));
+        assert!(super::stub_syntax(&prefix).is_err());
+        assert!(super::stub_syntax(&"x".repeat(32 * 1024 + 1)).is_err());
+    }
     use super::*;
     use pretty_assertions::assert_eq;
 

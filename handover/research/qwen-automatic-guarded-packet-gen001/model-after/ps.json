@@ -1,0 +1,13 @@
+{
+  "models": [
+    {
+      "name": "qwen3.8:27b",
+      "model": "qwen3.8:27b",
+      "digest": "aaee06c39dcf2437cde036998d960e1fc1494b8191be7cc9657d01e509097813",
+      "size": 17838899198,
+      "context_length": 65536,
+      "expires_at": "2026-11-07T02:50:44.74823Z",
+      "size_vram": 17838899198
+    }
+  ]
+}

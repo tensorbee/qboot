@@ -1,0 +1,22 @@
+   Compiling qboot-core v0.1.0 (/private/tmp/qboot-m11-feature-capability-work/crates/qboot-core)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1.96s
+     Running tests/context.rs (target/debug/deps/context-84182af17ce5a191)
+
+running 1 test
+test an_unfinished_template_parameter_is_refused ... FAILED
+
+failures:
+
+---- an_unfinished_template_parameter_is_refused stdout ----
+
+thread 'an_unfinished_template_parameter_is_refused' (67212643) panicked at crates/qboot-core/tests/context.rs:134:5:
+Ok(Assembled { system: "Ask.", user: "# Context\n\n# Task\nUse {{project_type.\n", slots: [], tokens: 14, budget: 5000, metadata_inputs: {} })
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    an_unfinished_template_parameter_is_refused
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 5 filtered out; finished in 0.01s
+
+error: test failed, to rerun pass `-p qboot-core --test context`

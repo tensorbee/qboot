@@ -1,0 +1,11 @@
+
+running 1 test
+PROBE epoch "/private/var/folders/n9/76v1nks11xnf4m09p5hsnrsm0000gn/T/.tmp0J5WfB" caller=crates/qboot-core/src/engine/watch.rs:153:16 before=Ok(WatchStamp { session: "knowledge-watch-01M6S8YMB72QHR9KD4N63AHPV0", generation: 0 })
+PROBE epoch "/private/var/folders/n9/76v1nks11xnf4m09p5hsnrsm0000gn/T/.tmp0J5WfB" caller=crates/qboot-core/src/engine/watch.rs:327:24 before=Ok(WatchStamp { session: "knowledge-watch-01M6S8YMB72QHR9KD4N63AHPV0", generation: 1 })
+PROBE epoch "/private/var/folders/n9/76v1nks11xnf4m09p5hsnrsm0000gn/T/.tmp0J5WfB" caller=crates/qboot-core/src/engine/watch.rs:77:18 before=Ok(WatchStamp { session: "knowledge-watch-01M6S8YMB72QHR9KD4N63AHPV0", generation: 2 })
+PROBE refused expected=WatchStamp { session: "knowledge-watch-01M6S8YMB72QHR9KD4N63AHPV0", generation: 3 } actual=Ok(WatchStamp { session: "knowledge-watch-01M6S8YMB72QHR9KD4N63AHPV0", generation: 4 }) caller=crates/qboot-core/src/engine/documents.rs:207:36
+Explicit source revalidation after guarded refusal: .qboot/knowledge:1: watch observation changed; revalidate sources before acceptance
+test an_unchanged_source_requires_a_fresh_selection_after_a_guarded_worker_refusal ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 4 filtered out; finished in 1.65s
+

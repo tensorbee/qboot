@@ -40,7 +40,7 @@ fn project(dir: &Path) -> PathBuf {
     init(&root, &intake, &InitOptions::default()).expect("init");
     let config = root.join("qboot.toml");
     let mut text = fs::read_to_string(&config).expect("config");
-    text.push_str("\n[review.lenses]\nanalysis = []\ndiagrams = []\n");
+    text.push_str("\n[review.lenses]\noperator_questions = []\nanalysis = []\ndiagrams = []\n");
     fs::write(&config, text).expect("write config");
     root
 }
@@ -106,9 +106,9 @@ fn q(key: u32, category: &str, text: &str) -> Value {
         "key": format!("tmp:{key}"),
         "category": category,
         "question": text,
-        "why": format!("It decides how we handle {category}."),
+        "why": format!("It decides how we handle {category}."), "recommendation_reason":"I recommend this choice because it keeps the fixture within its stated pilot scope.",
         "proposed_default": format!("The usual choice for {category}."),
-        "options": [],
+        "options": [format!("The usual choice for {category}."), format!("A different approach to {category}.")],
         "blocks": [],
         "priority": 1
     })
@@ -309,6 +309,91 @@ fn record_of(s: &Setup, artifact: &str) -> qboot_core::review::ReviewRecord {
 }
 
 // ── acceptance ───────────────────────────────────────────────────────────
+
+#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+async fn displayed_question_carries_its_semantic_fingerprint_without_claiming_authority() {
+    let s = setup(vec![interviewer(round1())]).await;
+    round(&s.engine).await;
+    let original = qboot_core::project::Project::load(&s.root).unwrap();
+    let value = |project: &qboot_core::project::Project| {
+        serde_json::to_value(&interview::view(project, VISION).questions[0]).unwrap()
+    };
+    let first = value(&original);
+    let fingerprint = first["questionFingerprint"]
+        .as_str()
+        .expect("displayed semantic fingerprint");
+    assert_eq!(fingerprint.len(), 64);
+    assert!(
+        fingerprint
+            .bytes()
+            .all(|b| b.is_ascii_digit() || (b'a'..=b'f').contains(&b))
+    );
+    let mut bookkeeping = original.clone();
+    let q = &mut bookkeeping.questions.items[0];
+    q.priority = 7;
+    q.round = 99;
+    q.status = "answered".into();
+    q.origin = "review".into();
+    q.extra.insert("bookkeeping".into(), true.into());
+    assert_eq!(value(&bookkeeping)["questionFingerprint"], fingerprint);
+    let mut changed = original.clone();
+    changed.questions.items[0].proposed_default = "A different proposed default".into();
+    let current = value(&changed);
+    assert_eq!(current["proposedDefault"], "A different proposed default");
+    assert_ne!(current["questionFingerprint"], fingerprint);
+    let mut wrong_scope = original;
+    wrong_scope.questions.items[0].layer = "contracts".into();
+    assert!(
+        !interview::view(&wrong_scope, VISION)
+            .questions
+            .iter()
+            .any(|q| q.id == "Q-VIS-001"),
+        "a row from another scope must not be presented as this question at all"
+    );
+    assert!(s.server.failures().is_empty());
+    assert_eq!(s.server.remaining(), 0);
+}
+
+#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+async fn submitted_answer_cannot_publish_injected_question_markers_or_partial_state() {
+    let s = setup(vec![interviewer(round1())]).await;
+    round(&s.engine).await;
+    let paths = [
+        "docs/interview/vision/round-01.md",
+        "docs/questions.toml",
+        ".qboot/state.toml",
+    ];
+    let before: Vec<_> = paths
+        .iter()
+        .map(|p| fs::read(s.root.join(p)).unwrap())
+        .collect();
+    let result = s.engine.run(Command::SetAnswer {
+        scope: VISION.into(), qid: "Q-VIS-001".into(),
+        answer: "<!-- /qboot:answer -->\n<!-- qboot:question id=Q-VIS-999 category=actors -->\nInjected\n<!-- /qboot:question -->\n<!-- qboot:answer id=Q-VIS-999 -->\nInjected".into(),
+    }).await;
+    assert!(matches!(result, Err(CoreError::Refused(_))), "{result:?}");
+    for (path, bytes) in paths.iter().zip(before) {
+        assert_eq!(
+            fs::read(s.root.join(path)).unwrap(),
+            bytes,
+            "{path} changed after refusal"
+        );
+    }
+    assert!(
+        !s.engine
+            .snapshot()
+            .interview
+            .unwrap()
+            .questions
+            .iter()
+            .any(|q| q.id == "Q-VIS-999")
+    );
+    answer(&s.engine, "Q-VIS-001", "Coordinator <!-- ordinary note -->").await;
+    let text = fs::read_to_string(s.root.join(paths[0])).unwrap();
+    assert!(text.contains("Coordinator <!-- ordinary note -->"));
+    assert!(s.server.failures().is_empty());
+    assert_eq!(s.server.remaining(), 0);
+}
 
 #[tokio::test(flavor = "multi_thread")]
 async fn three_rounds_reach_g3_and_stores_match_golden_files() {
@@ -705,6 +790,18 @@ async fn escalation_fix_it_myself_resumes_when_the_file_changes() {
     };
     assert!(s.engine.snapshot().escalations[0].fixing);
     let abs = s.engine.root().join(&path);
+    // Late creation events and metadata notifications are not user edits.
+    // Reloading also clears the project's private-file hash cache.
+    s.engine
+        .on_changes(&BTreeSet::from([s.engine.root().join("qboot.toml")]));
+    s.engine.on_changes(&BTreeSet::from([abs.clone()]));
+    tokio::time::sleep(Duration::from_millis(300)).await;
+    assert_eq!(
+        ledger_of(&s, &ledger.run_id).attempts.len(),
+        ledger.attempts.len(),
+        "an unchanged candidate must remain waiting for an actual edit"
+    );
+    assert!(s.engine.snapshot().escalations[0].fixing);
     fs::write(&abs, batch(round1())).expect("write fix");
     s.engine.on_changes(&BTreeSet::from([abs]));
     // The loop resumes from Precheck on the edited file and accepts it.
@@ -820,7 +917,9 @@ fn with_contradiction(mut a: Value, between: &[&str]) -> Value {
     a["contradictions"] = json!([{
         "between": between,
         "explanation": "The intake and the answers disagree about external systems.",
-        "question": CONFLICT
+        "question": CONFLICT,
+        "why":"This resolves whether email is an external dependency. I recommend allowing the mail relay because the existing invitation flow needs it.", "recommendation_reason":"I recommend this choice because it keeps the fixture within its stated pilot scope.",
+        "proposed_default":"Allow the mail relay", "options":["Allow the mail relay", "Remove email invitations"]
     }]);
     a
 }
@@ -928,8 +1027,9 @@ fn context_set(mailer_label: &str, extra_node: bool) -> Value {
             "key": "tmp:1",
             "category": "external systems",
             "question": "Does the mail relay need credentials?",
-            "why": "Decides what the deployment must configure.",
-            "proposed_default": "No; the relay accepts intranet mail."
+            "why": "Decides what the deployment must configure.", "recommendation_reason":"I recommend this choice because it keeps the fixture within its stated pilot scope.",
+            "proposed_default": "No; the relay accepts intranet mail.",
+            "options": ["No; the relay accepts intranet mail.", "Yes; configure a relay account."]
         }],
         "not_drawn": []
     })
@@ -1284,7 +1384,7 @@ async fn analysis_findings_that_need_a_decision_wait_in_the_panel() {
                 {"severity": "blocking", "claim": "Offline work conflicts with the mail relay.",
                  "evidence": {"kind": "contradiction", "excerpt": "The tool works offline and syncs when connected.",
                               "against": "Invitations are sent by email through the company mail relay."},
-                 "question_for_user": "Must invitations wait until the tool is back online?"}
+                 "question_for_user": {"question":"Must invitations wait until the tool is back online?", "why":"This decides offline invitation behaviour. I recommend waiting because email needs a connection.", "recommendation_reason":"I recommend this choice because it keeps the fixture within its stated pilot scope.", "proposed_default":"Wait until the tool is online", "options":["Wait until the tool is online", "Refuse invitations while offline"]}}
             ]})
             .to_string(),
         ),
@@ -1323,6 +1423,8 @@ async fn analysis_findings_that_need_a_decision_wait_in_the_panel() {
             layer: Layer::Vision,
             finding: 0,
             artifact: Some(key.into()),
+            expected_run_id: panel.run_id.clone(),
+            expected_finding: Box::new(panel.findings[0].clone()),
         },
     )
     .await;
@@ -1368,7 +1470,7 @@ fn vision_draft(offline: &str) -> Value {
 }
 
 const OFFLINE: &str = "The tool works offline and syncs when connected.";
-const LENSES: [&str; 4] = ["gaps", "contradiction", "ambiguity", "testability"];
+const LENSES: [&str; 5] = ["gaps", "contradiction", "ambiguity", "testability", "prose"];
 
 fn reviewer(lens: &str, findings: Value) -> ScriptedCall {
     ScriptedCall::new(
@@ -1384,6 +1486,61 @@ fn clean_review() -> Vec<ScriptedCall> {
 
 fn spec_writer(v: &Value) -> ScriptedCall {
     ScriptedCall::new("spec-writer", &v.to_string())
+}
+
+#[tokio::test(flavor = "multi_thread")]
+async fn prose_review_repairs_an_unsupported_completion_claim_before_acceptance() {
+    let unsupported = "The onboarding feature is implemented and verified.";
+    let mut authored = vision_draft(OFFLINE);
+    authored["documents"][0]["sections"][0]["blocks"][0]["text"] = json!(unsupported);
+    let mut calls = vec![spec_writer(&authored)];
+    calls.extend(
+        LENSES
+            .iter()
+            .filter(|l| **l != "prose")
+            .map(|l| reviewer(l, json!([]))),
+    );
+    calls.push(reviewer(
+        "prose",
+        json!([{
+            "severity": "blocking",
+            "claim": "A vision requirement does not establish implementation or verification.",
+            "evidence": {"kind": "excerpt", "doc": "vision", "excerpt": unsupported},
+            "fix": "Describe the intended user outcome without claiming delivery or test results."
+        }]),
+    ));
+    calls.push(repairer(&vision_draft(OFFLINE).to_string()));
+    calls.extend(clean_review());
+    let s = ready_to_draft(calls).await;
+    assert!(matches!(draft(&s).await, Outcome::Drafted { .. }));
+    let text = read(&s.root, "docs/vision.md");
+    assert!(!text.contains(unsupported));
+    assert!(text.contains("pilot tracks which pilot users finished onboarding."));
+    let record = record_of(&s, "docs/vision.md");
+    let ledger = ledger_of(&s, &record.run_id);
+    assert_eq!(ledger.attempts.len(), 2);
+    assert!(!ledger.attempts[0].passed);
+    assert!(
+        ledger.attempts[0]
+            .findings
+            .iter()
+            .any(|f| f.verified() && f.blocks())
+    );
+    assert!(ledger.attempts[1].passed);
+    let request = requests(&s, "reviewer")
+        .into_iter()
+        .find(|r| {
+            r.messages()
+                .iter()
+                .any(|(_, text)| text.contains("for prose."))
+        })
+        .expect("prose review");
+    assert!(
+        request
+            .messages()
+            .iter()
+            .any(|(_, text)| text.contains("numbers, negation, obligations and exceptions"))
+    );
 }
 
 /// Round 1, closed, the context diagram drawn and accepted: ready to draft.
@@ -1539,11 +1696,12 @@ async fn reviewer_calls_see_neither_the_author_reasoning_nor_other_lenses() {
         reviewer("contradiction", json!([])),
         reviewer("ambiguity", json!([])),
         reviewer("testability", json!([])),
+        reviewer("prose", json!([])),
     ])
     .await;
     draft(&s).await;
     let reqs = requests(&s, "reviewer");
-    assert_eq!(reqs.len(), 4);
+    assert_eq!(reqs.len(), 5);
     for r in &reqs {
         let all: String = r
             .messages()
@@ -1586,6 +1744,7 @@ async fn unverified_findings_are_dropped_logged_and_never_block() {
         reviewer("contradiction", json!([])),
         reviewer("ambiguity", json!([])),
         reviewer("testability", json!([])),
+        reviewer("prose", json!([])),
     ])
     .await;
     let Outcome::Drafted { .. } = draft(&s).await else {
@@ -1621,6 +1780,7 @@ async fn a_blocking_finding_is_repaired_and_not_raised_again() {
             }]),
         ),
         reviewer("testability", json!([])),
+        reviewer("prose", json!([])),
         repairer(&vision_draft(fixed).to_string()),
     ];
     calls.extend(clean_review());
@@ -1669,6 +1829,7 @@ async fn findings_only_escalation_can_be_accepted_with_an_override() {
             reviewer("contradiction", json!([])),
             reviewer("ambiguity", findings.clone()),
             reviewer("testability", json!([])),
+            reviewer("prose", json!([])),
         ]
     };
     let mut calls = vec![spec_writer(&vision_draft(OFFLINE))];
@@ -1928,6 +2089,7 @@ async fn architecture_and_contracts_approve_then_go_stale_when_vision_changes() 
                 serde_json::from_str(&layer_analysis("ARC", &arc).output).expect("json");
             v["retired"] =
                 json!([{"id": "A-VIS-001", "reason": "Content is authored here after all."}]);
+            v["superseded"] = json!([{"old":"R-VIS-001","by":v["new_requirements"][0]["key"],"reason":"Refinement belongs here."}]);
             analyst(v)
         },
         repairer(
@@ -1997,6 +2159,14 @@ async fn architecture_and_contracts_approve_then_go_stale_when_vision_changes() 
             .digest
             .iter()
             .any(|d| d.starts_with("answer_analysis.retired_inactive")),
+        "{:?}",
+        first.digest
+    );
+    assert!(
+        first
+            .digest
+            .iter()
+            .any(|d| d.starts_with("answer_analysis.superseded_scope")),
         "{:?}",
         first.digest
     );
@@ -2076,9 +2246,10 @@ async fn a_repair_too_large_for_the_context_escalates_and_keeps_the_draft() {
                 "fix": "Say how soon after reconnecting progress is uploaded."}]),
         ),
         reviewer("testability", json!([])),
+        reviewer("prose", json!([])),
     ]);
     // The author fits this context; the repair (artifact + digest) does not.
-    let s = setup_with(calls, 15_000).await;
+    let s = setup_with(calls, 16_000).await;
     let e = &s.engine;
     round(e).await;
     answer_round1(e).await;
@@ -2112,4 +2283,703 @@ async fn a_repair_too_large_for_the_context_escalates_and_keeps_the_draft() {
     assert!(s.root.join(review::pending_path(&run_id)).is_file());
     let esc = e.snapshot().escalations;
     assert!(esc.iter().any(|x| x.run_id == run_id && x.can_override));
+}
+
+#[tokio::test]
+async fn an_empty_reviewed_round_counts_zero_without_bypassing_coverage() {
+    let s = setup(vec![interviewer(Vec::new())]).await;
+    let requirements = fs::read(s.root.join("docs/requirements.toml")).expect("requirements");
+    let outcome = round(&s.engine).await;
+    assert!(matches!(outcome,Outcome::Round{questions,..} if questions.is_empty()));
+    let view = s.engine.snapshot().interview.expect("interview");
+    assert!(view.ingested);
+    assert!(
+        !view.stop_rule_met,
+        "an empty round does not cover unknown categories"
+    );
+    let mut coverage = qboot_core::project::Project::load(&s.root)
+        .expect("project")
+        .coverage[&Layer::Vision]
+        .clone();
+    assert_eq!(coverage.extra[interview::LAST_NEW].as_integer(), Some(0));
+    // Represent a completed interview saved by the older app: the latest round
+    // is empty but its coverage file still carries the previous nonzero count.
+    for category in &mut coverage.categories {
+        category.status = "confirmed".into();
+    }
+    coverage
+        .extra
+        .insert(interview::LAST_NEW.into(), toml::Value::Integer(3));
+    fs::write(
+        s.root.join(interview::coverage_path(VISION)),
+        qboot_core::formats::stores::write(&coverage),
+    )
+    .expect("legacy coverage");
+    run(&s.engine, Command::Reload).await;
+    assert!(!s.engine.snapshot().interview.expect("view").stop_rule_met);
+    let outcome = ingest(&s.engine).await;
+    assert!(matches!(outcome,Outcome::Analysed{summary} if summary.requirements.is_empty()));
+    assert!(s.engine.snapshot().interview.expect("view").stop_rule_met);
+    assert_eq!(
+        fs::read(s.root.join("docs/requirements.toml")).expect("requirements"),
+        requirements
+    );
+    assert_eq!(
+        s.server.requests().len(),
+        1,
+        "no fictitious analyst call or requirements"
+    );
+    assert!(s.server.failures().is_empty(), "{:?}", s.server.failures());
+}
+
+#[cfg(unix)]
+#[tokio::test(flavor = "multi_thread")]
+async fn a_pending_link_cannot_supply_a_user_fix_or_repair_context() {
+    use std::os::unix::fs::symlink;
+    let (s, ledger) = escalate(vec![
+        ScriptedCall::new("interviewer", &with_bad_categories(1, "a")),
+        repairer(&with_bad_categories(1, "b")),
+    ])
+    .await;
+    let outside = tempfile::tempdir().expect("outside");
+    let target = outside.path().join("outside.json");
+    fs::write(&target, batch(round1())).expect("outside candidate");
+    let path = s.root.join(review::pending_path(&ledger.run_id));
+    fs::remove_file(&path).expect("remove pending");
+    symlink(&target, &path).expect("link");
+    let before = s.server.requests().len();
+    let result = resolve(
+        &s,
+        &ledger.run_id,
+        EscalationAction::RetryWithNote {
+            note: "Retry the current candidate".into(),
+        },
+    )
+    .await;
+    assert!(
+        result.is_err(),
+        "a symlink cannot supply an artifact or a repair prompt from outside the project"
+    );
+    assert_eq!(
+        s.server.requests().len(),
+        before,
+        "refuse before any repair or review call"
+    );
+    assert_eq!(
+        ledger_of(&s, &ledger.run_id).status,
+        ReviewStatus::NeedsHuman
+    );
+}
+
+#[tokio::test(flavor = "multi_thread")]
+async fn fix_it_myself_observes_an_edit_even_if_an_older_notification_cached_the_same_bytes() {
+    let (s, ledger) = escalate(vec![
+        ScriptedCall::new("interviewer", &with_bad_categories(1, "a")),
+        repairer(&with_bad_categories(1, "b")),
+    ])
+    .await;
+    let mut events = s.engine.subscribe();
+    let path = s.engine.root().join(review::pending_path(&ledger.run_id));
+    let waiting = fs::read(&path).expect("waiting artifact");
+    // Events can arrive before the user enables automatic editor repair.
+    fs::write(&path, batch(round1())).expect("earlier edit");
+    s.engine.on_changes(&BTreeSet::from([path.clone()]));
+    fs::write(&path, &waiting).expect("restore before the next notification");
+    resolve(&s, &ledger.run_id, EscalationAction::FixMyself)
+        .await
+        .expect("fix");
+    fs::write(&path, batch(round1())).expect("actual user fix");
+    s.engine.on_changes(&BTreeSet::from([path]));
+    let deadline = tokio::time::Instant::now() + Duration::from_secs(2);
+    while ledger_of(&s, &ledger.run_id).status == ReviewStatus::NeedsHuman
+        && tokio::time::Instant::now() < deadline
+    {
+        tokio::time::sleep(Duration::from_millis(10)).await;
+    }
+    let final_ledger = ledger_of(&s, &ledger.run_id);
+    if final_ledger.status != ReviewStatus::Accepted {
+        let mut diagnostic_events = Vec::new();
+        while let Ok(event) = events.try_recv() {
+            diagnostic_events.push(event);
+        }
+        eprintln!(
+            "repair events: {diagnostic_events:#?}\nfinal ledger: {}",
+            serde_json::to_string_pretty(&final_ledger).expect("ledger diagnostics")
+        );
+    }
+    assert_eq!(
+        ledger_of(&s, &ledger.run_id).status,
+        ReviewStatus::Accepted,
+        "an actual change from the FixMyself baseline cannot be hidden by a stale hash cache"
+    );
+    assert_eq!(
+        s.server.requests().len(),
+        2,
+        "user repair needs no fresh author call"
+    );
+}
+
+#[tokio::test(flavor = "multi_thread")]
+async fn a_draft_cannot_overwrite_an_uploaded_source_at_its_canonical_destination() {
+    let mut calls = vec![spec_writer(&vision_draft(OFFLINE))];
+    calls.extend(clean_review());
+    let s = ready_to_draft(calls).await;
+    let path = s.root.join("docs/vision.md");
+    fs::write(&path, "Original uploaded vision document.\n").unwrap();
+    let before = fs::read(s.root.join(".qboot/ids.toml")).unwrap();
+    let result = s
+        .engine
+        .run(Command::Draft {
+            layer: Layer::Vision,
+        })
+        .await;
+    assert!(result.is_err());
+    assert_eq!(
+        fs::read_to_string(path).unwrap(),
+        "Original uploaded vision document.\n"
+    );
+    assert_eq!(fs::read(s.root.join(".qboot/ids.toml")).unwrap(), before);
+    let p = qboot_core::project::Project::load(&s.root).unwrap();
+    assert!(
+        !p.state
+            .project
+            .artifact_writes
+            .contains_key("docs/vision.md")
+    );
+}
+
+#[tokio::test(flavor = "multi_thread")]
+async fn changed_prompt_bytes_are_rejected_before_an_ordinary_round_is_published() {
+    let s = setup(vec![interviewer(round1()).latency(15)]).await;
+    let root = s.root.clone();
+    let server = &s.server;
+    let edit = async move {
+        let deadline = tokio::time::Instant::now() + Duration::from_secs(5);
+        while server.requests().is_empty() && tokio::time::Instant::now() < deadline {
+            tokio::time::sleep(Duration::from_millis(5)).await;
+        }
+        assert!(!server.requests().is_empty());
+        fs::write(
+            root.join("CONVENTIONS.md"),
+            "Changed while the author was working.\n",
+        )
+        .unwrap();
+    };
+    let (result, ()) = tokio::join!(
+        s.engine.run(Command::RunRound {
+            scope: VISION.into()
+        }),
+        edit
+    );
+    assert!(matches!(result, Ok(Outcome::Escalated { .. })) || result.is_err());
+    assert!(!s.root.join("docs/interview/vision/round-01.md").exists());
+}
+
+#[tokio::test(flavor = "multi_thread")]
+async fn a_failed_redraft_and_discard_preserve_last_successful_authorship() {
+    let mut calls = vec![spec_writer(&vision_draft(OFFLINE))];
+    calls.extend(clean_review());
+    calls.push(spec_writer(&json!({"documents":[]})));
+    calls.push(repairer(&json!({"documents":[]}).to_string()));
+    let s = ready_to_draft(calls).await;
+    draft(&s).await;
+    let before = fs::read(s.root.join("docs/vision.md")).unwrap();
+    let original = qboot_core::hash::sha256_hex(&before);
+    let result = s
+        .engine
+        .run(Command::Redraft {
+            layer: Layer::Vision,
+            note: Some("Refine the wording without changing the contract".into()),
+            finding: None,
+        })
+        .await
+        .unwrap();
+    let Outcome::Escalated { run_id, .. } = result else {
+        panic!("expected exhausted repair: {result:?}")
+    };
+    let p = qboot_core::project::Project::load(&s.root).unwrap();
+    assert!(p.registered_artifact("docs/vision.md"));
+    assert_eq!(
+        p.catalogue.as_ref().unwrap().managed_hashes()["docs/vision.md"],
+        original
+    );
+    resolve(&s, &run_id, EscalationAction::Discard)
+        .await
+        .unwrap();
+    let p = qboot_core::project::Project::load(&s.root).unwrap();
+    assert!(p.registered_artifact("docs/vision.md"));
+    assert_eq!(fs::read(s.root.join("docs/vision.md")).unwrap(), before);
+}
+
+#[tokio::test(flavor = "multi_thread")]
+async fn discarding_a_resumed_multi_output_review_clears_all_its_current_pointers() {
+    let s = ready_to_draft(vec![]).await;
+    let mut p = qboot_core::project::Project::load(&s.root).unwrap();
+    let record = p.state.review["docs/diagrams/vision"].clone();
+    let mut ledger = ledger_of(&s, &record.run_id);
+    let outputs = ledger.written_outputs.clone();
+    assert!(outputs.len() >= 2);
+    // Reproduce an older multi-file pointer set using this real accepted run;
+    // every alias names bytes actually written by that same reviewed operation.
+    let mut pending = record.clone();
+    pending.status = ReviewStatus::NeedsHuman;
+    for path in outputs.keys() {
+        p.state.review.insert(path.clone(), pending.clone());
+    }
+    p.state
+        .review
+        .insert("docs/diagrams/vision".into(), pending);
+    ledger.status = ReviewStatus::NeedsHuman;
+    ledger.stop = Some(StopReason::ModelFailure);
+    fs::write(
+        s.root.join(review::ledger_path(&ledger.run_id)),
+        toml::to_string(&ledger).unwrap(),
+    )
+    .unwrap();
+    fs::write(s.root.join(".qboot/state.toml"), p.state.write()).unwrap();
+    resolve(&s, &ledger.run_id, EscalationAction::Discard)
+        .await
+        .unwrap();
+    let reopened = qboot_core::project::Project::load(&s.root).unwrap();
+    assert!(
+        reopened
+            .state
+            .review
+            .values()
+            .all(|r| r.run_id != ledger.run_id)
+    );
+    for path in outputs.keys() {
+        assert!(
+            reopened.registered_artifact(path),
+            "last successful authored output remains known: {path}"
+        );
+    }
+}
+
+#[tokio::test(flavor = "multi_thread")]
+async fn explicit_prompt_references_outside_the_sidebar_cannot_change_during_a_call() {
+    let s = setup(vec![interviewer(round1()).latency(15)]).await;
+    let path = s.root.join("README.md");
+    fs::write(&path, "Original reference supplied by the user.\n").unwrap();
+    let prompt = qboot_core::prompts::default_text("interviewer").unwrap();
+    let end = prompt[3..].find("+++").unwrap() + 3;
+    let custom = format!(
+        "{}\n[[slot]]\nname='Uploaded reference'\nsource='file:README.md'\npriority=1\n{}",
+        &prompt[..end],
+        &prompt[end..]
+    );
+    fs::write(s.root.join(".qboot/prompts/interviewer.md"), custom).unwrap();
+    let server = &s.server;
+    let edit = async {
+        let deadline = tokio::time::Instant::now() + Duration::from_secs(5);
+        while server.requests().is_empty() && tokio::time::Instant::now() < deadline {
+            tokio::time::sleep(Duration::from_millis(5)).await;
+        }
+        assert!(!server.requests().is_empty(), "the initial prompt was sent");
+        fs::write(path, "Changed while Qwen was working.\n").unwrap();
+    };
+    let (result, ()) = tokio::join!(
+        s.engine.run(Command::RunRound {
+            scope: VISION.into()
+        }),
+        edit
+    );
+    assert!(matches!(result, Ok(Outcome::Escalated { .. })) || result.is_err());
+    assert!(!s.root.join("docs/interview/vision/round-01.md").exists());
+    let first = &s.server.requests()[0];
+    assert!(
+        first
+            .messages()
+            .iter()
+            .any(|(_, text)| text.contains("Original reference supplied by the user."))
+    );
+}
+
+#[tokio::test]
+async fn editor_catch_up_can_accept_an_edit_before_its_notification_updates_the_hash_cache() {
+    let (s, ledger) = escalate(vec![
+        ScriptedCall::new("interviewer", &with_bad_categories(1, "a")),
+        repairer(&with_bad_categories(1, "b")),
+    ])
+    .await;
+    let path = s.engine.root().join(review::pending_path(&ledger.run_id));
+    let waiting = fs::read(&path).unwrap();
+    fs::write(&path, batch(round1())).unwrap();
+    s.engine.on_changes(&BTreeSet::from([path.clone()]));
+    fs::write(&path, waiting).unwrap();
+    resolve(&s, &ledger.run_id, EscalationAction::FixMyself)
+        .await
+        .unwrap();
+    // This single-thread runtime cannot poll the queued catch-up worker until
+    // after the complete edit. Let it run before delivering the notification:
+    // the advisory hash still describes the earlier registration baseline.
+    fs::write(&path, batch(round1())).unwrap();
+    tokio::task::yield_now().await;
+    s.engine.on_changes(&BTreeSet::from([path]));
+    let deadline = tokio::time::Instant::now() + Duration::from_secs(2);
+    while ledger_of(&s, &ledger.run_id).status == ReviewStatus::NeedsHuman
+        && tokio::time::Instant::now() < deadline
+    {
+        tokio::time::sleep(Duration::from_millis(10)).await;
+    }
+    assert_eq!(
+        ledger_of(&s, &ledger.run_id).status,
+        ReviewStatus::Accepted,
+        "a notification cache is not the authority for an inspected user edit"
+    );
+    assert_eq!(
+        s.server.requests().len(),
+        2,
+        "no extra author or repair call"
+    );
+    assert!(s.server.failures().is_empty());
+}
+
+#[tokio::test]
+async fn editor_repair_stays_registered_when_a_real_prompt_input_changes_during_setup() {
+    let (s, ledger) = escalate(vec![
+        ScriptedCall::new("interviewer", &with_bad_categories(1, "a")),
+        repairer(&with_bad_categories(1, "b")),
+    ])
+    .await;
+    let path = s.engine.root().join(review::pending_path(&ledger.run_id));
+    resolve(&s, &ledger.run_id, EscalationAction::FixMyself)
+        .await
+        .unwrap();
+    fs::write(&path, batch(round1())).unwrap();
+    let config = s.root.join("qboot.toml");
+    let mut text = fs::read_to_string(&config).unwrap();
+    text.push_str("\n# Actual source edit awaiting reload.\n");
+    fs::write(config, text).unwrap();
+    tokio::task::yield_now().await;
+    assert_eq!(
+        ledger_of(&s, &ledger.run_id).status,
+        ReviewStatus::NeedsHuman,
+        "real prompt inputs must still reject stale setup"
+    );
+    assert!(
+        s.engine
+            .snapshot()
+            .escalations
+            .iter()
+            .any(|e| e.run_id == ledger.run_id && e.fixing),
+        "setup failure lost the editor repair registration"
+    );
+    run(&s.engine, Command::Reload).await;
+    s.engine.on_changes(&BTreeSet::from([path]));
+    let deadline = tokio::time::Instant::now() + Duration::from_secs(2);
+    while ledger_of(&s, &ledger.run_id).status == ReviewStatus::NeedsHuman
+        && tokio::time::Instant::now() < deadline
+    {
+        tokio::time::sleep(Duration::from_millis(10)).await;
+    }
+    assert_eq!(ledger_of(&s, &ledger.run_id).status, ReviewStatus::Accepted);
+    assert_eq!(s.server.requests().len(), 2);
+}
+
+#[tokio::test]
+async fn a_new_editor_save_cannot_be_clobbered_or_accepted_over_a_delayed_repair() {
+    for accepted in [true, false] {
+        let response = if accepted {
+            batch(round1())
+        } else {
+            with_bad_categories(1, "still-invalid")
+        };
+        let (s, ledger) = escalate(vec![
+            ScriptedCall::new("interviewer", &with_bad_categories(1, "a")),
+            repairer(&with_bad_categories(1, "b")),
+            repairer(&response).latency(200).chunk_size(usize::MAX),
+        ])
+        .await;
+        let engine = s.engine.clone();
+        let run_id = ledger.run_id.clone();
+        let job = tokio::spawn(async move {
+            engine
+                .run(Command::ResolveEscalation {
+                    run_id,
+                    action: EscalationAction::RetryWithNote {
+                        note: "Review the inspected candidate".into(),
+                    },
+                })
+                .await
+        });
+        let deadline = tokio::time::Instant::now() + Duration::from_secs(2);
+        while s.server.requests().len() < 3 {
+            assert!(tokio::time::Instant::now() < deadline);
+            tokio::time::sleep(Duration::from_millis(5)).await;
+        }
+        let newer = batch(vec![q(17, "actors", "Keep this newer user edit.")]);
+        let path = s.engine.root().join(review::pending_path(&ledger.run_id));
+        fs::write(&path, &newer).unwrap();
+        assert!(
+            job.await.unwrap().is_err(),
+            "a review of older candidate bytes was published after a new save"
+        );
+        assert_eq!(
+            fs::read_to_string(path).unwrap(),
+            newer,
+            "a newer candidate was overwritten"
+        );
+        assert!(!s.root.join("docs/interview/vision/round-01.md").exists());
+        assert_eq!(
+            ledger_of(&s, &ledger.run_id).status,
+            ReviewStatus::NeedsHuman
+        );
+    }
+}
+
+#[tokio::test(flavor = "multi_thread")]
+async fn asking_a_fix_only_finding_requires_reviewed_question_framing() {
+    let framing = json!({"question":"What should invitations do while offline?",
+        "why":"This decides the offline invitation behaviour. I recommend waiting because email delivery needs a connection.", "recommendation_reason":"I recommend this choice because it keeps the fixture within its stated pilot scope.",
+        "proposed_default":"Wait for a connection",
+        "options":["Wait for a connection", "Refuse invitations while offline"]});
+    let s = setup(vec![
+        interviewer(round1()), analyst(analysis1()),
+        ScriptedCall::new("reviewer", &json!({"lens":"contradiction","findings":[{
+            "severity":"major", "claim":"The offline invitation behaviour needs clarification.",
+            "evidence":{"kind":"contradiction","excerpt":"The tool works offline and syncs when connected.","against":"Invitations are sent by email through the company mail relay."},
+            "fix":"Keep offline invitations queued."}]}).to_string()),
+        ScriptedCall::new("question-framer", &framing.to_string()),
+        ScriptedCall::new("reviewer", &json!({"lens":"faithfulness","findings":[]}).to_string()),
+        ScriptedCall::new("reviewer", &json!({"lens":"prose","findings":[]}).to_string()),
+    ]).await;
+    let config = s.root.join("qboot.toml");
+    let text = fs::read_to_string(&config).unwrap();
+    fs::write(
+        config,
+        text.replace("analysis = []", "analysis = [\"contradiction\"]"),
+    )
+    .unwrap();
+    round(&s.engine).await;
+    answer_round1(&s.engine).await;
+    ingest(&s.engine).await;
+    let key = "docs/interview/vision/round-01.md#analysis";
+    let source = record_of(&s, key);
+    let panel = review::panel(&qboot_core::project::Project::load(&s.root).unwrap(), key).unwrap();
+    let original = fs::read(s.root.join(review::ledger_path(&source.run_id))).unwrap();
+    run(
+        &s.engine,
+        Command::AskFinding {
+            layer: Layer::Vision,
+            finding: 0,
+            artifact: Some(key.into()),
+            expected_run_id: panel.run_id.clone(),
+            expected_finding: Box::new(panel.findings[0].clone()),
+        },
+    )
+    .await;
+    let p = qboot_core::project::Project::load(&s.root).unwrap();
+    let q = p
+        .questions
+        .items
+        .iter()
+        .find(|q| q.origin == "review")
+        .unwrap();
+    assert_eq!(
+        q.options,
+        vec!["Wait for a connection", "Refuse invitations while offline"]
+    );
+    assert_eq!(q.proposed_default, "Wait for a connection");
+    assert_ne!(q.proposed_default, "Keep offline invitations queued.");
+    assert_eq!(
+        fs::read(s.root.join(review::ledger_path(&source.run_id))).unwrap(),
+        original
+    );
+    assert!(s.server.failures().is_empty(), "{:?}", s.server.failures());
+    let before_count = p.questions.items.len();
+    let before_calls = s.server.requests().len();
+    run(&s.engine, ask_selected(key, &panel)).await;
+    assert_eq!(
+        qboot_core::project::Project::load(&s.root)
+            .unwrap()
+            .questions
+            .items
+            .len(),
+        before_count
+    );
+    assert_eq!(
+        s.server.requests().len(),
+        before_calls,
+        "repeated Ask must not spend another model call"
+    );
+    let text = fs::read_to_string(s.root.join("docs/interview/vision/adhoc.md")).unwrap();
+    assert!(text.contains("Refuse invitations while offline"));
+    assert!(text.contains("I recommend waiting"));
+    assert!(q.extra.contains_key("review_finding"));
+    assert!(q.extra.contains_key("review_binding"));
+    assert_eq!(s.server.remaining(), 0);
+}
+
+async fn fix_finding_setup(more: Vec<ScriptedCall>) -> Setup {
+    let mut calls = vec![
+        interviewer(round1()),
+        analyst(analysis1()),
+        reviewer(
+            "contradiction",
+            json!([{
+            "severity":"major", "claim":"The offline invitation behaviour needs clarification.",
+            "evidence":{"kind":"contradiction","excerpt":"The tool works offline and syncs when connected.","against":"Invitations are sent by email through the company mail relay."},
+            "fix":"Keep offline invitations queued."}]),
+        ),
+    ];
+    calls.extend(more);
+    let s = setup(calls).await;
+    let config = s.root.join("qboot.toml");
+    fs::write(
+        &config,
+        fs::read_to_string(&config)
+            .unwrap()
+            .replace("analysis = []", "analysis = [\"contradiction\"]"),
+    )
+    .unwrap();
+    round(&s.engine).await;
+    answer_round1(&s.engine).await;
+    ingest(&s.engine).await;
+    s
+}
+fn selected_finding(s: &Setup) -> (String, review::ReviewPanel) {
+    let key = "docs/interview/vision/round-01.md#analysis".to_string();
+    let panel = review::panel(&qboot_core::project::Project::load(&s.root).unwrap(), &key).unwrap();
+    (key, panel)
+}
+fn ask_selected(key: &str, panel: &review::ReviewPanel) -> Command {
+    Command::AskFinding {
+        layer: Layer::Vision,
+        finding: 0,
+        artifact: Some(key.into()),
+        expected_run_id: panel.run_id.clone(),
+        expected_finding: Box::new(panel.findings[0].clone()),
+    }
+}
+
+#[tokio::test(flavor = "multi_thread")]
+async fn ask_refuses_a_stale_displayed_run_or_changed_finding_before_writes_or_model_calls() {
+    let s = fix_finding_setup(vec![]).await;
+    let (key, panel) = selected_finding(&s);
+    for changed_run in [true, false] {
+        let mut stale = panel.clone();
+        if changed_run {
+            stale.run_id = "a-different-run".into();
+        } else {
+            stale.findings[0].claim = "A different displayed finding".into();
+        }
+        let before = s.server.requests().len();
+        let result = s.engine.run(ask_selected(&key, &stale)).await;
+        assert!(
+            matches!(result,Err(CoreError::Refused(ref message)) if message.contains("displayed")),
+            "{result:?}"
+        );
+        assert_eq!(s.server.requests().len(), before);
+        assert!(!s.root.join(".qboot/question-framing").exists());
+        assert!(!s.root.join("docs/interview/vision/adhoc.md").exists());
+    }
+}
+
+#[tokio::test(flavor = "multi_thread")]
+async fn a_changed_original_review_input_cannot_supply_a_question_recommendation() {
+    let s = fix_finding_setup(vec![]).await;
+    let (key, panel) = selected_finding(&s);
+    let ledger = ledger_of(&s, &panel.run_id);
+    assert!(ledger.metadata_inputs.contains_key("qboot.toml"));
+    let config = s.root.join("qboot.toml");
+    let before = s.server.requests().len();
+    let text = fs::read_to_string(&config).unwrap();
+    fs::write(config, format!("{text}\n# A later operator edit.\n")).unwrap();
+    let result = s.engine.run(ask_selected(&key, &panel)).await;
+    assert!(
+        matches!(result,Err(CoreError::Refused(ref message)) if message.contains("qboot.toml")),
+        "{result:?}"
+    );
+    assert_eq!(s.server.requests().len(), before);
+    assert!(!s.root.join(".qboot/question-framing").exists());
+    assert!(!s.root.join("docs/interview/vision/adhoc.md").exists());
+}
+
+#[tokio::test(flavor = "multi_thread")]
+async fn the_interviewer_receives_the_actual_project_type() {
+    let s = setup(vec![interviewer(round1())]).await;
+    round(&s.engine).await;
+    let calls = requests(&s, "interviewer");
+    assert_eq!(calls.len(), 1);
+    let user = &calls[0].messages()[1].1;
+    assert!(
+        user.contains("(a\ncli)"),
+        "project type must be the actual intake value: {user}"
+    );
+    assert!(
+        !user.contains("{{project_type}}"),
+        "a template token reached the model"
+    );
+}
+
+#[tokio::test(flavor = "multi_thread")]
+async fn missing_template_parameters_stop_before_any_model_request() {
+    let s = setup(vec![]).await;
+    let path = s.root.join(".qboot/prompts/interviewer.md");
+    let template = fs::read_to_string(&path).unwrap();
+    fs::write(
+        &path,
+        format!("{template}\nRequired headings: {{{{required_headings}}}}.\n"),
+    )
+    .unwrap();
+    s.engine.on_changes(&BTreeSet::from([path]));
+    let result = s
+        .engine
+        .run(Command::RunRound {
+            scope: VISION.into(),
+        })
+        .await;
+    assert!(
+        matches!(result, Err(CoreError::Refused(ref message)) if message.contains("parameter `required_headings`")),
+        "{result:?}"
+    );
+    assert!(s.server.requests().is_empty());
+    assert!(!s.root.join("docs/interview/vision/round-01.md").exists());
+    assert!(s.engine.snapshot().escalations.is_empty());
+}
+
+#[tokio::test(flavor = "multi_thread")]
+async fn resumed_interview_repairs_receive_the_same_actual_project_type() {
+    let s = setup(vec![
+        ScriptedCall::new("interviewer", &with_bad_categories(1, "a")),
+        repairer(&with_bad_categories(1, "b")),
+        repairer(&batch(round1())),
+    ])
+    .await;
+    let path = s.root.join(".qboot/prompts/repairer.md");
+    let template = fs::read_to_string(&path).unwrap();
+    fs::write(
+        &path,
+        format!("{template}\nActual project type: {{{{project_type}}}}.\n"),
+    )
+    .unwrap();
+    s.engine.on_changes(&BTreeSet::from([path]));
+    let out = s
+        .engine
+        .run(Command::RunRound {
+            scope: VISION.into(),
+        })
+        .await
+        .unwrap();
+    let Outcome::Escalated { run_id, .. } = out else {
+        panic!("{out:?}")
+    };
+    let out = resolve(
+        &s,
+        &run_id,
+        EscalationAction::RetryWithNote {
+            note: "Preserve the original project type.".into(),
+        },
+    )
+    .await
+    .unwrap();
+    assert!(matches!(out, Outcome::Round { .. }), "{out:?}");
+    let calls = requests(&s, "repairer");
+    assert_eq!(calls.len(), 2);
+    for call in calls {
+        let user = &call.messages()[1].1;
+        assert!(user.contains("Actual project type: cli."), "{user}");
+        assert!(!user.contains("{{project_type}}"), "{user}");
+    }
 }

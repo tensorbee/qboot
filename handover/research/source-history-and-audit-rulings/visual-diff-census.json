@@ -1,0 +1,492 @@
+[
+  {
+    "expected": "e2e/__screenshots__/drafting.spec.ts/document-review-large.png",
+    "actual": "test-results/drafting-large-1440\u00d7900-do-5e5cc-h-gutter-marks-and-findings-webkit/document-review-large-actual.png",
+    "counts": {
+      "sidebar": 15306,
+      "main": 0,
+      "inspector": 152
+    },
+    "boxes": {
+      "sidebar": [
+        9,
+        56,
+        238,
+        871
+      ],
+      "inspector": [
+        1350,
+        277,
+        1397,
+        286
+      ]
+    }
+  },
+  {
+    "expected": "e2e/__screenshots__/drafting.spec.ts/document-finding-large.png",
+    "actual": "test-results/drafting-large-1440\u00d7900-se-31525--and-trace-in-the-inspector-webkit/document-finding-large-actual.png",
+    "counts": {
+      "sidebar": 15306,
+      "main": 0,
+      "inspector": 152
+    },
+    "boxes": {
+      "sidebar": [
+        9,
+        56,
+        238,
+        871
+      ],
+      "inspector": [
+        1350,
+        397,
+        1397,
+        406
+      ]
+    }
+  },
+  {
+    "expected": "e2e/__screenshots__/drafting.spec.ts/approve-fail-large.png",
+    "actual": "test-results/drafting-large-1440\u00d7900-approval-dialog-with-a-failing-gate-webkit/approve-fail-large-actual.png",
+    "counts": {
+      "sidebar": 9264,
+      "main": 0,
+      "inspector": 120
+    },
+    "boxes": {
+      "sidebar": [
+        10,
+        146,
+        238,
+        871
+      ],
+      "inspector": [
+        1350,
+        277,
+        1397,
+        285
+      ]
+    }
+  },
+  {
+    "expected": "e2e/__screenshots__/drafting.spec.ts/approve-pass-large.png",
+    "actual": "test-results/drafting-large-1440\u00d7900-ap-b9f1e--the-stepper-turns-approved-webkit/approve-pass-large-actual.png",
+    "counts": {
+      "sidebar": 9264,
+      "main": 0,
+      "inspector": 120
+    },
+    "boxes": {
+      "sidebar": [
+        10,
+        146,
+        238,
+        871
+      ],
+      "inspector": [
+        1350,
+        277,
+        1397,
+        285
+      ]
+    }
+  },
+  {
+    "expected": "e2e/__screenshots__/interview.spec.ts/interview-mixed-large.png",
+    "actual": "test-results/interview-large-1440\u00d7900-interview-with-mixed-answers-webkit/interview-mixed-large-actual.png",
+    "counts": {
+      "sidebar": 11303,
+      "main": 0,
+      "inspector": 0
+    },
+    "boxes": {
+      "sidebar": [
+        9,
+        360,
+        135,
+        852
+      ]
+    }
+  },
+  {
+    "expected": "e2e/__screenshots__/interview.spec.ts/interview-answered-large.png",
+    "actual": "test-results/interview-large-1440\u00d7900-all-answered-bar-webkit/interview-answered-large-actual.png",
+    "counts": {
+      "sidebar": 11303,
+      "main": 0,
+      "inspector": 0
+    },
+    "boxes": {
+      "sidebar": [
+        9,
+        360,
+        135,
+        852
+      ]
+    }
+  },
+  {
+    "expected": "e2e/__screenshots__/interview.spec.ts/round-summary-large.png",
+    "actual": "test-results/interview-large-1440\u00d7900-round-summary-webkit/round-summary-large-actual.png",
+    "counts": {
+      "sidebar": 11303,
+      "main": 0,
+      "inspector": 0
+    },
+    "boxes": {
+      "sidebar": [
+        9,
+        360,
+        135,
+        852
+      ]
+    }
+  },
+  {
+    "expected": "e2e/__screenshots__/interview.spec.ts/coverage-inspector-large.png",
+    "actual": "test-results/interview-large-1440\u00d7900-coverage-inspector-webkit/coverage-inspector-large-actual.png",
+    "counts": {
+      "sidebar": 11303,
+      "main": 0,
+      "inspector": 0
+    },
+    "boxes": {
+      "sidebar": [
+        9,
+        360,
+        135,
+        852
+      ]
+    }
+  },
+  {
+    "expected": "e2e/__screenshots__/interview.spec.ts/model-streaming-large.png",
+    "actual": "test-results/interview-large-1440\u00d7900-streaming-model-panel-webkit/model-streaming-large-actual.png",
+    "counts": {
+      "sidebar": 11303,
+      "main": 0,
+      "inspector": 0
+    },
+    "boxes": {
+      "sidebar": [
+        9,
+        360,
+        135,
+        852
+      ]
+    }
+  },
+  {
+    "expected": "e2e/__screenshots__/interview.spec.ts/model-retry-large.png",
+    "actual": "test-results/interview-large-1440\u00d7900-retry-state-webkit/model-retry-large-actual.png",
+    "counts": {
+      "sidebar": 11303,
+      "main": 0,
+      "inspector": 0
+    },
+    "boxes": {
+      "sidebar": [
+        9,
+        360,
+        135,
+        852
+      ]
+    }
+  },
+  {
+    "expected": "e2e/__screenshots__/interview.spec.ts/escalation-large.png",
+    "actual": "test-results/interview-large-1440\u00d7900-escalation-card-webkit/escalation-large-actual.png",
+    "counts": {
+      "sidebar": 11303,
+      "main": 0,
+      "inspector": 0
+    },
+    "boxes": {
+      "sidebar": [
+        9,
+        360,
+        135,
+        852
+      ]
+    }
+  },
+  {
+    "expected": "e2e/__screenshots__/interview.spec.ts/interview-start-large.png",
+    "actual": "test-results/interview-large-1440\u00d7900-interview-not-yet-run-webkit/interview-start-large-actual.png",
+    "counts": {
+      "sidebar": 10915,
+      "main": 0,
+      "inspector": 0
+    },
+    "boxes": {
+      "sidebar": [
+        9,
+        360,
+        135,
+        826
+      ]
+    }
+  },
+  {
+    "expected": "e2e/__screenshots__/interview.spec.ts/interview-mixed-small.png",
+    "actual": "test-results/interview-small-1024\u00d7700-interview-with-mixed-answers-webkit/interview-mixed-small-actual.png",
+    "counts": {
+      "sidebar": 2830,
+      "main": 3806,
+      "inspector": 0
+    },
+    "boxes": {
+      "sidebar": [
+        10,
+        360,
+        55,
+        670
+      ],
+      "main": [
+        56,
+        365,
+        235,
+        668
+      ]
+    }
+  },
+  {
+    "expected": "e2e/__screenshots__/interview.spec.ts/interview-answered-small.png",
+    "actual": "test-results/interview-small-1024\u00d7700-all-answered-bar-webkit/interview-answered-small-actual.png",
+    "counts": {
+      "sidebar": 2830,
+      "main": 3806,
+      "inspector": 0
+    },
+    "boxes": {
+      "sidebar": [
+        10,
+        360,
+        55,
+        670
+      ],
+      "main": [
+        56,
+        365,
+        235,
+        668
+      ]
+    }
+  },
+  {
+    "expected": "e2e/__screenshots__/interview.spec.ts/escalation-small.png",
+    "actual": "test-results/interview-small-1024\u00d7700-escalation-card-webkit/escalation-small-actual.png",
+    "counts": {
+      "sidebar": 2830,
+      "main": 3806,
+      "inspector": 0
+    },
+    "boxes": {
+      "sidebar": [
+        10,
+        360,
+        55,
+        670
+      ],
+      "main": [
+        56,
+        365,
+        235,
+        668
+      ]
+    }
+  },
+  {
+    "expected": "e2e/__screenshots__/interview.spec.ts/interview-start-small.png",
+    "actual": "test-results/interview-small-1024\u00d7700-interview-not-yet-run-webkit/interview-start-small-actual.png",
+    "counts": {
+      "sidebar": 2900,
+      "main": 4261,
+      "inspector": 0
+    },
+    "boxes": {
+      "sidebar": [
+        10,
+        360,
+        55,
+        670
+      ],
+      "main": [
+        56,
+        365,
+        235,
+        668
+      ]
+    }
+  },
+  {
+    "expected": "e2e/__screenshots__/playback.spec.ts/playback-large.png",
+    "actual": "test-results/playback-large-1440\u00d7900-pl-8b712-open-question-in-the-legend-webkit/playback-large-actual.png",
+    "counts": {
+      "sidebar": 11303,
+      "main": 0,
+      "inspector": 0
+    },
+    "boxes": {
+      "sidebar": [
+        9,
+        360,
+        135,
+        852
+      ]
+    }
+  },
+  {
+    "expected": "e2e/__screenshots__/playback.spec.ts/playback-selection-large.png",
+    "actual": "test-results/playback-large-1440\u00d7900-se-21206--and-notes-in-the-inspector-webkit/playback-selection-large-actual.png",
+    "counts": {
+      "sidebar": 11303,
+      "main": 0,
+      "inspector": 0
+    },
+    "boxes": {
+      "sidebar": [
+        9,
+        360,
+        135,
+        852
+      ]
+    }
+  },
+  {
+    "expected": "e2e/__screenshots__/playback.spec.ts/playback-diff-large.png",
+    "actual": "test-results/playback-large-1440\u00d7900-diff-view-after-a-redraw-webkit/playback-diff-large-actual.png",
+    "counts": {
+      "sidebar": 11303,
+      "main": 0,
+      "inspector": 0
+    },
+    "boxes": {
+      "sidebar": [
+        9,
+        360,
+        135,
+        852
+      ]
+    }
+  },
+  {
+    "expected": "e2e/__screenshots__/playback.spec.ts/playback-text-large.png",
+    "actual": "test-results/playback-large-1440\u00d7900-view-as-text-webkit/playback-text-large-actual.png",
+    "counts": {
+      "sidebar": 11303,
+      "main": 0,
+      "inspector": 0
+    },
+    "boxes": {
+      "sidebar": [
+        9,
+        360,
+        135,
+        852
+      ]
+    }
+  },
+  {
+    "expected": "e2e/__screenshots__/playback.spec.ts/playback-empty-large.png",
+    "actual": "test-results/playback-large-1440\u00d7900-before-the-first-drawing-webkit/playback-empty-large-actual.png",
+    "counts": {
+      "sidebar": 11303,
+      "main": 0,
+      "inspector": 0
+    },
+    "boxes": {
+      "sidebar": [
+        9,
+        360,
+        135,
+        852
+      ]
+    }
+  },
+  {
+    "expected": "e2e/__screenshots__/playback.spec.ts/viewer-er.png",
+    "actual": "test-results/playback-every-diagram-kind-in-the-viewer-er-webkit/viewer-er-actual.png",
+    "counts": {
+      "sidebar": 11303,
+      "main": 0,
+      "inspector": 0
+    },
+    "boxes": {
+      "sidebar": [
+        9,
+        360,
+        135,
+        852
+      ]
+    }
+  },
+  {
+    "expected": "e2e/__screenshots__/playback.spec.ts/viewer-graph.png",
+    "actual": "test-results/playback-every-diagram-kind-in-the-viewer-graph-webkit/viewer-graph-actual.png",
+    "counts": {
+      "sidebar": 11303,
+      "main": 0,
+      "inspector": 0
+    },
+    "boxes": {
+      "sidebar": [
+        9,
+        360,
+        135,
+        852
+      ]
+    }
+  },
+  {
+    "expected": "e2e/__screenshots__/playback.spec.ts/viewer-sequence.png",
+    "actual": "test-results/playback-every-diagram-kind-in-the-viewer-sequence-webkit/viewer-sequence-actual.png",
+    "counts": {
+      "sidebar": 11303,
+      "main": 0,
+      "inspector": 0
+    },
+    "boxes": {
+      "sidebar": [
+        9,
+        360,
+        135,
+        852
+      ]
+    }
+  },
+  {
+    "expected": "e2e/__screenshots__/playback.spec.ts/viewer-state.png",
+    "actual": "test-results/playback-every-diagram-kind-in-the-viewer-state-webkit/viewer-state-actual.png",
+    "counts": {
+      "sidebar": 11320,
+      "main": 0,
+      "inspector": 0
+    },
+    "boxes": {
+      "sidebar": [
+        9,
+        159,
+        221,
+        852
+      ]
+    }
+  },
+  {
+    "expected": "e2e/__screenshots__/playback.spec.ts/viewer-wireframe.png",
+    "actual": "test-results/playback-every-diagram-kind-in-the-viewer-wireframe-webkit/viewer-wireframe-actual.png",
+    "counts": {
+      "sidebar": 11303,
+      "main": 0,
+      "inspector": 0
+    },
+    "boxes": {
+      "sidebar": [
+        9,
+        360,
+        135,
+        852
+      ]
+    }
+  }
+]

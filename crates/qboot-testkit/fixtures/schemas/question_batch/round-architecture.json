@@ -4,32 +4,58 @@
       "key": "tmp:1",
       "category": "failure and recovery",
       "question": "If the export job crashes mid-file, should a rerun resume or start over?",
-      "why": "Decides whether ExportJob needs a checkpoint state",
-      "proposed_default": "Start over; write to a temp file, rename on success",
-      "options": ["Resume from the last checkpoint", "Start over"],
-      "blocks": ["ExportJob lifecycle"],
-      "priority": 1
+      "why": "This decides whether exports need checkpoints.",
+      "proposed_default": "Start over",
+      "options": [
+        "Resume from the last checkpoint",
+        "Start over"
+      ],
+      "blocks": [
+        "ExportJob lifecycle"
+      ],
+      "priority": 1,
+      "recommendation_reason": "I recommend starting over with a temporary file and renaming on success because recovery stays simple."
     },
     {
       "key": "tmp:2",
       "category": "observability",
       "question": "Which signals must be observable in production: logs, metrics or traces?",
-      "why": "Sets the logging and metrics containers in the deployment view",
+      "why": "This sets the monitoring tools.",
       "proposed_default": "Structured logs and request metrics; no tracing in v1",
-      "options": [],
+      "options": [
+        "Structured logs and request metrics; no tracing in v1",
+        "Structured logs, request metrics and distributed traces"
+      ],
       "blocks": [],
-      "priority": 2
+      "priority": 2,
+      "recommendation_reason": "I recommend logs and request metrics because they cover the initial operational needs with fewer components."
     }
   ],
   "contradictions": [
     {
-      "between": ["R-VIS-004", "A-ARC-002"],
+      "between": [
+        "R-VIS-004",
+        "A-ARC-002"
+      ],
       "explanation": "Reviewers are notified by email, but the assumed deployment has no outbound mail.",
-      "question": "Should notifications go through the hospital SMTP relay?"
+      "question": "Should notifications go through the hospital SMTP relay?",
+      "why": "This resolves how reviewers receive email.",
+      "proposed_default": "Use the hospital SMTP relay",
+      "options": [
+        "Use the hospital SMTP relay",
+        "Provide a separate outbound mail service"
+      ],
+      "recommendation_reason": "I recommend the hospital relay because it uses the existing approved mail service."
     }
   ],
   "coverage_view": [
-    { "category": "failure and recovery", "status": "unknown" },
-    { "category": "deployment", "status": "assumed" }
+    {
+      "category": "failure and recovery",
+      "status": "unknown"
+    },
+    {
+      "category": "deployment",
+      "status": "assumed"
+    }
   ]
 }

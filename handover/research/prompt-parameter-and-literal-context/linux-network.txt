@@ -1,0 +1,1 @@
+"none" {"none":{"IPAMConfig":null,"Links":null,"Aliases":null,"DriverOpts":null,"GwPriority":0,"NetworkID":"9090ede60e582e4269e3d0906fdcb2a888a07ef30612446f4fe57995ac23ef9d","EndpointID":"","Gateway":"","IPAddress":"","MacAddress":"","IPPrefixLen":0,"IPv6Gateway":"","GlobalIPv6Address":"","GlobalIPv6PrefixLen":0,"DNSNames":null}} "exited"

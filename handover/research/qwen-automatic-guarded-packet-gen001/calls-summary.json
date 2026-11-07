@@ -1,0 +1,125 @@
+[
+  {
+    "path": "project/.qboot/log/calls/20261107T021526-interviewer-01M6SWM3NVB61DA26XBXD71BX0.json",
+    "sha256": "8df4f49fbefbe6cf46425e76de1c287e037b8f3d8740c094909dd6f72ba4fa43",
+    "call_id": "01M6SWM3NVB61DA26XBXD71BX0",
+    "role": "interviewer",
+    "schema": "question_batch",
+    "status": "ok",
+    "total_ms": 47612,
+    "attempts": [
+      {
+        "attempt": 1,
+        "total_ms": 47611,
+        "error_code": null,
+        "issues": [],
+        "usage": {
+          "prompt_tokens": 3498,
+          "completion_tokens": 1182,
+          "estimated": false
+        }
+      }
+    ]
+  },
+  {
+    "path": "project/.qboot/log/calls/20261107T021613-repairer-01M6SWNJ61H5GH15WJDKAZPB3A.json",
+    "sha256": "03e2ae13eda84e5eae7a322b097b1d94ae9c66b2045308bd88c7f6949d27f504",
+    "call_id": "01M6SWNJ61H5GH15WJDKAZPB3A",
+    "role": "repairer",
+    "schema": "question_batch",
+    "status": "ok",
+    "total_ms": 33306,
+    "attempts": [
+      {
+        "attempt": 1,
+        "total_ms": 33306,
+        "error_code": null,
+        "issues": [],
+        "usage": {
+          "prompt_tokens": 3623,
+          "completion_tokens": 819,
+          "estimated": false
+        }
+      }
+    ]
+  },
+  {
+    "path": "project/.qboot/log/calls/20261107T021647-reviewer-01M6SWPJQ5ZWNZKTSJSVF7AC37.json",
+    "sha256": "cc380531d3178bd50b52b2fb4dd839030ac3660b223a047379e1d70c2861394f",
+    "call_id": "01M6SWPJQ5ZWNZKTSJSVF7AC37",
+    "role": "reviewer",
+    "schema": "review_findings",
+    "status": "ok",
+    "total_ms": 46607,
+    "attempts": [
+      {
+        "attempt": 1,
+        "total_ms": 46606,
+        "error_code": null,
+        "issues": [],
+        "usage": {
+          "prompt_tokens": 3837,
+          "completion_tokens": 995,
+          "estimated": false
+        }
+      }
+    ]
+  },
+  {
+    "path": "project/.qboot/log/calls/20261107T021733-reviewer-01M6SWR07YN1050S9ZWWA7GG64.json",
+    "sha256": "fde0ba4524bc90de79bf9746ca9af49a3a7c6a3cf10652a3ebe3a767efc29314",
+    "call_id": "01M6SWR07YN1050S9ZWWA7GG64",
+    "role": "reviewer",
+    "schema": "question_assessment",
+    "status": "ok",
+    "total_ms": 191053,
+    "attempts": [
+      {
+        "attempt": 1,
+        "total_ms": 153496,
+        "error_code": "model.json_parse",
+        "issues": [],
+        "usage": {
+          "prompt_tokens": 4279,
+          "completion_tokens": 4000,
+          "estimated": false
+        }
+      },
+      {
+        "attempt": 2,
+        "total_ms": 19119,
+        "error_code": "model.semantic_invalid",
+        "issues": [
+          {
+            "path": "/questions/0",
+            "message": "each primary label must quote its own option (case/whitespace folded)"
+          },
+          {
+            "path": "/questions/0",
+            "message": "each primary label must quote its own option (case/whitespace folded)"
+          },
+          {
+            "path": "/questions/0",
+            "message": "each primary label must quote its own option (case/whitespace folded)"
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 5224,
+          "completion_tokens": 394,
+          "estimated": false
+        }
+      },
+      {
+        "attempt": 3,
+        "total_ms": 18437,
+        "error_code": null,
+        "issues": [],
+        "usage": {
+          "prompt_tokens": 4561,
+          "completion_tokens": 505,
+          "estimated": false
+        }
+      }
+    ]
+  }
+]

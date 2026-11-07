@@ -156,7 +156,8 @@ export function Document({
       } else if (k === "Enter" && finding !== null) jump(findingLine);
       else if (k === "f" && finding !== null && blocked === null && inReview)
         void redraft(layer, null, finding);
-      else if (k === "q" && finding !== null && !readOnly) void askFinding(layer, finding);
+      else if (k === "q" && finding !== null && !readOnly && blocked === null)
+        void askFinding(layer, finding, dv?.review ?? null);
       else if ((k === "[" || k === "]") && paths.length > 1) {
         const i = path ? paths.indexOf(path) : 0;
         const next = paths[(i + (k === "]" ? 1 : -1) + paths.length) % paths.length];

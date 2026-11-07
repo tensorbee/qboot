@@ -1,0 +1,23 @@
+   Compiling qboot-core v0.1.0 (/private/tmp/qboot-m11-feature-capability-work/crates/qboot-core)
+   Compiling qboot-testkit v0.1.0 (/private/tmp/qboot-m11-feature-capability-work/crates/qboot-testkit)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 5.65s
+     Running unittests src/lib.rs (target/debug/deps/qboot_core-c093d739408c88a4)
+
+running 1 test
+test execution::plan::tests::a_resolved_task_cannot_be_used_for_another_project ... FAILED
+
+failures:
+
+---- execution::plan::tests::a_resolved_task_cannot_be_used_for_another_project stdout ----
+
+thread 'execution::plan::tests::a_resolved_task_cannot_be_used_for_another_project' (65062903) panicked at crates/qboot-core/src/execution/plan.rs:353:9:
+a handle belongs to one loaded snapshot, even at the same root
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    execution::plan::tests::a_resolved_task_cannot_be_used_for_another_project
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 356 filtered out; finished in 2.04s
+
+error: test failed, to rerun pass `-p qboot-core --lib`

@@ -1,0 +1,11 @@
+   Compiling qboot-extract-worker v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-extract-worker)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1.25s
+     Running tests/engine.rs (target/debug/deps/engine-c5dd682762e3bcda)
+
+running 3 tests
+test extracted_document_is_published_with_a_durable_inventory_checkpoint ... ok
+test a_changed_document_cannot_receive_an_old_result_and_only_one_job_runs ... ok
+test stale_selected_receipt_or_inventory_head_refuses_before_the_worker_is_launched ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 11.57s
+

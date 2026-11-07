@@ -2,9 +2,17 @@ import * as RadixTooltip from "@radix-ui/react-tooltip";
 import type { ReactNode } from "react";
 
 /** Single-line tooltip after 400 ms hover (spec/09 §6). */
-export function Tooltip({ content, children }: { content: ReactNode; children: ReactNode }) {
+export function Tooltip({
+  content,
+  children,
+  disabled = false,
+}: {
+  content: ReactNode;
+  children: ReactNode;
+  disabled?: boolean;
+}) {
   return (
-    <RadixTooltip.Root>
+    <RadixTooltip.Root open={disabled ? false : undefined}>
       <RadixTooltip.Trigger asChild>{children}</RadixTooltip.Trigger>
       <RadixTooltip.Portal>
         <RadixTooltip.Content className="tooltip" sideOffset={6} collisionPadding={8}>

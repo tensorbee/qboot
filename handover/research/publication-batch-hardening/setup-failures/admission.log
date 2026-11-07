@@ -1,0 +1,64 @@
+   Compiling qboot-core v0.1.0 (/private/tmp/qboot-m11-feature-capability-work/crates/qboot-core)
+   Compiling qboot-testkit v0.1.0 (/private/tmp/qboot-m11-feature-capability-work/crates/qboot-testkit)
+error[E0061]: this function takes 6 arguments but 5 arguments were supplied
+   --> crates/qboot-core/src/execution/publication/batch.rs:375:13
+    |
+375 |               stage(
+    |  _____________^^^^^-
+376 | |                 root.path(),
+377 | |                 "../escape",
+378 | |                 vec![output()],
+379 | |                 &sources,
+380 | |                 &BTreeMap::new()
+381 | |             )
+    | |_____________- argument #6 of type `&mut batch::ReadBudget` is missing
+    |
+note: function defined here
+   --> crates/qboot-core/src/execution/publication/batch.rs:120:15
+    |
+120 | pub(crate) fn stage(
+    |               ^^^^^
+...
+126 |     budget: &mut ReadBudget,
+    |     -----------------------
+help: provide the argument
+    |
+375 |             stage(
+...
+379 |                 &sources,
+380 ~                 &BTreeMap::new(),
+381 +                 /* &mut ReadBudget */,
+    |
+
+error[E0061]: this function takes 6 arguments but 5 arguments were supplied
+   --> crates/qboot-core/src/execution/publication/batch.rs:385:13
+    |
+385 |               stage(
+    |  _____________^^^^^-
+386 | |                 root.path(),
+387 | |                 "publish-test",
+388 | |                 vec![output(), output()],
+389 | |                 &sources,
+390 | |                 &BTreeMap::new()
+391 | |             )
+    | |_____________- argument #6 of type `&mut batch::ReadBudget` is missing
+    |
+note: function defined here
+   --> crates/qboot-core/src/execution/publication/batch.rs:120:15
+    |
+120 | pub(crate) fn stage(
+    |               ^^^^^
+...
+126 |     budget: &mut ReadBudget,
+    |     -----------------------
+help: provide the argument
+    |
+385 |             stage(
+...
+389 |                 &sources,
+390 ~                 &BTreeMap::new(),
+391 +                 /* &mut ReadBudget */,
+    |
+
+For more information about this error, try `rustc --explain E0061`.
+error: could not compile `qboot-core` (lib test) due to 2 previous errors

@@ -6,8 +6,8 @@
   "build": {
     "frontendDist": "../../app/dist",
     "devUrl": "http://localhost:1420",
-    "beforeDevCommand": { "script": "pnpm -C app dev", "cwd": "../.." },
-    "beforeBuildCommand": { "script": "pnpm -C app build", "cwd": "../.." }
+    "beforeDevCommand": { "script": "cargo xtask extractor && pnpm -C app dev", "cwd": "../.." },
+    "beforeBuildCommand": { "script": "cargo xtask extractor --tauri && pnpm -C app build", "cwd": "../.." }
   },
   "app": {
     "windows": [],

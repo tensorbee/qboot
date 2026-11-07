@@ -1,0 +1,38 @@
+   Compiling qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+   Compiling qboot-testkit v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-testkit)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 6.34s
+     Running tests/context.rs (target/debug/deps/context-84182af17ce5a191)
+
+running 7 tests
+test an_unfinished_template_parameter_is_refused ... ok
+test missing_task_and_system_parameters_are_refused_before_source_reads ... ok
+test expanded_system_instructions_count_toward_the_call_budget ... ok
+test braces_in_source_text_and_parameter_values_are_never_template_parameters ... ok
+test decision_packet_slots_refuse_outside_the_packet_preparation_path ... ok
+test explicit_files_outside_the_sidebar_are_read_and_witnessed_without_adoption ... ok
+test explicit_sources_keep_exact_bytes_missing_inputs_and_glob_population ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/decision_packets.rs (target/debug/deps/decision_packets-3473da5a14979056)
+
+running 16 tests
+test a_custom_decision_slot_with_packet_mode_off_refuses_before_calling ... ok
+test freshness_escalation_preserves_completed_question_assessment ... ok
+test legacy_rounds_keep_their_existing_batch_behavior ... ok
+test an_empty_packet_result_does_not_confirm_unknown_coverage ... ok
+test packet_targets_use_the_existing_trimmed_case_insensitive_category_rule ... ok
+test custom_repair_and_review_prompts_cannot_omit_the_bound_packet ... ok
+test packet_intake_uses_current_configured_facts_and_labels_the_initial_view ... ok
+test packet_limits_match_effective_engine_limits ... ok
+test an_opted_in_round_receives_a_frozen_automatically_selected_decision ... ok
+test packet_mode_keeps_the_existing_round_cap_and_stops_before_another_call ... ok
+test later_packets_retain_the_saved_owner_answer_for_author_repair_and_both_reviews ... ok
+test a_well_formed_negative_projection_blocks_once_and_retains_its_witness ... ok
+test a_resumed_packet_reuses_the_original_target_and_refuses_changed_sources ... ok
+test targeted_rounds_repair_multiple_decisions_and_wrong_categories ... ok
+test blocked_categories_must_name_real_scopes_and_categories ... ok
+test packet_prose_review_cannot_accept_without_option_assessment ... ok
+
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 7.06s
+

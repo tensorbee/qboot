@@ -1,0 +1,23 @@
+   Compiling qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 3.06s
+     Running tests/binary_view.rs (target/debug/deps/binary_view-64f4093f0ba5ddaf)
+
+running 2 tests
+test binary_view_returns_no_raw_body_even_when_the_bytes_happen_to_be_utf8 ... FAILED
+test binary_metadata_refuses_missing_files_links_special_files_and_unsafe_paths ... ok
+
+failures:
+
+---- binary_view_returns_no_raw_body_even_when_the_bytes_happen_to_be_utf8 stdout ----
+
+thread 'binary_view_returns_no_raw_body_even_when_the_bytes_happen_to_be_utf8' (63959968) panicked at crates/qboot-core/tests/binary_view.rs:21:9:
+raw binary content escaped for docs/reference.pdf
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    binary_view_returns_no_raw_body_even_when_the_bytes_happen_to_be_utf8
+
+test result: FAILED. 1 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+
+error: test failed, to rerun pass `-p qboot-core --test binary_view`

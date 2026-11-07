@@ -1,0 +1,10 @@
+    Checking hyper v1.12.0
+    Checking tower v0.5.3
+    Checking qboot-diagram v0.1.0 (/private/tmp/qboot-m11-feature-capability-work/crates/qboot-diagram)
+    Checking tower-http v0.6.11
+    Checking hyper-util v0.1.21
+    Checking hyper-rustls v0.27.10
+    Checking reqwest v0.13.5
+    Checking qboot-model v0.1.0 (/private/tmp/qboot-m11-feature-capability-work/crates/qboot-model)
+    Checking qboot-core v0.1.0 (/private/tmp/qboot-m11-feature-capability-work/crates/qboot-core)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 14.24s

@@ -1,0 +1,15 @@
+{
+  "cases": [
+    {
+      "check": "head",
+      "exit": 101,
+      "detected": true
+    },
+    {
+      "check": "receipt",
+      "exit": 101,
+      "detected": true
+    }
+  ],
+  "restored_sha256": "0b2463d7b329e005fb84f81fce26dff990f181e21d4b560aff896cfa015e13e9"
+}

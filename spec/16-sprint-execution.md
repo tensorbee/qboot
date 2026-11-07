@@ -1,0 +1,128 @@
+# 16 — Project execution and evolving assurance
+
+M11 scope extension explicitly approved on 5 November 2026. Applies to projects
+created and managed by qboot. The existing design interviews, approvals, Sprint 0,
+review loop and code-loop protections remain mandatory.
+
+Documents, interview answers and volunteered information feed the guided project
+knowledge process in `spec/17-project-knowledge.md`. Its provenance and approval
+guards apply to designs, skills, guards and task context used by this workflow.
+
+## Operating model
+
+The operator plans a sprint, reviews its feature designs and questions, approves
+the plan and runs it. qboot executes ready microtasks in dependency order, with
+separate blind model calls for authoring, review and repair. Execution is serial
+for the configured local model. Work resumes from durable state after interruption.
+An unresolved design decision, failed mandatory guard or bounded repair escalation
+stops dependent work and is visible in the app.
+
+The reference workflow is decomposed into engine operations, not pasted into every
+Qwen prompt. A task packet contains its exact contract, relevant approved design
+excerpts, permitted files, applicable skill clauses, named tests and guard duties.
+The default microtask targets one observable behaviour, at most 150 changed lines
+and 6,000 input tokens, within the existing project/model hard limits. Oversized
+packets must split or escalate; normative inputs are never silently truncated.
+
+The precision must be produced by qboot itself. The operator supplies feature
+intent, documents and answers; Qwen leads the plain-English interview with options,
+a justified recommendation and free-text entry, then qboot generates and reviews
+the LLD and task boundaries. Manually prepared helper cards do not demonstrate this
+capability. If a frontier model must rewrite a generated task or repair its target
+code during qualification, record a planning/execution failure rather than claiming
+Qwen-only success. Frontier assistance may improve qboot and independently evaluate
+results; it is not an undisclosed runtime dependency of the generated-project flow.
+
+## Design and sprint lifecycle
+
+1. Select approved backlog work and inspect the actual repository.
+2. Produce reviewed feature LLD and dependency-ordered microtasks before code.
+3. Consolidate unresolved questions. Proposed HLD or public-contract changes
+   require normal design review and user approval before implementation.
+4. Approve the exact plan and input hashes. Outside edits invalidate that approval.
+5. For code, configuration and guard microtasks: executable checks, real
+   red-first, blind contract review, freeze, implementation, focused verification
+   and independent microscope review. For documentation and skill guidance:
+   applicable guards plus citation, prose and meaning-preservation reviews.
+   This distinction was explicitly chosen by the user on 5 November. A prose-only
+   edit does not require an invented executable test. Security/workflow coverage
+   and approval for changes to approved behaviour/policy remain mandatory.
+6. Update the feature's living LLD and as-built evidence from accepted code and
+   actual results. HLD records intent; LLD records current implemented reality.
+7. Run the required sprint verification on settled inputs. Reuse evidence only
+   while its exact source/checker/input hashes still match. A later relevant
+   failure supersedes an earlier pass. Missing or skipped evidence is not green.
+8. Run independent integration/sprint review with stable findings and bounded
+   remediation, three passes by default. Review does not modify its own subject.
+9. Close only with current passing evidence and no unresolved blocking findings.
+   Write the completion record and select the next sprint. Do not commit, merge,
+   tag or push as a side effect of planning, execution or closure.
+
+## Skills and technology/domain context
+
+Use one canonical project skill registry, with small independently selectable
+skill documents. Select technology guidance from the actual project manifests and
+approved architecture, and domain guidance from approved requirements. Do not
+import AML-specific policies into unrelated projects.
+
+Skills may evolve alongside features. Proposals pass schema/path/trace checks and
+blind review. Changes that alter approved behaviour or policy need the operator's
+decision. Context assembly selects only applicable clauses and records their
+hashes. Generated external-agent adapters are views of canonical skills; their
+drift is checked. No second backlog or sprint tracker is introduced.
+
+Documentation and user-facing text also select the prose/terminology skill and
+review lens from spec/17. Readability improvements preserve normative meaning,
+source citations and approval status; they cannot bypass design approval.
+
+## Deterministic guard lifecycle
+
+Security and workflow changes must have applicable mandatory guards before task
+or sprint completion. Guard duties come from approved design, changed production
+surfaces and the project registry, not solely the implementation's declarations.
+Unknown classification is unresolved, not permission to omit a guard.
+
+Each guard records its purpose, requirement IDs, subjects, command, self-test,
+positive/negative proof and trigger inputs. Scripts live under `scripts/`. A new
+or changed guard is verified in isolation before promotion, including a negative
+or single-check mutation case. A mandatory scan with no subjects, a parser that
+cannot classify its input, a missing executable or an unexecuted required check
+fails closed. Passing a guard's own self-test alone does not prove enforcement.
+
+The engine derives the required population, runs the selected commands and stores
+raw output, exit status, environment, checked subject paths/hashes and checker
+hashes. It must distinguish pass, fail, not run and not applicable. Accepted guard
+code and frozen tests cannot be weakened by an ordinary implementation repair.
+Guard updates use a separate reviewed proposal; changed behaviour/policy returns
+to the operator.
+
+## Files and compatibility
+
+Keep qboot's existing `sprints/sprint-0/` layout and use `sprints/sprint-N/` for
+later plans, task cards, LLD and execution records. Durable state/evidence lives in
+the project's `.qboot/` tree. Active task/plan records are canonical files, with
+read-only compatibility exports such as `SPRINT_PLAN.md` and `CURRENT_SPRINT.md`
+when requested. Exported command/skill guidance describes the same guarded
+operations; editing an export cannot authorise a transition.
+
+## Acceptance for the extension
+
+- A mock project completes planning, plan approval, multiple small test-first
+  tasks, microscope, verification, sprint review and close through typed Engine
+  commands, then resumes correctly after reopening.
+- A real local-Qwen qualification starts with feature intent and ordinary operator
+  answers, produces its own reviewed LLD and precise tasks, then implements a whole
+  feature through the guarded workflow. No manual task rewriting, target-code repair
+  or frozen-test weakening is allowed. Independent contract-based acceptance checks
+  assess the resulting feature; small-helper completion alone is insufficient.
+- Oversized context, stale plan/input hashes, frozen-test edits, modified guard
+  code, missing security/workflow coverage, zero-subject scans, failed mutations,
+  skipped required checks and stale evidence prevent acceptance/closure.
+- A guard added after initial project creation is discovered and executed.
+- A new domain/technology skill is proposed, reviewed and selected only where
+  relevant; policy-changing proposals wait for the operator.
+- HLD changes require approval; LLD/as-built records match accepted results.
+- Sprint closure changes no Git refs and invokes no remote operation.
+- UI, keyboard, accessibility, bindings and all existing M11 regressions pass.
+- The real-model pilot and release/platform evidence are renewed for the expanded
+  implementation. Earlier M11 packages/CI remain checkpoint evidence only.

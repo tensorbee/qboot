@@ -26,11 +26,14 @@ tokio-util = "0.7.20"
 ulid = "3.0.0"
 clap = { version = "4.6.7", features = ["derive"] }
 serde_json = "1"
+syn = { version = "2.0.119", features = ["full", "visit"] }
+proc-macro2 = { version = "1.0.107", features = ["span-locations"] }
 tauri = { version = "2.12.5", features = [] }
 tauri-build = { version = "2.7.4", features = [] }
 tauri-plugin-dialog = "2.8.3"
 tauri-plugin-log = "2.10.1"
 tauri-plugin-opener = "2.7.2"
+tauri-plugin-notification = "2.8.0"
 tauri-plugin-single-instance = "2.5.4"
 tauri-plugin-window-state = "2.5.0"
 ts-rs = "12.0.1"
@@ -50,6 +53,7 @@ notify = "8.2.1"
 pulldown-cmark = { version = "0.13.5", default-features = false }
 similar = "3.2.1"
 quick-xml = "0.42.0"
+rustix = { version = "1.1.5", features = ["fs"] }
 tracing = "0.1"
 tracing-appender = "0.2.5"
 tracing-subscriber = { version = "0.3.23", features = ["env-filter"] }
@@ -70,3 +74,8 @@ codegen-units = 1
 # macOS); strip only the shipped binary.
 [profile.release.build-override]
 strip = false
+
+# The embedded development worker must fit the same bounded executable loader as
+# the release payload. Linux dependency DWARF otherwise makes it over 200 MiB.
+[profile.dev.package.qboot-extract-worker]
+strip = "debuginfo"

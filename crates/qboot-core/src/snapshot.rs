@@ -146,6 +146,9 @@ pub struct LayerSnapshot {
 #[serde(rename_all = "camelCase")]
 #[cfg_attr(feature = "ts", derive(ts_rs::TS))]
 pub struct OpenQuestion {
+    pub scope: String,
+    /// Canonical wording plus its actual answer block; None when legacy data cannot be paired.
+    pub card: Option<crate::interview::QuestionCard>,
     pub id: String,
     pub layer: Layer,
     pub text: String,
@@ -185,6 +188,13 @@ pub struct NextStep {
 #[serde(rename_all = "camelCase")]
 #[cfg_attr(feature = "ts", derive(ts_rs::TS))]
 pub struct ProjectSnapshot {
+    /// Navigation eligibility only; source reads still perform their live guards.
+    #[serde(default)]
+    pub document_tracking_enabled: bool,
+    #[serde(default)]
+    pub sprint0: Option<crate::sprint0::Sprint0View>,
+    #[serde(default)]
+    pub backlog: Option<crate::planning::BacklogView>,
     pub name: String,
     #[cfg_attr(feature = "ts", ts(type = "string"))]
     pub root: PathBuf,
@@ -254,6 +264,7 @@ impl ProjectSnapshot {
             ),
             LayerState::Interviewing => format!("Run the next {layer} interview round"),
             LayerState::Playback => format!("Review the {layer} diagrams"),
+            LayerState::Drafting if layer == Layer::Backlog => "Refine the backlog stories".into(),
             LayerState::Drafting => format!("Review the {layer} draft"),
             LayerState::Review => format!("Approve {layer}"),
             LayerState::Stale => format!("Recheck {layer} after upstream changes"),
@@ -290,6 +301,9 @@ mod tests {
 
     fn snap(states: [LayerState; 4]) -> ProjectSnapshot {
         ProjectSnapshot {
+            document_tracking_enabled: false,
+            sprint0: None,
+            backlog: None,
             name: "p".into(),
             root: PathBuf::from("/p"),
             layers: Layer::ALL
@@ -308,6 +322,8 @@ mod tests {
                 .collect(),
             sprint0_ready: false,
             open_questions: vec![OpenQuestion {
+                scope: "architecture".into(),
+                card: None,
                 id: "Q-ARC-014".into(),
                 layer: Layer::Architecture,
                 text: "?".into(),

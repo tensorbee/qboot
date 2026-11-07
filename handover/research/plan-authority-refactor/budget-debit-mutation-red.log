@@ -1,0 +1,24 @@
+   Compiling qboot-core v0.1.0 (/private/tmp/qboot-m11-feature-capability-work/crates/qboot-core)
+   Compiling qboot-testkit v0.1.0 (/private/tmp/qboot-m11-feature-capability-work/crates/qboot-testkit)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 5.11s
+     Running unittests src/lib.rs (target/debug/deps/qboot_core-c093d739408c88a4)
+
+running 1 test
+test execution::plan::tests::member_reads_share_one_byte_budget_and_refuse_before_io_when_exhausted ... FAILED
+
+failures:
+
+---- execution::plan::tests::member_reads_share_one_byte_budget_and_refuse_before_io_when_exhausted stdout ----
+
+thread 'execution::plan::tests::member_reads_share_one_byte_budget_and_refuse_before_io_when_exhausted' (65061244) panicked at crates/qboot-core/src/execution/plan.rs:205:9:
+assertion failed: read_member(root.path(), "absent.md", &first,
+                &mut quota).unwrap_err().to_string().contains("budget")
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    execution::plan::tests::member_reads_share_one_byte_budget_and_refuse_before_io_when_exhausted
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 356 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `-p qboot-core --lib`

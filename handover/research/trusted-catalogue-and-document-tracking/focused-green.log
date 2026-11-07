@@ -1,0 +1,31 @@
+   Compiling qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+   Compiling qboot-testkit v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-testkit)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 4.37s
+     Running tests/catalogue.rs (target/debug/deps/catalogue-6ffa5d7f88a3db1c)
+
+running 5 tests
+test canonical_loading_and_sidebar_listing_do_not_eagerly_read_uploaded_binary_content ... ok
+test missing_known_authority_or_invalid_members_cannot_shrink_the_catalogue ... ok
+test unregistered_workflow_shaped_references_are_not_domain_inputs ... ok
+test corrupt_initialization_authority_never_falls_back_to_directory_globs ... ok
+test references_in_contract_folders_do_not_join_or_invalidate_approved_design ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.80s
+
+     Running tests/context.rs (target/debug/deps/context-06fe920692ab09ca)
+
+running 3 tests
+test expanded_system_instructions_count_toward_the_call_budget ... ok
+test explicit_files_outside_the_sidebar_are_read_and_witnessed_without_adoption ... ok
+test explicit_sources_keep_exact_bytes_missing_inputs_and_glob_population ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/knowledge_checkpoint.rs (target/debug/deps/knowledge_checkpoint-4c32deab240358dc)
+
+running 2 tests
+test a_tracked_reopen_cannot_adopt_a_truncated_presence_tail ... ok
+test a_tracked_reopen_refuses_a_missing_or_corrupt_checkpoint ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.11s
+

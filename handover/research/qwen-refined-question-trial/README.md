@@ -1,0 +1,9 @@
+# Refined-prompt Qwen question diagnostic
+
+Fresh temporary project, explicit local reasoning_effort=low and batch_size=2; no operator answers or manual model-output repairs. The original stopped pilot is unchanged. Runtime executable and server show/tags/ps metadata were retained before the call. Project archive retains exact effective prompts, config, review ledgers and raw call logs.
+
+The candidate still bundles who uses the app with progress recording, screens and sign-in. Its recommendation wrongly treats the coordinator reading progress as evidence of sole app use. The reason is exactly 300 characters and cut mid-word. Faithfulness and prose reviews both caught the incomplete reason, with verified excerpts; their suggested completions still contained unsupported premises. Qwen repairs repeatedly retained a truncated rationale. qboot stopped on a repeated candidate/cycle, preserving the pending candidate and report. No interview round or canonical question was published; no guard was overridden.
+
+This trial demonstrates bounded repair and honest refusal, not successful interview quality or feature/task qualification. The immutable earlier two-question diagnostic retained bad questions after reviews missed the issues; this trial demonstrates a different outcome after prompt refinements, not a controlled reliability comparison. The next bounded experiment should narrow the unresolved decision and distinguish provisional assumptions from owner facts, with independent entailment and option-independence scoring.
+
+A missing project_type runtime template parameter was found in the raw request and separately reproduced/fixed with a mock integration red/green. That later fix was not used by this archived executable. No full-source build qualification is claimed for this development diagnostic; exact runtime binary and effective project inputs are retained. Accepted Qwen helper count remains six.

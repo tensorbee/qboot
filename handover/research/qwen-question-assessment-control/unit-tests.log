@@ -1,0 +1,14 @@
+   Compiling qboot-core v0.1.0 (/private/tmp/qboot-m11-feature-capability-work/crates/qboot-core)
+   Compiling qboot-testkit v0.1.0 (/private/tmp/qboot-m11-feature-capability-work/crates/qboot-testkit)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 12.15s
+     Running unittests src/lib.rs (target/debug/deps/qboot_core-42371714ff1a0ef5)
+
+running 5 tests
+test review::question_assessment::tests::sets_and_conjunctions_are_allowed_and_passing_witness_is_complete ... ok
+test review::question_assessment::tests::uncertain_is_a_blocker_not_an_invalid_output ... ok
+test review::question_assessment::tests::repeated_settled_context_is_allowed_and_large_batches_are_not_trimmed ... ok
+test review::question_assessment::tests::declared_pass_cannot_hide_duplicate_answers_or_extra_decisions ... ok
+test review::question_assessment::tests::every_decision_and_option_must_be_present_with_local_literal_anchors ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 369 filtered out; finished in 0.19s
+

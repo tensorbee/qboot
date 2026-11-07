@@ -8,6 +8,7 @@ use serde_json::Value;
 use crate::formats::trace::is_id;
 
 /// What evidence is checked against.
+#[derive(Clone)]
 pub struct EvidenceContext {
     /// The artifact as the reviewer saw it, one entry per document: (doc name, text).
     pub docs: Vec<(String, String)>,
@@ -232,7 +233,13 @@ fn file_stem(name: &str) -> &str {
 
 /// An id `against` may cite: a trace id, `STORY-NNN/ACn`, or `transition:<diagram>/<id>`.
 fn is_evidence_id(value: &str) -> bool {
-    is_id(value) || is_story_ac(value) || is_transition_ref(value)
+    is_id(value) || is_local_ac(value) || is_story_ac(value) || is_transition_ref(value)
+}
+
+fn is_local_ac(value: &str) -> bool {
+    value.strip_prefix("AC").is_some_and(|digits| {
+        (1..=2).contains(&digits.len()) && digits.bytes().all(|byte| byte.is_ascii_digit())
+    })
 }
 
 fn is_story_ac(value: &str) -> bool {
@@ -245,10 +252,7 @@ fn is_story_ac(value: &str) -> bool {
     if n.len() != 3 || !n.bytes().all(|byte| byte.is_ascii_digit()) {
         return false;
     }
-    let Some(digits) = ac.strip_prefix("AC") else {
-        return false;
-    };
-    (1..=2).contains(&digits.len()) && digits.bytes().all(|byte| byte.is_ascii_digit())
+    is_local_ac(ac)
 }
 
 fn is_transition_ref(value: &str) -> bool {
@@ -503,6 +507,14 @@ mod tests {
             ),
             Verdict::Dropped("the id \"STORY-014/AC9\" is not active".into())
         );
+        let raw = json!({"kind":"contradiction","excerpt":"user approves","against":"AC2"});
+        assert_eq!(
+            verify(&raw, &sample),
+            Verdict::Dropped("the id \"AC2\" is not active".into())
+        );
+        let mut scoped = artifact();
+        scoped.active_ids.insert("AC2".into());
+        assert_eq!(verify(&raw, &scoped), Verdict::Verified);
     }
 
     #[test]

@@ -1,0 +1,23 @@
+   Compiling qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+   Compiling qboot-testkit v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-testkit)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 3.70s
+     Running unittests src/lib.rs (target/debug/deps/qboot_core-e446ebdbd02bca98)
+
+running 1 test
+test engine::watch::tests::notification_reads_share_a_byte_budget_and_never_cache_partial_files ... FAILED
+
+failures:
+
+---- engine::watch::tests::notification_reads_share_a_byte_budget_and_never_cache_partial_files stdout ----
+
+thread 'engine::watch::tests::notification_reads_share_a_byte_budget_and_never_cache_partial_files' (58924311) panicked at crates/qboot-core/src/engine/watch.rs:546:9:
+the second complete file exceeds the remaining allowance
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    engine::watch::tests::notification_reads_share_a_byte_budget_and_never_cache_partial_files
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 256 filtered out; finished in 0.01s
+
+error: test failed, to rerun pass `-p qboot-core --lib`

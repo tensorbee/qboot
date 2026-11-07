@@ -4,19 +4,39 @@
     {
       "severity": "blocking",
       "claim": "The retry policy contradicts the requirement that a failed export starts over.",
-      "evidence": { "kind": "contradiction", "excerpt": "retries resume from the last checkpoint", "against": "R-ARC-012" },
+      "evidence": {
+        "kind": "contradiction",
+        "excerpt": "retries resume from the last checkpoint",
+        "against": "R-ARC-012"
+      },
       "fix": "Say that a failed export restarts from the beginning."
     },
     {
       "severity": "minor",
       "claim": "Notification timing is not measurable.",
-      "evidence": { "kind": "excerpt", "doc": "architecture.md", "excerpt": "reviewers are notified quickly" },
-      "question_for_user": "Within how many minutes must a reviewer be notified?"
+      "evidence": {
+        "kind": "excerpt",
+        "doc": "architecture.md",
+        "excerpt": "reviewers are notified quickly"
+      },
+      "question_for_user": {
+        "question": "Within how many minutes must a reviewer be notified?",
+        "why": "This sets the notification deadline.",
+        "proposed_default": "Within five minutes",
+        "options": [
+          "Within five minutes",
+          "Within fifteen minutes"
+        ],
+        "recommendation_reason": "I recommend five minutes because it gives reviewers a prompt response without requiring immediate delivery."
+      }
     },
     {
       "severity": "major",
       "claim": "The audit requirement is not covered.",
-      "evidence": { "kind": "missing_id", "id": "STORY-012/AC3" }
+      "evidence": {
+        "kind": "missing_id",
+        "id": "STORY-012/AC3"
+      }
     }
   ]
 }

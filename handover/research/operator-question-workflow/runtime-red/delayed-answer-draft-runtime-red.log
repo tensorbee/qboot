@@ -1,0 +1,32 @@
+
+ RUN  v5.0.5 /private/tmp/qboot-m11-feature-capability-work/app
+
+ ❯ tests/operator-questions.test.tsx (6 tests | 1 failed) 249ms
+   × a delayed answer response preserves a newer draft for another question 24ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/operator-questions.test.tsx > a delayed answer response preserves a newer draft for another question
+AssertionError: expected '' to be 'My newer unsent sixth answer.' // Object.is equality
+
+- Expected
++ Received
+
+- My newer unsent sixth answer.
+
+ ❯ tests/operator-questions.test.tsx:117:42
+    115|   act(() => { ui.setAnswerTarget("Q-VIS-006", "vision"); ui.setCompose…
+    116|   await act(async () => { finish({type:"done"}); });
+    117|   expect(useUi.getState().composer.text).toBe("My newer unsent sixth a…
+       |                                          ^
+    118|   expect(useUi.getState().answerTarget).toBe("Q-VIS-006");
+    119|   expect(useUi.getState().selectedQuestion).toBe("Q-VIS-006");
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 5 passed (6)
+   Start at  21:41:00
+   Duration  3.35s (environment 56%, import 13%, transform 13%, setup 9%, tests 8%)
+

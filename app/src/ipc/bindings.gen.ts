@@ -6,29 +6,33 @@ export type LayerState = "not_started" | "interviewing" | "playback" | "drafting
 
 export type Coverage = { confirmed: number, assumed: number, unknown: number, };
 
-export type LayerSnapshot = { layer: Layer, state: LayerState, rounds: number, coverage: Coverage, 
+export type LayerSnapshot = { layer: Layer, state: LayerState, rounds: number, coverage: Coverage,
 /**
  * RFC 3339 timestamp of the last approval.
  */
-approvedAt: string | null, 
+approvedAt: string | null,
 /**
  * In `review` after an approval: the artifacts that changed (G11).
  */
-changed: Array<string>, 
+changed: Array<string>,
 /**
  * In `stale`: lines citing something that changed upstream (G11).
  */
-impact: Array<ImpactItem>, 
+impact: Array<ImpactItem>,
 /**
  * Gate overrides, shown permanently (spec/03 §2).
  */
 overrides: Array<Override>, };
 
-export type OpenQuestion = { id: string, layer: Layer, text: string, };
+export type OpenQuestion = { scope: string,
+/**
+ * Canonical wording plus its actual answer block; None when legacy data cannot be paired.
+ */
+card: QuestionCard | null, id: string, layer: Layer, text: string, };
 
 export type ActivityKind = "gate_passed" | "gate_failed" | "approved" | "external_edit" | "round_completed";
 
-export type ActivityEntry = { 
+export type ActivityEntry = {
 /**
  * RFC 3339 timestamp.
  */
@@ -36,43 +40,47 @@ at: string, kind: ActivityKind, text: string, };
 
 export type NextStep = { layer: Layer, text: string, };
 
-export type ProjectSnapshot = { name: string, root: string, 
+export type ProjectSnapshot = {
+/**
+ * Navigation eligibility only; source reads still perform their live guards.
+ */
+documentTrackingEnabled: boolean, sprint0: Sprint0View | null, backlog: BacklogView | null, name: string, root: string,
 /**
  * One entry per layer, in `Layer::ALL` order.
  */
-layers: Array<LayerSnapshot>, sprint0Ready: boolean, openQuestions: Array<OpenQuestion>, 
+layers: Array<LayerSnapshot>, sprint0Ready: boolean, openQuestions: Array<OpenQuestion>,
 /**
  * Most recent first.
  */
-activity: Array<ActivityEntry>, 
+activity: Array<ActivityEntry>,
 /**
  * Increases with every change; front ends drop older snapshots.
  */
-version: number, files: Array<FileEntry>, 
+version: number, files: Array<FileEntry>,
 /**
  * Files that do not parse, with file:line.
  */
-problems: Array<ParseError>, 
+problems: Array<ParseError>,
 /**
  * The interview of the layer being interviewed, if any.
  */
-interview: InterviewView | null, 
+interview: InterviewView | null,
 /**
  * Review status per artifact (spec/15 §7), for review badges.
  */
-reviews: Array<ReviewBadge>, 
+reviews: Array<ReviewBadge>,
 /**
  * Review runs waiting for the human (spec/15 §3.4).
  */
-escalations: Array<Escalation>, 
+escalations: Array<Escalation>,
 /**
  * The project's prompts (Settings › Prompts).
  */
-prompts: Array<PromptStatus>, 
+prompts: Array<PromptStatus>,
 /**
  * The diagrams of the layer in playback, if any (spec/09 §5.7).
  */
-playback: PlaybackView | null, 
+playback: PlaybackView | null,
 /**
  * The layer in drafting or review, if any (spec/09 §5.8).
  */
@@ -86,17 +94,17 @@ export type Platform = "macos" | "linux" | "other";
 
 export type PaneWidths = { sidebar: number, inspector: number, };
 
-export type Boot = { window: WindowKind, project: ProjectView | null, 
+export type Boot = { window: WindowKind, project: ProjectView | null,
 /**
  * Open in another qboot process (banner), or the demo.
  */
-readOnly: boolean, 
+readOnly: boolean,
 /**
  * The built-in demo project.
  */
 demo: boolean, version: string, platform: Platform, panes: PaneWidths, ui: UiSettings, model: ModelStatus, };
 
-export type MenuAction = "command_palette" | "toggle_sidebar" | "toggle_inspector" | "toggle_theme" | "zoom_in" | "zoom_out" | "zoom_reset" | "keyboard_shortcuts" | "doctor" | "settings" | "open_in_editor" | "reveal_in_finder" | "reload_files" | "check_gates" | "recheck" | "start_layer" | "run_round" | "analyse_answers" | "close_interview" | "playback" | "redraw" | "draft" | "approve" | "cancel_call" | "quit" | "close_window";
+export type MenuAction = "command_palette" | "toggle_sidebar" | "toggle_inspector" | "toggle_theme" | "zoom_in" | "zoom_out" | "zoom_reset" | "keyboard_shortcuts" | "doctor" | "calls" | "export_diagrams" | "settings" | "open_in_editor" | "reveal_in_finder" | "reload_files" | "check_gates" | "recheck" | "start_layer" | "run_round" | "analyse_answers" | "close_interview" | "playback" | "redraw" | "draft" | "approve" | "cancel_call" | "quit" | "close_window";
 
 export type IpcError = { code: string, message: string, };
 
@@ -118,13 +126,13 @@ export type Diagnostic = { severity: Severity, file: string, line: number, messa
 
 export type ReducedMotion = "system" | "on" | "off";
 
-export type UiSettings = { 
+export type UiSettings = {
 /**
  * `tensorbee-dark` | `tensorbee-light` | `high-contrast` | `system`.
  */
 theme: string, fontScale: number, reducedMotion: ReducedMotion, showReasoning: boolean, editor: string, notifications: boolean, };
 
-export type SettingField = { key: string, section: Section, label: string, help: string, kind: Kind, value: SettingValue, source: Source, 
+export type SettingField = { key: string, section: Section, label: string, help: string, kind: Kind, value: SettingValue, source: Source,
 /**
  * The file an edit of this field is written to.
  */
@@ -136,7 +144,7 @@ export type CheckId = "reachable" | "model" | "response" | "structured_output" |
 
 export type CheckStatus = "running" | "pass" | "warn" | "fail" | "skipped";
 
-export type SettingChange = { key: string, value: SettingValue, 
+export type SettingChange = { key: string, value: SettingValue,
 /**
  * Button text, e.g. `Use qwen3.8:27b`.
  */
@@ -144,11 +152,11 @@ label: string, };
 
 export type DoctorCheck = { id: CheckId, title: string, status: CheckStatus, detail: string, fix: string | null, elapsedMs: number, apply: SettingChange | null, };
 
-export type DoctorReport = { checks: Array<DoctorCheck>, passed: boolean, 
+export type DoctorReport = { checks: Array<DoctorCheck>, passed: boolean,
 /**
  * Server label, e.g. `Ollama`.
  */
-server: string, serverVersion: string | null, models: Array<string>, 
+server: string, serverVersion: string | null, models: Array<string>,
 /**
  * Where the results were written; `None` when writing failed.
  */
@@ -156,21 +164,21 @@ capabilitiesPath: string | null, };
 
 export type Health = "unknown" | "online" | "offline" | "busy";
 
-export type ModelStatus = { health: Health, name: string, baseUrl: string, contextTokens: number, 
+export type ModelStatus = { health: Health, name: string, baseUrl: string, contextTokens: number,
 /**
  * From the last Doctor run, when there is one.
  */
-tokensPerSecond: number | null, 
+tokensPerSecond: number | null,
 /**
  * One line for the tooltip: why it is offline, or where it is.
  */
 detail: string, };
 
-export type ParseError = { 
+export type ParseError = {
 /**
  * Stable code, e.g. `store.parse.unknown_marker`.
  */
-code: string, 
+code: string,
 /**
  * Path relative to the project root (or as given).
  */
@@ -178,11 +186,11 @@ path: string, line: number, message: string, };
 
 export type Override = { gate: string, at: string, reason: string, };
 
-export type FileKind = "markdown" | "toml" | "json" | "text";
+export type FileKind = "markdown" | "toml" | "json" | "text" | "binary";
 
 export type FileBadge = "none" | "approved" | "review" | "stale" | "generated" | "error";
 
-export type FileEntry = { 
+export type FileEntry = {
 /**
  * Relative to the project root, `/`-separated.
  */
@@ -190,11 +198,11 @@ path: string, kind: FileKind, layer: Layer | null, badge: FileBadge, };
 
 export type ImpactItem = { path: string, line: number, text: string, ids: Array<string>, };
 
-export type ProjectPeek = { path: string, name: string, 
+export type ProjectPeek = { path: string, name: string,
 /**
  * The first layer not approved, and its state.
  */
-layer: Layer | null, state: LayerState | null, 
+layer: Layer | null, state: LayerState | null,
 /**
  * The folder is gone or is no longer a qboot project.
  */
@@ -204,19 +212,60 @@ export type Inline = { "type": "text", text: string, } | { "type": "strong", tex
 
 export type DocBlock = { "type": "heading", level: number, inlines: Array<Inline>, line: number, } | { "type": "paragraph", inlines: Array<Inline>, line: number, } | { "type": "list_item", ordered: boolean, depth: number, inlines: Array<Inline>, line: number, } | { "type": "code", lang: string, text: string, line: number, } | { "type": "quote", inlines: Array<Inline>, line: number, } | { "type": "rule", line: number, } | { "type": "table", rows: Array<Array<string>>, line: number, } | { "type": "marker", text: string, line: number, };
 
-export type FileView = { path: string, kind: FileKind, 
+export type FileView = { path: string, kind: FileKind,
+/**
+ * Metadata only for recognized binary formats; their raw body is never
+ * returned as UTF-8 text. This size is not source provenance or freshness.
+ */
+binaryBytes: string | null,
 /**
  * A generated view (edits are overwritten).
  */
-generated: boolean, text: string, 
+generated: boolean, text: string,
 /**
  * Markdown files that parse: the block model.
  */
-blocks: Array<DocBlock> | null, 
+blocks: Array<DocBlock> | null,
 /**
  * Why the file does not parse, if it does not.
  */
 problem: ParseError | null, };
+
+export type SourceFormat = "markdown" | "text" | "pdf" | "docx" | "transcript" | "extraction_needed" | "unsupported";
+
+export type PresenceStatus = "ready" | "partial" | "extraction_needed" | "unsupported" | "invalid_text";
+
+export type SourceViewState = "inactive" | "ready" | "paused" | "retained";
+
+export type SourceCursor = { inventoryHead: string | null, after: string, };
+
+export type SourceSelection = { path: string, receipt: string, inventoryHead: string | null, };
+
+export type SourceRow = { path: string, receipt: string, sourceId: string, sha256: string, format: SourceFormat, status: PresenceStatus | null, problem: string | null,
+/**
+ * Present in this observation, not an atomic assertion about today's disk.
+ */
+observedPresent: boolean,
+/**
+ * Present as an unchanged registered artefact rather than incoming source.
+ */
+managedCurrent: boolean, managedEdit: boolean, extractionAttempted: boolean, };
+
+export type SourceVersion = { receipt: string, sha256: string, receivedAt: string, sequence: number, textVersion: string | null, extractionAttempted: boolean, };
+
+export type SourcePreviewUnit = { number: number, anchor: string, text: string, };
+
+export type SourcePreview = { status: PresenceStatus, version: string, extractor: string, coverage: string, notices: Array<string>, units: Array<SourcePreviewUnit>,
+/**
+ * Preview truncation is independent of the extractor's Partial outcome.
+ */
+truncated: boolean, metadataTruncated: boolean, };
+
+export type DocumentSources = { state: SourceViewState, reason: string | null, observedAt: string | null, inventoryHead: string | null, captureHead: string | null, rows: Array<SourceRow>, next: SourceCursor | null, };
+
+export type DocumentSource = { state: SourceViewState, selection: SourceSelection, version: SourceVersion, observedPresent: boolean, managedCurrent: boolean, selectedIsObserved: boolean, canExtract: boolean, history: Array<SourceVersion>, nextHistory: number | null, preview: SourcePreview | null, };
+
+export type SourceServiceView = { sources: DocumentSources, workerAvailable: boolean, workerProblem: string | null, extractionRunning: boolean, };
 
 export type GateSeverity = "error" | "warning";
 
@@ -224,11 +273,11 @@ export type Location = { path: string, line: number | null, };
 
 export type GateItem = { severity: GateSeverity, message: string, location: Location | null, };
 
-export type GateReport = { 
+export type GateReport = {
 /**
  * `G11`.
  */
-gate: string, title: string, passed: boolean, 
+gate: string, title: string, passed: boolean,
 /**
  * One line for the passing case, e.g. `2 approved layers unchanged`.
  */
@@ -238,63 +287,67 @@ export type ChangeOrigin = "external" | "qboot";
 
 export type NoticeLevel = "info" | "good" | "warning" | "critical";
 
-export type Event = { "type": "command_output", stream: Stream, line: string, } | { "type": "file_changed", path: string, origin: ChangeOrigin, } | { "type": "state_changed", layer: Layer, from: LayerState, to: LayerState, } | { "type": "gate_result", report: GateReport, } | { "type": "notice", level: NoticeLevel, text: string, } | { "type": "model", activity: ModelActivity, } | { "type": "review", progress: Progress, };
+export type Event = { "type": "documents_changed" } | { "type": "command_output", stream: Stream, line: string, } | { "type": "file_changed", path: string, origin: ChangeOrigin, } | { "type": "state_changed", layer: Layer, from: LayerState, to: LayerState, } | { "type": "gate_result", report: GateReport, } | { "type": "notice", level: NoticeLevel, text: string, } | { "type": "model", activity: ModelActivity, } | { "type": "review", progress: Progress, };
 
-export type Command = { "type": "check" } | { "type": "recheck", layer: Layer, } | { "type": "reload" } | { "type": "start_layer", layer: Layer, } | { "type": "run_round", scope: string, } | { "type": "set_answer", scope: string, qid: string, answer: string, } | { "type": "ingest_answers", scope: string, } | { "type": "close_interview", layer: Layer, reason: string | null, } | { "type": "answer_category", scope: string, category: string, text: string, } | { "type": "resolve_escalation", runId: string, action: EscalationAction, } | { "type": "cancel" } | { "type": "playback", layer: Layer, } | { "type": "redraw", layer: Layer, } | { "type": "mark_diagram", layer: Layer, diagram: string, element: string, note: string, } | { "type": "reopen", layer: Layer, } | { "type": "draft", layer: Layer, } | { "type": "redraft", layer: Layer, note: string | null, finding: number | null, } | { "type": "ask_finding", layer: Layer, finding: number, artifact: string | null, } | { "type": "approval_gates", layer: Layer, } | { "type": "approve", layer: Layer, } | { "type": "reset_prompts", role: string | null, };
+export type Command = { "type": "check" } | { "type": "recheck", layer: Layer, } | { "type": "reload" } | { "type": "start_layer", layer: Layer, } | { "type": "run_round", scope: string, } | { "type": "set_answer", scope: string, qid: string, answer: string, } | { "type": "ingest_answers", scope: string, } | { "type": "close_interview", layer: Layer, reason: string | null, } | { "type": "split" } | { "type": "refine", story: string, step: RefineStep, } | { "type": "close_story_interview", story: string, reason: string | null, } | { "type": "review_backlog" } | { "type": "plan_sprint0" } | { "type": "propose_sprint0" } | { "type": "approve_sprint0", runId: string, hash: string, } | { "type": "run_code_task", taskId: string, } | { "type": "reorder_story", story: string, before: string | null, } | { "type": "answer_category", scope: string, category: string, text: string, } | { "type": "resolve_escalation", runId: string, action: EscalationAction, } | { "type": "cancel" } | { "type": "playback", layer: Layer, } | { "type": "redraw", layer: Layer, } | { "type": "mark_diagram", layer: Layer, diagram: string, element: string, note: string, } | { "type": "reopen", layer: Layer, } | { "type": "draft", layer: Layer, } | { "type": "redraft", layer: Layer, note: string | null, finding: number | null, } | { "type": "ask_finding", layer: Layer, finding: number, artifact: string | null, expectedRunId: string, expectedFinding: FindingRecord, } | { "type": "approval_gates", layer: Layer, } | { "type": "approve", layer: Layer, } | { "type": "reset_prompts", role: string | null, };
 
 export type SlotUsage = { name: string, priority: number, tokens: number, truncated: boolean, };
 
 export type AnswerKind = "unanswered" | "default" | "skip" | "option" | "free";
 
-export type QuestionCard = { id: string, category: string, priority: number, text: string, why: string, proposedDefault: string, options: Array<string>, blocks: Array<string>, mandatory: boolean, 
+export type QuestionCard = { id: string,
+/**
+ * The displayed semantics; this alone grants no canonical write authority.
+ */
+questionFingerprint?: string, category: string, priority: number, text: string, why: string, proposedDefault: string, options: Array<string>, blocks: Array<string>, mandatory: boolean,
 /**
  * `interview`, `contradiction`, …
  */
-origin: string, answerKind: AnswerKind, 
+origin: string, answerKind: AnswerKind,
 /**
  * The answer block's text (`default`, `skip`, `option: …`, free text).
  */
-answer: string, 
+answer: string,
 /**
  * When the answer block does not follow the grammar (spec/04 §3).
  */
-answerProblem: string | null, 
+answerProblem: string | null,
 /**
  * The file the answer lives in.
  */
 file: string, };
 
-export type CategoryView = { name: string, 
+export type CategoryView = { name: string,
 /**
  * `unknown` | `assumed` | `confirmed`.
  */
 status: string, evidence: Array<string>, asked: Array<string>, openQuestions: Array<string>, };
 
-export type InterviewView = { scope: string, 
+export type InterviewView = { scope: string,
 /**
  * The last round's number (0 before the first round).
  */
-round: number, maxRounds: number, batchSize: number, 
+round: number, maxRounds: number, batchSize: number,
 /**
  * The last round and the open ad-hoc questions, in file order.
  */
-questions: Array<QuestionCard>, 
+questions: Array<QuestionCard>,
 /**
  * Every question above has an answer.
  */
-allAnswered: boolean, 
+allAnswered: boolean,
 /**
  * The last round's answers were analysed (its questions are no longer open).
  */
-ingested: boolean, coverage: Array<CategoryView>, 
+ingested: boolean, coverage: Array<CategoryView>,
 /**
  * G3 passes now.
  */
-stopRuleMet: boolean, 
+stopRuleMet: boolean,
 /**
  * Why G3 fails, one line each.
  */
-stopRuleProblems: Array<string>, capReached: boolean, 
+stopRuleProblems: Array<string>, capReached: boolean,
 /**
  * The review panel of the last analysis (spec/09 §5.13).
  */
@@ -306,11 +359,11 @@ export type SupersededItem = { old: string, oldText: string, by: string, };
 
 export type CoverageChange = { category: string, from: string, to: string, };
 
-export type RoundSummary = { round: number, requirements: Array<SummaryItem>, superseded: Array<SupersededItem>, assumptions: Array<SummaryItem>, 
+export type RoundSummary = { round: number, requirements: Array<SummaryItem>, superseded: Array<SupersededItem>, assumptions: Array<SummaryItem>,
 /**
  * Assumptions retired by these answers.
  */
-retired: Array<SummaryItem>, coverage: Array<CoverageChange>, 
+retired: Array<SummaryItem>, coverage: Array<CoverageChange>,
 /**
  * New mandatory questions raised by contradictions.
  */
@@ -318,56 +371,66 @@ contradictions: Array<SummaryItem>, };
 
 export type ReviewState = "author" | "precheck" | "verify" | "critique" | "repair" | "accept" | "escalate";
 
-export type StopReason = "max_attempts" | "same_signature" | "cycle" | "no_progress" | "model_failure" | "too_large";
+export type StopReason = "max_attempts" | "same_signature" | "cycle" | "no_progress" | "model_failure" | "too_large" | "frozen_input" | "test_dispute" | "counterexample" | "operator_decision";
 
 export type ReviewStatus = "accepted" | "needs_human" | "overridden" | "discarded";
 
-export type AttemptRecord = { n: number, 
+export type AssessmentRecord = { callId: string, artifactHash: string, inputsHash: string, responseHash: string, rule: string, schemaHash: string,
+/**
+ * Complete admitted response, including passing projections and findings.
+ */
+responseJson: string, derivedChecks: Array<string>, };
+
+export type AttemptRecord = { n: number,
 /**
  * `interviewer`, `repairer`, `user` (a fix made by hand).
  */
-role: string, callId: string, artifactHash: string, 
+role: string, callId: string, artifactHash: string,
 /**
  * What this attempt changed, one line.
  */
-summary: string, failingChecks: number, signature: string | null, passed: boolean, 
+summary: string, failingChecks: number, signature: string | null, passed: boolean,
 /**
  * The digest lines when it failed.
  */
-digest: Array<string>, 
+digest: Array<string>,
 /**
  * Lenses run on this attempt (spec/15 §5.2), in order.
  */
-lenses?: Array<string>, 
+lenses?: Array<string>,
 /**
  * Every finding the reviewer raised, verified or dropped (spec/15 §5.1).
  */
-findings?: Array<FindingRecord>, };
+findings?: Array<FindingRecord>,
+/**
+ * Complete option assessments, including passing responses, bound to this attempt.
+ */
+questionAssessments?: Array<AssessmentRecord>, };
 
-export type Escalation = { runId: string, artifact: string, kind: string, scope: string, stop: StopReason | null, stopText: string, attempts: Array<AttemptRecord>, 
+export type Escalation = { runId: string, artifact: string, kind: string, scope: string, stop: StopReason | null, stopText: string, attempts: Array<AttemptRecord>,
 /**
  * The last attempt's digest.
  */
-digest: Array<string>, notes: Array<string>, 
+digest: Array<string>, notes: Array<string>,
 /**
  * The artifact to edit for "Fix it myself".
  */
-pendingFile: string, 
+pendingFile: string,
 /**
  * "Fix it myself" was chosen; the loop resumes when the file changes.
  */
-fixing: boolean, 
+fixing: boolean,
 /**
  * Overrides are only for review findings, never for failing
  * deterministic checks (spec/15 §3.4).
  */
 canOverride: boolean, report: string, };
 
-export type Progress = { runId: string, artifact: string, state: ReviewState, attempt: number, maxAttempts: number, 
+export type Progress = { runId: string, artifact: string, state: ReviewState, attempt: number, maxAttempts: number,
 /**
  * Failing checks of the last finished attempt.
  */
-failing: number, 
+failing: number,
 /**
  * The lens of the running critique call (spec/09 §5.13 title).
  */
@@ -375,7 +438,7 @@ lens: string | null, };
 
 export type ReviewBadge = { artifact: string, status: ReviewStatus, runId: string, reason: string | null, };
 
-export type ModelActivity = { "type": "started", callId: string, role: string, estPromptTokens: number, 
+export type ModelActivity = { "type": "started", callId: string, role: string, estPromptTokens: number,
 /**
  * The prompt budget the context was assembled for (spec/02 §6).
  */
@@ -383,7 +446,7 @@ budget: number, } | { "type": "token", callId: string, text: string, inReasoning
 
 export type EscalationAction = { "type": "fix_myself" } | { "type": "retry_with_note", note: string, } | { "type": "accept_override", reason: string, } | { "type": "discard" };
 
-export type PromptStatus = { role: string, 
+export type PromptStatus = { role: string,
 /**
  * The project's copy differs from the shipped default.
  */
@@ -397,13 +460,13 @@ export type Shape = "rounded" | "store" | "queue" | "external" | "actor" | "doub
 
 export type Head = "none" | "solid" | "open";
 
-export type Tag = { text: string, 
+export type Tag = { text: string,
 /**
  * `?Q-…` / `?tmp:N`: drawn in the warning colour.
  */
 open: boolean, };
 
-export type Label = { 
+export type Label = {
 /**
  * The first cell of the text.
  */
@@ -413,11 +476,11 @@ export type WidgetKind = "button" | "input" | "checkbox" | "radio" | "radio_on" 
 
 export type StyleClass = { "class": "border" } | { "class": "text" } | { "class": "text_dim" } | { "class": "arrow" } | { "class": "tag" } | { "class": "tag_open" } | { "class": "title" } | { "class": "group" } | { "class": "lifeline" } | { "class": "widget", "widget": WidgetKind };
 
-export type Item = { "type": "box", element: string, rect: GridRect, shape: Shape, title: string, 
+export type Item = { "type": "box", element: string, rect: GridRect, shape: Shape, title: string,
 /**
  * Printed inside under the title (Full form), or as a `+N` count (Compact).
  */
-tags: Array<Tag>, } | { "type": "edge", element: string, 
+tags: Array<Tag>, } | { "type": "edge", element: string,
 /**
  * Orthogonal: consecutive points share x or y.
  */
@@ -427,7 +490,7 @@ export type Form = "full" | "compact" | "list";
 
 export type LegendLine = { tag: string, text: string, open: boolean, };
 
-export type Layout = { title: string, width: number, height: number, items: Array<Item>, legend: Array<LegendLine>, form: Form, 
+export type Layout = { title: string, width: number, height: number, items: Array<Item>, legend: Array<LegendLine>, form: Form,
 /**
  * Set when a fallback was used ("shown as list: too wide to draw").
  */
@@ -435,7 +498,7 @@ note: string | null, };
 
 export type Change = "added" | "removed" | "changed";
 
-export type ElementChange = { element: string, change: Change, 
+export type ElementChange = { element: string, change: Change,
 /**
  * One line for the legend, e.g. "edge:submit: label submits → sends".
  *
@@ -447,21 +510,21 @@ summary: string, };
 
 export type NotDrawn = { id: string, reason: string, };
 
-export type DiagramInfo = { name: string, kind: string, title: string, version: number, 
+export type DiagramInfo = { name: string, kind: string, title: string, version: number,
 /**
  * Open `?Q` tags in it.
  */
-openQuestions: Array<string>, 
+openQuestions: Array<string>,
 /**
  * Corrections not yet redrawn.
  */
 openNotes: number, };
 
-export type PlaybackView = { layer: Layer, diagrams: Array<DiagramInfo>, notDrawn: Array<NotDrawn>, 
+export type PlaybackView = { layer: Layer, diagrams: Array<DiagramInfo>, notDrawn: Array<NotDrawn>,
 /**
  * Open questions of the layer (any origin): G4 needs none.
  */
-openQuestions: Array<string>, gates: Array<GateReport>, 
+openQuestions: Array<string>, gates: Array<GateReport>,
 /**
  * The diagram set's review panel (spec/09 §5.13).
  */
@@ -469,79 +532,125 @@ review: ReviewPanel | null, };
 
 export type NoteView = { element: string, text: string, created: string, resolvedInVersion: number, };
 
-export type ElementInfo = { 
+export type ElementInfo = {
 /**
  * Namespaced id (`node:system`).
  */
-element: string, 
+element: string,
 /**
  * What it is: `actor node`, `edge`, `transition`, …
  */
 what: string, label: string, tags: Array<string>, };
 
-export type DiagramView = { name: string, version: number, scene: Layout, 
+export type DiagramView = { name: string, version: number, scene: Layout,
 /**
  * The `.txt` file exactly as written to disk ("View as text").
  */
-text: string, notes: Array<NoteView>, 
+text: string, notes: Array<NoteView>,
 /**
  * Changes since the previous version (empty when there is none).
  */
-changes: Array<ElementChange>, 
+changes: Array<ElementChange>,
 /**
  * The current version plus removed elements, for the diff view.
  */
-diffScene: Layout | null, previousVersion: number | null, 
+diffScene: Layout | null, previousVersion: number | null,
 /**
  * Legend text of every tag the diagram uses.
  */
-tagText: { [key in string]: string }, 
+tagText: { [key in string]: string },
 /**
  * Every element with its label and tags, from the IR.
  */
 elements: Array<ElementInfo>, };
 
+export type StoryStatus = "not_ready" | "refining" | "ready" | "carded";
+
+export type StorySummary = { id: string, title: string, epic: string, epicTitle: string, priority: number, rank: number, status: StoryStatus, dependsOn: Array<string>, unmetDependencies: Array<string>, walkingSkeleton: boolean, openQuestions: number, };
+
+export type BacklogView = { review: ReviewPanel | null, stories: Array<StorySummary>, canReview: boolean, };
+
+export type RefineStep = "interview" | "wireframes" | "tests" | "tasks";
+
+export type Acceptance = { id: string, text: string, traces: Array<string>, };
+
+export type PlannedTest = { name: string, given: string, when: string, then: string, covers: Array<string>, };
+
+export type TaskView = { id: string, title: string, estLines: number, maxLines: number, tokens: number, budget: number, files: Array<string>, dependsOn: Array<string>, tests: Array<string>, blocks: Array<DocBlock>, gate: GateReport, };
+
+export type WireframeView = { name: string, version: number, scene: Layout, text: string, };
+
+export type StoryView = { summary: StorySummary, blocks: Array<DocBlock>, acceptance: Array<Acceptance>, screens: Array<string>, interview: InterviewView, interviewClosed: boolean, wireframes: Array<WireframeView>, tests: Array<PlannedTest>, tasks: Array<TaskView>, gates: Array<GateReport>, reviews: Array<ReviewPanel>, };
+
+export type DesignInputs = { approvals: { [key in string]: string }, policyHash: string, };
+
+export type TaskInputs = { design: DesignInputs, files: { [key in string]: string }, };
+
+export type TaskState = { task: string, phase: string, redFirst: boolean, frozenHashes: { [key in string]: string }, acceptedHashes: { [key in string]: string }, acceptedInputs: TaskInputs | null, testNames: Array<string>, testRun: string | null, codeRun: string | null, upheldDisputes: number, rewriteTest: string | null, counterexamples: number, elapsedMs: number, };
+
+export type Sprint0Task = { card: TaskView, state: TaskState, accepted: boolean, blocked: string | null, reviews: Array<ReviewPanel>, };
+
+export type Sprint0View = { planned: boolean, proposal: ProposalView | null, proposalError: string | null, planningBlocked: string | null, automated: boolean, ready: boolean, blocked: string | null, blocks: Array<DocBlock>, tasks: Array<Sprint0Task>, reviews: Array<ReviewPanel>, gates: Array<GateReport>, };
+
+export type CallSummary = { id: string, path: string, startedAt: string, role: string, scope: string | null, status: string, attempts: number, promptTokens: number, completionTokens: number, estimated: boolean, elapsedMs: number, tokensPerSecond: number, };
+
+export type CallList = { calls: Array<CallSummary>, problems: Array<string>, };
+
+export type CallAttempt = { attempt: number, prompt: string, output: string, reasoning: string, validation: string, };
+
+export type CallDetail = { summary: CallSummary, attempts: Array<CallAttempt>, rawJson: string, };
+
+export type DiagramExport = { directory: string, files: number, unavailable: Array<string>, };
+
+export type NotificationScreen = "home" | "vision" | "architecture" | "contracts" | "backlog" | "sprint0" | "calls" | "init";
+
 export type FindingSeverity = "blocking" | "major" | "minor";
 
 export type Verdict = { "verdict": "verified" } | { "verdict": "dropped", "reason": string };
 
-export type FindingRecord = { lens: string, callId: string, severity: FindingSeverity, claim: string, 
+export type OperatorQuestion = { question: string, why: string, recommendation_reason: string, proposed_default: string, options: Array<string>, };
+
+export type FindingRecord = { lens: string, callId: string, severity: FindingSeverity, claim: string,
 /**
  * `excerpt`, `contradiction`, `missing_id`, `counterexample`, `check`.
  */
-evidenceKind: string, 
+evidenceKind: string,
 /**
  * The evidence as people read it: `"retries 3 times" vs R-ARC-012`.
  */
-evidence: string, 
+evidence: string,
 /**
  * The words the evidence quotes, to find the finding in the artifact.
  */
-excerpt?: string, verdict: Verdict, fix?: string, question?: string, };
+excerpt?: string, verdict: Verdict, counterexampleJson?: string, fix?: string, question?: string,
+/**
+ * Full framing for current model output; old string-only ledgers stay readable.
+ */
+questionPrompt?: OperatorQuestion, };
 
-export type LensResult = { lens: string, 
+export type LensResult = { lens: string,
 /**
  * Verified findings.
  */
-verified: number, blocking: number, 
+verified: number, blocking: number,
 /**
  * Findings whose evidence did not check out.
  */
 dropped: number, };
 
-export type ReviewPanel = { runId: string, artifact: string, status: ReviewStatus, attempt: number, maxAttempts: number, stop: StopReason | null, 
+export type ReviewPanel = { runId: string, artifact: string, status: ReviewStatus, attempt: number, maxAttempts: number, stop: StopReason | null,
 /**
  * The state the run ended in, for the state chain.
  */
-endedIn: ReviewState, lenses: Array<LensResult>, 
+endedIn: ReviewState, lenses: Array<LensResult>,
 /**
  * Findings of the last critique: verified (blocking first), then dropped.
  */
-findings: Array<FindingRecord>, 
+findings: Array<FindingRecord>,
 /**
  * One line per attempt (spec/15 §3.2).
  */
-ledger: Array<string>, 
+ledger: Array<string>,
 /**
  * The deterministic checks failed on the last attempt.
  */
@@ -549,21 +658,21 @@ deterministicFailure: boolean, };
 
 export type MarkKind = "untraced" | "finding" | "changed";
 
-export type GutterMark = { line: number, kind: MarkKind, severity: FindingSeverity | null, message: string, 
+export type GutterMark = { line: number, kind: MarkKind, severity: FindingSeverity | null, message: string,
 /**
  * The finding's index in the review panel, for `Finding` marks.
  */
 finding: number | null, };
 
-export type DocumentView = { path: string, layer: Layer, version: number, blocks: Array<DocBlock>, marks: Array<GutterMark>, 
+export type DocumentView = { path: string, layer: Layer, version: number, blocks: Array<DocBlock>, marks: Array<GutterMark>,
 /**
  * Lines of each finding of the review panel (`None` = not located).
  */
-findingLines: Array<number | null>, review: ReviewPanel | null, 
+findingLines: Array<number | null>, review: ReviewPanel | null,
 /**
  * The version "changed" marks compare against.
  */
-previousVersion: number | null, 
+previousVersion: number | null,
 /**
  * Trace tag → its text, for the inspector.
  */
@@ -571,33 +680,43 @@ tagText: { [key in string]: string }, };
 
 export type DocInfo = { path: string, version: number, review: ReviewStatus | null, };
 
-export type DraftingView = { layer: Layer, documents: Array<DocInfo>, 
+export type DraftingView = { layer: Layer, documents: Array<DocInfo>,
 /**
  * G5 and G6 as the files stand (re-run on every reload).
  */
-gates: Array<GateReport>, 
+gates: Array<GateReport>,
 /**
  * The review record key of the layer's drafts (`docs/vision.md`, `docs/contracts`).
  */
-key: string, 
+key: string,
 /**
  * The review panel of the layer's latest draft.
  */
-review: ReviewPanel | null, 
+review: ReviewPanel | null,
 /**
  * Open questions of the layer: approval needs none (G4).
  */
 openQuestions: Array<string>, };
 
-export type Outcome = { "type": "checked", reports: Array<GateReport>, 
+export type Outcome = { "type": "plan_proposed", runId: string, hash: string, } | { "type": "checked", reports: Array<GateReport>,
 /**
  * The report file, relative to the project.
  */
-reportPath: string | null, } | { "type": "round", round: number, questions: Array<string>, } | { "type": "analysed", summary: RoundSummary, } | { "type": "escalated", runId: string, artifact: string, } | { "type": "drawn", diagrams: Array<string>, questions: Array<string>, } | { "type": "drafted", documents: Array<string>, questions: Array<string>, } | { "type": "approval_check", layer: Layer, reports: Array<GateReport>, 
+reportPath: string | null, } | { "type": "round", round: number, questions: Array<string>, } | { "type": "analysed", summary: RoundSummary, } | { "type": "escalated", runId: string, artifact: string, } | { "type": "drawn", diagrams: Array<string>, questions: Array<string>, } | { "type": "drafted", documents: Array<string>, questions: Array<string>, } | { "type": "approval_check", layer: Layer, reports: Array<GateReport>,
 /**
  * The files approval freezes, and their hash.
  */
 files: Array<string>, hash: string, approved: boolean, reportPath: string | null, } | { "type": "opened", path: string, } | { "type": "done" };
+
+export type Ids = {
+/**
+ * `"R-VIS" = 12` means R-VIS-012 is the highest ever allocated.
+ */
+high_water: { [key in string]: number }, };
+
+export type ProposalView = { runId: string, hash: string, preparedAt: string, predecessorRun: string | null, approved: boolean, blocked: string | null, files: Array<PreviewFile>, reviews: Array<ReviewPanel>, };
+
+export type PreviewFile = { path: string, blocks: Array<DocBlock>, };
 
 export type ContextTarget = "recent" | "file";
 
@@ -607,11 +726,11 @@ export type IntakeOption = { value: string, label: string, };
 
 export type IntakeInput = { "type": "text", max: number, slug: boolean, } | { "type": "list", min: number, placeholder: string, } | { "type": "choice", options: Array<IntakeOption>, } | { "type": "multi_text", suggestions: Array<string>, } | { "type": "number", min: number, max: number, } | { "type": "commands" } | { "type": "endpoint" };
 
-export type IntakeQuestion = { 
+export type IntakeQuestion = {
 /**
  * `I1` … `I16`.
  */
-id: string, label: string, question: string, 
+id: string, label: string, question: string,
 /**
  * What the answer drives, shown under the input.
  */
@@ -621,7 +740,7 @@ export type Checks = { build: string, test: string, lint: string, fmt: string, }
 
 export type IntakeAnswers = { name: string | null, purpose: string | null, users: Array<string>, projectType: string | null, languages: Array<string>, runsOn: string | null, dataStores: string | null, sensitiveData: string | null, externalSystems: Array<string> | null, constraints: string | null, checks: Checks | null, baseUrl: string | null, model: string | null, contextTokens: number | null, maxTaskLines: number | null, sprintTasks: number | null, batchSize: number | null, };
 
-export type IntakeDefaults = { name: string, languages: Array<string>, runsOn: string, dataStores: string, sensitiveData: string, baseUrl: string, model: string, contextTokens: number, maxTaskLines: number, sprintTasks: number, batchSize: number, 
+export type IntakeDefaults = { name: string, languages: Array<string>, runsOn: string, dataStores: string, sensitiveData: string, baseUrl: string, model: string, contextTokens: number, maxTaskLines: number, sprintTasks: number, batchSize: number,
 /**
  * Per language template, keyed by the template folder name.
  */
@@ -629,11 +748,11 @@ checks: Array<[string, Checks]>, };
 
 export type IntakeError = { id: string, message: string, };
 
-export type Intake = { name: string, purpose: string, users: Array<string>, projectType: string, languages: Array<string>, runsOn: string, dataStores: string, sensitiveData: string, externalSystems: Array<string>, constraints: string, checks: Checks, baseUrl: string, model: string, contextTokens: number, maxTaskLines: number, sprintTasks: number, batchSize: number, 
+export type Intake = { name: string, purpose: string, users: Array<string>, projectType: string, languages: Array<string>, runsOn: string, dataStores: string, sensitiveData: string, externalSystems: Array<string>, constraints: string, checks: Checks, baseUrl: string, model: string, contextTokens: number, maxTaskLines: number, sprintTasks: number, batchSize: number,
 /**
  * Template folder chosen from the languages.
  */
-template: string, 
+template: string,
 /**
  * Optional questions answered by default (I6–I16), for `A-INTAKE-I<n>`.
  */
@@ -641,35 +760,35 @@ defaulted: Array<string>, };
 
 export type IntakeCheck = { errors: Array<IntakeError>, template: string, intake: Intake | null, };
 
-export type GitOutcome = { 
+export type GitOutcome = {
 /**
  * `git init` ran.
  */
-initialised: boolean, 
+initialised: boolean,
 /**
  * The "qboot init" commit was made.
  */
-committed: boolean, 
+committed: boolean,
 /**
  * Why git was skipped or failed, when it was.
  */
 note: string | null, };
 
-export type InitReport = { root: string, 
+export type InitReport = { root: string,
 /**
  * Files written, relative to the root.
  */
-written: Array<string>, 
+written: Array<string>,
 /**
  * Template files that already existed and were left as they were.
  */
 kept: Array<string>, git: GitOutcome, };
 
-export type InitStart = { path: string, questions: Array<IntakeQuestion>, defaults: IntakeDefaults, 
+export type InitStart = { path: string, questions: Array<IntakeQuestion>, defaults: IntakeDefaults,
 /**
  * The folder is already in a git repository (no `git init` question).
  */
-gitRepo: boolean, 
+gitRepo: boolean,
 /**
  * The folder has files already (init keeps them).
  */

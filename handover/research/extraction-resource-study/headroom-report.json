@@ -1,0 +1,48 @@
+{
+  "source_sha256": "43c0ed2066ef88d192aecd1619a6f567f7cc8da2c09a93ec82412747f4a3168f",
+  "binary_sha256": "20262b1635def55e8a47ce98bfd064e64ad0cdb7558f6153d843f96d0a7e5deb",
+  "experiments": [
+    {
+      "pid": 48273,
+      "headroom_mib": 32,
+      "independent_allocation_cap_mib": 128,
+      "parent_timeout_seconds": 3,
+      "baseline_rss_kib": 1616,
+      "baseline_vsz_kib": 435300160,
+      "requested_as_bytes": 445780918272,
+      "returncode": 0,
+      "parent_killed": false,
+      "stdout": "ready_for_limit\nbefore As Rlimit { current: None, maximum: None }\nset As Ok(())\nafter As Rlimit { current: Some(445780918272), maximum: Some(445780918272) }\ntouched_mib=8\ntouched_mib=16\ntouched_mib=24\ntouched_mib=32\nallocation_refused after_mib=32 error=memory allocation failed because the memory allocator returned an error\n",
+      "stderr": "",
+      "elapsed_seconds": 0.2459
+    },
+    {
+      "pid": 48275,
+      "headroom_mib": 64,
+      "independent_allocation_cap_mib": 128,
+      "parent_timeout_seconds": 3,
+      "baseline_rss_kib": 1616,
+      "baseline_vsz_kib": 435299424,
+      "requested_as_bytes": 445813719040,
+      "returncode": 0,
+      "parent_killed": false,
+      "stdout": "ready_for_limit\nbefore As Rlimit { current: None, maximum: None }\nset As Ok(())\nafter As Rlimit { current: Some(445813719040), maximum: Some(445813719040) }\ntouched_mib=8\ntouched_mib=16\ntouched_mib=24\ntouched_mib=32\ntouched_mib=40\ntouched_mib=48\ntouched_mib=56\ntouched_mib=64\nallocation_refused after_mib=64 error=memory allocation failed because the memory allocator returned an error\n",
+      "stderr": "",
+      "elapsed_seconds": 0.0335
+    },
+    {
+      "pid": 48277,
+      "headroom_mib": 96,
+      "independent_allocation_cap_mib": 128,
+      "parent_timeout_seconds": 3,
+      "baseline_rss_kib": 1616,
+      "baseline_vsz_kib": 435299424,
+      "requested_as_bytes": 445847273472,
+      "returncode": 0,
+      "parent_killed": false,
+      "stdout": "ready_for_limit\nbefore As Rlimit { current: None, maximum: None }\nset As Ok(())\nafter As Rlimit { current: Some(445847273472), maximum: Some(445847273472) }\ntouched_mib=8\ntouched_mib=16\ntouched_mib=24\ntouched_mib=32\ntouched_mib=40\ntouched_mib=48\ntouched_mib=56\ntouched_mib=64\ntouched_mib=72\ntouched_mib=80\ntouched_mib=88\ntouched_mib=96\nallocation_refused after_mib=96 error=memory allocation failed because the memory allocator returned an error\n",
+      "stderr": "",
+      "elapsed_seconds": 0.0463
+    }
+  ]
+}

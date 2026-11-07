@@ -1,22 +1,32 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "qboot/code_change.schema.json",
-  "title": "Test writer, implementer and repairer output in the code loop: complete file contents (spec/15 §3)",
+  "title": "Test writer, implementer and repairer output in the code loop: complete file contents (spec/15 \u00a73)",
   "type": "object",
   "additionalProperties": false,
-  "required": ["files"],
   "properties": {
     "files": {
       "type": "array",
-      "minItems": 1,
       "maxItems": 12,
       "items": {
         "type": "object",
         "additionalProperties": false,
-        "required": ["path", "content"],
+        "required": [
+          "path",
+          "content"
+        ],
         "properties": {
-          "path": { "type": "string", "maxLength": 200, "pattern": "^[^/][^:*?\"<>|]*$", "description": "Relative to the project root; must be in the task card's files or declared new." },
-          "content": { "type": "string", "maxLength": 60000, "description": "The whole file, not a patch." }
+          "path": {
+            "type": "string",
+            "maxLength": 200,
+            "pattern": "^[^/][^:*?\"<>|]*$",
+            "description": "Relative to the project root; must be in the task card's files or declared new."
+          },
+          "content": {
+            "type": "string",
+            "maxLength": 60000,
+            "description": "The whole file, not a patch."
+          }
         }
       }
     },
@@ -24,6 +34,37 @@
       "$ref": "test_dispute.schema.json",
       "description": "Repairer only: instead of changing code, dispute one frozen test."
     },
-    "summary": { "type": "string", "maxLength": 300, "description": "One line for the attempt ledger: what changed and why." }
-  }
+    "summary": {
+      "type": "string",
+      "maxLength": 300,
+      "description": "One line for the attempt ledger: what changed and why."
+    }
+  },
+  "oneOf": [
+    {
+      "required": [
+        "files"
+      ],
+      "properties": {
+        "files": {
+          "minItems": 1
+        }
+      },
+      "not": {
+        "required": [
+          "dispute"
+        ]
+      }
+    },
+    {
+      "required": [
+        "dispute"
+      ],
+      "properties": {
+        "files": {
+          "maxItems": 0
+        }
+      }
+    }
+  ]
 }

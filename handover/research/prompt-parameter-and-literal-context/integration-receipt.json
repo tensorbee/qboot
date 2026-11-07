@@ -1,0 +1,51 @@
+{
+  "at": "2026-11-07T00:25:44.555651+00:00",
+  "baseline": "handover/research/publication-batch-hardening/manifest.json",
+  "files": [
+    {
+      "path": "crates/qboot-core/src/context.rs",
+      "before": "f6363da3b0b5aeb322cbbf3cc9f2c7f7d4ab542f684eff2bc9123af5692414a2",
+      "after": "3a4d20c04facaeb5db2bd032ea9e34f9cf37e492792c5378b0b92bf81b1bdde8"
+    },
+    {
+      "path": "crates/qboot-core/src/prompts.rs",
+      "before": "549ff73fb88b8114864858c919312e3553ce883d9173524e2ad0c9902a3fc2c9",
+      "after": "b5bf46b20a1d644bd0c4a5418a536a9535f6215fede5b98a41602f208cf40352"
+    },
+    {
+      "path": "crates/qboot-core/src/conduct.rs",
+      "before": "f154f5ebe5f15a7e912e70bf6650e4bd2cfe4e4a6850898bfa8c88f2f1799bdd",
+      "after": "1f23ee84a9e968320f7afd2174089b82e06a3e19de65ea5e1027cbee6e105319"
+    },
+    {
+      "path": "crates/qboot-core/src/review.rs",
+      "before": "220f3bcd365f50e6cccfe9d06e3df9a9397192efcc2ca93f3eff759d65df41c8",
+      "after": "6a8c21087e142d6f0daa4880259503655eed2a9e0de7117102281e1b16c63cc1"
+    },
+    {
+      "path": "crates/qboot-core/src/conduct/code.rs",
+      "before": "742c39ae7b7d5296518b24dbf4b4679f36718a0cd1464c078a707032f07a1f81",
+      "after": "de667e9397d965c34be2d930a4d711a06262759fc40b1b42cb59ea4c573d50c7"
+    },
+    {
+      "path": "crates/qboot-core/src/conduct/code/configuration.rs",
+      "before": "daa59e91b98b2a1e01a3977813b60a56396e33fa63795c048c834a42ed6626f6",
+      "after": "939eff670e44b0c49e459fff442adf1748ad515ee3304ab1bbd22d7db2fec425"
+    },
+    {
+      "path": "crates/qboot-core/tests/context.rs",
+      "before": "e3a05813a3346e92c6487a6dd9f0fc26d085966f4b53d9ea5b6781afe461d3ad",
+      "after": "434fa89f6690eeeb1537fab8e152ac928fa6f09360fd03640ad43ef20daf7f5e"
+    },
+    {
+      "path": "crates/qboot-core/tests/interview.rs",
+      "before": "81b4a4ca5bea623c252c9d4216ae6c2a853a4a3e73af1b756b605fe86f34c1be",
+      "after": "8f8ed4ca7d476a7b71f4ee48acd9f730b088aee81fd6a5cd49431da3a48940c6"
+    },
+    {
+      "path": "crates/qboot-core/tests/code_loop.rs",
+      "before": "b4627924f3ce07ca30a6adf4b2f685249b31a63488da362507956072495dd254",
+      "after": "adcca40623b0ebe6fd3735137657d9b0568a15395c3337537125fcaf1b028670"
+    }
+  ]
+}

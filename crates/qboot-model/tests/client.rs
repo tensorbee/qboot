@@ -589,3 +589,25 @@ async fn reasoning_that_uses_up_the_allowance_is_not_retried() {
     assert!(text.contains("model.reasoning_exhausted"));
     assert!(text.contains("Let me weigh each answer again."));
 }
+
+#[test]
+fn server_extras_cannot_replace_the_bound_prompt_model_schema_or_output_limits() {
+    for field in [
+        "model",
+        "messages",
+        "max_tokens",
+        "max_completion_tokens",
+        "response_format",
+        "stream",
+        "stream_options",
+        "n",
+    ] {
+        let mut cfg = ModelConfig::default();
+        cfg.extra_body
+            .insert(field.into(), serde_json::json!("override"));
+        match Client::with_policy(cfg, native(), schemas(), fast_policy()) {
+            Ok(_) => panic!("server extras replaced the framework field {field}"),
+            Err(error) => assert_eq!(error.code(), "model.reserved_field"),
+        }
+    }
+}

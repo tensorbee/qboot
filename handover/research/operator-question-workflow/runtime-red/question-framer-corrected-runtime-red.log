@@ -1,0 +1,22 @@
+   Compiling qboot-core v0.1.0 (/private/tmp/qboot-m11-feature-capability-work/crates/qboot-core)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 3.55s
+     Running tests/interview.rs (target/debug/deps/interview-e0fe118f4ecafcfe)
+
+running 1 test
+test asking_a_fix_only_finding_requires_reviewed_question_framing ... FAILED
+
+failures:
+
+---- asking_a_fix_only_finding_requires_reviewed_question_framing stdout ----
+
+thread 'asking_a_fix_only_finding_requires_reviewed_question_framing' (65572037) panicked at crates/qboot-core/tests/interview.rs:219:22:
+command: Refused("This finding needs reviewed question framing before it can be asked.")
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    asking_a_fix_only_finding_requires_reviewed_question_framing
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 41 filtered out; finished in 1.24s
+
+error: test failed, to rerun pass `-p qboot-core --test interview`

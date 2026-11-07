@@ -56,7 +56,9 @@ for (const [name, size] of Object.entries(SIZES)) {
       const inspector = page.getByRole("complementary", { name: "Inspector" });
       if (!(await inspector.isVisible())) await page.keyboard.press("ControlOrMeta+i");
       await expect(inspector.getByText("node:relay · external node")).toBeVisible();
-      await expect(inspector.getByText("Does the mail relay need credentials?")).toBeVisible();
+      await expect(
+        inspector.getByText("Does the mail relay need credentials?", { exact: true }),
+      ).toBeVisible();
       await page.evaluate(() => document.getAnimations().forEach((a) => a.finish()));
       await expect(page).toHaveScreenshot(`playback-selection-${name}.png`);
       await expectAccessible(page);

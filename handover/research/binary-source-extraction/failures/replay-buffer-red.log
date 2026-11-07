@@ -1,0 +1,23 @@
+   Compiling qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+   Compiling qboot-testkit v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-testkit)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 4.68s
+     Running unittests src/lib.rs (target/debug/deps/qboot_core-e446ebdbd02bca98)
+
+running 1 test
+test knowledge::store::extraction::tests::replay_rejects_an_extraction_object_changed_between_verification_and_parsing ... FAILED
+
+failures:
+
+---- knowledge::store::extraction::tests::replay_rejects_an_extraction_object_changed_between_verification_and_parsing stdout ----
+
+thread 'knowledge::store::extraction::tests::replay_rejects_an_extraction_object_changed_between_verification_and_parsing' (61125074) panicked at crates/qboot-core/src/knowledge/store/extraction.rs:195:13:
+replay accepted an unverified parsing buffer (binary=false)
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    knowledge::store::extraction::tests::replay_rejects_an_extraction_object_changed_between_verification_and_parsing
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 286 filtered out; finished in 0.04s
+
+error: test failed, to rerun pass `-p qboot-core --lib`

@@ -1,0 +1,186 @@
+   Compiling proc-macro2 v1.0.107
+   Compiling log v0.4.34
+   Compiling smallvec v1.16.4
+   Compiling quote v1.0.47
+   Compiling serde_core v1.0.229
+   Compiling serde v1.0.229
+   Compiling dunce v1.0.5
+   Compiling bitflags v2.13.2
+   Compiling futures-io v0.3.34
+   Compiling slab v0.4.12
+   Compiling tracing-core v0.1.36
+   Compiling serde_json v1.0.154
+   Compiling zerocopy v0.8.63
+   Compiling heck v0.5.0
+   Compiling rustix v1.1.5
+   Compiling linux-raw-sys v0.12.1
+   Compiling regex-automata v0.4.18
+   Compiling aws-lc-sys v0.46.0
+   Compiling time-macros v0.2.32
+   Compiling deranged v0.5.9
+   Compiling mio v1.2.4
+   Compiling parking_lot_core v0.9.12
+   Compiling notify-types v2.1.0
+   Compiling inotify v0.11.5
+   Compiling pulldown-cmark v0.13.5
+   Compiling parking_lot v0.12.5
+   Compiling notify v8.2.1
+   Compiling syn v2.0.119
+   Compiling syn v3.0.9
+   Compiling time v0.3.55
+   Compiling toml_datetime v1.1.2+spec-1.1.0
+   Compiling tempfile v3.27.0
+   Compiling serde_spanned v1.1.2
+   Compiling serde_path_to_error v0.1.20
+   Compiling toml v1.1.8+spec-1.1.0
+   Compiling toml_edit v0.25.17+spec-1.1.0
+   Compiling rusty-fork v0.3.1
+   Compiling proptest v1.12.0
+   Compiling regex v1.13.1
+   Compiling fancy-regex v0.19.2
+   Compiling synstructure v0.14.0
+   Compiling tracing-attributes v0.1.31
+   Compiling strum_macros v0.28.0
+   Compiling zerofrom-derive v0.1.8
+   Compiling yoke-derive v0.8.4
+   Compiling zerovec-derive v0.11.7
+   Compiling serde_derive v1.0.229
+   Compiling displaydoc v0.2.7
+   Compiling tokio-macros v2.7.2
+   Compiling futures-macro v0.3.34
+   Compiling ref-cast-impl v1.0.27
+   Compiling thiserror-impl v2.0.21
+   Compiling clap_derive v4.6.7
+   Compiling tracing v0.1.44
+   Compiling ref-cast v1.0.27
+   Compiling axum-core v0.5.6
+   Compiling tokio v1.54.1
+   Compiling futures-util v0.3.34
+   Compiling strum v0.28.0
+   Compiling zerofrom v0.1.8
+   Compiling yoke v0.8.4
+   Compiling zerovec v0.11.9
+   Compiling zerotrie v0.2.5
+   Compiling thiserror v2.0.21
+   Compiling tinystr v0.8.5
+   Compiling potential_utf v0.1.6
+   Compiling icu_collections v2.4.0
+   Compiling icu_locale_core v2.4.0
+   Compiling clap v4.6.7
+   Compiling aws-lc-rs v1.18.2
+   Compiling rustls v0.23.46
+   Compiling icu_provider v2.4.0
+   Compiling ahash v0.8.12
+   Compiling fluent-uri v0.4.1
+   Compiling email_address v0.2.9
+   Compiling qboot-diagram v0.1.0 (/work/crates/qboot-diagram)
+   Compiling serde_urlencoded v0.7.1
+   Compiling insta v1.49.0
+   Compiling icu_normalizer v2.4.0
+   Compiling icu_properties v2.4.0
+   Compiling jsonschema-value v0.60.2
+   Compiling futures-executor v0.3.34
+   Compiling futures v0.3.34
+   Compiling referencing v0.60.2
+   Compiling idna_adapter v1.2.2
+   Compiling idna v1.1.0
+   Compiling jsonschema v0.60.2
+   Compiling rustls-webpki v0.103.16
+   Compiling url v2.5.8
+   Compiling hyper v1.12.0
+   Compiling tower v0.5.3
+   Compiling tokio-util v0.7.20
+   Compiling tower-http v0.6.11
+   Compiling hyper-util v0.1.21
+   Compiling axum v0.8.9
+   Compiling tokio-rustls v0.26.6
+   Compiling rustls-platform-verifier v0.7.1
+   Compiling hyper-rustls v0.27.10
+   Compiling reqwest v0.13.5
+   Compiling qboot-model v0.1.0 (/work/crates/qboot-model)
+   Compiling qboot-core v0.1.0 (/work/crates/qboot-core)
+   Compiling qboot-testkit v0.1.0 (/work/crates/qboot-testkit)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 33.18s
+     Running unittests src/lib.rs (target/debug/deps/qboot_core-723ef77101d13dea)
+
+running 11 tests
+test engine::watch::tests::access_is_ignored_but_pathless_rescan_errors_and_ancestors_invalidate ... ok
+test engine::watch::tests::raw_notifications_invalidate_before_debounce_and_overflow_fails_closed ... ok
+test engine::watch::tests::incomplete_census_preserves_baseline_and_readiness_recovers_only_on_success ... ok
+test engine::watch::census::tests::limits_fail_instead_of_returning_a_partial_map_and_private_history_is_not_walked ... ok
+test engine::watch::census::tests::same_size_edits_restored_mtime_modes_and_replacements_remain_distinct ... ok
+test engine::watch::census::tests::links_special_files_and_large_files_are_observed_without_opening_contents ... ok
+test engine::watch::tests::worker_does_not_keep_the_project_alive_or_wait_for_sender_disconnect ... ok
+test engine::watch::tests::metadata_only_notifications_reload_even_when_bytes_are_unchanged ... ok
+test engine::watch::tests::a_queued_worker_cannot_resume_a_replacement_repair_registration ... ok
+test engine::watch::tests::notification_reads_share_a_byte_budget_and_never_cache_partial_files ... ok
+test engine::watch::tests::in_flight_hash_observations_cannot_hide_repairs_or_flood_the_command_queue ... ok
+
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 248 filtered out; finished in 0.04s
+
+   Compiling qboot-core v0.1.0 (/work/crates/qboot-core)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 8.64s
+     Running tests/engine.rs (target/debug/deps/engine-b24dd2f96354c558)
+
+running 5 tests
+test demo_files_round_trip_byte_for_byte ... ok
+test parse_errors_are_reported_with_file_and_line ... ok
+test a_second_open_is_read_only_until_the_first_closes ... ok
+test qboot_writes_are_tagged_and_check_writes_a_report ... ok
+test external_edit_moves_layers_within_one_second ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.47s
+
+     Running tests/interview.rs (target/debug/deps/interview-cf787c14ed3af740)
+
+running 31 tests
+test an_empty_reviewed_round_counts_zero_without_bypassing_coverage ... ok
+test a_pending_link_cannot_supply_a_user_fix_or_repair_context ... ok
+test escalation_override_is_refused_and_discard_clears_it ... ok
+test escalation_retry_with_a_note_repairs_once_more ... ok
+test fix_it_myself_observes_an_edit_even_if_an_older_notification_cached_the_same_bytes ... ok
+test evidence_kinds_an_analysis_cannot_carry_are_dropped ... ok
+test missing_assumption_fails_precheck_and_a_repair_fixes_it ... ok
+test analysis_findings_that_need_a_decision_wait_in_the_panel ... ok
+test duplicate_question_fails_precheck_and_a_repair_fixes_it ... ok
+test a_requirement_left_out_fails_precheck_and_is_repaired ... ok
+test over_budget_context_is_refused_before_sending ... ok
+test after_reopen_only_new_answers_are_analysed_and_assumptions_can_retire ... ok
+test a_repair_too_large_for_the_context_escalates_and_keeps_the_draft ... ok
+test a_skipped_contradiction_is_not_raised_again ... ok
+test answers_in_the_app_and_in_the_file_behave_identically ... ok
+test escalation_fix_it_myself_resumes_when_the_file_changes ... ok
+test findings_only_escalation_can_be_accepted_with_an_override ... ok
+test stop_rule_cycle ... ok
+test a_blocking_finding_is_repaired_and_not_raised_again ... ok
+test stop_rule_attempt_cap ... ok
+test stop_rule_same_signature ... ok
+test stop_rule_no_progress ... ok
+test playback_questions_are_answered_then_the_interview_reopens ... ok
+test repair_requests_carry_digest_and_ledger_and_no_earlier_messages ... ok
+test playback_marks_redraws_and_diffs_exactly_the_changed_elements ... ok
+test reviewer_calls_see_neither_the_author_reasoning_nor_other_lenses ... ok
+test prose_review_repairs_an_unsupported_completion_claim_before_acceptance ... ok
+test three_rounds_reach_g3_and_stores_match_golden_files ... ok
+test unverified_findings_are_dropped_logged_and_never_block ... ok
+test vision_is_drafted_reviewed_and_approved_end_to_end ... ok
+test architecture_and_contracts_approve_then_go_stale_when_vision_changes ... ok
+
+test result: ok. 31 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.64s
+
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.09s
+     Running unittests src/lib.rs (target/debug/deps/qboot_core-723ef77101d13dea)
+
+running 1 test
+test conduct::removal_tests::removals_cannot_cross_a_linked_parent ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 258 filtered out; finished in 0.01s
+
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.08s
+     Running unittests src/lib.rs (target/debug/deps/qboot_core-723ef77101d13dea)
+
+running 1 test
+test conduct::publication::tests::watcher_resume_recovers_pending_publication_before_starting_any_review ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 258 filtered out; finished in 2.78s
+

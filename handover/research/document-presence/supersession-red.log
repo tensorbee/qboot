@@ -1,0 +1,23 @@
+   Compiling qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+   Compiling qboot-testkit v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-testkit)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 4.36s
+     Running unittests src/lib.rs (target/debug/deps/qboot_core-e446ebdbd02bca98)
+
+running 1 test
+test knowledge::store::presence::supersession_tests::rehashing_cannot_revive_a_superseded_capture_inside_the_recorded_prefix ... FAILED
+
+failures:
+
+---- knowledge::store::presence::supersession_tests::rehashing_cannot_revive_a_superseded_capture_inside_the_recorded_prefix stdout ----
+
+thread 'knowledge::store::presence::supersession_tests::rehashing_cannot_revive_a_superseded_capture_inside_the_recorded_prefix' (58370724) panicked at crates/qboot-core/src/knowledge/store/presence.rs:847:9:
+the full recorded capture prefix already superseded this exact source receipt
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    knowledge::store::presence::supersession_tests::rehashing_cannot_revive_a_superseded_capture_inside_the_recorded_prefix
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 240 filtered out; finished in 0.05s
+
+error: test failed, to rerun pass `-p qboot-core --lib`

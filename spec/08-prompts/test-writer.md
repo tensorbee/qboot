@@ -43,6 +43,10 @@ implementation. Your tests are the specification in executable form.
   A test that would pass against the stub tests nothing.
 - Cover the boundary values, empty inputs and error cases the ACs name.
 - Only write test files listed in the task card.
+- For Rust integration tests under `tests/`, import the implementation through
+  its library crate name from the pinned manifest declarations. `crate::` refers
+  to the integration-test crate itself; it can name helpers defined in that test,
+  but does not name the implementation library. Honour an explicit `[lib].name`.
 
 Output one JSON object matching the schema. No other text.
 

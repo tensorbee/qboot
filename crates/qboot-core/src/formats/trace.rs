@@ -17,6 +17,19 @@ pub fn is_id(s: &str) -> bool {
     }
 }
 
+/// Trace references also include story-local ACs and contract transitions.
+/// These are not allocated IDs and do not affect the global high-water marks.
+pub fn is_trace_id(s: &str) -> bool {
+    is_id(s)
+        || s.strip_prefix("AC")
+            .is_some_and(|n| !n.is_empty() && n.bytes().all(|b| b.is_ascii_digit()))
+        || s.strip_prefix("transition:").is_some_and(|s| {
+            s.split_once('/').is_some_and(|(a, b)| {
+                !a.is_empty() && !b.is_empty() && !s.contains(char::is_whitespace)
+            })
+        })
+}
+
 /// Every ID-shaped token in `text`, with its 1-based line (for impact lists).
 pub fn id_references(text: &str) -> Vec<(String, u32)> {
     let mut out = Vec::new();
@@ -51,7 +64,7 @@ pub fn trace_tags(text: &str) -> Vec<TraceTag> {
         };
         let inner = &text[open + 1..close];
         let ids: Vec<String> = inner.split(',').map(|s| s.trim().to_string()).collect();
-        if !ids.is_empty() && ids.iter().all(|id| is_id(id)) {
+        if !ids.is_empty() && ids.iter().all(|id| is_trace_id(id)) {
             out.push(TraceTag {
                 ids,
                 start: open,

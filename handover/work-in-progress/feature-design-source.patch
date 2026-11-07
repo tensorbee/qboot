@@ -1,0 +1,487 @@
+--- /dev/null
++++ b/crates/qboot-core/src/feature_design.rs
+@@ -0,0 +1,267 @@
++//! Operation-local approved story data for a future feature LLD proposal.
++//! This resolves no task cards, allocates no IDs, and grants no execution authority.
++//! A future packet must additionally bind every upstream source it consumes.
++use std::collections::BTreeMap;
++
++use crate::{
++    Layer,
++    error::CoreError,
++    execution::{DesignInputs, StageInputs, publication},
++    formats::stores,
++    fsio::confined,
++    planning::{self, StoryDoc},
++    project::{self, Project},
++    state::StateFile,
++};
++
++const PER_FILE: usize = 1024 * 1024;
++fn fail(message: impl Into<String>) -> CoreError {
++    CoreError::Refused(format!("feature story source: {}", message.into()))
++}
++
++/// Non-serializable, non-Clone, and tied to one loaded Project. Callers retain
++/// the same witnesses, rather than resolving again to adopt an outside edit.
++pub struct ApprovedStory<'project> {
++    project: &'project Project,
++    doc: StoryDoc,
++    inputs: StageInputs,
++    metadata: BTreeMap<String, String>,
++}
++
++impl<'project> ApprovedStory<'project> {
++    pub fn resolve(project: &'project Project, id: &str) -> Result<Self, CoreError> {
++        Self::resolve_with(project, id, || {}, || {})
++    }
++
++    fn resolve_with(
++        project: &'project Project,
++        id: &str,
++        after_approval: impl FnOnce(),
++        after_read: impl FnOnce(),
++    ) -> Result<Self, CoreError> {
++        if publication::pending(&project.root) {
++            return Err(fail("recover the pending reviewed write first"));
++        }
++        if !project.problems.is_empty() {
++            return Err(fail(
++                "resolve project parse errors before proposing a design",
++            ));
++        }
++        if !planning::numbered(id, "STORY-")
++            || project
++                .backlog
++                .stories
++                .iter()
++                .filter(|s| s.id == id)
++                .count()
++                != 1
++        {
++            return Err(fail("choose exactly one canonical backlog member"));
++        }
++        let design = DesignInputs::capture(project)?;
++        let path = planning::story_path(id);
++        let record = project.state.get(Layer::Backlog);
++        if record.artifacts.iter().filter(|p| *p == &path).count() != 1 {
++            return Err(fail("the story is not an exact approved Backlog artifact"));
++        }
++        let approved_hash = record
++            .artifact_hashes
++            .get(&path)
++            .ok_or_else(|| fail("the approved story has no recorded member hash"))?;
++        after_approval();
++        let mut source = Sources::new(project);
++        let state_text = source.read(project::STATE)?;
++        if StateFile::parse(project::STATE, &state_text)? != project.state {
++            return Err(fail("loaded state does not match its inspected bytes"));
++        }
++        let backlog_text = source.read(planning::STORE)?;
++        let backlog: planning::Backlog = stores::parse(planning::STORE, &backlog_text)?;
++        if backlog != project.backlog {
++            return Err(fail("loaded backlog does not match its inspected bytes"));
++        }
++        let config_text = source.read(project::CONFIG)?;
++        let config: toml::Table = config_text
++            .parse()
++            .map_err(|e: toml::de::Error| fail(e.to_string()))?;
++        let intake = config
++            .get("intake")
++            .and_then(toml::Value::as_table)
++            .cloned()
++            .unwrap_or_default();
++        let name = intake
++            .get("name")
++            .and_then(toml::Value::as_str)
++            .map(str::to_string)
++            .unwrap_or_else(|| {
++                project
++                    .root
++                    .file_name()
++                    .map_or_else(|| "project".into(), |n| n.to_string_lossy().into_owned())
++            });
++        if intake != project.intake || name != project.name {
++            return Err(fail(
++                "loaded intake/name does not match the inspected configuration",
++            ));
++        }
++        let text = source.read(&path)?;
++        if crate::hash::sha256_hex(text.as_bytes()) != *approved_hash {
++            return Err(fail("the story bytes differ from their approval"));
++        }
++        let doc = StoryDoc::parse(id, &text)
++            .ok_or_else(|| fail("the approved story is malformed or identifies another story"))?;
++        after_read();
++        let inputs = StageInputs::capture(project)?;
++        if inputs.design != design || inputs.files.get(&path) != source.workspace.get(&path) {
++            return Err(fail("the workspace changed while resolving the story"));
++        }
++        let resolved = Self {
++            project,
++            doc,
++            inputs,
++            metadata: source.metadata,
++        };
++        resolved.require_current()?;
++        Ok(resolved)
++    }
++
++    pub fn story(&self) -> &StoryDoc {
++        &self.doc
++    }
++    /// Data for a proposal review, never permission to execute a feature.
++    pub fn inputs(&self) -> &StageInputs {
++        &self.inputs
++    }
++    pub fn metadata_inputs(&self) -> &BTreeMap<String, String> {
++        &self.metadata
++    }
++
++    pub fn require_current(&self) -> Result<(), CoreError> {
++        publication::require_metadata(&self.project.root, &self.metadata)?;
++        if !self.inputs.matches_fresh(&self.project.root) {
++            return Err(fail(
++                "approved design or workspace changed; do not recapture this handle",
++            ));
++        }
++        publication::require_metadata(&self.project.root, &self.metadata)
++    }
++}
++
++/// Budget for this exact-buffer phase. Legacy G11/workspace capture has its own
++/// checks/budgets; this is not a claim of one quota spanning those separate APIs.
++struct Sources<'p> {
++    project: &'p Project,
++    files: usize,
++    remaining: usize,
++    metadata: BTreeMap<String, String>,
++    workspace: BTreeMap<String, String>,
++}
++impl<'p> Sources<'p> {
++    fn new(project: &'p Project) -> Self {
++        Self {
++            project,
++            files: 4,
++            remaining: 4 * PER_FILE,
++            metadata: BTreeMap::new(),
++            workspace: BTreeMap::new(),
++        }
++    }
++    fn read(&mut self, path: &str) -> Result<String, CoreError> {
++        if self.files == 0 || self.remaining == 0 {
++            return Err(fail("source read budget exhausted"));
++        }
++        self.files -= 1;
++        let result = (|| {
++            let expected = self
++                .project
++                .hashes
++                .get(path)
++                .ok_or_else(|| fail(format!("{path} has no loaded source hash")))?;
++            let file = confined::inspect(&self.project.root, path, self.remaining.min(PER_FILE))?
++                .ok_or_else(|| fail(format!("{path} is missing")))?;
++            self.remaining = self.remaining.saturating_sub(file.bytes.len());
++            let hash = crate::hash::sha256_hex(&file.bytes);
++            if &hash != expected {
++                return Err(fail(format!("{path} changed after project loading")));
++            }
++            self.metadata
++                .insert(path.into(), publication::metadata_token(&file));
++            self.workspace
++                .insert(path.into(), format!("{hash}:{:o}", file.mode & 0o111));
++            String::from_utf8(file.bytes).map_err(|_| fail(format!("{path} is not UTF-8")))
++        })();
++        if result.is_err() {
++            self.remaining = 0;
++            self.files = 0;
++        }
++        result
++    }
++}
++
++#[cfg(test)]
++mod tests {
++    #![allow(clippy::unwrap_used)]
++    use super::*;
++    use std::fs;
++
++    #[test]
++    fn changes_after_approval_or_exact_reads_are_never_recaptured() {
++        for after_read in [false, true] {
++            let dir = tempfile::tempdir().unwrap();
++            qboot_testkit::sprint0::write_project(dir.path()).unwrap();
++            let project = Project::load(dir.path()).unwrap();
++            let edit = || {
++                let path = dir.path().join(if after_read {
++                    project::CONFIG
++                } else {
++                    "backlog/stories/STORY-001.md"
++                });
++                let text = fs::read_to_string(&path).unwrap();
++                fs::write(path, format!("{text}\n# outside interleaved edit\n")).unwrap();
++            };
++            let result = if after_read {
++                ApprovedStory::resolve_with(&project, "STORY-001", || {}, edit)
++            } else {
++                ApprovedStory::resolve_with(&project, "STORY-001", edit, || {})
++            };
++            assert!(result.is_err());
++        }
++    }
++
++    #[test]
++    fn a_failed_lookup_burns_the_shared_buffer_phase_budget() {
++        let dir = tempfile::tempdir().unwrap();
++        qboot_testkit::sprint0::write_project(dir.path()).unwrap();
++        let project = Project::load(dir.path()).unwrap();
++        let mut sources = Sources::new(&project);
++        assert!(sources.read("docs/missing-story.md").is_err());
++        assert_eq!(sources.remaining, 0);
++        assert_eq!(sources.files, 0);
++        let err = sources.read(project::CONFIG).unwrap_err();
++        assert!(err.to_string().contains("budget exhausted"));
++    }
++
++    #[test]
++    fn no_budget_refuses_before_a_source_lookup_and_oversized_reads_burn_it() {
++        let dir = tempfile::tempdir().unwrap();
++        qboot_testkit::sprint0::write_project(dir.path()).unwrap();
++        let mut project = Project::load(dir.path()).unwrap();
++        let mut sources = Sources::new(&project);
++        sources.remaining = 0;
++        assert!(
++            sources
++                .read("docs/not-loaded.md")
++                .unwrap_err()
++                .to_string()
++                .contains("budget exhausted")
++        );
++        let path = "docs/oversized-feature.txt";
++        let bytes = vec![b'x'; PER_FILE + 1];
++        fs::write(dir.path().join(path), &bytes).unwrap();
++        project
++            .hashes
++            .insert(path.into(), crate::hash::sha256_hex(&bytes));
++        let mut sources = Sources::new(&project);
++        assert!(sources.read(path).is_err());
++        assert_eq!(sources.remaining, 0);
++    }
++}
+--- /dev/null
++++ b/crates/qboot-core/tests/feature_design_sources.rs
+@@ -0,0 +1,140 @@
++//! Source-boundary controls, not generated feature/LLD qualification.
++#![cfg(unix)]
++#![allow(clippy::unwrap_used)]
++use qboot_core::{feature_design::ApprovedStory, planning::StoryDoc, project::Project};
++use std::fs;
++
++fn setup() -> (tempfile::TempDir, Project) {
++    let dir = tempfile::tempdir().unwrap();
++    qboot_testkit::sprint0::write_project(dir.path()).unwrap();
++    let project = Project::load(dir.path()).unwrap();
++    (dir, project)
++}
++
++#[test]
++fn an_approved_story_is_parsed_from_its_pinned_bytes_without_writes() {
++    let (dir, project) = setup();
++    let text = fs::read_to_string(dir.path().join("backlog/stories/STORY-001.md")).unwrap();
++    let state = fs::read(dir.path().join(qboot_core::project::STATE)).unwrap();
++    let story = ApprovedStory::resolve(&project, "STORY-001").unwrap();
++    assert_eq!(story.story().text, text);
++    assert_eq!(story.story().acceptance[0].id, "AC1");
++    assert_eq!(
++        story.story(),
++        &StoryDoc::read(&project, "STORY-001").unwrap()
++    );
++    assert_eq!(story.metadata_inputs().len(), 4);
++    assert!(story.inputs().matches_fresh(dir.path()));
++    story.require_current().unwrap();
++    assert_eq!(
++        fs::read(dir.path().join(qboot_core::project::STATE)).unwrap(),
++        state
++    );
++}
++
++#[test]
++fn fresh_workspace_equality_cannot_admit_stale_loaded_intake() {
++    let (dir, project) = setup();
++    let path = dir.path().join(qboot_core::project::CONFIG);
++    let mut table: toml::Table = fs::read_to_string(&path).unwrap().parse().unwrap();
++    table["intake"]["name"] = "changed-after-loading".into();
++    fs::write(path, toml::to_string(&table).unwrap()).unwrap();
++    // This is the independently observed counterexample: StageInputs describes
++    // current files but cannot bind the old Project's parsed intake/name.
++    let naive = qboot_core::execution::StageInputs::capture(&project).unwrap();
++    assert!(naive.matches_fresh(dir.path()));
++    assert_ne!(project.name, Project::load(dir.path()).unwrap().name);
++    assert!(ApprovedStory::resolve(&project, "STORY-001").is_err());
++}
++
++#[test]
++fn even_semantically_unchanged_config_bytes_must_match_the_loaded_version() {
++    let (dir, project) = setup();
++    let path = dir.path().join(qboot_core::project::CONFIG);
++    let text = fs::read_to_string(&path).unwrap();
++    fs::write(
++        &path,
++        format!("{text}\n# a different raw configuration version\n"),
++    )
++    .unwrap();
++    let naive = qboot_core::execution::StageInputs::capture(&project).unwrap();
++    assert!(naive.matches_fresh(dir.path()));
++    assert_eq!(project.name, Project::load(dir.path()).unwrap().name);
++    assert!(
++        ApprovedStory::resolve(&project, "STORY-001").is_err(),
++        "a canonicalized workspace token must not replace a mandatory loaded raw hash"
++    );
++}
++
++#[test]
++fn membership_approval_and_loaded_hashes_are_required() {
++    for change in [
++        "nonmember",
++        "duplicate",
++        "approval",
++        "loaded",
++        "parsed_name",
++        "parsed_state",
++    ] {
++        let (_dir, mut project) = setup();
++        let path = "backlog/stories/STORY-001.md";
++        match change {
++            "nonmember" => project.backlog.stories.clear(),
++            "duplicate" => project
++                .backlog
++                .stories
++                .push(project.backlog.stories[0].clone()),
++            "approval" => {
++                project
++                    .state
++                    .get_mut(qboot_core::Layer::Backlog)
++                    .artifact_hashes
++                    .remove(path);
++            }
++            "loaded" => {
++                project.hashes.remove(path);
++            }
++            "parsed_name" => project.name = "a different in-memory name".into(),
++            "parsed_state" => project.state.project.phase = "a different in-memory phase".into(),
++            _ => unreachable!(),
++        }
++        assert!(
++            ApprovedStory::resolve(&project, "STORY-001").is_err(),
++            "{change}"
++        );
++    }
++}
++
++#[test]
++fn retained_story_and_private_metadata_edits_refuse_without_recapture() {
++    for rel in [
++        "backlog/stories/STORY-001.md",
++        qboot_core::project::CONFIG,
++        qboot_core::project::STATE,
++    ] {
++        let (dir, project) = setup();
++        let story = ApprovedStory::resolve(&project, "STORY-001").unwrap();
++        let path = dir.path().join(rel);
++        let original = fs::read_to_string(&path).unwrap();
++        fs::write(&path, format!("{original}\n# outside edit\n")).unwrap();
++        assert!(story.require_current().is_err(), "{rel}");
++        assert!(
++            fs::read_to_string(path)
++                .unwrap()
++                .ends_with("# outside edit\n")
++        );
++    }
++}
++
++#[test]
++fn parsing_an_exact_buffer_preserves_crlf_and_does_not_read_current_disk() {
++    let (dir, project) = setup();
++    let path = dir.path().join("backlog/stories/STORY-001.md");
++    let text = fs::read_to_string(&path).unwrap().replace('\n', "\r\n");
++    let parsed = StoryDoc::parse("STORY-001", &text).unwrap();
++    fs::write(path, "outside bytes, not a story").unwrap();
++    assert_eq!(parsed.text, text);
++    assert_eq!(parsed.acceptance[0].id, "AC1");
++    assert!(StoryDoc::read(&project, "STORY-001").is_none());
++    assert!(StoryDoc::parse("STORY-002", &text).is_none());
++}
+--- a/crates/qboot-core/src/lib.rs
++++ b/crates/qboot-core/src/lib.rs
+@@ -17,6 +17,8 @@
+ pub mod evidence;
+ pub mod execution;
+ pub mod export;
++#[cfg(unix)]
++pub mod feature_design;
+ pub mod formats;
+ pub mod fsio;
+ pub mod gates;
+--- a/crates/qboot-core/src/planning.rs
++++ b/crates/qboot-core/src/planning.rs
+@@ -296,7 +296,12 @@
+         let text = crate::fsio::read_project_text(&project.root, &story_path(id))
+             .ok()
+             .flatten()?;
+-        let parsed = DocFile::parse(&story_path(id), &text, DocKind::Story).ok()?;
++        Self::parse(id, &text)
++    }
++
++    /// Parse the caller's exact inspected buffer without reopening its path.
++    pub fn parse(id: &str, text: &str) -> Option<Self> {
++        let parsed = DocFile::parse(&story_path(id), text, DocKind::Story).ok()?;
+         if parsed.attr("id") != Some(id) {
+             return None;
+         }
+@@ -307,7 +312,7 @@
+             .strip_prefix(&format!("{id} "))
+             .unwrap_or(parsed.title.as_deref().unwrap_or_default())
+             .to_string();
+-        let acceptance = section(&text, "Acceptance criteria")
++        let acceptance = section(text, "Acceptance criteria")
+             .lines()
+             .filter_map(|line| {
+                 let line = line.strip_prefix("- ")?;
+@@ -326,7 +331,7 @@
+             })
+             .collect();
+         let mut tests = Vec::<PlannedTest>::new();
+-        for line in section(&text, "Test list").lines() {
++        for line in section(text, "Test list").lines() {
+             if let Some(line) = line.strip_prefix("- ") {
+                 let name = line.split_whitespace().nth(1).unwrap_or("");
+                 if !name.is_empty() {
+@@ -351,15 +356,15 @@
+                 }
+             }
+         }
+-        let tasks = section(&text, "Tasks")
++        let tasks = section(text, "Tasks")
+             .split(|c: char| c.is_whitespace() || c == ',')
+             .filter(|id| numbered(id, "TASK-"))
+             .map(str::to_string)
+             .collect();
+-        let open_questions = section(&text, "Open questions");
++        let open_questions = section(text, "Open questions");
+         Some(Self {
+             title,
+-            text,
++            text: text.to_string(),
+             acceptance,
+             tests,
+             tasks,
+--- a/crates/qboot-core/src/execution.rs
++++ b/crates/qboot-core/src/execution.rs
+@@ -55,6 +55,7 @@
+             ("execution", include_str!("execution.rs")),
+             ("plan_authority", include_str!("execution/plan.rs")),
+             ("review", include_str!("review.rs")),
++            ("feature_design_sources", include_str!("feature_design.rs")),
+             (
+                 "question_assessment",
+                 include_str!("review/question_assessment.rs"),

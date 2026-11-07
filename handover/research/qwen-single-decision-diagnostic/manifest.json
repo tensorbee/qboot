@@ -1,0 +1,88 @@
+{
+  "captured_at": "2026-11-06T22:54:42.929189+00:00",
+  "summary": {
+    "calls": 4,
+    "model_ms": 149252,
+    "roles": [
+      "interviewer",
+      "repairer",
+      "reviewer",
+      "reviewer"
+    ],
+    "round_accepted": true,
+    "unanswered_questions": 1,
+    "attempts": 2,
+    "requested_max_attempts": 1,
+    "effective_max_attempts": 2,
+    "feature_qualified": false,
+    "automatic_decomposition_implemented": false,
+    "accepted_helpers": 6
+  },
+  "evidence": [
+    {
+      "path": "README.md",
+      "bytes": 2227,
+      "sha256": "90c1f5fb449046b93a99bd9f3b101c3ce608e81132731db5e95099ff55fd21a1"
+    },
+    {
+      "path": "binary.json",
+      "bytes": 104,
+      "sha256": "8689f7af19b5a419944709b770cce9bf033b5f03c8ab9f9dc25fe72a1525903f"
+    },
+    {
+      "path": "calls-summary.json",
+      "bytes": 360,
+      "sha256": "6433967f2ae86aa232ac45f83134fdcb6a0a5273f9c8f64943d292bedac9d1cf"
+    },
+    {
+      "path": "init.log",
+      "bytes": 294,
+      "sha256": "d0de541eb15705574b14189ba91999d13b98fd6510272b762529403ca11f0407"
+    },
+    {
+      "path": "interviewer.md",
+      "bytes": 1565,
+      "sha256": "c93b8c744fc0fbbf220f211748bd486cdde381879683ab1b70d72c3d9d5c72ea"
+    },
+    {
+      "path": "model-metadata-after/observed-at.txt",
+      "bytes": 33,
+      "sha256": "32ebbfe9e02de233dba688c208cbe6b9c599516fe08be64b0593205a34066ff6"
+    },
+    {
+      "path": "model-metadata-after/ps.json",
+      "bytes": 403,
+      "sha256": "e38ac2059b74a253ac0cf6811d1eb500f353a48b3261770c87b9dd922a62cb03"
+    },
+    {
+      "path": "model-metadata-after/show.json",
+      "bytes": 27033,
+      "sha256": "464eb69af54a43db45d47ff2ab56a3f208670645eaf0669e05dd9134b57122f8"
+    },
+    {
+      "path": "model-metadata-after/tags.json",
+      "bytes": 942,
+      "sha256": "3feb4ee7ce6ccfe056fd1fac6fc6455e8511b59e7e052d42c89aae511bfeff5d"
+    },
+    {
+      "path": "packet.json",
+      "bytes": 851,
+      "sha256": "b2e466ecc748e49bc2bbf2f49a41c0119a11b8e753b90e32df284098356afe6d"
+    },
+    {
+      "path": "planning_try.bin",
+      "bytes": 72384848,
+      "sha256": "82ae5f1211f66933a35d0d0b18c840a8cc3432f5cc56e3c0b2ec020800f1d88b"
+    },
+    {
+      "path": "project.tar.gz",
+      "bytes": 37905,
+      "sha256": "5d876d30bb55a10607875e4fa7d83de2ea8534a66e47d3f02a1ff79938fff45b"
+    },
+    {
+      "path": "run.log",
+      "bytes": 11008,
+      "sha256": "86e0df527ddf4f7a4ae993f52d4dc6b75c44735c1d1b5967eb44ca485ff6832a"
+    }
+  ]
+}

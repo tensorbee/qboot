@@ -34,6 +34,14 @@ function NextStep({ view, demo }: { view: ProjectView; demo: boolean }) {
     <section className="next-step span-2" aria-label="Next step">
       <div className="next-step-label">Next step</div>
       <p className="next-step-text">{step ? step.text : "All layers approved"}</p>
+      {!step && (
+        <button
+          className="button button-primary"
+          onClick={() => useUi.getState().select("sprint0")}
+        >
+          Open Sprint 0
+        </button>
+      )}
       {demo && <p className="next-step-note">Read-only demo project. Actions are disabled.</p>}
     </section>
   );

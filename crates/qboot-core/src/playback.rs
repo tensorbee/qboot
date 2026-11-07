@@ -6,7 +6,6 @@
 //! the element diff. Pure: functions return the files to write.
 
 use std::collections::BTreeMap;
-use std::fs;
 
 use qboot_diagram::diff::{self, ElementChange};
 use qboot_diagram::ir::{Body, Diagram, Envelope, Kind};
@@ -57,7 +56,11 @@ pub struct DiagramNewQuestion {
     pub category: String,
     pub question: String,
     pub why: String,
+    #[serde(default)]
+    pub recommendation_reason: String,
     pub proposed_default: String,
+    #[serde(default)]
+    pub options: Vec<String>,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
@@ -90,12 +93,21 @@ pub struct PlaybackFile {
 // ── reading ──────────────────────────────────────────────────────────────
 
 fn read(project: &Project, rel: &str) -> Option<String> {
-    fs::read_to_string(project.root.join(rel)).ok()
+    if rel.starts_with("docs/") && !project.registered_artifact(rel) {
+        return None;
+    }
+    crate::fsio::read_project_text(&project.root, rel)
+        .ok()
+        .flatten()
 }
 
 /// The layer's diagram envelopes that parse, sorted by file name.
 pub fn diagrams(project: &Project, layer: Layer) -> Vec<Envelope> {
-    let prefix = format!("{}/", dir(layer));
+    diagrams_in(project, &dir(layer))
+}
+
+pub fn diagrams_in(project: &Project, directory: &str) -> Vec<Envelope> {
+    let prefix = format!("{directory}/");
     project
         .files
         .iter()
@@ -327,23 +339,23 @@ pub fn add_questions(
             category: q.category.trim().to_lowercase(),
             priority: 1,
             text: q.question.clone(),
-            why: q.why.clone(),
+            why: crate::operator_question::canonical_why(&q.why, &q.recommendation_reason),
             default: q.proposed_default.clone(),
-            options: Vec::new(),
+            options: q.options.clone(),
             blocks: Vec::new(),
             answer: String::new(),
         });
         p.questions.items.push(Question {
             id: id.clone(),
-            layer: scope.into(),
-            story: String::new(),
+            layer: crate::planning::scope_parts(scope).0.into(),
+            story: crate::planning::scope_parts(scope).1.into(),
             round,
             category: q.category.trim().to_lowercase(),
             priority: 1,
             text: q.question.clone(),
-            why: q.why.clone(),
+            why: crate::operator_question::canonical_why(&q.why, &q.recommendation_reason),
             proposed_default: q.proposed_default.clone(),
-            options: Vec::new(),
+            options: q.options.clone(),
             blocks: Vec::new(),
             mandatory: false,
             origin: origin.into(),
@@ -380,7 +392,34 @@ pub fn apply(
     call_id: &str,
     created: &str,
 ) -> (Changes, Vec<String>) {
-    let scope = layer_key(layer);
+    apply_scoped(
+        project,
+        layer_key(layer),
+        &dir(layer),
+        set,
+        call_id,
+        created,
+    )
+}
+
+pub fn apply_scoped(
+    project: &Project,
+    scope: &str,
+    directory: &str,
+    set: &DiagramSet,
+    call_id: &str,
+    created: &str,
+) -> (Changes, Vec<String>) {
+    let ir_path = |name: &str| format!("{directory}/{name}.json");
+    let text_path = |name: &str| format!("{directory}/{name}.txt");
+    let notes_path = |name: &str| format!("{directory}/{name}.notes.toml");
+    let history_path = |name: &str, version: u32| {
+        format!(
+            "{HISTORY}/{}/{name}.v{version}.json",
+            scope.replace(':', "/")
+        )
+    };
+    let old = diagrams_in(project, directory);
     let mut p = project.clone();
     let mut ids = p.ids.clone();
     let mut c = Changes::default();
@@ -394,9 +433,17 @@ pub fn apply(
         created,
         &mut c,
     );
-    let opts = layout_opts(&p);
+    let mut opts = layout_opts(&p);
+    if let Some(id) = crate::planning::scope_story(scope)
+        && let Some(doc) = crate::planning::StoryDoc::read(&p, id)
+    {
+        opts.tag_text.extend(
+            doc.acceptance
+                .iter()
+                .map(|a| (a.id.clone(), a.text.clone())),
+        );
+    }
     let charset = charset(&p);
-    let old = diagrams(project, layer);
     for d in &set.diagrams {
         let mut d = d.clone();
         for_each_tags(&mut d, |tags| {
@@ -410,7 +457,7 @@ pub fn apply(
         let version = prev.map_or(1, |e| e.version + 1);
         if let Some(prev) = prev {
             c.files.push((
-                history_path(layer, &d.name, prev.version),
+                history_path(&d.name, prev.version),
                 serde_json::to_string_pretty(prev).unwrap_or_default() + "\n",
             ));
         }
@@ -422,21 +469,22 @@ pub fn apply(
             diagram: d.clone(),
         };
         c.files.push((
-            ir_path(layer, &d.name),
+            ir_path(&d.name),
             serde_json::to_string_pretty(&envelope).unwrap_or_default() + "\n",
         ));
         if let Ok(l) = qboot_diagram::layout(&d, &opts) {
             c.files
-                .push((text_path(layer, &d.name), render_text(&l, charset).text));
+                .push((text_path(&d.name), render_text(&l, charset).text));
         }
         // Corrections made before this version are addressed by it.
-        let mut n = notes(project, layer, &d.name);
+        let mut n: Notes = read(project, &notes_path(&d.name))
+            .and_then(|t| toml::from_str(&t).ok())
+            .unwrap_or_default();
         if n.items.iter().any(|x| x.resolved_in_version == 0) {
             for x in n.items.iter_mut().filter(|x| x.resolved_in_version == 0) {
                 x.resolved_in_version = version;
             }
-            c.files
-                .push((notes_path(layer, &d.name), stores::write(&n)));
+            c.files.push((notes_path(&d.name), stores::write(&n)));
         }
     }
     // Diagrams the drafter dropped leave the layer (their history stays).
@@ -445,20 +493,22 @@ pub fn apply(
         .filter(|e| !set.diagrams.iter().any(|d| d.name == e.diagram.name))
     {
         c.files.push((
-            history_path(layer, &e.diagram.name, e.version),
+            history_path(&e.diagram.name, e.version),
             serde_json::to_string_pretty(e).unwrap_or_default() + "\n",
         ));
-        c.remove.push(ir_path(layer, &e.diagram.name));
-        c.remove.push(text_path(layer, &e.diagram.name));
+        c.remove.push(ir_path(&e.diagram.name));
+        c.remove.push(text_path(&e.diagram.name));
     }
-    let prev = playback_file(project, layer);
+    let prev: PlaybackFile = read(project, &format!("{directory}/playback.toml"))
+        .and_then(|t| toml::from_str(&t).ok())
+        .unwrap_or_default();
     let file = PlaybackFile {
         version: prev.version + 1,
         generated_by_call: call_id.to_string(),
         not_drawn: set.not_drawn.clone(),
     };
     c.files.push((
-        not_drawn_path(layer),
+        format!("{directory}/playback.toml"),
         toml::to_string(&file).unwrap_or_default(),
     ));
     (c, made)

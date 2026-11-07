@@ -46,6 +46,7 @@ pub struct EarlierContradiction {
 
 pub fn question_batch(output: &Value, ctx: &QuestionBatchContext) -> Vec<SemanticIssue> {
     let mut issues = Vec::new();
+    issues.extend(crate::operator_question::check_array(output, "questions"));
     check_questions(output, ctx, &mut issues);
     check_between(output, ctx, &mut issues);
     check_contradictions(
@@ -74,6 +75,8 @@ pub struct AnswerAnalysisContext {
     pub answers: Vec<(String, AnswerKind)>,
     /// IDs of requirements that exist and are `active`.
     pub active_requirements: Vec<String>,
+    /// Active requirements owned by this scope; only these may be superseded.
+    pub supersedable_requirements: Vec<String>,
     /// IDs of requirements that exist but are superseded.
     pub superseded_requirements: Vec<String>,
     /// The questions being analysed (id, text): a contradiction must not ask
@@ -141,6 +144,10 @@ fn check_contradictions(
     issues: &mut Vec<SemanticIssue>,
 ) {
     for (index, contradiction) in entries(output, "contradictions").iter().enumerate() {
+        issues.extend(crate::operator_question::check(
+            contradiction,
+            &format!("/contradictions/{index}"),
+        ));
         let question = field(contradiction, "question").trim();
         if not_a_question(question) {
             issues.push(issue(
@@ -510,6 +517,12 @@ fn check_superseded(
                 format!("/superseded/{index}/old"),
                 format!("Requirement \"{old}\" does not exist, so it cannot be superseded."),
             ));
+        } else if !contains_str(&ctx.supersedable_requirements, old) {
+            issues.push(issue(
+                "answer_analysis.superseded_scope",
+                format!("/superseded/{index}/old"),
+                format!("Requirement \"{old}\" belongs to another scope. Preserve it and add this scope's refinement as a new requirement; raise a contradiction if the upstream design must change."),
+            ));
         }
         let by = field(item, "by");
         if !keys.contains(&by) {
@@ -667,6 +680,10 @@ struct LocatedTag<'a> {
 /// problems follow check order, and within a check, JSON-pointer order.
 pub fn diagram_set(output: &Value, ctx: &DiagramSetContext) -> Vec<SemanticIssue> {
     let mut issues = Vec::new();
+    issues.extend(crate::operator_question::check_array(
+        output,
+        "new_questions",
+    ));
     let diagrams = read_diagrams(output, &mut issues);
     extend_by_path(&mut issues, duplicate_names(&diagrams));
     extend_by_path(&mut issues, element_problems(&diagrams));
@@ -1130,6 +1147,10 @@ pub struct SpecDraftContext<'a> {
 /// Problems follow check order, and within a check, JSON-pointer order.
 pub fn spec_draft(output: &Value, ctx: &SpecDraftContext) -> Vec<SemanticIssue> {
     let mut issues = Vec::new();
+    issues.extend(crate::operator_question::check_array(
+        output,
+        "new_questions",
+    ));
     extend_by_path(&mut issues, doc_not_allowed(output, ctx));
     extend_by_path(&mut issues, duplicate_docs(output));
     extend_by_path(&mut issues, missing_doc(output, ctx));
@@ -1148,15 +1169,30 @@ pub fn spec_draft(output: &Value, ctx: &SpecDraftContext) -> Vec<SemanticIssue> 
 ///
 /// A mismatch is `review_findings.lens` at `/lens`.
 pub fn review_findings(output: &Value, lens: &str) -> Vec<SemanticIssue> {
+    let mut issues = Vec::new();
     let got = field(output, "lens");
-    if got == lens {
-        return Vec::new();
+    if got != lens {
+        issues.push(issue(
+            "review_findings.lens",
+            "/lens",
+            format!(
+                "Lens \"{got}\" is not the requested lens \"{lens}\", so set lens to \"{lens}\"."
+            ),
+        ));
     }
-    vec![issue(
-        "review_findings.lens",
-        "/lens",
-        format!("Lens \"{got}\" is not the requested lens \"{lens}\", so set lens to \"{lens}\"."),
-    )]
+    for (i, finding) in entries(output, "findings").iter().enumerate() {
+        if let Some(q) = finding.get("question_for_user") {
+            issues.extend(crate::operator_question::check(
+                q,
+                &format!("/findings/{i}/question_for_user"),
+            ));
+            if finding.get("fix").is_some() {
+                issues.push(issue("review_findings.decision_and_fix", format!("/findings/{i}/fix"),
+                    "A decision cannot authorize an automatic fix. Supply a framed question, or a fix requiring no new information, never both."));
+            }
+        }
+    }
+    issues
 }
 
 fn doc_not_allowed(output: &Value, ctx: &SpecDraftContext) -> Vec<SemanticIssue> {
@@ -1694,9 +1730,9 @@ mod tests {
             "key": key,
             "category": category,
             "question": text,
-            "why": "It decides a design point.",
+            "why": "It decides a design point.", "recommendation_reason":"I recommend this choice because it keeps the fixture within its stated pilot scope.",
             "proposed_default": "The sensible default.",
-            "options": [],
+            "options": ["The sensible default.", "An alternative agreed by the operator."],
             "blocks": [],
             "priority": 1
         })
@@ -1723,6 +1759,7 @@ mod tests {
                 .map(|(id, kind)| ((*id).to_string(), *kind))
                 .collect(),
             active_requirements: owned(active),
+            supersedable_requirements: owned(active),
             superseded_requirements: owned(superseded),
             active_assumptions: owned(&["A-VIS-001", "A-INTAKE-I9"]),
             analysed_questions: Vec::new(),
@@ -1775,7 +1812,9 @@ mod tests {
             json!([{
                 "between": ["R-VIS-001", "A-VIS-001"],
                 "explanation": "These two disagree about who starts.",
-                "question": "Which of them should win?"
+                "question": "Which of them should win?",
+                "why":"This resolves conflicting statements. I recommend retaining the stated requirement because it records explicit intent.", "recommendation_reason":"I recommend this choice because it keeps the fixture within its stated pilot scope.",
+                "proposed_default":"Retain the requirement", "options":["Retain the requirement", "Retain the assumption"]
             }]),
         );
         let ctx = qctx(
@@ -1895,7 +1934,9 @@ mod tests {
             json!([{
                 "between": ["R-NO-1", "R-VIS-001", "A-NO-2"],
                 "explanation": "These do not line up.",
-                "question": "Which statement stays?"
+                "question": "Which statement stays?",
+                "why":"This resolves conflicting statements. I recommend retaining the stated requirement because it records explicit intent.", "recommendation_reason":"I recommend this choice because it keeps the fixture within its stated pilot scope.",
+                "proposed_default":"Retain the requirement", "options":["Retain the requirement", "Retain the assumption"]
             }]),
         );
         let ctx = qctx(1, &["actors"], &[], &["R-VIS-001"]);
@@ -1926,7 +1967,9 @@ mod tests {
             json!([{
                 "between": ["R-VIS-001", "R-NO-1"],
                 "explanation": "These do not line up.",
-                "question": "Which statement stays?"
+                "question": "Which statement stays?",
+                "why":"This resolves conflicting statements. I recommend retaining the stated requirement because it records explicit intent.", "recommendation_reason":"I recommend this choice because it keeps the fixture within its stated pilot scope.",
+                "proposed_default":"Retain the requirement", "options":["Retain the requirement", "Retain the assumption"]
             }]),
         );
         let ctx = qctx(1, &["actors"], &["Which database?"], &["R-VIS-001"]);
@@ -2195,6 +2238,22 @@ mod tests {
     }
 
     #[test]
+    fn answer_analysis_cannot_supersede_a_requirement_from_another_scope() {
+        let output = analysis(
+            vec![requirement("tmp:1", &[])],
+            json!([{ "old": "R-CON-011", "by": "tmp:1", "reason": "Refined here." }]),
+            vec![],
+            json!([]),
+        );
+        let mut ctx = actx(&[], &[], &["R-CON-011", "R-STY-001"], &[]);
+        ctx.supersedable_requirements = owned(&["R-STY-001"]);
+        let issues = answer_analysis(&output, &ctx);
+        assert_eq!(issues.len(), 1);
+        assert_eq!(issues[0].code, "answer_analysis.superseded_scope");
+        assert_eq!(issues[0].path, "/superseded/0/old");
+    }
+
+    #[test]
     fn answer_analysis_superseded_unknown() {
         let output = analysis(
             vec![requirement("tmp:1", &[])],
@@ -2331,11 +2390,47 @@ mod tests {
     fn odd_shapes_do_not_panic() {
         let questions = qctx(2, &[], &[], &[]);
         assert_eq!(question_batch(&Value::Null, &questions), vec![]);
+        let malformed_questions = question_batch(
+            &json!({"questions": [1, "x"], "contradictions": {"between": ["nope"]}}),
+            &questions,
+        );
         assert_eq!(
-            question_batch(
-                &json!({"questions": [1, "x"], "contradictions": {"between": ["nope"]}}),
-                &questions
-            ),
+            codes(&malformed_questions[..12]),
+            vec![
+                ("operator_question.question", "/questions/0/question"),
+                ("operator_question.why", "/questions/0/why"),
+                (
+                    "operator_question.recommendation_reason",
+                    "/questions/0/recommendation_reason"
+                ),
+                (
+                    "operator_question.proposed_default",
+                    "/questions/0/proposed_default"
+                ),
+                ("operator_question.options", "/questions/0/options"),
+                (
+                    "operator_question.proposed_default",
+                    "/questions/0/proposed_default"
+                ),
+                ("operator_question.question", "/questions/1/question"),
+                ("operator_question.why", "/questions/1/why"),
+                (
+                    "operator_question.recommendation_reason",
+                    "/questions/1/recommendation_reason"
+                ),
+                (
+                    "operator_question.proposed_default",
+                    "/questions/1/proposed_default"
+                ),
+                ("operator_question.options", "/questions/1/options"),
+                (
+                    "operator_question.proposed_default",
+                    "/questions/1/proposed_default"
+                ),
+            ]
+        );
+        assert_eq!(
+            malformed_questions[12..],
             vec![
                 at(
                     "question_batch.unknown_category",
@@ -2429,7 +2524,7 @@ mod tests {
     }
 
     fn contradiction(between: &[&str], question: &str) -> Value {
-        json!({"between": between, "explanation": "They disagree.", "question": question})
+        json!({"between": between, "explanation": "They disagree.", "question": question, "why":"This resolves which requirement controls. I recommend following the requirement because it records explicit intent.", "recommendation_reason":"I recommend this choice because it keeps the fixture within its stated pilot scope.", "proposed_default":"Follow the requirement", "options":["Follow the requirement", "Keep the assumption"]})
     }
 
     fn earlier(qid: &str, between: &[&str], skipped: bool) -> EarlierContradiction {
@@ -2461,10 +2556,20 @@ mod tests {
                     .iter()
                     .map(|i| (i.code.as_str(), i.path.as_str()))
                     .collect::<Vec<_>>(),
-                vec![(
-                    "question_batch.contradiction_not_a_question",
-                    "/contradictions/0/question"
-                )],
+                if bad.is_empty() {
+                    vec![
+                        ("operator_question.question", "/contradictions/0/question"),
+                        (
+                            "question_batch.contradiction_not_a_question",
+                            "/contradictions/0/question",
+                        ),
+                    ]
+                } else {
+                    vec![(
+                        "question_batch.contradiction_not_a_question",
+                        "/contradictions/0/question",
+                    )]
+                },
                 "{bad}"
             );
         }
@@ -2582,8 +2687,9 @@ mod tests {
             "key": key,
             "category": "actors",
             "question": "Who else sends mail?",
-            "why": "The relay is drawn but not required.",
-            "proposed_default": "Only the system sends mail."
+            "why": "The relay is drawn but not required.", "recommendation_reason":"I recommend this choice because it keeps the fixture within its stated pilot scope.",
+            "proposed_default": "Only the system sends mail.",
+            "options": ["Only the system sends mail.", "Coordinators can send mail too."]
         })
     }
 
@@ -3069,6 +3175,36 @@ mod tests {
         assert_eq!(
             codes(&diagram_set(&output, &ctx)),
             vec![
+                ("operator_question.question", "/new_questions/0/question"),
+                ("operator_question.why", "/new_questions/0/why"),
+                (
+                    "operator_question.recommendation_reason",
+                    "/new_questions/0/recommendation_reason"
+                ),
+                (
+                    "operator_question.proposed_default",
+                    "/new_questions/0/proposed_default"
+                ),
+                ("operator_question.options", "/new_questions/0/options"),
+                (
+                    "operator_question.proposed_default",
+                    "/new_questions/0/proposed_default"
+                ),
+                ("operator_question.question", "/new_questions/1/question"),
+                ("operator_question.why", "/new_questions/1/why"),
+                (
+                    "operator_question.recommendation_reason",
+                    "/new_questions/1/recommendation_reason"
+                ),
+                (
+                    "operator_question.proposed_default",
+                    "/new_questions/1/proposed_default"
+                ),
+                ("operator_question.options", "/new_questions/1/options"),
+                (
+                    "operator_question.proposed_default",
+                    "/new_questions/1/proposed_default"
+                ),
                 ("diagram_set.invalid_diagram", "/diagrams/0"),
                 ("diagram_set.invalid_diagram", "/diagrams/1"),
                 ("diagram_set.missing_diagram", "/diagrams"),
@@ -3207,8 +3343,9 @@ mod tests {
             "key": key,
             "category": "actors",
             "question": "Who approves a document?",
-            "why": "It changes the flow.",
-            "proposed_default": "The author."
+            "why": "It changes the flow.", "recommendation_reason":"I recommend this choice because it keeps the fixture within its stated pilot scope.",
+            "proposed_default": "The author.",
+            "options": ["The author.", "A separate reviewer."]
         })
     }
 

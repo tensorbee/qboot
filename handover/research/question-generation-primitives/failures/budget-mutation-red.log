@@ -1,0 +1,22 @@
+   Compiling qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+   Compiling qboot-testkit v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-testkit)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 9.35s
+     Running unittests src/lib.rs (target/debug/deps/qboot_core-42371714ff1a0ef5)
+
+running 1 test
+
+thread 'knowledge::store::question_pairs::tests::retained_pair_is_immutable_reopenable_and_does_not_become_a_user_source' (63653873) panicked at crates/qboot-core/src/knowledge/store/question_pairs.rs:82:9:
+assertion `left == right` failed
+  left: 441
+ right: 0
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+test knowledge::store::question_pairs::tests::retained_pair_is_immutable_reopenable_and_does_not_become_a_user_source ... FAILED
+
+failures:
+
+failures:
+    knowledge::store::question_pairs::tests::retained_pair_is_immutable_reopenable_and_does_not_become_a_user_source
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 337 filtered out; finished in 0.03s
+
+error: test failed, to rerun pass `-p qboot-core --lib`

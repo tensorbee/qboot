@@ -9,6 +9,7 @@ use crate::error::ParseError;
 use crate::formats::trace::is_id;
 
 #[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[cfg_attr(feature = "ts", derive(ts_rs::TS))]
 pub struct Ids {
     /// `"R-VIS" = 12` means R-VIS-012 is the highest ever allocated.
     #[serde(default)]

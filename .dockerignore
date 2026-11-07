@@ -1,0 +1,17 @@
+.git
+.aws
+.agents
+.codex
+node_modules
+**/node_modules
+target
+app/dist
+app/dist-e2e
+app/test-results
+app/playwright-report
+handover
+**/.DS_Store
+**/._*
+
+**/.extract-worker
+**/__pycache__

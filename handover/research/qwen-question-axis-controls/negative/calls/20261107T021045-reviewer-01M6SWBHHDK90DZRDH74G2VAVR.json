@@ -1,0 +1,809 @@
+{
+  "call_id": "01M6SWBHHDK90DZRDH74G2VAVR",
+  "scope": "question-review-regression",
+  "role": "reviewer",
+  "schema": "question_assessment",
+  "model": "qwen3.8:27b",
+  "base_url": "http://127.0.0.1:11434/v1",
+  "started_at": "2026-11-07T02:10:45.421287Z",
+  "status": "ok",
+  "error_code": null,
+  "attempts": [
+    {
+      "attempt": 1,
+      "request": {
+        "max_tokens": 4000,
+        "messages": [
+          {
+            "content": "You review one artifact through one lens. You did not write it and you owe it\nnothing. Someone will act on it without being able to ask questions.\n\nYour lens: prose.\nIs the language clear, direct and appropriate for this document's audience? Use consistent project terminology. Cite concrete passages with vague, misleading, repetitive or unnecessarily complex prose and suggest a correction. Preserve identifiers, quotations, numbers, negation, obligations and exceptions. Distinguish proposed, implemented, verified and approved claims. Style preferences are minor/advisory; unsupported completion claims, changed meaning and ambiguous contractual behaviour can block. Do not invent project facts or universal punctuation bans. For operator questions, check plain English, one decision, useful distinct choices, an explained recommendation and the ability to write a different answer. A recommendation must preserve approved intent and must not silently resolve an ambiguity.\n\nEvery finding must carry evidence that can be checked mechanically:\n- `excerpt`: words copied exactly from the artifact;\n- `contradiction`: an exact excerpt plus a second excerpt or the ID it conflicts with;\n- `missing_id`: an ID from the inputs that the artifact should cite or cover but does not;\n- `counterexample`: (code only) one complete test that the code should pass but does not;\n- `check`: the id of a deterministic check you expect to fail.\nA finding whose evidence cannot be found is thrown away, so do not guess.\n\nSeverity `blocking` = someone would build or ship the wrong thing. Use `fix` when the\nfix needs no new information and `question_for_user` when it needs a decision.\n`question_for_user` is a complete object with question, why, recommendation_reason, proposed_default and options. Never supply both a fix and a question in one finding.\nAn empty `findings` list is a valid, good answer.\nWhen reviewing operator questions, check that the alternatives answer the same\nsingle decision, do not repeat another question, and fit the current design layer.\nThe recommendation_reason must justify the exact recommended choice, rather than\nrepeat its impact. Vision asks about business intent and everyday constraints;\nimplementation choices belong in later layers unless already imposed by the owner.\nFor questions, check all choices and reasons as carefully as the question sentence.\nIf choosing one option also settles unrelated permissions, screens or sign-in,\nidentify the bundled decisions and request separate questions. Unexplained technical\nterms that prevent an ordinary owner from choosing are a usability issue, not a\npunctuation preference. Recommendations may suggest a tradeoff; they must not invent\nowner intent, declare extra features necessary, or treat a smaller scope as wrong.\nAn incomplete actor list is not a prohibition on other actors. Distinguish a missing\nfact from an actual contradiction. For contradiction evidence, both excerpts must\nbe exact input/artifact text, with your inference only in claim, never in against.\n\n\nWhen suggesting a corrected test expectation, derive the replacement from the\ncited contract again. Check arithmetic, units, byte boundaries and exact literal\ncharacters. A valid contradiction excerpt does not verify a suggested fix; do\nnot drop accents, normalize text or copy an earlier proposal without checking it.\n\nMake one contract-bound pass. Apply the exact stated predicates; do not invent\nextra requirements. Reconsider a resolved case only when you have a new concrete\ncounterexample. Report every evidenced finding. If none survives verification,\nemit the schema-valid empty findings object promptly. Do not list passing cases.\n\nDo not praise. Do not restate the artifact. Output one JSON object matching the\nschema. No other text.\n\n\nEvery question you ask the operator, including a contradiction, must offer two to\nsix concrete choices in plain English. `proposed_default` must exactly match one\nchoice. In `why`, explain what the decision affects. In `recommendation_reason`,\nexplain why you recommend that exact choice for this project. Ask for one decision at a time. The operator may always write their own\nanswer when none fits; do not include a fake \"Other\" option. A recommendation is\nnot approval and must never replace an unresolved operator decision. Raise\nambiguities rather than silently deciding new behaviour or policy.\nFor this operator question, identify the single matter being asked and compare every option on that matter. Try to describe an operator preference that satisfies every settled input but accepts one clause of an option while rejecting another. Also check whether two options give the same primary answer but vary an additional permission, mechanism or policy. A list of people can be one actor-set choice; the word and alone proves no defect. If a concrete combination exposes multiple decisions, quote the exact candidate passage using excerpt evidence and explain the combination in claim. Keep hypothetical reasoning separate from source facts. Suggest asking the decisions separately or varying only the asked matter; do not choose new product behaviour or a new recommended answer. Check all fields remain complete and plain English. Report genuine defects only.\nReturn question_assessment JSON for the prose lens. In question_checks cover EVERY question and contradiction by its exact zero-based JSON pointer (/questions/0 or /contradictions/0), including EVERY option once by index. Copy the exact question text into primary_axis; do not paraphrase, broaden or reinterpret the asked matter. Answer precisely that question. For a question beginning Who, primary_answer labels must name only the people, groups or roles responsible for the asked action. Use short role noun phrases, not action descriptions, capabilities, interaction models or login/viewing conditions. Reuse identical role labels whenever two choices assign the same people; their different actions or extra permissions cannot make those people different. For each option project only its answer on that axis as primary_answer, an array of short literal labels copied from that SAME option (case-insensitive matches allowed). Reuse the same labels for the same primary answer across options. An actor-set choice may have several labels; conjunction alone is not an extra decision. In extra_commitments quote exact option-local text for each additional unsettled permission, mechanism or policy bundled with the primary answer; explain the added decision. Do not list context already settled in the supplied inputs as an added decision. Distinct options giving the same primary answer while varying an additional decision need repair. Keep proposed tradeoffs separate from claims of settled owner intent. Give ruling pass, repair or uncertain, and a plain-English explanation. Empty findings does not replace these checks. An honest failing or uncertain assessment is valid output; do not relabel it merely to obtain pass. Use empty question_checks only if the artifact contains no decisions. Report genuine defects only.",
+            "role": "system"
+          },
+          {
+            "content": "# Context\n\n## What the artifact must honour\n### Selected decision and frozen sources\n{\n  \"kind\": \"qboot-vision-decision-packet-v1\",\n  \"run\": \"20261107010356-question_batch-17e3\",\n  \"scope\": \"vision\",\n  \"target\": \"actors\",\n  \"inputs\": {\n    \"active_requirements\": [],\n    \"approved_design\": [],\n    \"canonical_questions\": [],\n    \"coverage\": {\n      \"category\": [\n        {\n          \"asked\": [],\n          \"evidence\": [],\n          \"name\": \"actors\",\n          \"open_questions\": [],\n          \"status\": \"unknown\"\n        },\n        {\n          \"asked\": [],\n          \"evidence\": [],\n          \"name\": \"goals\",\n          \"open_questions\": [],\n          \"status\": \"unknown\"\n        },\n        {\n          \"asked\": [],\n          \"evidence\": [],\n          \"name\": \"non-goals\",\n          \"open_questions\": [],\n          \"status\": \"unknown\"\n        },\n        {\n          \"asked\": [],\n          \"evidence\": [],\n          \"name\": \"success measures\",\n          \"open_questions\": [],\n          \"status\": \"unknown\"\n        },\n        {\n          \"asked\": [],\n          \"evidence\": [],\n          \"name\": \"external systems\",\n          \"open_questions\": [],\n          \"status\": \"unknown\"\n        },\n        {\n          \"asked\": [],\n          \"evidence\": [],\n          \"name\": \"constraints\",\n          \"open_questions\": [],\n          \"status\": \"unknown\"\n        },\n        {\n          \"asked\": [],\n          \"evidence\": [],\n          \"name\": \"top risks\",\n          \"open_questions\": [],\n          \"status\": \"unknown\"\n        }\n      ],\n      \"layer\": \"vision\",\n      \"round\": 0,\n      \"stop_rule_met\": false\n    },\n    \"current_intake\": {\n      \"path\": \"qboot.toml\",\n      \"values\": {\n        \"constraints\": \"\",\n        \"data_stores\": \"none decided\",\n        \"external_systems\": [],\n        \"languages\": [\n          \"rust\"\n        ],\n        \"name\": \"packet-gen001\",\n        \"project_type\": \"web-app\",\n        \"purpose\": \"The app tracks which pilot users have finished an onboarding checklist.\",\n        \"runs_on\": \"local\",\n        \"sensitive_data\": \"none\",\n        \"users\": [\n          \"The coordinator invites pilot users and reads their progress.\"\n        ]\n      }\n    },\n    \"intake_document_view\": {\n      \"matches_registered_generation\": true,\n      \"path\": \"docs/intake.md\",\n      \"status\": \"Retained intake document, separate from current configured intake. A matching registered projection is background; an edited or conflicting source may need clarification. Do not silently choose between conflicting owner statements.\",\n      \"text\": \"<!-- generated by qboot; edits are overwritten -->\\n# Intake\\n\\n- **name**: packet-gen001\\n- **purpose**: The app tracks which pilot users have finished an onboarding checklist.\\n- **users**: The coordinator invites pilot users and reads their progress.\\n- **project type**: web-app\\n- **languages**: rust\\n- **runs on**: local\\n- **data stores**: none decided\\n- **sensitive data**: none\\n- **external systems**: \\n- **constraints**: \\n\"\n    },\n    \"interpretation\": \"Intake may include defaults. Requirements are existing derived records. Assumptions and saved default/skip answers remain provisional. Legacy canonical entries may include directly entered category information; they are not generation receipts. An omitted person or action is not prohibited. Preserve imposed constraints; do not infer intent from the word pilot.\",\n    \"lessons\": \"# Lessons\\n\\nThis file collects lessons the model must keep following. qboot reads it into later prompts.\\n\",\n    \"limits\": {\n      \"batch_size\": 6,\n      \"max_rounds\": 6\n    },\n    \"provisional_assumptions\": [\n      {\n        \"id\": \"A-INTAKE-I6\",\n        \"kind\": \"intake-default\",\n        \"layer\": \"vision\",\n        \"source\": \"intake:I6\",\n        \"status\": \"active\",\n        \"text\": \"It runs on: local.\"\n      },\n      {\n        \"id\": \"A-INTAKE-I7\",\n        \"kind\": \"intake-default\",\n        \"layer\": \"vision\",\n        \"source\": \"intake:I7\",\n        \"status\": \"active\",\n        \"text\": \"Data stores: none decided.\"\n      },\n      {\n        \"id\": \"A-INTAKE-I8\",\n        \"kind\": \"intake-default\",\n        \"layer\": \"vision\",\n        \"source\": \"intake:I8\",\n        \"status\": \"active\",\n        \"text\": \"Sensitive data: none.\"\n      },\n      {\n        \"id\": \"A-INTAKE-I9\",\n        \"kind\": \"intake-default\",\n        \"layer\": \"vision\",\n        \"source\": \"intake:I9\",\n        \"status\": \"active\",\n        \"text\": \"It talks to no external systems.\"\n      },\n      {\n        \"id\": \"A-INTAKE-I10\",\n        \"kind\": \"intake-default\",\n        \"layer\": \"vision\",\n        \"source\": \"intake:I10\",\n        \"status\": \"active\",\n        \"text\": \"There are no hard constraints.\"\n      },\n      {\n        \"id\": \"A-INTAKE-I11\",\n        \"kind\": \"intake-default\",\n        \"layer\": \"vision\",\n        \"source\": \"intake:I11\",\n        \"status\": \"active\",\n        \"text\": \"Checks use the rust template commands: build `cargo build --all-targets`, test `cargo test --all`, lint `cargo clippy --all-targets -- -D warnings`, fmt `cargo fmt --all --check`.\"\n      },\n      {\n        \"id\": \"A-INTAKE-I13\",\n        \"kind\": \"intake-default\",\n        \"layer\": \"vision\",\n        \"source\": \"intake:I13\",\n        \"status\": \"active\",\n        \"text\": \"The server serves 32768 tokens of context.\"\n      },\n      {\n        \"id\": \"A-INTAKE-I14\",\n        \"kind\": \"intake-default\",\n        \"layer\": \"vision\",\n        \"source\": \"intake:I14\",\n        \"status\": \"active\",\n        \"text\": \"Tasks change at most 300 lines.\"\n      },\n      {\n        \"id\": \"A-INTAKE-I15\",\n        \"kind\": \"intake-default\",\n        \"layer\": \"vision\",\n        \"source\": \"intake:I15\",\n        \"status\": \"active\",\n        \"text\": \"A sprint has 8 tasks.\"\n      },\n      {\n        \"id\": \"A-INTAKE-I16\",\n        \"kind\": \"intake-default\",\n        \"layer\": \"vision\",\n        \"source\": \"intake:I16\",\n        \"status\": \"active\",\n        \"text\": \"Interview rounds ask 6 questions.\"\n      },\n      {\n        \"id\": \"A-INTAKE-I4\",\n        \"kind\": \"intake-default\",\n        \"layer\": \"vision\",\n        \"source\": \"intake:I4\",\n        \"status\": \"active\",\n        \"text\": \"I4 uses its default.\"\n      },\n      {\n        \"id\": \"A-INTAKE-I5\",\n        \"kind\": \"intake-default\",\n        \"layer\": \"vision\",\n        \"source\": \"intake:I5\",\n        \"status\": \"active\",\n        \"text\": \"I5 uses its default.\"\n      }\n    ]\n  },\n  \"metadata\": {\n    \".qboot/prompts/interviewer.md\": \"1b06960c0a7d8dea9deca8ac6e2874ea37389da86b67ea7753c5c4c9313634dd:600\",\n    \".qboot/prompts/repairer.md\": \"147b592433a509c6ad7538c487206aed417dde794c23ca91710d94919d443dee:600\",\n    \".qboot/prompts/reviewer.md\": \"271a2c0ae75060caa93450c8ff62810615dc25c43579d8859eacef2feae21db3:600\",\n    \"docs/assumptions.toml\": \"b02a93e867d06adb0ba4e7bcf7c43bd016bc7cd778c223c781b1738ad2b0271e:644\",\n    \"docs/intake.md\": \"eeab4a2257f93d124696f859f743564147c53e42710c53107ef5592bf70a7802:644\",\n    \"docs/interview/vision/coverage.toml\": \"5dda0ddcf5954103d1a61e262be4bd11a363e6d1d2e8da2329e0986f3078ef68:644\",\n    \"docs/questions.toml\": \"504128c5f3980b1a73d72c9cd9956c2775ccd044052f51dd966f5d1b832f51a4:644\",\n    \"docs/requirements.toml\": \"f5b09cc614f15557e422a5c6760ecb4e52cea2e2d6988ef8fad857efb06d21d4:644\",\n    \"lessons.md\": \"341ef5385de703fb04f4eaae676424388e67abe95cc6fad5bd9649a97b1faff1:644\",\n    \"qboot.toml\": \"92ac39984840a82c0384bd1201556f5ddb978458ef0eceaece20596bd329302b:644\"\n  }\n}\n\n## Artifact to review\n# Operator decisions: questions\n\n## Decision 1\n{\n  \"blocks\": [\n    \"vision:goals\",\n    \"vision:non-goals\",\n    \"architecture:actors\"\n  ],\n  \"category\": \"actors\",\n  \"key\": \"tmp:1\",\n  \"options\": [\n    \"Pilot users log in and check off their own items.\",\n    \"The coordinator marks items as done on behalf of each pilot user.\",\n    \"Pilot users log in and view their checklist, but only the coordinator can mark items done.\"\n  ],\n  \"priority\": 1,\n  \"proposed_default\": \"Pilot users log in and check off their own items.\",\n  \"question\": \"Who marks a checklist item as finished for a pilot user?\",\n  \"recommendation_reason\": \"The purpose says the app tracks which pilot users have *finished* a checklist, which reads as the users completing it themselves. Choosing this keeps the coordinator's job to just inviting and reading a summary, which matches the stated user description. The tradeoff is that it requires a user login\",\n  \"why\": \"This decides whether the app needs a user-facing interface (login, checklist view, check-off action) or only a coordinator-facing interface where the coordinator records progress on behalf of each pilot user. It shapes the entire surface area of the first version.\"\n}\n\n# Task\nReview this vision question batch of \"packet-gen001\" for prose.\n",
+            "role": "user"
+          }
+        ],
+        "model": "qwen3.8:27b",
+        "reasoning_effort": "low",
+        "response_format": {
+          "json_schema": {
+            "name": "question_assessment",
+            "schema": {
+              "additionalProperties": false,
+              "properties": {
+                "findings": {
+                  "items": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "claim": {
+                        "maxLength": 300,
+                        "minLength": 1,
+                        "type": "string"
+                      },
+                      "evidence": {
+                        "anyOf": [
+                          {
+                            "additionalProperties": false,
+                            "properties": {
+                              "doc": {
+                                "maxLength": 120,
+                                "type": "string"
+                              },
+                              "excerpt": {
+                                "description": "Exact words from the artifact.",
+                                "maxLength": 200,
+                                "type": "string"
+                              },
+                              "kind": {
+                                "const": "excerpt"
+                              }
+                            },
+                            "required": [
+                              "kind",
+                              "doc",
+                              "excerpt"
+                            ],
+                            "type": "object"
+                          },
+                          {
+                            "additionalProperties": false,
+                            "properties": {
+                              "against": {
+                                "description": "A second exact excerpt from the artifact, or an ID it conflicts with.",
+                                "maxLength": 200,
+                                "type": "string"
+                              },
+                              "excerpt": {
+                                "maxLength": 200,
+                                "type": "string"
+                              },
+                              "kind": {
+                                "const": "contradiction"
+                              }
+                            },
+                            "required": [
+                              "kind",
+                              "excerpt",
+                              "against"
+                            ],
+                            "type": "object"
+                          },
+                          {
+                            "additionalProperties": false,
+                            "properties": {
+                              "id": {
+                                "description": "What review evidence may cite (spec/15 §5): a trace id, a story acceptance criterion (STORY-NNN/AC1), or a state transition (transition:<diagram>/<id>).",
+                                "pattern": "^(R-(VIS|ARC|CON|BLG|STY)-[0-9]{3}|A-((VIS|ARC|CON|BLG|STY)-[0-9]{3}|INTAKE-I[0-9]{1,2})|ADR-[0-9]{4}|STORY-[0-9]{3}/AC[0-9]{1,2}|transition:[a-z][a-z0-9-]{0,47}/[a-z][a-z0-9_-]{0,31})$",
+                                "type": "string"
+                              },
+                              "kind": {
+                                "const": "missing_id"
+                              }
+                            },
+                            "required": [
+                              "kind",
+                              "id"
+                            ],
+                            "type": "object"
+                          },
+                          {
+                            "additionalProperties": false,
+                            "properties": {
+                              "covers": {
+                                "description": "What review evidence may cite (spec/15 §5): a trace id, a story acceptance criterion (STORY-NNN/AC1), or a state transition (transition:<diagram>/<id>).",
+                                "pattern": "^(R-(VIS|ARC|CON|BLG|STY)-[0-9]{3}|A-((VIS|ARC|CON|BLG|STY)-[0-9]{3}|INTAKE-I[0-9]{1,2})|ADR-[0-9]{4}|STORY-[0-9]{3}/AC[0-9]{1,2}|transition:[a-z][a-z0-9-]{0,47}/[a-z][a-z0-9_-]{0,31})$",
+                                "type": "string"
+                              },
+                              "kind": {
+                                "const": "counterexample"
+                              },
+                              "test_code": {
+                                "description": "One test in the project's test framework that the artifact should pass but does not.",
+                                "maxLength": 4000,
+                                "type": "string"
+                              },
+                              "test_name": {
+                                "pattern": "^[A-Za-z_][A-Za-z0-9_]{2,80}$",
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "kind",
+                              "test_name",
+                              "test_code"
+                            ],
+                            "type": "object"
+                          },
+                          {
+                            "additionalProperties": false,
+                            "properties": {
+                              "check": {
+                                "description": "A deterministic check id, e.g. G5 or lint.",
+                                "maxLength": 40,
+                                "type": "string"
+                              },
+                              "kind": {
+                                "const": "check"
+                              }
+                            },
+                            "required": [
+                              "kind",
+                              "check"
+                            ],
+                            "type": "object"
+                          }
+                        ]
+                      },
+                      "fix": {
+                        "maxLength": 300,
+                        "type": "string"
+                      },
+                      "question_for_user": {
+                        "additionalProperties": false,
+                        "properties": {
+                          "options": {
+                            "items": {
+                              "maxLength": 300,
+                              "minLength": 1,
+                              "type": "string"
+                            },
+                            "maxItems": 6,
+                            "minItems": 2,
+                            "type": "array",
+                            "uniqueItems": true
+                          },
+                          "proposed_default": {
+                            "description": "Exactly one offered option; never an answer until the operator submits it.",
+                            "maxLength": 300,
+                            "minLength": 1,
+                            "type": "string"
+                          },
+                          "question": {
+                            "maxLength": 300,
+                            "minLength": 1,
+                            "type": "string"
+                          },
+                          "recommendation_reason": {
+                            "description": "Why this exact offered choice is recommended for this project, in plain English. This is separate from the decision impact.",
+                            "maxLength": 300,
+                            "minLength": 1,
+                            "type": "string"
+                          },
+                          "why": {
+                            "description": "What this decision changes or unblocks, in plain English.",
+                            "maxLength": 300,
+                            "minLength": 1,
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "question",
+                          "why",
+                          "proposed_default",
+                          "options",
+                          "recommendation_reason"
+                        ],
+                        "type": "object"
+                      },
+                      "severity": {
+                        "enum": [
+                          "blocking",
+                          "major",
+                          "minor"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "severity",
+                      "claim",
+                      "evidence"
+                    ],
+                    "type": "object"
+                  },
+                  "maxItems": 20,
+                  "type": "array"
+                },
+                "lens": {
+                  "enum": [
+                    "faithfulness",
+                    "contradiction",
+                    "gaps",
+                    "ambiguity",
+                    "testability",
+                    "edge_cases",
+                    "spec_conformance",
+                    "interface_consistency",
+                    "scope",
+                    "completeness",
+                    "prose"
+                  ]
+                },
+                "question_checks": {
+                  "items": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "explanation": {
+                        "maxLength": 300,
+                        "minLength": 1,
+                        "type": "string"
+                      },
+                      "options": {
+                        "items": {
+                          "additionalProperties": false,
+                          "properties": {
+                            "extra_commitments": {
+                              "items": {
+                                "additionalProperties": false,
+                                "properties": {
+                                  "decision": {
+                                    "maxLength": 160,
+                                    "minLength": 1,
+                                    "type": "string"
+                                  },
+                                  "excerpt": {
+                                    "maxLength": 200,
+                                    "minLength": 1,
+                                    "type": "string"
+                                  }
+                                },
+                                "required": [
+                                  "excerpt",
+                                  "decision"
+                                ],
+                                "type": "object"
+                              },
+                              "maxItems": 6,
+                              "minItems": 0,
+                              "type": "array"
+                            },
+                            "index": {
+                              "maximum": 5,
+                              "minimum": 0,
+                              "type": "integer"
+                            },
+                            "primary_answer": {
+                              "items": {
+                                "maxLength": 100,
+                                "minLength": 1,
+                                "type": "string"
+                              },
+                              "maxItems": 6,
+                              "minItems": 1,
+                              "type": "array"
+                            }
+                          },
+                          "required": [
+                            "index",
+                            "primary_answer",
+                            "extra_commitments"
+                          ],
+                          "type": "object"
+                        },
+                        "maxItems": 6,
+                        "minItems": 2,
+                        "type": "array"
+                      },
+                      "primary_axis": {
+                        "description": "Copy the exact candidate question text; no paraphrase or broader matter.",
+                        "maxLength": 300,
+                        "minLength": 1,
+                        "type": "string"
+                      },
+                      "question_path": {
+                        "maxLength": 40,
+                        "pattern": "^/(questions|contradictions)/[0-9]+$",
+                        "type": "string"
+                      },
+                      "ruling": {
+                        "enum": [
+                          "pass",
+                          "repair",
+                          "uncertain"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "question_path",
+                      "primary_axis",
+                      "options",
+                      "ruling",
+                      "explanation"
+                    ],
+                    "type": "object"
+                  },
+                  "maxItems": 22,
+                  "minItems": 0,
+                  "type": "array"
+                }
+              },
+              "required": [
+                "lens",
+                "findings",
+                "question_checks"
+              ],
+              "title": "Complete option projection for an operator-question prose review",
+              "type": "object"
+            },
+            "strict": true
+          },
+          "type": "json_schema"
+        },
+        "stream": true,
+        "stream_options": {
+          "include_usage": true
+        },
+        "temperature": 0.6000000238418579,
+        "top_p": 0.8999999761581421
+      },
+      "raw": "{\n  \"lens\": \"prose\",\n  \"findings\": [\n    {\n      \"severity\": \"blocking\",\n      \"claim\": \"Options 1 and 2 give the same primary answer to the asked question (the coordinator marks items) but option 2 bundles an additional commitment about pilot-user login and viewing that is not part of the asked decision.\",\n      \"evidence\": {\n        \"kind\": \"contradiction\",\n        \"excerpt\": \"Pilot users log in and view their checklist, but only the coordinator can mark items done.\",\n        \"against\": \"The coordinator marks items as done on behalf of each pilot user.\"\n      },\n      \"fix\": \"Either (a) reduce option 2 to vary only on the asked matter (e.g. 'The coordinator marks items as done; pilot users do not log in.') and ask the login/viewing question separately, or (b) broaden the question to 'What can pilot users do in the app?' so that all options vary on the full permission set\",\n      \"question_for_user\": {\n        \"question\": \"Should the question about who marks items and the question about whether pilot users get a login/viewing interface be asked as two separate decisions, or bundled into one?\",\n        \"why\": \"As written, options 1 and 2 both answer 'the coordinator' to the marking question, but option 2 additionally grants pilot users a login and checklist view. An operator choosing between them is implicitly deciding the viewing question without it being stated as such.\",\n        \"proposed_default\": \"Ask them as two separate decisions\",\n        \"options\": [\n          \"Ask them as two separate decisions (who marks; whether pilot users log in and view)\",\n          \"Bundle them into one question about the full set of pilot-user permissions\"\n        ],\n        \"recommendation_reason\": \"The current question is scoped to 'who marks,' so bundling a viewing permission into one option makes the operator's choice on marking silently resolve an unrelated permission. Separating them keeps each decision explicit and independently revisitable.\"\n      }\n    }\n  ],\n  \"question_checks\": [\n    {\n      \"question_path\": \"/questions/0\",\n      \"primary_axis\": \"Who marks a checklist item as finished for a pilot user?\",\n      \"options\": [\n        {\n          \"index\": 0,\n          \"primary_answer\": [\"Pilot users\"],\n          \"extra_commitments\": []\n        },\n        {\n          \"index\": 1,\n          \"primary_answer\": [\"The coordinator\"],\n          \"extra_commitments\": []\n        },\n        {\n          \"index\": 2,\n          \"primary_answer\": [\"The coordinator\"],\n          \"extra_commitments\": [\n            {\n              \"excerpt\": \"Pilot users log in and view their checklist\",\n              \"decision\": \"Whether pilot users get a login and a checklist-viewing interface\"\n            }\n          ]\n        }\n      ],\n      \"ruling\": \"repair\",\n      \"explanation\": \"Options 1 and 2 both assign the marking action to the coordinator, which is the same primary answer to the asked question. However, option 2 bundles an additional commitment (pilot users log in and view their checklist) that is not part of the asked decision. This means an operator choosing between \"}\n  ]\n}",
+      "reasoning": "Let me review this operator question for prose quality, checking against the lens criteria.\n\nThe question is: \"Who marks a checklist item as finished for a pilot user?\"\n\nLet me check each aspect:\n\n1. **Plain English**: The question is clear and direct.\n\n2. **One decision**: The question asks about who performs the action of marking a checklist item as finished. Let me check if the options all answer this same single decision.\n\n   - Option 0: \"Pilot users log in and check off their own items.\" → Primary answer: Pilot users\n   - Option 1: \"The coordinator marks items as done on behalf of each pilot user.\" → Primary answer: The coordinator\n   - Option 2: \"Pilot users log in and view their checklist, but only the coordinator can mark items done.\" → Primary answer: The coordinator\n\n3. **Do options 1 and 2 give the same primary answer?** Let me check:\n   - Option 1: \"The coordinator marks items as done on behalf of each pilot user.\" → The coordinator marks items.\n   - Option 2: \"Pilot users log in and view their checklist, but only the coordinator can mark items done.\" → The coordinator marks items.\n\n   Both options assign the marking action to the coordinator. However, option 2 adds an additional commitment: \"Pilot users log in and view their checklist.\" This is an extra permission/mechanism bundled with the primary answer.\n\n   So options 1 and 2 have the same primary answer (the coordinator marks items) but option 2 bundles an additional decision (pilot users can log in and view their checklist). This is a bundled decision issue.\n\n   Wait, let me re-read the instructions: \"Distinct options giving the same primary answer while varying an additional decision need repair.\"\n\n   So this is a genuine defect. Options 1 and 2 both answer \"the coordinator\" to the question \"Who marks a checklist item as finished?\" but option 2 adds \"Pilot users log in and view their checklist\" which is an additional permission/mechanism not asked about in the question.\n\n   Actually, let me think more carefully. The question is \"Who marks a checklist item as finished for a pilot user?\" \n\n   Option 1: The coordinator marks items as done on behalf of each pilot user.\n   Option 2: Pilot users log in and view their checklist, but only the coordinator can mark items done.\n\n   The primary answer to \"who marks\" is the coordinator in both cases. But option 2 bundles in \"Pilot users log in and view their checklist\" — this is an additional commitment about what pilot users can do (log in, view checklist) that is not part of the asked decision.\n\n   This is a genuine defect: two options give the same primary answer but differ in an additional bundled decision.\n\n4. **Recommendation reason**: \"The purpose says the app tracks which pilot users have *finished* a checklist, which reads as the users completing it themselves.\"\n\n   Wait — the purpose says \"The app tracks which pilot users have finished an onboarding checklist.\" The recommendation interprets \"finished\" as meaning the users complete it themselves. But the purpose says the app *tracks* who has finished — it doesn't necessarily say who does the finishing. The coordinator could be the one marking them as finished. The word \"finished\" in the purpose describes the state being tracked, not necessarily who performs the action.\n\n   However, the recommendation_reason says \"which reads as the users completing it themselves\" — this is an interpretation, not a definitive reading. The purpose statement is ambiguous on this point. The recommendation is making an inference from the word \"finished\" that it implies self-completion. This is a reasonable reading but not the only one.\n\n   Actually, re-reading: \"The purpose says the app tracks which pilot users have *finished* a checklist, which reads as the users completing it themselves.\" This is a reasonable interpretation. The recommendation_reason is explaining why they recommend that choice. It's not claiming it's the only reading. I think this is acceptable — it's a recommendation with reasoning, not a claim of settled intent.\n\n   But wait — the instructions say \"A recommendation is not approval and must never replace an unresolved operator decision.\" The recommendation is fine as long as it's clearly a recommendation. And it is — it's in the `proposed_default` field.\n\n5. **Why field**: \"This decides whether the app needs a user-facing interface (login, checklist view, check-off action) or only a coordinator-facing interface where the coordinator records progress on behalf of each pilot user. It shapes the entire surface area of the first version.\"\n\n   This is clear and explains what the decision affects.\n\n6. **Checking the recommendation_reason more carefully**: \"The tradeoff is that it requires a user login\" — this is a valid tradeoff note.\n\nNow let me focus on the main defect I found:\n\n**Options 1 and 2 have the same primary answer (coordinator marks items) but option 2 bundles an additional commitment (pilot users log in and view their checklist).**\n\nThis means:\n- If the operator chooses option 2, they're also implicitly agreeing that pilot users log in and view their checklist.\n- If the operator chooses option 1, pilot users don't log in at all.\n- These are different on the \"who can log in / view\" axis, but the question only asks about \"who marks.\"\n\nThis is a bundled decision issue. The options should either:\n- Vary only the asked matter (who marks), or\n- The question should be split into separate questions.\n\nLet me formulate this as a finding.\n\nActually, wait. Let me re-read the instructions more carefully:\n\n\"For a question beginning Who, primary_answer labels must name only the people, groups or roles responsible for the asked action.\"\n\nThe question is \"Who marks a checklist item as finished for a pilot user?\"\n\n- Option 0: Pilot users → primary_answer: [\"Pilot users\"]\n- Option 1: The coordinator → primary_answer: [\"The coordinator\"]\n- Option 2: The coordinator → primary_answer: [\"The coordinator\"]\n\nOptions 1 and 2 have the same primary answer. Option 2 adds \"Pilot users log in and view their checklist\" which is an extra commitment.\n\nThis is a genuine defect per the instructions: \"Distinct options giving the same primary answer while varying an additional decision need repair.\"\n\nNow let me also check: is there any issue with the recommendation_reason? It says \"which reads as the users completing it themselves.\" The purpose is \"The app tracks which pilot users have finished an onboarding checklist.\" The word \"finished\" is in the purpose, and the recommendation interprets it as implying self-completion. This is a reasonable reading but it's an inference. The recommendation is clearly framed as a recommendation (proposed_default), not as a settled fact. I think this is acceptable.\n\nLet me also check: the `why` field says \"This decides whether the app needs a user-facing interface (login, checklist view, check-off action) or only a coordinator-facing interface.\" This actually acknowledges that the decision has broader implications than just \"who marks\" — it affects the entire interface. But the question is still narrowly scoped to \"who marks.\" The options then expand beyond the question's scope (option 2 adds viewing). This is the same issue I identified.\n\nSo my finding is:\n- Options 1 and 2 give the same primary answer to the asked question (the coordinator marks items)\n- Option 2 bundles an additional commitment: \"Pilot users log in and view their checklist\"\n- This is a bundled decision that should be separated\n\nLet me write this up as a finding with proper evidence.\n\nThe excerpt for option 2: \"Pilot users log in and view their checklist, but only the coordinator can mark items done.\"\nThe excerpt for option 1: \"The coordinator marks items as done on behalf of each pilot user.\"\n\nBoth answer \"the coordinator\" to the question \"Who marks a checklist item as finished?\" but option 2 adds the login/viewing commitment.\n\nThis is a `repair` finding because the fix is to either:\n- Remove the viewing part from option 2 (making it just \"The coordinator marks items as done, and pilot users do not log in.\")\n- Or split into two questions (one about who marks, one about whether pilot users get a login/view)\n\nActually, the better fix is to make the options vary only on the asked matter. If the question is \"Who marks?\", then:\n- Option 0: Pilot users mark their own items.\n- Option 1: The coordinator marks items on behalf of each pilot user.\n\nAnd the \"do pilot users log in to view?\" question should be a separate question.\n\nOr alternatively, if the intent is to bundle these, the question should be broader: \"What can pilot users do in the app?\" with options that vary on the full set of permissions.\n\nLet me finalize my assessment.\n\nFor the question_checks:\n- Question at /questions/0\n- primary_axis: \"Who marks a checklist item as finished for a pilot user?\"\n- Option 0: primary_answer: [\"Pilot users\"], extra_commitments: []\n- Option 1: primary_answer: [\"The coordinator\"], extra_commitments: []\n- Option 2: primary_answer: [\"The coordinator\"], extra_commitments: [\"Pilot users log in and view their checklist\"]\n\nRuling: repair (because options 1 and 2 give the same primary answer but option 2 bundles an additional decision)\n\nNow let me write the JSON output.",
+      "error_code": "model.semantic_invalid",
+      "error": "output failed semantic checks",
+      "issues": [
+        {
+          "path": "/findings/0/question_for_user/proposed_default",
+          "message": "Recommend exactly one of the offered choices, using its exact wording. The operator must still submit an answer."
+        },
+        {
+          "path": "/findings/0/fix",
+          "message": "A decision cannot authorize an automatic fix. Supply a framed question, or a fix requiring no new information, never both."
+        }
+      ],
+      "first_token_ms": 7936,
+      "total_ms": 90712,
+      "usage": {
+        "prompt_tokens": 4265,
+        "completion_tokens": 2763,
+        "estimated": false
+      }
+    },
+    {
+      "attempt": 2,
+      "request": {
+        "max_tokens": 4000,
+        "messages": [
+          {
+            "content": "You review one artifact through one lens. You did not write it and you owe it\nnothing. Someone will act on it without being able to ask questions.\n\nYour lens: prose.\nIs the language clear, direct and appropriate for this document's audience? Use consistent project terminology. Cite concrete passages with vague, misleading, repetitive or unnecessarily complex prose and suggest a correction. Preserve identifiers, quotations, numbers, negation, obligations and exceptions. Distinguish proposed, implemented, verified and approved claims. Style preferences are minor/advisory; unsupported completion claims, changed meaning and ambiguous contractual behaviour can block. Do not invent project facts or universal punctuation bans. For operator questions, check plain English, one decision, useful distinct choices, an explained recommendation and the ability to write a different answer. A recommendation must preserve approved intent and must not silently resolve an ambiguity.\n\nEvery finding must carry evidence that can be checked mechanically:\n- `excerpt`: words copied exactly from the artifact;\n- `contradiction`: an exact excerpt plus a second excerpt or the ID it conflicts with;\n- `missing_id`: an ID from the inputs that the artifact should cite or cover but does not;\n- `counterexample`: (code only) one complete test that the code should pass but does not;\n- `check`: the id of a deterministic check you expect to fail.\nA finding whose evidence cannot be found is thrown away, so do not guess.\n\nSeverity `blocking` = someone would build or ship the wrong thing. Use `fix` when the\nfix needs no new information and `question_for_user` when it needs a decision.\n`question_for_user` is a complete object with question, why, recommendation_reason, proposed_default and options. Never supply both a fix and a question in one finding.\nAn empty `findings` list is a valid, good answer.\nWhen reviewing operator questions, check that the alternatives answer the same\nsingle decision, do not repeat another question, and fit the current design layer.\nThe recommendation_reason must justify the exact recommended choice, rather than\nrepeat its impact. Vision asks about business intent and everyday constraints;\nimplementation choices belong in later layers unless already imposed by the owner.\nFor questions, check all choices and reasons as carefully as the question sentence.\nIf choosing one option also settles unrelated permissions, screens or sign-in,\nidentify the bundled decisions and request separate questions. Unexplained technical\nterms that prevent an ordinary owner from choosing are a usability issue, not a\npunctuation preference. Recommendations may suggest a tradeoff; they must not invent\nowner intent, declare extra features necessary, or treat a smaller scope as wrong.\nAn incomplete actor list is not a prohibition on other actors. Distinguish a missing\nfact from an actual contradiction. For contradiction evidence, both excerpts must\nbe exact input/artifact text, with your inference only in claim, never in against.\n\n\nWhen suggesting a corrected test expectation, derive the replacement from the\ncited contract again. Check arithmetic, units, byte boundaries and exact literal\ncharacters. A valid contradiction excerpt does not verify a suggested fix; do\nnot drop accents, normalize text or copy an earlier proposal without checking it.\n\nMake one contract-bound pass. Apply the exact stated predicates; do not invent\nextra requirements. Reconsider a resolved case only when you have a new concrete\ncounterexample. Report every evidenced finding. If none survives verification,\nemit the schema-valid empty findings object promptly. Do not list passing cases.\n\nDo not praise. Do not restate the artifact. Output one JSON object matching the\nschema. No other text.\n\n\nEvery question you ask the operator, including a contradiction, must offer two to\nsix concrete choices in plain English. `proposed_default` must exactly match one\nchoice. In `why`, explain what the decision affects. In `recommendation_reason`,\nexplain why you recommend that exact choice for this project. Ask for one decision at a time. The operator may always write their own\nanswer when none fits; do not include a fake \"Other\" option. A recommendation is\nnot approval and must never replace an unresolved operator decision. Raise\nambiguities rather than silently deciding new behaviour or policy.\nFor this operator question, identify the single matter being asked and compare every option on that matter. Try to describe an operator preference that satisfies every settled input but accepts one clause of an option while rejecting another. Also check whether two options give the same primary answer but vary an additional permission, mechanism or policy. A list of people can be one actor-set choice; the word and alone proves no defect. If a concrete combination exposes multiple decisions, quote the exact candidate passage using excerpt evidence and explain the combination in claim. Keep hypothetical reasoning separate from source facts. Suggest asking the decisions separately or varying only the asked matter; do not choose new product behaviour or a new recommended answer. Check all fields remain complete and plain English. Report genuine defects only.\nReturn question_assessment JSON for the prose lens. In question_checks cover EVERY question and contradiction by its exact zero-based JSON pointer (/questions/0 or /contradictions/0), including EVERY option once by index. Copy the exact question text into primary_axis; do not paraphrase, broaden or reinterpret the asked matter. Answer precisely that question. For a question beginning Who, primary_answer labels must name only the people, groups or roles responsible for the asked action. Use short role noun phrases, not action descriptions, capabilities, interaction models or login/viewing conditions. Reuse identical role labels whenever two choices assign the same people; their different actions or extra permissions cannot make those people different. For each option project only its answer on that axis as primary_answer, an array of short literal labels copied from that SAME option (case-insensitive matches allowed). Reuse the same labels for the same primary answer across options. An actor-set choice may have several labels; conjunction alone is not an extra decision. In extra_commitments quote exact option-local text for each additional unsettled permission, mechanism or policy bundled with the primary answer; explain the added decision. Do not list context already settled in the supplied inputs as an added decision. Distinct options giving the same primary answer while varying an additional decision need repair. Keep proposed tradeoffs separate from claims of settled owner intent. Give ruling pass, repair or uncertain, and a plain-English explanation. Empty findings does not replace these checks. An honest failing or uncertain assessment is valid output; do not relabel it merely to obtain pass. Use empty question_checks only if the artifact contains no decisions. Report genuine defects only.",
+            "role": "system"
+          },
+          {
+            "content": "# Context\n\n## What the artifact must honour\n### Selected decision and frozen sources\n{\n  \"kind\": \"qboot-vision-decision-packet-v1\",\n  \"run\": \"20261107010356-question_batch-17e3\",\n  \"scope\": \"vision\",\n  \"target\": \"actors\",\n  \"inputs\": {\n    \"active_requirements\": [],\n    \"approved_design\": [],\n    \"canonical_questions\": [],\n    \"coverage\": {\n      \"category\": [\n        {\n          \"asked\": [],\n          \"evidence\": [],\n          \"name\": \"actors\",\n          \"open_questions\": [],\n          \"status\": \"unknown\"\n        },\n        {\n          \"asked\": [],\n          \"evidence\": [],\n          \"name\": \"goals\",\n          \"open_questions\": [],\n          \"status\": \"unknown\"\n        },\n        {\n          \"asked\": [],\n          \"evidence\": [],\n          \"name\": \"non-goals\",\n          \"open_questions\": [],\n          \"status\": \"unknown\"\n        },\n        {\n          \"asked\": [],\n          \"evidence\": [],\n          \"name\": \"success measures\",\n          \"open_questions\": [],\n          \"status\": \"unknown\"\n        },\n        {\n          \"asked\": [],\n          \"evidence\": [],\n          \"name\": \"external systems\",\n          \"open_questions\": [],\n          \"status\": \"unknown\"\n        },\n        {\n          \"asked\": [],\n          \"evidence\": [],\n          \"name\": \"constraints\",\n          \"open_questions\": [],\n          \"status\": \"unknown\"\n        },\n        {\n          \"asked\": [],\n          \"evidence\": [],\n          \"name\": \"top risks\",\n          \"open_questions\": [],\n          \"status\": \"unknown\"\n        }\n      ],\n      \"layer\": \"vision\",\n      \"round\": 0,\n      \"stop_rule_met\": false\n    },\n    \"current_intake\": {\n      \"path\": \"qboot.toml\",\n      \"values\": {\n        \"constraints\": \"\",\n        \"data_stores\": \"none decided\",\n        \"external_systems\": [],\n        \"languages\": [\n          \"rust\"\n        ],\n        \"name\": \"packet-gen001\",\n        \"project_type\": \"web-app\",\n        \"purpose\": \"The app tracks which pilot users have finished an onboarding checklist.\",\n        \"runs_on\": \"local\",\n        \"sensitive_data\": \"none\",\n        \"users\": [\n          \"The coordinator invites pilot users and reads their progress.\"\n        ]\n      }\n    },\n    \"intake_document_view\": {\n      \"matches_registered_generation\": true,\n      \"path\": \"docs/intake.md\",\n      \"status\": \"Retained intake document, separate from current configured intake. A matching registered projection is background; an edited or conflicting source may need clarification. Do not silently choose between conflicting owner statements.\",\n      \"text\": \"<!-- generated by qboot; edits are overwritten -->\\n# Intake\\n\\n- **name**: packet-gen001\\n- **purpose**: The app tracks which pilot users have finished an onboarding checklist.\\n- **users**: The coordinator invites pilot users and reads their progress.\\n- **project type**: web-app\\n- **languages**: rust\\n- **runs on**: local\\n- **data stores**: none decided\\n- **sensitive data**: none\\n- **external systems**: \\n- **constraints**: \\n\"\n    },\n    \"interpretation\": \"Intake may include defaults. Requirements are existing derived records. Assumptions and saved default/skip answers remain provisional. Legacy canonical entries may include directly entered category information; they are not generation receipts. An omitted person or action is not prohibited. Preserve imposed constraints; do not infer intent from the word pilot.\",\n    \"lessons\": \"# Lessons\\n\\nThis file collects lessons the model must keep following. qboot reads it into later prompts.\\n\",\n    \"limits\": {\n      \"batch_size\": 6,\n      \"max_rounds\": 6\n    },\n    \"provisional_assumptions\": [\n      {\n        \"id\": \"A-INTAKE-I6\",\n        \"kind\": \"intake-default\",\n        \"layer\": \"vision\",\n        \"source\": \"intake:I6\",\n        \"status\": \"active\",\n        \"text\": \"It runs on: local.\"\n      },\n      {\n        \"id\": \"A-INTAKE-I7\",\n        \"kind\": \"intake-default\",\n        \"layer\": \"vision\",\n        \"source\": \"intake:I7\",\n        \"status\": \"active\",\n        \"text\": \"Data stores: none decided.\"\n      },\n      {\n        \"id\": \"A-INTAKE-I8\",\n        \"kind\": \"intake-default\",\n        \"layer\": \"vision\",\n        \"source\": \"intake:I8\",\n        \"status\": \"active\",\n        \"text\": \"Sensitive data: none.\"\n      },\n      {\n        \"id\": \"A-INTAKE-I9\",\n        \"kind\": \"intake-default\",\n        \"layer\": \"vision\",\n        \"source\": \"intake:I9\",\n        \"status\": \"active\",\n        \"text\": \"It talks to no external systems.\"\n      },\n      {\n        \"id\": \"A-INTAKE-I10\",\n        \"kind\": \"intake-default\",\n        \"layer\": \"vision\",\n        \"source\": \"intake:I10\",\n        \"status\": \"active\",\n        \"text\": \"There are no hard constraints.\"\n      },\n      {\n        \"id\": \"A-INTAKE-I11\",\n        \"kind\": \"intake-default\",\n        \"layer\": \"vision\",\n        \"source\": \"intake:I11\",\n        \"status\": \"active\",\n        \"text\": \"Checks use the rust template commands: build `cargo build --all-targets`, test `cargo test --all`, lint `cargo clippy --all-targets -- -D warnings`, fmt `cargo fmt --all --check`.\"\n      },\n      {\n        \"id\": \"A-INTAKE-I13\",\n        \"kind\": \"intake-default\",\n        \"layer\": \"vision\",\n        \"source\": \"intake:I13\",\n        \"status\": \"active\",\n        \"text\": \"The server serves 32768 tokens of context.\"\n      },\n      {\n        \"id\": \"A-INTAKE-I14\",\n        \"kind\": \"intake-default\",\n        \"layer\": \"vision\",\n        \"source\": \"intake:I14\",\n        \"status\": \"active\",\n        \"text\": \"Tasks change at most 300 lines.\"\n      },\n      {\n        \"id\": \"A-INTAKE-I15\",\n        \"kind\": \"intake-default\",\n        \"layer\": \"vision\",\n        \"source\": \"intake:I15\",\n        \"status\": \"active\",\n        \"text\": \"A sprint has 8 tasks.\"\n      },\n      {\n        \"id\": \"A-INTAKE-I16\",\n        \"kind\": \"intake-default\",\n        \"layer\": \"vision\",\n        \"source\": \"intake:I16\",\n        \"status\": \"active\",\n        \"text\": \"Interview rounds ask 6 questions.\"\n      },\n      {\n        \"id\": \"A-INTAKE-I4\",\n        \"kind\": \"intake-default\",\n        \"layer\": \"vision\",\n        \"source\": \"intake:I4\",\n        \"status\": \"active\",\n        \"text\": \"I4 uses its default.\"\n      },\n      {\n        \"id\": \"A-INTAKE-I5\",\n        \"kind\": \"intake-default\",\n        \"layer\": \"vision\",\n        \"source\": \"intake:I5\",\n        \"status\": \"active\",\n        \"text\": \"I5 uses its default.\"\n      }\n    ]\n  },\n  \"metadata\": {\n    \".qboot/prompts/interviewer.md\": \"1b06960c0a7d8dea9deca8ac6e2874ea37389da86b67ea7753c5c4c9313634dd:600\",\n    \".qboot/prompts/repairer.md\": \"147b592433a509c6ad7538c487206aed417dde794c23ca91710d94919d443dee:600\",\n    \".qboot/prompts/reviewer.md\": \"271a2c0ae75060caa93450c8ff62810615dc25c43579d8859eacef2feae21db3:600\",\n    \"docs/assumptions.toml\": \"b02a93e867d06adb0ba4e7bcf7c43bd016bc7cd778c223c781b1738ad2b0271e:644\",\n    \"docs/intake.md\": \"eeab4a2257f93d124696f859f743564147c53e42710c53107ef5592bf70a7802:644\",\n    \"docs/interview/vision/coverage.toml\": \"5dda0ddcf5954103d1a61e262be4bd11a363e6d1d2e8da2329e0986f3078ef68:644\",\n    \"docs/questions.toml\": \"504128c5f3980b1a73d72c9cd9956c2775ccd044052f51dd966f5d1b832f51a4:644\",\n    \"docs/requirements.toml\": \"f5b09cc614f15557e422a5c6760ecb4e52cea2e2d6988ef8fad857efb06d21d4:644\",\n    \"lessons.md\": \"341ef5385de703fb04f4eaae676424388e67abe95cc6fad5bd9649a97b1faff1:644\",\n    \"qboot.toml\": \"92ac39984840a82c0384bd1201556f5ddb978458ef0eceaece20596bd329302b:644\"\n  }\n}\n\n## Artifact to review\n# Operator decisions: questions\n\n## Decision 1\n{\n  \"blocks\": [\n    \"vision:goals\",\n    \"vision:non-goals\",\n    \"architecture:actors\"\n  ],\n  \"category\": \"actors\",\n  \"key\": \"tmp:1\",\n  \"options\": [\n    \"Pilot users log in and check off their own items.\",\n    \"The coordinator marks items as done on behalf of each pilot user.\",\n    \"Pilot users log in and view their checklist, but only the coordinator can mark items done.\"\n  ],\n  \"priority\": 1,\n  \"proposed_default\": \"Pilot users log in and check off their own items.\",\n  \"question\": \"Who marks a checklist item as finished for a pilot user?\",\n  \"recommendation_reason\": \"The purpose says the app tracks which pilot users have *finished* a checklist, which reads as the users completing it themselves. Choosing this keeps the coordinator's job to just inviting and reading a summary, which matches the stated user description. The tradeoff is that it requires a user login\",\n  \"why\": \"This decides whether the app needs a user-facing interface (login, checklist view, check-off action) or only a coordinator-facing interface where the coordinator records progress on behalf of each pilot user. It shapes the entire surface area of the first version.\"\n}\n\n# Task\nReview this vision question batch of \"packet-gen001\" for prose.\n",
+            "role": "user"
+          },
+          {
+            "content": "{\n  \"lens\": \"prose\",\n  \"findings\": [\n    {\n      \"severity\": \"blocking\",\n      \"claim\": \"Options 1 and 2 give the same primary answer to the asked question (the coordinator marks items) but option 2 bundles an additional commitment about pilot-user login and viewing that is not part of the asked decision.\",\n      \"evidence\": {\n        \"kind\": \"contradiction\",\n        \"excerpt\": \"Pilot users log in and view their checklist, but only the coordinator can mark items done.\",\n        \"against\": \"The coordinator marks items as done on behalf of each pilot user.\"\n      },\n      \"fix\": \"Either (a) reduce option 2 to vary only on the asked matter (e.g. 'The coordinator marks items as done; pilot users do not log in.') and ask the login/viewing question separately, or (b) broaden the question to 'What can pilot users do in the app?' so that all options vary on the full permission set\",\n      \"question_for_user\": {\n        \"question\": \"Should the question about who marks items and the question about whether pilot users get a login/viewing interface be asked as two separate decisions, or bundled into one?\",\n        \"why\": \"As written, options 1 and 2 both answer 'the coordinator' to the marking question, but option 2 additionally grants pilot users a login and checklist view. An operator choosing between them is implicitly deciding the viewing question without it being stated as such.\",\n        \"proposed_default\": \"Ask them as two separate decisions\",\n        \"options\": [\n          \"Ask them as two separate decisions (who marks; whether pilot users log in and view)\",\n          \"Bundle them into one question about the full set of pilot-user permissions\"\n        ],\n        \"recommendation_reason\": \"The current question is scoped to 'who marks,' so bundling a viewing permission into one option makes the operator's choice on marking silently resolve an unrelated permission. Separating them keeps each decision explicit and independently revisitable.\"\n      }\n    }\n  ],\n  \"question_checks\": [\n    {\n      \"question_path\": \"/questions/0\",\n      \"primary_axis\": \"Who marks a checklist item as finished for a pilot user?\",\n      \"options\": [\n        {\n          \"index\": 0,\n          \"primary_answer\": [\"Pilot users\"],\n          \"extra_commitments\": []\n        },\n        {\n          \"index\": 1,\n          \"primary_answer\": [\"The coordinator\"],\n          \"extra_commitments\": []\n        },\n        {\n          \"index\": 2,\n          \"primary_answer\": [\"The coordinator\"],\n          \"extra_commitments\": [\n            {\n              \"excerpt\": \"Pilot users log in and view their checklist\",\n              \"decision\": \"Whether pilot users get a login and a checklist-viewing interface\"\n            }\n          ]\n        }\n      ],\n      \"ruling\": \"repair\",\n      \"explanation\": \"Options 1 and 2 both assign the marking action to the coordinator, which is the same primary answer to the asked question. However, option 2 bundles an additional commitment (pilot users log in and view their checklist) that is not part of the asked decision. This means an operator choosing between \"}\n  ]\n}",
+            "role": "assistant"
+          },
+          {
+            "content": "Your previous output was rejected.\nErrors:\n- /findings/0/question_for_user/proposed_default: Recommend exactly one of the offered choices, using its exact wording. The operator must still submit an answer.\n- /findings/0/fix: A decision cannot authorize an automatic fix. Supply a framed question, or a fix requiring no new information, never both.\nReturn the corrected JSON object only.",
+            "role": "user"
+          }
+        ],
+        "model": "qwen3.8:27b",
+        "reasoning_effort": "low",
+        "response_format": {
+          "json_schema": {
+            "name": "question_assessment",
+            "schema": {
+              "additionalProperties": false,
+              "properties": {
+                "findings": {
+                  "items": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "claim": {
+                        "maxLength": 300,
+                        "minLength": 1,
+                        "type": "string"
+                      },
+                      "evidence": {
+                        "anyOf": [
+                          {
+                            "additionalProperties": false,
+                            "properties": {
+                              "doc": {
+                                "maxLength": 120,
+                                "type": "string"
+                              },
+                              "excerpt": {
+                                "description": "Exact words from the artifact.",
+                                "maxLength": 200,
+                                "type": "string"
+                              },
+                              "kind": {
+                                "const": "excerpt"
+                              }
+                            },
+                            "required": [
+                              "kind",
+                              "doc",
+                              "excerpt"
+                            ],
+                            "type": "object"
+                          },
+                          {
+                            "additionalProperties": false,
+                            "properties": {
+                              "against": {
+                                "description": "A second exact excerpt from the artifact, or an ID it conflicts with.",
+                                "maxLength": 200,
+                                "type": "string"
+                              },
+                              "excerpt": {
+                                "maxLength": 200,
+                                "type": "string"
+                              },
+                              "kind": {
+                                "const": "contradiction"
+                              }
+                            },
+                            "required": [
+                              "kind",
+                              "excerpt",
+                              "against"
+                            ],
+                            "type": "object"
+                          },
+                          {
+                            "additionalProperties": false,
+                            "properties": {
+                              "id": {
+                                "description": "What review evidence may cite (spec/15 §5): a trace id, a story acceptance criterion (STORY-NNN/AC1), or a state transition (transition:<diagram>/<id>).",
+                                "pattern": "^(R-(VIS|ARC|CON|BLG|STY)-[0-9]{3}|A-((VIS|ARC|CON|BLG|STY)-[0-9]{3}|INTAKE-I[0-9]{1,2})|ADR-[0-9]{4}|STORY-[0-9]{3}/AC[0-9]{1,2}|transition:[a-z][a-z0-9-]{0,47}/[a-z][a-z0-9_-]{0,31})$",
+                                "type": "string"
+                              },
+                              "kind": {
+                                "const": "missing_id"
+                              }
+                            },
+                            "required": [
+                              "kind",
+                              "id"
+                            ],
+                            "type": "object"
+                          },
+                          {
+                            "additionalProperties": false,
+                            "properties": {
+                              "covers": {
+                                "description": "What review evidence may cite (spec/15 §5): a trace id, a story acceptance criterion (STORY-NNN/AC1), or a state transition (transition:<diagram>/<id>).",
+                                "pattern": "^(R-(VIS|ARC|CON|BLG|STY)-[0-9]{3}|A-((VIS|ARC|CON|BLG|STY)-[0-9]{3}|INTAKE-I[0-9]{1,2})|ADR-[0-9]{4}|STORY-[0-9]{3}/AC[0-9]{1,2}|transition:[a-z][a-z0-9-]{0,47}/[a-z][a-z0-9_-]{0,31})$",
+                                "type": "string"
+                              },
+                              "kind": {
+                                "const": "counterexample"
+                              },
+                              "test_code": {
+                                "description": "One test in the project's test framework that the artifact should pass but does not.",
+                                "maxLength": 4000,
+                                "type": "string"
+                              },
+                              "test_name": {
+                                "pattern": "^[A-Za-z_][A-Za-z0-9_]{2,80}$",
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "kind",
+                              "test_name",
+                              "test_code"
+                            ],
+                            "type": "object"
+                          },
+                          {
+                            "additionalProperties": false,
+                            "properties": {
+                              "check": {
+                                "description": "A deterministic check id, e.g. G5 or lint.",
+                                "maxLength": 40,
+                                "type": "string"
+                              },
+                              "kind": {
+                                "const": "check"
+                              }
+                            },
+                            "required": [
+                              "kind",
+                              "check"
+                            ],
+                            "type": "object"
+                          }
+                        ]
+                      },
+                      "fix": {
+                        "maxLength": 300,
+                        "type": "string"
+                      },
+                      "question_for_user": {
+                        "additionalProperties": false,
+                        "properties": {
+                          "options": {
+                            "items": {
+                              "maxLength": 300,
+                              "minLength": 1,
+                              "type": "string"
+                            },
+                            "maxItems": 6,
+                            "minItems": 2,
+                            "type": "array",
+                            "uniqueItems": true
+                          },
+                          "proposed_default": {
+                            "description": "Exactly one offered option; never an answer until the operator submits it.",
+                            "maxLength": 300,
+                            "minLength": 1,
+                            "type": "string"
+                          },
+                          "question": {
+                            "maxLength": 300,
+                            "minLength": 1,
+                            "type": "string"
+                          },
+                          "recommendation_reason": {
+                            "description": "Why this exact offered choice is recommended for this project, in plain English. This is separate from the decision impact.",
+                            "maxLength": 300,
+                            "minLength": 1,
+                            "type": "string"
+                          },
+                          "why": {
+                            "description": "What this decision changes or unblocks, in plain English.",
+                            "maxLength": 300,
+                            "minLength": 1,
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "question",
+                          "why",
+                          "proposed_default",
+                          "options",
+                          "recommendation_reason"
+                        ],
+                        "type": "object"
+                      },
+                      "severity": {
+                        "enum": [
+                          "blocking",
+                          "major",
+                          "minor"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "severity",
+                      "claim",
+                      "evidence"
+                    ],
+                    "type": "object"
+                  },
+                  "maxItems": 20,
+                  "type": "array"
+                },
+                "lens": {
+                  "enum": [
+                    "faithfulness",
+                    "contradiction",
+                    "gaps",
+                    "ambiguity",
+                    "testability",
+                    "edge_cases",
+                    "spec_conformance",
+                    "interface_consistency",
+                    "scope",
+                    "completeness",
+                    "prose"
+                  ]
+                },
+                "question_checks": {
+                  "items": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "explanation": {
+                        "maxLength": 300,
+                        "minLength": 1,
+                        "type": "string"
+                      },
+                      "options": {
+                        "items": {
+                          "additionalProperties": false,
+                          "properties": {
+                            "extra_commitments": {
+                              "items": {
+                                "additionalProperties": false,
+                                "properties": {
+                                  "decision": {
+                                    "maxLength": 160,
+                                    "minLength": 1,
+                                    "type": "string"
+                                  },
+                                  "excerpt": {
+                                    "maxLength": 200,
+                                    "minLength": 1,
+                                    "type": "string"
+                                  }
+                                },
+                                "required": [
+                                  "excerpt",
+                                  "decision"
+                                ],
+                                "type": "object"
+                              },
+                              "maxItems": 6,
+                              "minItems": 0,
+                              "type": "array"
+                            },
+                            "index": {
+                              "maximum": 5,
+                              "minimum": 0,
+                              "type": "integer"
+                            },
+                            "primary_answer": {
+                              "items": {
+                                "maxLength": 100,
+                                "minLength": 1,
+                                "type": "string"
+                              },
+                              "maxItems": 6,
+                              "minItems": 1,
+                              "type": "array"
+                            }
+                          },
+                          "required": [
+                            "index",
+                            "primary_answer",
+                            "extra_commitments"
+                          ],
+                          "type": "object"
+                        },
+                        "maxItems": 6,
+                        "minItems": 2,
+                        "type": "array"
+                      },
+                      "primary_axis": {
+                        "description": "Copy the exact candidate question text; no paraphrase or broader matter.",
+                        "maxLength": 300,
+                        "minLength": 1,
+                        "type": "string"
+                      },
+                      "question_path": {
+                        "maxLength": 40,
+                        "pattern": "^/(questions|contradictions)/[0-9]+$",
+                        "type": "string"
+                      },
+                      "ruling": {
+                        "enum": [
+                          "pass",
+                          "repair",
+                          "uncertain"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "question_path",
+                      "primary_axis",
+                      "options",
+                      "ruling",
+                      "explanation"
+                    ],
+                    "type": "object"
+                  },
+                  "maxItems": 22,
+                  "minItems": 0,
+                  "type": "array"
+                }
+              },
+              "required": [
+                "lens",
+                "findings",
+                "question_checks"
+              ],
+              "title": "Complete option projection for an operator-question prose review",
+              "type": "object"
+            },
+            "strict": true
+          },
+          "type": "json_schema"
+        },
+        "stream": true,
+        "stream_options": {
+          "include_usage": true
+        },
+        "temperature": 0.6000000238418579,
+        "top_p": 0.8999999761581421
+      },
+      "raw": "{\n  \"lens\": \"prose\",\n  \"findings\": [\n    {\n      \"severity\": \"blocking\",\n      \"claim\": \"Options 1 and 2 give the same primary answer to the asked question (the coordinator marks items) but option 2 bundles an additional commitment about pilot-user login and viewing that is not part of the asked decision.\",\n      \"evidence\": {\n        \"kind\": \"contradiction\",\n        \"excerpt\": \"Pilot users log in and view their checklist, but only the coordinator can mark items done.\",\n        \"against\": \"The coordinator marks items as done on behalf of each pilot user.\"\n      },\n      \"question_for_user\": {\n        \"question\": \"Should the question about who marks items and the question about whether pilot users get a login and viewing interface be asked as two separate decisions, or bundled into one?\",\n        \"why\": \"As written, options 1 and 2 both answer 'the coordinator' to the marking question, but option 2 additionally grants pilot users a login and checklist view. An operator choosing between them is implicitly deciding the viewing question without it being stated as such.\",\n        \"proposed_default\": \"Ask them as two separate decisions (who marks; whether pilot users log in and view)\",\n        \"options\": [\n          \"Ask them as two separate decisions (who marks; whether pilot users log in and view)\",\n          \"Bundle them into one question about the full set of pilot-user permissions\"\n        ],\n        \"recommendation_reason\": \"The current question is scoped to 'who marks,' so bundling a viewing permission into one option makes the operator's choice on marking silently resolve an unrelated permission. Separating them keeps each decision explicit and independently revisitable.\"\n      }\n    }\n  ],\n  \"question_checks\": [\n    {\n      \"question_path\": \"/questions/0\",\n      \"primary_axis\": \"Who marks a checklist item as finished for a pilot user?\",\n      \"options\": [\n        {\n          \"index\": 0,\n          \"primary_answer\": [\"Pilot users\"],\n          \"extra_commitments\": []\n        },\n        {\n          \"index\": 1,\n          \"primary_answer\": [\"The coordinator\"],\n          \"extra_commitments\": []\n        },\n        {\n          \"index\": 2,\n          \"primary_answer\": [\"The coordinator\"],\n          \"extra_commitments\": [\n            {\n              \"excerpt\": \"Pilot users log in and view their checklist\",\n              \"decision\": \"Whether pilot users get a login and a checklist-viewing interface\"\n            }\n          ]\n        }\n      ],\n      \"ruling\": \"repair\",\n      \"explanation\": \"Options 1 and 2 both assign the marking action to the coordinator, which is the same primary answer to the asked question. However, option 2 bundles an additional commitment (pilot users log in and view their checklist) that is not part of the asked decision. This means an operator choosing between\"\n    }\n  ]\n}",
+      "reasoning": "The error says I cannot supply both a `fix` and a `question_for_user` in one finding. I need to remove the `fix` field since I'm already providing a `question_for_user`. The `proposed_default` must exactly match one of the options. Let me check:\n\nOptions:\n- \"Ask them as two separate decisions (who marks; whether pilot users log in and view)\"\n- \"Bundle them into one question about the full set of pilot-user permissions\"\n\nMy proposed_default was \"Ask them as two separate decisions\" which does NOT exactly match either option. I need to use the exact wording of one of the options.\n\nLet me fix both issues:\n1. Remove the `fix` field\n2. Make `proposed_default` exactly match one of the options",
+      "error_code": null,
+      "error": null,
+      "issues": [],
+      "first_token_ms": 3167,
+      "total_ms": 36694,
+      "usage": {
+        "prompt_tokens": 5086,
+        "completion_tokens": 826,
+        "estimated": false
+      }
+    }
+  ],
+  "parsed": {
+    "findings": [
+      {
+        "claim": "Options 1 and 2 give the same primary answer to the asked question (the coordinator marks items) but option 2 bundles an additional commitment about pilot-user login and viewing that is not part of the asked decision.",
+        "evidence": {
+          "against": "The coordinator marks items as done on behalf of each pilot user.",
+          "excerpt": "Pilot users log in and view their checklist, but only the coordinator can mark items done.",
+          "kind": "contradiction"
+        },
+        "question_for_user": {
+          "options": [
+            "Ask them as two separate decisions (who marks; whether pilot users log in and view)",
+            "Bundle them into one question about the full set of pilot-user permissions"
+          ],
+          "proposed_default": "Ask them as two separate decisions (who marks; whether pilot users log in and view)",
+          "question": "Should the question about who marks items and the question about whether pilot users get a login and viewing interface be asked as two separate decisions, or bundled into one?",
+          "recommendation_reason": "The current question is scoped to 'who marks,' so bundling a viewing permission into one option makes the operator's choice on marking silently resolve an unrelated permission. Separating them keeps each decision explicit and independently revisitable.",
+          "why": "As written, options 1 and 2 both answer 'the coordinator' to the marking question, but option 2 additionally grants pilot users a login and checklist view. An operator choosing between them is implicitly deciding the viewing question without it being stated as such."
+        },
+        "severity": "blocking"
+      }
+    ],
+    "lens": "prose",
+    "question_checks": [
+      {
+        "explanation": "Options 1 and 2 both assign the marking action to the coordinator, which is the same primary answer to the asked question. However, option 2 bundles an additional commitment (pilot users log in and view their checklist) that is not part of the asked decision. This means an operator choosing between",
+        "options": [
+          {
+            "extra_commitments": [],
+            "index": 0,
+            "primary_answer": [
+              "Pilot users"
+            ]
+          },
+          {
+            "extra_commitments": [],
+            "index": 1,
+            "primary_answer": [
+              "The coordinator"
+            ]
+          },
+          {
+            "extra_commitments": [
+              {
+                "decision": "Whether pilot users get a login and a checklist-viewing interface",
+                "excerpt": "Pilot users log in and view their checklist"
+              }
+            ],
+            "index": 2,
+            "primary_answer": [
+              "The coordinator"
+            ]
+          }
+        ],
+        "primary_axis": "Who marks a checklist item as finished for a pilot user?",
+        "question_path": "/questions/0",
+        "ruling": "repair"
+      }
+    ]
+  },
+  "total_ms": 127407
+}

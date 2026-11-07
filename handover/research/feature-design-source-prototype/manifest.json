@@ -1,0 +1,61 @@
+{
+  "sources": 740,
+  "broader_passes": 474,
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 2253,
+      "sha256": "9a7f915efb8e2b8340f18fd37af5815af3b4ccf2332bd8aa44a249df626d77be"
+    },
+    {
+      "path": "api-absence-compile-red.log",
+      "bytes": 2048,
+      "sha256": "6aff3fd00e3d2071af39214671303ac4856c15eeb7c457641349c0ae4cb64038"
+    },
+    {
+      "path": "broader-tests.log",
+      "bytes": 40448,
+      "sha256": "f969f533fdafe43a016645ee327efc8250a2f224c4623849e7497ebf5d5e6816"
+    },
+    {
+      "path": "clippy.log",
+      "bytes": 375,
+      "sha256": "e0ea4f33cd69762ef29eae033eb7d35d1d685ce3af41ee951e8dfe443aa62b80"
+    },
+    {
+      "path": "initial-five-tests.log",
+      "bytes": 864,
+      "sha256": "caf220e5ed5e198200abf7c112f984d0a6b390c2e6c2d43c933fd8500f95ae60"
+    },
+    {
+      "path": "loaded-hash-mutation-red.log",
+      "bytes": 1165,
+      "sha256": "4d12832698734581aaae7185c4b959977f6d58d846f610fa6d35cf8c53ebd131"
+    },
+    {
+      "path": "mutation.json",
+      "bytes": 373,
+      "sha256": "d552b84ef7dcb73ba8a4f0ba0fa40ba3b10bfe4c390d5b01deb80b090a269799"
+    },
+    {
+      "path": "private-controls.log",
+      "bytes": 654,
+      "sha256": "faa05a970475c4edc53f49eea4d37085d2aed5ccaab6388a00e6e59a5a0808cb"
+    },
+    {
+      "path": "source-contract.md",
+      "bytes": 4121,
+      "sha256": "f01ffededec5b98095a90888c6772f87f8232567f694f93002286f94e124f280"
+    },
+    {
+      "path": "sources.json",
+      "bytes": 138880,
+      "sha256": "4eb708bf396004ccb124785c95496a326dcb805a627785111631afc0f06e60cb"
+    },
+    {
+      "path": "sources.tar.gz",
+      "bytes": 20111927,
+      "sha256": "1a85fba8ad4e6054e3721a15362cdfdb3878484392ac67330b1b438aae99c375"
+    }
+  ]
+}

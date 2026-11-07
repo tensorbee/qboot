@@ -33,9 +33,13 @@ pub enum ModelError {
     #[error("output failed semantic checks")]
     SemanticInvalid { issues: Vec<Issue> },
     #[error(
-        "the model used its whole output allowance ({max_tokens} tokens) reasoning and wrote no complete answer; limit thinking for this model in [model.extra_body] (for Ollama: reasoning_effort = \"low\") or raise the role's max_tokens"
+        "the model hit its {max_tokens}-token output limit before completing a usable answer; reasoning used much of that allowance. Try a smaller question batch, a supported lower reasoning setting in [model.extra_body], or a larger role output allowance"
     )]
     ReasoningExhausted { max_tokens: u32 },
+    #[error(
+        "[model.extra_body] cannot replace qboot request field `{0}`; remove it so the bound prompt, model, schema and output limits remain intact"
+    )]
+    ReservedField(String),
     #[error("unknown schema `{0}`")]
     UnknownSchema(String),
     #[error("model output still invalid after {attempts} attempts: {last}")]
@@ -58,6 +62,7 @@ impl ModelError {
             ModelError::SchemaInvalid { .. } => "model.schema_invalid",
             ModelError::SemanticInvalid { .. } => "model.semantic_invalid",
             ModelError::ReasoningExhausted { .. } => "model.reasoning_exhausted",
+            ModelError::ReservedField(_) => "model.reserved_field",
             ModelError::UnknownSchema(_) => "model.schema_unknown",
             ModelError::Exhausted { .. } => "model.exhausted",
         }

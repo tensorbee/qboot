@@ -1,0 +1,9 @@
+[package]
+name = "qboot-rlimit-study"
+version = "0.0.0"
+edition = "2024"
+
+[workspace]
+
+[dependencies]
+rustix = { version = "=1.1.5", features = ["process"] }

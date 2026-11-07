@@ -33,7 +33,11 @@ fn bindings() -> String {
         out.push_str(&decl);
         out.push('\n');
     }
-    out
+    out.lines()
+        .map(str::trim_end)
+        .collect::<Vec<_>>()
+        .join("\n")
+        + "\n"
 }
 
 const DEMO_ROOT: &str = "~/work/doc-approvals";
@@ -93,6 +97,7 @@ fn q(
     category: &str,
     text: &str,
     why: &str,
+    recommendation_reason: &str,
     default: &str,
     options: &[&str],
 ) -> serde_json::Value {
@@ -101,6 +106,7 @@ fn q(
         "category": category,
         "question": text,
         "why": why,
+        "recommendation_reason": recommendation_reason,
         "proposed_default": default,
         "options": options,
         "blocks": [],
@@ -111,17 +117,14 @@ fn q(
 fn pilot_batch() -> String {
     serde_json::json!({
         "questions": [
-            q(1, "actors", "Who sends invitations to pilot users?", "Decides who needs an account and what they can do.", "Only the pilot coordinator.", &[]),
-            q(2, "goals", "What must the coordinator see at a glance?", "Shapes the home screen and the first story.", "Who finished and who is stuck.", &[]),
-            q(3, "non-goals", "Is onboarding content authored here?", "Authoring would add an editor and versioning.", "No; content lives elsewhere.", &[]),
-            q(4, "success measures", "What completion rate makes the pilot a success?", "Gives the pilot a pass mark.", "80% within two weeks.", &[]),
-            q(5, "external systems", "How are invitations delivered?", "Decides the first integration.", "Email through the company relay.", &["Email", "Slack", "Both"]),
-            q(6, "constraints", "Must it work without a network connection?", "Offline support changes storage and sync.", "No; online only.", &[]),
-        ],
-        "contradictions": [],
-        "coverage_view": []
-    })
-    .to_string()
+            q(1, "actors", "Who sends invitations to pilot users?", "This decides who needs an account.", "I recommend the coordinator because that is their existing role.", "Only the pilot coordinator.", &["Only the pilot coordinator.", "Coordinators and team managers."]),
+            q(2, "goals", "What must the coordinator see at a glance?", "This shapes the home screen.", "I recommend finished and stuck users because those are the next people to help.", "Who finished and who is stuck.", &["Who finished and who is stuck.", "Only the total completion rate."]),
+            q(3, "non-goals", "Is onboarding content authored here?", "This decides whether an editor is needed.", "I recommend keeping content elsewhere to keep the pilot small.", "No; content lives elsewhere.", &["No; content lives elsewhere.", "Yes; add content authoring."]),
+            q(4, "success measures", "What completion rate makes the pilot a success?", "This gives the pilot a pass mark.", "I recommend 80% in two weeks because it allows time to find early problems.", "80% within two weeks.", &["80% within two weeks.", "90% within one week."]),
+            q(5, "external systems", "How are invitations delivered?", "This decides the first integration.", "I recommend email because the company relay is already available.", "Email", &["Email", "Slack", "Both"]),
+            q(6, "constraints", "Must it work without a network connection?", "This decides whether offline storage and sync are needed.", "I recommend online only to keep the pilot simple.", "No; online only.", &["No; online only.", "Yes; work offline and sync later."]),
+        ], "contradictions": [], "coverage_view": []
+    }).to_string()
 }
 
 /// A reviewer with nothing to report for one lens.
@@ -189,6 +192,20 @@ fn stable_snapshot(mut snap: qboot_core::ProjectSnapshot, shown_as: &str) -> Pro
         let kind = id.split('-').nth(1).unwrap_or("review");
         format!("20261027093000-{kind}-{n:04}")
     };
+    let proposal_reports: std::collections::BTreeMap<_, _> = snap
+        .reviews
+        .iter()
+        .filter(|r| r.artifact == qboot_core::sprint0::proposal::KEY)
+        .map(|r| {
+            (
+                format!("docs/reports/reviews/{}-sprint0-proposal.md", r.run_id),
+                format!(
+                    "docs/reports/reviews/{}-sprint0-proposal.md",
+                    fixed_run(&r.run_id)
+                ),
+            )
+        })
+        .collect();
     for r in &mut snap.reviews {
         r.run_id = fixed_run(&r.run_id);
     }
@@ -198,6 +215,28 @@ fn stable_snapshot(mut snap: qboot_core::ProjectSnapshot, shown_as: &str) -> Pro
             f.call_id = format!("01JBQ7Z0000000000000001{:03}", i + 1);
         }
     };
+    if let Some(sprint) = &mut snap.sprint0 {
+        if let Some(proposal) = &mut sprint.proposal {
+            proposal.run_id = fixed_run(&proposal.run_id);
+            proposal.predecessor_run = proposal.predecessor_run.as_deref().map(fixed_run);
+            proposal.hash = qboot_core::hash::sha256_hex(b"stable reviewed plan preview");
+            proposal.prepared_at = FIXED_AT.into();
+            for review in &mut proposal.reviews {
+                panel(review);
+            }
+        }
+        for review in &mut sprint.reviews {
+            panel(review);
+        }
+        for task in &mut sprint.tasks {
+            task.state.elapsed_ms = if task.state.red_first { 2400 } else { 0 };
+            task.state.test_run = task.state.test_run.as_deref().map(fixed_run);
+            task.state.code_run = task.state.code_run.as_deref().map(fixed_run);
+            for review in &mut task.reviews {
+                panel(review);
+            }
+        }
+    }
     if let Some(pb) = &mut snap.playback
         && let Some(p) = &mut pb.review
     {
@@ -221,16 +260,22 @@ fn stable_snapshot(mut snap: qboot_core::ProjectSnapshot, shown_as: &str) -> Pro
     for e in &mut snap.escalations {
         e.run_id = fixed_run(&e.run_id);
         e.pending_file = qboot_core::review::pending_path(&e.run_id);
-        e.report = format!(
-            "docs/reports/reviews/20261027-093000-{}.md",
-            qboot_core::review::report_slug(&e.artifact)
-        );
+        e.report = if e.scope == qboot_core::sprint0::proposal::SCOPE {
+            format!("docs/reports/reviews/{}-sprint0-proposal.md", e.run_id)
+        } else {
+            format!(
+                "docs/reports/reviews/20261027-093000-{}.md",
+                qboot_core::review::report_slug(&e.artifact)
+            )
+        };
         for (i, a) in e.attempts.iter_mut().enumerate() {
             a.call_id = format!("01JBQ7Z0000000000000000{:03}", i + 1);
         }
     }
     for f in &mut snap.files {
-        if let Some(name) = f.path.strip_prefix("docs/reports/reviews/") {
+        if let Some(path) = proposal_reports.get(&f.path) {
+            f.path = path.clone();
+        } else if let Some(name) = f.path.strip_prefix("docs/reports/reviews/") {
             f.path = format!(
                 "docs/reports/reviews/20261027-093000-{}",
                 &name[16.min(name.len())..]
@@ -335,7 +380,9 @@ fn pilot_diagrams(label: &str, extra: bool) -> String {
             "category": "external systems",
             "question": "Does the mail relay need credentials?",
             "why": "Decides what the deployment must configure.",
-            "proposed_default": "No; the relay accepts intranet mail."
+            "recommendation_reason":"The internal relay already accepts intranet mail in this fixture.",
+            "proposed_default": "No; the relay accepts intranet mail.",
+            "options": ["No; the relay accepts intranet mail.", "Yes; configure a relay account."]
         }]) },
         "not_drawn": []
     })
@@ -358,6 +405,8 @@ fn playback_fixtures(dir: &Path) -> [serde_json::Value; 5] {
             "playback",
             vec![
                 ScriptedCall::new("interviewer", &pilot_batch()),
+                no_findings("faithfulness"),
+                no_findings("prose"),
                 ScriptedCall::new("answer-analyst", &pilot_analysis()),
                 no_findings("contradiction"),
                 ScriptedCall::new("playback", &pilot_diagrams("notifies via", false)),
@@ -500,6 +549,7 @@ fn pilot_review(ambiguity: Option<(&str, &str)>) -> Vec<qboot_testkit::mock::Scr
         findings("contradiction", serde_json::json!([])),
         findings("ambiguity", ambiguity),
         findings("testability", serde_json::json!([])),
+        findings("prose", serde_json::json!([])),
     ]
 }
 
@@ -520,6 +570,8 @@ fn drafting_fixtures(dir: &Path) -> [serde_json::Value; 5] {
             "The coordinator sees who finished, and who has made no progress for 3 days or more.";
         let mut calls = vec![
             ScriptedCall::new("interviewer", &pilot_batch()),
+            no_findings("faithfulness"),
+            no_findings("prose"),
             ScriptedCall::new("answer-analyst", &pilot_analysis()),
             no_findings("contradiction"),
             ScriptedCall::new("playback", &settled.to_string()),
@@ -671,6 +723,8 @@ fn interview_fixtures(dir: &Path) -> [serde_json::Value; 6] {
             "interview",
             vec![
                 ScriptedCall::new("interviewer", &pilot_batch()),
+                no_findings("faithfulness"),
+                no_findings("prose"),
                 ScriptedCall::new("answer-analyst", &pilot_analysis()),
                 no_findings("contradiction"),
             ],
@@ -697,8 +751,8 @@ fn interview_fixtures(dir: &Path) -> [serde_json::Value; 6] {
         let bad = |salt: &str| {
             serde_json::json!({
                 "questions": [
-                    q(1, "pricing", &format!("What should the pilot cost{salt}?"), "Pricing shapes the plan.", "Free for the pilot.", &[]),
-                    q(2, "actors", "Who sends invitations to pilot users?", "Decides who needs an account.", "Only the pilot coordinator.", &[]),
+                    q(1, "pricing", &format!("What should the pilot cost{salt}?"), "Pricing shapes the plan.", "I recommend a free pilot because it lets us learn before setting prices.", "Free for the pilot.", &["Free for the pilot.", "Charge a pilot fee."]),
+                    q(2, "actors", "Who sends invitations to pilot users?", "This decides who needs an account.", "I recommend the coordinator because invitations are their existing responsibility.", "Only the pilot coordinator.", &["Only the pilot coordinator.", "Coordinators and team managers."]),
                 ],
                 "contradictions": [],
                 "coverage_view": []
@@ -770,6 +824,160 @@ fn diagram_gallery() -> serde_json::Value {
 
 /// Boot payloads, file views and outcomes for mocked IPC (browser dev mode and
 /// Playwright), built from real fixture projects on disk.
+fn planning_fixtures(dir: &Path) -> (ProjectView, serde_json::Value) {
+    use qboot_core::planning::{self, artifacts};
+    use qboot_core::project::Project;
+    use serde_json::json;
+    let root = dir.join("backlog/pilot-app");
+    fs::create_dir_all(root.join("docs")).unwrap();
+    let write = |path: &str, text: &str| {
+        let p = root.join(path);
+        fs::create_dir_all(p.parent().unwrap()).unwrap();
+        fs::write(p, text).unwrap();
+    };
+    write(
+        "qboot.toml",
+        "[intake]\nname = 'pilot-app'\n\n[model]\ncontext_tokens = 32768\nbudget_ratio = 0.6\n",
+    );
+    write("CONVENTIONS.md", "# Conventions\nUse Rust.\n");
+    write(
+        "docs/requirements.toml",
+        "[[requirement]]\nid='R-VIS-001'\nlayer='vision'\ntext='Coordinators invite pilot users and track onboarding.'\n",
+    );
+    let apply = |changes: qboot_core::interview::Changes| {
+        for (path, text) in changes.files {
+            write(&path, &text);
+        }
+    };
+    let p = Project::load(&root).unwrap();
+    let titles = [
+        "Invite a pilot user",
+        "Read checklist progress",
+        "Reset a completed checklist",
+        "Flag a stuck pilot",
+        "Retry a failed invitation",
+    ];
+    let stories: Vec<_> = titles.iter().enumerate().map(|(i, title)| json!({
+        "key":format!("tmp:{}",i+2),"epic":"tmp:1","title":title,"role":"Coordinator","capability":title.to_lowercase(),"outcome":"the pilot can finish onboarding",
+        "acceptance":[{"given":"a coordinator with access","when":title.to_lowercase(),"then":"the pilot's progress is recorded","traces":["R-VIS-001"]}],
+        "depends_on":if i == 3 {vec!["tmp:4"]} else {vec![]},"priority":i.min(3)+1,"screens":if i==0 {vec!["invite"]} else {vec![]},"walking_skeleton":i==0,"traces":["R-VIS-001"]
+    })).collect();
+    let set = json!({"epics":[{"key":"tmp:1","title":"Pilot onboarding","traces":["R-VIS-001"]}],"stories":stories,"new_questions":[]});
+    apply(artifacts::apply_stories(&p, &serde_json::from_value(set).unwrap(), FIXED_AT).0);
+    let mut p = Project::load(&root).unwrap();
+    for i in 0..3 {
+        p.backlog.stories[i].refine_started = true;
+        p.backlog.stories[i].interview_closed = i < 2;
+    }
+    let mut changes = qboot_core::interview::Changes::default();
+    artifacts::save_backlog(&mut changes, &p.backlog);
+    apply(changes);
+    for id in ["STORY-001", "STORY-002"] {
+        let p = Project::load(&root).unwrap();
+        let list = json!({"story":id,"tests":[{"name":"coordinator_action_records_progress","given":"an authenticated coordinator","when":"the action succeeds","then":"progress is stored and shown","covers":["AC1"]},{"name":"pilot_cannot_use_coordinator_action","given":"an authenticated pilot","when":"the coordinator action is requested","then":"access is denied","covers":["AC1"]}]});
+        apply(artifacts::apply_tests(
+            &p,
+            &serde_json::from_value(list).unwrap(),
+        ));
+    }
+    let p = Project::load(&root).unwrap();
+    let mut diagram: serde_json::Value = serde_json::from_str(include_str!(
+        "../../qboot-diagram/fixtures/wireframe-small.json"
+    ))
+    .unwrap();
+    diagram["name"] = json!("story-001-invite");
+    diagram["title"] = json!("Invite a pilot user");
+    diagram["wireframe"]["screen"] = json!("Invite a pilot user");
+    diagram["wireframe"]["lines"] = json!([
+        "Invite a pilot user",
+        "",
+        "Email     [________________]",
+        "",
+        "[ Send invitation ]",
+        "",
+        "!! Use a valid email address"
+    ]);
+    diagram["wireframe"]["annotations"] = json!([{"id":"email","line":2,"label":"pilot email","tags":["AC1"]},{"id":"send","line":4,"label":"queues a sign-in link","tags":["AC1"]},{"id":"error","line":6,"label":"invalid address","tags":["AC1"]}]);
+    let set = json!({"diagrams":[diagram],"new_questions":[],"not_drawn":[]});
+    apply(
+        qboot_core::playback::apply_scoped(
+            &p,
+            "story:STORY-001",
+            &planning::wireframe_dir("STORY-001"),
+            &serde_json::from_value(set).unwrap(),
+            "fixture-wireframes",
+            FIXED_AT,
+        )
+        .0,
+    );
+    let p = Project::load(&root).unwrap();
+    let cards = json!({"tasks":[{"key":"tmp:1","title":"Queue a pilot invitation","story":"STORY-001","files":["new:src/invite.rs"],"contract":{"language":"rust","code":"fn invite(email: &str) -> Result<(), InviteError>;"},"behaviour":[{"text":"Validate coordinator access, validate email and queue the sign-in link.","traces":["AC1"]}],"tests":[{"name":"coordinator_action_records_progress","covers":["AC1"]},{"name":"pilot_cannot_use_coordinator_action","covers":["AC1"]}],"edge_cases":["Reject invalid email before queueing."],"depends_on":[],"est_lines":120,"context_files":["CONVENTIONS.md"]}]});
+    apply(artifacts::apply_tasks(
+        &p,
+        "STORY-001",
+        &serde_json::from_value(cards).unwrap(),
+    ));
+    let p = Project::load(&root).unwrap();
+    apply(qboot_core::interview::start(&p, "story:STORY-001"));
+    let batch = json!({"questions":[{"key":"tmp:1","category":"permissions","question":"Who may invite pilot users?","why":"Controls access to coordinator actions.","proposed_default":"Coordinators only","options":["Coordinators only", "Any signed-in user"],"blocks":[],"priority":1}],"contradictions":[],"coverage_view":[]});
+    apply(
+        qboot_core::interview::apply_batch(
+            &p,
+            "story:STORY-001",
+            &serde_json::from_value(batch).unwrap(),
+            FIXED_AT,
+        )
+        .0,
+    );
+    let p = Project::load(&root).unwrap();
+    apply(
+        qboot_core::interview::set_answer(
+            &p,
+            "story:STORY-001",
+            "Q-STY-001",
+            &qboot_core::formats::round::Answer::Default,
+        )
+        .unwrap(),
+    );
+    let p = Project::load(&root).unwrap();
+    apply(
+        qboot_core::interview::apply_analysis(
+            &p,
+            "story:STORY-001",
+            &serde_json::from_value(json!({})).unwrap(),
+            FIXED_AT,
+        )
+        .0,
+    );
+    let mut state = qboot_core::state::StateFile::default();
+    for layer in [Layer::Vision, Layer::Architecture, Layer::Contracts] {
+        let files = qboot_core::hash::layer_artifacts(&root, layer);
+        let (hash, hashes) = qboot_core::hash::approval_hash(&root, &files).unwrap();
+        let record = state.get_mut(layer);
+        record.state = qboot_core::LayerState::Approved;
+        record.approved_hash = Some(hash);
+        record.artifacts = files;
+        record.artifact_hashes = hashes;
+    }
+    state.get_mut(Layer::Backlog).state = qboot_core::LayerState::Drafting;
+    state.refresh_phase();
+    write(".qboot/state.toml", &state.write());
+    let engine = Engine::open(&root, true).unwrap();
+    let details: serde_json::Map<String, serde_json::Value> = titles
+        .iter()
+        .enumerate()
+        .map(|(i, _)| {
+            let id = format!("STORY-{:03}", i + 1);
+            let view = engine.story(&id).unwrap();
+            (id, serde_json::to_value(view).unwrap())
+        })
+        .collect();
+    (
+        stable_snapshot(engine.snapshot(), "~/work/pilot-app"),
+        serde_json::Value::Object(details),
+    )
+}
+
 fn fixtures() -> String {
     let dir = tempfile::tempdir().expect("tempdir");
     let demo_root =
@@ -828,6 +1036,11 @@ fn fixtures() -> String {
     };
 
     let mut views = serde_json::Map::new();
+    fs::write(
+        demo_root.join("docs/reference.pdf"),
+        b"%PDF-1.7\nprivate binary stream",
+    )
+    .expect("binary fixture");
     for path in [
         "docs/vision.md",
         "docs/requirements.toml",
@@ -835,6 +1048,7 @@ fn fixtures() -> String {
         "docs/interview/architecture/round-03.md",
         "docs/diagrams/vision/context.json",
         "CONVENTIONS.md",
+        "docs/reference.pdf",
     ] {
         let v = demo_engine.view(path).expect("view");
         views.insert(path.into(), serde_json::to_value(v).expect("json"));
@@ -941,12 +1155,14 @@ fn fixtures() -> String {
         boot(after),
         boot(escalated),
     );
+    let (backlog_view, backlog_stories) = planning_fixtures(dir.path());
+    let backlog_boot = boot(serde_json::to_value(backlog_view).expect("backlog"));
     let checks: Vec<serde_json::Value> = CheckId::ALL
         .iter()
         .map(|id| serde_json::json!({"id": id, "title": id.title()}))
         .collect();
     let json = |v: &dyn erased::Json| v.pretty();
-    format!(
+    let mut output = format!(
         "{HEADER}\nimport type {{\n  Boot,\n  CheckId,\n  DiagramView,\n  DocumentView,\n  FileView,\n  InitReport,\n  InitStart,\n  Layout,\n  Outcome,\n  ProjectPeek,\n  SettingsView,\n}} from \"./bindings.gen\";\n\n\
          export const demoBoot: Boot = {};\n\n\
          export const welcomeBoot: Boot = {};\n\n\
@@ -1034,7 +1250,80 @@ fn fixtures() -> String {
         json(&dr_pass),
         json(&dr_approved),
         json(&diagram_gallery()),
-    )
+    );
+    output.push_str(&format!("\nexport const backlogBoot: Boot = {};\n\nexport const backlogStories: Record<string, import(\"./bindings.gen\").StoryView> = {};\n", json(&backlog_boot), json(&backlog_stories)));
+    let calls_root =
+        qboot_testkit::demo::write_demo(&dir.path().join("calls")).expect("calls demo");
+    qboot_testkit::calls::write(&calls_root).expect("call logs");
+    let calls_engine = Engine::open(&calls_root, true).expect("calls engine");
+    let call_list = calls_engine.calls().expect("calls");
+    let call_details: std::collections::BTreeMap<_, _> = call_list
+        .calls
+        .iter()
+        .map(|call| {
+            (
+                call.path.clone(),
+                calls_engine.call(&call.path).expect("call detail"),
+            )
+        })
+        .collect();
+    output.push_str(&format!("\nexport const callList: import(\"./bindings.gen\").CallList = {};\n\nexport const callDetails: Record<string, import(\"./bindings.gen\").CallDetail> = {};\n",json(&call_list),json(&call_details)));
+    let (sprint_proposed, sprint_stale_proposal, sprint_planned, sprint_ready) = rt
+        .block_on(qboot_testkit::sprint0::ui_views(
+            &dir.path().join("sprint0"),
+        ))
+        .expect("Sprint 0 engine fixtures");
+    let sprint_proposed = boot(
+        serde_json::to_value(stable_snapshot(sprint_proposed.project, "~/work/sample")).unwrap(),
+    );
+    let sprint_stale_proposal = boot(
+        serde_json::to_value(stable_snapshot(
+            sprint_stale_proposal.project,
+            "~/work/sample",
+        ))
+        .expect("stale proposal"),
+    );
+    let sprint_planned = boot(
+        serde_json::to_value(stable_snapshot(sprint_planned.project, "~/work/sample"))
+            .expect("planned"),
+    );
+    let sprint_ready = boot(
+        serde_json::to_value(stable_snapshot(sprint_ready.project, "~/work/sample"))
+            .expect("ready"),
+    );
+    output.push_str(&format!(
+        "\nexport const sprintStaleProposalBoot: Boot = {};\n",
+        json(&sprint_stale_proposal)
+    ));
+    output.push_str(&format!(
+        "\nexport const sprintProposedBoot: Boot = {};\n",
+        json(&sprint_proposed)
+    ));
+    output.push_str(&format!("\nexport const sprintPlannedBoot: Boot = {};\n\nexport const sprintReadyBoot: Boot = {};\n",json(&sprint_planned),json(&sprint_ready)));
+    let sources = rt
+        .block_on(qboot_testkit::source_views::ui_views(
+            &dir.path().join("sources"),
+            &qboot_app::extractor::bundled_worker().expect("prepared source worker"),
+        ))
+        .expect("real source fixtures");
+    let sources_boot = boot(serde_json::to_value(sources.project).expect("source project"));
+    let source_states: std::collections::BTreeMap<_, _> = sources
+        .observations
+        .into_iter()
+        .map(|(name, sources)| {
+            (
+                name,
+                qboot_app::projects::SourceServiceView {
+                    sources,
+                    worker_available: true,
+                    worker_problem: None,
+                    extraction_running: false,
+                },
+            )
+        })
+        .collect();
+    output.push_str(&format!("\n/** Real core observations and bundled-worker results; watcher head IDs normalized for UI fixtures. */\nexport const sourcesBoot: Boot = {};\nexport const sourceStates: Record<string, import(\"./bindings.gen\").SourceServiceView> = {};\nexport const sourceDetails: Record<string, Record<string, import(\"./bindings.gen\").DocumentSource>> = {};\nexport const sourceProjects: Record<string, import(\"./bindings.gen\").ProjectView> = {};\nexport const sourceFiles: Record<string, Record<string, import(\"./bindings.gen\").FileView>> = {};\n",json(&sources_boot),json(&source_states),json(&sources.details),json(&sources.projects),json(&sources.files)));
+    output
 }
 
 mod erased {
@@ -1064,10 +1353,23 @@ fn bindings_are_up_to_date() {
             fs::write(&path, &content).expect("write bindings");
         } else {
             let current = fs::read_to_string(&path).unwrap_or_default();
+            let difference = current
+                .lines()
+                .zip(content.lines())
+                .enumerate()
+                .find(|(_, (old, new))| old != new)
+                .map(|(n, (old, new))| format!("line {}: saved {old:?}; generated {new:?}", n + 1))
+                .unwrap_or_else(|| {
+                    format!(
+                        "saved {} lines; generated {} lines",
+                        current.lines().count(),
+                        content.lines().count()
+                    )
+                });
             assert!(
                 current == content,
-                "{} is out of date: run `cargo xtask bindings`",
-                path.display()
+                "{} is out of date: run `cargo xtask bindings`\n{difference}",
+                path.display(),
             );
         }
     }

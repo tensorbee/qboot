@@ -1,0 +1,23 @@
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.12s
+     Running tests/interview.rs (target/debug/deps/interview-a44822252c8df96d)
+
+running 1 test
+test escalation_fix_it_myself_resumes_when_the_file_changes ... FAILED
+
+failures:
+
+---- escalation_fix_it_myself_resumes_when_the_file_changes stdout ----
+
+thread 'escalation_fix_it_myself_resumes_when_the_file_changes' (58890916) panicked at crates/qboot-core/tests/interview.rs:714:5:
+assertion `left == right` failed: an unchanged candidate must remain waiting for an actual edit
+  left: 3
+ right: 2
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    escalation_fix_it_myself_resumes_when_the_file_changes
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 29 filtered out; finished in 0.57s
+
+error: test failed, to rerun pass `-p qboot-core --test interview`

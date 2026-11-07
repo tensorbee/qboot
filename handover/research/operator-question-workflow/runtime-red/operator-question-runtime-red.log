@@ -1,0 +1,40 @@
+   Compiling qboot-core v0.1.0 (/private/tmp/qboot-m11-feature-capability-work/crates/qboot-core)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 12.10s
+     Running tests/operator_questions.rs (target/debug/deps/operator_questions-5bca16e60916759e)
+
+running 3 tests
+test contradiction_choices_survive_canonical_store_and_question_document ... FAILED
+test supplied_non_round_choices_survive_canonical_store_and_question_document ... FAILED
+test generated_question_schemas_require_two_distinct_options_and_an_explanation ... FAILED
+
+failures:
+
+---- contradiction_choices_survive_canonical_store_and_question_document stdout ----
+
+thread 'contradiction_choices_survive_canonical_store_and_question_document' (65391483) panicked at crates/qboot-core/tests/operator_questions.rs:124:5:
+assertion `left == right` failed
+  left: []
+ right: ["The assigned user", "The coordinator"]
+
+---- supplied_non_round_choices_survive_canonical_store_and_question_document stdout ----
+
+thread 'supplied_non_round_choices_survive_canonical_store_and_question_document' (65391485) panicked at crates/qboot-core/tests/operator_questions.rs:97:5:
+assertion `left == right` failed
+  left: []
+ right: ["The assigned user", "The coordinator"]
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- generated_question_schemas_require_two_distinct_options_and_an_explanation stdout ----
+
+thread 'generated_question_schemas_require_two_distinct_options_and_an_explanation' (65391484) panicked at crates/qboot-core/tests/operator_questions.rs:67:13:
+question_batch accepted missing/distinct choices
+
+
+failures:
+    contradiction_choices_survive_canonical_store_and_question_document
+    generated_question_schemas_require_two_distinct_options_and_an_explanation
+    supplied_non_round_choices_survive_canonical_store_and_question_document
+
+test result: FAILED. 0 passed; 3 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+error: test failed, to rerun pass `-p qboot-core --test operator_questions`

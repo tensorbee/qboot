@@ -23,6 +23,8 @@ fn id(action: MenuAction) -> &'static str {
         MenuAction::ZoomReset => "zoom_reset",
         MenuAction::KeyboardShortcuts => "keyboard_shortcuts",
         MenuAction::Doctor => "doctor",
+        MenuAction::Calls => "calls",
+        MenuAction::ExportDiagrams => "export_diagrams",
         MenuAction::Settings => "settings",
         MenuAction::OpenInEditor => "open_in_editor",
         MenuAction::RevealInFinder => "reveal_in_finder",
@@ -43,7 +45,7 @@ fn id(action: MenuAction) -> &'static str {
     }
 }
 
-const ACTIONS: [MenuAction; 26] = [
+const ACTIONS: [MenuAction; 28] = [
     MenuAction::CommandPalette,
     MenuAction::ToggleSidebar,
     MenuAction::ToggleInspector,
@@ -53,6 +55,8 @@ const ACTIONS: [MenuAction; 26] = [
     MenuAction::ZoomReset,
     MenuAction::KeyboardShortcuts,
     MenuAction::Doctor,
+    MenuAction::Calls,
+    MenuAction::ExportDiagrams,
     MenuAction::Settings,
     MenuAction::OpenInEditor,
     MenuAction::RevealInFinder,
@@ -135,6 +139,7 @@ pub fn build<R: Runtime>(app: &AppHandle<R>) -> tauri::Result<Menu<R>> {
             &MenuItem::with_id(app, NEW_PROJECT, "New Project…", true, Some("CmdOrCtrl+N"))?,
             &MenuItem::with_id(app, OPEN_FOLDER, "Open Folder…", true, Some("CmdOrCtrl+O"))?,
             &open_recent,
+            &item(MenuAction::ExportDiagrams, "Export Diagrams…", None)?,
             &PredefinedMenuItem::separator(app)?,
             &item(MenuAction::CloseWindow, "Close Window", Some("CmdOrCtrl+W"))?,
             &PredefinedMenuItem::separator(app)?,
@@ -223,13 +228,13 @@ pub fn build<R: Runtime>(app: &AppHandle<R>) -> tauri::Result<Menu<R>> {
             &item(MenuAction::CheckGates, "Check Gates", None)?,
         ],
     )?;
-    // Calls (the call log screen) arrives with its milestone.
     let model = Submenu::with_items(
         app,
         "Model",
         true,
         &[
             &item(MenuAction::Doctor, "Doctor", Some("CmdOrCtrl+D"))?,
+            &item(MenuAction::Calls, "Calls", Some("CmdOrCtrl+Shift+L"))?,
             &item(
                 MenuAction::CancelCall,
                 "Cancel Call",

@@ -1,0 +1,4 @@
+   Compiling qboot-core v0.1.0 (/private/tmp/qboot-m11-watch-observation-probe/crates/qboot-core)
+   Compiling qboot-extract-worker v0.1.0 (/private/tmp/qboot-m11-watch-observation-probe/crates/qboot-extract-worker)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 3.56s
+  Executable tests/engine.rs (/private/tmp/qboot-m11-watch-observation-probe-target/debug/deps/engine-9f88eb241af25fc8)

@@ -1,0 +1,10 @@
+[
+  {
+    "name": "qwen3.8:27b",
+    "model": "qwen3.8:27b",
+    "size": 16795933080,
+    "size_vram": 16795933080,
+    "context_length": 65536,
+    "expires_at": "2026-11-06T21:56:24.01311Z"
+  }
+]

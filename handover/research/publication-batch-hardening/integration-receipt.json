@@ -1,0 +1,22 @@
+[
+  {
+    "path": "crates/qboot-core/src/execution.rs",
+    "previous_sha256": "d86591bf2b3476e0fb738da9d38066ccae4fc77c69c05ce8b9cce00e65905962",
+    "sha256": "4f12d69398c7451562f8ddb102ecb885a089e44becbdfbba36894dd52feb4e71"
+  },
+  {
+    "path": "crates/qboot-core/src/execution/publication.rs",
+    "previous_sha256": "d47dc26d2ca21e5711652e67efce849fd0b26f2048618ab544c61779253fa1e6",
+    "sha256": "2043623cab4a06e471ea8e4f24ca9984729a024e8793c6e79222ce6ce23a91d4"
+  },
+  {
+    "path": "crates/qboot-core/src/execution/publication/batch.rs",
+    "previous_sha256": null,
+    "sha256": "ee707565869359c8da29ddff139757212555e0438f080f9be8d0fd6ab3beb593"
+  },
+  {
+    "path": "crates/qboot-core/src/fsio/confined.rs",
+    "previous_sha256": "c26b0bb123f6cb04d8528825b9d1c559f74ccb9ec147c98bad741a24063fb7e2",
+    "sha256": "aaf6cc08e381ad4c0d638bf82f83f84c94bad6079c781326074fd390cba998c4"
+  }
+]

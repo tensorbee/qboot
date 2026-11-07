@@ -1,0 +1,23 @@
+   Compiling qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+   Compiling qboot-testkit v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-testkit)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 3.71s
+     Running tests/interview.rs (target/debug/deps/interview-4bd63056bece5642)
+
+running 1 test
+test a_new_editor_save_cannot_be_clobbered_or_accepted_over_a_delayed_repair ... FAILED
+
+failures:
+
+---- a_new_editor_save_cannot_be_clobbered_or_accepted_over_a_delayed_repair stdout ----
+
+thread 'a_new_editor_save_cannot_be_clobbered_or_accepted_over_a_delayed_repair' (62041266) panicked at crates/qboot-core/tests/interview.rs:2624:9:
+a review of older candidate bytes was published after a new save
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    a_new_editor_save_cannot_be_clobbered_or_accepted_over_a_delayed_repair
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 38 filtered out; finished in 0.90s
+
+error: test failed, to rerun pass `-p qboot-core --test interview`

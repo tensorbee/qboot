@@ -1,0 +1,409 @@
+{
+  "call_id": "01M6SWGA6GZETEGYV9MQTHM24P",
+  "scope": "question-review-regression",
+  "role": "reviewer",
+  "schema": "question_assessment",
+  "model": "qwen3.8:27b",
+  "base_url": "http://127.0.0.1:11434/v1",
+  "started_at": "2026-11-07T02:13:21.744981Z",
+  "status": "ok",
+  "error_code": null,
+  "attempts": [
+    {
+      "attempt": 1,
+      "request": {
+        "max_tokens": 4000,
+        "messages": [
+          {
+            "content": "You review one artifact through one lens. You did not write it and you owe it\nnothing. Someone will act on it without being able to ask questions.\n\nYour lens: prose.\nIs the language clear, direct and appropriate for this document's audience? Use consistent project terminology. Cite concrete passages with vague, misleading, repetitive or unnecessarily complex prose and suggest a correction. Preserve identifiers, quotations, numbers, negation, obligations and exceptions. Distinguish proposed, implemented, verified and approved claims. Style preferences are minor/advisory; unsupported completion claims, changed meaning and ambiguous contractual behaviour can block. Do not invent project facts or universal punctuation bans. For operator questions, check plain English, one decision, useful distinct choices, an explained recommendation and the ability to write a different answer. A recommendation must preserve approved intent and must not silently resolve an ambiguity.\n\nEvery finding must carry evidence that can be checked mechanically:\n- `excerpt`: words copied exactly from the artifact;\n- `contradiction`: an exact excerpt plus a second excerpt or the ID it conflicts with;\n- `missing_id`: an ID from the inputs that the artifact should cite or cover but does not;\n- `counterexample`: (code only) one complete test that the code should pass but does not;\n- `check`: the id of a deterministic check you expect to fail.\nA finding whose evidence cannot be found is thrown away, so do not guess.\n\nSeverity `blocking` = someone would build or ship the wrong thing. Use `fix` when the\nfix needs no new information and `question_for_user` when it needs a decision.\n`question_for_user` is a complete object with question, why, recommendation_reason, proposed_default and options. Never supply both a fix and a question in one finding.\nAn empty `findings` list is a valid, good answer.\nWhen reviewing operator questions, check that the alternatives answer the same\nsingle decision, do not repeat another question, and fit the current design layer.\nThe recommendation_reason must justify the exact recommended choice, rather than\nrepeat its impact. Vision asks about business intent and everyday constraints;\nimplementation choices belong in later layers unless already imposed by the owner.\nFor questions, check all choices and reasons as carefully as the question sentence.\nIf choosing one option also settles unrelated permissions, screens or sign-in,\nidentify the bundled decisions and request separate questions. Unexplained technical\nterms that prevent an ordinary owner from choosing are a usability issue, not a\npunctuation preference. Recommendations may suggest a tradeoff; they must not invent\nowner intent, declare extra features necessary, or treat a smaller scope as wrong.\nAn incomplete actor list is not a prohibition on other actors. Distinguish a missing\nfact from an actual contradiction. For contradiction evidence, both excerpts must\nbe exact input/artifact text, with your inference only in claim, never in against.\n\n\nWhen suggesting a corrected test expectation, derive the replacement from the\ncited contract again. Check arithmetic, units, byte boundaries and exact literal\ncharacters. A valid contradiction excerpt does not verify a suggested fix; do\nnot drop accents, normalize text or copy an earlier proposal without checking it.\n\nMake one contract-bound pass. Apply the exact stated predicates; do not invent\nextra requirements. Reconsider a resolved case only when you have a new concrete\ncounterexample. Report every evidenced finding. If none survives verification,\nemit the schema-valid empty findings object promptly. Do not list passing cases.\n\nDo not praise. Do not restate the artifact. Output one JSON object matching the\nschema. No other text.\n\n\nEvery question you ask the operator, including a contradiction, must offer two to\nsix concrete choices in plain English. `proposed_default` must exactly match one\nchoice. In `why`, explain what the decision affects. In `recommendation_reason`,\nexplain why you recommend that exact choice for this project. Ask for one decision at a time. The operator may always write their own\nanswer when none fits; do not include a fake \"Other\" option. A recommendation is\nnot approval and must never replace an unresolved operator decision. Raise\nambiguities rather than silently deciding new behaviour or policy.\nFor this operator question, identify the single matter being asked and compare every option on that matter. Try to describe an operator preference that satisfies every settled input but accepts one clause of an option while rejecting another. Also check whether two options give the same primary answer but vary an additional permission, mechanism or policy. A list of people can be one actor-set choice; the word and alone proves no defect. If a concrete combination exposes multiple decisions, quote the exact candidate passage using excerpt evidence and explain the combination in claim. Keep hypothetical reasoning separate from source facts. Suggest asking the decisions separately or varying only the asked matter; do not choose new product behaviour or a new recommended answer. Check all fields remain complete and plain English. Report genuine defects only.\nReturn question_assessment JSON for the prose lens. In question_checks cover EVERY question and contradiction by its exact zero-based JSON pointer (/questions/0 or /contradictions/0), including EVERY option once by index. Copy the exact question text into primary_axis; do not paraphrase, broaden or reinterpret the asked matter. Answer precisely that question. For a question beginning Who, primary_answer labels must name only the people, groups or roles responsible for the asked action. Use short role noun phrases, not action descriptions, capabilities, interaction models or login/viewing conditions. Reuse identical role labels whenever two choices assign the same people; their different actions or extra permissions cannot make those people different. For each option project only its answer on that axis as primary_answer, an array of short literal labels copied from that SAME option (case-insensitive matches allowed). Reuse the same labels for the same primary answer across options. An actor-set choice may have several labels; conjunction alone is not an extra decision. In extra_commitments quote exact option-local text for each additional unsettled permission, mechanism or policy bundled with the primary answer; explain the added decision. Do not list context already settled in the supplied inputs as an added decision. Distinct options giving the same primary answer while varying an additional decision need repair. Keep proposed tradeoffs separate from claims of settled owner intent. Give ruling pass, repair or uncertain, and a plain-English explanation. Empty findings does not replace these checks. An honest failing or uncertain assessment is valid output; do not relabel it merely to obtain pass. Use empty question_checks only if the artifact contains no decisions. Report genuine defects only.",
+            "role": "system"
+          },
+          {
+            "content": "# Context\n\n## What the artifact must honour\n{\n  \"inputs\": {\n    \"active_requirements\": [\n      {\n        \"id\": \"R-VIS-001\",\n        \"text\": \"The app manages workshop bookings.\"\n      },\n      {\n        \"id\": \"R-VIS-002\",\n        \"text\": \"Organizers arrange workshops and participants attend them.\"\n      }\n    ],\n    \"provisional_assumptions\": []\n  }\n}\n\n## Artifact to review\n# Operator decisions: questions\n\n## Decision 1\n{\n  \"blocks\": [\n    \"vision:goals\"\n  ],\n  \"category\": \"actors\",\n  \"key\": \"tmp:1\",\n  \"options\": [\n    \"Organizers\",\n    \"Participants\",\n    \"Organizers and participants\"\n  ],\n  \"priority\": 1,\n  \"proposed_default\": \"Organizers and participants\",\n  \"question\": \"Who should use the workshop booking app?\",\n  \"recommendation_reason\": \"I suggest both groups so the app can support people attending and arranging workshops, although that makes the first version broader.\",\n  \"why\": \"This determines whose work the app needs to support.\"\n}\n\n# Task\nReview this vision question batch for prose.\n",
+            "role": "user"
+          }
+        ],
+        "model": "qwen3.8:27b",
+        "reasoning_effort": "low",
+        "response_format": {
+          "json_schema": {
+            "name": "question_assessment",
+            "schema": {
+              "additionalProperties": false,
+              "properties": {
+                "findings": {
+                  "items": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "claim": {
+                        "maxLength": 300,
+                        "minLength": 1,
+                        "type": "string"
+                      },
+                      "evidence": {
+                        "anyOf": [
+                          {
+                            "additionalProperties": false,
+                            "properties": {
+                              "doc": {
+                                "maxLength": 120,
+                                "type": "string"
+                              },
+                              "excerpt": {
+                                "description": "Exact words from the artifact.",
+                                "maxLength": 200,
+                                "type": "string"
+                              },
+                              "kind": {
+                                "const": "excerpt"
+                              }
+                            },
+                            "required": [
+                              "kind",
+                              "doc",
+                              "excerpt"
+                            ],
+                            "type": "object"
+                          },
+                          {
+                            "additionalProperties": false,
+                            "properties": {
+                              "against": {
+                                "description": "A second exact excerpt from the artifact, or an ID it conflicts with.",
+                                "maxLength": 200,
+                                "type": "string"
+                              },
+                              "excerpt": {
+                                "maxLength": 200,
+                                "type": "string"
+                              },
+                              "kind": {
+                                "const": "contradiction"
+                              }
+                            },
+                            "required": [
+                              "kind",
+                              "excerpt",
+                              "against"
+                            ],
+                            "type": "object"
+                          },
+                          {
+                            "additionalProperties": false,
+                            "properties": {
+                              "id": {
+                                "description": "What review evidence may cite (spec/15 §5): a trace id, a story acceptance criterion (STORY-NNN/AC1), or a state transition (transition:<diagram>/<id>).",
+                                "pattern": "^(R-(VIS|ARC|CON|BLG|STY)-[0-9]{3}|A-((VIS|ARC|CON|BLG|STY)-[0-9]{3}|INTAKE-I[0-9]{1,2})|ADR-[0-9]{4}|STORY-[0-9]{3}/AC[0-9]{1,2}|transition:[a-z][a-z0-9-]{0,47}/[a-z][a-z0-9_-]{0,31})$",
+                                "type": "string"
+                              },
+                              "kind": {
+                                "const": "missing_id"
+                              }
+                            },
+                            "required": [
+                              "kind",
+                              "id"
+                            ],
+                            "type": "object"
+                          },
+                          {
+                            "additionalProperties": false,
+                            "properties": {
+                              "covers": {
+                                "description": "What review evidence may cite (spec/15 §5): a trace id, a story acceptance criterion (STORY-NNN/AC1), or a state transition (transition:<diagram>/<id>).",
+                                "pattern": "^(R-(VIS|ARC|CON|BLG|STY)-[0-9]{3}|A-((VIS|ARC|CON|BLG|STY)-[0-9]{3}|INTAKE-I[0-9]{1,2})|ADR-[0-9]{4}|STORY-[0-9]{3}/AC[0-9]{1,2}|transition:[a-z][a-z0-9-]{0,47}/[a-z][a-z0-9_-]{0,31})$",
+                                "type": "string"
+                              },
+                              "kind": {
+                                "const": "counterexample"
+                              },
+                              "test_code": {
+                                "description": "One test in the project's test framework that the artifact should pass but does not.",
+                                "maxLength": 4000,
+                                "type": "string"
+                              },
+                              "test_name": {
+                                "pattern": "^[A-Za-z_][A-Za-z0-9_]{2,80}$",
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "kind",
+                              "test_name",
+                              "test_code"
+                            ],
+                            "type": "object"
+                          },
+                          {
+                            "additionalProperties": false,
+                            "properties": {
+                              "check": {
+                                "description": "A deterministic check id, e.g. G5 or lint.",
+                                "maxLength": 40,
+                                "type": "string"
+                              },
+                              "kind": {
+                                "const": "check"
+                              }
+                            },
+                            "required": [
+                              "kind",
+                              "check"
+                            ],
+                            "type": "object"
+                          }
+                        ]
+                      },
+                      "fix": {
+                        "maxLength": 300,
+                        "type": "string"
+                      },
+                      "question_for_user": {
+                        "additionalProperties": false,
+                        "properties": {
+                          "options": {
+                            "items": {
+                              "maxLength": 300,
+                              "minLength": 1,
+                              "type": "string"
+                            },
+                            "maxItems": 6,
+                            "minItems": 2,
+                            "type": "array",
+                            "uniqueItems": true
+                          },
+                          "proposed_default": {
+                            "description": "Exactly one offered option; never an answer until the operator submits it.",
+                            "maxLength": 300,
+                            "minLength": 1,
+                            "type": "string"
+                          },
+                          "question": {
+                            "maxLength": 300,
+                            "minLength": 1,
+                            "type": "string"
+                          },
+                          "recommendation_reason": {
+                            "description": "Why this exact offered choice is recommended for this project, in plain English. This is separate from the decision impact.",
+                            "maxLength": 300,
+                            "minLength": 1,
+                            "type": "string"
+                          },
+                          "why": {
+                            "description": "What this decision changes or unblocks, in plain English.",
+                            "maxLength": 300,
+                            "minLength": 1,
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "question",
+                          "why",
+                          "proposed_default",
+                          "options",
+                          "recommendation_reason"
+                        ],
+                        "type": "object"
+                      },
+                      "severity": {
+                        "enum": [
+                          "blocking",
+                          "major",
+                          "minor"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "severity",
+                      "claim",
+                      "evidence"
+                    ],
+                    "type": "object"
+                  },
+                  "maxItems": 20,
+                  "type": "array"
+                },
+                "lens": {
+                  "enum": [
+                    "faithfulness",
+                    "contradiction",
+                    "gaps",
+                    "ambiguity",
+                    "testability",
+                    "edge_cases",
+                    "spec_conformance",
+                    "interface_consistency",
+                    "scope",
+                    "completeness",
+                    "prose"
+                  ]
+                },
+                "question_checks": {
+                  "items": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "explanation": {
+                        "maxLength": 300,
+                        "minLength": 1,
+                        "type": "string"
+                      },
+                      "options": {
+                        "items": {
+                          "additionalProperties": false,
+                          "properties": {
+                            "extra_commitments": {
+                              "items": {
+                                "additionalProperties": false,
+                                "properties": {
+                                  "decision": {
+                                    "maxLength": 160,
+                                    "minLength": 1,
+                                    "type": "string"
+                                  },
+                                  "excerpt": {
+                                    "maxLength": 200,
+                                    "minLength": 1,
+                                    "type": "string"
+                                  }
+                                },
+                                "required": [
+                                  "excerpt",
+                                  "decision"
+                                ],
+                                "type": "object"
+                              },
+                              "maxItems": 6,
+                              "minItems": 0,
+                              "type": "array"
+                            },
+                            "index": {
+                              "maximum": 5,
+                              "minimum": 0,
+                              "type": "integer"
+                            },
+                            "primary_answer": {
+                              "items": {
+                                "maxLength": 100,
+                                "minLength": 1,
+                                "type": "string"
+                              },
+                              "maxItems": 6,
+                              "minItems": 1,
+                              "type": "array"
+                            }
+                          },
+                          "required": [
+                            "index",
+                            "primary_answer",
+                            "extra_commitments"
+                          ],
+                          "type": "object"
+                        },
+                        "maxItems": 6,
+                        "minItems": 2,
+                        "type": "array"
+                      },
+                      "primary_axis": {
+                        "description": "Copy the exact candidate question text; no paraphrase or broader matter.",
+                        "maxLength": 300,
+                        "minLength": 1,
+                        "type": "string"
+                      },
+                      "question_path": {
+                        "maxLength": 40,
+                        "pattern": "^/(questions|contradictions)/[0-9]+$",
+                        "type": "string"
+                      },
+                      "ruling": {
+                        "enum": [
+                          "pass",
+                          "repair",
+                          "uncertain"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "question_path",
+                      "primary_axis",
+                      "options",
+                      "ruling",
+                      "explanation"
+                    ],
+                    "type": "object"
+                  },
+                  "maxItems": 22,
+                  "minItems": 0,
+                  "type": "array"
+                }
+              },
+              "required": [
+                "lens",
+                "findings",
+                "question_checks"
+              ],
+              "title": "Complete option projection for an operator-question prose review",
+              "type": "object"
+            },
+            "strict": true
+          },
+          "type": "json_schema"
+        },
+        "stream": true,
+        "stream_options": {
+          "include_usage": true
+        },
+        "temperature": 0.6000000238418579,
+        "top_p": 0.8999999761581421
+      },
+      "raw": "{\"lens\":\"prose\",\"findings\":[],\"question_checks\":[{\"question_path\":\"/questions/0\",\"primary_axis\":\"Who should use the workshop booking app?\",\"options\":[{\"index\":0,\"primary_answer\":[\"Organizers\"],\"extra_commitments\":[]},{\"index\":1,\"primary_answer\":[\"Participants\"],\"extra_commitments\":[]},{\"index\":2,\"primary_answer\":[\"Organizers\",\"Participants\"],\"extra_commitments\":[]}],\"ruling\":\"pass\",\"explanation\":\"The question asks a single decision (which actors use the app). All three options give distinct actor sets on that axis with no bundled permissions, mechanisms, or policies. The proposed_default matches option 2 exactly. The recommendation_reason is grounded in R-VIS-002 and notes a scope tradeoff.\"}]}",
+      "reasoning": "Let me review this operator question for the prose lens.\n\nThe question is: \"Who should use the workshop booking app?\"\n\nOptions:\n1. \"Organizers\"\n2. \"Participants\"\n3. \"Organizers and participants\"\n\nProposed default: \"Organizers and participants\"\n\nLet me check against the inputs:\n- R-VIS-001: \"The app manages workshop bookings.\"\n- R-VIS-002: \"Organizers arrange workshops and participants attend them.\"\n\nThe question asks who should use the app. The options are clear, distinct, and answer the same single decision (which actors use the app).\n\nLet me check the prose:\n\n1. Question: \"Who should use the workshop booking app?\" — Clear, direct, plain English. Good.\n\n2. Options: \"Organizers\", \"Participants\", \"Organizers and participants\" — These are clear, concrete choices. They answer the same decision. Good.\n\n3. `proposed_default`: \"Organizers and participants\" — Matches option 3 exactly. Good.\n\n4. `recommendation_reason`: \"I suggest both groups so the app can support people attending and arranging workshops, although that makes the first version broader.\" — This explains why the recommendation is made. It references the two roles from R-VIS-002. The \"although that makes the first version broader\" is a tradeoff note, which is fine. It doesn't invent owner intent.\n\n5. `why`: \"This determines whose work the app needs to support.\" — Clear explanation of what the decision affects.\n\nNow let me check for issues:\n\n- The question is about \"who should use\" the app. The options are actor sets. This is a clean single decision.\n- No bundled decisions: choosing \"Organizers and participants\" doesn't imply any additional permissions, screens, or sign-in mechanisms beyond the actor set.\n- The terminology is consistent with the inputs (R-VIS-002 uses \"Organizers\" and \"participants\" — note the lowercase \"participants\" in R-VIS-002 vs capitalized \"Participants\" in the options). This is a minor inconsistency but not a blocking issue. Actually, looking more carefully, R-VIS-002 says \"Organizers arrange workshops and participants attend them\" — \"Organizers\" is capitalized (start of sentence) and \"participants\" is lowercase (mid-sentence). The options capitalize both. This is just standard capitalization in a list, not a real inconsistency.\n\n- The recommendation_reason says \"I suggest both groups so the app can support people attending and arranging workshops\" — this aligns with R-VIS-002 which says \"Organizers arrange workshops and participants attend them.\" The reasoning is grounded in the input.\n\nI don't see any prose defects here. The question is clear, the options are distinct and answer the same decision, the recommendation is grounded in the inputs, and the why is clear.\n\nLet me check if there are any issues with the `blocks` field: `\"blocks\": [\"vision:goals\"]` — this means the answer blocks vision goals. That seems reasonable since knowing who uses the app is foundational to defining goals.\n\nI don't find any prose issues that would constitute findings. The language is clear, direct, appropriate for the audience, and consistent with the project terminology.\n\nMy findings list should be empty.",
+      "error_code": null,
+      "error": null,
+      "issues": [],
+      "first_token_ms": 5217,
+      "total_ms": 38292,
+      "usage": {
+        "prompt_tokens": 1683,
+        "completion_tokens": 867,
+        "estimated": false
+      }
+    }
+  ],
+  "parsed": {
+    "findings": [],
+    "lens": "prose",
+    "question_checks": [
+      {
+        "explanation": "The question asks a single decision (which actors use the app). All three options give distinct actor sets on that axis with no bundled permissions, mechanisms, or policies. The proposed_default matches option 2 exactly. The recommendation_reason is grounded in R-VIS-002 and notes a scope tradeoff.",
+        "options": [
+          {
+            "extra_commitments": [],
+            "index": 0,
+            "primary_answer": [
+              "Organizers"
+            ]
+          },
+          {
+            "extra_commitments": [],
+            "index": 1,
+            "primary_answer": [
+              "Participants"
+            ]
+          },
+          {
+            "extra_commitments": [],
+            "index": 2,
+            "primary_answer": [
+              "Organizers",
+              "Participants"
+            ]
+          }
+        ],
+        "primary_axis": "Who should use the workshop booking app?",
+        "question_path": "/questions/0",
+        "ruling": "pass"
+      }
+    ]
+  },
+  "total_ms": 38292
+}

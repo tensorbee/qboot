@@ -1,0 +1,30 @@
+schema_version = 1
+
+[project]
+knowledge_version = 1
+catalogue_version = 1
+phase = "vision"
+sprint0_ready = false
+
+[project.artifact_writes]
+"docs/assumptions.md" = "0060bcafd86834cb85b1d2ac9496223cb11a9581326dac663042165fdefa2087"
+"docs/assumptions.toml" = "b02a93e867d06adb0ba4e7bcf7c43bd016bc7cd778c223c781b1738ad2b0271e"
+"docs/interview/vision/coverage.md" = "badbc40c473e91873ff6b03b6c0daccaade96ef50fa490e36a5f6b6d95a92063"
+"docs/interview/vision/coverage.toml" = "c2d9b16374eea6d37a7ef76bda6e79b0cb39b42786506f4e45b491a00200497f"
+"docs/interview/vision/round-01.md" = "a8470a20da372d85c46e3de6842fb994418fc0330635921f45979fea021743bb"
+"docs/questions.md" = "a862df9c6cba9da715731fad38743b079474f5ff09300fe8e79e6ada1f10c020"
+"docs/questions.toml" = "5bdab24429189159994b8a575a63d510a57a5ab0be67a7215583b1abfdbd312e"
+"docs/reports/reviews/20261107-021613-round-01.md" = "73df81a8ed225525814acf573f8544fdd6493a7151655eb8d8a7fb91a0ab0112"
+"docs/requirements.md" = "1fd0b5c908652dfa2fff8ac080845f3356bbeef207f81ce7cb29561c755d272d"
+"docs/requirements.toml" = "f5b09cc614f15557e422a5c6760ecb4e52cea2e2d6988ef8fad857efb06d21d4"
+
+[layer.vision]
+state = "interviewing"
+rounds = 1
+review_attempts = 2
+open_questions = 0
+
+[review."docs/interview/vision/round-01.md"]
+status = "accepted"
+run_id = "20261107021526-question_batch-1c9d"
+at = "2026-11-07T02:20:44Z"

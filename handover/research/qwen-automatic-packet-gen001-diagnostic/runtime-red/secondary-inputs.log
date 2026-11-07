@@ -1,0 +1,31 @@
+   Compiling qboot-core v0.1.0 (/private/tmp/qboot-m11-feature-capability-work/crates/qboot-core)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1.00s
+     Running tests/decision_packets.rs (target/debug/deps/decision_packets-3473da5a14979056)
+
+running 6 tests
+test legacy_rounds_keep_their_existing_batch_behavior ... ok
+test packet_intake_uses_current_configured_facts_and_labels_the_initial_view ... ok
+test an_opted_in_round_receives_a_frozen_automatically_selected_decision ... ok
+test custom_repair_and_review_prompts_cannot_omit_the_bound_packet ... FAILED
+test later_packets_retain_the_saved_owner_answer_for_author_repair_and_both_reviews ... ok
+test targeted_rounds_repair_multiple_decisions_and_wrong_categories ... ok
+
+failures:
+
+---- custom_repair_and_review_prompts_cannot_omit_the_bound_packet stdout ----
+
+thread 'custom_repair_and_review_prompts_cannot_omit_the_bound_packet' (67491572) panicked at crates/qboot-core/tests/decision_packets.rs:310:24:
+repairer did not receive its exact packet: # Context
+
+# Task
+Handle question batch.
+
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    custom_repair_and_review_prompts_cannot_omit_the_bound_packet
+
+test result: FAILED. 5 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.35s
+
+error: test failed, to rerun pass `-p qboot-core --test decision_packets`

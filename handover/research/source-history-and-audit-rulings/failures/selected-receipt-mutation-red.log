@@ -1,0 +1,23 @@
+   Compiling qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+   Compiling qboot-extract-worker v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-extract-worker)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 6.11s
+     Running tests/engine.rs (target/debug/deps/engine-c5dd682762e3bcda)
+
+running 1 test
+test stale_selected_receipt_or_inventory_head_refuses_before_the_worker_is_launched ... FAILED
+
+failures:
+
+---- stale_selected_receipt_or_inventory_head_refuses_before_the_worker_is_launched stdout ----
+
+thread 'stale_selected_receipt_or_inventory_head_refuses_before_the_worker_is_launched' (64675070) panicked at crates/qboot-extract-worker/tests/engine.rs:104:9:
+stale selection unexpectedly extracted: Ok(Inventory { head: Some("d889548f43e1f06a03439893434f0f678e4ac4a4ef68832aea96d1933b2f46ee"), sequence: 2, capture_head: Some("9d3d8d1352499ebe440e26c29258535bb493ae5dac35c8b523289c73a9956144"), ownership_sha256: Some("55794cce3af8e001b0933bf8957d6e2713fedf77c1fd23aca43be48d8246789e"), watch_session: Some("knowledge-watch-01M6S3FKF7BK6YVW82VYPP85ZE"), generation: Some(3), observed_at: Some("2026-11-06T18:56:06Z"), documents: {"docs/uploads/source.pdf": DocumentPresence { receipt: "9d3d8d1352499ebe440e26c29258535bb493ae5dac35c8b523289c73a9956144", source_id: "5b351afa527656ffd57c9637ec0b434a87a870b1b1ac78ca62d9218b81ff1ccf", sha256: "21e13f272aa411e23c6f657028c2db3430c348984ebfa28c8e153256da4f7fec", format: Pdf, status: Ready, problem: None, managed_edit: false }}, managed: {"docs/assumptions.md": "0c28a93869a8b2d64a1a8ba35671f9f1f3ec82881b7256325526cd28f26e2425", "docs/assumptions.toml": "47b8facbf7f7b98b83caec37ccf2dedb89c399b7a0d533c3eb98b5cfe9910e8b", "docs/diagrams/conventions.md": "d26cd768dc4d7b18ffb9b7091a0eb07c6fb5d50120e82df1a1dc7cb15679d946", "docs/intake.md": "5fd5682f4601881849f4e590558d45f43809434f396e9fe38bf2ec76845c7815", "docs/questions.md": "f98fa85462b0b39a9a84e556ced8ad38550ca04d740e5914ce98e138334f7426", "docs/questions.toml": "504128c5f3980b1a73d72c9cd9956c2775ccd044052f51dd966f5d1b832f51a4", "docs/requirements.md": "1fd0b5c908652dfa2fff8ac080845f3356bbeef207f81ce7cb29561c755d272d", "docs/requirements.toml": "f5b09cc614f15557e422a5c6760ecb4e52cea2e2d6988ef8fad857efb06d21d4"} })
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    stale_selected_receipt_or_inventory_head_refuses_before_the_worker_is_launched
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 2 filtered out; finished in 4.52s
+
+error: test failed, to rerun pass `-p qboot-extract-worker --test engine`

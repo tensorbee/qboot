@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it } from "vitest";
 
-import { defaultSettings, demoBoot } from "../src/ipc/fixtures.gen";
+import { defaultSettings, demoBoot, sourcesBoot } from "../src/ipc/fixtures.gen";
 import { TOAST_MAX, useUi } from "../src/store/ui";
 
 const initial = useUi.getState();
@@ -98,5 +98,27 @@ describe("ui store", () => {
     useUi.getState().bumpFile("docs/vision.md");
     useUi.getState().bumpFile("docs/vision.md");
     expect(useUi.getState().fileRevisions["docs/vision.md"]).toBe(2);
+  });
+
+  it("retains the chosen binary route when a later snapshot removes the live file", () => {
+    useUi.getState().setBoot(sourcesBoot);
+    const current = sourcesBoot.project;
+    if (!current) throw new Error("source fixture has a project");
+    const path = "docs/reference/reference.pdf";
+    useUi.getState().showFile(path);
+    useUi.getState().setProject({
+      ...current,
+      project: {
+        ...current.project,
+        version: current.project.version + 1,
+        files: current.project.files.filter((file) => file.path !== path),
+      },
+    });
+    expect(useUi.getState().openFile).toEqual({ path, line: null, binary: true });
+    expect(useUi.getState().boot?.project?.project.files.some((file) => file.path === path)).toBe(
+      false,
+    );
+    useUi.getState().showFile("docs/intake.md");
+    expect(useUi.getState().openFile).toEqual({ path: "docs/intake.md", line: null });
   });
 });

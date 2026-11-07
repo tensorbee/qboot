@@ -1,0 +1,13 @@
+{
+  "target_category": "actors",
+  "owner_statements": {
+    "purpose": "Track which pilot users finished the onboarding checklist.",
+    "users": [
+      "Coordinator: invites pilot users and reads progress"
+    ],
+    "project_type": "web-app"
+  },
+  "uncertainty": "Only these owner statements are supplied. Naming a coordinator does not establish that nobody else uses the application. Who records completion and other permissions are unspecified.",
+  "provisional_defaults": "The generated initialization defaults for deployment, integrations, tools, model, testing and sprint sizes are not operator decisions about actors. No approved design or earlier answers exist.",
+  "source": "qboot.toml [intake] purpose/users/project_type; fresh unapproved Vision interview. This is a development question-generation diagnostic, not project approval."
+}

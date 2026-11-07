@@ -1,0 +1,12 @@
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on package cache
+   Compiling qboot-core v0.1.0 (/private/tmp/qboot-m11-feature-capability-work/crates/qboot-core)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 3.28s
+     Running `target/debug/examples/interview_try /tmp/qboot-m11-qwen-guided-interview-20261106 1 'qwen3.8:27b'`
+initialised /tmp/qboot-m11-qwen-guided-interview-20261106
+model qwen3.8:27b at http://127.0.0.1:11434/v1 · extra_body {}
+
+== round 1 ==
+  · interviewer: ~1155 prompt tokens of 16660
+Error: Model("the model used its whole output allowance (3000 tokens) reasoning and wrote no complete answer; limit thinking for this model in [model.extra_body] (for Ollama: reasoning_effort = \"low\") or raise the role's max_tokens", "model.reasoning_exhausted")

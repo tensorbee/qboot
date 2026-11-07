@@ -1,0 +1,24 @@
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.13s
+     Running unittests src/lib.rs (target/debug/deps/qboot_core-e446ebdbd02bca98)
+
+running 1 test
+test conduct::removal_tests::removals_cannot_cross_a_linked_parent ... FAILED
+
+failures:
+
+---- conduct::removal_tests::removals_cannot_cross_a_linked_parent stdout ----
+
+thread 'conduct::removal_tests::removals_cannot_cross_a_linked_parent' (58889928) panicked at crates/qboot-core/src/conduct.rs:2841:9:
+assertion failed: engine.apply(&Changes {
+                remove: vec!["redirect/keep.md".into()],
+                ..Default::default()
+            }).is_err()
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    conduct::removal_tests::removals_cannot_cross_a_linked_parent
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 250 filtered out; finished in 0.01s
+
+error: test failed, to rerun pass `-p qboot-core --lib`

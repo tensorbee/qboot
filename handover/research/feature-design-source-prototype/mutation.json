@@ -1,0 +1,7 @@
+{
+  "guard": "mandatory loaded raw source hash",
+  "before_sha256": "2de1a77640382f4c1ed1cc1c2510b3179c9e0cf6b73f74b6bb13bad8642f3c6a",
+  "mutation_sha256": "b04ebedab4365d6caac83d28cca25356bb8d1a7bdba324b141ae8f77aaa6c1a3",
+  "scope": "isolated prototype; no model or publication",
+  "restored_sha256": "2de1a77640382f4c1ed1cc1c2510b3179c9e0cf6b73f74b6bb13bad8642f3c6a"
+}

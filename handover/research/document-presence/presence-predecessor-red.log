@@ -1,0 +1,23 @@
+   Compiling qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+   Compiling qboot-testkit v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-testkit)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 4.41s
+     Running unittests src/lib.rs (target/debug/deps/qboot_core-e446ebdbd02bca98)
+
+running 1 test
+test knowledge::store::presence::predecessor_tests::refresh_cannot_adopt_a_truncated_presence_tail_as_a_new_baseline ... FAILED
+
+failures:
+
+---- knowledge::store::presence::predecessor_tests::refresh_cannot_adopt_a_truncated_presence_tail_as_a_new_baseline stdout ----
+
+thread 'knowledge::store::presence::predecessor_tests::refresh_cannot_adopt_a_truncated_presence_tail_as_a_new_baseline' (58388787) panicked at crates/qboot-core/src/knowledge/store/presence.rs:865:9:
+a known lost presence tail cannot be silently replaced by a newly observed branch
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    knowledge::store::presence::predecessor_tests::refresh_cannot_adopt_a_truncated_presence_tail_as_a_new_baseline
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 241 filtered out; finished in 0.06s
+
+error: test failed, to rerun pass `-p qboot-core --lib`

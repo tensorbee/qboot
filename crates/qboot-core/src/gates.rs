@@ -64,6 +64,24 @@ pub struct Move {
 /// G11 — Freeze (spec/03 §8): an approved layer whose hash changed goes to
 /// `review`; every later approved layer goes `stale`.
 pub fn g11(project: &Project) -> (GateReport, Vec<Move>) {
+    if let Some(catalogue) = &project.catalogue
+        && let Err(error) = catalogue.require_current(&project.root, &project.state)
+    {
+        return (
+            GateReport {
+                gate: "G11".into(),
+                title: "Upstream unchanged".into(),
+                passed: false,
+                summary: "Artefact catalogue inputs changed".into(),
+                items: vec![GateItem {
+                    severity: GateSeverity::Error,
+                    message: error.to_string(),
+                    location: None,
+                }],
+            },
+            Vec::new(),
+        );
+    }
     let mut items = Vec::new();
     let mut moves = Vec::new();
     let mut checked = 0;
@@ -118,7 +136,7 @@ pub fn g11(project: &Project) -> (GateReport, Vec<Move>) {
             }
             continue;
         }
-        let artifacts = hash::layer_artifacts(&project.root, layer);
+        let artifacts = project.layer_artifacts(layer);
         let now = hash::approval_hash(&project.root, &artifacts)
             .map(|(h, _)| h)
             .ok();
@@ -266,7 +284,7 @@ pub fn g12(
             .duration_since(std::time::UNIX_EPOCH)
             .map_or(0, |d| d.as_millis())
     );
-    let ws = match Workspace::create(root, &run_id) {
+    let ws = match Workspace::create_current(root, &run_id) {
         Ok(ws) => ws,
         Err(e) => {
             return (
@@ -338,10 +356,7 @@ pub fn g3(project: &Project, scope: &str) -> GateReport {
             line: None,
         }),
     };
-    let layer = Layer::ALL
-        .into_iter()
-        .find(|l| crate::state::layer_key(*l) == scope);
-    let coverage = layer.and_then(|l| project.coverage.get(&l));
+    let coverage = crate::interview::coverage_for(project, scope);
     match coverage {
         None => items.push(error(format!("the {scope} interview has not started"))),
         Some(c) => {
@@ -387,7 +402,11 @@ pub fn g3(project: &Project, scope: &str) -> GateReport {
         .questions
         .items
         .iter()
-        .filter(|q| q.layer == scope && q.mandatory && q.status == "open")
+        .filter(|q| {
+            crate::planning::in_scope(&q.layer, &q.story, scope)
+                && q.mandatory
+                && q.status == "open"
+        })
         .map(|q| q.id.as_str())
         .collect();
     if !mandatory.is_empty() {
@@ -457,17 +476,31 @@ pub fn g4(project: &Project, layer: Layer) -> GateReport {
         }
     }
     let scope = crate::state::layer_key(layer);
-    for q in project
-        .questions
-        .items
-        .iter()
-        .filter(|q| q.layer == scope && q.status == "open")
-    {
+    for q in project.questions.items.iter().filter(|q| {
+        (q.layer == scope || (layer == Layer::Backlog && q.layer == "story")) && q.status == "open"
+    }) {
         items.push(at(
             crate::project::QUESTIONS.into(),
             GateSeverity::Error,
             format!("{} is open: {}", q.id, q.text),
         ));
+    }
+    if layer == Layer::Backlog {
+        for story in &project.backlog.stories {
+            let dir = crate::planning::wireframe_dir(&story.id);
+            for envelope in crate::playback::diagrams_in(project, &dir) {
+                for tag in crate::playback::tags_of(&envelope.diagram)
+                    .into_iter()
+                    .filter(|t| t.starts_with("?Q-"))
+                {
+                    items.push(at(
+                        format!("{dir}/{}.json", envelope.diagram.name),
+                        GateSeverity::Error,
+                        format!("unresolved wireframe question {tag}"),
+                    ));
+                }
+            }
+        }
     }
     report("G4", "No open questions", "no open questions", items)
 }
@@ -477,16 +510,30 @@ pub fn g4(project: &Project, layer: Layer) -> GateReport {
 pub fn g7(project: &Project, layer: Layer) -> GateReport {
     let opts = crate::playback::layout_opts(project);
     let mut items = Vec::new();
-    let ds = crate::playback::diagrams(project, layer);
-    if ds.is_empty() {
+    let mut ds: Vec<_> = crate::playback::diagrams(project, layer)
+        .into_iter()
+        .map(|e| (crate::playback::ir_path(layer, &e.diagram.name), e))
+        .collect();
+    let no_layer_diagrams = ds.is_empty();
+    if layer == Layer::Backlog {
+        for story in &project.backlog.stories {
+            let dir = crate::planning::wireframe_dir(&story.id);
+            ds.extend(
+                crate::playback::diagrams_in(project, &dir)
+                    .into_iter()
+                    .map(|e| (format!("{dir}/{}.json", e.diagram.name), e)),
+            );
+        }
+    }
+    if no_layer_diagrams {
         items.push(at(
             crate::playback::dir(layer),
             GateSeverity::Error,
             "the layer has no diagrams yet".into(),
         ));
     }
-    for e in &ds {
-        let path = crate::playback::ir_path(layer, &e.diagram.name);
+    for (path, e) in &ds {
+        let path = path.clone();
         match qboot_diagram::layout(&e.diagram, &opts) {
             Err(err) => items.push(at(path, GateSeverity::Error, err.to_string())),
             Ok(l) => {
@@ -520,9 +567,10 @@ pub fn g7(project: &Project, layer: Layer) -> GateReport {
 
 /// The layer documents a layer must have (the files the spec writer writes).
 pub fn layer_documents(project: &Project, layer: Layer) -> Vec<String> {
-    hash::layer_artifacts(&project.root, layer)
+    project
+        .layer_artifacts(layer)
         .into_iter()
-        .filter(|a| a.ends_with(".md") && !a.contains('#'))
+        .filter(|a| a.ends_with(".md") && !a.contains('#') && !a.starts_with("docs/interview/"))
         .collect()
 }
 
@@ -566,10 +614,33 @@ pub fn g13(project: &Project, layer: Layer) -> GateReport {
     if !crate::playback::diagrams(project, layer).is_empty() {
         required.push(crate::playback::dir(layer));
     }
+    if layer == Layer::Backlog {
+        required.push(crate::planning::STORE.into());
+        for story in &project.backlog.stories {
+            required.push(crate::planning::story_path(&story.id));
+            if let Some(doc) = crate::planning::StoryDoc::read(project, &story.id) {
+                if !doc.tests.is_empty() {
+                    required.push(crate::planning::tests_key(&story.id));
+                }
+                if !doc.tasks.is_empty() {
+                    required.push(crate::planning::tasks_key(&story.id));
+                }
+                required.extend(doc.tasks.iter().map(|id| crate::planning::task_path(id)));
+            }
+            if !crate::playback::diagrams_in(project, &crate::planning::wireframe_dir(&story.id))
+                .is_empty()
+            {
+                required.push(crate::planning::wireframe_dir(&story.id));
+            }
+        }
+    }
     let interview = format!("docs/interview/{scope}/");
     let mut checked = 0;
     for (artifact, rec) in &project.state.review {
-        if !artifact.starts_with(&interview) && !required.contains(artifact) {
+        if !artifact.starts_with(&interview)
+            && !(layer == Layer::Backlog && artifact.starts_with("docs/interview/story/"))
+            && !required.contains(artifact)
+        {
             continue;
         }
         checked += 1;
@@ -600,7 +671,12 @@ pub fn g13(project: &Project, layer: Layer) -> GateReport {
         }
     }
     for artifact in &required {
-        if !project.state.review.contains_key(artifact) {
+        if !project
+            .state
+            .review
+            .get(artifact)
+            .is_some_and(|r| matches!(r.status, ReviewStatus::Accepted | ReviewStatus::Overridden))
+        {
             items.push(at(
                 artifact.clone(),
                 GateSeverity::Error,

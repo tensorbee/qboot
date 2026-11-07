@@ -1,0 +1,24 @@
+   Compiling qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+   Compiling qboot-testkit v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-testkit)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 10.13s
+     Running unittests src/lib.rs (target/debug/deps/qboot_core-e446ebdbd02bca98)
+
+running 2 tests
+test knowledge::store::presence::admission_tests::ownership_version_changes_are_recorded_and_observation_stamps_cannot_cross_epochs ... ok
+test knowledge::store::presence::admission_tests::journal_admission_is_bounded_and_capacity_does_not_break_idempotence ... FAILED
+
+failures:
+
+---- knowledge::store::presence::admission_tests::journal_admission_is_bounded_and_capacity_does_not_break_idempotence stdout ----
+
+thread 'knowledge::store::presence::admission_tests::journal_admission_is_bounded_and_capacity_does_not_break_idempotence' (58339440) panicked at crates/qboot-core/src/knowledge/store/presence.rs:761:42:
+called `Result::unwrap()` on an `Err` value: Parse(ParseError { code: "knowledge.store.integrity", path: ".qboot/knowledge", line: 1, message: "presence publication was interrupted; reopen before using its inventory" })
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    knowledge::store::presence::admission_tests::journal_admission_is_bounded_and_capacity_does_not_break_idempotence
+
+test result: FAILED. 1 passed; 1 failed; 0 ignored; 0 measured; 238 filtered out; finished in 0.04s
+
+error: test failed, to rerun pass `-p qboot-core --lib`

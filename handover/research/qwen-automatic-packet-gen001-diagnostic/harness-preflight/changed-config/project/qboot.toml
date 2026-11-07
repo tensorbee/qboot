@@ -1,0 +1,50 @@
+schema_version = 1
+
+[checks]
+build = "cargo build --all-targets"
+fmt = "cargo fmt --all --check"
+lint = "cargo clippy --all-targets -- -D warnings"
+test = "cargo test --all"
+timeout_s = 600
+
+[intake]
+constraints = ""
+data_stores = "none decided"
+external_systems = []
+languages = ["rust"]
+name = "packet-gen001"
+project_type = "web-app"
+purpose = "The app tracks which pilot users have finished an onboarding checklist."
+runs_on = "local"
+sensitive_data = "none"
+users = ["The coordinator invites pilot users and reads their progress."]
+
+[interview]
+batch_size = 6
+vision_decision_packets = true
+
+[model]
+api_key_env = ""
+base_url = "http://127.0.0.1:11434/v1"
+budget_ratio = 0.6000000238418579
+context_tokens = 32768
+first_token_timeout_s = 120
+max_retries = 2
+name = "qwen3.8:27b"
+server = "ollama"
+timeout_s = 600
+top_p = 0.8999999761581421
+
+[model.extra_body]
+reasoning_effort = "low"
+
+[model.temperature]
+
+[planning]
+max_task_lines = 300
+sprint_tasks = 8
+
+[review]
+max_attempts = 2
+
+# Changed after seeding.

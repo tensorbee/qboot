@@ -1,0 +1,23 @@
+   Compiling qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+   Compiling qboot-testkit v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-testkit)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 12.84s
+     Running unittests src/lib.rs (target/debug/deps/qboot_core-42371714ff1a0ef5)
+
+running 1 test
+test engine::source_views::tests::restoring_registered_bytes_preserves_history_without_claiming_the_file_was_removed ... FAILED
+
+failures:
+
+---- engine::source_views::tests::restoring_registered_bytes_preserves_history_without_claiming_the_file_was_removed stdout ----
+
+thread 'engine::source_views::tests::restoring_registered_bytes_preserves_history_without_claiming_the_file_was_removed' (64354958) panicked at crates/qboot-core/src/engine/source_views.rs:604:9:
+the registered file exists in the restored observation
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    engine::source_views::tests::restoring_registered_bytes_preserves_history_without_claiming_the_file_was_removed
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 349 filtered out; finished in 0.35s
+
+error: test failed, to rerun pass `-p qboot-core --lib`

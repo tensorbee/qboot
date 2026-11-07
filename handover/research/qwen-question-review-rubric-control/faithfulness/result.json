@@ -1,0 +1,21 @@
+{
+  "attempts": 1,
+  "call_id": "01M6STBEQQKC035MQFH5R65R56",
+  "checked_findings": [],
+  "deadline": false,
+  "decoded_event_capture": {
+    "bytes": 43585,
+    "format": "Decoded ModelEvent NDJSON; partial text, not exact SSE transport",
+    "io_error": null,
+    "max_bytes": 1048576,
+    "truncated": false
+  },
+  "elapsed_ms": 105423,
+  "forced_abort": false,
+  "only_system_task_changed_on_first_request": true,
+  "parsed": {
+    "findings": [],
+    "lens": "faithfulness"
+  },
+  "qualification": "Evidence quotation validity is checked mechanically; semantic correctness still requires independent assessment."
+}

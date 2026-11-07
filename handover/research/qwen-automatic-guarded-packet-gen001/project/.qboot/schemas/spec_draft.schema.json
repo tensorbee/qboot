@@ -1,0 +1,116 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "qboot/spec_draft.schema.json",
+  "title": "Spec writer output: layer documents as traced blocks (qboot renders the Markdown)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "documents",
+    "new_questions"
+  ],
+  "properties": {
+    "documents": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 12,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "doc",
+          "title",
+          "sections"
+        ],
+        "properties": {
+          "doc": {
+            "description": "Logical document. Allowed values per layer are checked semantically: vision -> 'vision'; architecture -> 'architecture' or 'adr'; contracts -> 'contract:<slug>' or 'glossary'.",
+            "type": "string",
+            "pattern": "^(vision|architecture|adr|glossary|contract:[a-z0-9-]{1,40})$"
+          },
+          "adr_key": {
+            "$ref": "common.schema.json#/$defs/tmp"
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          },
+          "sections": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 16,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "heading",
+                "blocks"
+              ],
+              "properties": {
+                "heading": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 60
+                },
+                "blocks": {
+                  "type": "array",
+                  "minItems": 1,
+                  "maxItems": 40,
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "type",
+                      "text",
+                      "traces"
+                    ],
+                    "properties": {
+                      "type": {
+                        "enum": [
+                          "text",
+                          "bullet",
+                          "code"
+                        ]
+                      },
+                      "language": {
+                        "type": "string",
+                        "maxLength": 20
+                      },
+                      "text": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 3000
+                      },
+                      "traces": {
+                        "type": "array",
+                        "minItems": 1,
+                        "maxItems": 6,
+                        "items": {
+                          "$ref": "common.schema.json#/$defs/tag"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "form": {
+            "enum": [
+              "entity",
+              "module"
+            ],
+            "description": "Required when doc starts with 'contract:' (semantic check)."
+          }
+        }
+      }
+    },
+    "new_questions": {
+      "type": "array",
+      "maxItems": 10,
+      "items": {
+        "$ref": "common.schema.json#/$defs/new_question"
+      }
+    }
+  }
+}

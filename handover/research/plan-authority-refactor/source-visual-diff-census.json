@@ -1,0 +1,110 @@
+[
+  {
+    "path": "source-docx-large.png",
+    "box": [
+      272,
+      299,
+      732,
+      412
+    ]
+  },
+  {
+    "path": "source-docx-small.png",
+    "box": [
+      88,
+      299,
+      548,
+      412
+    ]
+  },
+  {
+    "path": "source-managed-history-large.png",
+    "box": [
+      272,
+      332,
+      732,
+      445
+    ]
+  },
+  {
+    "path": "source-managed-history-small.png",
+    "box": [
+      88,
+      332,
+      548,
+      445
+    ]
+  },
+  {
+    "path": "source-partial-large.png",
+    "box": [
+      272,
+      299,
+      732,
+      412
+    ]
+  },
+  {
+    "path": "source-partial-small.png",
+    "box": [
+      88,
+      299,
+      548,
+      412
+    ]
+  },
+  {
+    "path": "source-pdf-large.png",
+    "box": [
+      272,
+      299,
+      732,
+      412
+    ]
+  },
+  {
+    "path": "source-pdf-small.png",
+    "box": [
+      88,
+      299,
+      548,
+      412
+    ]
+  },
+  {
+    "path": "source-readonly-large.png",
+    "box": [
+      272,
+      408,
+      732,
+      521
+    ]
+  },
+  {
+    "path": "source-readonly-small.png",
+    "box": [
+      88,
+      408,
+      548,
+      521
+    ]
+  },
+  {
+    "path": "source-scan-large.png",
+    "box": [
+      272,
+      299,
+      732,
+      412
+    ]
+  },
+  {
+    "path": "source-scan-small.png",
+    "box": [
+      88,
+      299,
+      548,
+      412
+    ]
+  }
+]

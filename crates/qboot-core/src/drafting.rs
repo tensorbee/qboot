@@ -258,6 +258,9 @@ fn missing_main(project: &Project, layer: Layer) -> Option<GateItem> {
 /// G5 for a layer (spec/06): every statement of its documents traced to an
 /// active ID, and every diagram tag resolves.
 pub fn g5(project: &Project, layer: Layer) -> GateReport {
+    if layer == Layer::Backlog {
+        return crate::planning::gates::traceability(project);
+    }
     let ix = id_index(project);
     let mut items: Vec<GateItem> = missing_main(project, layer).into_iter().collect();
     let mut count = 0;
@@ -295,6 +298,9 @@ pub fn g5(project: &Project, layer: Layer) -> GateReport {
 
 /// G6 for a layer (spec/06): every document follows its template.
 pub fn g6(project: &Project, layer: Layer) -> GateReport {
+    if layer == Layer::Backlog {
+        return crate::planning::gates::templates(project);
+    }
     let mut items: Vec<GateItem> = missing_main(project, layer).into_iter().collect();
     let docs_ = documents(project, layer);
     for (path, text) in &docs_ {

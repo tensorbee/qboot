@@ -3,6 +3,7 @@
 //! app renders is derived from what was read.
 
 use std::collections::{BTreeMap, BTreeSet};
+#[cfg(not(unix))]
 use std::fs;
 use std::path::{Component, Path, PathBuf};
 
@@ -46,14 +47,22 @@ pub enum FileKind {
     Toml,
     Json,
     Text,
+    Binary,
 }
 
 impl FileKind {
     pub fn of(path: &str) -> FileKind {
-        match Path::new(path).extension().and_then(|e| e.to_str()) {
-            Some("md") => FileKind::Markdown,
-            Some("toml") => FileKind::Toml,
-            Some("json") => FileKind::Json,
+        let extension = Path::new(path)
+            .extension()
+            .and_then(|e| e.to_str())
+            .unwrap_or_default()
+            .to_ascii_lowercase();
+        match extension.as_str() {
+            "md" | "markdown" => FileKind::Markdown,
+            "toml" => FileKind::Toml,
+            "json" => FileKind::Json,
+            "pdf" | "docx" | "wav" | "mp3" | "m4a" | "mp4" | "mov" | "ogg" | "webm" | "png"
+            | "jpg" | "jpeg" | "tif" | "tiff" => FileKind::Binary,
             _ => FileKind::Text,
         }
     }
@@ -101,6 +110,9 @@ pub struct ImpactItem {
 pub struct FileView {
     pub path: String,
     pub kind: FileKind,
+    /// Metadata only for recognized binary formats; their raw body is never
+    /// returned as UTF-8 text. This size is not source provenance or freshness.
+    pub binary_bytes: Option<String>,
     /// A generated view (edits are overwritten).
     pub generated: bool,
     pub text: String,
@@ -117,11 +129,14 @@ pub struct Project {
     pub name: String,
     pub intake: toml::Table,
     pub state: StateFile,
+    pub catalogue: Option<crate::knowledge::catalogue::Catalogue>,
     pub ids: Ids,
     pub requirements: Requirements,
     pub assumptions: Assumptions,
     pub questions: Questions,
     pub coverage: BTreeMap<Layer, Coverage>,
+    pub story_coverage: BTreeMap<String, Coverage>,
+    pub backlog: crate::planning::Backlog,
     pub files: Vec<String>,
     /// file → its problem (one per file: the first found).
     pub problems: BTreeMap<String, ParseError>,
@@ -131,16 +146,22 @@ pub struct Project {
 }
 
 fn read(root: &Path, rel: &str) -> Option<String> {
-    fs::read_to_string(root.join(rel)).ok()
+    crate::fsio::read_project_text(root, rel).ok().flatten()
 }
 
 /// Is `root` a qboot project?
 pub fn is_project(root: &Path) -> bool {
-    root.join(CONFIG).is_file()
+    crate::fsio::read_project(root, CONFIG, 1024 * 1024).is_ok_and(|v| v.is_some())
 }
 
 /// The project's artifact files (relative, sorted): the root files and
 /// everything under the artifact folders, skipping hidden and temp files.
+#[cfg(unix)]
+pub fn list_files(root: &Path) -> Vec<String> {
+    crate::fsio::confined::artifact_files(root).unwrap_or_default()
+}
+
+#[cfg(not(unix))]
 pub fn list_files(root: &Path) -> Vec<String> {
     let mut out: Vec<String> = ROOT_FILES
         .iter()
@@ -196,6 +217,9 @@ pub fn is_generated(path: &str, text: Option<&str>) -> bool {
 
 impl Project {
     pub fn load(root: &Path) -> Result<Project, CoreError> {
+        Self::load_with(root, || {})
+    }
+    fn load_with(root: &Path, after_parse: impl FnOnce()) -> Result<Project, CoreError> {
         if !is_project(root) {
             return Err(CoreError::NotAProject(root.display().to_string()));
         }
@@ -207,8 +231,31 @@ impl Project {
             p.problems.entry(e.path.clone()).or_insert(e);
         };
 
+        let mut absent = BTreeSet::new();
+        let mut parse_budget = 64 * 1024 * 1024usize;
+        macro_rules! parsed_text {
+            ($path:expr) => {{
+                let bytes =
+                    crate::fsio::read_project(root, $path, parse_budget.min(32 * 1024 * 1024))?;
+                let text = bytes
+                    .map(|bytes| {
+                        parse_budget = parse_budget.saturating_sub(bytes.len());
+                        String::from_utf8(bytes)
+                            .map_err(|_| CoreError::Refused(format!("{} is not UTF-8", $path)))
+                    })
+                    .transpose()?;
+                if text.is_none() {
+                    absent.insert($path.to_string());
+                }
+                text
+            }};
+        }
         // qboot.toml: the [intake] table (other tables are config, spec/11).
-        let config_text = read(root, CONFIG).unwrap_or_default();
+        let config_text = parsed_text!(CONFIG).ok_or_else(|| {
+            CoreError::Refused("project configuration disappeared during loading".into())
+        })?;
+        p.hashes
+            .insert(CONFIG.into(), hash::sha256_hex(config_text.as_bytes()));
         match config_text.parse::<toml::Table>() {
             Ok(t) => {
                 p.intake = t
@@ -229,13 +276,16 @@ impl Project {
                     .map_or_else(|| "project".into(), |n| n.to_string_lossy().to_string())
             });
 
-        if let Some(t) = read(root, STATE) {
+        if let Some(t) = parsed_text!(STATE) {
+            p.hashes
+                .insert(STATE.into(), hash::sha256_hex(t.as_bytes()));
             match StateFile::parse(STATE, &t) {
                 Ok(s) => p.state = s,
                 Err(e) => problem(e),
             }
         }
-        if let Some(t) = read(root, IDS) {
+        if let Some(t) = parsed_text!(IDS) {
+            p.hashes.insert(IDS.into(), hash::sha256_hex(t.as_bytes()));
             match Ids::parse(IDS, &t) {
                 Ok(ids) => p.ids = ids,
                 Err(e) => problem(e),
@@ -243,7 +293,9 @@ impl Project {
         }
         macro_rules! store {
             ($field:ident, $path:expr) => {
-                if let Some(t) = read(root, $path) {
+                if let Some(t) = parsed_text!($path) {
+                    p.hashes
+                        .insert($path.into(), hash::sha256_hex(t.as_bytes()));
                     match stores::parse($path, &t) {
                         Ok(v) => p.$field = v,
                         Err(e) => problem(e),
@@ -254,19 +306,100 @@ impl Project {
         store!(requirements, REQUIREMENTS);
         store!(assumptions, ASSUMPTIONS);
         store!(questions, QUESTIONS);
+        store!(backlog, crate::planning::STORE);
+        after_parse();
 
-        p.files = list_files(root);
-        for path in p.files.iter().chain([STATE.to_string()].iter()) {
-            if let Ok(bytes) = fs::read(root.join(path)) {
-                p.hashes.insert(path.clone(), hash::sha256_hex(&bytes));
+        #[cfg(unix)]
+        {
+            p.files = crate::fsio::confined::artifact_files(root)?;
+        }
+        #[cfg(not(unix))]
+        {
+            p.files = list_files(root);
+        }
+        p.catalogue = crate::knowledge::catalogue::Catalogue::load(root, &p.state)?;
+        let mut read_budget = 64 * 1024 * 1024usize;
+        // Track only the source paths owned by reviewed Sprint 0 cards, rather
+        // than treating build outputs as artifacts. This keeps readiness live
+        // when accepted source or a frozen test is edited outside qboot.
+        let mut code_paths = Vec::new();
+        for id in crate::sprint0::task_ids(&p) {
+            code_paths.push(crate::code_loop::state_path(&id));
+            if let Some(task) = crate::sprint0::task(&p, &id) {
+                code_paths.extend(
+                    task.files
+                        .iter()
+                        .map(|path| path.strip_prefix("new:").unwrap_or(path).to_string()),
+                );
+            }
+        }
+        for path in code_paths {
+            if let Ok(Some(bytes)) =
+                crate::fsio::read_project(root, &path, read_budget.min(32 * 1024 * 1024))
+            {
+                read_budget = read_budget.saturating_sub(bytes.len());
+                p.hashes.insert(path, hash::sha256_hex(&bytes));
+            }
+        }
+        let parsed = [
+            CONFIG,
+            STATE,
+            IDS,
+            REQUIREMENTS,
+            ASSUMPTIONS,
+            QUESTIONS,
+            crate::planning::STORE,
+        ];
+        let paths: BTreeSet<_> = p.files.iter().map(String::as_str).chain(parsed).collect();
+        for path in paths {
+            // References are discovered by the bounded source scanner, not read
+            // eagerly by canonical parsing or sidebar rendering.
+            if p.catalogue.is_some()
+                && path.starts_with("docs/")
+                && !p.registered_artifact(path)
+                && !parsed.contains(&path)
+            {
+                continue;
+            }
+            let bytes = crate::fsio::read_project(root, path, read_budget.min(32 * 1024 * 1024));
+            match bytes {
+                Ok(Some(bytes)) => {
+                    read_budget = read_budget.saturating_sub(bytes.len());
+                    let observed = hash::sha256_hex(&bytes);
+                    if absent.contains(path)
+                        || p.hashes.get(path).is_some_and(|prior| prior != &observed)
+                    {
+                        return Err(CoreError::Refused(format!(
+                            "{path} changed while the project was being parsed"
+                        )));
+                    }
+                    p.hashes.insert(path.into(), observed);
+                }
+                Ok(None) | Err(_) if p.hashes.contains_key(path) => {
+                    return Err(CoreError::Refused(format!(
+                        "{path} disappeared or became unreadable while being parsed"
+                    )));
+                }
+                Ok(None) | Err(_) => {}
             }
         }
         for path in p.files.clone() {
+            if !p.registered_artifact(&path) {
+                continue;
+            }
             let Some(text) = read(root, &path) else {
                 continue;
             };
-            if let Some(e) = check_file(&path, &text) {
+            if p.hashes.get(&path) != Some(&hash::sha256_hex(text.as_bytes())) {
+                return Err(CoreError::Refused(format!(
+                    "{path} changed while its artefact was being parsed"
+                )));
+            }
+            if let Some(e) = p.check_registered_file(&path, &text) {
                 p.problems.entry(path.clone()).or_insert(e);
+            }
+            if !p.registered_artifact(&path) {
+                continue;
             }
             if let Some(layer) = path
                 .strip_prefix("docs/interview/")
@@ -275,6 +408,14 @@ impl Project {
                 && let Ok(c) = stores::parse::<Coverage>(&path, &text)
             {
                 p.coverage.insert(layer, c);
+            }
+            if let Some(id) = path
+                .strip_prefix("docs/interview/story/")
+                .and_then(|r| r.strip_suffix("/coverage.toml"))
+                .filter(|id| crate::planning::numbered(id, "STORY-"))
+                && let Ok(c) = stores::parse::<Coverage>(&path, &text)
+            {
+                p.story_coverage.insert(id.to_string(), c);
             }
         }
         // Existing IDs raise the allocator's marks (never reuse, spec/03 §4).
@@ -285,6 +426,14 @@ impl Project {
             .map(|r| r.id.clone())
             .chain(p.assumptions.items.iter().map(|a| a.id.clone()))
             .chain(p.questions.items.iter().map(|q| q.id.clone()))
+            .chain(p.backlog.epics.iter().map(|e| e.id.clone()))
+            .chain(p.backlog.stories.iter().map(|s| s.id.clone()))
+            .chain(p.files.iter().filter_map(|p| {
+                p.strip_prefix("backlog/tasks/")
+                    .or_else(|| p.strip_prefix("sprints/sprint-0/tasks/"))
+                    .and_then(|p| p.strip_suffix(".md"))
+                    .map(str::to_owned)
+            }))
             .collect();
         p.ids.observe(existing.iter().map(String::as_str));
         Ok(p)
@@ -296,6 +445,13 @@ impl Project {
     }
 
     /// A positive integer from the project's `qboot.toml`, else `default`.
+    pub fn config_bool(&self, section: &str, key: &str, default: bool) -> bool {
+        read(&self.root, CONFIG)
+            .and_then(|text| text.parse::<toml::Table>().ok())
+            .and_then(|table| table.get(section)?.get(key)?.as_bool())
+            .unwrap_or(default)
+    }
+
     pub fn config_u32(&self, section: &str, key: &str, default: u32) -> u32 {
         read(&self.root, CONFIG)
             .and_then(|t| t.parse::<toml::Table>().ok())
@@ -326,7 +482,7 @@ impl Project {
     /// `[review].lenses.<artifact>` (spec/15 §9), else the default; unknown
     /// lens names are left out.
     pub fn lenses(&self, artifact: &str) -> Vec<String> {
-        const KNOWN: [&str; 8] = [
+        const KNOWN: [&str; 11] = [
             "faithfulness",
             "contradiction",
             "gaps",
@@ -335,13 +491,20 @@ impl Project {
             "edge_cases",
             "spec_conformance",
             "interface_consistency",
+            "scope",
+            "completeness",
+            "prose",
         ];
         let default: &[&str] = match artifact {
-            "documents" => &["gaps", "contradiction", "ambiguity", "testability"],
+            "operator_questions" => &["faithfulness", "prose"],
+            "documents" => &["gaps", "contradiction", "ambiguity", "testability", "prose"],
             "diagrams" => &["faithfulness"],
             "analysis" => &["contradiction"],
             "test_list" => &["edge_cases"],
+            "story_set" => &["testability", "scope"],
+            "task_cards" => &["completeness"],
             "code" => &["spec_conformance", "edge_cases"],
+            "test_code" => &["spec_conformance"],
             _ => &[],
         };
         let configured: Option<Vec<String>> = read(&self.root, CONFIG)
@@ -394,6 +557,7 @@ impl Project {
     pub fn adr_ids(&self) -> Vec<String> {
         self.files
             .iter()
+            .filter(|f| self.registered_artifact(f))
             .filter_map(|f| f.strip_prefix("docs/adr/"))
             .filter_map(|name| {
                 let id = name.get(..8)?;
@@ -402,6 +566,44 @@ impl Project {
             .collect()
     }
 
+    pub fn registered_artifact(&self, path: &str) -> bool {
+        self.catalogue.as_ref().is_none_or(|c| {
+            c.entry(path).is_some_and(|e| !e.retired)
+                || self.state.project.artifact_writes.contains_key(path)
+        })
+    }
+    pub fn layer_artifacts(&self, layer: Layer) -> Vec<String> {
+        self.catalogue.as_ref().map_or_else(
+            || hash::layer_artifacts(&self.root, layer),
+            |c| c.layer_artifacts(layer),
+        )
+    }
+    fn path_layer(&self, path: &str) -> Option<Layer> {
+        match &self.catalogue {
+            None => layer_of(path),
+            Some(c) => c.entry(path).and_then(|_| layer_of(path)),
+        }
+    }
+    fn generated(&self, path: &str, text: Option<&str>) -> bool {
+        self.catalogue.as_ref().map_or_else(
+            || is_generated(path, text),
+            |c| {
+                c.entry(path)
+                    .is_some_and(|e| e.role == crate::knowledge::catalogue::Role::Generated)
+            },
+        )
+    }
+    fn check_registered_file(&self, path: &str, text: &str) -> Option<ParseError> {
+        if self
+            .catalogue
+            .as_ref()
+            .is_some_and(|c| path.starts_with("docs/") && c.entry(path).is_none())
+        {
+            None
+        } else {
+            check_file(path, text)
+        }
+    }
     pub fn layer_state(&self, layer: Layer) -> LayerState {
         self.state.layer_state(layer)
     }
@@ -413,7 +615,7 @@ impl Project {
         if record.approved_hash.is_none() {
             return Vec::new();
         }
-        let now = hash::layer_artifacts(&self.root, layer);
+        let now = self.layer_artifacts(layer);
         let all: BTreeSet<&String> = now.iter().chain(record.artifact_hashes.keys()).collect();
         all.into_iter()
             .filter(|a| {
@@ -471,7 +673,7 @@ impl Project {
             return Vec::new();
         }
         let mut out = Vec::new();
-        for artifact in hash::layer_artifacts(&self.root, layer) {
+        for artifact in self.layer_artifacts(layer) {
             if let Some((store, code)) = artifact.split_once('#') {
                 // Store entries of this layer that cite a changed ID.
                 let entries = match store {
@@ -549,12 +751,7 @@ impl Project {
         // Each layer's artifacts and changes, computed once (hashing is the cost).
         let artifacts: BTreeMap<Layer, BTreeSet<String>> = Layer::ALL
             .into_iter()
-            .map(|l| {
-                (
-                    l,
-                    hash::layer_artifacts(&self.root, l).into_iter().collect(),
-                )
-            })
+            .map(|l| (l, self.layer_artifacts(l).into_iter().collect()))
             .collect();
         let changed: BTreeMap<Layer, BTreeSet<String>> = Layer::ALL
             .into_iter()
@@ -564,10 +761,15 @@ impl Project {
         self.files
             .iter()
             .map(|path| {
-                let layer = layer_of(path);
+                let layer = self.path_layer(path);
+                let legacy_text = self
+                    .catalogue
+                    .is_none()
+                    .then(|| read(&self.root, path))
+                    .flatten();
                 let badge = if self.problems.contains_key(path) {
                     FileBadge::Error
-                } else if is_generated(path, read(&self.root, path).as_deref()) {
+                } else if self.generated(path, legacy_text.as_deref()) {
                     FileBadge::Generated
                 } else if let Some(l) =
                     layer.filter(|l| artifacts.get(l).is_some_and(|a| a.contains(path)))
@@ -606,7 +808,11 @@ impl Project {
                 });
             }
         }
-        for path in self.files.iter().filter(|p| p.starts_with("docs/reports/")) {
+        for path in self
+            .files
+            .iter()
+            .filter(|p| p.starts_with("docs/reports/") && self.registered_artifact(p))
+        {
             if let Some(entry) = report_activity(path, read(&self.root, path).as_deref()) {
                 out.push(entry);
             }
@@ -636,15 +842,28 @@ impl Project {
                 }
             })
             .collect();
+        let mut question_views = std::collections::BTreeMap::new();
         let open_questions = self
             .questions
             .items
             .iter()
             .filter(|q| q.status == "open")
             .filter_map(|q| {
+                let layer = layer_named(&q.layer)?;
+                let scope = q.layer.clone();
+                let view = question_views
+                    .entry(scope.clone())
+                    .or_insert_with(|| crate::interview::view(self, &scope));
+                let card = view
+                    .questions
+                    .iter()
+                    .find(|card| card.id == q.id && card.question_fingerprint.is_some())
+                    .cloned();
                 Some(OpenQuestion {
+                    scope,
+                    card,
                     id: q.id.clone(),
-                    layer: layer_named(&q.layer)?,
+                    layer,
                     text: q.text.clone(),
                 })
             })
@@ -654,10 +873,19 @@ impl Project {
         activity.sort_by(|a, b| b.at.cmp(&a.at));
         activity.truncate(8);
         ProjectSnapshot {
+            document_tracking_enabled: self.state.project.knowledge_version == Some(1)
+                && self.state.project.catalogue_version == Some(1),
+            sprint0: Some(crate::sprint0::view(self)),
+            backlog: (!self.backlog.stories.is_empty()).then(|| crate::planning::view(self)),
             name: self.name.clone(),
             root: self.root.clone(),
             layers,
-            sprint0_ready: self.state.project.sprint0_ready,
+            sprint0_ready: self.state.project.sprint0_ready
+                && crate::sprint0::review_gate(
+                    self,
+                    self.config_bool("planning", "run_code_loop", true),
+                )
+                .passed,
             open_questions,
             activity,
             version,
@@ -698,20 +926,40 @@ impl Project {
 
     /// A file for a viewer. `rel` must stay inside the project.
     pub fn view(&self, rel: &str) -> Result<FileView, CoreError> {
-        let path = safe_join(&self.root, rel)?;
-        let text = fs::read_to_string(&path).map_err(|e| CoreError::io(&path, &e))?;
         let kind = FileKind::of(rel);
+        if kind == FileKind::Binary {
+            #[cfg(unix)]
+            let bytes = crate::fsio::confined::ordinary_size(&self.root, rel)?
+                .ok_or_else(|| CoreError::Refused(format!("{rel} is missing")))?;
+            #[cfg(not(unix))]
+            return Err(CoreError::Refused(
+                "binary metadata viewing is unavailable on this platform".into(),
+            ));
+            #[cfg(unix)]
+            return Ok(FileView {
+                path: rel.into(),
+                kind,
+                binary_bytes: Some(bytes.to_string()),
+                generated: false,
+                text: String::new(),
+                blocks: None,
+                problem: None,
+            });
+        }
+        let text = crate::fsio::read_project_text(&self.root, rel)?
+            .ok_or_else(|| CoreError::Refused(format!("{rel} is missing")))?;
         let problem = self
             .problems
             .get(rel)
             .cloned()
-            .or_else(|| check_file(rel, &text));
+            .or_else(|| self.check_registered_file(rel, &text));
         let blocks =
             (kind == FileKind::Markdown && problem.is_none()).then(|| blocks::parse(&text));
         Ok(FileView {
             path: rel.to_string(),
             kind,
-            generated: is_generated(rel, Some(&text)),
+            binary_bytes: None,
+            generated: self.generated(rel, Some(&text)),
             text,
             blocks,
             problem,
@@ -770,6 +1018,9 @@ pub fn check_file(path: &str, text: &str) -> Option<ParseError> {
         }
         ["backlog", "stories", _] => DocFile::parse(path, text, DocKind::Story).map(|_| ()),
         ["backlog", "tasks", _] => DocFile::parse(path, text, DocKind::Task).map(|_| ()),
+        ["backlog", "backlog.toml"] => {
+            stores::parse::<crate::planning::Backlog>(path, text).map(|_| ())
+        }
         ["docs", "requirements.toml"] => stores::parse::<Requirements>(path, text).map(|_| ()),
         ["docs", "assumptions.toml"] => stores::parse::<Assumptions>(path, text).map(|_| ()),
         ["docs", "questions.toml"] => stores::parse::<Questions>(path, text).map(|_| ()),
@@ -928,6 +1179,36 @@ pub fn editor_argv(template: &str, path: &str, line: u32) -> Option<Vec<String>>
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn parsed_bytes_and_absence_cannot_be_rebound_to_a_later_read() {
+        let root = tempfile::tempdir().unwrap();
+        let config = root.path().join(CONFIG);
+        std::fs::write(&config, "[intake]\nname='original'\n").unwrap();
+        let stable = Project::load_with(root.path(), || {}).unwrap();
+        assert_eq!(stable.name, "original");
+        assert!(
+            Project::load_with(root.path(), || {
+                std::fs::write(&config, "[intake]\nname='changed'\n").unwrap();
+            })
+            .is_err()
+        );
+        let requirements = root.path().join(REQUIREMENTS);
+        std::fs::create_dir_all(requirements.parent().unwrap()).unwrap();
+        assert!(
+            Project::load_with(root.path(), || {
+                std::fs::write(&requirements, "# Created after parsing an absent store.\n")
+                    .unwrap();
+            })
+            .is_err()
+        );
+        assert!(
+            Project::load_with(root.path(), || {
+                std::fs::remove_file(&requirements).unwrap();
+            })
+            .is_err()
+        );
+    }
 
     #[test]
     fn editor_templates() {

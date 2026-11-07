@@ -78,6 +78,11 @@ only non-monochrome emphasis in any theme, kept for low-vision users.
 
 `[ui].theme = "system"` follows the OS appearance (dark ↔ light) live.
 
+The Welcome and project headers also expose a keyboard-accessible theme selector
+with Dark, Light, High contrast and System. It saves the same user appearance
+preference as Settings. A failed save restores the previous selection and shows
+the error; the demo retains its preference in browser storage.
+
 Brand colour (D2, decided 2026-10-26): monochrome. The TensorBee mark is drawn in the
 text colour; there is no hue accent in the dark and light themes.
 

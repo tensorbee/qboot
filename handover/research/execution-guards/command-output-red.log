@@ -1,0 +1,23 @@
+   Compiling qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+   Compiling qboot-testkit v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-testkit)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 8.16s
+     Running unittests src/lib.rs (target/debug/deps/qboot_core-e446ebdbd02bca98)
+
+running 1 test
+test runner::process::tests::a_long_unterminated_line_is_bounded_before_ui_delivery_and_cannot_pass ... FAILED
+
+failures:
+
+---- runner::process::tests::a_long_unterminated_line_is_bounded_before_ui_delivery_and_cannot_pass stdout ----
+
+thread 'runner::process::tests::a_long_unterminated_line_is_bounded_before_ui_delivery_and_cannot_pass' (56952705) panicked at crates/qboot-core/src/runner/process.rs:417:9:
+incomplete check output cannot establish success
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    runner::process::tests::a_long_unterminated_line_is_bounded_before_ui_delivery_and_cannot_pass
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 220 filtered out; finished in 0.12s
+
+error: test failed, to rerun pass `-p qboot-core --lib`

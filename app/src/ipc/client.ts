@@ -7,6 +7,14 @@ import { getCurrentWindow } from "@tauri-apps/api/window";
 
 import type {
   Boot,
+  SourceCursor,
+  SourceSelection,
+  SourceServiceView,
+  DocumentSource,
+  CallList,
+  CallDetail,
+  DiagramExport,
+  StoryView,
   Command,
   ContextTarget,
   DiagramView,
@@ -56,7 +64,21 @@ export const ipc = {
   // Project windows (spec/01 §3.2): the engine runs commands; files come back as views.
   run: (command: Command) => invoke<Outcome>("project_run", { command }),
   viewFile: (path: string) => invoke<FileView>("project_view", { path }),
+  sources: (cursor: SourceCursor | null = null) =>
+    invoke<SourceServiceView>("project_sources", { cursor }),
+  source: (selection: SourceSelection, before: number | null = null) =>
+    invoke<DocumentSource>("project_source", { selection, before }),
+  sourcePath: (path: string) => invoke<DocumentSource>("project_source_path", { path }),
+  refreshSources: () => invoke<null>("project_refresh_sources"),
+  extractSource: (selection: SourceSelection) =>
+    invoke<null>("project_extract_source", { selection }),
+  cancelSourceExtraction: () => invoke<null>("project_cancel_source_extraction"),
   diagram: (layer: Layer, name: string) => invoke<DiagramView>("project_diagram", { layer, name }),
+  story: (id: string) => invoke<StoryView>("project_story", { id }),
+  calls: () => invoke<CallList>("project_calls"),
+  call: (file: string) => invoke<CallDetail>("project_call", { file }),
+  exportCall: (file: string) => invoke<string | null>("project_export_call", { file }),
+  exportDiagrams: () => invoke<DiagramExport | null>("project_export_diagrams"),
   document: (path: string) => invoke<DocumentView>("project_document", { path }),
   openInEditor: (path: string, line?: number) =>
     invoke<null>("project_open_in_editor", { path, line: line ?? null }),
@@ -88,6 +110,14 @@ export function onMenu(handler: (action: MenuAction) => void): Promise<UnlistenF
   return listen<MenuAction>("menu", (e) => handler(e.payload));
 }
 
+export function onNotificationScreen(
+  handler: (screen: import("./bindings.gen").NotificationScreen) => void,
+): Promise<UnlistenFn> {
+  return listen<import("./bindings.gen").NotificationScreen>("notification_screen", (e) =>
+    handler(e.payload),
+  );
+}
+
 export function onModelStatus(handler: (status: ModelStatus) => void): Promise<UnlistenFn> {
   return listen<ModelStatus>("model_status", (e) => handler(e.payload));
 }
@@ -102,6 +132,10 @@ export function onDoctorCheck(handler: (check: DoctorCheck) => void): Promise<Un
 
 export function onEngine(handler: (event: EngineEvent) => void): Promise<UnlistenFn> {
   return listen<EngineEvent>("engine", (e) => handler(e.payload));
+}
+
+export function onSourceServiceChanged(handler: () => void): Promise<UnlistenFn> {
+  return listen<null>("source_service_changed", handler);
 }
 
 export function onSnapshot(handler: (view: ProjectView) => void): Promise<UnlistenFn> {

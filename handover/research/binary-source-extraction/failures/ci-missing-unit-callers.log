@@ -1,0 +1,48 @@
+== fmt ==
+== clippy ==
+    Checking qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+   Compiling qboot-app v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-app)
+    Checking qboot-testkit v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-testkit)
+    Checking qboot-extract-worker v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-extract-worker)
+    Checking qboot-model v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-model)
+error[E0061]: this method takes 3 arguments but 2 arguments were supplied
+   --> crates/qboot-core/src/conduct/sprint.rs:517:18
+    |
+517 |                 .resume_code(ledger.clone(), None)
+    |                  ^^^^^^^^^^^---------------------- argument #3 of type `std::option::Option<&[u8]>` is missing
+    |
+note: method defined here
+   --> crates/qboot-core/src/conduct/code.rs:140:25
+    |
+140 |     pub(crate) async fn resume_code(
+    |                         ^^^^^^^^^^^
+...
+144 |         observed: Option<&[u8]>,
+    |         -----------------------
+help: provide the argument
+    |
+517 |                 .resume_code(ledger.clone(), None, /* Option<&[u8]> */)
+    |                                                  +++++++++++++++++++++
+
+error[E0061]: this method takes 3 arguments but 2 arguments were supplied
+   --> crates/qboot-core/src/conduct/sprint.rs:527:18
+    |
+527 |                 .resume_test_audit(ledger, None)
+    |                  ^^^^^^^^^^^^^^^^^-------------- argument #3 of type `std::option::Option<&[u8]>` is missing
+    |
+note: method defined here
+   --> crates/qboot-core/src/conduct/code.rs:58:25
+    |
+ 58 |     pub(crate) async fn resume_test_audit(
+    |                         ^^^^^^^^^^^^^^^^^
+...
+ 62 |         observed: Option<&[u8]>,
+    |         -----------------------
+help: provide the argument
+    |
+527 |                 .resume_test_audit(ledger, None, /* Option<&[u8]> */)
+    |                                                +++++++++++++++++++++
+
+For more information about this error, try `rustc --explain E0061`.
+error: could not compile `qboot-core` (lib test) due to 2 previous errors
+Error: ci step `clippy` failed (exit status: 101)

@@ -1,0 +1,6 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "qboot/question_framing.schema.json",
+  "title": "One reviewed operator decision",
+  "$ref": "common.schema.json#/$defs/operator_question"
+}

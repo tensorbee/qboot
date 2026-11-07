@@ -3,13 +3,13 @@
 import { useEffect } from "react";
 
 import type { MenuAction } from "../ipc/bindings.gen";
-import { onCloseRequested, onMenu } from "../ipc/client";
+import { onCloseRequested, onMenu, ipc, errorMessage } from "../ipc/client";
 import { primaryAction, runCommand, staleLayer } from "../lib/commands";
 import { draw } from "../lib/playback";
 import { cancelCall, interviewActions, modelBlocked, resolveEscalation } from "../lib/interview";
 import { isTyping, keyName } from "../lib/keys";
 import type { LayoutMode } from "../lib/layout";
-import { NAV_ITEMS, useUi, type Region } from "../store/ui";
+import { visibleNavItems, useUi, type Region } from "../store/ui";
 
 const ZOOM_STEP = 0.1;
 
@@ -100,6 +100,25 @@ function perform(
       return runCommand("new-project", mode);
     case "doctor":
       return ui.open("doctor");
+    case "calls":
+      if (hasProject) {
+        ui.select("calls");
+        ui.setFocus("main");
+      }
+      return;
+    case "export_diagrams":
+      if (hasProject)
+        void ipc
+          .exportDiagrams()
+          .then((result) => {
+            if (result)
+              ui.pushToast(
+                "good",
+                `${result.files} diagram files exported to ${result.directory}${result.unavailable.length ? ` (${result.unavailable.length} formats not applicable)` : ""}`,
+              );
+          })
+          .catch((e) => ui.pushToast("critical", errorMessage(e)));
+      return;
     case "settings":
       return ui.open("settings");
     case "keyboard_shortcuts":
@@ -137,7 +156,7 @@ function perform(
       return;
     default: {
       const n = Number(action.replace("select-", ""));
-      const item = NAV_ITEMS[n];
+      const item = visibleNavItems(ui.boot?.project)[n];
       if (hasProject && item) {
         ui.select(item);
         ui.setFocus("sidebar");

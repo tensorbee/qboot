@@ -1,0 +1,212 @@
+{
+  "version": 1,
+  "captured_at": "2026-11-07T01:48:36.158444+00:00",
+  "scope": "Two review-only prompt-task controls of unchanged candidate/inputs; both zero findings, no semantic improvement established.",
+  "sources": 733,
+  "calls": 2,
+  "model_attempts": 2,
+  "quality": "not_qualified",
+  "accepted_qwen_helpers": 6,
+  "files": [
+    {
+      "path": "handover/research/qwen-question-review-rubric-control/README.md",
+      "bytes": 2002,
+      "sha256": "b3bb43c7fe0d00fa7547c4b9300441ec219033db88194c027307668d7b10bc34"
+    },
+    {
+      "path": "handover/research/qwen-question-review-rubric-control/binary.json",
+      "bytes": 104,
+      "sha256": "971d0b1dcf990c87d1e7eae7b0947588067d88354ff634308742b76baa3d508c"
+    },
+    {
+      "path": "handover/research/qwen-question-review-rubric-control/block-runtime-red.log",
+      "bytes": 1018,
+      "sha256": "dbe8f3a48c6850470766d6ae3026a63cdea784431c9f0d65479bc5b89e2b6f7b"
+    },
+    {
+      "path": "handover/research/qwen-question-review-rubric-control/broader-tests.log",
+      "bytes": 41660,
+      "sha256": "0e2137d4cc02f6087e2a3edabdd8a904c1b3d5b7846c9a789260b06c38d48a08"
+    },
+    {
+      "path": "handover/research/qwen-question-review-rubric-control/build.log",
+      "bytes": 171,
+      "sha256": "909ab1ec9cb55fec097aafa18583311803f8fec232a769fe9f5d61a192e7908d"
+    },
+    {
+      "path": "handover/research/qwen-question-review-rubric-control/category-runtime-red.log",
+      "bytes": 970,
+      "sha256": "16ec7cdc7f7e41dc9cbc05bfeb25da03e40d976a05af301f0ea42df6f1b77570"
+    },
+    {
+      "path": "handover/research/qwen-question-review-rubric-control/clippy.log",
+      "bytes": 171,
+      "sha256": "cedc50959c9b02030008e718316ba49843d361111bb7db2d30261e57f92372f5"
+    },
+    {
+      "path": "handover/research/qwen-question-review-rubric-control/faithfulness/binding.json",
+      "bytes": 28138,
+      "sha256": "5cbfc32cf785c6712f103666156db5d5e3339d36e3e163699838b9de149acad4"
+    },
+    {
+      "path": "handover/research/qwen-question-review-rubric-control/faithfulness/calls/20261107T013545-reviewer-01M6STBEQQKC035MQFH5R65R56.json",
+      "bytes": 32093,
+      "sha256": "00b945c1032bff738995da511b9a4432a50732348f2c48f8ec6e393e4a8f2990"
+    },
+    {
+      "path": "handover/research/qwen-question-review-rubric-control/faithfulness/decoded-events.ndjson",
+      "bytes": 43585,
+      "sha256": "dd4954d04e928deb77f8e04de5d1e900f7b4136cf39ea44a2d8a82eeb07e6d54"
+    },
+    {
+      "path": "handover/research/qwen-question-review-rubric-control/faithfulness/result.json",
+      "bytes": 619,
+      "sha256": "a8020ea0f49917faf4d8e32cc814eacdc53a676faffb8595ec648c0d234052d8"
+    },
+    {
+      "path": "handover/research/qwen-question-review-rubric-control/faithfulness-run.log",
+      "bytes": 531,
+      "sha256": "82eb660c4591a0dc64cf6452acad0cb5db52901da761fc8d4d901b213fae671a"
+    },
+    {
+      "path": "handover/research/qwen-question-review-rubric-control/model-after/observed-at.json",
+      "bytes": 44,
+      "sha256": "dd6014a21922c814c42590b12ffc03c7b3a549f9fb1d7e79c84a397e0f5041e1"
+    },
+    {
+      "path": "handover/research/qwen-question-review-rubric-control/model-after/show.json",
+      "bytes": 27033,
+      "sha256": "464eb69af54a43db45d47ff2ab56a3f208670645eaf0669e05dd9134b57122f8"
+    },
+    {
+      "path": "handover/research/qwen-question-review-rubric-control/model-after/tags.json",
+      "bytes": 942,
+      "sha256": "3feb4ee7ce6ccfe056fd1fac6fc6455e8511b59e7e052d42c89aae511bfeff5d"
+    },
+    {
+      "path": "handover/research/qwen-question-review-rubric-control/model-after/version.json",
+      "bytes": 21,
+      "sha256": "ef17eb8e0e3e9539f9dac3ea997f2e44764c656a4f3aa4a732fc30b077c35ef6"
+    },
+    {
+      "path": "handover/research/qwen-question-review-rubric-control/model-during/observed-at.json",
+      "bytes": 44,
+      "sha256": "4c96446e3e68430eff785fcb24e3c20be76be94dc15b340bc7119de97b44e753"
+    },
+    {
+      "path": "handover/research/qwen-question-review-rubric-control/model-during/ps.json",
+      "bytes": 403,
+      "sha256": "4d1f0d67180a97e3147c24057a24e5fd9a5821a420d9cd7947f07de487297059"
+    },
+    {
+      "path": "handover/research/qwen-question-review-rubric-control/model-during/show.json",
+      "bytes": 27033,
+      "sha256": "464eb69af54a43db45d47ff2ab56a3f208670645eaf0669e05dd9134b57122f8"
+    },
+    {
+      "path": "handover/research/qwen-question-review-rubric-control/model-during/tags.json",
+      "bytes": 942,
+      "sha256": "3feb4ee7ce6ccfe056fd1fac6fc6455e8511b59e7e052d42c89aae511bfeff5d"
+    },
+    {
+      "path": "handover/research/qwen-question-review-rubric-control/model-during/version.json",
+      "bytes": 21,
+      "sha256": "ef17eb8e0e3e9539f9dac3ea997f2e44764c656a4f3aa4a732fc30b077c35ef6"
+    },
+    {
+      "path": "handover/research/qwen-question-review-rubric-control/model-pre-prose/observed-at.json",
+      "bytes": 44,
+      "sha256": "2a889407f4828340d997b4c43ef746564d53c3c485c45fc5942f72510eb0cd11"
+    },
+    {
+      "path": "handover/research/qwen-question-review-rubric-control/model-pre-prose/show.json",
+      "bytes": 27033,
+      "sha256": "464eb69af54a43db45d47ff2ab56a3f208670645eaf0669e05dd9134b57122f8"
+    },
+    {
+      "path": "handover/research/qwen-question-review-rubric-control/model-pre-prose/tags.json",
+      "bytes": 942,
+      "sha256": "3feb4ee7ce6ccfe056fd1fac6fc6455e8511b59e7e052d42c89aae511bfeff5d"
+    },
+    {
+      "path": "handover/research/qwen-question-review-rubric-control/model-pre-prose/version.json",
+      "bytes": 21,
+      "sha256": "ef17eb8e0e3e9539f9dac3ea997f2e44764c656a4f3aa4a732fc30b077c35ef6"
+    },
+    {
+      "path": "handover/research/qwen-question-review-rubric-control/preceding-model-observation/observed-at.json",
+      "bytes": 44,
+      "sha256": "19a2aaac6d51791039d79ea735672df50225d953b8d1728a748b56f03f79f7b7"
+    },
+    {
+      "path": "handover/research/qwen-question-review-rubric-control/preceding-model-observation/provenance.json",
+      "bytes": 186,
+      "sha256": "b6535a5c29856f103157cc42a1f53a86e32f9fe4f373379563f7dbc6f84fff90"
+    },
+    {
+      "path": "handover/research/qwen-question-review-rubric-control/preceding-model-observation/ps.json",
+      "bytes": 403,
+      "sha256": "4d1f0d67180a97e3147c24057a24e5fd9a5821a420d9cd7947f07de487297059"
+    },
+    {
+      "path": "handover/research/qwen-question-review-rubric-control/preceding-model-observation/show.json",
+      "bytes": 27033,
+      "sha256": "464eb69af54a43db45d47ff2ab56a3f208670645eaf0669e05dd9134b57122f8"
+    },
+    {
+      "path": "handover/research/qwen-question-review-rubric-control/preceding-model-observation/tags.json",
+      "bytes": 942,
+      "sha256": "3feb4ee7ce6ccfe056fd1fac6fc6455e8511b59e7e052d42c89aae511bfeff5d"
+    },
+    {
+      "path": "handover/research/qwen-question-review-rubric-control/preceding-model-observation/version.json",
+      "bytes": 21,
+      "sha256": "ef17eb8e0e3e9539f9dac3ea997f2e44764c656a4f3aa4a732fc30b077c35ef6"
+    },
+    {
+      "path": "handover/research/qwen-question-review-rubric-control/prose/binding.json",
+      "bytes": 29496,
+      "sha256": "952de5e13da176a9979c443cb64dc1ba5a1be00018e65b6f6b30698e18e71201"
+    },
+    {
+      "path": "handover/research/qwen-question-review-rubric-control/prose/calls/20261107T013929-reviewer-01M6STJ9CEFR140GW02B2MXNSR.json",
+      "bytes": 32280,
+      "sha256": "feb2c36c6e9e766280caf1be000d7fc38124e1eef1cf3e9f75a5471631ee473a"
+    },
+    {
+      "path": "handover/research/qwen-question-review-rubric-control/prose/decoded-events.ndjson",
+      "bytes": 40894,
+      "sha256": "a472c2231afec7bb98e31297da0c79ade148e590a42513270608ffe5cad5df6e"
+    },
+    {
+      "path": "handover/research/qwen-question-review-rubric-control/prose/result.json",
+      "bytes": 611,
+      "sha256": "926f697840d8f43fa60ef228e79c717e8a3efea3462641fe28d13f2fb55f5170"
+    },
+    {
+      "path": "handover/research/qwen-question-review-rubric-control/prose-run.log",
+      "bytes": 523,
+      "sha256": "6f9cf4012704d3c28a85b127d6202712b5ae57ef29430ea677e53326a948e450"
+    },
+    {
+      "path": "handover/research/qwen-question-review-rubric-control/question_review_trial.bin",
+      "bytes": 36478136,
+      "sha256": "a2ca0737f5eb208841f062656f61c3f8f15eb731ac98fe23ab0b0481ccb44e1b"
+    },
+    {
+      "path": "handover/research/qwen-question-review-rubric-control/sources.json",
+      "bytes": 137531,
+      "sha256": "8f2adbaa0c1f8f1c5d208c04836e184dc46a0001d3313112b6ddff370de04ec0"
+    },
+    {
+      "path": "handover/research/qwen-question-review-rubric-control/sources.tar.gz",
+      "bytes": 20096721,
+      "sha256": "a99f9e996ca0e53418c5520cf31f4052800c82528db56335f35e0256efa54fc7"
+    },
+    {
+      "path": "handover/research/qwen-question-review-rubric-control/task-runtime-red.log",
+      "bytes": 1105,
+      "sha256": "bd72fb86019462b5ba11248c36fe23e6c9f7db757f9bb284fc9b37241c51638f"
+    }
+  ]
+}

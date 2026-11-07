@@ -1,0 +1,16 @@
+   Compiling qboot-model v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-model)
+   Compiling qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+   Compiling qboot-testkit v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-testkit)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 21.27s
+     Running tests/catalogue.rs (target/debug/deps/catalogue-8154e693c6205406)
+
+running 6 tests
+test corrupt_initialization_authority_never_falls_back_to_directory_globs ... ok
+test missing_known_authority_or_invalid_members_cannot_shrink_the_catalogue ... ok
+test canonical_loading_and_sidebar_listing_do_not_eagerly_read_uploaded_binary_content ... ok
+test references_in_contract_folders_do_not_join_or_invalidate_approved_design ... ok
+test unregistered_workflow_shaped_references_are_not_domain_inputs ... ok
+test registered_round_headers_must_match_their_scope_and_filename ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.50s
+

@@ -230,6 +230,7 @@ pub async fn init_project(
 /// Run G12 for a freshly created project, streaming lines to the window.
 #[tauri::command]
 pub async fn init_check(
+    app: AppHandle,
     window: Window,
     state: State<'_, InitState>,
     path: String,
@@ -249,6 +250,7 @@ pub async fn init_check(
             .map(|p| p.checks_timeout_s())
             .unwrap_or(600),
     );
+    let label = window.label().to_string();
     let report = tauri::async_runtime::spawn_blocking(move || {
         gates::g12(&root, timeout, &cancel, &mut |stream, line| {
             let _ = window.emit(
@@ -263,6 +265,13 @@ pub async fn init_check(
     })
     .await
     .map_err(|e| IpcError::new("app.init", e))?;
+    crate::notifications::post(
+        &app,
+        &label,
+        crate::notifications::NotificationScreen::Init,
+        "Project build check finished",
+        &report.summary,
+    );
     Ok(report)
 }
 

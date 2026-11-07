@@ -1,0 +1,22 @@
+   Compiling qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1.39s
+     Running tests/code_loop.rs (target/debug/deps/code_loop-32db8d222e8ee08a)
+
+running 1 test
+test audit_requests_require_a_ruling_and_keep_the_same_schema_and_rust_facts_on_repair ... FAILED
+
+failures:
+
+---- audit_requests_require_a_ruling_and_keep_the_same_schema_and_rust_facts_on_repair stdout ----
+
+thread 'audit_requests_require_a_ruling_and_keep_the_same_schema_and_rust_facts_on_repair' (64081831) panicked at crates/qboot-core/tests/code_loop.rs:869:9:
+auditing remains blind to implementation
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    audit_requests_require_a_ruling_and_keep_the_same_schema_and_rust_facts_on_repair
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 15 filtered out; finished in 7.99s
+
+error: test failed, to rerun pass `-p qboot-core --test code_loop`

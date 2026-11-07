@@ -1,0 +1,24 @@
+   Compiling qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+   Compiling qboot-extract-worker v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-extract-worker)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 5.15s
+     Running unittests src/lib.rs (target/debug/deps/qboot_extract_worker-f74168a33a9f746c)
+
+running 1 test
+test xml::tests::unsupported_word_content_and_invalid_main_structure_cannot_claim_complete ... FAILED
+
+failures:
+
+---- xml::tests::unsupported_word_content_and_invalid_main_structure_cannot_claim_complete stdout ----
+
+thread 'xml::tests::unsupported_word_content_and_invalid_main_structure_cannot_claim_complete' (62089650) panicked at crates/qboot-extract-worker/src/xml.rs:422:9:
+assertion failed: !story(unknown.as_bytes(), &Policy::default(),
+                &mut Budget::default()).unwrap().complete
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    xml::tests::unsupported_word_content_and_invalid_main_structure_cannot_claim_complete
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 10 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `-p qboot-extract-worker --lib`

@@ -1,0 +1,19 @@
+   Compiling qboot-core v0.1.0 (/private/tmp/qboot-m11-feature-capability-work/crates/qboot-core)
+   Compiling qboot-testkit v0.1.0 (/private/tmp/qboot-m11-feature-capability-work/crates/qboot-testkit)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 6.57s
+     Running unittests src/lib.rs (target/debug/deps/qboot_core-42371714ff1a0ef5)
+
+running 10 tests
+test execution::publication::wire_tests::legacy_staged_write_encoding_preserves_exact_field_order_and_bytes ... ok
+test execution::publication::batch::tests::invalid_staging_ids_and_duplicate_paths_refuse_before_staging ... ok
+test execution::publication::batch::admission_tests::repeated_observations_share_one_quota_and_zero_refuses_before_io ... ok
+test execution::publication::batch::reserved_path_tests::targets_cannot_alias_private_staging_or_the_pending_slot ... ok
+test execution::publication::batch::tests::a_target_changed_after_the_authority_check_is_not_overwritten ... ok
+test execution::publication::batch::admission_tests::a_foreign_edit_while_preparing_the_payload_is_preserved ... ok
+test execution::publication::batch::legacy_path_tests::legacy_code_filename_with_hash_is_not_treated_as_a_document_fragment ... ok
+test execution::publication::batch::tests::strict_publication_requires_the_payload_but_legacy_recovery_can_reconstruct_it ... ok
+test execution::publication::batch::target_tests::a_new_file_or_mode_change_after_admission_is_preserved ... ok
+test execution::publication::batch::admission_tests::untrusted_serialized_layouts_do_not_produce_an_admitted_batch ... ok
+
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 357 filtered out; finished in 0.07s
+

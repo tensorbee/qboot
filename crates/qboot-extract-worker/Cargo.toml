@@ -1,0 +1,22 @@
+[package]
+name = "qboot-extract-worker"
+description = "Single-job bounded PDF/DOCX extraction sidecar"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+[dependencies]
+qboot-core.workspace = true
+serde_json.workspace = true
+quick-xml.workspace = true
+lopdf = { version = "=0.47.0", default-features = false }
+zip = { version = "=9.3.0", default-features = false, features = ["deflate-flate2"] }
+flate2 = { version = "=1.1.10", default-features = false, features = ["miniz_oxide"] }
+[target.'cfg(unix)'.dependencies]
+rustix = { workspace = true, features = ["process"] }
+[lints]
+workspace = true
+[dev-dependencies]
+tokio.workspace = true
+tokio-util.workspace = true
+tempfile.workspace = true

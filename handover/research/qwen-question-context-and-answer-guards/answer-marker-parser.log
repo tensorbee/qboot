@@ -1,0 +1,14 @@
+   Compiling qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+   Compiling qboot-testkit v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-testkit)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 9.34s
+     Running unittests src/lib.rs (target/debug/deps/qboot_core-42371714ff1a0ef5)
+
+running 5 tests
+test formats::round::tests::answer_grammar ... ok
+test formats::round::tests::errors_point_at_lines ... ok
+test formats::round::tests::parses_header_questions_and_answers ... ok
+test formats::round::tests::set_answer_keeps_user_text_and_adds_missing_blocks ... ok
+test formats::round::tests::answer_content_cannot_escape_its_block_or_create_framework_markers ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 317 filtered out; finished in 0.00s
+

@@ -1,0 +1,71 @@
+{
+  "STORY-001": {
+    "id": "STORY-001",
+    "title": "Coordinator invites pilot user via email sign-in",
+    "epic": "E-001",
+    "epicTitle": "Onboarding & Access Control",
+    "priority": 1,
+    "rank": 0,
+    "status": "carded",
+    "dependsOn": [],
+    "unmetDependencies": [],
+    "walkingSkeleton": true,
+    "openQuestions": 0
+  },
+  "STORY-002": {
+    "id": "STORY-002",
+    "title": "Pilot user updates checklist progress and coordinator views status",
+    "epic": "E-002",
+    "epicTitle": "Progress Tracking",
+    "priority": 2,
+    "rank": 1,
+    "status": "carded",
+    "dependsOn": [
+      "STORY-001"
+    ],
+    "unmetDependencies": [],
+    "walkingSkeleton": false,
+    "openQuestions": 0
+  },
+  "gates": [
+    {
+      "gate": "G4",
+      "passed": true
+    },
+    {
+      "gate": "G5",
+      "passed": true
+    },
+    {
+      "gate": "G6",
+      "passed": true
+    },
+    {
+      "gate": "G7",
+      "passed": true
+    },
+    {
+      "gate": "G11",
+      "passed": true
+    },
+    {
+      "gate": "G13",
+      "passed": true
+    },
+    {
+      "gate": "G8",
+      "passed": false
+    },
+    {
+      "gate": "G9",
+      "passed": true
+    },
+    {
+      "gate": "G10",
+      "passed": true
+    }
+  ],
+  "upstream_approval_records_unchanged": true,
+  "archive_sha256": "35dbb0093732c32eb000bd92dcec6131bda90bc97b325201079922f1bf487592",
+  "fresh_extraction_passed": true
+}

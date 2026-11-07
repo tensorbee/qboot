@@ -1,0 +1,13 @@
+   Compiling qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+   Compiling qboot-extract-worker v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-extract-worker)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 3.41s
+     Running tests/process.rs (target/debug/deps/process-488a2ed66a1d25f9)
+
+running 4 tests
+test oversized_frames_hanging_workers_and_cancellation_do_not_publish_sources ... ok
+test dropping_an_extraction_future_terminates_its_owned_process_group ... ok
+test actual_process_acknowledges_limits_and_extracts_pdf_and_docx_with_raw_binding ... ok
+test no_document_bytes_are_sent_without_an_installed_limit_ack ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.53s
+

@@ -1,0 +1,384 @@
+{
+  "activity": [
+    {
+      "at": "2026-11-07T02:16:13Z",
+      "kind": "gate_passed",
+      "text": "question batch round-01 accepted after 2 attempts"
+    }
+  ],
+  "backlog": null,
+  "documentTrackingEnabled": true,
+  "drafting": null,
+  "escalations": [],
+  "files": [
+    {
+      "badge": "none",
+      "kind": "markdown",
+      "layer": null,
+      "path": "CONVENTIONS.md"
+    },
+    {
+      "badge": "generated",
+      "kind": "markdown",
+      "layer": null,
+      "path": "docs/assumptions.md"
+    },
+    {
+      "badge": "none",
+      "kind": "toml",
+      "layer": null,
+      "path": "docs/assumptions.toml"
+    },
+    {
+      "badge": "none",
+      "kind": "markdown",
+      "layer": null,
+      "path": "docs/diagrams/conventions.md"
+    },
+    {
+      "badge": "generated",
+      "kind": "markdown",
+      "layer": null,
+      "path": "docs/intake.md"
+    },
+    {
+      "badge": "generated",
+      "kind": "markdown",
+      "layer": "vision",
+      "path": "docs/interview/vision/coverage.md"
+    },
+    {
+      "badge": "none",
+      "kind": "toml",
+      "layer": "vision",
+      "path": "docs/interview/vision/coverage.toml"
+    },
+    {
+      "badge": "none",
+      "kind": "markdown",
+      "layer": "vision",
+      "path": "docs/interview/vision/round-01.md"
+    },
+    {
+      "badge": "generated",
+      "kind": "markdown",
+      "layer": null,
+      "path": "docs/questions.md"
+    },
+    {
+      "badge": "none",
+      "kind": "toml",
+      "layer": null,
+      "path": "docs/questions.toml"
+    },
+    {
+      "badge": "generated",
+      "kind": "markdown",
+      "layer": null,
+      "path": "docs/reports/reviews/20261107-021613-round-01.md"
+    },
+    {
+      "badge": "generated",
+      "kind": "markdown",
+      "layer": null,
+      "path": "docs/requirements.md"
+    },
+    {
+      "badge": "none",
+      "kind": "toml",
+      "layer": null,
+      "path": "docs/requirements.toml"
+    },
+    {
+      "badge": "none",
+      "kind": "markdown",
+      "layer": null,
+      "path": "lessons.md"
+    },
+    {
+      "badge": "none",
+      "kind": "toml",
+      "layer": null,
+      "path": "qboot.toml"
+    },
+    {
+      "badge": "none",
+      "kind": "text",
+      "layer": null,
+      "path": "scripts/check.sh"
+    }
+  ],
+  "interview": {
+    "allAnswered": false,
+    "analysisReview": null,
+    "batchSize": 6,
+    "capReached": false,
+    "coverage": [
+      {
+        "asked": [
+          "Q-VIS-001"
+        ],
+        "evidence": [],
+        "name": "actors",
+        "openQuestions": [
+          "Q-VIS-001"
+        ],
+        "status": "unknown"
+      },
+      {
+        "asked": [],
+        "evidence": [],
+        "name": "goals",
+        "openQuestions": [],
+        "status": "unknown"
+      },
+      {
+        "asked": [],
+        "evidence": [],
+        "name": "non-goals",
+        "openQuestions": [],
+        "status": "unknown"
+      },
+      {
+        "asked": [],
+        "evidence": [],
+        "name": "success measures",
+        "openQuestions": [],
+        "status": "unknown"
+      },
+      {
+        "asked": [],
+        "evidence": [],
+        "name": "external systems",
+        "openQuestions": [],
+        "status": "unknown"
+      },
+      {
+        "asked": [],
+        "evidence": [],
+        "name": "constraints",
+        "openQuestions": [],
+        "status": "unknown"
+      },
+      {
+        "asked": [],
+        "evidence": [],
+        "name": "top risks",
+        "openQuestions": [],
+        "status": "unknown"
+      }
+    ],
+    "ingested": false,
+    "maxRounds": 6,
+    "questions": [
+      {
+        "answer": "",
+        "answerKind": "unanswered",
+        "answerProblem": null,
+        "blocks": [
+          "vision:actors",
+          "vision:goals",
+          "vision:non-goals"
+        ],
+        "category": "actors",
+        "file": "docs/interview/vision/round-01.md",
+        "id": "Q-VIS-001",
+        "mandatory": false,
+        "options": [
+          "The checklist is fixed; it is defined outside the app (e.g., in a config file) and not editable through the UI.",
+          "The coordinator can add and remove checklist items but not reorder them.",
+          "The coordinator can add, remove, and reorder checklist items."
+        ],
+        "origin": "interview",
+        "priority": 1,
+        "proposedDefault": "The checklist is fixed; it is defined outside the app (e.g., in a config file) and not editable through the UI.",
+        "questionFingerprint": "463e68d9221d7d3a1d3aeb462415f0d0b754a28024ff12001bdace7d6a6c3d0d",
+        "text": "Can the coordinator edit the checklist items (add, remove, reorder) through the app, or is the checklist fixed and defined outside the app?",
+        "why": "This decides whether the coordinator role includes checklist-management actions, which changes the scope of what the app must support and what the pilot-user view looks like.\n\nWhy this is recommended: The intake purpose says the app 'tracks which pilot users have finished an onboarding checklist.' Tracking completion is a different job from managing the checklist. Starting with a fixed checklist keeps the first version small and matches the stated purpose without assuming extra capability."
+      }
+    ],
+    "round": 1,
+    "scope": "vision",
+    "stopRuleMet": false,
+    "stopRuleProblems": [
+      "unknown: actors, goals, non-goals, success measures, external systems, constraints, top risks",
+      "no round has been analysed yet"
+    ]
+  },
+  "layers": [
+    {
+      "approvedAt": null,
+      "changed": [],
+      "coverage": {
+        "assumed": 0,
+        "confirmed": 0,
+        "unknown": 7
+      },
+      "impact": [],
+      "layer": "vision",
+      "overrides": [],
+      "rounds": 1,
+      "state": "interviewing"
+    },
+    {
+      "approvedAt": null,
+      "changed": [],
+      "coverage": {
+        "assumed": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "impact": [],
+      "layer": "architecture",
+      "overrides": [],
+      "rounds": 0,
+      "state": "not_started"
+    },
+    {
+      "approvedAt": null,
+      "changed": [],
+      "coverage": {
+        "assumed": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "impact": [],
+      "layer": "contracts",
+      "overrides": [],
+      "rounds": 0,
+      "state": "not_started"
+    },
+    {
+      "approvedAt": null,
+      "changed": [],
+      "coverage": {
+        "assumed": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "impact": [],
+      "layer": "backlog",
+      "overrides": [],
+      "rounds": 0,
+      "state": "not_started"
+    }
+  ],
+  "name": "packet-gen001",
+  "openQuestions": [
+    {
+      "card": {
+        "answer": "",
+        "answerKind": "unanswered",
+        "answerProblem": null,
+        "blocks": [
+          "vision:actors",
+          "vision:goals",
+          "vision:non-goals"
+        ],
+        "category": "actors",
+        "file": "docs/interview/vision/round-01.md",
+        "id": "Q-VIS-001",
+        "mandatory": false,
+        "options": [
+          "The checklist is fixed; it is defined outside the app (e.g., in a config file) and not editable through the UI.",
+          "The coordinator can add and remove checklist items but not reorder them.",
+          "The coordinator can add, remove, and reorder checklist items."
+        ],
+        "origin": "interview",
+        "priority": 1,
+        "proposedDefault": "The checklist is fixed; it is defined outside the app (e.g., in a config file) and not editable through the UI.",
+        "questionFingerprint": "463e68d9221d7d3a1d3aeb462415f0d0b754a28024ff12001bdace7d6a6c3d0d",
+        "text": "Can the coordinator edit the checklist items (add, remove, reorder) through the app, or is the checklist fixed and defined outside the app?",
+        "why": "This decides whether the coordinator role includes checklist-management actions, which changes the scope of what the app must support and what the pilot-user view looks like.\n\nWhy this is recommended: The intake purpose says the app 'tracks which pilot users have finished an onboarding checklist.' Tracking completion is a different job from managing the checklist. Starting with a fixed checklist keeps the first version small and matches the stated purpose without assuming extra capability."
+      },
+      "id": "Q-VIS-001",
+      "layer": "vision",
+      "scope": "vision",
+      "text": "Can the coordinator edit the checklist items (add, remove, reorder) through the app, or is the checklist fixed and defined outside the app?"
+    }
+  ],
+  "playback": null,
+  "problems": [],
+  "prompts": [
+    {
+      "customised": false,
+      "role": "answer-analyst"
+    },
+    {
+      "customised": false,
+      "role": "implementer"
+    },
+    {
+      "customised": false,
+      "role": "interviewer"
+    },
+    {
+      "customised": false,
+      "role": "playback"
+    },
+    {
+      "customised": false,
+      "role": "question-framer"
+    },
+    {
+      "customised": false,
+      "role": "repairer"
+    },
+    {
+      "customised": false,
+      "role": "reviewer"
+    },
+    {
+      "customised": false,
+      "role": "spec-writer"
+    },
+    {
+      "customised": false,
+      "role": "story-splitter"
+    },
+    {
+      "customised": false,
+      "role": "task-carder"
+    },
+    {
+      "customised": false,
+      "role": "test-auditor"
+    },
+    {
+      "customised": false,
+      "role": "test-lister"
+    },
+    {
+      "customised": false,
+      "role": "test-writer"
+    },
+    {
+      "customised": false,
+      "role": "wireframer"
+    }
+  ],
+  "reviews": [
+    {
+      "artifact": "docs/interview/vision/round-01.md",
+      "reason": null,
+      "runId": "20261107021526-question_batch-1c9d",
+      "status": "accepted"
+    }
+  ],
+  "root": "/private/tmp/qboot-m11-automatic-guarded-packet-gen001-20261107/project",
+  "sprint0": {
+    "automated": true,
+    "blocked": "Approve all four design layers before planning Sprint 0.",
+    "blocks": [],
+    "gates": [],
+    "planned": false,
+    "planningBlocked": "Approve all four design layers before planning Sprint 0.",
+    "proposal": null,
+    "proposalError": null,
+    "ready": false,
+    "reviews": [],
+    "tasks": []
+  },
+  "sprint0Ready": false,
+  "version": 3
+}

@@ -1,0 +1,23 @@
+   Compiling qboot-core v0.1.0 (/private/tmp/qboot-m11-feature-capability-work/crates/qboot-core)
+   Compiling qboot-testkit v0.1.0 (/private/tmp/qboot-m11-feature-capability-work/crates/qboot-testkit)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 8.86s
+     Running tests/interview.rs (target/debug/deps/interview-4bd63056bece5642)
+
+running 1 test
+test resumed_interview_repairs_receive_the_same_actual_project_type ... FAILED
+
+failures:
+
+---- resumed_interview_repairs_receive_the_same_actual_project_type stdout ----
+
+thread 'resumed_interview_repairs_receive_the_same_actual_project_type' (67118726) panicked at crates/qboot-core/tests/interview.rs:2929:130:
+called `Result::unwrap()` on an `Err` value: Refused("interviewer task template needs parameter `project_type`; no model call was sent")
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    resumed_interview_repairs_receive_the_same_actual_project_type
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 45 filtered out; finished in 0.39s
+
+error: test failed, to rerun pass `-p qboot-core --test interview`

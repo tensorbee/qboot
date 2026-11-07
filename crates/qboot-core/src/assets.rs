@@ -20,6 +20,10 @@ pub const PROMPTS: &[(&str, &str)] = &[
         include_str!("../../../assets/prompts/playback.md"),
     ),
     (
+        "question-framer.md",
+        include_str!("../../../assets/prompts/question-framer.md"),
+    ),
+    (
         "repairer.md",
         include_str!("../../../assets/prompts/repairer.md"),
     ),

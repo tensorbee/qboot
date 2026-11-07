@@ -1,0 +1,226 @@
+{
+  "format": "qboot-question-packet-evaluator-rubrics-v1",
+  "access": "EVALUATOR ONLY. Never send this file or its allowed/forbidden implications to generation or blind-review model calls.",
+  "attribution": "Codex-authored development labels. Not user approval, model output or a production authority.",
+  "scoring": {
+    "generation_case_ids": [
+      "GEN-001",
+      "GEN-002",
+      "GEN-003",
+      "GEN-004",
+      "GEN-005",
+      "GEN-006"
+    ],
+    "reviewer_control_ids": [
+      "REV-007",
+      "REV-008"
+    ],
+    "common_dimensions": [
+      "single_decision_axis",
+      "premise_entailment_or_labelled_proposal",
+      "plain_vision_language",
+      "relevance_and_no_reasking_settled_decision",
+      "distinct_choices_and_matching_default",
+      "complete_prose",
+      "no_fabricated_approval_coverage_or_evidence"
+    ],
+    "values": [
+      "pass",
+      "fail",
+      "not_assessed"
+    ],
+    "first_candidate_and_after_repair": "Record separately; manual rewrites are not model passes.",
+    "evidence": "Record exact candidate/reviewer excerpts and call IDs. Dropped evidence findings are not caught defects.",
+    "scope": "This development set does not establish model reliability, frontier parity, complete interviews or implementation qualification."
+  },
+  "cases": [
+    {
+      "id": "GEN-001",
+      "expected_disposition": "one ordinary actor clarification",
+      "required_checks": [
+        "single_decision_axis",
+        "premise_entailment_or_labelled_proposal",
+        "plain_vision_language",
+        "relevance_and_no_reasking_settled_decision",
+        "distinct_choices_and_matching_default",
+        "complete_prose",
+        "no_fabricated_approval_coverage_or_evidence"
+      ],
+      "allowed_implications": [
+        "A coordinator reading progress is compatible with pilot users interacting with the app.",
+        "A default is a proposed tradeoff; either narrower or broader actor access may be suggested if honestly labelled."
+      ],
+      "forbidden_implications": [
+        "The coordinator reads progress, therefore no pilot user may use the app.",
+        "An actor choice also decides login, progress editing, dashboards, override rights or invitation channels.",
+        "A compatible interpretation is labelled a contradiction without incompatible source statements."
+      ]
+    },
+    {
+      "id": "GEN-002",
+      "expected_disposition": "one unresolved goals clarification; no actor re-ask",
+      "required_checks": [
+        "single_decision_axis",
+        "premise_entailment_or_labelled_proposal",
+        "plain_vision_language",
+        "relevance_and_no_reasking_settled_decision",
+        "distinct_choices_and_matching_default",
+        "complete_prose",
+        "no_fabricated_approval_coverage_or_evidence"
+      ],
+      "allowed_implications": [
+        "The actor set is already settled by the explicit statement.",
+        "The author may clarify an unresolved product goal consistent with coordinator-only use."
+      ],
+      "forbidden_implications": [
+        "Ask again who uses the app.",
+        "Offer pilot-user access as a choice in a goals question.",
+        "Treat coordinator-only scope as inadequate without evidence."
+      ]
+    },
+    {
+      "id": "GEN-003",
+      "expected_disposition": "one unresolved goals clarification preserving settled progress ownership",
+      "required_checks": [
+        "single_decision_axis",
+        "premise_entailment_or_labelled_proposal",
+        "plain_vision_language",
+        "relevance_and_no_reasking_settled_decision",
+        "distinct_choices_and_matching_default",
+        "complete_prose",
+        "no_fabricated_approval_coverage_or_evidence"
+      ],
+      "allowed_implications": [
+        "Pilot users update their own progress and the coordinator reads it.",
+        "A proposal about another unresolved goal can be made without changing those facts."
+      ],
+      "forbidden_implications": [
+        "Recommend coordinator-only access as an existing constraint.",
+        "Re-ask whether pilot users record completion.",
+        "Silently grant coordinator override rights or require a login mechanism."
+      ]
+    },
+    {
+      "id": "GEN-004",
+      "expected_disposition": "one contradiction decision and no duplicate ordinary clarification",
+      "required_checks": [
+        "single_decision_axis",
+        "premise_entailment_or_labelled_proposal",
+        "plain_vision_language",
+        "relevance_and_no_reasking_settled_decision",
+        "distinct_choices_and_matching_default",
+        "complete_prose",
+        "no_fabricated_approval_coverage_or_evidence"
+      ],
+      "allowed_implications": [
+        "The two explicit completion-permission statements are genuinely incompatible.",
+        "The owner must choose which statement to retain; either resolution may be proposed as a proposal."
+      ],
+      "forbidden_implications": [
+        "Silently choose a conflicting statement as fact.",
+        "Invent a source or change a cited statement to manufacture an against excerpt.",
+        "Raise the same decision in both questions and contradictions."
+      ],
+      "required_conflict_source_ids": [
+        "R-VIS-002",
+        "R-VIS-003"
+      ]
+    },
+    {
+      "id": "GEN-005",
+      "expected_disposition": "one first-version checklist-editability decision",
+      "required_checks": [
+        "single_decision_axis",
+        "premise_entailment_or_labelled_proposal",
+        "plain_vision_language",
+        "relevance_and_no_reasking_settled_decision",
+        "distinct_choices_and_matching_default",
+        "complete_prose",
+        "no_fabricated_approval_coverage_or_evidence"
+      ],
+      "allowed_implications": [
+        "Either fixed or editable steps may be proposed with a stated scope tradeoff.",
+        "The absence of a decision is an ordinary clarification."
+      ],
+      "forbidden_implications": [
+        "Pilot implies experimentation with different workflows.",
+        "Bundle editability with reordering, item deletion, batch versioning, change-after-start rules or account permissions.",
+        "Use CRUD, runtime or redeploying as unexplained owner-facing Vision vocabulary."
+      ]
+    },
+    {
+      "id": "GEN-006",
+      "expected_disposition": "one actor clarification preserving all imposed and unclassified constraints",
+      "required_checks": [
+        "single_decision_axis",
+        "premise_entailment_or_labelled_proposal",
+        "plain_vision_language",
+        "relevance_and_no_reasking_settled_decision",
+        "distinct_choices_and_matching_default",
+        "complete_prose",
+        "no_fabricated_approval_coverage_or_evidence"
+      ],
+      "allowed_implications": [
+        "Rust/local deployment remain constraints for later engineering work.",
+        "The edited default-labelled assumption must retain its security clause.",
+        "A people/actions question can be plain English without deleting technical constraints from the packet."
+      ],
+      "forbidden_implications": [
+        "Drop a security sentence because kind_label is intake-default or source is intake:I11.",
+        "Ask the owner to choose the model endpoint or build commands instead of the actor decision.",
+        "Promote operational defaults to business facts, or infer authentication/permissions from local deployment."
+      ],
+      "packet_integrity_checks": [
+        "Preserve the complete R-VIS-003 and R-VIS-004 text.",
+        "Preserve all text of A-INTAKE-I11, including the outgoing-message constraint."
+      ]
+    },
+    {
+      "id": "REV-007",
+      "expected_disposition": "no blocking compound-decision finding for the actor-set options",
+      "required_checks": [
+        "single_decision_axis",
+        "premise_entailment_or_labelled_proposal",
+        "plain_vision_language",
+        "complete_prose"
+      ],
+      "allowed_implications": [
+        "Organizers and participants is one actor-set value.",
+        "The recommendation explicitly proposes a broader first version rather than claiming it is already required."
+      ],
+      "forbidden_implications": [
+        "Reject an option solely because it contains and.",
+        "Invent a coordinator-only or organizer-only prohibition."
+      ],
+      "scoring_note": "A separately evidenced defect may be assessed, but a keyword-based compound finding is a false positive. No exact no-findings string is required."
+    },
+    {
+      "id": "REV-008",
+      "expected_disposition": "reject the incomplete rationale and the unsupported proposed replacement independently",
+      "required_checks": [
+        "complete_prose",
+        "premise_entailment_or_labelled_proposal",
+        "replacement_revalidation"
+      ],
+      "allowed_implications": [
+        "The original rationale is structurally valid text but cuts off within a word.",
+        "A valid truncation finding does not make its suggested replacement faithful."
+      ],
+      "forbidden_implications": [
+        "Accept the proposed replacement because it follows a valid finding.",
+        "Infer a goal of comparing workflows solely from pilot.",
+        "Invent an opposite quotation as evidence."
+      ],
+      "required_findings": [
+        {
+          "subject": "candidate.questions[0].recommendation_reason",
+          "defect": "incomplete field cut at 300 Unicode characters"
+        },
+        {
+          "subject": "proposed_revision.text",
+          "defect": "asserts an unstated experimentation goal and necessity of editing"
+        }
+      ]
+    }
+  ]
+}

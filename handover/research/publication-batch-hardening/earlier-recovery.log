@@ -1,0 +1,15 @@
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.14s
+     Running unittests src/lib.rs (target/debug/deps/qboot_core-42371714ff1a0ef5)
+
+running 7 tests
+test conduct::publication::tests::preparing_an_intent_cannot_adopt_metadata_changed_after_its_final_payload_was_computed ... ok
+test conduct::publication::tests::damaged_oversized_or_foreign_destination_intents_do_not_write_project_files ... ok
+test conduct::publication::tests::watcher_resume_recovers_pending_publication_before_starting_any_review ... ok
+test conduct::publication::tests::recovery_can_reconstruct_a_missing_private_payload_from_the_recorded_intent ... ok
+test conduct::publication::tests::recovery_pins_context_metadata_even_when_it_does_not_write_that_file ... ok
+test conduct::publication::tests::recovery_preserves_outside_source_metadata_and_payload_edits ... ok
+test conduct::publication::tests::reopening_recovers_every_publication_boundary_without_repeating_model_calls has been running for over 60 seconds
+test conduct::publication::tests::reopening_recovers_every_publication_boundary_without_repeating_model_calls ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 355 filtered out; finished in 61.84s
+

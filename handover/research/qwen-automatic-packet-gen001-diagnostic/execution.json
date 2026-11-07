@@ -1,0 +1,8 @@
+{
+  "started_at": "2026-11-07T01:03:56.190841+00:00",
+  "scope": "One RunRound; no owner answers or approvals; local fictional GEN-001 diagnostic",
+  "source_files": 732,
+  "source_archive_sha256": "553a090ee00a36e2f4dc80ac4c2895bdf94c9eecc553f7b1c9ce8e0967c01c47",
+  "deadline_seconds": 900,
+  "profile": "Ollama capability defaults; not Doctor-qualified"
+}

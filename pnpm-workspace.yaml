@@ -1,5 +1,7 @@
 packages:
   - app
+# Keep the dependency layout identical in interactive runs and CI.
+enableGlobalVirtualStore: false
 minimumReleaseAgeExclude:
   - '@typescript-eslint/eslint-plugin@8.72.1'
   - '@typescript-eslint/parser@8.72.1'

@@ -1,0 +1,24 @@
+   Compiling qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1.10s
+     Running tests/interview.rs (target/debug/deps/interview-a44822252c8df96d)
+
+running 1 test
+test a_pending_link_cannot_supply_a_user_fix_or_repair_context ... FAILED
+
+failures:
+
+---- a_pending_link_cannot_supply_a_user_fix_or_repair_context stdout ----
+
+thread 'a_pending_link_cannot_supply_a_user_fix_or_repair_context' (58833398) panicked at crates/qboot-core/tests/interview.rs:2244:5:
+assertion `left == right` failed: refuse before any repair or review call
+  left: 4
+ right: 2
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    a_pending_link_cannot_supply_a_user_fix_or_repair_context
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 29 filtered out; finished in 0.30s
+
+error: test failed, to rerun pass `-p qboot-core --test interview`

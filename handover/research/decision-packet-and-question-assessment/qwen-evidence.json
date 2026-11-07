@@ -1,0 +1,14 @@
+[
+  {
+    "path": "handover/research/qwen-question-assessment-control/manifest.json",
+    "sha256": "439908d564188efd2b7a9726999c835cd6c37740dd71723918b5432f71ea6261"
+  },
+  {
+    "path": "handover/research/qwen-question-axis-controls/manifest.json",
+    "sha256": "109c8aafeb91d386611a1bc8f4072ad3db48e3c74e4b545be3abcb2150115a1c"
+  },
+  {
+    "path": "handover/research/qwen-automatic-guarded-packet-gen001/manifest.json",
+    "sha256": "2fa6e5ac476c429ffcba6e589781802dc5f5ed7d881522f44f9c55860fc7fdb9"
+  }
+]

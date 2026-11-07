@@ -292,7 +292,10 @@ const KNOWN: &[(&str, &[&str])] = &[
     ("model.temperature", &["*"]),
     ("model.extra_body", &["*"]),
     ("model.roles", &["*"]),
-    ("interview", &["batch_size", "max_rounds"]),
+    (
+        "interview",
+        &["batch_size", "max_rounds", "vision_decision_packets"],
+    ),
     (
         "planning",
         &[
@@ -301,6 +304,7 @@ const KNOWN: &[(&str, &[&str])] = &[
             "ready_priority",
             "implementer_prompt_tokens",
             "implementer_max_tokens",
+            "run_code_loop",
         ],
     ),
     ("gates", &["g5_mode"]),

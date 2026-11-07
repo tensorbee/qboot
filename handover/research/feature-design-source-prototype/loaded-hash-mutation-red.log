@@ -1,0 +1,23 @@
+   Compiling qboot-core v0.1.0 (/private/tmp/qboot-m11-feature-capability-work/crates/qboot-core)
+   Compiling qboot-testkit v0.1.0 (/private/tmp/qboot-m11-feature-capability-work/crates/qboot-testkit)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 3.14s
+     Running tests/feature_design_sources.rs (target/debug/deps/feature_design_sources-1215c9fa21e35935)
+
+running 1 test
+test even_semantically_unchanged_config_bytes_must_match_the_loaded_version ... FAILED
+
+failures:
+
+---- even_semantically_unchanged_config_bytes_must_match_the_loaded_version stdout ----
+
+thread 'even_semantically_unchanged_config_bytes_must_match_the_loaded_version' (68546823) panicked at crates/qboot-core/tests/feature_design_sources.rs:63:5:
+a canonicalized workspace token must not replace a mandatory loaded raw hash
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    even_semantically_unchanged_config_bytes_must_match_the_loaded_version
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 5 filtered out; finished in 0.11s
+
+error: test failed, to rerun pass `-p qboot-core --test feature_design_sources`

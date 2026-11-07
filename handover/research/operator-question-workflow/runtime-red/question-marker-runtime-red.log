@@ -1,0 +1,23 @@
+   Compiling qboot-core v0.1.0 (/private/tmp/qboot-m11-feature-capability-work/crates/qboot-core)
+   Compiling qboot-testkit v0.1.0 (/private/tmp/qboot-m11-feature-capability-work/crates/qboot-testkit)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 8.54s
+     Running tests/operator_questions.rs (target/debug/deps/operator_questions-5bca16e60916759e)
+
+running 1 test
+test question_framing_cannot_manufacture_framework_blocks ... FAILED
+
+failures:
+
+---- question_framing_cannot_manufacture_framework_blocks stdout ----
+
+thread 'question_framing_cannot_manufacture_framework_blocks' (65712341) panicked at crates/qboot-core/tests/operator_questions.rs:198:9:
+unsafe generated why was accepted
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    question_framing_cannot_manufacture_framework_blocks
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 5 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `-p qboot-core --test operator_questions`

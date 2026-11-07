@@ -1,0 +1,29 @@
+   Compiling qboot-extract-worker v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-extract-worker)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.74s
+     Running unittests src/lib.rs (target/debug/deps/qboot_extract_worker-d6e1dabf5686f666)
+
+running 2 tests
+test xml::tests::hidden_and_dynamic_content_is_explicitly_incomplete ... FAILED
+test xml::tests::declared_legacy_encodings_cannot_silently_change_source_meaning ... FAILED
+
+failures:
+
+---- xml::tests::hidden_and_dynamic_content_is_explicitly_incomplete stdout ----
+
+thread 'xml::tests::hidden_and_dynamic_content_is_explicitly_incomplete' (61533176) panicked at crates/qboot-extract-worker/src/xml.rs:405:6:
+vanish falsely claimed complete coverage
+
+---- xml::tests::declared_legacy_encodings_cannot_silently_change_source_meaning stdout ----
+
+thread 'xml::tests::declared_legacy_encodings_cannot_silently_change_source_meaning' (61533175) panicked at crates/qboot-extract-worker/src/xml.rs:397:4:
+assertion failed: story(xml.as_bytes(), &Policy::default(), &mut Budget::default()).is_err()
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    xml::tests::declared_legacy_encodings_cannot_silently_change_source_meaning
+    xml::tests::hidden_and_dynamic_content_is_explicitly_incomplete
+
+test result: FAILED. 0 passed; 2 failed; 0 ignored; 0 measured; 5 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `-p qboot-extract-worker --lib`

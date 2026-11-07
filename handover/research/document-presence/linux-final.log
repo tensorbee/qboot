@@ -1,0 +1,190 @@
+   Compiling proc-macro2 v1.0.107
+   Compiling log v0.4.34
+   Compiling smallvec v1.16.4
+   Compiling quote v1.0.47
+   Compiling serde_core v1.0.229
+   Compiling serde v1.0.229
+   Compiling dunce v1.0.5
+   Compiling bitflags v2.13.2
+   Compiling futures-io v0.3.34
+   Compiling slab v0.4.12
+   Compiling tracing-core v0.1.36
+   Compiling serde_json v1.0.154
+   Compiling zerocopy v0.8.63
+   Compiling heck v0.5.0
+   Compiling rustix v1.1.5
+   Compiling linux-raw-sys v0.12.1
+   Compiling regex-automata v0.4.18
+   Compiling time-macros v0.2.32
+   Compiling deranged v0.5.9
+   Compiling aws-lc-sys v0.46.0
+   Compiling mio v1.2.4
+   Compiling notify-types v2.1.0
+   Compiling parking_lot_core v0.9.12
+   Compiling inotify v0.11.5
+   Compiling pulldown-cmark v0.13.5
+   Compiling parking_lot v0.12.5
+   Compiling notify v8.2.1
+   Compiling syn v2.0.119
+   Compiling syn v3.0.9
+   Compiling time v0.3.55
+   Compiling tempfile v3.27.0
+   Compiling toml_datetime v1.1.2+spec-1.1.0
+   Compiling serde_spanned v1.1.2
+   Compiling serde_path_to_error v0.1.20
+   Compiling rusty-fork v0.3.1
+   Compiling toml v1.1.8+spec-1.1.0
+   Compiling toml_edit v0.25.17+spec-1.1.0
+   Compiling proptest v1.12.0
+   Compiling regex v1.13.1
+   Compiling fancy-regex v0.19.2
+   Compiling synstructure v0.14.0
+   Compiling tracing-attributes v0.1.31
+   Compiling strum_macros v0.28.0
+   Compiling zerofrom-derive v0.1.8
+   Compiling yoke-derive v0.8.4
+   Compiling zerovec-derive v0.11.7
+   Compiling serde_derive v1.0.229
+   Compiling displaydoc v0.2.7
+   Compiling tokio-macros v2.7.2
+   Compiling futures-macro v0.3.34
+   Compiling ref-cast-impl v1.0.27
+   Compiling thiserror-impl v2.0.21
+   Compiling clap_derive v4.6.7
+   Compiling ref-cast v1.0.27
+   Compiling tokio v1.54.1
+   Compiling futures-util v0.3.34
+   Compiling tracing v0.1.44
+   Compiling zerofrom v0.1.8
+   Compiling axum-core v0.5.6
+   Compiling thiserror v2.0.21
+   Compiling yoke v0.8.4
+   Compiling zerovec v0.11.9
+   Compiling zerotrie v0.2.5
+   Compiling strum v0.28.0
+   Compiling clap v4.6.7
+   Compiling tinystr v0.8.5
+   Compiling potential_utf v0.1.6
+   Compiling icu_collections v2.4.0
+   Compiling icu_locale_core v2.4.0
+   Compiling icu_provider v2.4.0
+   Compiling aws-lc-rs v1.18.2
+   Compiling rustls v0.23.46
+   Compiling ahash v0.8.12
+   Compiling fluent-uri v0.4.1
+   Compiling email_address v0.2.9
+   Compiling qboot-diagram v0.1.0 (/work/crates/qboot-diagram)
+   Compiling serde_urlencoded v0.7.1
+   Compiling insta v1.49.0
+   Compiling icu_normalizer v2.4.0
+   Compiling icu_properties v2.4.0
+   Compiling futures-executor v0.3.34
+   Compiling jsonschema-value v0.60.2
+   Compiling futures v0.3.34
+   Compiling referencing v0.60.2
+   Compiling idna_adapter v1.2.2
+   Compiling idna v1.1.0
+   Compiling jsonschema v0.60.2
+   Compiling rustls-webpki v0.103.16
+   Compiling url v2.5.8
+   Compiling hyper v1.12.0
+   Compiling tower v0.5.3
+   Compiling tokio-util v0.7.20
+   Compiling tower-http v0.6.11
+   Compiling hyper-util v0.1.21
+   Compiling axum v0.8.9
+   Compiling tokio-rustls v0.26.6
+   Compiling rustls-platform-verifier v0.7.1
+   Compiling hyper-rustls v0.27.10
+   Compiling reqwest v0.13.5
+   Compiling qboot-model v0.1.0 (/work/crates/qboot-model)
+   Compiling qboot-core v0.1.0 (/work/crates/qboot-core)
+   Compiling qboot-testkit v0.1.0 (/work/crates/qboot-testkit)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 31.76s
+     Running unittests src/lib.rs (target/debug/deps/qboot_core-723ef77101d13dea)
+
+running 17 tests
+test knowledge::store::tests::dropping_the_writer_unlocks_even_if_a_spawn_inherited_its_descriptor ... ok
+test knowledge::store::presence::admission_tests::ownership_version_changes_are_recorded_and_observation_stamps_cannot_cross_epochs ... ok
+test knowledge::store::tests::admission_preserves_replayability_and_capacity_does_not_block_idempotence ... ok
+test knowledge::store::tests::an_object_without_a_receipt_is_uncommitted_and_can_be_reused_after_a_crash ... ok
+test knowledge::store::presence::prefix_advance_tests::a_damaged_presence_index_does_not_erase_access_to_retained_evidence ... ok
+test knowledge::store::presence::tests::missing_tail_is_detected_with_an_expected_head_and_generation_exhaustion_stops ... ok
+test knowledge::store::presence::tests::changed_watch_generation_retains_captures_but_never_commits_stale_liveness ... ok
+test knowledge::store::presence::supersession_tests::rehashing_cannot_revive_a_superseded_capture_inside_the_recorded_prefix ... ok
+test knowledge::store::presence::admission_tests::journal_admission_is_bounded_and_capacity_does_not_break_idempotence ... ok
+test knowledge::store::presence::predecessor_tests::refresh_cannot_adopt_a_truncated_presence_tail_as_a_new_baseline ... ok
+test knowledge::store::presence::tests::unreported_changes_and_incomplete_confirmation_cannot_remove_known_sources ... ok
+test knowledge::store::presence::prefix_advance_tests::advancing_a_capture_prefix_also_revalidates_entries_not_in_the_delta ... ok
+test knowledge::store::presence::tests::interrupted_presence_publication_requires_reopen_and_replays_exactly_once ... ok
+test knowledge::store::presence::tests::rehashed_foreign_receipts_and_impossible_removals_are_refused ... ok
+test knowledge::store::presence::batch_tests::a_batch_still_rejects_predecessor_damage_before_committing_presence ... ok
+test knowledge::store::tests::post_publication_errors_poison_the_writer_and_reopening_does_not_fork ... ok
+test knowledge::store::presence::batch_tests::an_unchanged_refresh_validates_history_twice_not_once_per_document ... ok
+
+test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 229 filtered out; finished in 0.44s
+
+   Compiling qboot-core v0.1.0 (/work/crates/qboot-core)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 4.48s
+     Running tests/knowledge.rs (target/debug/deps/knowledge-e6f0b4faa9e56e32)
+
+running 9 tests
+test identical_content_is_idempotent_despite_later_receipt_time ... ok
+test answers_and_volunteered_information_have_the_same_citation_guards ... ok
+test invalid_origins_empty_extraction_and_invalid_time_fail_closed ... ok
+test fabricated_blank_and_wrong_unit_quotes_fail ... ok
+test replacement_retains_identity_but_cannot_support_an_old_quote_in_a_new_draft ... ok
+test multiple_current_versions_are_ambiguous_and_not_silently_selected ... ok
+test source_versions_round_trip_and_preserve_exact_original_text ... ok
+test tampered_source_and_extraction_are_not_accepted_as_evidence ... ok
+test resource_limits_reject_amplified_inputs_without_truncating_them ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/knowledge_presence.rs (target/debug/deps/knowledge_presence-3ca3d13e7e7a4da8)
+
+running 5 tests
+test incomplete_scans_preserve_the_last_committed_inventory ... ok
+test document_removal_changes_presence_without_erasing_the_retained_receipt ... ok
+test ownership_matches_are_present_but_not_reingested_and_outside_edits_are_distinguished ... ok
+test nested_updates_copies_and_renames_keep_distinct_sources_and_repeated_scans_are_idempotent ... ok
+test extraction_states_are_honest_and_original_bytes_remain_available ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.54s
+
+     Running tests/knowledge_scan.rs (target/debug/deps/knowledge_scan-97b44d94dceb22ba)
+
+running 7 tests
+test nested_formats_and_original_binary_bytes_are_tracked_without_claiming_extraction ... ok
+test non_utf8_names_are_explicit_problems ... ok
+test ownership_is_hash_bound_and_never_granted_by_a_document_marker ... ok
+test invalid_root_types_are_rejected_before_scanning ... ok
+test special_files_are_explicit_problems ... ok
+test scan_budgets_report_incomplete_instead_of_a_successful_partial_inventory ... ok
+test file_and_directory_symlinks_are_reported_without_reading_their_targets ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/knowledge_store.rs (target/debug/deps/knowledge_store-ea62dede6aa4ccc7)
+
+running 8 tests
+test store_links_cannot_redirect_writes_and_existing_objects_are_never_overwritten ... ok
+test a_second_writer_and_write_through_a_read_only_handle_are_refused ... ok
+test idempotent_rescan_rechecks_objects_and_read_only_open_creates_nothing ... ok
+test tampered_receipt_metadata_and_missing_originals_fail_closed ... ok
+test a_pending_extraction_supersedes_the_previous_extracted_revision ... ok
+test captures_survive_reopening_with_exact_bytes_versions_and_receipt_time ... ok
+test rescan_is_idempotent_and_corrections_restore_history_without_replacing_it ... ok
+test changed_content_cannot_append_after_a_known_capture_prefix_is_damaged ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+
+     Running tests/transcript.rs (target/debug/deps/transcript-d02c95b87ab9832e)
+
+running 3 tests
+test malformed_empty_or_partially_invalid_transcripts_fail_without_silent_fallback ... ok
+test srt_retains_originals_and_binds_quotes_to_timestamps_and_lines ... ok
+test vtt_keeps_metadata_and_overlapping_cues_without_treating_notes_as_speech ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

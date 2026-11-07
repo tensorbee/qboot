@@ -1,0 +1,13 @@
+   Compiling qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+   Compiling qboot-testkit v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-testkit)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 13.04s
+     Running unittests src/lib.rs (target/debug/deps/qboot_core-42371714ff1a0ef5)
+
+running 4 tests
+test knowledge::input::row::tests::independent_requires_exact_layer_and_story_scope ... ok
+test knowledge::input::row::tests::independent_propagates_fingerprint_failures_and_allows_empty_optional_fields ... ok
+test knowledge::input::row::tests::independent_copies_exact_semantics_and_supplied_scope ... ok
+test knowledge::input::row::tests::independent_ignores_nonsemantic_metadata_without_claiming_authority ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 322 filtered out; finished in 0.00s
+

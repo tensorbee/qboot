@@ -15,7 +15,8 @@ import { useUi, type Busy } from "../store/ui";
 import { openInEditor } from "./commands";
 
 export function interviewOf(): InterviewView | null {
-  return useUi.getState().boot?.project?.project.interview ?? null;
+  const ui = useUi.getState();
+  return (ui.selectedStory ? ui.storyView?.interview : ui.boot?.project?.project.interview) ?? null;
 }
 
 /** Why model actions are unavailable, or null when they can run. */

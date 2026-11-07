@@ -1,0 +1,95 @@
+[[assumption]]
+id = "A-INTAKE-I6"
+layer = "vision"
+text = "It runs on: local."
+source = "intake:I6"
+kind = "intake-default"
+status = "active"
+
+[[assumption]]
+id = "A-INTAKE-I7"
+layer = "vision"
+text = "Data stores: none decided."
+source = "intake:I7"
+kind = "intake-default"
+status = "active"
+
+[[assumption]]
+id = "A-INTAKE-I8"
+layer = "vision"
+text = "Sensitive data: none."
+source = "intake:I8"
+kind = "intake-default"
+status = "active"
+
+[[assumption]]
+id = "A-INTAKE-I9"
+layer = "vision"
+text = "It talks to no external systems."
+source = "intake:I9"
+kind = "intake-default"
+status = "active"
+
+[[assumption]]
+id = "A-INTAKE-I10"
+layer = "vision"
+text = "There are no hard constraints."
+source = "intake:I10"
+kind = "intake-default"
+status = "active"
+
+[[assumption]]
+id = "A-INTAKE-I11"
+layer = "vision"
+text = "Checks use the rust template commands: build `cargo build --all-targets`, test `cargo test --all`, lint `cargo clippy --all-targets -- -D warnings`, fmt `cargo fmt --all --check`."
+source = "intake:I11"
+kind = "intake-default"
+status = "active"
+
+[[assumption]]
+id = "A-INTAKE-I13"
+layer = "vision"
+text = "The server serves 32768 tokens of context."
+source = "intake:I13"
+kind = "intake-default"
+status = "active"
+
+[[assumption]]
+id = "A-INTAKE-I14"
+layer = "vision"
+text = "Tasks change at most 300 lines."
+source = "intake:I14"
+kind = "intake-default"
+status = "active"
+
+[[assumption]]
+id = "A-INTAKE-I15"
+layer = "vision"
+text = "A sprint has 8 tasks."
+source = "intake:I15"
+kind = "intake-default"
+status = "active"
+
+[[assumption]]
+id = "A-INTAKE-I16"
+layer = "vision"
+text = "Interview rounds ask 6 questions."
+source = "intake:I16"
+kind = "intake-default"
+status = "active"
+
+[[assumption]]
+id = "A-INTAKE-I4"
+layer = "vision"
+text = "I4 uses its default."
+source = "intake:I4"
+kind = "intake-default"
+status = "active"
+
+[[assumption]]
+id = "A-INTAKE-I5"
+layer = "vision"
+text = "I5 uses its default."
+source = "intake:I5"
+kind = "intake-default"
+status = "active"

@@ -1,0 +1,22 @@
+   Compiling qboot-core v0.1.0 (/private/tmp/qboot-m11-feature-capability-work/crates/qboot-core)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 18.63s
+     Running tests/context.rs (target/debug/deps/context-84182af17ce5a191)
+
+running 1 test
+test missing_task_and_system_parameters_are_refused_before_source_reads ... FAILED
+
+failures:
+
+---- missing_task_and_system_parameters_are_refused_before_source_reads stdout ----
+
+thread 'missing_task_and_system_parameters_are_refused_before_source_reads' (67113549) panicked at crates/qboot-core/tests/context.rs:96:9:
+Err(Refused("slot \"Missing\": file:missing.txt has no content and is required"))
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    missing_task_and_system_parameters_are_refused_before_source_reads
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 4 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `-p qboot-core --test context`

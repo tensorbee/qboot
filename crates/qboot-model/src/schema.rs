@@ -32,8 +32,16 @@ pub const BUILTIN: &[(&str, &str)] = &[
         include_str!("../../../assets/schemas/diagram_set.schema.json"),
     ),
     (
+        "question_assessment",
+        include_str!("../../../assets/schemas/question_assessment.schema.json"),
+    ),
+    (
         "question_batch",
         include_str!("../../../assets/schemas/question_batch.schema.json"),
+    ),
+    (
+        "question_framing",
+        include_str!("../../../assets/schemas/question_framing.schema.json"),
     ),
     (
         "review_findings",
@@ -50,6 +58,10 @@ pub const BUILTIN: &[(&str, &str)] = &[
     (
         "task_cards",
         include_str!("../../../assets/schemas/task_cards.schema.json"),
+    ),
+    (
+        "test_audit",
+        include_str!("../../../assets/schemas/test_audit.schema.json"),
     ),
     (
         "test_dispute",

@@ -1,0 +1,40 @@
+{
+  "kind": "real generated PDF extraction fixtures; no qboot parser acceptance claim yet",
+  "generator": "ReportLab 5.1.0",
+  "oracle": "pypdf",
+  "expected": {
+    "two-page-unicode.pdf": {
+      "pages": 2,
+      "page_text": [
+        [
+          "Caf\u00e9 users have five steps.",
+          "Each step begins Pending."
+        ],
+        [
+          "Reset restores all five steps to Pending.",
+          "Review code: \u03a9-42."
+        ]
+      ]
+    },
+    "image-only.pdf": {
+      "pages": 1,
+      "selectable_text_pages": []
+    },
+    "mixed-text-image.pdf": {
+      "pages": 2,
+      "selectable_text_pages": [
+        1
+      ]
+    }
+  },
+  "files": {
+    "image-only.pdf": "e720b691970fa9a715e359024470234ecd6fc3ee795bd3732aef976b8666a02b",
+    "mixed-text-image.pdf": "f82b391907a599c0e5a5ed0feadf8ef3814f8032e656284510096ea43da025fc",
+    "two-page-unicode.pdf": "21e13f272aa411e23c6f657028c2db3430c348984ebfa28c8e153256da4f7fec"
+  },
+  "inline_image_fixture": {
+    "file": "text-inline-image.pdf",
+    "sha256": "cbb6d526f150326b6549e5ff09d25cf6c9759176758b729e1a1fa2fef423975c",
+    "oracle": "pypdf: selectable text, BI operator and no XObject resources"
+  }
+}

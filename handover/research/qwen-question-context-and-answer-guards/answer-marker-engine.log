@@ -1,0 +1,9 @@
+   Compiling qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1.36s
+     Running tests/interview.rs (target/debug/deps/interview-4bd63056bece5642)
+
+running 1 test
+test submitted_answer_cannot_publish_injected_question_markers_or_partial_state ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 39 filtered out; finished in 0.42s
+

@@ -17,6 +17,8 @@ use crate::prompts::Prompt;
 use crate::runner::digest::{Diagnostic, Digest};
 use crate::validators::SemanticIssue;
 
+pub mod question_assessment;
+
 pub const REVIEW_DIR: &str = ".qboot/review";
 pub const REPORT_DIR: &str = "docs/reports/reviews";
 
@@ -50,6 +52,11 @@ pub enum StopReason {
     ModelFailure,
     /// The artifact no longer fits a repair or review call's context budget.
     TooLarge,
+    FrozenInput,
+    TestDispute,
+    Counterexample,
+    /// Execution cannot decide ambiguous behaviour on the operator's behalf.
+    OperatorDecision,
 }
 
 impl StopReason {
@@ -62,6 +69,12 @@ impl StopReason {
             StopReason::ModelFailure => "the model did not return valid output",
             StopReason::TooLarge => {
                 "the artifact is too large for a repair or review within the context budget"
+            }
+            StopReason::FrozenInput => "an artifact changed a frozen input",
+            StopReason::TestDispute => "a frozen test was disputed",
+            StopReason::Counterexample => "a counterexample needs the test auditor",
+            StopReason::OperatorDecision => {
+                "an operator decision is required before this work can continue"
             }
         }
     }
@@ -99,6 +112,9 @@ pub struct AttemptRecord {
     /// Every finding the reviewer raised, verified or dropped (spec/15 §5.1).
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub findings: Vec<FindingRecord>,
+    /// Complete option assessments, including passing responses, bound to this attempt.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub question_assessments: Vec<question_assessment::AssessmentRecord>,
 }
 
 /// A finding's severity (`review_findings`).
@@ -131,10 +147,17 @@ pub struct FindingRecord {
     pub verdict: Verdict,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     #[cfg_attr(feature = "ts", ts(optional))]
+    pub counterexample_json: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    #[cfg_attr(feature = "ts", ts(optional))]
     pub fix: Option<String>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     #[cfg_attr(feature = "ts", ts(optional))]
     pub question: Option<String>,
+    /// Full framing for current model output; old string-only ledgers stay readable.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    #[cfg_attr(feature = "ts", ts(optional))]
+    pub question_prompt: Option<crate::operator_question::OperatorQuestion>,
 }
 
 impl FindingRecord {
@@ -147,8 +170,7 @@ impl FindingRecord {
     pub fn asks(&self) -> bool {
         self.verified()
             && self.severity == Severity::Blocking
-            && self.question.is_some()
-            && self.fix.is_none()
+            && (self.question.is_some() || self.question_prompt.is_some())
     }
 
     /// Sends the loop to Repair (spec/15 §5.1: only verified blocking findings).
@@ -169,11 +191,27 @@ impl FindingRecord {
     }
 }
 
+/// An acceptance/publication guard, also for retained pre-contract ledgers.
+pub(crate) fn awaiting_operator_decision(ledger: &Ledger) -> bool {
+    ledger
+        .attempts
+        .last()
+        .is_some_and(|a| a.findings.iter().any(FindingRecord::asks))
+}
+
 /// `.qboot/review/<run_id>.toml` (spec/15 §7).
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
 #[cfg_attr(feature = "ts", derive(ts_rs::TS))]
 pub struct Ledger {
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub source_authority: Option<String>,
+    #[serde(default, skip_serializing_if = "std::collections::BTreeMap::is_empty")]
+    pub publication_inputs: std::collections::BTreeMap<String, String>,
+    #[serde(default, skip_serializing_if = "std::collections::BTreeMap::is_empty")]
+    pub written_outputs: std::collections::BTreeMap<String, String>,
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub removed_outputs: Vec<String>,
     pub run_id: String,
     /// The artifact's path in the project (its review record key).
     pub artifact: String,
@@ -190,6 +228,18 @@ pub struct Ledger {
     #[serde(default)]
     pub notes: Vec<String>,
     pub finished_at: Option<String>,
+    #[serde(default, skip_serializing_if = "std::collections::BTreeMap::is_empty")]
+    pub frozen_hashes: std::collections::BTreeMap<String, String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub frozen_inputs: Option<crate::execution::StageInputs>,
+    /// Exact accepted write outputs (content and executable bits), not a fresh
+    /// observation to be adopted by a suspended implementation review.
+    #[serde(default, skip_serializing_if = "std::collections::BTreeMap::is_empty")]
+    pub frozen_outputs: std::collections::BTreeMap<String, String>,
+    #[serde(default, skip_serializing_if = "std::collections::BTreeMap::is_empty")]
+    pub metadata_inputs: std::collections::BTreeMap<String, String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub plan_ids: Option<crate::ids::Ids>,
 }
 
 /// `state.toml` `[review."<artifact>"]` (spec/15 §7).
@@ -383,6 +433,9 @@ pub fn report_slug(artifact: &str) -> String {
 }
 
 pub fn report_path(ledger: &Ledger) -> String {
+    if ledger.scope == crate::sprint0::proposal::SCOPE {
+        return format!("{REPORT_DIR}/{}-sprint0-proposal.md", ledger.run_id);
+    }
     let stamp: String = ledger
         .started_at
         .chars()
@@ -397,8 +450,8 @@ pub fn report_path(ledger: &Ledger) -> String {
 }
 
 pub fn load_ledger(root: &Path, run_id: &str) -> Result<Ledger, CoreError> {
-    let path = root.join(ledger_path(run_id));
-    let text = std::fs::read_to_string(&path).map_err(|e| CoreError::io(&path, &e))?;
+    let text = crate::fsio::read_project_text(root, &ledger_path(run_id))?
+        .ok_or_else(|| CoreError::Refused("review ledger is missing".into()))?;
     toml::from_str(&text)
         .map_err(|e| crate::error::ParseError::from_toml(&ledger_path(run_id), &text, &e).into())
 }
@@ -459,7 +512,10 @@ pub fn escalations(project: &crate::project::Project) -> Vec<Escalation> {
             notes: l.notes.clone(),
             pending_file: pending_path(&l.run_id),
             fixing: false,
-            can_override: l.attempts.last().is_some_and(critique_only),
+            can_override: !matches!(
+                l.kind.as_str(),
+                "code_change" | "test_dispute" | "question_framing"
+            ) && l.attempts.last().is_some_and(critique_only),
             report: report_path(&l),
             attempts: l.attempts,
         })
@@ -585,6 +641,9 @@ pub type Check<'a> = Box<dyn Fn(&serde_json::Value) -> Vec<SemanticIssue> + Send
 /// the artifact will be applied to.
 pub struct Spec<'a> {
     pub project: &'a crate::project::Project,
+    /// Captured before prompt assembly; a resumed run retains its original witness.
+    pub frozen_inputs: Option<crate::execution::StageInputs>,
+    pub metadata_inputs: std::collections::BTreeMap<String, String>,
     pub run_id: String,
     /// Schema name (`question_batch`); also the repairer's `@artifact` schema.
     pub kind: &'static str,
@@ -618,7 +677,12 @@ pub struct Spec<'a> {
     /// Repair a resumed artifact for these problems first (a finding the user
     /// chose to repair, spec/09 §5.8 `F`).
     pub repair_first: Vec<SemanticIssue>,
+    /// Code-only evidence runs in a scratch workspace; document evidence stays pure.
+    pub code_evidence: Option<CodeEvidence<'a>>,
 }
+
+pub type CodeEvidence<'a> =
+    Box<dyn Fn(&serde_json::Value, &serde_json::Value) -> Verdict + Send + Sync + 'a>;
 
 /// How an artifact reads as documents (`review:artifact`, spec/08).
 pub type Render<'a> = Box<dyn Fn(&serde_json::Value) -> Vec<RenderedDoc> + Send + Sync + 'a>;
@@ -626,6 +690,8 @@ pub type Render<'a> = Box<dyn Fn(&serde_json::Value) -> Vec<RenderedDoc> + Send 
 /// The reviewer calls for one artifact kind (spec/15 §5).
 pub struct Critique<'a> {
     pub reviewer: Prompt,
+    /// Explicit packet mode requests a narrow semantic task in existing lenses.
+    pub question_review: bool,
     pub lenses: Vec<String>,
     pub temperature: f32,
     pub budget: u32,
@@ -690,6 +756,11 @@ pub fn evidence_context(
         crate::formats::trace::id_references(text)
             .into_iter()
             .map(|(id, _)| id)
+            .chain(
+                crate::formats::trace::trace_tags(text)
+                    .into_iter()
+                    .flat_map(|tag| tag.ids),
+            )
             .collect()
     };
     let texts: Vec<(String, String)> = docs.iter().map(|d| (d.name.clone(), d.text())).collect();
@@ -718,10 +789,19 @@ pub fn lens_instructions(lens: &str) -> &'static str {
         "contradiction" => "Do two statements, or a statement and an input, conflict?",
         "gaps" => "What would an implementer need that is not stated?",
         "ambiguity" => "Which statements have no measurable meaning?",
+        "scope" => {
+            "Is each story a thin vertical slice within the approved design, with explicit dependencies and a viable walking skeleton?"
+        }
+        "completeness" => {
+            "Can an implementer perform each task using its listed context, exact contracts and assigned tests without guessing missing behaviour?"
+        }
         "testability" => "Which statements or ACs could no test check?",
         "edge_cases" => "Which inputs, states or failures are not handled?",
         "spec_conformance" => "Does the code do what the contract and AC say?",
         "interface_consistency" => "Do contract signatures, ER fields and sequence messages agree?",
+        "prose" => {
+            "Is the language clear, direct and appropriate for this document's audience? Use consistent project terminology. Cite concrete passages with vague, misleading, repetitive or unnecessarily complex prose and suggest a correction. Preserve identifiers, quotations, numbers, negation, obligations and exceptions. Distinguish proposed, implemented, verified and approved claims. Style preferences are minor/advisory; unsupported completion claims, changed meaning and ambiguous contractual behaviour can block. Do not invent project facts or universal punctuation bans. For operator questions, check plain English, one decision, useful distinct choices, an explained recommendation and the ability to write a different answer. A recommendation must preserve approved intent and must not silently resolve an ambiguity."
+        }
         _ => "",
     }
 }
@@ -788,10 +868,10 @@ async fn critique_lens(
     spec: &Spec<'_>,
     c: &Critique<'_>,
     lens: &str,
-    (docs, evidence): (&[RenderedDoc], &EvidenceContext),
+    (docs, evidence, artifact): (&[RenderedDoc], &EvidenceContext, &serde_json::Value),
     events: &EventSink,
     cancel: CancellationToken,
-) -> Result<Vec<FindingRecord>, CoreError> {
+) -> Result<AssessedLens, CoreError> {
     let slots = ReviewSlots {
         inputs: spec.inputs.clone(),
         artifact: shuffled_text(docs, lens_seed(&spec.run_id, lens)),
@@ -806,27 +886,85 @@ async fn critique_lens(
             ("project_name", spec.project_name.clone()),
             ("layer", spec.scope.clone()),
         ],
-    };
-    let asm = crate::context::assemble(spec.project, &c.reviewer, &params, Some(&slots), c.budget)?;
+    }
+    .with_project(spec.project);
+    let mut reviewer = c.reviewer.clone();
+    if c.question_review {
+        reviewer.system.push('\n');
+        reviewer
+            .system
+            .push_str(crate::operator_question::review_instructions(lens));
+    }
+    let assessed = c.question_review && lens == "prose";
+    if assessed {
+        let reserve = question_assessment::output_reserve(artifact);
+        if reserve > reviewer.max_tokens {
+            return Err(CoreError::OverBudget {
+                tokens: reserve,
+                budget: reviewer.max_tokens,
+                slots: vec![crate::context::SlotUsage {
+                    name: "complete question assessment output".into(),
+                    priority: 1,
+                    tokens: reserve,
+                    truncated: false,
+                }],
+            });
+        }
+        reviewer.system.push('\n');
+        reviewer.system.push_str(question_assessment::INSTRUCTIONS);
+    }
+    let asm = crate::context::assemble(spec.project, &reviewer, &params, Some(&slots), c.budget)?;
+    crate::context::require_inputs(spec.project, &spec.metadata_inputs, &asm.metadata_inputs)?;
     let req = ChatRequest {
         role: c.reviewer.role.clone(),
         system: asm.system,
         user: asm.user,
-        schema: Some("review_findings".into()),
+        schema: Some(
+            if assessed {
+                "question_assessment"
+            } else {
+                "review_findings"
+            }
+            .into(),
+        ),
         temperature: c.temperature,
         max_tokens: c.reviewer.max_tokens,
     };
+    let validation: Box<dyn qboot_model::SemanticValidator<serde_json::Value> + '_> = if assessed {
+        Box::new(question_assessment::Check(artifact))
+    } else {
+        Box::new(LensCheck(lens.to_string()))
+    };
     let r = client
-        .chat_json::<serde_json::Value>(req, &LensCheck(lens.to_string()), events, cancel)
+        .chat_json_scoped::<serde_json::Value>(
+            req,
+            validation.as_ref(),
+            events,
+            cancel,
+            Some(&spec.scope),
+        )
         .await
         .map_err(|e| CoreError::Model(e.to_string(), e.code()))?;
+    let (assessment, derived) = if assessed {
+        let (record, findings) =
+            question_assessment::derive(&r.value, artifact, &spec.inputs, &r.call_id.0)
+                .map_err(CoreError::Refused)?;
+        (Some(record), findings)
+    } else {
+        (None, Vec::new())
+    };
+    // Only checks derived from this exact response/candidate may back evidence.
+    let mut local_evidence = evidence.clone();
+    if let Some(a) = &assessment {
+        local_evidence.failing_checks = a.derived_checks.clone();
+    }
     let findings = r
         .value
         .get("findings")
         .and_then(|f| f.as_array())
         .cloned()
         .unwrap_or_default();
-    Ok(findings
+    let mut found: Vec<_> = findings
         .iter()
         .map(|f| {
             let s = |k: &str| {
@@ -839,7 +977,14 @@ async fn critique_lens(
             let e = f.get("evidence").cloned().unwrap_or_default();
             let (evidence_kind, shown, excerpt) = evidence_text(&e);
             let verdict = if c.evidence_kinds.contains(&evidence_kind.as_str()) {
-                crate::evidence::verify(&e, evidence)
+                if evidence_kind == "counterexample" {
+                    spec.code_evidence.as_ref().map_or_else(
+                        || Verdict::Dropped("no code evidence runner applies".into()),
+                        |check| check(&e, artifact),
+                    )
+                } else {
+                    crate::evidence::verify(&e, &local_evidence)
+                }
             } else {
                 Verdict::Dropped(format!(
                     "{evidence_kind} evidence does not apply to {} (spec/15 §5.1)",
@@ -859,13 +1004,34 @@ async fn critique_lens(
                 evidence: shown,
                 excerpt,
                 verdict,
+                counterexample_json: (e.get("kind").and_then(|v| v.as_str())
+                    == Some("counterexample"))
+                .then(|| e.to_string()),
                 // Small models sometimes copy the field names in as values.
                 fix: s("fix")
                     .filter(|f| !matches!(f.to_lowercase().as_str(), "fix" | "question_for_user")),
-                question: s("question_for_user"),
+                question: f
+                    .get("question_for_user")
+                    .and_then(|q| q.get("question"))
+                    .and_then(serde_json::Value::as_str)
+                    .map(str::to_string),
+                question_prompt: f
+                    .get("question_for_user")
+                    .cloned()
+                    .and_then(|q| serde_json::from_value(q).ok()),
             }
         })
-        .collect())
+        .collect();
+    found.extend(derived);
+    Ok(AssessedLens {
+        findings: found,
+        assessment,
+    })
+}
+
+struct AssessedLens {
+    findings: Vec<FindingRecord>,
+    assessment: Option<question_assessment::AssessmentRecord>,
 }
 
 pub enum End {
@@ -961,6 +1127,7 @@ fn record_attempt(
             .collect(),
         lenses: Vec::new(),
         findings: Vec::new(),
+        question_assessments: Vec::new(),
     }
 }
 
@@ -969,11 +1136,45 @@ fn record_attempt(
 /// are returned (there is nothing to review yet); later ones escalate.
 pub async fn run(
     client: &Client,
-    spec: Spec<'_>,
+    mut spec: Spec<'_>,
     events: &EventSink,
     cancel: CancellationToken,
     progress: &(dyn Fn(Progress) + Send + Sync),
 ) -> Result<End, CoreError> {
+    let decision_must_stop = crate::execution::execution_scope(&spec.scope)
+        || matches!(
+            spec.kind,
+            "code_change" | "question_framing" | "question_batch"
+        );
+    let parameters = Params {
+        values: vec![
+            ("layer", spec.scope.clone()),
+            (
+                "task_id",
+                spec.scope
+                    .strip_prefix("code:")
+                    .and_then(|s| s.split(':').next())
+                    .unwrap_or("")
+                    .into(),
+            ),
+            (
+                "story_id",
+                crate::planning::scope_story(&spec.scope)
+                    .unwrap_or("")
+                    .into(),
+            ),
+        ],
+    };
+    crate::context::merge_inputs(
+        &mut spec.metadata_inputs,
+        crate::context::declared_inputs(spec.project, &spec.repairer, &parameters)?,
+    )?;
+    if let Some(critique) = &spec.critique {
+        crate::context::merge_inputs(
+            &mut spec.metadata_inputs,
+            crate::context::declared_inputs(spec.project, &critique.reviewer, &parameters)?,
+        )?;
+    }
     let report_lens = |state: ReviewState, attempt: u32, failing: u32, lens: Option<&str>| {
         progress(Progress {
             run_id: spec.run_id.clone(),
@@ -990,6 +1191,7 @@ pub async fn run(
     let mut made_by: Option<Made>;
     let (mut ledger, mut current) = match spec.resume.clone() {
         Some((mut ledger, value)) => {
+            ledger.metadata_inputs = spec.metadata_inputs.clone();
             ledger.status = ReviewStatus::NeedsHuman;
             ledger.stop = None;
             ledger.finished_at = None;
@@ -1003,13 +1205,29 @@ pub async fn run(
             (ledger, value)
         }
         None => {
+            #[cfg(unix)]
+            crate::execution::publication::require_metadata(
+                &spec.project.root,
+                &spec.metadata_inputs,
+            )?;
+            if crate::execution::execution_scope(&spec.scope)
+                && spec
+                    .frozen_inputs
+                    .as_ref()
+                    .is_none_or(|w| !w.matches_fresh(&spec.project.root))
+            {
+                return Err(CoreError::Refused(
+                    "execution inputs changed before the author call".into(),
+                ));
+            }
             report(ReviewState::Author, 1, 0);
             let r = client
-                .chat_json::<serde_json::Value>(
+                .chat_json_scoped::<serde_json::Value>(
                     spec.author.clone(),
                     &NoValidation,
                     events,
                     cancel.clone(),
+                    Some(&spec.scope),
                 )
                 .await
                 .map_err(|e| CoreError::Model(e.to_string(), e.code()))?;
@@ -1019,6 +1237,10 @@ pub async fn run(
                 before: None,
             });
             let ledger = Ledger {
+                source_authority: None,
+                publication_inputs: Default::default(),
+                written_outputs: Default::default(),
+                removed_outputs: Default::default(),
                 run_id: spec.run_id.clone(),
                 artifact: spec.artifact.clone(),
                 kind: spec.kind.into(),
@@ -1031,17 +1253,60 @@ pub async fn run(
                 stop: None,
                 notes: Vec::new(),
                 finished_at: None,
+                frozen_hashes: Default::default(),
+                frozen_inputs: spec.frozen_inputs.clone(),
+                frozen_outputs: Default::default(),
+                metadata_inputs: spec.metadata_inputs.clone(),
+                plan_ids: (spec.scope == crate::sprint0::proposal::SCOPE)
+                    .then(|| spec.project.ids.clone()),
             };
             (ledger, r.value)
         }
     };
+    ledger.publication_inputs.clear();
+    ledger.source_authority = spec
+        .project
+        .catalogue
+        .as_ref()
+        .map(|_| {
+            crate::knowledge::catalogue::Catalogue::review_context(&spec.project.state, &ledger)
+        })
+        .transpose()?;
     loop {
         let n = u32::try_from(ledger.attempts.len()).unwrap_or(u32::MAX);
+        if spec.kind == "code_change" && awaiting_operator_decision(&ledger) {
+            ledger.stop = Some(StopReason::OperatorDecision);
+            ledger.finished_at = Some(crate::engine::now_rfc3339());
+            report(ReviewState::Escalate, n, 1);
+            return Ok(End::Escalated {
+                value: Some(current),
+                ledger,
+            });
+        }
+
+        if crate::execution::require_current(&ledger, &spec.project.root).is_err() {
+            ledger.stop = Some(StopReason::FrozenInput);
+            ledger.notes.push("Design, policy or workspace inputs changed; restore the recorded inputs or start a newly reviewed task.".into());
+            ledger.finished_at = Some(crate::engine::now_rfc3339());
+            report(ReviewState::Escalate, n, 1);
+            return Ok(End::Escalated {
+                value: Some(current),
+                ledger,
+            });
+        }
         // Precheck, then Verify (never while Precheck fails).
         let check = |value: &serde_json::Value| {
             let issues = (spec.precheck)(value);
             if issues.is_empty() {
-                ("verify", (spec.verify)(value))
+                let mut issues = (spec.verify)(value);
+                if crate::execution::require_current(&ledger, &spec.project.root).is_err() {
+                    issues.push(crate::code_loop::issue(
+                        "code.frozen_input",
+                        &spec.artifact,
+                        "execution inputs changed during verification",
+                    ));
+                }
+                ("verify", issues)
             } else {
                 ("precheck", issues)
             }
@@ -1049,7 +1314,21 @@ pub async fn run(
         let issues = match made_by.take() {
             Some(made) => {
                 report(ReviewState::Precheck, n + 1, 0);
-                let (step, mut issues) = check(&current);
+                let (step, mut issues) = if spec.kind == "code_change"
+                    && current.get("dispute").is_some()
+                    && made.role != "repairer"
+                {
+                    (
+                        "precheck",
+                        vec![SemanticIssue {
+                            code: "code.invalid_dispute".into(),
+                            path: spec.artifact.clone(),
+                            message: "only the repairer can dispute a frozen test".into(),
+                        }],
+                    )
+                } else {
+                    check(&current)
+                };
                 let mut rec = record_attempt(n + 1, &made, &current, step, &spec.artifact, &issues);
                 // Critique only when every deterministic check passes (spec/15 §1).
                 if issues.is_empty()
@@ -1061,21 +1340,42 @@ pub async fn run(
                     if let Some(scope) = &c.in_scope {
                         ctx.in_scope = scope.clone();
                     }
+                    if let Some(story) = crate::planning::scope_story(&spec.scope) {
+                        for (_, text) in &ctx.docs {
+                            for token in text.split(|c: char| !c.is_ascii_alphanumeric()) {
+                                if token.strip_prefix("AC").is_some_and(|n| {
+                                    !n.is_empty() && n.bytes().all(|b| b.is_ascii_digit())
+                                }) {
+                                    let id = format!("{story}/{token}");
+                                    if ctx.active_ids.contains(&id) {
+                                        ctx.cited.insert(id);
+                                    }
+                                }
+                            }
+                        }
+                    }
                     let mut found = Vec::new();
+                    let mut assessments = Vec::new();
                     for lens in &c.lenses {
+                        if crate::execution::require_current(&ledger, &spec.project.root).is_err() {
+                            break;
+                        }
                         report_lens(ReviewState::Critique, n + 1, 0, Some(lens));
                         match critique_lens(
                             client,
                             &spec,
                             c,
                             lens,
-                            (&docs, &ctx),
+                            (&docs, &ctx, &current),
                             events,
                             cancel.clone(),
                         )
                         .await
                         {
-                            Ok(f) => found.extend(f),
+                            Ok(f) => {
+                                found.extend(f.findings);
+                                assessments.extend(f.assessment);
+                            }
                             Err(CoreError::Model(_, "model.cancelled")) => {
                                 return Err(CoreError::Model(
                                     "the call was cancelled".into(),
@@ -1086,6 +1386,7 @@ pub async fn run(
                                 report(ReviewState::Escalate, n + 1, 0);
                                 rec.lenses = c.lenses.clone();
                                 rec.findings = found;
+                                rec.question_assessments = assessments;
                                 ledger.attempts.push(rec);
                                 ledger.stop = Some(StopReason::ModelFailure);
                                 ledger.notes.push(format!(
@@ -1101,6 +1402,7 @@ pub async fn run(
                                 report(ReviewState::Escalate, n + 1, 0);
                                 rec.lenses = c.lenses.clone();
                                 rec.findings = found;
+                                rec.question_assessments = assessments;
                                 ledger.attempts.push(rec);
                                 ledger.stop = Some(StopReason::TooLarge);
                                 ledger.notes.push(format!("{lens} review not sent: {e}"));
@@ -1115,12 +1417,13 @@ pub async fn run(
                     }
                     issues = found
                         .iter()
-                        .filter(|f| f.blocks())
+                        .filter(|f| f.blocks() || (decision_must_stop && f.asks()))
                         .map(FindingRecord::issue)
                         .collect();
                     rec = AttemptRecord {
                         lenses: c.lenses.clone(),
                         findings: found,
+                        question_assessments: assessments,
                         ..record_attempt(
                             n + 1,
                             &made,
@@ -1131,7 +1434,55 @@ pub async fn run(
                         )
                     };
                 }
+                if crate::execution::require_current(&ledger, &spec.project.root).is_err() {
+                    issues.push(crate::code_loop::issue(
+                        "code.frozen_input",
+                        &spec.artifact,
+                        "execution inputs changed during review",
+                    ));
+                    rec = AttemptRecord {
+                        lenses: rec.lenses,
+                        findings: rec.findings,
+                        question_assessments: rec.question_assessments,
+                        ..record_attempt(
+                            n + 1,
+                            &made,
+                            &current,
+                            "freshness",
+                            &spec.artifact,
+                            &issues,
+                        )
+                    };
+                }
                 ledger.attempts.push(rec);
+                let immediate = if issues.iter().any(|i| i.code == "code.frozen_input") {
+                    Some(StopReason::FrozenInput)
+                } else if issues.iter().any(|i| i.code == "code.dispute") {
+                    Some(StopReason::TestDispute)
+                } else if decision_must_stop && awaiting_operator_decision(&ledger) {
+                    Some(StopReason::OperatorDecision)
+                } else if ledger.attempts.last().is_some_and(|a| {
+                    a.findings
+                        .iter()
+                        .any(|f| f.blocks() && f.evidence_kind == "counterexample")
+                }) {
+                    Some(StopReason::Counterexample)
+                } else {
+                    None
+                };
+                if let Some(stop) = immediate {
+                    ledger.stop = Some(stop);
+                    ledger.finished_at = Some(crate::engine::now_rfc3339());
+                    report(
+                        ReviewState::Escalate,
+                        n + 1,
+                        u32::try_from(issues.len()).unwrap_or(u32::MAX),
+                    );
+                    return Ok(End::Escalated {
+                        value: Some(current),
+                        ledger,
+                    });
+                }
                 if issues.is_empty() {
                     report(ReviewState::Accept, n + 1, 0);
                     ledger.status = ReviewStatus::Accepted;
@@ -1168,7 +1519,7 @@ pub async fn run(
                         .map(|a| {
                             a.findings
                                 .iter()
-                                .filter(|f| f.blocks())
+                                .filter(|f| f.blocks() || (decision_must_stop && f.asks()))
                                 .map(FindingRecord::issue)
                                 .collect()
                         })
@@ -1200,7 +1551,8 @@ pub async fn run(
                 ("max_attempts", ledger.max_attempts.to_string()),
                 ("layer", spec.scope.clone()),
             ],
-        };
+        }
+        .with_project(spec.project);
         let asm = match crate::context::assemble(
             spec.project,
             &spec.repairer,
@@ -1222,16 +1574,30 @@ pub async fn run(
             }
             Err(e) => return Err(e),
         };
+        crate::context::require_inputs(spec.project, &spec.metadata_inputs, &asm.metadata_inputs)?;
         let req = ChatRequest {
             role: spec.repairer.role.clone(),
             system: asm.system,
             user: asm.user,
-            schema: Some(spec.kind.to_string()),
+            // A stage can keep its durable artifact kind while requiring a
+            // narrower response schema (e.g. audit ruling versus dispute).
+            schema: Some(
+                spec.author
+                    .schema
+                    .clone()
+                    .unwrap_or_else(|| spec.kind.to_string()),
+            ),
             temperature: spec.repair_temperature,
             max_tokens: spec.repairer.max_tokens,
         };
         match client
-            .chat_json::<serde_json::Value>(req, &NoValidation, events, cancel.clone())
+            .chat_json_scoped::<serde_json::Value>(
+                req,
+                &NoValidation,
+                events,
+                cancel.clone(),
+                Some(&spec.scope),
+            )
             .await
         {
             Ok(r) => {
@@ -1285,6 +1651,7 @@ mod tests {
             digest: Vec::new(),
             lenses: Vec::new(),
             findings: Vec::new(),
+            question_assessments: Vec::new(),
         }
     }
 

@@ -1,0 +1,18 @@
+{
+  "calls": 4,
+  "model_ms": 149252,
+  "roles": [
+    "interviewer",
+    "repairer",
+    "reviewer",
+    "reviewer"
+  ],
+  "round_accepted": true,
+  "unanswered_questions": 1,
+  "attempts": 2,
+  "requested_max_attempts": 1,
+  "effective_max_attempts": 2,
+  "feature_qualified": false,
+  "automatic_decomposition_implemented": false,
+  "accepted_helpers": 6
+}

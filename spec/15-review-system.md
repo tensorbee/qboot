@@ -29,13 +29,13 @@ human**. A later reviewer never runs while an earlier one fails.
 | Question batch (interviewer) | schema, `question_batch` validator | — | — | user answers |
 | Answer analysis (answer analyst) | schema, `answer_analysis` validator | stores update cleanly | contradiction | round summary |
 | Diagrams (playback, wireframer) | schema, `diagram_set` validator | G7 layout; every active requirement of the layer is cited by some element or listed as "not drawn" (G13a) | faithfulness | playback review |
-| Layer documents (spec writer) | schema, `spec_draft` validator | G5, G6 | gaps, contradictions, ambiguity, testability | approval |
+| Layer documents (spec writer) | schema, `spec_draft` validator | G5, G6 | gaps, contradictions, ambiguity, testability, prose | approval |
 | Contracts (spec writer, contract docs) | as above | signatures extracted and compiled against stubs (D6) | as above + interface consistency | approval |
 | Stories (story splitter) | schema, `story_set` validator | G8 inputs consistent | testability, scope | backlog approval |
 | Test list (test lister) | schema, `test_list` validator | every AC covered (G9) | edge cases (evidence: a missing AC/transition ID or an excerpt) | story refine |
 | Task cards (task carder) | schema, `task_cards` validator | G10; file paths exist or are declared new | completeness vs story | story refine |
 | Skeleton (init) | — | G12 (`scripts/check.sh`) | — | init summary |
-| Tests for a task (test writer) | parse/compile | **red first** (§4.2) | counterexample | test freeze |
+| Tests for a task (test writer) | parse/compile | **red first** (§4.2) | blind test-to-contract review | test freeze |
 | Code for a task (implementer) | parse/compile per language (§6.2) | build, lint, typecheck, frozen tests, full `check.sh` | spec conformance, edge cases | task acceptance |
 
 Rows from "Tests for a task" down form the **code loop**. v1 runs it once, on Sprint 0
@@ -131,6 +131,14 @@ never sees implementation code.
 
 ### 4.2 Red first
 
+Before approving a Rust code task, validate its contract through the same stub
+transform used by execution. Bound admission before parsing: 32 KiB of source,
+2,048 extraction-lexer tokens and a shared complexity budget of 32 raw ASCII
+punctuation bytes (excluding `_`, including comments/literals) plus recursive
+control/type keywords. Oversized declarations require task splitting; preserve
+approved signatures. This syntax gate does not replace executable compilation or
+change D6's warning-only handling of canonical contract documents.
+
 Accepted tests must fail for the right reason against a stub implementation that
 qboot generates from the contract signatures (bodies `todo!()` / `raise
 NotImplementedError` / `throw new Error("not implemented")`). Verify for a test
@@ -143,6 +151,13 @@ artifact passes only if:
 
 ### 4.3 Frozen tests and disputes
 
+Decision approved on 5 November 2026: before freezing, a separate blind
+`spec_conformance` reviewer compares generated tests with the task and approved
+contracts, using exact excerpts and contract IDs as evidence. It sees no
+implementation. Executable counterexamples apply during implementation review,
+when there is an implementation to challenge. The real red-first check remains
+mandatory before this initial review can accept tests.
+
 Accepted tests are frozen: their content hash is recorded in the ledger and the
 implementer and repairer receive them read-only. A code artifact that changes a frozen
 test file fails Precheck. If the repairer believes a test is wrong, it returns a
@@ -152,6 +167,14 @@ the test misreads, and the reason. A dispute is reviewed by a separate blind
 the code); if the auditor upholds it, the test writer rewrites that test (and it must
 pass red-first again); otherwise the dispute is rejected and counts as an attempt.
 Two upheld disputes on one task escalate to the human.
+
+The audit response uses the narrower `test_audit` schema, requiring an explicit
+`upheld` or `rejected` ruling and all five audit fields. Repairer disputes keep
+the existing `test_dispute` shape without a required ruling. The durable audit
+ledger kind remains `test_dispute` for recovery compatibility; repairs use the
+author's response schema. Rust audit packets include pinned manifest declarations
+without exposing an implementation, and these required inputs cannot be omitted
+or truncated by a customized repair prompt.
 
 ### 4.4 The same rule for documents
 
@@ -195,6 +218,7 @@ blind to the others:
 | `edge_cases` | Which inputs, states or failures are not handled? (code: must give a counterexample) |
 | `spec_conformance` | Does the code do what the contract and AC say? (must give a counterexample or a contract excerpt) |
 | `interface_consistency` | Do contract signatures, ER fields and sequence messages agree? |
+| `prose` | Is the language clear, direct, audience-appropriate and consistent with project terminology? Does it preserve meaning and accurately distinguish proposed, implemented, verified and approved work? Style preferences are advisory; misleading status or contractual ambiguity can block. |
 
 ### 5.3 Counterexamples beat opinions
 
@@ -243,6 +267,18 @@ platform; this is documented in the review report.
 Generic projects run `scripts/check.sh` only. The pipeline stops at the first failing
 step.
 
+Rust code author, test writer, repairer and blind reviewer calls receive bounded
+manifest declarations from the pinned execution inputs: package/workspace-package
+`edition` and `rust-version`, declared package and library names, with each
+ancestor manifest's path and SHA256.
+Retain explicit workspace inheritance and absent declarations; do not guess
+workspace selection, an effective edition or the installed compiler. Read only
+ordinary project-relative files, compare their exact bytes/executable bits with
+the execution witness, and refuse drift before the call. Limits are 32 candidate
+manifest paths, 64 KiB per file, 256 KiB total reads and 8 KiB emitted facts. Facts
+are mandatory context for these calls and obey their existing prompt budgets.
+The blind test review still receives no implementation code.
+
 ### 6.3 Failure digest and signature
 
 The repairer never sees raw multi-thousand-line logs. qboot parses tool output into a
@@ -287,7 +323,7 @@ critic_temperature = 0.6
 repair_temperature = 0.2
 step_timeout_s = 300
 red_first = true              # §4.2; false only for projects with no test framework
-lenses.documents = ["gaps", "contradiction", "ambiguity", "testability"]
+lenses.documents = ["gaps", "contradiction", "ambiguity", "testability", "prose"]
 lenses.diagrams = ["faithfulness"]
 lenses.test_list = ["edge_cases"]
 lenses.code = ["spec_conformance", "edge_cases"]
@@ -303,3 +339,49 @@ lenses.code = ["spec_conformance", "edge_cases"]
 - Escalation rates, attempts per artifact and counterexample hit rates are recorded in
   the ledger so the pilot (M8, M11) measures how much the loop helps rather than
   assuming it.
+
+### Unresolved operator decisions
+
+Current reviewer `question_for_user` is a structured question with impact,
+recommendation reason, exact recommended choice and alternatives. It cannot be
+combined with `fix`. Legacy string findings remain readable, but a decision never
+becomes automatic repair permission because a suggested fix is also present.
+A verified blocking decision in code/test execution, Sprint 0 planning or question
+framing stops with `operator_decision`. Preserve the candidate and evidence; do not
+freeze tests, publish implementation or let a repair note approve new behaviour.
+Settle execution decisions in the design and approve a replacement plan. Question
+framing itself can be revised through the ordinary bounded review flow.
+
+### Development: complete option assessments
+
+The opt-in Vision decision-packet prototype adds a required `question_assessment`
+response for its prose lens. Ordinary reviews retain `review_findings`. Assessment
+admission requires every question, contradiction and option exactly once. Primary
+answer labels must occur in their own option after case and whitespace folding;
+extra-decision quotations must match their own option exactly. These checks establish
+traceability and completeness, not semantic truth. A model can still choose the wrong
+axis or omit an extra decision.
+
+After admission, qboot compares normalized primary-answer label sets within each
+question. Duplicate sets, declared additional decisions, and repair/uncertain rulings
+produce blocking findings even with a claimed pass and no model findings. A negative
+assessment is valid output; do not retry the reviewer to obtain a passing projection.
+The ordinary bounded repair/escalation loop handles its blockers. Lists of people
+can be one actor-set answer; a conjunction alone is not a defect. Context already
+settled in the supplied inputs is not an additional unsettled decision.
+
+Each attempt retains complete passing/failing assessment JSON, call ID, exact
+candidate/input/response hashes, bundled schema hash, rule version and derived check
+codes. Source-change escalation preserves this historical evidence while refusing
+publication. Only codes derived from the current response and artifact can verify
+its check evidence. A conservative output reserve refuses oversized complete
+assessments before the call; it never trims conflicts or silently increases limits.
+This remains an isolated development protocol until live positive/negative controls
+and integration verification establish its practical value.
+
+In rule version `question-projection-v2`, `primary_axis` copies the exact candidate
+question text (up to the existing 300-character bound); paraphrases or broader
+questions fail admission. For questions beginning Who, the model is instructed to
+project only role/person/group noun phrases and reuse labels for the same people.
+This instruction is not a deterministic entity parser and does not prove that the
+model chose the right labels. Positive and negative live controls remain required.

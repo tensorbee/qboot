@@ -1,0 +1,102 @@
+[
+  {
+    "file": "source-docx-large.png",
+    "changed_box": [
+      272,
+      299,
+      732,
+      412
+    ],
+    "assessment": "Visible receipt and retained-version hash text only; inspect contact.png and original images."
+  },
+  {
+    "file": "source-docx-small.png",
+    "changed_box": [
+      88,
+      299,
+      548,
+      412
+    ],
+    "assessment": "Visible receipt and retained-version hash text only; inspect contact.png and original images."
+  },
+  {
+    "file": "source-managed-history-large.png",
+    "changed_box": [
+      273,
+      332,
+      732,
+      445
+    ],
+    "assessment": "Visible receipt and retained-version hash text only; inspect contact.png and original images."
+  },
+  {
+    "file": "source-managed-history-small.png",
+    "changed_box": [
+      89,
+      332,
+      548,
+      445
+    ],
+    "assessment": "Visible receipt and retained-version hash text only; inspect contact.png and original images."
+  },
+  {
+    "file": "source-partial-small.png",
+    "changed_box": [
+      88,
+      299,
+      548,
+      412
+    ],
+    "assessment": "Visible receipt and retained-version hash text only; inspect contact.png and original images."
+  },
+  {
+    "file": "source-pdf-large.png",
+    "changed_box": [
+      272,
+      299,
+      732,
+      412
+    ],
+    "assessment": "Visible receipt and retained-version hash text only; inspect contact.png and original images."
+  },
+  {
+    "file": "source-pdf-small.png",
+    "changed_box": [
+      88,
+      299,
+      548,
+      412
+    ],
+    "assessment": "Visible receipt and retained-version hash text only; inspect contact.png and original images."
+  },
+  {
+    "file": "source-readonly-large.png",
+    "changed_box": [
+      272,
+      408,
+      732,
+      521
+    ],
+    "assessment": "Visible receipt and retained-version hash text only; inspect contact.png and original images."
+  },
+  {
+    "file": "source-readonly-small.png",
+    "changed_box": [
+      88,
+      408,
+      548,
+      521
+    ],
+    "assessment": "Visible receipt and retained-version hash text only; inspect contact.png and original images."
+  },
+  {
+    "file": "source-scan-small.png",
+    "changed_box": [
+      88,
+      299,
+      548,
+      412
+    ],
+    "assessment": "Visible receipt and retained-version hash text only; inspect contact.png and original images."
+  }
+]

@@ -4,10 +4,25 @@
   "title": "Reviewer output: findings for one lens, each with checkable evidence (spec/15 §5)",
   "type": "object",
   "additionalProperties": false,
-  "required": ["lens", "findings"],
+  "required": [
+    "lens",
+    "findings"
+  ],
   "properties": {
     "lens": {
-      "enum": ["faithfulness", "contradiction", "gaps", "ambiguity", "testability", "edge_cases", "spec_conformance", "interface_consistency"]
+      "enum": [
+        "faithfulness",
+        "contradiction",
+        "gaps",
+        "ambiguity",
+        "testability",
+        "edge_cases",
+        "spec_conformance",
+        "interface_consistency",
+        "scope",
+        "completeness",
+        "prose"
+      ]
     },
     "findings": {
       "type": "array",
@@ -15,58 +30,139 @@
       "items": {
         "type": "object",
         "additionalProperties": false,
-        "required": ["severity", "claim", "evidence"],
+        "required": [
+          "severity",
+          "claim",
+          "evidence"
+        ],
         "properties": {
-          "severity": { "enum": ["blocking", "major", "minor"] },
-          "claim": { "$ref": "common.schema.json#/$defs/short_text" },
+          "severity": {
+            "enum": [
+              "blocking",
+              "major",
+              "minor"
+            ]
+          },
+          "claim": {
+            "$ref": "common.schema.json#/$defs/short_text"
+          },
           "evidence": {
             "oneOf": [
               {
-                "type": "object", "additionalProperties": false, "required": ["kind", "doc", "excerpt"],
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "kind",
+                  "doc",
+                  "excerpt"
+                ],
                 "properties": {
-                  "kind": { "const": "excerpt" },
-                  "doc": { "type": "string", "maxLength": 120 },
-                  "excerpt": { "type": "string", "maxLength": 200, "description": "Exact words from the artifact." }
-                }
-              },
-              {
-                "type": "object", "additionalProperties": false, "required": ["kind", "excerpt", "against"],
-                "properties": {
-                  "kind": { "const": "contradiction" },
-                  "excerpt": { "type": "string", "maxLength": 200 },
-                  "against": {
-                    "description": "A second exact excerpt from the artifact, or an ID it conflicts with.",
-                    "type": "string", "maxLength": 200
+                  "kind": {
+                    "const": "excerpt"
+                  },
+                  "doc": {
+                    "type": "string",
+                    "maxLength": 120
+                  },
+                  "excerpt": {
+                    "type": "string",
+                    "maxLength": 200,
+                    "description": "Exact words from the artifact."
                   }
                 }
               },
               {
-                "type": "object", "additionalProperties": false, "required": ["kind", "id"],
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "kind",
+                  "excerpt",
+                  "against"
+                ],
                 "properties": {
-                  "kind": { "const": "missing_id" },
-                  "id": { "$ref": "common.schema.json#/$defs/review_ref" }
+                  "kind": {
+                    "const": "contradiction"
+                  },
+                  "excerpt": {
+                    "type": "string",
+                    "maxLength": 200
+                  },
+                  "against": {
+                    "description": "A second exact excerpt from the artifact, or an ID it conflicts with.",
+                    "type": "string",
+                    "maxLength": 200
+                  }
                 }
               },
               {
-                "type": "object", "additionalProperties": false, "required": ["kind", "test_name", "test_code"],
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "kind",
+                  "id"
+                ],
                 "properties": {
-                  "kind": { "const": "counterexample" },
-                  "test_name": { "type": "string", "pattern": "^[A-Za-z_][A-Za-z0-9_]{2,80}$" },
-                  "test_code": { "type": "string", "maxLength": 4000, "description": "One test in the project's test framework that the artifact should pass but does not." },
-                  "covers": { "$ref": "common.schema.json#/$defs/review_ref" }
+                  "kind": {
+                    "const": "missing_id"
+                  },
+                  "id": {
+                    "$ref": "common.schema.json#/$defs/review_ref"
+                  }
                 }
               },
               {
-                "type": "object", "additionalProperties": false, "required": ["kind", "check"],
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "kind",
+                  "test_name",
+                  "test_code"
+                ],
                 "properties": {
-                  "kind": { "const": "check" },
-                  "check": { "type": "string", "maxLength": 40, "description": "A deterministic check id, e.g. G5 or lint." }
+                  "kind": {
+                    "const": "counterexample"
+                  },
+                  "test_name": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z_][A-Za-z0-9_]{2,80}$"
+                  },
+                  "test_code": {
+                    "type": "string",
+                    "maxLength": 4000,
+                    "description": "One test in the project's test framework that the artifact should pass but does not."
+                  },
+                  "covers": {
+                    "$ref": "common.schema.json#/$defs/review_ref"
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "kind",
+                  "check"
+                ],
+                "properties": {
+                  "kind": {
+                    "const": "check"
+                  },
+                  "check": {
+                    "type": "string",
+                    "maxLength": 40,
+                    "description": "A deterministic check id, e.g. G5 or lint."
+                  }
                 }
               }
             ]
           },
-          "fix": { "type": "string", "maxLength": 300 },
-          "question_for_user": { "type": "string", "maxLength": 300 }
+          "fix": {
+            "type": "string",
+            "maxLength": 300
+          },
+          "question_for_user": {
+            "$ref": "common.schema.json#/$defs/operator_question"
+          }
         }
       }
     }

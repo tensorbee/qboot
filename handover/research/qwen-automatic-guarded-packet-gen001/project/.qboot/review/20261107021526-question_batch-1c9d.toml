@@ -1,0 +1,77 @@
+sourceAuthority = "cc1138cfe9ab15614b28e30639a5ef6c3d22a43cb69a35663252adcc7799d078"
+runId = "20261107021526-question_batch-1c9d"
+artifact = "docs/interview/vision/round-01.md"
+kind = "question_batch"
+authorRole = "interviewer"
+scope = "vision"
+startedAt = "2026-11-07T02:16:13Z"
+maxAttempts = 2
+status = "accepted"
+notes = []
+finishedAt = "2026-11-07T02:20:44Z"
+
+[writtenOutputs]
+"docs/assumptions.md" = "0060bcafd86834cb85b1d2ac9496223cb11a9581326dac663042165fdefa2087"
+"docs/assumptions.toml" = "b02a93e867d06adb0ba4e7bcf7c43bd016bc7cd778c223c781b1738ad2b0271e"
+"docs/interview/vision/coverage.md" = "badbc40c473e91873ff6b03b6c0daccaade96ef50fa490e36a5f6b6d95a92063"
+"docs/interview/vision/coverage.toml" = "c2d9b16374eea6d37a7ef76bda6e79b0cb39b42786506f4e45b491a00200497f"
+"docs/interview/vision/round-01.md" = "a8470a20da372d85c46e3de6842fb994418fc0330635921f45979fea021743bb"
+"docs/questions.md" = "a862df9c6cba9da715731fad38743b079474f5ff09300fe8e79e6ada1f10c020"
+"docs/questions.toml" = "5bdab24429189159994b8a575a63d510a57a5ab0be67a7215583b1abfdbd312e"
+"docs/requirements.md" = "1fd0b5c908652dfa2fff8ac080845f3356bbeef207f81ce7cb29561c755d272d"
+"docs/requirements.toml" = "f5b09cc614f15557e422a5c6760ecb4e52cea2e2d6988ef8fad857efb06d21d4"
+
+[[attempts]]
+n = 1
+role = "interviewer"
+callId = "01M6SWM3NVB61DA26XBXD71BX0"
+artifactHash = "6757a84fe16734575d2aa2abed74bc83adba44b68a8de95c77bba05dc1727dba"
+summary = "first draft"
+failingChecks = 1
+signature = "sha256:42861c44742b3fe301ee1ced1b848850003f7a1553939abc5293174396ffd633"
+passed = false
+digest = ["question_batch.invalid_block /questions/0/blocks/2: architecture:features does not name an existing scope/category. Use a canonical reference such as vision:goals or architecture:containers; do not invent a target or silently drop a real dependency."]
+
+[[attempts]]
+n = 2
+role = "repairer"
+callId = "01M6SWNJ61H5GH15WJDKAZPB3A"
+artifactHash = "08a3bb4b2ce30cd438b9713018ba3f15f6c4e3ff923f9365af7cf75c6121f853"
+summary = "questions: 1 changed"
+failingChecks = 0
+passed = true
+digest = []
+lenses = ["faithfulness", "prose"]
+
+[[attempts.questionAssessments]]
+callId = "01M6SWR07YN1050S9ZWWA7GG64"
+artifactHash = "08a3bb4b2ce30cd438b9713018ba3f15f6c4e3ff923f9365af7cf75c6121f853"
+inputsHash = "726bf1fa3a936b6592aa51a557e683e14b733b2bcac29fd532db47ca602119b5"
+responseHash = "ebd6f1c5df53115919ff196996d7aabf41201667c1e55e59c51659a14e3bd524"
+rule = "question-projection-v2"
+schemaHash = "e55e7553af5334634958ea20d19ec55e5074e32d79f31b31aaca3fdd6716a26c"
+responseJson = '{"findings":[],"lens":"prose","question_checks":[{"explanation":"The three options form a clean single-axis spectrum (no editing, partial editing, full editing). The parenthetical in option 0 is illustrative, not a separate mechanism decision. The question, why, recommendation_reason, and proposed_default are all clear and consistent with the intake purpose.","options":[{"extra_commitments":[],"index":0,"primary_answer":["not editable through the UI"]},{"extra_commitments":[],"index":1,"primary_answer":["add and remove checklist items"]},{"extra_commitments":[],"index":2,"primary_answer":["add, remove, and reorder checklist items"]}],"primary_axis":"Can the coordinator edit the checklist items (add, remove, reorder) through the app, or is the checklist fixed and defined outside the app?","question_path":"/questions/0","ruling":"pass"}]}'
+derivedChecks = []
+
+[metadataInputs]
+".qboot/ids.toml" = "8b76ae0fc3efb58ca787b2e9a95a8bfa834f00bf02cf46267862e11778011e48:600"
+".qboot/knowledge/init.json" = "db0cc91e2593ddd3de65c958c0e61c1ab9959c9061640ad90e10d279e3d43866:600"
+".qboot/prompts/interviewer.md" = "1b06960c0a7d8dea9deca8ac6e2874ea37389da86b67ea7753c5c4c9313634dd:600"
+".qboot/prompts/repairer.md" = "147b592433a509c6ad7538c487206aed417dde794c23ca91710d94919d443dee:600"
+".qboot/prompts/reviewer.md" = "271a2c0ae75060caa93450c8ff62810615dc25c43579d8859eacef2feae21db3:600"
+".qboot/review/20261107021526-question_batch-1c9d.decision-packet.json" = "a1314cabb4484fe883a98df0be2648fd72eaa454616e54b45ca4927c2c7737d3:600"
+".qboot/state.toml" = "4eacd535d5b536dec783517082f81924ab6bb83d84cb97f6be2627ffd55af968:600"
+"CONVENTIONS.md" = "08a21c5523588850e7aed002e7f7d2996d20c524217b651e0c3397bc1126ccf6:644"
+"docs/assumptions.md" = "0060bcafd86834cb85b1d2ac9496223cb11a9581326dac663042165fdefa2087:644"
+"docs/assumptions.toml" = "b02a93e867d06adb0ba4e7bcf7c43bd016bc7cd778c223c781b1738ad2b0271e:644"
+"docs/diagrams/conventions.md" = "d26cd768dc4d7b18ffb9b7091a0eb07c6fb5d50120e82df1a1dc7cb15679d946:644"
+"docs/intake.md" = "eeab4a2257f93d124696f859f743564147c53e42710c53107ef5592bf70a7802:644"
+"docs/interview/vision/coverage.md" = "d90c5a7362c3148958a07d619425062385996934677457c0d13fe422a96e317e:644"
+"docs/interview/vision/coverage.toml" = "5dda0ddcf5954103d1a61e262be4bd11a363e6d1d2e8da2329e0986f3078ef68:644"
+"docs/questions.md" = "f98fa85462b0b39a9a84e556ced8ad38550ca04d740e5914ce98e138334f7426:644"
+"docs/questions.toml" = "504128c5f3980b1a73d72c9cd9956c2775ccd044052f51dd966f5d1b832f51a4:644"
+"docs/requirements.md" = "1fd0b5c908652dfa2fff8ac080845f3356bbeef207f81ce7cb29561c755d272d:644"
+"docs/requirements.toml" = "f5b09cc614f15557e422a5c6760ecb4e52cea2e2d6988ef8fad857efb06d21d4:644"
+"lessons.md" = "341ef5385de703fb04f4eaae676424388e67abe95cc6fad5bd9649a97b1faff1:644"
+"qboot.toml" = "92ac39984840a82c0384bd1201556f5ddb978458ef0eceaece20596bd329302b:644"
+"scripts/check.sh" = "6aecfddc2ca4512b248fbd07b8bb0c2876260f160edc233ae100fa52b53a2130:755"

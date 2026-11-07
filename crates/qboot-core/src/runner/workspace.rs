@@ -42,6 +42,32 @@ pub fn has_commit(root: &Path) -> bool {
 }
 
 impl Workspace {
+    /// Start from HEAD for isolation, then overlay the exact current project
+    /// files, including accepted-but-uncommitted task output and deletions.
+    pub fn create_current(root: &Path, run_id: &str) -> Result<Workspace, CoreError> {
+        let workspace = Self::create(root, run_id)?;
+        if workspace.kind == WorkspaceKind::Worktree {
+            for entry in
+                fs::read_dir(&workspace.path).map_err(|e| CoreError::io(&workspace.path, &e))?
+            {
+                let entry = entry.map_err(|e| CoreError::io(&workspace.path, &e))?;
+                if entry.file_name() == ".git" {
+                    continue;
+                }
+                let path = entry.path();
+                let result = if path.is_dir() {
+                    fs::remove_dir_all(&path)
+                } else {
+                    fs::remove_file(&path)
+                };
+                result.map_err(|e| CoreError::io(&path, &e))?;
+            }
+            copy_tree(root, root, &workspace.path)
+                .map_err(|e| CoreError::io(&workspace.path, &e))?;
+        }
+        Ok(workspace)
+    }
+
     pub fn create(root: &Path, run_id: &str) -> Result<Workspace, CoreError> {
         let path = root.join(WORK_DIR).join(run_id);
         let io = |e: std::io::Error| CoreError::io(&path, &e);

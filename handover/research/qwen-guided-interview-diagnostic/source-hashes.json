@@ -1,0 +1,538 @@
+[
+  {
+    "path": "crates/qboot-core/src/assets.rs",
+    "sha256": "1556ed06ea35817cf677e22cc2c6fcd9b448205839d8c579d12fae0217973d25"
+  },
+  {
+    "path": "crates/qboot-core/src/blocks.rs",
+    "sha256": "302593f1a7f13f6a871b5d2d8b4ea7c00a5afb267b418a4189b5a6abe9462376"
+  },
+  {
+    "path": "crates/qboot-core/src/calls.rs",
+    "sha256": "5c0b2eeb0b4ee4806140682ce00c3b44bae758492dfeb0ebfd1dc92f33b457aa"
+  },
+  {
+    "path": "crates/qboot-core/src/capabilities.rs",
+    "sha256": "b409ee868238666c66476172f00c7b84b473e6e1ddfe32f1ec2cf356515351dc"
+  },
+  {
+    "path": "crates/qboot-core/src/code_loop.rs",
+    "sha256": "ad8cbffee42e09fed10417b86f62ee9a8891fe844d89695088697388122e0bab"
+  },
+  {
+    "path": "crates/qboot-core/src/conduct/code/audit.rs",
+    "sha256": "522c5d4ad9ce3505b2e0cbd7637e98da572b28c91ca9312a2ca062cc88de126d"
+  },
+  {
+    "path": "crates/qboot-core/src/conduct/code/configuration.rs",
+    "sha256": "daa59e91b98b2a1e01a3977813b60a56396e33fa63795c048c834a42ed6626f6"
+  },
+  {
+    "path": "crates/qboot-core/src/conduct/code.rs",
+    "sha256": "83caef05969b907df48095c63f6cf5363a286acfba787eed493cca13a5535b87"
+  },
+  {
+    "path": "crates/qboot-core/src/conduct/publication.rs",
+    "sha256": "6f2f0601aea55b34f2c70fb7dc01f8bef74ab95c72843fbcdcdd0a3779c0be26"
+  },
+  {
+    "path": "crates/qboot-core/src/conduct/question_framing.rs",
+    "sha256": "2d806bf88f5fb7a05fff3c7a13eb0030f826456540bb492f0259c07bf90f0fb9"
+  },
+  {
+    "path": "crates/qboot-core/src/conduct/sprint.rs",
+    "sha256": "b7aeb94d398e27c7276aff059996585cfc19c7e3f464c94d324e71b4fec089e9"
+  },
+  {
+    "path": "crates/qboot-core/src/conduct.rs",
+    "sha256": "a75f3fd3d535db3c5831fe25be9094cb02c5c96b3b4d6fe14a327b33484d75d7"
+  },
+  {
+    "path": "crates/qboot-core/src/config.rs",
+    "sha256": "66a22ffc54acbd19db2ee9eb9495568bc993bbb884c8e9431f672eb00fa99b01"
+  },
+  {
+    "path": "crates/qboot-core/src/context/observation.rs",
+    "sha256": "6cdab244a63a94440f276b926833d4c289ba2473544b65bb4f73cc861f0ff096"
+  },
+  {
+    "path": "crates/qboot-core/src/context.rs",
+    "sha256": "f8d3622b1cdb36e1390a5f63893ea5a7341b1dc22f469386a1a11102e341d900"
+  },
+  {
+    "path": "crates/qboot-core/src/contracts_check.rs",
+    "sha256": "94f5d3c21c66e15e82679bb0c5c8862bff215e1510bd9887064b05f56019f78f"
+  },
+  {
+    "path": "crates/qboot-core/src/docs.rs",
+    "sha256": "9dffb6387627f0f1bb772bbc5644507b25168449cac36bbbbd07a6c1d9871736"
+  },
+  {
+    "path": "crates/qboot-core/src/doctor.rs",
+    "sha256": "98535678e4188337e648cd326742d3dfd9522b5f4928e7564b913a56489f26ed"
+  },
+  {
+    "path": "crates/qboot-core/src/drafting.rs",
+    "sha256": "d0602252ebf15161ece8bb2f0f8a1d515a883796897a55c22d48f7f743080ca2"
+  },
+  {
+    "path": "crates/qboot-core/src/engine/documents.rs",
+    "sha256": "0b2463d7b329e005fb84f81fce26dff990f181e21d4b560aff896cfa015e13e9"
+  },
+  {
+    "path": "crates/qboot-core/src/engine/source_views.rs",
+    "sha256": "bacd9814d48c7a167f718c0b9c68e93d8b2720abb9037947bd0d3679a1a3a2f9"
+  },
+  {
+    "path": "crates/qboot-core/src/engine/watch/census.rs",
+    "sha256": "90c13547998c5db531bda95fff7ca73fe70e925670b75eee17c81b95f6687560"
+  },
+  {
+    "path": "crates/qboot-core/src/engine/watch.rs",
+    "sha256": "487a898bf94660c865583e1bf1a5e7e141abe5d7c67de01762886d8e98299709"
+  },
+  {
+    "path": "crates/qboot-core/src/engine.rs",
+    "sha256": "b34fb195c1b05c1f5bfef3031a26bf9d38a44666d36f3db751cae42f2ee3bd1d"
+  },
+  {
+    "path": "crates/qboot-core/src/error.rs",
+    "sha256": "36c62bfcef1a34bd527aa87ae7039020c7bd505f737701756deb7c1e74d36dbf"
+  },
+  {
+    "path": "crates/qboot-core/src/evidence.rs",
+    "sha256": "3194622a7ff7818218c0e397791a4c87be15f6a27f1a4275d8d86a977a4c91f9"
+  },
+  {
+    "path": "crates/qboot-core/src/execution/plan.rs",
+    "sha256": "520f5584e6edf720e3f3ad28091e20b7566005ffe675c65047c7abf7410ebc48"
+  },
+  {
+    "path": "crates/qboot-core/src/execution/publication.rs",
+    "sha256": "d47dc26d2ca21e5711652e67efce849fd0b26f2048618ab544c61779253fa1e6"
+  },
+  {
+    "path": "crates/qboot-core/src/execution.rs",
+    "sha256": "ffbb9dcc33c74f87c888b3e9aa5a770c69aa9da3d6f372d32f30fef373b5c3de"
+  },
+  {
+    "path": "crates/qboot-core/src/export.rs",
+    "sha256": "476b38aaf7c401d9a404d144a7ae8d7afd79666778624fa4340c06fbe5dbd61c"
+  },
+  {
+    "path": "crates/qboot-core/src/formats/doc.rs",
+    "sha256": "62212c8f2a50bb16e7a8d2872e8ecea35870879164be478bde1dc5daa0f571c5"
+  },
+  {
+    "path": "crates/qboot-core/src/formats/markers.rs",
+    "sha256": "68609c522e845afee1ed8c8fbbeb3419c1c782916e056980e82eda72822dc471"
+  },
+  {
+    "path": "crates/qboot-core/src/formats/mod.rs",
+    "sha256": "0a1e04ee4420ae53bc8595f4e1b7ce558614665973160d965e247f2e487013c8"
+  },
+  {
+    "path": "crates/qboot-core/src/formats/round.rs",
+    "sha256": "98e88ed607300786b95fcc49441074cb6059d450e9e28897a39d53b3efcced33"
+  },
+  {
+    "path": "crates/qboot-core/src/formats/snapshots/qboot_core__formats__views__tests__views_snapshot.snap",
+    "sha256": "d753a180ade6b5974408fbdb6d50a032369a2f390f4883a64805ef1c2382f9a2"
+  },
+  {
+    "path": "crates/qboot-core/src/formats/stores.rs",
+    "sha256": "6e79f0965d3642fa1b4fda2a88bd0c3981f6cd5a937982e14dea4cd76519337a"
+  },
+  {
+    "path": "crates/qboot-core/src/formats/trace.rs",
+    "sha256": "02e2843380e3a6972e734d9faac03470f91d2f06c4d7390d7861f983f4be2c9d"
+  },
+  {
+    "path": "crates/qboot-core/src/formats/views.rs",
+    "sha256": "abcb8ea88b33772fc3b812e19b5de09dc58e9be83550c538b27720626edd644b"
+  },
+  {
+    "path": "crates/qboot-core/src/fsio/confined/append.rs",
+    "sha256": "597b5b28fd77dada6b53c9529c66bf2081270b01e227db799136c770ee0befda"
+  },
+  {
+    "path": "crates/qboot-core/src/fsio/confined.rs",
+    "sha256": "c26b0bb123f6cb04d8528825b9d1c559f74ccb9ec147c98bad741a24063fb7e2"
+  },
+  {
+    "path": "crates/qboot-core/src/fsio.rs",
+    "sha256": "92dca1aa7b75b7b6a2b64d90540611b4970d6fb1bb581b81693100dd5e68508f"
+  },
+  {
+    "path": "crates/qboot-core/src/gates.rs",
+    "sha256": "e793f3eb558f37f22c41d01496c850f08f4604b231101f456bec7eaf1a57046e"
+  },
+  {
+    "path": "crates/qboot-core/src/hash.rs",
+    "sha256": "b7384ba992b4ef0e568a6513573f43d7998da32e93653c2b7c5375ff9dd52ca8"
+  },
+  {
+    "path": "crates/qboot-core/src/ids.rs",
+    "sha256": "5635f46d179930231d4178aa03d2a980465d7a332584f417dd0d30ebcd41ce59"
+  },
+  {
+    "path": "crates/qboot-core/src/init/plan.rs",
+    "sha256": "8158f5591dd9e57711b7088d8181d9363fb9b3db1b50937dbac8d075187907ac"
+  },
+  {
+    "path": "crates/qboot-core/src/init/receipt.rs",
+    "sha256": "f49d44c00969f513008dbe501040368f2dca0118e1c61ea16f9a0ee500cabdd2"
+  },
+  {
+    "path": "crates/qboot-core/src/init.rs",
+    "sha256": "0cfff7cf350f703c1139bc44c1e7db82a58e150b3194342b52c1f01485d43f2e"
+  },
+  {
+    "path": "crates/qboot-core/src/intake.rs",
+    "sha256": "9c00cd117a44587c925eb4b988f805ec8e849f777bd5c4e84c6f78924ab2c868"
+  },
+  {
+    "path": "crates/qboot-core/src/interview.rs",
+    "sha256": "e1180ffb93ea4a4108fee1fb66905e85b13499cc11f1ff9b287665e06c514dad"
+  },
+  {
+    "path": "crates/qboot-core/src/knowledge/catalogue/hashes.rs",
+    "sha256": "1108b90db73e54b499a1a46d6f823e73b40707c7f9bfed441e147a3a66f877f0"
+  },
+  {
+    "path": "crates/qboot-core/src/knowledge/catalogue/paths.rs",
+    "sha256": "c39a99b7a1b38357aa4bebb0f21a9b66c032926745c3cb2f17985b6920b673cb"
+  },
+  {
+    "path": "crates/qboot-core/src/knowledge/catalogue.rs",
+    "sha256": "bf011b1426d48f1968b906d93654d9073263fe49aba6a354b6cabfeef38127d3"
+  },
+  {
+    "path": "crates/qboot-core/src/knowledge/extracted.rs",
+    "sha256": "f9dc2b47eef4f0ae12426710f45df63d919def1443a9aaa0b031703f757f27dc"
+  },
+  {
+    "path": "crates/qboot-core/src/knowledge/extractor/process.rs",
+    "sha256": "de55e7a9ef427568693df75635f5d6b1d55d20a783901e479d50272c498de562"
+  },
+  {
+    "path": "crates/qboot-core/src/knowledge/extractor/vm.rs",
+    "sha256": "5b5b88019a423dbdba2a777940c6dde6815c797312c7069c970c39317864b8d5"
+  },
+  {
+    "path": "crates/qboot-core/src/knowledge/extractor.rs",
+    "sha256": "268086229b5f5bb963804fb4f5dde650064efb14660125cb00b4c60384da71dc"
+  },
+  {
+    "path": "crates/qboot-core/src/knowledge/generation/fragment.rs",
+    "sha256": "8b95b69967abf190f27f0e583380b6b8ce2b3ba51e13356fa645abcfc3279560"
+  },
+  {
+    "path": "crates/qboot-core/src/knowledge/generation.rs",
+    "sha256": "9ff1fec51836ea73c7ed94fb191c7c156debd3625dc3316ccdd8a805e3e53d83"
+  },
+  {
+    "path": "crates/qboot-core/src/knowledge/information_id.rs",
+    "sha256": "f634f2de536c2f6be31e50e198c36c060c9ccce72ef9349b7a15f802c831fcd7"
+  },
+  {
+    "path": "crates/qboot-core/src/knowledge/input/evidence.rs",
+    "sha256": "e3cdfe45479158d7fa4844e56e24fab37c3bc6f525142a4bf9d7464711ab290f"
+  },
+  {
+    "path": "crates/qboot-core/src/knowledge/input/row.rs",
+    "sha256": "c22b5ec824e366afbb2dec89f018f05c1913d534fe9783741868b716dd6af548"
+  },
+  {
+    "path": "crates/qboot-core/src/knowledge/input.rs",
+    "sha256": "3e3fb3f0f142a4235092a5b200bd7f8bc873f528d5f30b083af4e79cef22e2bf"
+  },
+  {
+    "path": "crates/qboot-core/src/knowledge/preview.rs",
+    "sha256": "f0328d9372e2b7d07f8909c72eaad161472fddd8e32ba9bace5241da0456b6db"
+  },
+  {
+    "path": "crates/qboot-core/src/knowledge/scan.rs",
+    "sha256": "0dba756aba1169a4b94ec1dfe97184c70084cb0158877963b9b3878af4f6aed3"
+  },
+  {
+    "path": "crates/qboot-core/src/knowledge/store/checkpoint.rs",
+    "sha256": "49b8ae1b8e492cf22adf7c9f1abf9c8565b2d971f39b53563e96e792cf982e69"
+  },
+  {
+    "path": "crates/qboot-core/src/knowledge/store/documents.rs",
+    "sha256": "f616e333e6d5f3bb37e7b1df60b07768453f43d071ef7903261bac923c55d8cd"
+  },
+  {
+    "path": "crates/qboot-core/src/knowledge/store/extraction.rs",
+    "sha256": "c07e7dac62dbf42905cdea903cc8de55616648dcd6e9e6daeaec53b253c7859a"
+  },
+  {
+    "path": "crates/qboot-core/src/knowledge/store/inputs.rs",
+    "sha256": "d8f0db6db6bad0c0ddf0d7927fee46c86d5e90671466dd025c4477379f23ec0f"
+  },
+  {
+    "path": "crates/qboot-core/src/knowledge/store/presence.rs",
+    "sha256": "8da0294f9b21ff53b5465a26a9f74e26a67dc2d3751af0f83ceb60e70723dbdd"
+  },
+  {
+    "path": "crates/qboot-core/src/knowledge/store/question_pairs.rs",
+    "sha256": "e4a9a984adbdebe399346d92b5e2ef9a406b8342791316aef78a7c6aa9689ca5"
+  },
+  {
+    "path": "crates/qboot-core/src/knowledge/store.rs",
+    "sha256": "ea175094544d9fbd0816d8141886791022b79208486fdd7b47a4652154e631c7"
+  },
+  {
+    "path": "crates/qboot-core/src/knowledge/transcript.rs",
+    "sha256": "3a132267a90916e0c2277ebe8b68ad55f2f4162da9847a096a199bf2a01f8ac0"
+  },
+  {
+    "path": "crates/qboot-core/src/knowledge.rs",
+    "sha256": "045ba0bb30cae93fb87a606bda22d1130283d3338bbf0fab45d41d3d9dd78654"
+  },
+  {
+    "path": "crates/qboot-core/src/lib.rs",
+    "sha256": "362688b582e9526e64f7a745fd4f2429bdc95d74e573e95cc2a0a74334fdd1d4"
+  },
+  {
+    "path": "crates/qboot-core/src/operator_question.rs",
+    "sha256": "69f6fdb3d48fb1815a7858c4cc8db75ad6087e048a484dee7162cee61698642d"
+  },
+  {
+    "path": "crates/qboot-core/src/planning/artifacts.rs",
+    "sha256": "56064d197af35f6deb4ab3bf925af783bd352c912c824cfa684dba41a5c53d23"
+  },
+  {
+    "path": "crates/qboot-core/src/planning/gates.rs",
+    "sha256": "37c4538f8382b20e72ea52cbc5c03a546f389425ed35e6d715dc01ddce7acee7"
+  },
+  {
+    "path": "crates/qboot-core/src/planning.rs",
+    "sha256": "b78ac3add4ec3e4101fd3dd0ff9faec238319d2e7248d2f2a6df91da5cc37ff6"
+  },
+  {
+    "path": "crates/qboot-core/src/playback.rs",
+    "sha256": "8931e1c7093188745485e3e55fa88421d818ef608d57f5d5e844eae35ceb5d3d"
+  },
+  {
+    "path": "crates/qboot-core/src/project.rs",
+    "sha256": "a1180c6e50f03df6a8e1112a4cf84485523bee68d12c90a86907cab9816ec809"
+  },
+  {
+    "path": "crates/qboot-core/src/prompts.rs",
+    "sha256": "549ff73fb88b8114864858c919312e3553ce883d9173524e2ad0c9902a3fc2c9"
+  },
+  {
+    "path": "crates/qboot-core/src/review.rs",
+    "sha256": "e3ac5ced94d300d9b9b94570516a7ac60cd3cdf6627e8d8f60737ae4b9d42852"
+  },
+  {
+    "path": "crates/qboot-core/src/runner/digest.rs",
+    "sha256": "c875ff0d80ca75c2aeb216546c8ce614542019912fdb2b281cb8ada770967f4c"
+  },
+  {
+    "path": "crates/qboot-core/src/runner/mod.rs",
+    "sha256": "7dce34c2ca85610a669f638094f7810d177d116cfd488c7c3f8d280a9a37ec2b"
+  },
+  {
+    "path": "crates/qboot-core/src/runner/process.rs",
+    "sha256": "ec09f7b674281bf149714fea956ed03fbe8aab747ea78f894d2bd3566a4b4395"
+  },
+  {
+    "path": "crates/qboot-core/src/runner/workspace.rs",
+    "sha256": "c86d8248690c719c5f4e42ab148c2e4c0131ed8c1756ee0846369aadd7a8fe60"
+  },
+  {
+    "path": "crates/qboot-core/src/snapshot.rs",
+    "sha256": "dde9e5c4ecc2c8ecb4e2c8c4744495e9d5636ad40ce0e8640870ce50a8fb24d4"
+  },
+  {
+    "path": "crates/qboot-core/src/snapshots/qboot_core__blocks__tests__document_blocks_snapshot.snap",
+    "sha256": "602b3b834267cbeb6cf7032d1497a9ff255336da5377cf296a800ccb2291b2d8"
+  },
+  {
+    "path": "crates/qboot-core/src/sprint0/proposal.rs",
+    "sha256": "e48b0209cfb1c733af2112cb2941fce5ce62d28b9c75f31b7af827a89aabcaa3"
+  },
+  {
+    "path": "crates/qboot-core/src/sprint0.rs",
+    "sha256": "b930989fe9f2d8a03a1908cd3e53bb0b7726c45e788973db1754fb05d1a8ce67"
+  },
+  {
+    "path": "crates/qboot-core/src/state.rs",
+    "sha256": "29ea6c11ae2ce805813f5ac6dfb844e2edcddea524121b8f0023eebc7a5d9535"
+  },
+  {
+    "path": "crates/qboot-core/src/validators.rs",
+    "sha256": "2eedb7a25cf896c53cddb227e740b27b4f64b82f49ef9e6436d4615cb335a010"
+  },
+  {
+    "path": "crates/qboot-core/src/workflow.rs",
+    "sha256": "26bba93aefdf1d829a90a0a1cc76b320c46de0668a270abb55ffa105cf87685d"
+  },
+  {
+    "path": "crates/qboot-model/src/calllog.rs",
+    "sha256": "3767cd0772dc4bf6660561513fd83fad482a7089b1eeaa4b26b45dace57f6e43"
+  },
+  {
+    "path": "crates/qboot-model/src/capabilities.rs",
+    "sha256": "51c595ae9987453fa3517012db9b10e1bb4c6cb08e95d1cbb6cbb20b74448aba"
+  },
+  {
+    "path": "crates/qboot-model/src/client.rs",
+    "sha256": "30910a1ae5469cfe148fac34efe1f1e1014a5f862a7c3c3a83cd6636245e002f"
+  },
+  {
+    "path": "crates/qboot-model/src/config.rs",
+    "sha256": "5390dc968d902fecbc6443985e35adad864c8e8f2489eff868fb3532234fefe5"
+  },
+  {
+    "path": "crates/qboot-model/src/error.rs",
+    "sha256": "d8ea4cd40c25ec1e6378869c25bdcd1278e541cbacad8661eccfbcdd161b530d"
+  },
+  {
+    "path": "crates/qboot-model/src/events.rs",
+    "sha256": "1d88b966649fcd74b6b327dc781febaa56e14d3c7fd2e3b3b8097530db4f9851"
+  },
+  {
+    "path": "crates/qboot-model/src/extract.rs",
+    "sha256": "e4d8fe822cb32c2fb8c8dd65ea12ea6bb256e1ef180cf67a6f41751aa93bc281"
+  },
+  {
+    "path": "crates/qboot-model/src/lib.rs",
+    "sha256": "ceb121deffbc8e65c71bc0404a71f9d9863e9bcfe70a13602032b1cdbdbe5772"
+  },
+  {
+    "path": "crates/qboot-model/src/probe.rs",
+    "sha256": "0a45dae753a66d405ca55315509ff73c21b1bf2db726e99ec79e8af5ef9c9516"
+  },
+  {
+    "path": "crates/qboot-model/src/schema.rs",
+    "sha256": "2b1097ad575e821b4533b8397c31fb9d84381f69d5adec23ceec3fe19910441e"
+  },
+  {
+    "path": "crates/qboot-model/src/sse.rs",
+    "sha256": "a6134ba09d197dcc53e0e338b956907daef1dc265ab8d3db6cd56c10d514a151"
+  },
+  {
+    "path": "crates/qboot-model/src/think.rs",
+    "sha256": "b2468c997c64e385199c8acd7911c5776b584fb23de25cf1424f6c5273f94011"
+  },
+  {
+    "path": "crates/qboot-model/src/tokens.rs",
+    "sha256": "f619bab28af23018b0e4aee193814dbd488d141eeed5b7c98c71c0561ad16d5c"
+  },
+  {
+    "path": "crates/qboot-model/src/validate.rs",
+    "sha256": "178ff8f3802da0270d681d1df05ed0b10b70f02109c158355718ce470094975c"
+  },
+  {
+    "path": "assets/prompts/answer-analyst.md",
+    "sha256": "ed1a8d0e85e4f88461b01857d4a087a8964cd0415cf73fd0c32f4a45e1d608fa"
+  },
+  {
+    "path": "assets/prompts/implementer.md",
+    "sha256": "a908d5cb52532fc4a05a7ae250a413e89c90526dac98e7b595ba93748f6ed778"
+  },
+  {
+    "path": "assets/prompts/interviewer.md",
+    "sha256": "274581075394f131c7f4759f9bd1e23b50385ba2be1eab4b0544fb0de78876ee"
+  },
+  {
+    "path": "assets/prompts/playback.md",
+    "sha256": "4648e4b4a1c054044ce3ac71dc2aa978beb369a6864684959c634f95c2ccb96a"
+  },
+  {
+    "path": "assets/prompts/question-framer.md",
+    "sha256": "0b868fabca862be700cc9f4c9c8c17f1585d6a49a9277de49184f15e016cfa41"
+  },
+  {
+    "path": "assets/prompts/repairer.md",
+    "sha256": "f210a8709b8971ec0295ae2028ba9d873bf078f34d55ae099c43488fd20772f8"
+  },
+  {
+    "path": "assets/prompts/reviewer.md",
+    "sha256": "f3ff318ded987fdb2de34785cf1252f3bc7d3b16cc56ed6d3dbdf9f9535d1c97"
+  },
+  {
+    "path": "assets/prompts/spec-writer.md",
+    "sha256": "e819f74e47bbe163f0a264c7ec894a0d797b552bf241ac9f53c37bf6f875c3cd"
+  },
+  {
+    "path": "assets/prompts/story-splitter.md",
+    "sha256": "4758d3a332ee16bcab490fc4f1666c594266c1622cb9f1fe3d3a354827691080"
+  },
+  {
+    "path": "assets/prompts/task-carder.md",
+    "sha256": "7db3d878ac788c1a7dc2973101c7ac851a586ef4642390df562bf8051e4e120b"
+  },
+  {
+    "path": "assets/prompts/test-auditor.md",
+    "sha256": "f32430ca07559fda695dd4e9a7151d61d75196ab18ff47f6e54924f4cd56710a"
+  },
+  {
+    "path": "assets/prompts/test-lister.md",
+    "sha256": "facd1e263052db020e9b4f5927cd23565b7274169806b4eedaa64769c9af52c8"
+  },
+  {
+    "path": "assets/prompts/test-writer.md",
+    "sha256": "147bf09acb244a660cb9705b9aadd1c0b2c0be0c4daa6a993949164c281a0bb6"
+  },
+  {
+    "path": "assets/prompts/wireframer.md",
+    "sha256": "27ebf3cb020c9d31a22e36e9a1d24b5b03d52d08a2e84150937e205e5b5c2806"
+  },
+  {
+    "path": "assets/schemas/answer_analysis.schema.json",
+    "sha256": "fc8232bc3389a1f9579a528da94995bfb114b7e8094864b113f8fb3fff65f7fa"
+  },
+  {
+    "path": "assets/schemas/code_change.schema.json",
+    "sha256": "8ea6c7fb77d86086eba23d144159a69eacf666bfffbb27fdf8d343df01d46ab2"
+  },
+  {
+    "path": "assets/schemas/common.schema.json",
+    "sha256": "a8a4e3b41d24f98a1951212ab484d730e310f7ca7b77b3c92c39dc6e650ae79d"
+  },
+  {
+    "path": "assets/schemas/diagram_set.schema.json",
+    "sha256": "037f1bbe4781b78b5d9a97a5d2825eb215dfae257161fbb11d53d991a5c808cc"
+  },
+  {
+    "path": "assets/schemas/question_batch.schema.json",
+    "sha256": "068aec9eb05bf283e973525f0d2e771b6a2502f70230a0857fad12328a82ac36"
+  },
+  {
+    "path": "assets/schemas/question_framing.schema.json",
+    "sha256": "d2c96cc87b1cc751886a1aebc9163da3baed7f7553f01059edae4c4ebae90826"
+  },
+  {
+    "path": "assets/schemas/review_findings.schema.json",
+    "sha256": "7e23bfd1e59ce550c60529c1335346f7c4a9c6cf1e668bb5575caaaf34fd98fd"
+  },
+  {
+    "path": "assets/schemas/spec_draft.schema.json",
+    "sha256": "e05616ed11df5649cf41ee97a5206b0c9d845316e925cc69874ac23b82e0767a"
+  },
+  {
+    "path": "assets/schemas/story_set.schema.json",
+    "sha256": "be002daa63a15791daea38a84e06f46d3a20289360f2ad147c6a9fcf3fc4a451"
+  },
+  {
+    "path": "assets/schemas/task_cards.schema.json",
+    "sha256": "93ca1dacff052e522d31d5827f42de6c044211c62bf03ddeb374cefdc264b71e"
+  },
+  {
+    "path": "assets/schemas/test_audit.schema.json",
+    "sha256": "9438c86a9445c1798a4e56f2ed58977fd4bc7e879970732b7734670258d9f4db"
+  },
+  {
+    "path": "assets/schemas/test_dispute.schema.json",
+    "sha256": "af378f16af8a50e67e39d01defb15003b6cebf6830300cb4f238842f33335bf2"
+  },
+  {
+    "path": "assets/schemas/test_list.schema.json",
+    "sha256": "8c89de779083d347beb9346957065e0bf359bd8dfc6dfbb96f2334ea72bd49c1"
+  }
+]

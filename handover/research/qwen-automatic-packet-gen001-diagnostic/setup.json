@@ -1,0 +1,73 @@
+{
+  "batch_size": 6,
+  "capabilities": "Ollama profile defaults; no Doctor qualification",
+  "case": "GEN-001",
+  "config_sha256": "92ac39984840a82c0384bd1201556f5ddb978458ef0eceaece20596bd329302b",
+  "generator_input_sha256": "b2d8facebffb9f22bf3ff6b2620bf060b47d6e3b587d410596c5339d504a3582",
+  "model": {
+    "api_key_env": "",
+    "base_url": "http://127.0.0.1:11434/v1",
+    "budget_ratio": 0.6000000238418579,
+    "context_tokens": 32768,
+    "extra_body": {
+      "reasoning_effort": "low"
+    },
+    "first_token_timeout_s": 120,
+    "max_retries": 2,
+    "name": "qwen3.8:27b",
+    "server": "ollama",
+    "temperature": {},
+    "timeout_s": 600,
+    "top_p": 0.8999999761581421
+  },
+  "model_sha256": "add76d1633cf9200dfe2a9dec9165922812e3b663b567057f7241f04a3a94f42",
+  "premise_texts": [
+    "The app tracks which pilot users have finished an onboarding checklist.",
+    "The coordinator invites pilot users and reads their progress."
+  ],
+  "project_root": "/private/tmp/qboot-m11-automatic-packet-gen001-20261107/project",
+  "prompt_sha256": {
+    "answer-analyst.md": "f67b055074a5797755a33b60dedda6e06ab840b07ab47242f9163e6ea3737d44",
+    "implementer.md": "a908d5cb52532fc4a05a7ae250a413e89c90526dac98e7b595ba93748f6ed778",
+    "interviewer.md": "1b06960c0a7d8dea9deca8ac6e2874ea37389da86b67ea7753c5c4c9313634dd",
+    "playback.md": "5d098088d91ce6962c81a03f37a87bf9026ce0259e0f3453a98b920bc1c4bdfe",
+    "question-framer.md": "567a76b29cc9819ed581e42e9c71defd7bd4039f64471909cbb936a25ff1b134",
+    "repairer.md": "147b592433a509c6ad7538c487206aed417dde794c23ca91710d94919d443dee",
+    "reviewer.md": "271a2c0ae75060caa93450c8ff62810615dc25c43579d8859eacef2feae21db3",
+    "spec-writer.md": "150887947bd75a96cdc8500de4e05b6673dea93b8a29d8be8ab7ada2696c759c",
+    "story-splitter.md": "133715a39aac01c02f5420c1d2d483a2a416d7947b14b782907be65b8dcb664c",
+    "task-carder.md": "7db3d878ac788c1a7dc2973101c7ac851a586ef4642390df562bf8051e4e120b",
+    "test-auditor.md": "f32430ca07559fda695dd4e9a7151d61d75196ab18ff47f6e54924f4cd56710a",
+    "test-lister.md": "facd1e263052db020e9b4f5927cd23565b7274169806b4eedaa64769c9af52c8",
+    "test-writer.md": "147bf09acb244a660cb9705b9aadd1c0b2c0be0c4daa6a993949164c281a0bb6",
+    "wireframer.md": "977162ef64d50607b32288ced2e04a5fcefcaffae53dd35c5ff7822dba87a9ae"
+  },
+  "provisional_setup": {
+    "defaulted": [
+      "I6",
+      "I7",
+      "I8",
+      "I9",
+      "I10",
+      "I11",
+      "I13",
+      "I14",
+      "I15",
+      "I16",
+      "I4",
+      "I5"
+    ],
+    "ids": {
+      "I3": "exact supplied Users premise; not defaulted",
+      "I4": "provisional project type",
+      "I5": "provisional languages"
+    },
+    "languages": [
+      "rust"
+    ],
+    "project_type": "web-app",
+    "template": "rust"
+  },
+  "review_max_attempts": 2,
+  "scope": "Fictional developer fixture, not user approval. No target category, gold question, choices or owner answer was supplied to the model."
+}

@@ -1,0 +1,39 @@
+   Compiling tokio v1.54.1
+   Compiling rustix v1.1.5
+   Compiling tempfile v3.27.0
+   Compiling rusty-fork v0.3.1
+   Compiling insta v1.49.0
+   Compiling proptest v1.12.0
+   Compiling hyper v1.12.0
+   Compiling tower v0.5.3
+   Compiling tokio-rustls v0.26.6
+   Compiling tokio-util v0.7.20
+   Compiling tower-http v0.6.11
+   Compiling hyper-util v0.1.21
+   Compiling hyper-rustls v0.27.10
+   Compiling axum v0.8.9
+   Compiling reqwest v0.13.5
+   Compiling qboot-model v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-model)
+   Compiling qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+   Compiling qboot-testkit v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-testkit)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 21.99s
+     Running unittests src/lib.rs (target/debug/deps/qboot_core-42371714ff1a0ef5)
+
+running 1 test
+test knowledge::extractor::tests::returned_content_must_obey_the_acknowledged_reduced_policy ... FAILED
+
+failures:
+
+---- knowledge::extractor::tests::returned_content_must_obey_the_acknowledged_reduced_policy stdout ----
+
+thread 'knowledge::extractor::tests::returned_content_must_obey_the_acknowledged_reduced_policy' (61538208) panicked at crates/qboot-core/src/knowledge/extractor.rs:291:9:
+UTF-8 byte limit was ignored
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    knowledge::extractor::tests::returned_content_must_obey_the_acknowledged_reduced_policy
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 293 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `-p qboot-core --lib`

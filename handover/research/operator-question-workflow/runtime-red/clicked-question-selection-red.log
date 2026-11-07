@@ -1,0 +1,29 @@
+
+ RUN  v5.0.5 /private/tmp/qboot-m11-feature-capability-work/app
+
+ ❯ tests/operator-questions.test.tsx (8 tests | 1 failed) 144ms
+   × a clicked story question submits its own scope while vision is active 13ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/operator-questions.test.tsx > a clicked story question submits its own scope while vision is active
+AssertionError: expected "vi.fn()" to be called once with arguments: []
+
+Number of calls: 0
+
+ ❯ tests/operator-questions.test.tsx:172:18
+    170|   );
+    171|   fireEvent.click(screen.getByRole("button", { name: /Write your own a…
+    172|   expect(select).toHaveBeenCalledExactlyOnceWith();
+       |                  ^
+    173|   fireEvent.change(screen.getByRole("textbox", { name: "Composer" }), {
+    174|     target: { value: "My story answer." },
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 7 passed (8)
+   Start at  22:17:31
+   Duration  1.15s (environment 50%, import 19%, tests 14%, transform 9%, setup 8%)
+

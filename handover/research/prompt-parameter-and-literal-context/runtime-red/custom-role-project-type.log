@@ -1,0 +1,21 @@
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.13s
+     Running tests/code_loop.rs (target/debug/deps/code_loop-32db8d222e8ee08a)
+
+running 1 test
+test code_authors_and_reviewers_receive_the_actual_project_type ... FAILED
+
+failures:
+
+---- code_authors_and_reviewers_receive_the_actual_project_type stdout ----
+
+thread 'code_authors_and_reviewers_receive_the_actual_project_type' (67180588) panicked at crates/qboot-core/tests/code_loop.rs:111:59:
+called `Result::unwrap()` on an `Err` value: Refused("reviewer task template needs parameter `project_type`; this call was not sent")
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    code_authors_and_reviewers_receive_the_actual_project_type
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 19 filtered out; finished in 0.18s
+
+error: test failed, to rerun pass `-p qboot-core --test code_loop`

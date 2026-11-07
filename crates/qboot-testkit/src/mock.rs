@@ -55,6 +55,14 @@ fn default_chunk_size() -> usize {
     16
 }
 
+#[derive(Clone)]
+struct BeforeReply(Arc<dyn Fn() + Send + Sync>);
+impl std::fmt::Debug for BeforeReply {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str("BeforeReply")
+    }
+}
+
 /// One expected call and its scripted response.
 #[derive(Debug, Clone, Deserialize)]
 pub struct ScriptedCall {
@@ -75,6 +83,9 @@ pub struct ScriptedCall {
     /// The output text (loaded from `response`, or set directly in tests).
     #[serde(skip)]
     pub output: String,
+    /// In-process test synchronization; never loaded from a scenario file.
+    #[serde(skip)]
+    before_reply: Option<BeforeReply>,
 }
 
 impl ScriptedCall {
@@ -87,6 +98,7 @@ impl ScriptedCall {
             latency_ms: 0,
             chunk_size: default_chunk_size(),
             output: output.into(),
+            before_reply: None,
         }
     }
 
@@ -107,6 +119,12 @@ impl ScriptedCall {
 
     pub fn slots(mut self, slots: &[&str]) -> ScriptedCall {
         self.assert_slots = slots.iter().map(|s| s.to_string()).collect();
+        self
+    }
+
+    /// Run at the actual HTTP request boundary before emitting any reply bytes.
+    pub fn before_reply(mut self, action: impl Fn() + Send + Sync + 'static) -> Self {
+        self.before_reply = Some(BeforeReply(Arc::new(action)));
         self
     }
 }
@@ -501,6 +519,9 @@ async fn chat(
         }
     }
 
+    if let Some(action) = &call.before_reply {
+        (action.0)();
+    }
     if call.faults.contains(&Fault::Http500) {
         return (StatusCode::INTERNAL_SERVER_ERROR, "mock: injected 500").into_response();
     }

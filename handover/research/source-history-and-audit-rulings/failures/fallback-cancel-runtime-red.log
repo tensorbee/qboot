@@ -1,0 +1,241 @@
+
+ RUN  v5.0.5 /Users/atulsharma/Documents/projects/tensorbee/qboot/app
+
+ ❯ tests/sources.test.tsx (8 tests | 1 failed) 163ms
+   × keeps cancellation available if a running file switches to metadata fallback 76ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/sources.test.tsx > keeps cancellation available if a running file switches to metadata fallback
+TestingLibraryElementError: Unable to find an accessible element with the role "button" and name "Cancel extraction"
+
+Here are the accessible roles:
+
+  status:
+
+  Name "":
+  [36m<p[39m
+    [33mclass[39m=[32m"banner banner-warning"[39m
+    [33mrole[39m=[32m"status"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  button:
+
+  Name "Open in editor Ctrl+E":
+  [36m<button[39m
+    [33mclass[39m=[32m"button button-ghost"[39m
+  [36m/>[39m
+
+  Name "Reveal":
+  [36m<button[39m
+    [33mclass[39m=[32m"button button-ghost"[39m
+  [36m/>[39m
+
+  Name "Close file":
+  [36m<button[39m
+    [33maria-label[39m=[32m"Close file"[39m
+    [33mclass[39m=[32m"icon-button"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  region:
+
+  Name "Contents of docs/reference/reference.pdf":
+  [36m<div[39m
+    [33maria-label[39m=[32m"Contents of docs/reference/reference.pdf"[39m
+    [33mclass[39m=[32m"viewer-body"[39m
+    [33mrole[39m=[32m"region"[39m
+    [33mtabindex[39m=[32m"0"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  heading:
+
+  Name "Binary document":
+  [36m<h2[39m
+    [33mclass[39m=[32m"doc-h"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  paragraph:
+
+  Name "":
+  [36m<p[39m
+    [33mclass[39m=[32m"doc-p"[39m
+  [36m/>[39m
+
+  Name "":
+  [36m<p[39m
+    [33mclass[39m=[32m"doc-p muted"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<p[39m
+      [33mclass[39m=[32m"banner banner-warning"[39m
+      [33mrole[39m=[32m"status"[39m
+    [36m>[39m
+      [0mShowing original-file metadata. [0m
+      [0mObservation changed[0m
+    [36m</p>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"viewer"[39m
+    [36m>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"viewer-bar"[39m
+      [36m>[39m
+        [36m<span[39m
+          [33mclass[39m=[32m"viewer-path mono truncate"[39m
+        [36m>[39m
+          [0mdocs/reference/reference.pdf[0m
+        [36m</span>[39m
+        [36m<span[39m
+          [33mclass[39m=[32m"viewer-actions"[39m
+        [36m>[39m
+          [36m<button[39m
+            [33mclass[39m=[32m"button button-ghost"[39m
+          [36m>[39m
+            [36m<svg[39m
+              [33maria-hidden[39m=[32m"true"[39m
+              [33mclass[39m=[32m"lucide lucide-file-code"[39m
+              [33mfill[39m=[32m"none"[39m
+              [33mheight[39m=[32m"14"[39m
+              [33mstroke[39m=[32m"currentColor"[39m
+              [33mstroke-linecap[39m=[32m"round"[39m
+              [33mstroke-linejoin[39m=[32m"round"[39m
+              [33mstroke-width[39m=[32m"2"[39m
+              [33mviewBox[39m=[32m"0 0 24 24"[39m
+              [33mwidth[39m=[32m"14"[39m
+              [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+            [36m>[39m
+              [36m<path[39m
+                [33md[39m=[32m"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"[39m
+              [36m/>[39m
+              [36m<path[39m
+                [33md[39m=[32m"M14 2v5a1 1 0 0 0 1 1h5"[39m
+              [36m/>[39m
+              [36m<path[39m
+                [33md[39m=[32m"M10 12.5 8 15l2 2.5"[39m
+              [36m/>[39m
+              [36m<path[39m
+                [33md[39m=[32m"m14 12.5 2 2.5-2 2.5"[39m
+              [36m/>[39m
+            [36m</svg>[39m
+            [0m Open in editor [0m
+            [36m<kbd[39m
+              [33mclass[39m=[32m"kbd"[39m
+            [36m>[39m
+              [0mCtrl+E[0m
+            [36m</kbd>[39m
+          [36m</button>[39m
+          [36m<button[39m
+            [33mclass[39m=[32m"button button-ghost"[39m
+          [36m>[39m
+            [36m<svg[39m
+              [33maria-hidden[39m=[32m"true"[39m
+              [33mclass[39m=[32m"lucide lucide-folder-search"[39m
+              [33mfill[39m=[32m"none"[39m
+              [33mheight[39m=[32m"14"[39m
+              [33mstroke[39m=[32m"currentColor"[39m
+              [33mstroke-linecap[39m=[32m"round"[39m
+              [33mstroke-linejoin[39m=[32m"round"[39m
+              [33mstroke-width[39m=[32m"2"[39m
+              [33mviewBox[39m=[32m"0 0 24 24"[39m
+              [33mwidth[39m=[32m"14"[39m
+              [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+            [36m>[39m
+              [36m<path[39m
+                [33md[39m=[32m"M10.7 20H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H20a2 2 0 0 1 2 2v4.1"[39m
+              [36m/>[39m
+              [36m<path[39m
+                [33md[39m=[32m"m21 21-1.9-1.9"[39m
+              [36m/>[39m
+              [36m<circle[39m
+                [33mcx[39m=[32m"17"[39m
+                [33mcy[39m=[32m"17"[39m
+                [33mr[39m=[32m"3"[39m
+              [36m/>[39m
+            [36m</svg>[39m
+            [0m Reveal[0m
+          [36m</button>[39m
+          [36m<button[39m
+            [33maria-label[39m=[32m"Close file"[39m
+            [33mclass[39m=[32m"icon-button"[39m
+          [36m>[39m
+            [36m<svg[39m
+              [33maria-hidden[39m=[32m"true"[39m
+              [33mclass[39m=[32m"lucide lucide-x"[39m
+              [33mfill[39m=[32m"none"[39m
+              [33mheight[39m=[32m"14"[39m
+              [33mstroke[39m=[32m"currentColor"[39m
+              [33mstroke-linecap[39m=[32m"round"[39m
+              [33mstroke-linejoin[39m=[32m"round"[39m
+              [33mstroke-width[39m=[32m"2"[39m
+              [33mviewBox[39m=[32m"0 0 24 24"[39m
+              [33mwidth[39m=[32m"14"[39m
+              [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+            [36m>[39m
+              [36m<path[39m
+                [33md[39m=[32m"M18 6 6 18"[39m
+              [36m/>[39m
+              [36m<path[39m
+                [33md[39m=[32m"m6 6 12 12"[39m
+              [36m/>[39m
+            [36m</svg>[39m
+          [36m</button>[39m
+        [36m</span>[39m
+      [36m</div>[39m
+      [36m<div[39m
+        [33maria-label[39m=[32m"Contents of docs/reference/reference.pdf"[39m
+        [33mclass[39m=[32m"viewer-body"[39m
+        [33mrole[39m=[32m"region"[39m
+        [33mtabindex[39m=[32m"0"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"doc"[39m
+        [36m>[39m
+          [36m<h2[39m
+            [33mclass[39m=[32m"doc-h"[39m
+          [36m>[39m
+            [0mBinary document[0m
+          [36m</h2>[39m
+          [36m<p[39m
+            [33mclass[39m=[32m"doc-p"[39m
+          [36m>[39m
+            [0m34397[0m
+            [0m bytes[0m
+          [36m</p>[39m
+          [36m<p[39m
+            [33mclass[39m=[32m"doc-p muted"[39m
+          [36m>[39m
+            [0mUse Open in editor or Reveal to open the original document.[0m
+          [36m</p>[39m
+        [36m</div>[39m
+      [36m</div>[39m
+    [36m</div>[39m
+  [36m</div>[39m
+[36m</body>[39m
+ ❯ Object.getElementError ../node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ ../node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ ../node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ ../node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ tests/sources.test.tsx:40:26
+     38|   act(()=>useUi.getState().bumpSources());
+     39|   expect(await screen.findByRole("heading",{name:"Binary document"})).…
+     40|   fireEvent.click(screen.getByRole("button",{name:"Cancel extraction"}…
+       |                          ^
+     41|   expect(cancel).toHaveBeenCalledTimes(1);
+     42|   await act(async()=> { fail({message:"Cancelled"});await pending.catc…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 7 passed (8)
+   Start at  18:34:20
+   Duration  619ms (environment 41%, tests 29%, import 15%, transform 8%, setup 7%)
+

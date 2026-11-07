@@ -1,0 +1,9 @@
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.11s
+     Running unittests src/lib.rs (target/debug/deps/qboot_core-e446ebdbd02bca98)
+
+running 2 tests
+test fsio::confined::append::tests::append_rejects_links_hardlinks_and_changed_baselines ... ok
+test fsio::confined::append::tests::concurrent_append_or_replacement_preserves_other_writes_and_reports_conflict ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 264 filtered out; finished in 0.01s
+

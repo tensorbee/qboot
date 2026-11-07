@@ -1,0 +1,24 @@
+   Compiling qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1.26s
+     Running tests/interview.rs (target/debug/deps/interview-a44822252c8df96d)
+
+running 1 test
+test fix_it_myself_observes_an_edit_even_if_an_older_notification_cached_the_same_bytes ... FAILED
+
+failures:
+
+---- fix_it_myself_observes_an_edit_even_if_an_older_notification_cached_the_same_bytes stdout ----
+
+thread 'fix_it_myself_observes_an_edit_even_if_an_older_notification_cached_the_same_bytes' (59037790) panicked at crates/qboot-core/tests/interview.rs:2308:5:
+assertion `left == right` failed: an actual change from the FixMyself baseline cannot be hidden by a stale hash cache
+  left: NeedsHuman
+ right: Accepted
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    fix_it_myself_observes_an_edit_even_if_an_older_notification_cached_the_same_bytes
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 30 filtered out; finished in 2.31s
+
+error: test failed, to rerun pass `-p qboot-core --test interview`

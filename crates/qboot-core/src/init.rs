@@ -12,7 +12,8 @@ use crate::assets;
 use crate::error::CoreError;
 use crate::formats::stores::{self, Assumptions, Questions, Requirements};
 use crate::formats::views;
-use crate::fsio::write_atomic;
+mod plan;
+pub mod receipt;
 use crate::hash::{ASSUMPTIONS, REQUIREMENTS};
 use crate::ids::Ids;
 use crate::intake::Intake;
@@ -125,13 +126,7 @@ pub fn init(root: &Path, intake: &Intake, options: &InitOptions) -> Result<InitR
         return Err(CoreError::AlreadyInitialised(root.display().to_string()));
     }
     fs::create_dir_all(root).map_err(|e| CoreError::io(root, &e))?;
-    let mut written = Vec::new();
-    let mut kept = Vec::new();
-    let put = |rel: &str, text: &str, written: &mut Vec<String>| -> Result<(), CoreError> {
-        write_atomic(&root.join(rel), text.as_bytes(), None)?;
-        written.push(rel.to_string());
-        Ok(())
-    };
+    let mut plan = plan::Plan::new(root)?;
 
     // Templates: common, then the language; a language file replaces a common
     // file at the same path (assets/templates/README.md).
@@ -146,88 +141,59 @@ pub fn init(root: &Path, intake: &Intake, options: &InitOptions) -> Result<InitR
     for (path, text) in files {
         let rel = render(path, &vars);
         let body = render(text, &vars);
-        if rel == "gitignore" {
-            let existing = fs::read_to_string(root.join(".gitignore")).unwrap_or_default();
-            let missing: Vec<&str> = body
-                .lines()
-                .filter(|l| !l.trim().is_empty() && !existing.lines().any(|e| e.trim() == l.trim()))
-                .collect();
-            if !missing.is_empty() {
-                let mut out = existing.clone();
-                if !out.is_empty() && !out.ends_with('\n') {
-                    out.push('\n');
-                }
-                out.push_str(&missing.join("\n"));
-                out.push('\n');
-                put(".gitignore", &out, &mut written)?;
-            }
-            continue;
-        }
-        if root.join(&rel).exists() {
-            kept.push(rel);
-            continue;
-        }
-        put(&rel, &body, &mut written)?;
-        if rel.ends_with(".sh") {
-            make_executable(&root.join(&rel))?;
-        }
+        plan.template(&rel, &body)?;
     }
 
     // Configuration, stores and views through the store layer (spec/04).
-    put(CONFIG, &config_toml(intake), &mut written)?;
-    put(
-        "docs/intake.md",
-        &views::intake(&intake.table()),
-        &mut written,
-    )?;
+    plan.required(CONFIG, &config_toml(intake))?;
+    plan.required("docs/intake.md", &views::intake(&intake.table()))?;
     let requirements = Requirements::default();
-    put(REQUIREMENTS, &stores::write(&requirements), &mut written)?;
-    put(
-        "docs/requirements.md",
-        &views::requirements(&requirements),
-        &mut written,
-    )?;
+    plan.required(REQUIREMENTS, &stores::write(&requirements))?;
+    plan.required("docs/requirements.md", &views::requirements(&requirements))?;
     let assumptions = Assumptions {
         items: intake.assumptions(),
         ..Assumptions::default()
     };
-    put(ASSUMPTIONS, &stores::write(&assumptions), &mut written)?;
-    put(
-        "docs/assumptions.md",
-        &views::assumptions(&assumptions),
-        &mut written,
-    )?;
+    plan.required(ASSUMPTIONS, &stores::write(&assumptions))?;
+    plan.required("docs/assumptions.md", &views::assumptions(&assumptions))?;
     let questions = Questions::default();
-    put(QUESTIONS, &stores::write(&questions), &mut written)?;
-    put(
-        "docs/questions.md",
-        &views::questions(&questions),
-        &mut written,
-    )?;
+    plan.required(QUESTIONS, &stores::write(&questions))?;
+    plan.required("docs/questions.md", &views::questions(&questions))?;
 
     // .qboot/: state, ids, prompt pack, schemas, capabilities (spec/04 §1).
     let mut state = StateFile::default();
+    state.project.catalogue_version = Some(1);
+    state.project.knowledge_version = Some(1);
     state.refresh_phase();
-    put(STATE, &state.write(), &mut written)?;
-    put(IDS, &Ids::default().write(), &mut written)?;
+    plan.required(STATE, &state.write())?;
+    plan.required(IDS, &Ids::default().write())?;
+    plan.required(
+        crate::knowledge::store::checkpoint::PATH,
+        &crate::knowledge::store::checkpoint::initial()?,
+    )?;
     for (name, text) in assets::PROMPTS {
-        put(&format!(".qboot/prompts/{name}"), text, &mut written)?;
+        plan.required(&format!(".qboot/prompts/{name}"), text)?;
     }
     for (name, text) in qboot_model::schema::BUILTIN {
-        put(
-            &format!(".qboot/schemas/{name}.schema.json"),
-            text,
-            &mut written,
-        )?;
+        plan.required(&format!(".qboot/schemas/{name}.schema.json"), text)?;
     }
-    if let Some(caps) = options
-        .capabilities
-        .as_ref()
-        .and_then(|p| fs::read_to_string(p).ok())
-    {
-        put(".qboot/capabilities.toml", &caps, &mut written)?;
+    if let Some(path) = &options.capabilities {
+        let parent = path
+            .parent()
+            .filter(|p| !p.as_os_str().is_empty())
+            .unwrap_or(Path::new("."));
+        let name = path
+            .file_name()
+            .and_then(|name| name.to_str())
+            .ok_or_else(|| CoreError::Refused("invalid capabilities file name".into()))?;
+        if let Some(bytes) = crate::fsio::read_project(parent, name, receipt::LIMIT)? {
+            let caps = String::from_utf8(bytes)
+                .map_err(|_| CoreError::Refused("capabilities file is not UTF-8".into()))?;
+            plan.required(".qboot/capabilities.toml", &caps)?;
+        }
     }
 
+    let (written, kept) = plan.publish()?;
     let git = git_setup(root, options.git_init);
     Ok(InitReport {
         root: root.to_path_buf(),
@@ -235,18 +201,6 @@ pub fn init(root: &Path, intake: &Intake, options: &InitOptions) -> Result<InitR
         kept,
         git,
     })
-}
-
-#[cfg(unix)]
-fn make_executable(path: &Path) -> Result<(), CoreError> {
-    use std::os::unix::fs::PermissionsExt;
-    fs::set_permissions(path, fs::Permissions::from_mode(0o755))
-        .map_err(|e| CoreError::io(path, &e))
-}
-
-#[cfg(not(unix))]
-fn make_executable(_: &Path) -> Result<(), CoreError> {
-    Ok(())
 }
 
 fn git_ok(root: &Path, args: &[&str]) -> Result<(), String> {

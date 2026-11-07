@@ -15,6 +15,7 @@ import {
   FolderOpen,
   FolderPlus,
   FolderSearch,
+  Files,
   LogOut,
   RefreshCw,
   RotateCcw,
@@ -35,6 +36,7 @@ import type { LayoutMode } from "./layout";
 import { useUi } from "../store/ui";
 
 export type CommandId =
+  | "sources"
   | "new-project"
   | "open-folder"
   | "check-gates"
@@ -86,6 +88,16 @@ export function staleLayer(): Layer | undefined {
 const writable = (ui: ReturnType<typeof useUi.getState>) => !ui.boot?.readOnly;
 
 export const COMMANDS: Command[] = [
+  {
+    id: "sources",
+    name: "Document sources",
+    icon: Files,
+    hint: "Inspect retained document versions and local text extraction",
+    shortcut: "",
+    aliases: ["sources"],
+    needsProject: true,
+    when: (ui) => !!ui.boot?.project?.project.documentTrackingEnabled,
+  },
   {
     id: "new-project",
     name: "New project…",
@@ -358,6 +370,9 @@ export function parseCommand(input: string, hasProject: boolean): Command | unde
 export function runCommand(id: CommandId, mode: LayoutMode): void {
   const ui = useUi.getState();
   switch (id) {
+    case "sources":
+      ui.select("sources");
+      break;
     case "new-project":
       if (inTauri()) ipc.newProject().catch(() => {});
       break;

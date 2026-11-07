@@ -1,0 +1,22 @@
+   Compiling qboot-core v0.1.0 (/private/tmp/qboot-m11-feature-capability-work/crates/qboot-core)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 3.11s
+     Running tests/operator_questions.rs (target/debug/deps/operator_questions-6fd70388f2d64195)
+
+running 1 test
+test recommendation_reason_is_required_and_legacy_question_fingerprints_stay_verifiable ... FAILED
+
+failures:
+
+---- recommendation_reason_is_required_and_legacy_question_fingerprints_stay_verifiable stdout ----
+
+thread 'recommendation_reason_is_required_and_legacy_question_fingerprints_stay_verifiable' (65906876) panicked at crates/qboot-core/tests/operator_questions.rs:262:5:
+a separate recommendation reason must be supported
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    recommendation_reason_is_required_and_legacy_question_fingerprints_stay_verifiable
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 7 filtered out; finished in 0.04s
+
+error: test failed, to rerun pass `-p qboot-core --test operator_questions`

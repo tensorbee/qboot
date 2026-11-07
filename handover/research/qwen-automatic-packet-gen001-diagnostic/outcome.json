@@ -1,0 +1,17 @@
+{
+  "command": {
+    "scope": "vision",
+    "type": "run_round"
+  },
+  "elapsed_ms": 277468,
+  "result": {
+    "ok": {
+      "questions": [
+        "Q-VIS-001"
+      ],
+      "round": 1,
+      "type": "round"
+    }
+  },
+  "timed_out": false
+}

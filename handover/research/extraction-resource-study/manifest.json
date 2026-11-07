@@ -1,0 +1,35 @@
+{
+  "origin": "/tmp/qboot-rlimit-study.sCVctN",
+  "host": "macOS 26.6.2 ARM64 / Darwin 25.6.0",
+  "scope": "Owned, bounded subprocess probes; no project document access or repository mutation by the researcher. Current source contains modes added during the study.",
+  "files": [
+    {
+      "path": "Cargo.toml",
+      "sha256": "32391866d6d6ddf7d9bf7a9464feff5ae31eb32390a323c291197ce1ccfde1c8"
+    },
+    {
+      "path": "src/main.rs",
+      "sha256": "43c0ed2066ef88d192aecd1619a6f567f7cc8da2c09a93ec82412747f4a3168f"
+    },
+    {
+      "path": "native-report.json",
+      "sha256": "0bec2377be457fd692b66760a01dfa44be1d7a2b8bfaf7b5b368c7ab30af5868"
+    },
+    {
+      "path": "native-cpu-report.json",
+      "sha256": "656a4c9e75b0a9354e51cb9c499ee79e5b521a687bb67928dd1168daa12cb7b1"
+    },
+    {
+      "path": "headroom-report.json",
+      "sha256": "ac772e8ccd1e24cbd5830742b05920d358b8668ecce3ce0010fefc7b270ebc50"
+    },
+    {
+      "path": "additional-limits-report.json",
+      "sha256": "f0f9d680a0c748b10dcb3e2aed1404df7bece698f95a904aeac454a8163e5819"
+    },
+    {
+      "path": "Cargo.lock",
+      "sha256": "4dd5aa15e7c81d965b972796905926d9d19a3e67a291e91b65930ae1c529d7ba"
+    }
+  ]
+}

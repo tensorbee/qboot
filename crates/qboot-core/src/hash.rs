@@ -1,6 +1,7 @@
 //! Approval hashing (spec/03 §8) over a layer's artifacts (spec/04 §10).
 
 use std::collections::BTreeMap;
+#[cfg(any(not(unix), test))]
 use std::fs;
 use std::path::Path;
 
@@ -25,28 +26,45 @@ fn codes(layer: Layer) -> &'static [&'static str] {
 
 /// Files directly in `dir` with extension `ext` (relative paths, sorted).
 fn files_in(root: &Path, dir: &str, ext: &str, recursive: bool) -> Vec<String> {
-    let mut out = Vec::new();
-    let base = root.join(dir);
-    let mut stack = vec![base.clone()];
-    while let Some(d) = stack.pop() {
-        let Ok(entries) = fs::read_dir(&d) else {
-            continue;
-        };
-        for e in entries.flatten() {
-            let p = e.path();
-            if p.is_dir() {
-                if recursive {
-                    stack.push(p);
+    #[cfg(unix)]
+    {
+        let prefix = format!("{dir}/");
+        crate::fsio::confined::artifact_files(root)
+            .unwrap_or_default()
+            .into_iter()
+            .filter(|p| {
+                p.strip_prefix(&prefix).is_some_and(|suffix| {
+                    (recursive || !suffix.contains('/'))
+                        && (ext.is_empty() || Path::new(p).extension().is_some_and(|e| e == ext))
+                })
+            })
+            .collect()
+    }
+    #[cfg(not(unix))]
+    {
+        let mut out = Vec::new();
+        let base = root.join(dir);
+        let mut stack = vec![base.clone()];
+        while let Some(d) = stack.pop() {
+            let Ok(entries) = fs::read_dir(&d) else {
+                continue;
+            };
+            for e in entries.flatten() {
+                let p = e.path();
+                if p.is_dir() {
+                    if recursive {
+                        stack.push(p);
+                    }
+                } else if (ext.is_empty() || p.extension().is_some_and(|x| x == ext))
+                    && let Ok(rel) = p.strip_prefix(root)
+                {
+                    out.push(rel.to_string_lossy().replace('\\', "/"));
                 }
-            } else if (ext.is_empty() || p.extension().is_some_and(|x| x == ext))
-                && let Ok(rel) = p.strip_prefix(root)
-            {
-                out.push(rel.to_string_lossy().replace('\\', "/"));
             }
         }
+        out.sort();
+        out
     }
-    out.sort();
-    out
 }
 
 /// The artifacts of a layer as they exist now, real and virtual paths, sorted.
@@ -119,12 +137,7 @@ pub fn canonical_json(v: &serde_json::Value) -> String {
 /// canonical serialisation of that layer's entries.
 pub fn artifact_bytes(root: &Path, artifact: &str) -> Result<Vec<u8>, CoreError> {
     if let Some((store, code)) = artifact.split_once('#') {
-        let path = root.join(store);
-        let text = match fs::read_to_string(&path) {
-            Ok(t) => t,
-            Err(e) if e.kind() == std::io::ErrorKind::NotFound => String::new(),
-            Err(e) => return Err(CoreError::io(&path, &e)),
-        };
+        let text = crate::fsio::read_project_text(root, store)?.unwrap_or_default();
         let entries = match store {
             REQUIREMENTS => stores::parse::<Requirements>(store, &text)?.entries(),
             ASSUMPTIONS => stores::parse::<Assumptions>(store, &text)?.entries(),
@@ -143,8 +156,8 @@ pub fn artifact_bytes(root: &Path, artifact: &str) -> Result<Vec<u8>, CoreError>
         let lines: Vec<String> = mine.iter().map(|(_, _, v)| canonical_json(v)).collect();
         return Ok(lines.join("\n").into_bytes());
     }
-    let path = root.join(artifact);
-    fs::read(&path).map_err(|e| CoreError::io(&path, &e))
+    crate::fsio::read_project(root, artifact, 32 * 1024 * 1024)?
+        .ok_or_else(|| CoreError::Refused(format!("{artifact} is missing")))
 }
 
 pub fn sha256_hex(bytes: &[u8]) -> String {

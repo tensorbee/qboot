@@ -1,0 +1,20 @@
+   Compiling qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+   Compiling qboot-testkit v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-testkit)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 3.97s
+     Running unittests src/lib.rs (target/debug/deps/qboot_core-e446ebdbd02bca98)
+
+running 11 tests
+test engine::watch::tests::access_is_ignored_but_pathless_rescan_errors_and_ancestors_invalidate ... ok
+test engine::watch::tests::raw_notifications_invalidate_before_debounce_and_overflow_fails_closed ... ok
+test engine::watch::census::tests::same_size_edits_restored_mtime_modes_and_replacements_remain_distinct ... ok
+test engine::watch::tests::incomplete_census_preserves_baseline_and_readiness_recovers_only_on_success ... ok
+test engine::watch::census::tests::limits_fail_instead_of_returning_a_partial_map_and_private_history_is_not_walked ... ok
+test engine::watch::census::tests::links_special_files_and_large_files_are_observed_without_opening_contents ... ok
+test engine::watch::tests::worker_does_not_keep_the_project_alive_or_wait_for_sender_disconnect ... ok
+test engine::watch::tests::a_queued_worker_cannot_resume_a_replacement_repair_registration ... ok
+test engine::watch::tests::metadata_only_notifications_reload_even_when_bytes_are_unchanged ... ok
+test engine::watch::tests::notification_reads_share_a_byte_budget_and_never_cache_partial_files ... ok
+test engine::watch::tests::in_flight_hash_observations_cannot_hide_repairs_or_flood_the_command_queue ... ok
+
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 248 filtered out; finished in 0.08s
+

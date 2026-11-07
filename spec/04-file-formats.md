@@ -39,6 +39,7 @@ All text files are UTF-8, LF line endings, trailing newline.
 │   ├── stories/STORY-NNN.md          human
 │   └── tasks/TASK-NNN.md             human
 ├── sprints/sprint-0/plan.md          human
+├── sprints/sprint-0/tasks/TASK-NNN.md human (Sprint 0 cards, outside backlog freeze)
 ├── lessons.md                        human
 ├── scripts/check.sh                  generated from [checks]
 └── .qboot/ state.toml, ids.toml, capabilities.toml, lock, prompts/, schemas/, log/,
@@ -94,6 +95,12 @@ Answer grammar (case-insensitive, trimmed):
 | `skip` | no answer → assumption "left open", category stays `assumed` |
 | `option: <text>` | chose one listed option (text must match one, else error) |
 | anything else | free answer → candidate requirement(s) |
+
+Before publishing an answer, validate that its content remains within exactly
+one answer block. Reject reserved qboot marker syntax that closes, reopens or
+creates framework blocks, preserving the previous round and workflow state.
+Ordinary comments and code text remain valid. Literal qboot markers must be
+escaped as text rather than interpreted as document structure.
 
 The question block is written by qboot and treated as read-only; if the user edits
 it, qboot warns and ignores the edit (the canonical question lives in

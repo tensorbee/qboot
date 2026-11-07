@@ -1,0 +1,30 @@
+   Compiling qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+   Compiling qboot-testkit v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-testkit)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 5.88s
+     Running tests/catalogue.rs (target/debug/deps/catalogue-6ffa5d7f88a3db1c)
+
+running 2 tests
+test corrupt_initialization_authority_never_falls_back_to_directory_globs ... FAILED
+test references_in_contract_folders_do_not_join_or_invalidate_approved_design ... FAILED
+
+failures:
+
+---- corrupt_initialization_authority_never_falls_back_to_directory_globs stdout ----
+
+thread 'corrupt_initialization_authority_never_falls_back_to_directory_globs' (60351486) panicked at crates/qboot-core/tests/catalogue.rs:92:5:
+corrupt authority must not switch back to implicit ownership
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- references_in_contract_folders_do_not_join_or_invalidate_approved_design stdout ----
+
+thread 'references_in_contract_folders_do_not_join_or_invalidate_approved_design' (60351487) panicked at crates/qboot-core/tests/catalogue.rs:56:5:
+adding a reference cannot alter the approved canonical population
+
+
+failures:
+    corrupt_initialization_authority_never_falls_back_to_directory_globs
+    references_in_contract_folders_do_not_join_or_invalidate_approved_design
+
+test result: FAILED. 0 passed; 2 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.43s
+
+error: test failed, to rerun pass `-p qboot-core --test catalogue`

@@ -39,6 +39,8 @@ pub struct AttemptLog {
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct CallLog {
     pub call_id: String,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub scope: Option<String>,
     pub role: String,
     pub schema: Option<String>,
     pub model: String,
@@ -84,6 +86,7 @@ mod tests {
     fn file_name_and_round_trip() {
         let log = CallLog {
             call_id: "01JB0000000000000000000000".into(),
+            scope: None,
             role: "interviewer".into(),
             schema: Some("question_batch".into()),
             model: "qwen".into(),

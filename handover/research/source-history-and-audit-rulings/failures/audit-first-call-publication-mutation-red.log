@@ -1,0 +1,25 @@
+   Compiling qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+   Compiling qboot-testkit v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-testkit)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 5.05s
+     Running tests/code_loop.rs (target/debug/deps/code_loop-32db8d222e8ee08a)
+
+running 1 test
+test a_failed_first_auditor_call_leaves_no_dangling_cache_and_reopens_without_lost_work ... FAILED
+
+failures:
+
+---- a_failed_first_auditor_call_leaves_no_dangling_cache_and_reopens_without_lost_work stdout ----
+
+thread 'a_failed_first_auditor_call_leaves_no_dangling_cache_and_reopens_without_lost_work' (64271322) panicked at crates/qboot-core/tests/code_loop.rs:917:5:
+assertion `left == right` failed: a failed first call must not publish a pointer to an unrecorded ledger
+  left: 1
+ right: 0
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    a_failed_first_auditor_call_leaves_no_dangling_cache_and_reopens_without_lost_work
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 16 filtered out; finished in 4.02s
+
+error: test failed, to rerun pass `-p qboot-core --test code_loop`

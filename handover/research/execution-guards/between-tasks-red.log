@@ -1,0 +1,23 @@
+   Compiling qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+   Compiling qboot-testkit v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-testkit)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 3.00s
+     Running tests/code_loop.rs (target/debug/deps/code_loop-e2e7d0a9a0e87e8b)
+
+running 1 test
+test outside_edits_after_planning_cannot_become_a_new_task_baseline ... FAILED
+
+failures:
+
+---- outside_edits_after_planning_cannot_become_a_new_task_baseline stdout ----
+
+thread 'outside_edits_after_planning_cannot_become_a_new_task_baseline' (57030234) panicked at crates/qboot-core/tests/code_loop.rs:280:5:
+plan approval cannot adopt outside source edits
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    outside_edits_after_planning_cannot_become_a_new_task_baseline
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 12 filtered out; finished in 0.95s
+
+error: test failed, to rerun pass `-p qboot-core --test code_loop`

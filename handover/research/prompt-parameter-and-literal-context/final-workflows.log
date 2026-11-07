@@ -1,0 +1,94 @@
+   Compiling qboot-core v0.1.0 (/private/tmp/qboot-m11-feature-capability-work/crates/qboot-core)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1.21s
+     Running tests/code_loop.rs (target/debug/deps/code_loop-32db8d222e8ee08a)
+
+running 21 tests
+test an_authorized_rewrite_preserves_other_tests_and_handles_rust_literals ... ok
+test approved_dispute_schema_accepts_no_code_but_rejects_mixed_responses ... ok
+test implementer_cannot_change_frozen_tests_or_escape_the_task ... ok
+test red_first_requires_a_real_discovered_failure_from_the_stub ... ok
+test non_rust_test_repairs_cannot_omit_the_approved_task_inputs ... ok
+test outside_edits_after_planning_cannot_become_a_new_task_baseline ... ok
+test a_repair_that_weakens_frozen_tests_escalates_immediately ... ok
+test a_metadata_destination_failure_cannot_partially_publish_reviewed_source ... ok
+test normal_code_loop_freezes_red_tests_before_accepting_implementation ... ok
+test code_authors_and_reviewers_receive_the_actual_project_type ... ok
+test reapproving_a_changed_design_does_not_revalidate_old_execution ... ok
+test blind_contract_review_repairs_a_wrong_expectation_before_test_freeze ... ok
+test changed_audit_subjects_and_cache_mappings_refuse_before_resume_or_reuse ... ok
+test edits_during_author_or_blind_review_preserve_the_candidate_without_accepting_it ... ok
+test an_escalated_audit_resumes_without_losing_the_disputed_candidate ... ok
+test audit_requests_require_a_ruling_and_keep_the_same_schema_and_rust_facts_on_repair ... ok
+test a_failed_first_auditor_call_leaves_no_dangling_cache_and_reopens_without_lost_work ... ok
+test an_operator_decision_cannot_freeze_tests_or_accept_implementation ... ok
+test an_upheld_dispute_rewrites_tests_and_must_pass_red_first_again ... ok
+test code_paths_with_braces_remain_literal_in_every_model_call ... ok
+test a_failing_counterexample_is_audited_before_it_joins_frozen_tests ... ok
+
+test result: ok. 21 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 41.57s
+
+     Running tests/context.rs (target/debug/deps/context-84182af17ce5a191)
+
+running 6 tests
+test missing_task_and_system_parameters_are_refused_before_source_reads ... ok
+test expanded_system_instructions_count_toward_the_call_budget ... ok
+test an_unfinished_template_parameter_is_refused ... ok
+test explicit_files_outside_the_sidebar_are_read_and_witnessed_without_adoption ... ok
+test braces_in_source_text_and_parameter_values_are_never_template_parameters ... ok
+test explicit_sources_keep_exact_bytes_missing_inputs_and_glob_population ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/interview.rs (target/debug/deps/interview-4bd63056bece5642)
+
+running 47 tests
+test a_pending_link_cannot_supply_a_user_fix_or_repair_context ... ok
+test an_empty_reviewed_round_counts_zero_without_bypassing_coverage ... ok
+test changed_prompt_bytes_are_rejected_before_an_ordinary_round_is_published ... ok
+test ask_refuses_a_stale_displayed_run_or_changed_finding_before_writes_or_model_calls ... ok
+test a_changed_original_review_input_cannot_supply_a_question_recommendation ... ok
+test analysis_findings_that_need_a_decision_wait_in_the_panel ... ok
+test a_new_editor_save_cannot_be_clobbered_or_accepted_over_a_delayed_repair ... ok
+test displayed_question_carries_its_semantic_fingerprint_without_claiming_authority ... ok
+test a_repair_too_large_for_the_context_escalates_and_keeps_the_draft ... ok
+test asking_a_fix_only_finding_requires_reviewed_question_framing ... ok
+test a_requirement_left_out_fails_precheck_and_is_repaired ... ok
+test a_draft_cannot_overwrite_an_uploaded_source_at_its_canonical_destination ... ok
+test discarding_a_resumed_multi_output_review_clears_all_its_current_pointers ... ok
+test a_blocking_finding_is_repaired_and_not_raised_again ... ok
+test a_failed_redraft_and_discard_preserve_last_successful_authorship ... ok
+test answers_in_the_app_and_in_the_file_behave_identically ... ok
+test after_reopen_only_new_answers_are_analysed_and_assumptions_can_retire ... ok
+test a_skipped_contradiction_is_not_raised_again ... ok
+test editor_catch_up_can_accept_an_edit_before_its_notification_updates_the_hash_cache ... ok
+test missing_template_parameters_stop_before_any_model_request ... ok
+test editor_repair_stays_registered_when_a_real_prompt_input_changes_during_setup ... ok
+test escalation_fix_it_myself_resumes_when_the_file_changes ... ok
+test over_budget_context_is_refused_before_sending ... ok
+test escalation_retry_with_a_note_repairs_once_more ... ok
+test escalation_override_is_refused_and_discard_clears_it ... ok
+test fix_it_myself_observes_an_edit_even_if_an_older_notification_cached_the_same_bytes ... ok
+test duplicate_question_fails_precheck_and_a_repair_fixes_it ... ok
+test explicit_prompt_references_outside_the_sidebar_cannot_change_during_a_call ... ok
+test evidence_kinds_an_analysis_cannot_carry_are_dropped ... ok
+test missing_assumption_fails_precheck_and_a_repair_fixes_it ... ok
+test stop_rule_attempt_cap ... ok
+test stop_rule_cycle ... ok
+test stop_rule_no_progress ... ok
+test stop_rule_same_signature ... ok
+test resumed_interview_repairs_receive_the_same_actual_project_type ... ok
+test playback_questions_are_answered_then_the_interview_reopens ... ok
+test submitted_answer_cannot_publish_injected_question_markers_or_partial_state ... ok
+test the_interviewer_receives_the_actual_project_type ... ok
+test findings_only_escalation_can_be_accepted_with_an_override ... ok
+test playback_marks_redraws_and_diffs_exactly_the_changed_elements ... ok
+test repair_requests_carry_digest_and_ledger_and_no_earlier_messages ... ok
+test prose_review_repairs_an_unsupported_completion_claim_before_acceptance ... ok
+test reviewer_calls_see_neither_the_author_reasoning_nor_other_lenses ... ok
+test unverified_findings_are_dropped_logged_and_never_block ... ok
+test three_rounds_reach_g3_and_stores_match_golden_files ... ok
+test vision_is_drafted_reviewed_and_approved_end_to_end ... ok
+test architecture_and_contracts_approve_then_go_stale_when_vision_changes ... ok
+
+test result: ok. 47 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 23.64s
+

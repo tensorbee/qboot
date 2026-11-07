@@ -1,0 +1,22 @@
+   Compiling qboot-core v0.1.0 (/private/tmp/qboot-m11-feature-capability-work/crates/qboot-core)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 3.68s
+     Running tests/code_loop.rs (target/debug/deps/code_loop-32db8d222e8ee08a)
+
+running 1 test
+test an_operator_decision_cannot_freeze_tests_or_accept_implementation ... FAILED
+
+failures:
+
+---- an_operator_decision_cannot_freeze_tests_or_accept_implementation stdout ----
+
+thread 'an_operator_decision_cannot_freeze_tests_or_accept_implementation' (65865007) panicked at crates/qboot-core/tests/code_loop.rs:1154:13:
+an unanswered decision was accepted (tests=true): Done
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    an_operator_decision_cannot_freeze_tests_or_accept_implementation
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 17 filtered out; finished in 9.29s
+
+error: test failed, to rerun pass `-p qboot-core --test code_loop`

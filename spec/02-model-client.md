@@ -49,7 +49,11 @@ Authorization: Bearer <token>            (only if configured)
   else (`prompt-only` mode).
 - Extra server-specific fields come from `[model.extra_body]` (a TOML table merged
   into the JSON body). This is how the user passes e.g. chat-template switches for
-  Qwen thinking mode. qboot itself does not hard-code any.
+  Qwen thinking mode. qboot itself does not hard-code any. Extras cannot replace
+  framework request fields `model`, `messages`, `max_tokens`,
+  `max_completion_tokens`, `response_format`, `stream`, `stream_options` or `n`.
+  Reject these configurations before a request; otherwise the assembled prompt,
+  schema, model identity and declared output allowance could be bypassed.
 - Every request has a `call_id` (ULID) and a `role` used for logging.
 
 ## 3. Streaming

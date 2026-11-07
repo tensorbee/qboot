@@ -23,7 +23,15 @@ export const LAYER_CODES: Record<Layer, string> = {
 };
 
 export const itemName = (item: NavItem) =>
-  item === "home" ? "Home" : item === "sprint0" ? "Sprint 0" : LAYER_NAMES[item];
+  item === "sources"
+    ? "Sources"
+    : item === "home"
+      ? "Home"
+      : item === "sprint0"
+        ? "Sprint 0"
+        : item === "calls"
+          ? "Calls"
+          : LAYER_NAMES[item];
 
 export const stateLabel = (s: LayerSnapshot["state"]) => (s === "not_started" ? "not started" : s);
 
@@ -46,7 +54,7 @@ export function layerStatus(view: ProjectView, layer: Layer): Status {
 }
 
 export function itemStatus(view: ProjectView, item: NavItem): Status | null {
-  if (item === "home") return null;
+  if (item === "home" || item === "calls" || item === "sources") return null;
   if (item === "sprint0") return view.project.sprint0Ready ? "approved" : "not-started";
   return layerStatus(view, item);
 }

@@ -1,0 +1,288 @@
+[
+  {
+    "path": "app/test-results/interview-large-1440\u00d7900-interview-with-mixed-answers-webkit/interview-mixed-large-actual.png",
+    "size": [
+      1440,
+      900
+    ],
+    "difference_box": [
+      264,
+      320,
+      1117,
+      773
+    ]
+  },
+  {
+    "path": "app/test-results/interview-small-1024\u00d7700-interview-with-mixed-answers-webkit/interview-mixed-small-actual.png",
+    "size": [
+      1024,
+      700
+    ],
+    "difference_box": [
+      240,
+      320,
+      1021,
+      590
+    ]
+  },
+  {
+    "path": "app/test-results/playback-every-diagram-kind-in-the-viewer-er-webkit/viewer-er-actual.png",
+    "size": [
+      1440,
+      900
+    ],
+    "difference_box": [
+      1145,
+      95,
+      1437,
+      872
+    ]
+  },
+  {
+    "path": "app/test-results/playback-every-diagram-kind-in-the-viewer-graph-webkit/viewer-graph-actual.png",
+    "size": [
+      1440,
+      900
+    ],
+    "difference_box": [
+      1145,
+      95,
+      1437,
+      872
+    ]
+  },
+  {
+    "path": "app/test-results/playback-every-diagram-kind-in-the-viewer-sequence-webkit/viewer-sequence-actual.png",
+    "size": [
+      1440,
+      900
+    ],
+    "difference_box": [
+      1145,
+      95,
+      1437,
+      872
+    ]
+  },
+  {
+    "path": "app/test-results/playback-every-diagram-kind-in-the-viewer-state-webkit/viewer-state-actual.png",
+    "size": [
+      1440,
+      900
+    ],
+    "difference_box": [
+      1145,
+      95,
+      1437,
+      872
+    ]
+  },
+  {
+    "path": "app/test-results/playback-every-diagram-kind-in-the-viewer-wireframe-webkit/viewer-wireframe-actual.png",
+    "size": [
+      1440,
+      900
+    ],
+    "difference_box": [
+      1145,
+      95,
+      1437,
+      872
+    ]
+  },
+  {
+    "path": "app/test-results/playback-large-1440\u00d7900-diff-view-after-a-redraw-webkit/playback-diff-large-actual.png",
+    "size": [
+      1440,
+      900
+    ],
+    "difference_box": [
+      1145,
+      95,
+      1437,
+      872
+    ]
+  },
+  {
+    "path": "app/test-results/playback-large-1440\u00d7900-pl-8b712-open-question-in-the-legend-webkit/playback-large-actual.png",
+    "size": [
+      1440,
+      900
+    ],
+    "difference_box": [
+      1145,
+      95,
+      1437,
+      872
+    ]
+  },
+  {
+    "path": "app/test-results/playback-large-1440\u00d7900-view-as-text-webkit/playback-text-large-actual.png",
+    "size": [
+      1440,
+      900
+    ],
+    "difference_box": [
+      1145,
+      95,
+      1437,
+      872
+    ]
+  },
+  {
+    "path": "app/test-results/sources-Sources-large-disa-64c12-rvations-and-absent-workers-webkit/source-readonly-large-actual.png",
+    "size": [
+      1440,
+      900
+    ],
+    "difference_box": [
+      272,
+      408,
+      732,
+      521
+    ]
+  },
+  {
+    "path": "app/test-results/sources-Sources-large-extr-bccd6-ally-with-the-model-offline-webkit/source-pdf-large-actual.png",
+    "size": [
+      1440,
+      900
+    ],
+    "difference_box": [
+      272,
+      299,
+      732,
+      412
+    ]
+  },
+  {
+    "path": "app/test-results/sources-Sources-large-rest-bda38-ory-without-a-removal-claim-webkit/source-managed-history-large-actual.png",
+    "size": [
+      1440,
+      900
+    ],
+    "difference_box": [
+      272,
+      332,
+      732,
+      445
+    ]
+  },
+  {
+    "path": "app/test-results/sources-Sources-large-show-777c7-a-completed-scan-extraction-webkit/source-scan-large-actual.png",
+    "size": [
+      1440,
+      900
+    ],
+    "difference_box": [
+      272,
+      299,
+      732,
+      412
+    ]
+  },
+  {
+    "path": "app/test-results/sources-Sources-large-show-ebf05-script-timestamp-provenance-webkit/source-docx-large-actual.png",
+    "size": [
+      1440,
+      900
+    ],
+    "difference_box": [
+      272,
+      299,
+      732,
+      412
+    ]
+  },
+  {
+    "path": "app/test-results/sources-Sources-small-disa-e8b4f-rvations-and-absent-workers-webkit/source-readonly-small-actual.png",
+    "size": [
+      1024,
+      700
+    ],
+    "difference_box": [
+      88,
+      408,
+      548,
+      521
+    ]
+  },
+  {
+    "path": "app/test-results/sources-Sources-small-extr-20499-ally-with-the-model-offline-webkit/source-pdf-small-actual.png",
+    "size": [
+      1024,
+      700
+    ],
+    "difference_box": [
+      88,
+      299,
+      548,
+      412
+    ]
+  },
+  {
+    "path": "app/test-results/sources-Sources-small-rest-b1174-ory-without-a-removal-claim-webkit/source-managed-history-small-actual.png",
+    "size": [
+      1024,
+      700
+    ],
+    "difference_box": [
+      88,
+      332,
+      548,
+      445
+    ]
+  },
+  {
+    "path": "app/test-results/sources-Sources-small-show-cd978-a-completed-scan-extraction-webkit/source-partial-small-actual.png",
+    "size": [
+      1024,
+      700
+    ],
+    "difference_box": [
+      89,
+      304,
+      548,
+      412
+    ]
+  },
+  {
+    "path": "app/test-results/sources-Sources-small-show-fb4c4-script-timestamp-provenance-webkit/source-docx-small-actual.png",
+    "size": [
+      1024,
+      700
+    ],
+    "difference_box": [
+      88,
+      299,
+      548,
+      412
+    ]
+  },
+  {
+    "path": "app/test-results/visual-large-1440\u00d7900-inspector-on-a-layer-webkit/inspector-architecture-large-actual.png",
+    "size": [
+      1440,
+      900
+    ],
+    "difference_box": [
+      264,
+      195,
+      1096,
+      648
+    ]
+  },
+  {
+    "path": "app/test-results/visual-small-1024\u00d7700-inspector-on-a-layer-webkit/inspector-architecture-small-actual.png",
+    "size": [
+      1024,
+      700
+    ],
+    "difference_box": [
+      80,
+      195,
+      703,
+      626
+    ]
+  }
+]

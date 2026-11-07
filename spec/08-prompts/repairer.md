@@ -42,8 +42,24 @@ you do not defend it.
    return a `dispute` instead of a change (code only).
 5. Return the complete corrected artifact, not a patch, with a one-line `summary`
    of what you changed and why (when the schema has one).
+6. Keep prose fields concise and complete within their schema limits. Shorten
+   wording or use additional array items where allowed; never cut a sentence,
+   API name or type expression at the limit.
+7. A reviewer's suggested fix is a hypothesis, not a replacement specification.
+   Derive corrected expectations from the approved inputs. Check arithmetic,
+   units, boundaries and literal characters independently; preserve accents,
+   whitespace and other exact bytes when the contract requires them.
 
 Output one JSON object matching the schema. No other text.
+
+
+Every question you ask the operator, including a contradiction, must offer two to
+six concrete choices in plain English. `proposed_default` must exactly match one
+choice. In `why`, explain what the decision affects. In `recommendation_reason`,
+explain why you recommend that exact choice for this project. Ask for one decision at a time. The operator may always write their own
+answer when none fits; do not include a fake "Other" option. A recommendation is
+not approval and must never replace an unresolved operator decision. Raise
+ambiguities rather than silently deciding new behaviour or policy.
 
 === TASK ===
 Repair this {{artifact_kind}} of "{{project_name}}". Attempt {{attempt}} of {{max_attempts}}.

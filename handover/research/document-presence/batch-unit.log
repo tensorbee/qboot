@@ -1,0 +1,26 @@
+   Compiling qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+   Compiling qboot-testkit v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-testkit)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 27.89s
+     Running unittests src/lib.rs (target/debug/deps/qboot_core-e446ebdbd02bca98)
+
+running 17 tests
+test knowledge::store::tests::dropping_the_writer_unlocks_even_if_a_spawn_inherited_its_descriptor ... ok
+test knowledge::store::tests::admission_preserves_replayability_and_capacity_does_not_block_idempotence ... ok
+test knowledge::store::tests::an_object_without_a_receipt_is_uncommitted_and_can_be_reused_after_a_crash ... ok
+test knowledge::store::presence::admission_tests::ownership_version_changes_are_recorded_and_observation_stamps_cannot_cross_epochs ... ok
+test knowledge::store::presence::prefix_advance_tests::a_damaged_presence_index_does_not_erase_access_to_retained_evidence ... ok
+test knowledge::store::presence::tests::missing_tail_is_detected_with_an_expected_head_and_generation_exhaustion_stops ... ok
+test knowledge::store::presence::tests::changed_watch_generation_retains_captures_but_never_commits_stale_liveness ... ok
+test knowledge::store::presence::admission_tests::journal_admission_is_bounded_and_capacity_does_not_break_idempotence ... ok
+test knowledge::store::presence::predecessor_tests::refresh_cannot_adopt_a_truncated_presence_tail_as_a_new_baseline ... ok
+test knowledge::store::presence::batch_tests::a_batch_still_rejects_predecessor_damage_before_committing_presence ... ok
+test knowledge::store::presence::supersession_tests::rehashing_cannot_revive_a_superseded_capture_inside_the_recorded_prefix ... ok
+test knowledge::store::presence::tests::unreported_changes_and_incomplete_confirmation_cannot_remove_known_sources ... ok
+test knowledge::store::presence::prefix_advance_tests::advancing_a_capture_prefix_also_revalidates_entries_not_in_the_delta ... ok
+test knowledge::store::presence::tests::interrupted_presence_publication_requires_reopen_and_replays_exactly_once ... ok
+test knowledge::store::presence::tests::rehashed_foreign_receipts_and_impossible_removals_are_refused ... ok
+test knowledge::store::tests::post_publication_errors_poison_the_writer_and_reopening_does_not_fork ... ok
+test knowledge::store::presence::batch_tests::an_unchanged_refresh_validates_history_twice_not_once_per_document ... ok
+
+test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 229 filtered out; finished in 2.02s
+

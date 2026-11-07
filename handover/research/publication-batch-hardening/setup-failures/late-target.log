@@ -1,0 +1,125 @@
+   Compiling qboot-core v0.1.0 (/private/tmp/qboot-m11-feature-capability-work/crates/qboot-core)
+   Compiling qboot-testkit v0.1.0 (/private/tmp/qboot-m11-feature-capability-work/crates/qboot-testkit)
+error[E0061]: this function takes 6 arguments but 5 arguments were supplied
+   --> crates/qboot-core/src/execution/publication/batch.rs:375:13
+    |
+375 |               stage(
+    |  _____________^^^^^-
+376 | |                 root.path(),
+377 | |                 "../escape",
+378 | |                 vec![output()],
+379 | |                 &sources,
+380 | |                 &BTreeMap::new()
+381 | |             )
+    | |_____________- argument #6 of type `&mut batch::ReadBudget` is missing
+    |
+note: function defined here
+   --> crates/qboot-core/src/execution/publication/batch.rs:120:15
+    |
+120 | pub(crate) fn stage(
+    |               ^^^^^
+...
+126 |     budget: &mut ReadBudget,
+    |     -----------------------
+help: provide the argument
+    |
+375 |             stage(
+...
+379 |                 &sources,
+380 ~                 &BTreeMap::new(),
+381 +                 /* &mut ReadBudget */,
+    |
+
+error[E0061]: this function takes 6 arguments but 5 arguments were supplied
+   --> crates/qboot-core/src/execution/publication/batch.rs:385:13
+    |
+385 |               stage(
+    |  _____________^^^^^-
+386 | |                 root.path(),
+387 | |                 "publish-test",
+388 | |                 vec![output(), output()],
+389 | |                 &sources,
+390 | |                 &BTreeMap::new()
+391 | |             )
+    | |_____________- argument #6 of type `&mut batch::ReadBudget` is missing
+    |
+note: function defined here
+   --> crates/qboot-core/src/execution/publication/batch.rs:120:15
+    |
+120 | pub(crate) fn stage(
+    |               ^^^^^
+...
+126 |     budget: &mut ReadBudget,
+    |     -----------------------
+help: provide the argument
+    |
+385 |             stage(
+...
+389 |                 &sources,
+390 ~                 &BTreeMap::new(),
+391 +                 /* &mut ReadBudget */,
+    |
+
+error[E0277]: `Inspected` doesn't implement `Debug`
+    --> crates/qboot-core/src/execution/publication/batch.rs:518:60
+     |
+ 518 |         let error = budget.inspect(root.path(), "missing").unwrap_err();
+     |                                                            ^^^^^^^^^^ the trait `Debug` is not implemented for `Inspected`
+     |
+help: the trait `Debug` is conditionally implemented for `std::option::Option<T>`
+    --> /Users/atulsharma/.rustup/toolchains/stable-aarch64-apple-darwin/lib/rustlib/src/rust/library/core/src/option.rs:592:16
+     |
+ 592 | #[derive(Copy, Debug, Hash)]
+     |                ^^^^^
+...
+ 598 | pub enum Option<T> {
+     |                 - unsatisfied requirement introduced here: `Inspected: Debug`
+     = note: required for `std::option::Option<Inspected>` to implement `Debug`
+note: required by a bound in `Result::<T, E>::unwrap_err`
+    --> /Users/atulsharma/.rustup/toolchains/stable-aarch64-apple-darwin/lib/rustlib/src/rust/library/core/src/result.rs:1325:12
+     |
+1323 |     pub fn unwrap_err(self) -> E
+     |            ---------- required by a bound in this associated function
+1324 |     where
+1325 |         T: fmt::Debug,
+     |            ^^^^^^^^^^ required by this bound in `Result::<T, E>::unwrap_err`
+help: consider annotating `Inspected` with `#[derive(Debug)]`
+    -->  crates/qboot-core/src/fsio/confined.rs:137:1
+     |
+ 137 + #[derive(Debug)]
+ 138 | pub struct Inspected {
+     |
+
+error[E0277]: `Inspected` doesn't implement `Debug`
+    --> crates/qboot-core/src/execution/publication/batch.rs:526:18
+     |
+ 526 |                 .unwrap_err()
+     |                  ^^^^^^^^^^ the trait `Debug` is not implemented for `Inspected`
+     |
+help: the trait `Debug` is conditionally implemented for `std::option::Option<T>`
+    --> /Users/atulsharma/.rustup/toolchains/stable-aarch64-apple-darwin/lib/rustlib/src/rust/library/core/src/option.rs:592:16
+     |
+ 592 | #[derive(Copy, Debug, Hash)]
+     |                ^^^^^
+...
+ 598 | pub enum Option<T> {
+     |                 - unsatisfied requirement introduced here: `Inspected: Debug`
+     = note: required for `std::option::Option<Inspected>` to implement `Debug`
+note: required by a bound in `Result::<T, E>::unwrap_err`
+    --> /Users/atulsharma/.rustup/toolchains/stable-aarch64-apple-darwin/lib/rustlib/src/rust/library/core/src/result.rs:1325:12
+     |
+1323 |     pub fn unwrap_err(self) -> E
+     |            ---------- required by a bound in this associated function
+1324 |     where
+1325 |         T: fmt::Debug,
+     |            ^^^^^^^^^^ required by this bound in `Result::<T, E>::unwrap_err`
+help: consider annotating `Inspected` with `#[derive(Debug)]`
+    -->  crates/qboot-core/src/fsio/confined.rs:137:1
+     |
+ 137 + #[derive(Debug)]
+ 138 | pub struct Inspected {
+     |
+
+Some errors have detailed explanations: E0061, E0277.
+For more information about an error, try `rustc --explain E0061`.
+error: could not compile `qboot-core` (lib test) due to 4 previous errors

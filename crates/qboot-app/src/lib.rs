@@ -1,10 +1,12 @@
 //! qboot desktop app: a thin Tauri v2 shell over the qboot engine (spec/01 §1).
 //! Windows, menus and IPC live here; domain logic lives in `qboot-core`.
 
+pub mod extractor;
 pub mod init;
 pub mod ipc;
 pub mod menu;
 pub mod model;
+pub mod notifications;
 pub mod prefs;
 pub mod projects;
 pub mod windows;
@@ -46,6 +48,7 @@ pub fn run() {
         }))
         .plugin(tauri_plugin_dialog::init())
         .plugin(tauri_plugin_opener::init())
+        .plugin(tauri_plugin_notification::init())
         .menu(menu::build)
         .on_menu_event(|app, event| match event.id().as_ref() {
             menu::OPEN_DEMO => {
@@ -104,9 +107,20 @@ pub fn run() {
             model::doctor_run,
             model::doctor_cancel,
             projects::project_run,
+            projects::project_sources,
+            projects::project_source,
+            projects::project_source_path,
+            projects::project_refresh_sources,
+            projects::project_extract_source,
+            projects::project_cancel_source_extraction,
+            projects::project_calls,
+            projects::project_call,
+            projects::project_export_call,
+            projects::project_export_diagrams,
             projects::project_view,
             projects::project_diagram,
             projects::project_document,
+            projects::project_story,
             projects::project_open_in_editor,
             projects::project_reveal,
             projects::open_project_path,
@@ -121,11 +135,13 @@ pub fn run() {
             init::init_check,
             init::init_check_cancel,
         ])
+        .manage(extractor::State::load())
         .manage(model::ModelState::new())
         .manage(projects::Projects::default())
         .manage(init::InitState::default())
         .setup(|app| {
             let _ = APP.set(app.handle().clone());
+            notifications::setup(app.handle())?;
             windows::open_welcome(app.handle())?;
             model::start_poller(app.handle().clone());
             model::watch_user_config(app.handle());

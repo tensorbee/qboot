@@ -1,0 +1,25 @@
+   Compiling qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+   Compiling qboot-testkit v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-testkit)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 8.61s
+     Running tests/extracted.rs (target/debug/deps/extracted-265df1fd367507be)
+
+running 3 tests
+test extracted_units_remain_bound_to_retained_binary_bytes_across_reopening ... FAILED
+test mismatched_raw_bytes_tampered_units_and_wrong_format_anchors_are_rejected ... ok
+test stale_raw_versions_and_wrong_extractor_identity_cannot_be_published ... ok
+
+failures:
+
+---- extracted_units_remain_bound_to_retained_binary_bytes_across_reopening stdout ----
+
+thread 'extracted_units_remain_bound_to_retained_binary_bytes_across_reopening' (61085787) panicked at crates/qboot-core/tests/extracted.rs:58:66:
+called `Result::unwrap()` on an `Err` value: Parse(ParseError { code: "knowledge.store.integrity", path: ".qboot/knowledge", line: 1, message: "binary extraction publication is not implemented" })
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    extracted_units_remain_bound_to_retained_binary_bytes_across_reopening
+
+test result: FAILED. 2 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+error: test failed, to rerun pass `-p qboot-core --test extracted`

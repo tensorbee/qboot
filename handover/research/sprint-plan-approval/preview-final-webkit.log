@@ -1,0 +1,49 @@
+$ playwright test sprint0.spec.ts --update-snapshots
+[WebServer] (node:68831) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] $ vite build --mode e2e --outDir dist-e2e
+[WebServer] (node:68851) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] [plugin builtin:vite-reporter] 
+[WebServer] (!) Some chunks are larger than 500 kB after minification. Consider:
+[WebServer] - Using dynamic import() to code-split the application
+[WebServer] - Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+[WebServer] - Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+[WebServer] (node:68865) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] $ vite preview --mode e2e --outDir dist-e2e --port 4317 --strictPort
+[WebServer] (node:68887) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 9 tests using 9 workers
+
+(node:68899) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:68898) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:68901) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:68903) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:68896) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:68897) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:68895) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:68900) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:68902) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  4 [webkit] › e2e/sprint0.spec.ts:40:1 › continue sends a Sprint 0 command and renders the returned state (994ms)
+  ✓  5 [webkit] › e2e/sprint0.spec.ts:110:1 › a proposed plan link opens its unpublished task preview (1.0s)
+  ✓  3 [webkit] › e2e/sprint0.spec.ts:87:1 › plan approval is available offline while generation and execution wait (1.0s)
+  ✓  8 [webkit] › e2e/sprint0.spec.ts:95:1 › stale preview explains why approval is blocked and can be regenerated (1.1s)
+/Users/atulsharma/Documents/projects/tensorbee/qboot/app/e2e/__screenshots__/sprint0.spec.ts/sprint0-proposal-small.png is re-generated, writing actual.
+  ✓  9 [webkit] › e2e/sprint0.spec.ts:30:1 › planning stays blocked until the design is approved (1.4s)
+  ✓  1 [webkit] › e2e/sprint0.spec.ts:52:5 › large plan approval › preview then explicitly approve without running tasks (1.7s)
+  ✓  7 [webkit] › e2e/sprint0.spec.ts:52:5 › small plan approval › preview then explicitly approve without running tasks (1.9s)
+  ✓  2 [webkit] › e2e/sprint0.spec.ts:7:5 › small Sprint 0 › review the plan and accepted code task (2.0s)
+  ✓  6 [webkit] › e2e/sprint0.spec.ts:7:5 › large Sprint 0 › review the plan and accepted code task (2.2s)
+
+  9 passed (3.8s)

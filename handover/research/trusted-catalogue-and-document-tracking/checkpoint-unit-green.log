@@ -1,0 +1,13 @@
+   Compiling qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+   Compiling qboot-testkit v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-testkit)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 9.83s
+     Running unittests src/lib.rs (target/debug/deps/qboot_core-e446ebdbd02bca98)
+
+running 4 tests
+test knowledge::store::checkpoint::tests::a_changed_checkpoint_or_foreign_intent_is_preserved_and_never_adopted ... ok
+test knowledge::store::checkpoint::tests::failed_authority_preserves_liveness_and_read_only_inspection_writes_nothing ... ok
+test knowledge::store::checkpoint::tests::uncertain_presence_publication_keeps_a_recoverable_exact_intent ... ok
+test knowledge::store::checkpoint::tests::reopening_recovers_each_exact_document_checkpoint_boundary ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 272 filtered out; finished in 0.21s
+

@@ -1,6 +1,7 @@
 import { Logo } from "../brand/Logo";
 import { Badge, Kbd, StatusIcon, type Status } from "../components/primitives";
 import { Tooltip } from "../components/Tooltip";
+import { ThemeSwitcher } from "../components/ThemeSwitcher";
 import type { Health, ModelStatus, ProjectView } from "../ipc/bindings.gen";
 import { inTauri } from "../ipc/client";
 import { contextShort } from "../lib/format";
@@ -12,7 +13,7 @@ const STEPS: NavItem[] = [...LAYERS, "sprint0"];
 
 function stepTooltip(view: ProjectView, item: NavItem): string {
   if (item === "sprint0") return `Sprint 0 · ${view.project.sprint0Ready ? "ready" : "not ready"}`;
-  if (item === "home") return "Home";
+  if (item === "home" || item === "calls" || item === "sources") return itemName(item);
   return `${itemName(item)} · ${layerDetail(view, item)}`;
 }
 
@@ -114,10 +115,7 @@ export function Header({
   return (
     <header className={`header${inset ? " header-inset" : ""}`} data-tauri-drag-region>
       <div className="header-left" data-tauri-drag-region>
-        <Logo variant="mark" height={20} />
-        <span className="header-product" data-tauri-drag-region>
-          QBOOT
-        </span>
+        <Logo variant="logo" height={20} />
         {view && (
           <span className="header-project" data-tauri-drag-region>
             {view.project.name}
@@ -129,6 +127,7 @@ export function Header({
         {view && <Stepper view={view} mode={mode} />}
       </div>
       <div className="header-right" data-tauri-drag-region>
+        <ThemeSwitcher />
         <ModelPill status={model} />
         <button className="button button-ghost palette-button" onClick={() => open("palette")}>
           <span className="visually-hidden">Command palette</span>

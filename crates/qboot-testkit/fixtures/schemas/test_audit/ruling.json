@@ -1,0 +1,7 @@
+{
+  "test_name": "submit_notifies_two_reviewers",
+  "spec_ref": "STORY-012/AC1",
+  "spec_excerpt": "the reviewer is notified",
+  "reason": "The acceptance criterion names one reviewer.",
+  "ruling": "upheld"
+}

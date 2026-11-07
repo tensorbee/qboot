@@ -50,3 +50,36 @@ test("opening the palette and help causes no long tasks", async ({ page }) => {
   );
   expect(longTasks).toEqual([]);
 });
+
+test("a thousand call rows scroll at 60 fps with bounded DOM size", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await openDemo(page, "&calls=many");
+  await page.getByRole("option", { name: "Calls", exact: true }).click();
+  await expect(page.getByRole("table", { name: "Model calls" })).toHaveAttribute(
+    "aria-rowcount",
+    "1001",
+  );
+  const result = await page.evaluate(async () => {
+    const viewport = document.querySelector<HTMLElement>(".calls-viewport");
+    if (!viewport) throw new Error("No call viewport");
+    for (let i = 0; i < 10; i++) await new Promise(requestAnimationFrame);
+    const frames: number[] = [];
+    let maxRows = 0;
+    for (let i = 0; i < 121; i++) {
+      frames.push(await new Promise<number>(requestAnimationFrame));
+      viewport.scrollTop = ((viewport.scrollHeight - viewport.clientHeight) * i) / 120;
+      maxRows = Math.max(maxRows, viewport.querySelectorAll("tbody tr").length);
+    }
+    const elapsed = (frames.at(-1) ?? Infinity) - (frames[0] ?? 0);
+    return {
+      fps: (120 * 1000) / elapsed,
+      maxRows,
+      reachedEnd: viewport.scrollTop + viewport.clientHeight >= viewport.scrollHeight - 1,
+    };
+  });
+  console.log(`1000-row scroll ${result.fps.toFixed(2)} fps; at most ${result.maxRows} DOM rows`);
+  // One frame per second is allowed for timestamp quantisation, not dropped work.
+  expect(result.fps).toBeGreaterThanOrEqual(59);
+  expect(result.maxRows).toBeLessThan(100);
+  expect(result.reachedEnd).toBe(true);
+});

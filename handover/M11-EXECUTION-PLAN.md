@@ -1,0 +1,276 @@
+# Expanded M11 implementation sequence
+
+
+## Verified decision-packet integration, 7 November
+
+Checkpoint: `research/decision-packet-and-question-assessment/` (738 sources,
+131 evidence files). Full CI passes in 465.4s: 375 core, sixteen packet, seven
+context, 61 UI and 232 browser/performance checks plus the required suites.
+Offline Linux passes 543 selected tests and strict lint with 350 matching inputs,
+network none and container stopped. The 25.01 MiB native app passes strict local
+ad-hoc verification and real embedded-worker PDF/DOCX jobs. App SHA256:
+`146d5ea76afce575510c6b83f6dd14b4f331a9fb00ef69796e34d4967f5d8760`.
+
+Default remains off. Exact frozen decision context, canonical block refs, mandatory
+secondary-role inputs, resume/source guards and complete persisted assessments are
+integrated. A real unsupported-source omission red and real missing TypeScript
+export failure precede their fixes. Ten reviewed Sources baseline changes affect
+hash text only; no threshold changed. Paired Qwen review controls block a known
+mixed decision and accept a valid actor set, but the fresh automatic interview
+still has ambiguous wording. No general semantic/feature/code qualification is
+claimed. Feature LLD proposals, microtasks, typed-answer activation and M11 are open;
+helper count stays six and the original stopped pilot remains untouched. The next
+approved-story resolver is implemented only in isolation: 740-source prototype,
+474 selected backend/workflow tests and strict lint pass. Its source/approval,
+parsed-anchor, exact-buffer and freshness controls grant no feature execution
+permission; LLD proposal generation itself remains unbuilt. Evidence is in
+`research/feature-design-source-prototype/`.
+
+## Verified prompt/context safeguards (7 November)
+
+Checkpoint: `research/prompt-parameter-and-literal-context/` (729 sources, 86
+evidence files). Full CI passes in 890.9s: 367 core, 47 interview, 21 code-loop,
+six context, 61 UI and 232 browser/performance checks plus all other required
+checks. Offline Linux passes 518 selected tests plus strict lint, all 342 inputs
+match, networking is disabled and the container is stopped. The 24.77 MiB native
+bundle passes strict local ad-hoc signature verification and exact embedded-worker
+PDF/DOCX smoke. Its executable SHA256 is
+`8bece8c1798f8bc8b50994be841914cfb41a4a0c81bc8476206a7e4858b684ca`.
+
+Missing/unfinished template parameters refuse before source reads/the affected
+call; document and parameter-value braces remain literal. Common project facts
+reach initial/resumed authors and reviewer/repair roles. Code paths and auditor
+notes enter required literal context; custom code reviewers/repairers receive
+approved task inputs across languages. Actual brace-path, saved-type, no-call and
+non-Rust repair controls pass. Runtime reds, the corrected extra-source fixture
+and corrected scripted-review ordering remain retained. Ten Sources screenshot
+changes affect hash text only. No threshold or production assertion was weakened.
+The subsequent opt-in Vision decision-packet prototype is isolated and not part
+of this verified Root snapshot. No new Qwen qualification is claimed; M11 is open.
+
+
+## Verified publication-batch safeguards (7 November)
+
+Checkpoint: `research/publication-batch-hardening/` (729 sources, 95 evidence
+files). Full CI passes in 1010.7s, with 367 core tests, 61 UI tests and 232 browser/
+performance checks. Offline Linux: 510 selected tests plus strict lint, 342 matching
+inputs, networking disabled, container stopped. Native: 24.77 MiB, release compile
+5m39s, strict local ad-hoc signature verification and exact embedded-worker
+PDF/DOCX smoke. App SHA256:
+`1aa8ebb3f7c466cec738e12d2176193e3fc448aa945e27eadf965f83b5b11341`.
+
+Shared staged batches validate output layout/hash/mode/size, share caller-owned
+read quota and recheck targets after payload validation immediately before rename.
+Legacy owners retain their previous generous population/per-file allowance,
+serialized v1 Write bytes, literal # filenames and payload reconstruction. New
+owners choose their own stricter quota/reconstruction policy. Target checks remain
+observations rather than atomic compare-and-swap; owner-specific approval/context
+checks are still required. Ten focused tests, actual runtime reds and independent
+review are retained. Eleven Sources baselines change receipt/version hash text
+only; visual/accessibility thresholds remain unchanged. No generation authority,
+typed-answer activation or new Qwen qualification is claimed. M11 remains open.
+
+
+This records unfinished engineering work, not shipped functionality. Requirements
+and user decisions are in specs 16/17. Keep the real-model pilot stopped until
+the smaller-task workflow is ready, as explicitly requested by the user.
+
+## Current priority clarified on 6 November
+
+The next product-level proof is intent/documents → Qwen-led questions → reviewed
+LLD → automatically precise tasks → Qwen-only target implementation. Every
+operator-facing Qwen question needs options, a recommendation/explanation and
+free-text entry in plain English. Source ambiguities block dependent work until
+answered. Manually authored helper tasks and frontier-repaired target code cannot
+qualify this flow. Complete this vertical slice before broadening wiki/adapters or
+additional product screens. Preserve the original stopped pilot; use a fresh
+qualification project and independent contract-based acceptance checks.
+
+## Verified foundations
+
+- [x] Six independently reviewed local-Qwen helper implementations through actual
+  Engine planning/test/red-first/freeze/review/reopen paths. Compiler failures
+  remain retained and were repaired normally. The sixth helper is used in real
+  question snapshots, with a semantic fingerprint that grants no authority.
+  Its run verified pinned edition/hash facts and small measured inputs; later
+  namespace guidance and literal-data fixes have parent tests, not an A/B claim.
+  Current proof: `research/qwen-question-context-and-answer-guards/`.
+- [x] Visible saved theme selector; Welcome/project headers, four choices, save
+  failures, keyboard focus, rendered contrast and responsive layouts tested.
+- [x] Default prose review lens, schema registration and a regression that repairs
+  an unsupported completion claim. System prompt parameters are expanded and their
+  actual token cost is included in the budget.
+- [x] UTF-8 source versions and exact-unit citations, with bounds and negative
+  checks for fabricated/stale/modified evidence.
+- [x] Descriptor-relative source discovery, raw-byte retention, hash-bound managed
+  ownership, incomplete-scan handling and guards against links/special files.
+- [x] Immutable source objects and receipt history, current-version derivation,
+  writer locking, replay admission and post-publication failure recovery.
+- [x] SRT/VTT timestamp/line anchors, original metadata preservation and malformed
+  cue rejection. These are backend components, not an exposed import workflow.
+- [x] Read-only workflow/prose research and bounded macOS resource-limit probes.
+  Findings, evidence, limitations and source hashes are retained under handover/.
+- [x] Legacy execution witnesses: exact approved design, policy/prompts/schemas/
+  checkers and working inputs; stale reuse and edits during model calls stop
+  acceptance. Authorized test revisions carry exact output tokens. No legacy
+  witness is synthesized. Expanded registry/source-receipt binding remains below.
+  The follow-up records plan outputs and an ordered accepted-write history, then
+  derives the expected workspace by exact predecessor replay. It refuses outside
+  edits between tasks and missing intermediate revisions. Only the operational
+  `planning.run_code_loop` field is excluded from workspace/config semantics.
+- [x] Command output is bounded before queue/UI delivery; incomplete output
+  cannot pass. Deadline/cancellation checks run during continuous output. This
+  is command-runner hardening, not a CPU/memory sandbox for untrusted parsers.
+- [x] Code/test saves use bounded durable intents and private synced payloads.
+  Recovery handles exact before/after source and metadata states, preserves unknown
+  outside edits, avoids repeated model calls and never runs in read-only windows.
+  Active-call metadata versions and preparation-time read versions are checked.
+  Commands/editor watcher resumes serialize; G11 cannot mutate mid-publication.
+  Seven recovery/security cases include every source/metadata boundary, damaged and
+  oversized intents, foreign destinations and private-payload reconstruction.
+
+- [x] Reviewed Sprint 0 proposals, explicit exact-preview approval and recoverable
+  plan activation/replacement. Reserve fresh global IDs at proposal publication;
+  preserve original model ledgers, previous plan/card/history archives, source,
+  frozen tests and task records. Stale previews/metadata, duplicate approvals and
+  retired task execution/resume fail closed. UI previews and approval work without
+  auto-running tasks; proposal generation and execution retain their model guards.
+  This does not complete the small-task/LLD/registry workflow below.
+
+- [x] Backend document-presence journal, distinct from retained captures, with
+  prefix/latest-origin guards, externally anchored/cached predecessor checks,
+  stable observation fences, bounded admission, idempotence and crash replay.
+  Batches validate history twice rather than per document. This does not complete
+  Engine ownership/raw watcher reconciliation or expose intake in the app.
+
+## Intake and evidence integration
+
+- [x] Harden existing project file enumeration, reading and writing before the
+  intake bridge: the legacy `list_files`/`safe_join` path can follow symlinks.
+  Reuse descriptor-relative access, including atomic writes that cannot truncate
+  or redirect to an outside target. Test the actual Engine boundary as well as
+  helper functions.
+  Engine writes, viewer/prompt/context and approval reads use bounded no-follow
+  access on Unix; artifact enumeration and lock-link regressions pass. This does
+  not claim every legacy scratch/log/process path is an OS-confined boundary.
+- [x] Bound and confine the raw watcher/pending-repair boundary before intake:
+  no-follow native subscriptions, descriptor-relative metadata census, raw epoch
+  invalidation before debounce, finite queues/comparisons and readiness/degradation.
+  Preserve the complete census on errors; metadata changes still reload unchanged
+  bytes. Cache-independent, registration-bound repair workers coalesce notifications
+  and recheck baselines under command serialization. Barrier and mutation tests
+  cover stale reads, missed edits, flooding and stale registrations. Full CI and
+  Linux validation: `handover/research/watcher-confinement/`.
+- [x] Protect initialization originals and persist successful write evidence:
+  bounded preflight create/keep/append plan, no-follow exclusive creation, staged
+  executable modes, append conflict checks and persistent uncertain-operation
+  marker. Retain exact created hashes without adopting kept or mixed amended
+  files. Receipt validity/encoding is admitted before data writes. Partial-init
+  recovery remains unimplemented. Evidence: `handover/research/init-write-provenance/`.
+- [x] Build the trusted artefact catalogue across canonical enumeration, parsing,
+  badges and backend intake for evidenced new projects. Derive roles/expected byte hashes from actual init writes,
+  accepted output receipts and explicit recorded approvals. Preserve missing or
+  edited canonical members, kept init files and user originals; never adopt current
+  bytes or markers as authority. The legacy-document adoption choice is pending.
+  Detailed evidence and sequence: `handover/research/trusted-artifact-catalogue-design.md`.
+- [x] Generalise extracted-source evidence for binary inputs: retain raw bytes
+  separately, bind extracted units to the exact raw receipt and extractor version,
+  and support PDF-page/DOCX-part-and-paragraph anchors. Keep UTF-8 quote/anchor
+  tampering regressions and never let model output create trusted source records.
+- [x] Implement a killable local PDF/DOCX extraction worker with bounded protocol,
+  input/decompression/output/CPU/wall limits. Require a limit-installation ACK
+  before untrusted bytes. Verify effective constraints with negative fixtures;
+  do not describe VM headroom as an absolute RSS bound or a worker as an OS sandbox.
+- [x] Pin verified parser releases/features. Read selected DOCX XML parts without
+  archive extraction; preserve revision/header/footnote meaning or explicitly
+  report unsupported/partial extraction. Test real page/paragraph anchors and
+  unusable text layers; keep originals when parsing is limited or unsuccessful.
+  Frozen backend/native/Linux proof for these three items is in
+  `research/binary-source-extraction/`. This does not claim exposed intake UI.
+- [x] Add generation-bound backend document reconciliation at watcher readiness
+  and after coalesced changes for new initialized projects. A completed scan alone
+  is not an atomic snapshot. Retain raw originals/versions, distinguish ownership,
+  and record removals without reingesting registered writes. Durable checkpoint
+  intents recover exact before/after journal states; missing/corrupt known anchors
+  cannot be silently adopted. Legacy activation and guided proposal intake remain below.
+- [x] Expose bounded document metadata, retained versions and pinned local extraction
+  through typed Engine/IPC/Sources UI for new evidenced projects. Exact selected
+  receipt/head admission, removed/restored ownership, read-only retained views,
+  escaped anchored previews, honest scan/partial status and cancellation are covered.
+  Legacy/untracked binary viewing uses metadata and original-file actions. Full CI,
+  offline Linux, native signature/embedded-worker smoke and reviewed browser/axe/
+  responsive baselines pass: `research/source-history-and-audit-rulings/`.
+  This is a source view, not automatic cited proposals or typed-answer activation.
+- [ ] Add typed document, answer and general-information intake. Keep real question
+  IDs and durable general-input IDs; do not manufacture questions to satisfy the
+  old answer-analysis schema. Idempotent retries must retain the first receipt.
+  Question-premise bindings, event-bound evidence versions and an information-only
+  committed-input journal are implemented as backend primitives. Crash recovery,
+  idempotency/CAS, reused raw receipts, shared byte budgets and held-root authority
+  have focused checks. Activation, canonical answer/clear projection, packets and
+  Engine/IPC/UI integration remain required; no existing project is activated.
+- [ ] Add a dedicated knowledge-proposal schema and normal `review::run` author,
+  blind review, bounded repair and escalation. Each factual claim needs an exact
+  current, packet-authorised source citation. Scope/context overflows and source
+  changes during a call prevent acceptance.
+- [ ] Reuse the canonical question tracker. Route relevant questions across layers,
+  show options/recommendations and blocked artefacts, preserve settled answers,
+  and feed answers back into the same refinement loop.
+  Existing producer framing, source-bound finding framing, canonical answer
+  locations and scoped revision-safe controls are integrated and verified in
+  `research/operator-question-workflow/`. Automatic cited-source question routing,
+  selected decision packets and typed-answer activation remain required. A manually
+  narrowed Qwen packet improved one exploratory case; it is not qualification.
+- [ ] Add explicit proposal promotion through normal document/design approval.
+  Bind approval to source receipts, expected journal head and artefact versions.
+  Receiving a reference or passing prose review does not approve changed intent.
+- [ ] Maintain linked supporting synthesis, index and event history under docs/wiki;
+  canonical vision/HLD/contracts/requirements/LLD remain authoritative. Add
+  contradiction, stale-source, broken-link and missing-provenance maintenance.
+
+## Skills, guards and small-task execution
+
+- [ ] Implement one reviewed technology/domain/prose skill registry with selective
+  clause loading and reproducible optional agent adapters.
+- [ ] Implement the evolving guard registry and independent required-population
+  derivation from approved design plus actual changed surfaces. Unknown scope,
+  missing executables, zero required subjects and skipped checks fail closed.
+- [ ] Run real positive/negative or mutation evidence before promoting a guard.
+  Bind execution receipts to checker, subjects, environment and policy hashes.
+  Freeze accepted guard code alongside tests against ordinary implementation repair.
+- [ ] Add feature LLD and microscope design before implementation, with consolidated
+  questions and approved HLD/contract changes. Preserve approved backlog cards;
+  create linked microtasks under the sprint using global IDs.
+- [ ] Enforce default 150 changed lines and 6,000 input tokens after complete prompt
+  expansion. Use exact versioned source spans/whole normative clauses; no silent
+  truncation. Existing large-file edits need bounded, hash-bound patch surfaces
+  rather than asking the model to reconstruct unseen file content.
+- [ ] Bind plan/task/evidence acceptance to exact upstream approvals, effective
+  policy, selected skills/guards and source-receipt witnesses. A changed and then
+  reapproved HLD must not make an old plan/code acceptance current again. Check
+  witnesses before and after long model/review calls and at every transition;
+  evolve file hashes only through accepted task outputs, not outside edits.
+- [ ] Support code, configuration, guard, documentation and skill task kinds.
+  Executable red-first is required for code/config/guards. Docs/skills use their
+  applicable guards and citation/prose/meaning reviews, per the user's decision.
+  Target compilation failure is not proof that a behavioural test went red.
+- [ ] Add durable dependency execution, independent microscope, settled-input
+  verification, as-built LLD updates, bounded sprint review and close. Reuse exact
+  current evidence only; later failures supersede passes. Preserve the rule that
+  close invokes no Git commit/merge/tag/push.
+  Code/test and plan publication/replacement recovery are implemented above.
+  Extend the protocol to later task kinds. Preserve source, frozen tests and old
+  records; obsolete tests need a separate reviewed migration.
+
+## Product and acceptance
+
+- [ ] Wire only complete remaining operations to typed IPC and the UI:
+  general-information composer, cited proposals, questions, artefact diffs,
+  approvals and sprint execution. Binary documents must not use the text viewer.
+- [ ] Complete positive and negative Engine/UI scenarios for intake → questions →
+  refined drafts → approval, and sprint design → approved microtasks → review →
+  close, including interruption/reopening and stale-input rejection.
+- [ ] Renew full CI and native builds after integration; then revisit the stopped
+  real-model pilot through the adapted workflow, preserving the original run.
+- [ ] Renew original M11 platform/performance/notification/release acceptance.
+  Older macOS/M1 and native interaction claims still need actual evidence.

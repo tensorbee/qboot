@@ -1,0 +1,32 @@
+   Compiling qboot-core v0.1.0 (/private/tmp/qboot-m11-feature-capability-work/crates/qboot-core)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.82s
+     Running tests/operator_questions.rs (target/debug/deps/operator_questions-5bca16e60916759e)
+
+running 5 tests
+test recommendation_must_be_an_exact_choice_and_framing_must_not_be_blank ... FAILED
+test supplied_non_round_choices_survive_canonical_store_and_question_document ... ok
+test contradiction_choices_survive_canonical_store_and_question_document ... ok
+test a_review_decision_cannot_also_authorize_an_automatic_fix ... FAILED
+test generated_question_schemas_require_two_distinct_options_and_an_explanation ... ok
+
+failures:
+
+---- recommendation_must_be_an_exact_choice_and_framing_must_not_be_blank stdout ----
+
+thread 'recommendation_must_be_an_exact_choice_and_framing_must_not_be_blank' (65431015) panicked at crates/qboot-core/tests/operator_questions.rs:151:9:
+accepted invalid question: {"contradictions":[],"coverage_view":[],"questions":[{"category":"actors","key":"tmp:1","options":["The assigned user","The coordinator"],"proposed_default":"The assigned user","question":"   ","why":"This decides who receives email. I recommend the assigned user because they can complete the pending steps."}]}
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- a_review_decision_cannot_also_authorize_an_automatic_fix stdout ----
+
+thread 'a_review_decision_cannot_also_authorize_an_automatic_fix' (65431012) panicked at crates/qboot-core/tests/operator_questions.rs:166:5:
+framed decision must be supported
+
+
+failures:
+    a_review_decision_cannot_also_authorize_an_automatic_fix
+    recommendation_must_be_an_exact_choice_and_framing_must_not_be_blank
+
+test result: FAILED. 3 passed; 2 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+error: test failed, to rerun pass `-p qboot-core --test operator_questions`

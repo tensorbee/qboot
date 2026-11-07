@@ -1,0 +1,284 @@
+# Continue qboot on another machine with Claude
+
+Prepared 7 November 2026. M10 is approved; the expanded M11 is **not complete**.
+The user requested a commit of the current code and a portable handover. This is
+a transfer checkpoint, not approval of the unfinished implementation or permission
+to restart the stopped pilot. Find the transfer commit with `git log -1`.
+
+## Start here
+
+Read `CLAUDE.md`, this document, the first part of `HANDOVER.md`,
+`handover/M11-EXECUTION-PLAN.md` and `handover/M11-REPORT.md`. Follow the repository's
+spec-reading instructions before changing code. Specs 12, 15, 16 and 17 contain
+the milestone, review, sprint and knowledge requirements. The rest of HANDOVER.md
+is a historical diary; its old M9 resume commands and state tables are superseded
+by this handover. Do not read every source archive into model context.
+
+The objective is that **qboot itself** converts owner intent and supplied documents
+into plain-English Qwen questions, reviewed LLD and precisely bounded microtasks,
+then lets Qwen implement those tasks under independent executable checks. A
+frontier assistant hand-writing target task packets or repairing target code is
+not a qualification of that objective. Use real Qwen through qboot's Engine for
+qualification, review its output, and preserve failures as well as successes.
+
+## Restore the repository
+
+The local transfer includes all application source, specs, generated IPC bindings,
+UI baselines, research evidence, failed trials and portable work-in-progress.
+Research includes historical machine-specific executables as evidence; rebuild
+tools and the app on the destination. Do not use those executables as the runtime.
+
+Copy `qboot-transfer-20261107.bundle` and its `.bundle.sha256` file from the original
+machine. From their destination directory:
+
+```sh
+shasum -a 256 -c qboot-transfer-20261107.bundle.sha256
+git clone qboot-transfer-20261107.bundle qboot
+cd qboot
+git status --short
+git log -1 --oneline
+```
+
+On Linux, `sha256sum -c` can replace `shasum -a 256 -c`. The bundle is self-contained;
+no remote or original `/tmp` tree is needed. A bundle clone may set its origin to
+the local bundle file. Configure a real remote deliberately if wanted. The
+transfer creates a local commit and bundle; it does not push, merge or tag.
+
+## Build and test on the destination
+
+Observed tools: Rust **1.99.0**, Node **24.16.0**, pnpm **11.8.0**, cargo-insta
+**1.49.0**. macOS ARM64 and selected Linux backend checks have evidence. Windows
+has not been validated. Install the native Tauri dependencies described in the
+README; the Linux package list is also in `tools/release-linux.Dockerfile`.
+
+```sh
+rustup toolchain install 1.99.0 --component rustfmt --component clippy
+export RUSTUP_TOOLCHAIN=1.99.0
+npm install --global pnpm@11.8.0
+pnpm install --frozen-lockfile
+pnpm -C app exec playwright install webkit
+cargo install cargo-insta --version 1.49.0 --locked
+cargo xtask ci
+```
+
+Linux may need Playwright's OS dependencies as well. No real model is needed for
+CI's controlled model-server tests. Use `cargo xtask extractor` before direct
+workspace/app tests on a fresh checkout; full CI prepares it automatically.
+`cargo xtask bindings` regenerates bindings/fixtures when Rust IPC types change.
+`cargo xtask schemas --check` checks schema mirrors and fixtures.
+
+The original machine put cargo-insta under `/private/tmp/qboot-m11-tools/bin`.
+That was a real cargo-insta 1.49.0 binary, not a stub; install the normal tool on
+the destination instead. Temporary directories may inherit unrelated parent Rust
+toolchain files, so keep `RUSTUP_TOOLCHAIN` explicit for isolated builds/tests.
+Do not assume any old `/tmp` prefix, installed Docker image or dependency cache
+exists on the new machine.
+
+```sh
+pnpm tauri dev                 # real desktop application
+pnpm -C app dev                # browser interface with mock IPC
+pnpm tauri build --bundles app --no-sign --ci
+```
+
+The native hook prepares a source/target/profile-bound extractor. Generated payloads
+under `crates/qboot-app/.extract-worker/`, node_modules and target outputs are not
+transferred as build caches. Rebuild them. The exact worker binary affects displayed
+source receipts. A different platform/toolchain can legitimately change those
+hashes; inspect actual screenshot diffs rather than weakening assertions or blindly
+updating baselines. General cross-platform rendering differences need actual review.
+
+## Verified main-tree status
+
+Latest immutable evidence: `handover/research/decision-packet-and-question-assessment/`.
+Its source archive/manifest binds the pre-transfer application snapshot:
+
+| Check | Recorded result |
+| --- | --- |
+| Full `cargo xtask ci` | Pass, 465.4 seconds |
+| Core unit tests | 375 |
+| Interview / code-loop / context / packet tests | 47 / 21 / 7 / 16 |
+| UI unit / browser and performance tests | 61 / 232 |
+| Selected offline Linux tests plus strict lint | 543 pass; 350 inputs match |
+| Linux container | Network disabled, stopped |
+| macOS app | 25.01 MiB; local ad-hoc signature and embedded PDF/DOCX checks pass |
+| Source / evidence census | 738 sources / 131 evidence files |
+
+The recorded macOS application SHA256 is
+`146d5ea76afce575510c6b83f6dd14b4f331a9fb00ef69796e34d4967f5d8760`.
+This is historical local validation, not notarization or destination-machine proof.
+Initial CI/native failures from a missing TypeScript AssessmentRecord export are
+retained; the export and final checks pass. Ten renewed Sources images change only
+receipt/version hash text. Screenshot masks and tolerances were not weakened.
+
+The main application includes Sprint 0 plan proposal/explicit approval/replacement,
+red-first test freezing and code review, call inspection, source history/extraction,
+question framing and four saved themes. These are foundations; do not imply that
+general feature execution, wiki synthesis or sprint close is finished. The detailed
+remaining checklist is in M11-EXECUTION-PLAN.md.
+
+The latest Vision decision-packet mode is **off by default**. Opting in through
+`[interview].vision_decision_packets = true` freezes automatically selected context,
+current intake, saved answers and required sources. It guards canonical category
+references, resume, late changes and omitted custom context. An unprepared
+`interview:decision` slot refuses rather than becoming `(none)`. Custom interviewer
+compatibility is described in `spec/08-prompts/README.md`. Existing round caps have
+not been increased; one-question rounds cannot promise seven-category closure
+inside the default six-round cap.
+
+Complete prose assessments are saved even when they pass. Every question and
+option must be covered; the axis copies the exact question, labels quote their
+own option, and added-decision quotes are exact. Derived duplicate answers, extra
+decisions and repair/uncertain rulings block after admission, independently of a
+claimed pass or empty findings. These prove traceability and declared consistency,
+not that Qwen understood the semantics correctly.
+
+## Qwen evidence and its limits
+
+Accepted local-Qwen coding-helper count remains **six**. No new interview or
+review-only control increases it. Do not silently count a manually narrowed packet,
+developer-authored control, frontier rewrite or compilation failure as success.
+
+| Evidence directory under handover/research | Meaning |
+| --- | --- |
+| qwen-automatic-packet-gen001-diagnostic | Automatically generated question had mixed decisions and an invalid category; both reviewers missed it. |
+| qwen-question-review-rubric-control | Prompt-only review changes still missed the known defect. |
+| qwen-question-assessment-control | First required projection still broadened the asked question and passed it. |
+| qwen-question-axis-controls | Narrower v2 blocked the known negative and accepted a legitimate combined actor set. Development controls, not unseen-domain qualification. |
+| qwen-automatic-guarded-packet-gen001 | Fresh Engine run completed in 318.829s, repaired a reference and published an unanswered question. Independent quality remains ambiguous: “defined outside the app” adds a mechanism to denying coordinator editing. |
+
+The fresh run used four logical calls and six transport attempts. No operator
+answer, design approval or target-code generation occurred. Its configuration-file
+example was illustrative; do not falsely claim it mandated configuration files.
+Recommendations may propose tradeoffs and need not be entailed by owner statements.
+
+Most recent diagnostics used Ollama 0.40.13 at `http://127.0.0.1:11434/v1`, model
+alias `qwen3.8:27b`, credential-free local setup and `reasoning_effort=low`. The
+observed tag digest was
+`aaee06c39dcf2437cde036998d960e1fc1494b8191be7cc9657d01e509097813`.
+Observations do not cryptographically pin the server's runtime weights. Older
+pilot settings differ. Configure and run Doctor deliberately on the destination,
+record actual model/capabilities/settings, and keep comparisons honest.
+
+## Recover the latest isolated implementation
+
+The next approved-story resolver was tested outside the main tree. It is preserved
+in two forms; **nothing depends on the original temporary directory**:
+
+- `handover/work-in-progress/feature-design-source.patch` and its manifest contain
+  the exact five-file delta against the handoff main code. The patch was checked,
+  applied in a scratch repository, and every resulting file hash matched.
+- `handover/research/feature-design-source-prototype/` contains the complete
+  740-source stage archive and test/mutation evidence. Its UI fixtures/baselines
+  partly precede the latest main-tree updates; do not overwrite the main tree with
+  this entire source archive.
+
+After checking out the transfer commit, use an isolated working branch/worktree:
+
+```sh
+git switch -c continue-m11-feature-design
+git apply --check handover/work-in-progress/feature-design-source.patch
+git apply handover/work-in-progress/feature-design-source.patch
+cargo test -p qboot-core --test feature_design_sources
+cargo test -p qboot-core --lib feature_design
+cargo clippy -p qboot-core --all-targets -- -D warnings
+```
+
+ApprovedStory is a non-Clone/non-serializable data handle borrowing one Project. It
+requires one approved canonical member and exact loaded/approved story hashes, pins
+STATE/backlog/raw configuration and their parsed values, and parses the inspected
+story buffer once. It retains workspace/metadata witnesses and refuses recapture.
+The initial four-buffer phase has a four-file/4 MiB quota, 1 MiB per file; failed
+lookups burn the remainder. Legacy G11/workspace APIs have their own checks/budgets.
+No atomic filesystem comparison or single quota across all APIs is claimed.
+
+Six integration and three private controls pass. Broader validation: 474 tests
+(378 core, 21 code-loop, 2 execution, 6 feature-source, 47 interview, 13 planning,
+7 replanning) and strict lint. Removing the loaded raw-hash check genuinely failed
+the unchanged-meaning configuration-version test; the exact original source was
+restored. Initial API-absence compile errors are labelled separately from runtime
+failure evidence. This prototype has no model calls, writes, IDs or execution
+authority and has not had full desktop/native/Linux integration validation.
+
+## Next implementation work
+
+1. Recover/review the resolver patch and keep its source guards intact. A fresh
+   StageInputs snapshot alone can match while the borrowed Project still holds old
+   intake/name values. Mandatory raw hashes and parsed-anchor checks are necessary.
+2. Build a bounded feature packet from an approved story/ACs and exact relevant
+   approved HLD/contracts, repository facts and applicable skills/guards. Pin every
+   additional source; the current resolver protects story data, not that complete
+   future packet. Do not truncate normative material or silently adopt edited bytes.
+3. Add a dedicated reviewed feature LLD **proposal**, stored separately from approved
+   backlog/design. Include behavior, AC mapping, interfaces/errors, state/data,
+   boundaries, test intentions, dependencies and proposed upstream changes. Unresolved
+   product decisions or policy/contract changes block readiness and require questions.
+4. Explicitly wire source freshness before/after every relevant model/review/write
+   boundary. Existing execution_scope recognizes Sprint0/code, not a new feature
+   scope. Existing story refinement mutates backlog and cannot be reused unchanged
+   after approval. Existing AcceptedPlan/history/publication is Sprint0-specific.
+5. Generate precise microtask proposals from the exact reviewed LLD hash; then add
+   explicit FeaturePlan approval/authority, durable execution and sprint review/close.
+   Retain citation/context/guard witnesses and independently executable acceptance
+   checks. Qualify on a fresh real project without frontier-authored target cards
+   or frontier-repaired target code.
+
+Typed-answer activation, generation write authority, displayed-version submission
+authority and recoverable canonical answer projection remain unfinished. Existing
+pairing/store/fragment primitives are data only. Do not reinterpret legacy category
+rows as typed receipts or claim saved answer projections are original raw submissions.
+The contract is in `handover/research/typed-answer-projection-20261106.md` and spec 17.
+The source-resolver design is in
+`handover/research/feature-design-source-contract-20261107.md`.
+
+## Settled user decisions: do not ask again
+
+| Topic | Accepted choice |
+| --- | --- |
+| Scope | Expand M11 to adapt the sprint workflow in projects created/managed by qboot; use qboot interfaces/files and useful compatibility exports. |
+| Sprint 0 cards | `sprints/sprint-0/tasks/`, linked by the plan; preserve approved backlog. |
+| Execution | After plan approval, run ready small tasks automatically; stop for unresolved decisions, failed guards or exhausted repairs. |
+| Sprint close / Git | Update completion and design/sprint records. Commit, merge, tag and push remain separate explicit actions. This transfer commit is explicitly authorized; automatic Git behavior is not. |
+| Skills and guards | Evolve domain/technology/context skills and checks; security/workflow need guards. Ask when changing approved behavior or policy. |
+| Verification | Code/config/guards need executable red-first. Docs/skills use applicable guards plus citation, prose and meaning-preservation review. |
+| Tests before implementation | Blind test-to-contract review plus actual red-first; executable counterexamples during implementation review. |
+| Test dispute | Permit a dispute without code files; ordinary code changes still require files. |
+| Owner dialogue | Qwen asks ambiguities from interviews and uploaded material in plain English, with choices, a recommended answer and reason, plus free-text entry. |
+| Documents | Recursively track the managed project's docs/ and subfolders; retain originals, versions, source spans/timestamps and provenance. Produce cited drafts for vision/HLD/LLD/wiki areas; drafts do not approve changes. |
+| Formats | Markdown, text, text PDFs, DOCX and timestamped transcripts; flag scans/audio for extraction. |
+| Prose and themes | Natural/plain tone and prose checks matter. Four-theme switcher is already implemented and tested. |
+| Pilot | Keep the original stopped until the smaller-task workflow is ready, then revisit explicitly. |
+
+The reference aml-cleanroom project is not needed to resume; adopted requirements
+are recorded in specs 16/17 and M11 research/plan documents. Preserve independent
+review and research rather than treating a model's self-review as a correctness
+oracle. Do not overwrite immutable checkpoint evidence or weaken failing guards.
+
+Pilot-specific choices, for later use: reset IDs are signed 64-bit integers;
+malformed is 400, absent user 404, success 204/no body. Reset atomically creates
+missing progress and makes all five steps Pending. Successful SMTP delivery removes
+the queue record while retaining its operational log. All send failures enter bounded
+retry (5/10/20 minutes, at most three retries); DB outage defers without changing the
+retry count or scheduled time. These are target-pilot facts, not qboot HTTP endpoints.
+
+## Preserve the stopped pilot
+
+`handover/pilot-m11-stopped.tar.gz`, `.manifest.json` and `.sha256` are a read-only
+export of the latest original pilot: 658 source/runtime files. Export verification
+checked archive contents and rechecked originals; the original was not modified.
+Build caches, node_modules, .git and Python caches were excluded. Older M9/M10
+archives remain as historical evidence, not the current resume instructions.
+
+The latest pilot stopped during Sprint 0 task-card generation after two artifact
+attempts: `smtp_module_compiles_with_typed_errors` cites nonexistent AC00. Do not
+invent AC00, rewrite frozen tests, bypass guards or silently restart the model.
+To inspect, verify its checksum and extract into a **fresh** directory:
+
+```sh
+shasum -a 256 -c handover/pilot-m11-stopped.sha256
+mkdir -p /tmp/qboot-pilot-inspection
+tar -xzf handover/pilot-m11-stopped.tar.gz -C /tmp/qboot-pilot-inspection
+```
+
+Old absolute paths inside logs are historical provenance. Do not mechanically
+rewrite ledger hashes, receipts or approval records to make them current elsewhere.
+Revisiting execution requires the smaller-task workflow and an explicit decision.

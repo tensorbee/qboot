@@ -1,0 +1,2 @@
+target/release/bundle/macos/qboot.app: valid on disk
+target/release/bundle/macos/qboot.app: satisfies its Designated Requirement

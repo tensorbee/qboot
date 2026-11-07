@@ -1,0 +1,24 @@
+   Compiling qboot-model v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-model)
+   Compiling qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+   Compiling qboot-testkit v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-testkit)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 31.26s
+     Running tests/context.rs (target/debug/deps/context-84182af17ce5a191)
+
+running 1 test
+test decision_packet_slots_refuse_outside_the_packet_preparation_path ... FAILED
+
+failures:
+
+---- decision_packet_slots_refuse_outside_the_packet_preparation_path stdout ----
+
+thread 'decision_packet_slots_refuse_outside_the_packet_preparation_path' (68146639) panicked at crates/qboot-core/tests/context.rs:20:13:
+unprepared packet input must never become (none): Ok(Assembled { system: "Read.", user: "# Context\n\n## Required decision\n(none)\n\n# Task\nReview.\n", slots: [SlotUsage { name: "Required decision", priority: 1, tokens: 2, truncated: false }], tokens: 20, budget: 5000, metadata_inputs: {} })
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    decision_packet_slots_refuse_outside_the_packet_preparation_path
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 6 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `-p qboot-core --test context`

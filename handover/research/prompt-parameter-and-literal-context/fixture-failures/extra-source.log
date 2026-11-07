@@ -1,0 +1,23 @@
+    Blocking waiting for file lock on build directory
+   Compiling qboot-core v0.1.0 (/private/tmp/qboot-m11-feature-capability-work/crates/qboot-core)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 7.83s
+     Running tests/code_loop.rs (target/debug/deps/code_loop-32db8d222e8ee08a)
+
+running 1 test
+test code_paths_with_braces_remain_literal_in_every_model_call ... FAILED
+
+failures:
+
+---- code_paths_with_braces_remain_literal_in_every_model_call stdout ----
+
+thread 'code_paths_with_braces_remain_literal_in_every_model_call' (67180348) panicked at crates/qboot-core/tests/code_loop.rs:140:5:
+Escalated { run_id: "20261107001559-test-code-a451", artifact: "sprints/sprint-0/tasks/TASK-001.md/tests" }
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    code_paths_with_braces_remain_literal_in_every_model_call
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 19 filtered out; finished in 5.67s
+
+error: test failed, to rerun pass `-p qboot-core --test code_loop`

@@ -1,0 +1,10 @@
+{
+  "question": "What should invitations do while offline?",
+  "why": "This decides offline invitation behaviour.",
+  "proposed_default": "Wait for a connection",
+  "options": [
+    "Wait for a connection",
+    "Refuse invitations while offline"
+  ],
+  "recommendation_reason": "I recommend waiting because sending mail needs a connection."
+}

@@ -1,0 +1,32 @@
+   Compiling qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+   Compiling qboot-testkit v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-testkit)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 2.52s
+     Running tests/knowledge_checkpoint.rs (target/debug/deps/knowledge_checkpoint-4c32deab240358dc)
+
+running 2 tests
+test a_tracked_reopen_refuses_a_missing_or_corrupt_checkpoint ... FAILED
+test a_tracked_reopen_cannot_adopt_a_truncated_presence_tail ... FAILED
+
+failures:
+
+---- a_tracked_reopen_refuses_a_missing_or_corrupt_checkpoint stdout ----
+
+thread 'a_tracked_reopen_refuses_a_missing_or_corrupt_checkpoint' (60632002) panicked at crates/qboot-core/tests/knowledge_checkpoint.rs:24:9:
+assertion failed: store.refresh_tracked_documents(&BTreeMap::new(), &WatchEpoch::default(),
+        &Limits::default(), AT, || Ok(())).is_err()
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- a_tracked_reopen_cannot_adopt_a_truncated_presence_tail stdout ----
+
+thread 'a_tracked_reopen_cannot_adopt_a_truncated_presence_tail' (60632001) panicked at crates/qboot-core/tests/knowledge_checkpoint.rs:42:5:
+assertion failed: store.refresh_tracked_documents(&BTreeMap::new(), &WatchEpoch::default(),
+        &Limits::default(), AT, || Ok(())).is_err()
+
+
+failures:
+    a_tracked_reopen_cannot_adopt_a_truncated_presence_tail
+    a_tracked_reopen_refuses_a_missing_or_corrupt_checkpoint
+
+test result: FAILED. 0 passed; 2 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
+
+error: test failed, to rerun pass `-p qboot-core --test knowledge_checkpoint`

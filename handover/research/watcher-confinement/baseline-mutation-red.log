@@ -1,0 +1,25 @@
+   Compiling qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+   Compiling qboot-testkit v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-testkit)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 3.93s
+     Running unittests src/lib.rs (target/debug/deps/qboot_core-e446ebdbd02bca98)
+
+running 1 test
+test engine::watch::tests::incomplete_census_preserves_baseline_and_readiness_recovers_only_on_success ... FAILED
+
+failures:
+
+---- engine::watch::tests::incomplete_census_preserves_baseline_and_readiness_recovers_only_on_success stdout ----
+
+thread 'engine::watch::tests::incomplete_census_preserves_baseline_and_readiness_recovers_only_on_success' (58925413) panicked at crates/qboot-core/src/engine/watch.rs:510:9:
+assertion `left == right` failed
+  left: None
+ right: Some({"": Stamp { device: 16777230, inode: 1581973015, mode: 16877, size: 96, modified: (1793922431, 624357494), changed: (1793922431, 624357494) }, "docs": Stamp { device: 16777230, inode: 1581973016, mode: 16877, size: 96, modified: (1793922431, 624475160), changed: (1793922431, 624475160) }, "docs/note.txt": Stamp { device: 16777230, inode: 1581973017, mode: 33188, size: 6, modified: (1793922431, 624533910), changed: (1793922431, 624533910) }})
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    engine::watch::tests::incomplete_census_preserves_baseline_and_readiness_recovers_only_on_success
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 256 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `-p qboot-core --lib`

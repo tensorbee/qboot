@@ -1,0 +1,187 @@
+[
+  {
+    "path": "app/e2e/__screenshots__/sources.spec.ts/source-docx-large.png",
+    "before": "9158abad81e11a2ff8f80520e809e62a9705a08fb0cda426af1e8e82c6678cc4",
+    "after": "f8fa9ceeef7bf122267426b87334f90f3e345bec7fb0b9fea0d9818ff3f303c6"
+  },
+  {
+    "path": "app/e2e/__screenshots__/sources.spec.ts/source-docx-small.png",
+    "before": "72679ede429dd7d8cd2b72a99662ec65d40821fe3e6d483af439593524779c49",
+    "after": "c480404770132ac66604b21b0309bc58508c9179d7468040a7439f56865cfb9a"
+  },
+  {
+    "path": "app/e2e/__screenshots__/sources.spec.ts/source-managed-history-large.png",
+    "before": "c79df03c8cef44b966f684cea03e7e143b46b14d0df4a76d5ad7ac9dbcaf2e81",
+    "after": "177ca541770e8518a0879b73f8dfc2ffbabfacca334fbc30759fd176405874d6"
+  },
+  {
+    "path": "app/e2e/__screenshots__/sources.spec.ts/source-managed-history-small.png",
+    "before": "385b8d27c859cd958f92986eeb1c64ce504d766365bbf49cedd2ec3d125b7ce4",
+    "after": "444eec9cd7cfab1c6ef4a7ae822bc6e83171db901073c17a8791ca5ca3885660"
+  },
+  {
+    "path": "app/e2e/__screenshots__/sources.spec.ts/source-partial-small.png",
+    "before": "ee9334dd0743c2ed7bc9cafc09cbdfc5f54459c2fca30e96d895172032455847",
+    "after": "b445a996cffb8f73dbf91804c34565a93abc755635333554adbb2444b8d34595"
+  },
+  {
+    "path": "app/e2e/__screenshots__/sources.spec.ts/source-pdf-large.png",
+    "before": "ee2b60cadc0c072f81e25e800b12e78ced41439448bc732586336ad3747419b7",
+    "after": "3010c5ec6f3b37275819db7545a8312f8f5f91c8ebeb77e0057162c02ecaa351"
+  },
+  {
+    "path": "app/e2e/__screenshots__/sources.spec.ts/source-pdf-small.png",
+    "before": "57e644c8f79202912a2791a94cc3a386de5d9d70d590c09f6291cf1d54368ce3",
+    "after": "6c3af259fa90001518c6306b6f4fbc6dfcd89cc9915b4500662d0931862fb6d6"
+  },
+  {
+    "path": "app/e2e/__screenshots__/sources.spec.ts/source-readonly-large.png",
+    "before": "3b1a7b9d7747b0dd8d59fe24f7fe3204b964ae8c3f6db13402fedc8580bfe420",
+    "after": "4a970383594a6eec5985b2e9b952699a192195bdc0d51ba26deb4fc5aad9045e"
+  },
+  {
+    "path": "app/e2e/__screenshots__/sources.spec.ts/source-readonly-small.png",
+    "before": "bea789850d10360dace72a5a5db0001d8d3d0af21f9ef7012a9e39dfc21bf2b7",
+    "after": "ae4d06b7f6102f07940e89d1454e5b40fc57687c7123daecc078fa2358372b79"
+  },
+  {
+    "path": "app/e2e/__screenshots__/sources.spec.ts/source-scan-small.png",
+    "before": "eb2ec704983f4be78e734924c96c9befbbc1c04a9e4d990465ce7e569ca47a9b",
+    "after": "46df84407eb62464f5fdc132fa2d2df41ef4b8985394f480754db37832e27fd6"
+  },
+  {
+    "path": "app/src/ipc/bindings.gen.ts",
+    "before": "30ca7bebec5a84a44865b7deb04eb98ffa340c6122f31e0fc766c8147317062e",
+    "after": "546c2b73f94b477471d4231ccb759a3d4686243a34d6e3d924638ab2908b96e3"
+  },
+  {
+    "path": "app/src/ipc/fixtures.gen.ts",
+    "before": "efa5e8d794c39a254f9ecdfee39f1ce9b6a0c9ffda57decaeb99e710cbf7ede5",
+    "after": "f4a136c416ac3d4ff7b1e3fc792765c2b7297937f3b59b2697cc982702d126b2"
+  },
+  {
+    "path": "assets/schemas/question_assessment.schema.json",
+    "before": null,
+    "after": "7157dee415fc95bbf80e3961cde8e79681e97d99359916d5d0bd9f76f1a1e01c"
+  },
+  {
+    "path": "crates/qboot-app/src/ipc.rs",
+    "before": "c237767eea17ab1518872bb8fc16aa0d29344e9c0629a2b0efe1fbb25b19c542",
+    "after": "decb86e511799f2dd85b4def436f52ba37698407243e5b976ee3d973cbe72a10"
+  },
+  {
+    "path": "crates/qboot-core/examples/packet_trial.rs",
+    "before": null,
+    "after": "672c8d137dcce9ccc0bfd4d3a605baed4382b73a58e59d4d58698e42555ea483"
+  },
+  {
+    "path": "crates/qboot-core/examples/question_assessment_trial.rs",
+    "before": null,
+    "after": "92fad1eac3abd68ffcbff2ba95a58f71ba63677a0f4db5113315ce5bf1b25dc3"
+  },
+  {
+    "path": "crates/qboot-core/examples/question_review_trial.rs",
+    "before": null,
+    "after": "7cfd23b591f4b2ab108a6834e94c8b9d21ff3dde67375e62b6452281d0a359d3"
+  },
+  {
+    "path": "crates/qboot-core/src/conduct/code/configuration.rs",
+    "before": "939eff670e44b0c49e459fff442adf1748ad515ee3304ab1bbd22d7db2fec425",
+    "after": "1d0181f002f50d8066b3087bb20627a0dab5313041ea976ee2963fc920b4d45c"
+  },
+  {
+    "path": "crates/qboot-core/src/conduct/code.rs",
+    "before": "de667e9397d965c34be2d930a4d711a06262759fc40b1b42cb59ea4c573d50c7",
+    "after": "b9293bcac0338b864ca4d2a78cca3951b42a0895d6a4f4f69a7ad4a997a383cf"
+  },
+  {
+    "path": "crates/qboot-core/src/conduct/decision_packet.rs",
+    "before": null,
+    "after": "468a84ff13edeeb76a2a8184b4077924cd815080096b2530040046cbb1445f07"
+  },
+  {
+    "path": "crates/qboot-core/src/conduct.rs",
+    "before": "1f23ee84a9e968320f7afd2174089b82e06a3e19de65ea5e1027cbee6e105319",
+    "after": "6269ef8fa20fd3925bdc8971c20405c52f49e3a718dd244c63fae57e37f32c17"
+  },
+  {
+    "path": "crates/qboot-core/src/config.rs",
+    "before": "66a22ffc54acbd19db2ee9eb9495568bc993bbb884c8e9431f672eb00fa99b01",
+    "after": "c843c806a49b134f1eae2c41f56999e2f804cbfe2a372f5c3ae9a3d52b2e1135"
+  },
+  {
+    "path": "crates/qboot-core/src/context.rs",
+    "before": "3a4d20c04facaeb5db2bd032ea9e34f9cf37e492792c5378b0b92bf81b1bdde8",
+    "after": "3f674004289aebe9da9f9684fc5f5b63416294b94fcfb2c5b1c1310282ec3767"
+  },
+  {
+    "path": "crates/qboot-core/src/evidence.rs",
+    "before": "3194622a7ff7818218c0e397791a4c87be15f6a27f1a4275d8d86a977a4c91f9",
+    "after": "8467e927ade8b6617e1c9dc414cabf515b726f0559ea59df9a232830e4a06d2c"
+  },
+  {
+    "path": "crates/qboot-core/src/execution.rs",
+    "before": "4f12d69398c7451562f8ddb102ecb885a089e44becbdfbba36894dd52feb4e71",
+    "after": "02ead6e71bf6bf3ee8a466db3d1002419334ad65905f4b973f71fcd00c93599c"
+  },
+  {
+    "path": "crates/qboot-core/src/operator_question.rs",
+    "before": "8d32cae2c0aaaca18fc84054807a8fb5378f2f551d7eeb68cbee7581d6c68ffb",
+    "after": "cb6bfe47214b7601e25bf0241aee9ab0b59f16b8e382e9528c0b0d069363c485"
+  },
+  {
+    "path": "crates/qboot-core/src/prompts.rs",
+    "before": "b5bf46b20a1d644bd0c4a5418a536a9535f6215fede5b98a41602f208cf40352",
+    "after": "4c31e1427c835a4ca0df76d024d38b69171ba7e33f1388dab3442d2b0848255d"
+  },
+  {
+    "path": "crates/qboot-core/src/review/question_assessment.rs",
+    "before": null,
+    "after": "6f45eca36d12a713de63a8ad737224a8ab2a372ddbf4a31236aeb61ca41eb658"
+  },
+  {
+    "path": "crates/qboot-core/src/review.rs",
+    "before": "6a8c21087e142d6f0daa4880259503655eed2a9e0de7117102281e1b16c63cc1",
+    "after": "1125f6c1c939548e306fdf741462833294a390de6225a690fb9a5077e004a71b"
+  },
+  {
+    "path": "crates/qboot-core/tests/context.rs",
+    "before": "434fa89f6690eeeb1537fab8e152ac928fa6f09360fd03640ad43ef20daf7f5e",
+    "after": "40a98cac6eee5267ce2f813f92540cd5add5f5f03f6cf8b64af25a036b140969"
+  },
+  {
+    "path": "crates/qboot-core/tests/decision_packets.rs",
+    "before": null,
+    "after": "9addfde0042ccfbe6c90621dca4c8c7a57076cfcce74a9c626a50443b231ca70"
+  },
+  {
+    "path": "crates/qboot-model/src/schema.rs",
+    "before": "96ca810a1f3c36d407536127b1e8457977d47d60a824297b29e3e5487e0878c0",
+    "after": "c772fdd1b6e7132bd5e3e728b8c28f77838507c19523534b694bda115b5837db"
+  },
+  {
+    "path": "crates/qboot-testkit/fixtures/schemas/question_assessment/empty.json",
+    "before": null,
+    "after": "99cca422fc8a46365b6e96958aadd35347872854ab7a313515de5696157862d9"
+  },
+  {
+    "path": "spec/05-schemas/README.md",
+    "before": "350365de4c1e108d9f0f25674cfa61bfd85afb7b63f0a3779c20b6855ca93cd5",
+    "after": "86ed1f9fb0931ba81273471f71e4b94d224c4a4b91f837948b1fc87078011b88"
+  },
+  {
+    "path": "spec/05-schemas/question_assessment.schema.json",
+    "before": null,
+    "after": "7157dee415fc95bbf80e3961cde8e79681e97d99359916d5d0bd9f76f1a1e01c"
+  },
+  {
+    "path": "spec/08-prompts/README.md",
+    "before": "435bf79ef53813b4e34a6a1318496bd4557c33b1d5d86d3bfdbc5b3995e83f2c",
+    "after": "55b99bb4af2c23d61674ab043cc46215ad8bcc4eda69702a9c33dbd6d477d637"
+  },
+  {
+    "path": "spec/15-review-system.md",
+    "before": "5661526d7b2115bc5168d2b1947fb79b0d5b203580caca0dffa04a5d942ee198",
+    "after": "a2c1e0116d6fe91cfdc2967800b83f0ad658527ae21e5f3ea28bf609d4522729"
+  }
+]

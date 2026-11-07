@@ -14,7 +14,15 @@ export interface ChipSelect {
   onSelect: (id: string) => void;
 }
 
-function Inlines({ inlines, chips }: { inlines: Inline[]; chips?: ChipSelect }) {
+function Inlines({
+  inlines,
+  chips,
+  onLink,
+}: {
+  inlines: Inline[];
+  chips?: ChipSelect;
+  onLink?: (url: string) => void;
+}) {
   const showFile = useUi((s) => s.showFile);
   return (
     <>
@@ -61,7 +69,9 @@ function Inlines({ inlines, chips }: { inlines: Inline[]; chips?: ChipSelect }) 
               <button
                 key={n}
                 className="doc-link"
-                onClick={() => showFile(i.url.replace(/^\.\//, "").split("#")[0] ?? i.url)}
+                onClick={() =>
+                  (onLink ?? showFile)(i.url.replace(/^\.\//, "").split("#")[0] ?? i.url)
+                }
               >
                 {i.text}
               </button>
@@ -77,21 +87,29 @@ function Inlines({ inlines, chips }: { inlines: Inline[]; chips?: ChipSelect }) 
   );
 }
 
-export function Block({ block, chips }: { block: DocBlock; chips?: ChipSelect }) {
+export function Block({
+  block,
+  chips,
+  onLink,
+}: {
+  block: DocBlock;
+  chips?: ChipSelect;
+  onLink?: (url: string) => void;
+}) {
   switch (block.type) {
     case "heading": {
       const level = Math.min(block.level, 4);
       const Tag = `h${level + 1}` as "h2" | "h3" | "h4" | "h5";
       return (
         <Tag className={`doc-h doc-h${block.level}`} data-line={block.line}>
-          <Inlines inlines={block.inlines} chips={chips} />
+          <Inlines inlines={block.inlines} chips={chips} onLink={onLink} />
         </Tag>
       );
     }
     case "paragraph":
       return (
         <p className="doc-p" data-line={block.line}>
-          <Inlines inlines={block.inlines} chips={chips} />
+          <Inlines inlines={block.inlines} chips={chips} onLink={onLink} />
         </p>
       );
     case "list_item":
@@ -105,7 +123,7 @@ export function Block({ block, chips }: { block: DocBlock; chips?: ChipSelect })
             {block.ordered ? "·" : "■"}
           </span>
           <span>
-            <Inlines inlines={block.inlines} chips={chips} />
+            <Inlines inlines={block.inlines} chips={chips} onLink={onLink} />
           </span>
         </div>
       );
@@ -119,7 +137,7 @@ export function Block({ block, chips }: { block: DocBlock; chips?: ChipSelect })
     case "quote":
       return (
         <blockquote className="doc-quote" data-line={block.line}>
-          <Inlines inlines={block.inlines} chips={chips} />
+          <Inlines inlines={block.inlines} chips={chips} onLink={onLink} />
         </blockquote>
       );
     case "rule":
@@ -281,7 +299,15 @@ export function FileViewer({ path, line }: { path: string; line: number | null }
         aria-label={`Contents of ${path}`}
       >
         {view &&
-          (view.blocks && !problem ? (
+          (view.kind === "binary" ? (
+            <div className="doc">
+              <h2 className="doc-h">Binary document</h2>
+              <p className="doc-p">{view.binaryBytes?.toLocaleString()} bytes</p>
+              <p className="doc-p muted">
+                Use Open in editor or Reveal to open the original document.
+              </p>
+            </div>
+          ) : view.blocks && !problem ? (
             <article className="doc">
               {view.blocks.map((b, i) => (
                 <Block key={i} block={b} />

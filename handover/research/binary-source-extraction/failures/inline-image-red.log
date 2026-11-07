@@ -1,0 +1,24 @@
+   Compiling qboot-extract-worker v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-extract-worker)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.69s
+     Running unittests src/lib.rs (target/debug/deps/qboot_extract_worker-d6e1dabf5686f666)
+
+running 1 test
+test pdf::tests::inline_images_without_xobjects_cannot_claim_complete_extraction ... FAILED
+
+failures:
+
+---- pdf::tests::inline_images_without_xobjects_cannot_claim_complete_extraction stdout ----
+
+thread 'pdf::tests::inline_images_without_xobjects_cannot_claim_complete_extraction' (61547165) panicked at crates/qboot-extract-worker/src/pdf.rs:193:9:
+assertion `left == right` failed
+  left: Ready
+ right: Partial
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    pdf::tests::inline_images_without_xobjects_cannot_claim_complete_extraction
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 7 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `-p qboot-extract-worker --lib`

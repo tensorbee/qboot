@@ -1,0 +1,29 @@
+   Compiling qboot-extract-worker v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-extract-worker)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 2.05s
+     Running unittests src/lib.rs (target/debug/deps/qboot_extract_worker-cf56d2d52456d873)
+
+running 2 tests
+test docx::tests::tables_are_explicitly_partial_and_revisions_or_unsafe_members_are_not_accepted ... FAILED
+test docx::tests::namespaced_body_headers_and_footnotes_retain_exact_paragraph_anchors ... FAILED
+
+failures:
+
+---- docx::tests::tables_are_explicitly_partial_and_revisions_or_unsafe_members_are_not_accepted stdout ----
+
+thread 'docx::tests::tables_are_explicitly_partial_and_revisions_or_unsafe_members_are_not_accepted' (61417591) panicked at crates/qboot-extract-worker/src/docx.rs:43:10:
+called `Result::unwrap()` on an `Err` value: "DOCX extraction is not implemented"
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- docx::tests::namespaced_body_headers_and_footnotes_retain_exact_paragraph_anchors stdout ----
+
+thread 'docx::tests::namespaced_body_headers_and_footnotes_retain_exact_paragraph_anchors' (61417590) panicked at crates/qboot-extract-worker/src/docx.rs:16:10:
+called `Result::unwrap()` on an `Err` value: "DOCX extraction is not implemented"
+
+
+failures:
+    docx::tests::namespaced_body_headers_and_footnotes_retain_exact_paragraph_anchors
+    docx::tests::tables_are_explicitly_partial_and_revisions_or_unsafe_members_are_not_accepted
+
+test result: FAILED. 0 passed; 2 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `-p qboot-extract-worker --lib`

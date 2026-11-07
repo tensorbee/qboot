@@ -1,0 +1,520 @@
+
+ RUN  v5.0.5 /Users/atulsharma/Documents/projects/tensorbee/qboot/app
+
+ ❯ tests/sources.test.tsx (7 tests | 2 failed) 1152ms
+   × does not reopen a document when extraction finishes after returning to the list 87ms
+   × keeps binary metadata and original-file actions available when source lookup has no retained version 1006ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/sources.test.tsx > does not reopen a document when extraction finishes after returning to the list
+AssertionError: expected <h2 class="doc-h mono sources-path"></h2> to be null
+
+- Expected:
+null
+
++ Received:
+<h2
+  class="doc-h mono sources-path"
+>
+  docs/reference/reference.pdf
+</h2>
+
+ ❯ tests/sources.test.tsx:37:56
+     35|   await act(async () => { finish(null); await pending; });
+     36|   await waitFor(() => expect(ipc.sources).toHaveBeenCalledTimes(2));
+     37|   expect(screen.queryByRole("heading", { name: pdf })).toBeNull();
+       |                                                        ^
+     38|   expect(screen.getByRole("table", { name: "Document sources" })).toBe…
+     39| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  tests/sources.test.tsx > keeps binary metadata and original-file actions available when source lookup has no retained version
+TestingLibraryElementError: Unable to find role="heading" and name "Binary document"
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"pane-title"[39m
+    [36m>[39m
+      [36m<h1>[39m
+        [0mSources[0m
+      [36m</h1>[39m
+      [36m<ul[39m
+        [33maria-label[39m=[32m"Details"[39m
+        [33mclass[39m=[32m"title-meta"[39m
+      [36m>[39m
+        [36m<li>[39m
+          [0m8 documents on this page[0m
+        [36m</li>[39m
+      [36m</ul>[39m
+    [36m</div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"calls-toolbar"[39m
+    [36m>[39m
+      [36m<button[39m
+        [33mclass[39m=[32m"button"[39m
+      [36m>[39m
+        [36m<svg[39m
+          [33maria-hidden[39m=[32m"true"[39m
+          [33mclass[39m=[32m"lucide lucide-refresh-cw"[39m
+          [33mfill[39m=[32m"none"[39m
+          [33mheight[39m=[32m"14"[39m
+          [33mstroke[39m=[32m"currentColor"[39m
+          [33mstroke-linecap[39m=[32m"round"[39m
+          [33mstroke-linejoin[39m=[32m"round"[39m
+          [33mstroke-width[39m=[32m"2"[39m
+          [33mviewBox[39m=[32m"0 0 24 24"[39m
+          [33mwidth[39m=[32m"14"[39m
+          [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+        [36m>[39m
+          [36m<path[39m
+            [33md[39m=[32m"M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"[39m
+          [36m/>[39m
+          [36m<path[39m
+            [33md[39m=[32m"M21 3v5h-5"[39m
+          [36m/>[39m
+          [36m<path[39m
+            [33md[39m=[32m"M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"[39m
+          [36m/>[39m
+          [36m<path[39m
+            [33md[39m=[32m"M8 16H3v5"[39m
+          [36m/>[39m
+        [36m</svg>[39m
+        [0m Refresh sources[0m
+      [36m</button>[39m
+    [36m</div>[39m
+    [36m<p[39m
+      [33mclass[39m=[32m"banner banner-warning"[39m
+      [33mrole[39m=[32m"alert"[39m
+    [36m>[39m
+      [0mNo retained document version exists at this path.[0m
+      [0m The last shown view may be out of date; reload before extracting.[0m
+    [36m</p>[39m
+    [36m<div[39m
+      [33maria-label[39m=[32m"Source evidence"[39m
+      [33mclass[39m=[32m"calls-viewport sources-body"[39m
+      [33mrole[39m=[32m"region"[39m
+      [33mtabindex[39m=[32m"0"[39m
+    [36m>[39m
+      [36m<p[39m
+        [33mclass[39m=[32m"sources-intro muted small"[39m
+      [36m>[39m
+        [0mPlace original documents anywhere under docs/. qboot retains their versions and provenance. Receiving a document does not approve its claims.[0m
+      [36m</p>[39m
+      [36m<table[39m
+        [33maria-label[39m=[32m"Document sources"[39m
+        [33mclass[39m=[32m"calls-table sources-table"[39m
+      [36m>[39m
+        [36m<thead>[39m
+          [36m<tr>[39m
+            [36m<th[39m
+              [33mscope[39m=[32m"col"[39m
+            [36m>[39m
+              [0mDocument[0m
+            [36m</th>[39m
+            [36m<th[39m
+              [33mscope[39m=[32m"col"[39m
+            [36m>[39m
+              [0mFormat[0m
+            [36m</th>[39m
+            [36m<th[39m
+              [33mscope[39m=[32m"col"[39m
+            [36m>[39m
+              [0mText[0m
+            [36m</th>[39m
+          [36m</tr>[39m
+        [36m</thead>[39m
+        [36m<tbody>[39m
+          [36m<tr>[39m
+            [36m<td>[39m
+              [36m<button[39m
+                [33mclass[39m=[32m"doc-link sources-path"[39m
+                [33mdisabled[39m=[32m""[39m
+              [36m>[39m
+                [0mdocs/reference/call.vtt[0m
+              [36m</button>[39m
+            [36m</td>[39m
+            [36m<td>[39m
+              [0mtranscript[0m
+            [36m</td>[39m
+            [36m<td>[39m
+              [0mText retained[0m
+            [36m</td>[39m
+          [36m</tr>[39m
+          [36m<tr>[39m
+            [36m<td>[39m
+              [36m<button[39m
+                [33mclass[39m=[32m"doc-link sources-path"[39m
+                [33mdisabled[39m=[32m""[39m
+              [36m>[39m
+                [0mdocs/reference/call.wav[0m
+              [36m</button>[39m
+            [36m</td>[39m
+            [36m<td>[39m
+              [0mextraction_needed[0m
+            [36m</td>[39m
+            [36m<td>[39m
+              [0mExtraction needed[0m
+            [36m</td>[39m
+          [36m</tr>[39m
+          [36m<tr>[39m
+            [36m<td>[39m
+              [36m<button[39m
+                [33mclass[39m=[32m"doc-link sources-path"[39m
+                [33mdisabled[39m=[32m""[39m
+              [36m>[39m
+                [0mdocs/reference/invalid.txt[0m
+              [36m</button>[39m
+              [36m<p[39m
+                [33mclass[39m=[32m"small"[39m
+              [36m>[39m
+                [0minvalid utf-8 sequence of 1 bytes from index 0[0m
+              [36m</p>[39m
+            [36m</td>[39m
+            [36m<td>[39m
+              [0mtext[0m
+            [36m</td>[39m
+            [36m<td>[39m
+              [0mInvalid text[0m
+            [36m</td>[39m
+          [36m</tr>[39m
+          [36m<tr>[39m
+            [36m<td>[39m
+              [36m<button[39m
+                [33mclass[39m=[32m"doc-link sources-path"[39m
+                [33mdisabled[39m=[32m""[39m
+              [36m>[39m
+                [0mdocs/reference/notes.md[0m
+              [36m</button>[39m
+            [36m</td>[39m
+            [36m<td>[39m
+              [0mmarkdown[0m
+            [36m</td>[39m
+            [36m<td>[39m
+              [0mText retained[0m
+            [36m</td>[39m
+          [36m</tr>[39m
+          [36m<tr>[39m
+            [36m<td>[39m
+              [36m<button[39m
+                [33mclass[39m=[32m"doc-link sources-path"[39m
+                [33mdisabled[39m=[32m""[39m
+              [36m>[39m
+                [0mdocs/reference/partial.pdf[0m
+              [36m</button>[39m
+            [36m</td>[39m
+            [36m<td>[39m
+              [0mpdf[0m
+            [36m</td>[39m
+            [36m<td>[39m
+              [0mText not extracted[0m
+            [36m</td>[39m
+          [36m</tr>[39m
+          [36m<tr>[39m
+            [36m<td>[39m
+              [36m<button[39m
+                [33mclass[39m=[32m"doc-link sources-path"[39m
+                [33mdisabled[39m=[32m""[39m
+              [36m>[39m
+                [0mdocs/reference/reference.pdf[0m
+              [36m</button>[39m
+            [36m</td>[39m
+            [36m<td>[39m
+              [0mpdf[0m
+            [36m</td>[39m
+            [36m<td>[39m
+              [0mText not extracted[0m
+            [36m</td>[39m
+          [36m</tr>[39m
+          [36m<tr>[39m
+            [36m<td>[39m
+              [36m<button[39m
+                [33mclass[39m=[32m"doc-link sources-path"[39m
+                [33mdisabled[39m=[32m""[39m
+              [36m>[39m
+                [0mdocs/reference/scan.pdf[0m
+              [36m</button>[39m
+            [36m</td>[39m
+            [36m<td>[39m
+              [0mpdf[0m
+            [36m</td>[39m
+            [36m<td>[39m
+              [0mText not extracted[0m
+            [36m</td>[39m
+          [36m</tr>[39m
+          [36m<tr>[39m
+            [36m<td>[39m
+              [36m<button[39m
+                [33mclass[39m=[32m"doc-link sources-path"[39m
+                [33mdisabled[39m=[32m""[39m
+              [36m>[39m
+                [0mdocs/reference/word.docx[0m
+              [36m</button>[39m
+            [36m</td>[39m
+            [36m<td>[39m
+              [0mdocx[0m
+            [36m</td>[39m
+            [36m<td>[39m
+              [0mText not extracted[0m
+            [36m</td>[39m
+          [36m</tr>[39m
+        [36m</tbody>[39m
+      [36m</table>[39m
+    [36m</div>[39m
+  [36m</div>[39m
+[36m</body>[39m
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"pane-title"[39m
+    [36m>[39m
+      [36m<h1>[39m
+        [0mSources[0m
+      [36m</h1>[39m
+      [36m<ul[39m
+        [33maria-label[39m=[32m"Details"[39m
+        [33mclass[39m=[32m"title-meta"[39m
+      [36m>[39m
+        [36m<li>[39m
+          [0m8 documents on this page[0m
+        [36m</li>[39m
+      [36m</ul>[39m
+    [36m</div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"calls-toolbar"[39m
+    [36m>[39m
+      [36m<button[39m
+        [33mclass[39m=[32m"button"[39m
+      [36m>[39m
+        [36m<svg[39m
+          [33maria-hidden[39m=[32m"true"[39m
+          [33mclass[39m=[32m"lucide lucide-refresh-cw"[39m
+          [33mfill[39m=[32m"none"[39m
+          [33mheight[39m=[32m"14"[39m
+          [33mstroke[39m=[32m"currentColor"[39m
+          [33mstroke-linecap[39m=[32m"round"[39m
+          [33mstroke-linejoin[39m=[32m"round"[39m
+          [33mstroke-width[39m=[32m"2"[39m
+          [33mviewBox[39m=[32m"0 0 24 24"[39m
+          [33mwidth[39m=[32m"14"[39m
+          [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+        [36m>[39m
+          [36m<path[39m
+            [33md[39m=[32m"M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"[39m
+          [36m/>[39m
+          [36m<path[39m
+            [33md[39m=[32m"M21 3v5h-5"[39m
+          [36m/>[39m
+          [36m<path[39m
+            [33md[39m=[32m"M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"[39m
+          [36m/>[39m
+          [36m<path[39m
+            [33md[39m=[32m"M8 16H3v5"[39m
+          [36m/>[39m
+        [36m</svg>[39m
+        [0m Refresh sources[0m
+      [36m</button>[39m
+    [36m</div>[39m
+    [36m<p[39m
+      [33mclass[39m=[32m"banner banner-warning"[39m
+      [33mrole[39m=[32m"alert"[39m
+    [36m>[39m
+      [0mNo retained document version exists at this path.[0m
+      [0m The last shown view may be out of date; reload before extracting.[0m
+    [36m</p>[39m
+    [36m<div[39m
+      [33maria-label[39m=[32m"Source evidence"[39m
+      [33mclass[39m=[32m"calls-viewport sources-body"[39m
+      [33mrole[39m=[32m"region"[39m
+      [33mtabindex[39m=[32m"0"[39m
+    [36m>[39m
+      [36m<p[39m
+        [33mclass[39m=[32m"sources-intro muted small"[39m
+      [36m>[39m
+        [0mPlace original documents anywhere under docs/. qboot retains their versions and provenance. Receiving a document does not approve its claims.[0m
+      [36m</p>[39m
+      [36m<table[39m
+        [33maria-label[39m=[32m"Document sources"[39m
+        [33mclass[39m=[32m"calls-table sources-table"[39m
+      [36m>[39m
+        [36m<thead>[39m
+          [36m<tr>[39m
+            [36m<th[39m
+              [33mscope[39m=[32m"col"[39m
+            [36m>[39m
+              [0mDocument[0m
+            [36m</th>[39m
+            [36m<th[39m
+              [33mscope[39m=[32m"col"[39m
+            [36m>[39m
+              [0mFormat[0m
+            [36m</th>[39m
+            [36m<th[39m
+              [33mscope[39m=[32m"col"[39m
+            [36m>[39m
+              [0mText[0m
+            [36m</th>[39m
+          [36m</tr>[39m
+        [36m</thead>[39m
+        [36m<tbody>[39m
+          [36m<tr>[39m
+            [36m<td>[39m
+              [36m<button[39m
+                [33mclass[39m=[32m"doc-link sources-path"[39m
+                [33mdisabled[39m=[32m""[39m
+              [36m>[39m
+                [0mdocs/reference/call.vtt[0m
+              [36m</button>[39m
+            [36m</td>[39m
+            [36m<td>[39m
+              [0mtranscript[0m
+            [36m</td>[39m
+            [36m<td>[39m
+              [0mText retained[0m
+            [36m</td>[39m
+          [36m</tr>[39m
+          [36m<tr>[39m
+            [36m<td>[39m
+              [36m<button[39m
+                [33mclass[39m=[32m"doc-link sources-path"[39m
+                [33mdisabled[39m=[32m""[39m
+              [36m>[39m
+                [0mdocs/reference/call.wav[0m
+              [36m</button>[39m
+            [36m</td>[39m
+            [36m<td>[39m
+              [0mextraction_needed[0m
+            [36m</td>[39m
+            [36m<td>[39m
+              [0mExtraction needed[0m
+            [36m</td>[39m
+          [36m</tr>[39m
+          [36m<tr>[39m
+            [36m<td>[39m
+              [36m<button[39m
+                [33mclass[39m=[32m"doc-link sources-path"[39m
+                [33mdisabled[39m=[32m""[39m
+              [36m>[39m
+                [0mdocs/reference/invalid.txt[0m
+              [36m</button>[39m
+              [36m<p[39m
+                [33mclass[39m=[32m"small"[39m
+              [36m>[39m
+                [0minvalid utf-8 sequence of 1 bytes from index 0[0m
+              [36m</p>[39m
+            [36m</td>[39m
+            [36m<td>[39m
+              [0mtext[0m
+            [36m</td>[39m
+            [36m<td>[39m
+              [0mInvalid text[0m
+            [36m</td>[39m
+          [36m</tr>[39m
+          [36m<tr>[39m
+            [36m<td>[39m
+              [36m<button[39m
+                [33mclass[39m=[32m"doc-link sources-path"[39m
+                [33mdisabled[39m=[32m""[39m
+              [36m>[39m
+                [0mdocs/reference/notes.md[0m
+              [36m</button>[39m
+            [36m</td>[39m
+            [36m<td>[39m
+              [0mmarkdown[0m
+            [36m</td>[39m
+            [36m<td>[39m
+              [0mText retained[0m
+            [36m</td>[39m
+          [36m</tr>[39m
+          [36m<tr>[39m
+            [36m<td>[39m
+              [36m<button[39m
+                [33mclass[39m=[32m"doc-link sources-path"[39m
+                [33mdisabled[39m=[32m""[39m
+              [36m>[39m
+                [0mdocs/reference/partial.pdf[0m
+              [36m</button>[39m
+            [36m</td>[39m
+            [36m<td>[39m
+              [0mpdf[0m
+            [36m</td>[39m
+            [36m<td>[39m
+              [0mText not extracted[0m
+            [36m</td>[39m
+          [36m</tr>[39m
+          [36m<tr>[39m
+            [36m<td>[39m
+              [36m<button[39m
+                [33mclass[39m=[32m"doc-link sources-path"[39m
+                [33mdisabled[39m=[32m""[39m
+              [36m>[39m
+                [0mdocs/reference/reference.pdf[0m
+              [36m</button>[39m
+            [36m</td>[39m
+            [36m<td>[39m
+              [0mpdf[0m
+            [36m</td>[39m
+            [36m<td>[39m
+              [0mText not extracted[0m
+            [36m</td>[39m
+          [36m</tr>[39m
+          [36m<tr>[39m
+            [36m<td>[39m
+              [36m<button[39m
+                [33mclass[39m=[32m"doc-link sources-path"[39m
+                [33mdisabled[39m=[32m""[39m
+              [36m>[39m
+                [0mdocs/reference/scan.pdf[0m
+              [36m</button>[39m
+            [36m</td>[39m
+            [36m<td>[39m
+              [0mpdf[0m
+            [36m</td>[39m
+            [36m<td>[39m
+              [0mText not extracted[0m
+            [36m</td>[39m
+          [36m</tr>[39m
+          [36m<tr>[39m
+            [36m<td>[39m
+              [36m<button[39m
+                [33mclass[39m=[32m"doc-link sources-path"[39m
+                [33mdisabled[39m=[32m""[39m
+              [36m>[39m
+                [0mdocs/reference/word.docx[0m
+              [36m</button>[39m
+            [36m</td>[39m
+            [36m<td>[39m
+              [0mdocx[0m
+            [36m</td>[39m
+            [36m<td>[39m
+              [0mText not extracted[0m
+            [36m</td>[39m
+          [36m</tr>[39m
+        [36m</tbody>[39m
+      [36m</table>[39m
+    [36m</div>[39m
+  [36m</div>[39m
+[36m</body>[39m
+ ❯ waitForWrapper ../node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ ../node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ tests/sources.test.tsx:47:23
+     45|   vi.spyOn(ipc,"viewFile").mockResolvedValue(metadata);
+     46|   render(<Sources initialPath={path} />);
+     47|   expect(await screen.findByRole("heading",{name:"Binary document"})).…
+       |                       ^
+     48|   expect(screen.getByRole("button",{name:/Open in editor/})).toBeInsta…
+     49|   expect(screen.getByRole("button",{name:"Reveal",exact:true})).toBeIn…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 5 passed (7)
+   Start at  18:13:48
+   Duration  1.79s (tests 67%, environment 21%, import 5%, setup 4%, transform 3%)
+

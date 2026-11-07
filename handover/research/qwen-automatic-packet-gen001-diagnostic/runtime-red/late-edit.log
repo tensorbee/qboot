@@ -1,0 +1,23 @@
+   Compiling qboot-core v0.1.0 (/private/tmp/qboot-m11-feature-capability-work/crates/qboot-core)
+   Compiling qboot-testkit v0.1.0 (/private/tmp/qboot-m11-feature-capability-work/crates/qboot-testkit)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 30.53s
+     Running unittests src/lib.rs (target/debug/deps/qboot_core-42371714ff1a0ef5)
+
+running 1 test
+test conduct::decision_packet::tests::a_packet_edit_after_freezing_cannot_become_the_call_binding ... FAILED
+
+failures:
+
+---- conduct::decision_packet::tests::a_packet_edit_after_freezing_cannot_become_the_call_binding stdout ----
+
+thread 'conduct::decision_packet::tests::a_packet_edit_after_freezing_cannot_become_the_call_binding' (67476647) panicked at crates/qboot-core/src/conduct/decision_packet.rs:390:9:
+a later private edit must not be adopted
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    conduct::decision_packet::tests::a_packet_edit_after_freezing_cannot_become_the_call_binding
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 367 filtered out; finished in 0.31s
+
+error: test failed, to rerun pass `-p qboot-core --lib`

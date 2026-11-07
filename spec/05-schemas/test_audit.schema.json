@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "qboot/test_audit.schema.json",
+  "title": "Independent test-auditor ruling; repairer disputes use test_dispute",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "test_name",
+    "spec_ref",
+    "reason",
+    "spec_excerpt",
+    "ruling"
+  ],
+  "properties": {
+    "test_name": {
+      "type": "string",
+      "maxLength": 100
+    },
+    "spec_ref": {
+      "$ref": "common.schema.json#/$defs/review_ref"
+    },
+    "spec_excerpt": {
+      "type": "string",
+      "maxLength": 300,
+      "description": "Exact words of the AC or contract the test misreads."
+    },
+    "reason": {
+      "$ref": "common.schema.json#/$defs/short_text"
+    },
+    "ruling": {
+      "enum": [
+        "upheld",
+        "rejected"
+      ],
+      "description": "Set only by the test auditor."
+    }
+  }
+}

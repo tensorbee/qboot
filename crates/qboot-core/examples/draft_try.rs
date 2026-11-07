@@ -18,6 +18,7 @@ fn chosen_layer() -> Layer {
     match std::env::var("QBOOT_LAYER").as_deref() {
         Ok("architecture") => Layer::Architecture,
         Ok("contracts") => Layer::Contracts,
+        Ok("backlog") => Layer::Backlog,
         _ => Layer::Vision,
     }
 }
@@ -322,7 +323,10 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
             }
             // Documents: each contract's form follows from its headings; only
             // contracts carry a form.
-            if let Some(docs) = v["documents"].as_array_mut() {
+            if let Some(docs) = v
+                .get_mut("documents")
+                .and_then(serde_json::Value::as_array_mut)
+            {
                 for d in docs {
                     let contract = d["doc"].as_str().unwrap_or("").starts_with("contract:");
                     let heads = d["sections"].to_string();

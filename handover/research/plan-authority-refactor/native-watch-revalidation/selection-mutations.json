@@ -1,0 +1,42 @@
+{
+  "baseline_sha256": "0b2463d7b329e005fb84f81fce26dff990f181e21d4b560aff896cfa015e13e9",
+  "cases": [
+    {
+      "case": "remove-head-predicate",
+      "compile_passed": true,
+      "runtime_failure": true,
+      "log": "head-mutation-native.log",
+      "restored_sha256": "0b2463d7b329e005fb84f81fce26dff990f181e21d4b560aff896cfa015e13e9",
+      "exit": 101
+    },
+    {
+      "case": "remove-receipt-predicate",
+      "compile_passed": true,
+      "runtime_failure": true,
+      "log": "receipt-mutation-native.log",
+      "exit": 101
+    }
+  ],
+  "restored": [
+    {
+      "path": "crates/qboot-core/src/engine/documents.rs",
+      "sha256": "0b2463d7b329e005fb84f81fce26dff990f181e21d4b560aff896cfa015e13e9"
+    },
+    {
+      "path": "crates/qboot-core/src/engine/watch.rs",
+      "sha256": "487a898bf94660c865583e1bf1a5e7e141abe5d7c67de01762886d8e98299709"
+    },
+    {
+      "path": "crates/qboot-core/src/knowledge/store/presence.rs",
+      "sha256": "8da0294f9b21ff53b5465a26a9f74e26a67dc2d3751af0f83ceb60e70723dbdd"
+    }
+  ],
+  "frozen_files_checked": 718,
+  "only_changed_frozen_files": [
+    "crates/qboot-extract-worker/tests/engine.rs"
+  ],
+  "test_sha256": "9bc2ac955f3fb2b7f33a3c11308e0eead4821dc9785036d1ab06b661fe51b89b",
+  "diff_sha256": "bf5dd91589e02d7537c1a4ffc83d5e58bac5be5694fdd760a964fccde4496060",
+  "final_native_log": "final-clean-five-native.log",
+  "final_native_exit": 0
+}

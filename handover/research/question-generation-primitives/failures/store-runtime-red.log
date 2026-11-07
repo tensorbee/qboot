@@ -1,0 +1,228 @@
+   Compiling qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+warning: unused imports: `MAX_QUESTION_BLOCK_BYTES` and `MAX_QUESTION_PAIR_BYTES`
+ --> crates/qboot-core/src/knowledge/store/question_pairs.rs:3:5
+  |
+3 |     MAX_QUESTION_BLOCK_BYTES, MAX_QUESTION_PAIR_BYTES, QuestionPairEvidence,
+  |     ^^^^^^^^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: associated items `metadata`, `body`, `block_reference`, and `decode` are never used
+   --> crates/qboot-core/src/knowledge/generation.rs:102:19
+    |
+ 33 | impl QuestionPairEvidence {
+    | ------------------------- associated items in this implementation
+...
+102 |     pub(crate) fn metadata(&self) -> Result<Vec<u8>, ParseError> {
+    |                   ^^^^^^^^
+...
+111 |     fn body(id: &str, metadata: &[u8]) -> Result<PairBody, ParseError> {
+    |        ^^^^
+...
+139 |     pub(crate) fn block_reference(id: &str, metadata: &[u8]) -> Result<String, ParseError> {
+    |                   ^^^^^^^^^^^^^^^
+...
+142 |     pub(crate) fn decode(id: &str, metadata: &[u8], block: &[u8]) -> Result<Self, ParseError> {
+    |                   ^^^^^^
+    |
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+   Compiling qboot-testkit v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-testkit)
+warning: `qboot-core` (lib) generated 2 warnings (run `cargo fix --lib -p qboot-core` to apply 1 suggestion)
+warning: taking a mutable reference to a `const` item
+    --> crates/qboot-core/src/knowledge/store/question_pairs.rs:75:47
+     |
+  75 |         assert!(store.load_question_pair(&id, &mut usize::MAX).is_err());
+     |                                               ^^^^^^^^^^^^^^^
+     |
+     = note: each usage of a `const` item creates a new temporary
+     = note: the mutable reference will refer to this temporary, not the original `const` item
+note: `const` item defined here
+    --> /Users/atulsharma/.rustup/toolchains/stable-aarch64-apple-darwin/lib/rustlib/src/rust/library/core/src/num/uint_macros.rs:51:9
+     |
+  51 |           pub const MAX: Self = !0;
+     |           ^^^^^^^^^^^^^^^^^^^
+     |
+    ::: /Users/atulsharma/.rustup/toolchains/stable-aarch64-apple-darwin/lib/rustlib/src/rust/library/core/src/num/mod.rs:1452:5
+     |
+1452 | /     uint_impl! {
+1453 | |         Self = usize,
+1454 | |         ActualT = u64,
+1455 | |         SignedT = isize,
+...    |
+1475 | |         bound_condition = " on 64-bit targets",
+1476 | |     }
+     | |_____- in this macro invocation
+     = note: `#[warn(const_item_mutation)]` on by default
+     = note: this warning originates in the macro `uint_impl` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: taking a mutable reference to a `const` item
+    --> crates/qboot-core/src/knowledge/store/question_pairs.rs:78:47
+     |
+  78 |         assert!(store.load_question_pair(&id, &mut usize::MAX).is_err());
+     |                                               ^^^^^^^^^^^^^^^
+     |
+     = note: each usage of a `const` item creates a new temporary
+     = note: the mutable reference will refer to this temporary, not the original `const` item
+note: `const` item defined here
+    --> /Users/atulsharma/.rustup/toolchains/stable-aarch64-apple-darwin/lib/rustlib/src/rust/library/core/src/num/uint_macros.rs:51:9
+     |
+  51 |           pub const MAX: Self = !0;
+     |           ^^^^^^^^^^^^^^^^^^^
+     |
+    ::: /Users/atulsharma/.rustup/toolchains/stable-aarch64-apple-darwin/lib/rustlib/src/rust/library/core/src/num/mod.rs:1452:5
+     |
+1452 | /     uint_impl! {
+1453 | |         Self = usize,
+1454 | |         ActualT = u64,
+1455 | |         SignedT = isize,
+...    |
+1475 | |         bound_condition = " on 64-bit targets",
+1476 | |     }
+     | |_____- in this macro invocation
+     = note: this warning originates in the macro `uint_impl` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: taking a mutable reference to a `const` item
+    --> crates/qboot-core/src/knowledge/store/question_pairs.rs:81:47
+     |
+  81 |         assert!(store.load_question_pair(&id, &mut usize::MAX).is_err());
+     |                                               ^^^^^^^^^^^^^^^
+     |
+     = note: each usage of a `const` item creates a new temporary
+     = note: the mutable reference will refer to this temporary, not the original `const` item
+note: `const` item defined here
+    --> /Users/atulsharma/.rustup/toolchains/stable-aarch64-apple-darwin/lib/rustlib/src/rust/library/core/src/num/uint_macros.rs:51:9
+     |
+  51 |           pub const MAX: Self = !0;
+     |           ^^^^^^^^^^^^^^^^^^^
+     |
+    ::: /Users/atulsharma/.rustup/toolchains/stable-aarch64-apple-darwin/lib/rustlib/src/rust/library/core/src/num/mod.rs:1452:5
+     |
+1452 | /     uint_impl! {
+1453 | |         Self = usize,
+1454 | |         ActualT = u64,
+1455 | |         SignedT = isize,
+...    |
+1475 | |         bound_condition = " on 64-bit targets",
+1476 | |     }
+     | |_____- in this macro invocation
+     = note: this warning originates in the macro `uint_impl` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: taking a mutable reference to a `const` item
+    --> crates/qboot-core/src/knowledge/store/question_pairs.rs:84:54
+     |
+  84 |                 .load_question_pair("../../outside", &mut usize::MAX)
+     |                                                      ^^^^^^^^^^^^^^^
+     |
+     = note: each usage of a `const` item creates a new temporary
+     = note: the mutable reference will refer to this temporary, not the original `const` item
+note: `const` item defined here
+    --> /Users/atulsharma/.rustup/toolchains/stable-aarch64-apple-darwin/lib/rustlib/src/rust/library/core/src/num/uint_macros.rs:51:9
+     |
+  51 |           pub const MAX: Self = !0;
+     |           ^^^^^^^^^^^^^^^^^^^
+     |
+    ::: /Users/atulsharma/.rustup/toolchains/stable-aarch64-apple-darwin/lib/rustlib/src/rust/library/core/src/num/mod.rs:1452:5
+     |
+1452 | /     uint_impl! {
+1453 | |         Self = usize,
+1454 | |         ActualT = u64,
+1455 | |         SignedT = isize,
+...    |
+1475 | |         bound_condition = " on 64-bit targets",
+1476 | |     }
+     | |_____- in this macro invocation
+     = note: this warning originates in the macro `uint_impl` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: taking a mutable reference to a `const` item
+    --> crates/qboot-core/src/knowledge/store/question_pairs.rs:95:47
+     |
+  95 |         assert!(store.load_question_pair(&id, &mut usize::MAX).is_err());
+     |                                               ^^^^^^^^^^^^^^^
+     |
+     = note: each usage of a `const` item creates a new temporary
+     = note: the mutable reference will refer to this temporary, not the original `const` item
+note: `const` item defined here
+    --> /Users/atulsharma/.rustup/toolchains/stable-aarch64-apple-darwin/lib/rustlib/src/rust/library/core/src/num/uint_macros.rs:51:9
+     |
+  51 |           pub const MAX: Self = !0;
+     |           ^^^^^^^^^^^^^^^^^^^
+     |
+    ::: /Users/atulsharma/.rustup/toolchains/stable-aarch64-apple-darwin/lib/rustlib/src/rust/library/core/src/num/mod.rs:1452:5
+     |
+1452 | /     uint_impl! {
+1453 | |         Self = usize,
+1454 | |         ActualT = u64,
+1455 | |         SignedT = isize,
+...    |
+1475 | |         bound_condition = " on 64-bit targets",
+1476 | |     }
+     | |_____- in this macro invocation
+     = note: this warning originates in the macro `uint_impl` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: taking a mutable reference to a `const` item
+    --> crates/qboot-core/src/knowledge/store/question_pairs.rs:113:52
+     |
+ 113 |                     .load_question_pair(pair.id(), &mut usize::MAX)
+     |                                                    ^^^^^^^^^^^^^^^
+     |
+     = note: each usage of a `const` item creates a new temporary
+     = note: the mutable reference will refer to this temporary, not the original `const` item
+note: `const` item defined here
+    --> /Users/atulsharma/.rustup/toolchains/stable-aarch64-apple-darwin/lib/rustlib/src/rust/library/core/src/num/uint_macros.rs:51:9
+     |
+  51 |           pub const MAX: Self = !0;
+     |           ^^^^^^^^^^^^^^^^^^^
+     |
+    ::: /Users/atulsharma/.rustup/toolchains/stable-aarch64-apple-darwin/lib/rustlib/src/rust/library/core/src/num/mod.rs:1452:5
+     |
+1452 | /     uint_impl! {
+1453 | |         Self = usize,
+1454 | |         ActualT = u64,
+1455 | |         SignedT = isize,
+...    |
+1475 | |         bound_condition = " on 64-bit targets",
+1476 | |     }
+     | |_____- in this macro invocation
+     = note: this warning originates in the macro `uint_impl` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: associated function `block_reference` is never used
+   --> crates/qboot-core/src/knowledge/generation.rs:139:19
+    |
+ 33 | impl QuestionPairEvidence {
+    | ------------------------- associated function in this implementation
+...
+139 |     pub(crate) fn block_reference(id: &str, metadata: &[u8]) -> Result<String, ParseError> {
+    |                   ^^^^^^^^^^^^^^^
+    |
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: `qboot-core` (lib test) generated 8 warnings (1 duplicate)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 6.15s
+     Running unittests src/lib.rs (target/debug/deps/qboot_core-42371714ff1a0ef5)
+
+running 3 tests
+
+thread 'knowledge::store::question_pairs::tests::retained_pair_is_immutable_reopenable_and_does_not_become_a_user_source' (63615013) panicked at crates/qboot-core/src/knowledge/store/question_pairs.rs:40:53:
+called `Result::unwrap()` on an `Err` value: Parse(ParseError { code: "knowledge.store.integrity", path: ".qboot/knowledge", line: 1, message: "question pair storage is not implemented" })
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+thread 'knowledge::store::question_pairs::tests::pair_object_or_block_tampering_links_and_read_budgets_fail_closed' (63615012) panicked at crates/qboot-core/src/knowledge/store/question_pairs.rs:66:53:
+called `Result::unwrap()` on an `Err` value: Parse(ParseError { code: "knowledge.store.integrity", path: ".qboot/knowledge", line: 1, message: "question pair storage is not implemented" })
+
+thread 'knowledge::store::question_pairs::tests::interrupted_immutable_publication_retries_without_promoting_or_overwriting' (63615011) panicked at crates/qboot-core/src/knowledge/store/question_pairs.rs:110:59:
+called `Result::unwrap()` on an `Err` value: Parse(ParseError { code: "knowledge.store.integrity", path: ".qboot/knowledge", line: 1, message: "question pair storage is not implemented" })
+test knowledge::store::question_pairs::tests::interrupted_immutable_publication_retries_without_promoting_or_overwriting ... FAILED
+test knowledge::store::question_pairs::tests::pair_object_or_block_tampering_links_and_read_budgets_fail_closed ... FAILED
+test knowledge::store::question_pairs::tests::retained_pair_is_immutable_reopenable_and_does_not_become_a_user_source ... FAILED
+
+failures:
+
+failures:
+    knowledge::store::question_pairs::tests::interrupted_immutable_publication_retries_without_promoting_or_overwriting
+    knowledge::store::question_pairs::tests::pair_object_or_block_tampering_links_and_read_budgets_fail_closed
+    knowledge::store::question_pairs::tests::retained_pair_is_immutable_reopenable_and_does_not_become_a_user_source
+
+test result: FAILED. 0 passed; 3 failed; 0 ignored; 0 measured; 334 filtered out; finished in 0.01s
+
+error: test failed, to rerun pass `-p qboot-core --lib`

@@ -74,7 +74,23 @@ function Finding({
         {f.verdict.verdict === "verified" ? "evidence verified ✓" : `dropped: ${f.verdict.reason}`}
       </span>
       {verified && f.fix && <span className="muted small">Fix: {f.fix}</span>}
-      {verified && f.question && <span className="muted small">Ask: {f.question}</span>}
+      {verified && f.questionPrompt ? (
+        <>
+          <span className="muted small">Ask: {f.questionPrompt.question}</span>
+          <span className="muted small">Why: {f.questionPrompt.why}</span>
+          <span className="muted small">Recommended: {f.questionPrompt.proposed_default}</span>
+          <span className="muted small">
+            Why recommended: {f.questionPrompt.recommendation_reason}
+          </span>
+          <span className="muted small">Options: {f.questionPrompt.options.join(" · ")}</span>
+          <span className="muted small">You can also write your own answer.</span>
+        </>
+      ) : (
+        verified &&
+        f.question && (
+          <span className="muted small">Earlier question (needs framing): {f.question}</span>
+        )
+      )}
     </>
   );
   return (

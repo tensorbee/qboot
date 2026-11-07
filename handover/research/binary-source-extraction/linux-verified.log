@@ -1,0 +1,220 @@
+   Compiling qboot-core v0.1.0 (/work/crates/qboot-core)
+   Compiling qboot-extract-worker v0.1.0 (/work/crates/qboot-extract-worker)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 8.89s
+     Running unittests src/lib.rs (target/debug/deps/qboot_extract_worker-860373ea0f5d0961)
+
+running 11 tests
+test xml::tests::entity_processing_and_xml_resource_limits_fail_closed ... ok
+test xml::tests::unsupported_word_content_and_invalid_main_structure_cannot_claim_complete ... ok
+test xml::tests::hidden_and_dynamic_content_is_explicitly_incomplete ... ok
+test xml::tests::declared_legacy_encodings_cannot_silently_change_source_meaning ... ok
+test docx::tests::namespaced_body_headers_and_footnotes_retain_exact_paragraph_anchors ... ok
+test docx::tests::tables_are_explicitly_partial_and_revisions_or_unsafe_members_are_not_accepted ... ok
+test docx::tests::missing_referenced_stories_and_invalid_main_parts_cannot_claim_complete_extraction ... ok
+test pdf::tests::inline_images_without_xobjects_cannot_claim_complete_extraction ... ok
+test docx::tests::archive_population_and_actual_xml_decompression_are_bounded ... ok
+test pdf::tests::real_pdf_text_has_original_page_anchors_and_unicode ... ok
+test pdf::tests::image_only_and_mixed_pdf_pages_never_claim_complete_text ... ok
+
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running unittests src/main.rs (target/debug/deps/qboot_extract_worker-907dee614e4df82d)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/engine.rs (target/debug/deps/engine-64fdaa8a00b7d76e)
+
+running 2 tests
+test extracted_document_is_published_with_a_durable_inventory_checkpoint ... ok
+test a_changed_document_cannot_receive_an_old_result_and_only_one_job_runs ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.90s
+
+     Running tests/limits.rs (target/debug/deps/limits-7d0d13cc322cb5f9)
+
+running 2 tests
+test resource_probe_child ... ok
+test installed_limits_really_refuse_allocation_and_terminate_cpu_work ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.00s
+
+     Running tests/process.rs (target/debug/deps/process-0b93367c84e852dc)
+
+running 4 tests
+test dropping_an_extraction_future_terminates_its_owned_process_group ... ok
+test oversized_frames_hanging_workers_and_cancellation_do_not_publish_sources ... ok
+test actual_process_acknowledges_limits_and_extracts_pdf_and_docx_with_raw_binding ... ok
+test no_document_bytes_are_sent_without_an_installed_limit_ack ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.52s
+
+   Doc-tests qboot_extract_worker
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Compiling qboot-core v0.1.0 (/work/crates/qboot-core)
+   Compiling qboot-testkit v0.1.0 (/work/crates/qboot-testkit)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 19.74s
+     Running unittests src/lib.rs (target/debug/deps/qboot_core-95be69e262581ac4)
+
+running 43 tests
+test knowledge::catalogue::hashes::tests::independent_rejects_wrong_lengths ... ok
+test knowledge::catalogue::paths::tests::independent_accepts_lexically_safe_paths ... ok
+test knowledge::catalogue::hashes::tests::independent_accepts_lowercase_hex ... ok
+test knowledge::catalogue::paths::tests::independent_enforces_utf8_byte_boundaries ... ok
+test knowledge::catalogue::hashes::tests::independent_rejects_noncanonical_characters ... ok
+test knowledge::catalogue::paths::tests::independent_rejects_invalid_paths ... ok
+test knowledge::extractor::vm::tests::independent_rejects_non_ascii_signs_and_inner_tokens ... ok
+test knowledge::extractor::vm::tests::independent_accepts_six_ascii_whitespace_bytes_and_leading_zeros ... ok
+test knowledge::extractor::vm::tests::independent_checks_decimal_add_and_rounding_overflow ... ok
+test knowledge::extractor::vm::tests::independent_enforces_raw_256_byte_admission_before_trim ... ok
+test knowledge::information_id::tests::independent_accepts_plausible_information_ids ... ok
+test knowledge::extractor::tests::returned_content_must_obey_the_acknowledged_reduced_policy ... ok
+test knowledge::information_id::tests::independent_checks_byte_length_boundaries ... ok
+test knowledge::information_id::tests::independent_checks_every_ascii_byte_class ... ok
+test knowledge::information_id::tests::independent_rejects_unicode_whitespace_and_path_ids ... ok
+test knowledge::extractor::tests::limits_and_policy_identity_cannot_silently_expand ... ok
+test knowledge::extractor::tests::control_frames_are_bounded_before_publication_or_input_allocation ... ok
+test knowledge::scan::tests::failed_reads_consume_the_aggregate_budget_and_stop_further_reads ... ok
+test knowledge::scan::tests::descriptor_open_rejects_a_link_even_without_the_earlier_type_check ... ok
+test knowledge::store::presence::admission_tests::ownership_version_changes_are_recorded_and_observation_stamps_cannot_cross_epochs ... ok
+test knowledge::store::checkpoint::tests::cancellation_at_the_final_guard_preserves_the_live_checkpoint ... ok
+test knowledge::store::presence::prefix_advance_tests::a_damaged_presence_index_does_not_erase_access_to_retained_evidence ... ok
+test knowledge::store::checkpoint::tests::a_changed_checkpoint_or_foreign_intent_is_preserved_and_never_adopted ... ok
+test knowledge::store::presence::tests::missing_tail_is_detected_with_an_expected_head_and_generation_exhaustion_stops ... ok
+test knowledge::store::tests::dropping_the_writer_unlocks_even_if_a_spawn_inherited_its_descriptor ... ok
+test knowledge::store::presence::admission_tests::journal_admission_is_bounded_and_capacity_does_not_break_idempotence ... ok
+test knowledge::store::presence::supersession_tests::rehashing_cannot_revive_a_superseded_capture_inside_the_recorded_prefix ... ok
+test knowledge::store::presence::tests::changed_watch_generation_retains_captures_but_never_commits_stale_liveness ... ok
+test knowledge::store::tests::admission_preserves_replayability_and_capacity_does_not_block_idempotence ... ok
+test knowledge::store::presence::predecessor_tests::refresh_cannot_adopt_a_truncated_presence_tail_as_a_new_baseline ... ok
+test knowledge::store::checkpoint::tests::failed_authority_preserves_liveness_and_read_only_inspection_writes_nothing ... ok
+test knowledge::store::extraction::tests::replay_rejects_an_extraction_object_changed_between_verification_and_parsing ... ok
+test knowledge::store::tests::an_object_without_a_receipt_is_uncommitted_and_can_be_reused_after_a_crash ... ok
+test knowledge::store::presence::prefix_advance_tests::advancing_a_capture_prefix_also_revalidates_entries_not_in_the_delta ... ok
+test knowledge::store::presence::tests::unreported_changes_and_incomplete_confirmation_cannot_remove_known_sources ... ok
+test knowledge::store::presence::tests::interrupted_presence_publication_requires_reopen_and_replays_exactly_once ... ok
+test knowledge::store::presence::batch_tests::a_batch_still_rejects_predecessor_damage_before_committing_presence ... ok
+test knowledge::store::checkpoint::tests::uncertain_presence_publication_keeps_a_recoverable_exact_intent ... ok
+test knowledge::store::presence::tests::rehashed_foreign_receipts_and_impossible_removals_are_refused ... ok
+test knowledge::store::checkpoint::tests::reopening_recovers_each_exact_document_checkpoint_boundary ... ok
+test knowledge::store::tests::post_publication_errors_poison_the_writer_and_reopening_does_not_fork ... ok
+test knowledge::store::extraction::tests::binary_replay_admission_charges_repeated_raw_verification_before_publication ... ok
+test knowledge::store::presence::batch_tests::an_unchanged_refresh_validates_history_twice_not_once_per_document ... ok
+
+test result: ok. 43 passed; 0 failed; 0 ignored; 0 measured; 252 filtered out; finished in 0.51s
+
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.09s
+     Running unittests src/lib.rs (target/debug/deps/qboot_core-95be69e262581ac4)
+
+running 4 tests
+test engine::documents::tests::degraded_read_only_or_missing_checkpoint_cannot_refresh_or_adopt_history ... ok
+test engine::documents::tests::engine_tracking_preserves_originals_and_invalidates_stale_observations ... ok
+test engine::documents::tests::framework_writes_do_not_recursively_become_sources_and_ownership_changes_invalidate_cache ... ok
+test engine::documents::tests::native_watcher_reconciles_nested_sources_and_removals_without_a_model ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 291 filtered out; finished in 0.48s
+
+   Compiling qboot-core v0.1.0 (/work/crates/qboot-core)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 6.78s
+     Running tests/extracted.rs (target/debug/deps/extracted-4af1de80ee83a03b)
+
+running 8 tests
+test mismatched_raw_bytes_tampered_units_and_wrong_format_anchors_are_rejected ... ok
+test stale_raw_versions_and_wrong_extractor_identity_cannot_be_published ... ok
+test empty_binary_originals_can_record_extraction_needed_but_never_ready ... ok
+test utf8_receipt_encoding_stays_compatible_and_binary_units_enforce_budgets ... ok
+test rehashed_receipt_metadata_cannot_mislabel_the_extraction_outcome ... ok
+test docx_part_paragraph_anchors_and_empty_outcomes_are_explicit ... ok
+test extracted_units_remain_bound_to_retained_binary_bytes_across_reopening ... ok
+test rescanning_preserves_binary_extraction_and_raw_replacement_requires_extraction_again ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+
+     Running tests/interview.rs (target/debug/deps/interview-440ab31d5b148bd4)
+
+running 39 tests
+test a_pending_link_cannot_supply_a_user_fix_or_repair_context ... ok
+test editor_repair_stays_registered_when_a_real_prompt_input_changes_during_setup ... ok
+test editor_catch_up_can_accept_an_edit_before_its_notification_updates_the_hash_cache ... ok
+test an_empty_reviewed_round_counts_zero_without_bypassing_coverage ... ok
+test analysis_findings_that_need_a_decision_wait_in_the_panel ... ok
+test a_requirement_left_out_fails_precheck_and_is_repaired ... ok
+test duplicate_question_fails_precheck_and_a_repair_fixes_it ... ok
+test discarding_a_resumed_multi_output_review_clears_all_its_current_pointers ... ok
+test a_draft_cannot_overwrite_an_uploaded_source_at_its_canonical_destination ... ok
+test a_repair_too_large_for_the_context_escalates_and_keeps_the_draft ... ok
+test after_reopen_only_new_answers_are_analysed_and_assumptions_can_retire ... ok
+test a_blocking_finding_is_repaired_and_not_raised_again ... ok
+test a_failed_redraft_and_discard_preserve_last_successful_authorship ... ok
+test a_skipped_contradiction_is_not_raised_again ... ok
+test answers_in_the_app_and_in_the_file_behave_identically ... ok
+test escalation_override_is_refused_and_discard_clears_it ... ok
+test escalation_fix_it_myself_resumes_when_the_file_changes ... ok
+test escalation_retry_with_a_note_repairs_once_more ... ok
+test changed_prompt_bytes_are_rejected_before_an_ordinary_round_is_published ... ok
+test over_budget_context_is_refused_before_sending ... ok
+test evidence_kinds_an_analysis_cannot_carry_are_dropped ... ok
+test a_new_editor_save_cannot_be_clobbered_or_accepted_over_a_delayed_repair ... ok
+test fix_it_myself_observes_an_edit_even_if_an_older_notification_cached_the_same_bytes ... ok
+test stop_rule_same_signature ... ok
+test stop_rule_no_progress ... ok
+test stop_rule_cycle ... ok
+test stop_rule_attempt_cap ... ok
+test missing_assumption_fails_precheck_and_a_repair_fixes_it ... ok
+test playback_questions_are_answered_then_the_interview_reopens ... ok
+test playback_marks_redraws_and_diffs_exactly_the_changed_elements ... ok
+test repair_requests_carry_digest_and_ledger_and_no_earlier_messages ... ok
+test reviewer_calls_see_neither_the_author_reasoning_nor_other_lenses ... ok
+test findings_only_escalation_can_be_accepted_with_an_override ... ok
+test prose_review_repairs_an_unsupported_completion_claim_before_acceptance ... ok
+test explicit_prompt_references_outside_the_sidebar_cannot_change_during_a_call ... ok
+test unverified_findings_are_dropped_logged_and_never_block ... ok
+test three_rounds_reach_g3_and_stores_match_golden_files ... ok
+test vision_is_drafted_reviewed_and_approved_end_to_end ... ok
+test architecture_and_contracts_approve_then_go_stale_when_vision_changes ... ok
+
+test result: ok. 39 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 4.94s
+
+     Running tests/knowledge_checkpoint.rs (target/debug/deps/knowledge_checkpoint-317707c7e322f7c8)
+
+running 2 tests
+test a_tracked_reopen_cannot_adopt_a_truncated_presence_tail ... ok
+test a_tracked_reopen_refuses_a_missing_or_corrupt_checkpoint ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+
+     Running tests/knowledge_presence.rs (target/debug/deps/knowledge_presence-e28197638a3242c7)
+
+running 5 tests
+test incomplete_scans_preserve_the_last_committed_inventory ... ok
+test document_removal_changes_presence_without_erasing_the_retained_receipt ... ok
+test ownership_matches_are_present_but_not_reingested_and_outside_edits_are_distinguished ... ok
+test nested_updates_copies_and_renames_keep_distinct_sources_and_repeated_scans_are_idempotent ... ok
+test extraction_states_are_honest_and_original_bytes_remain_available ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+
+     Running tests/knowledge_store.rs (target/debug/deps/knowledge_store-0e72368daeec7dfa)
+
+running 8 tests
+test store_links_cannot_redirect_writes_and_existing_objects_are_never_overwritten ... ok
+test a_second_writer_and_write_through_a_read_only_handle_are_refused ... ok
+test idempotent_rescan_rechecks_objects_and_read_only_open_creates_nothing ... ok
+test tampered_receipt_metadata_and_missing_originals_fail_closed ... ok
+test a_pending_extraction_supersedes_the_previous_extracted_revision ... ok
+test captures_survive_reopening_with_exact_bytes_versions_and_receipt_time ... ok
+test rescan_is_idempotent_and_corrections_restore_history_without_replacing_it ... ok
+test changed_content_cannot_append_after_a_known_capture_prefix_is_damaged ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+
+    Checking qboot-core v0.1.0 (/work/crates/qboot-core)
+    Checking qboot-testkit v0.1.0 (/work/crates/qboot-testkit)
+    Checking qboot-extract-worker v0.1.0 (/work/crates/qboot-extract-worker)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 3.26s
+11381160

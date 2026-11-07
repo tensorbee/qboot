@@ -1,0 +1,61 @@
+   Compiling qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+   Compiling qboot-testkit v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-testkit)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 8.14s
+     Running unittests src/lib.rs (target/debug/deps/qboot_core-42371714ff1a0ef5)
+
+running 5 tests
+test knowledge::preview::tests::independent_character_boundaries_do_not_expand_to_graphemes ... FAILED
+test knowledge::preview::tests::independent_empty_zero_whitespace_nul_bom_and_crlf_are_exact ... FAILED
+test knowledge::preview::tests::independent_fixed_multibyte_boundaries_and_maximum_limit ... FAILED
+test knowledge::preview::tests::the_disputed_five_byte_example_preserves_the_accent ... FAILED
+test knowledge::preview::tests::independent_scalar_boundary_oracle_for_every_short_input_limit ... FAILED
+
+failures:
+
+---- knowledge::preview::tests::independent_character_boundaries_do_not_expand_to_graphemes stdout ----
+
+thread 'knowledge::preview::tests::independent_character_boundaries_do_not_expand_to_graphemes' (64029079) panicked at crates/qboot-core/src/knowledge/preview.rs:46:5:
+assertion `left == right` failed
+  left: ("", false)
+ right: ("e", true)
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- knowledge::preview::tests::independent_empty_zero_whitespace_nul_bom_and_crlf_are_exact stdout ----
+
+thread 'knowledge::preview::tests::independent_empty_zero_whitespace_nul_bom_and_crlf_are_exact' (64029080) panicked at crates/qboot-core/src/knowledge/preview.rs:32:5:
+assertion `left == right` failed
+  left: ("", false)
+ right: ("", true)
+
+---- knowledge::preview::tests::independent_fixed_multibyte_boundaries_and_maximum_limit stdout ----
+
+thread 'knowledge::preview::tests::independent_fixed_multibyte_boundaries_and_maximum_limit' (64029081) panicked at crates/qboot-core/src/knowledge/preview.rs:22:9:
+assertion `left == right` failed: limit 0
+  left: ("", false)
+ right: ("", true)
+
+---- knowledge::preview::tests::the_disputed_five_byte_example_preserves_the_accent stdout ----
+
+thread 'knowledge::preview::tests::the_disputed_five_byte_example_preserves_the_accent' (64029083) panicked at crates/qboot-core/src/knowledge/preview.rs:77:2:
+assertion `left == right` failed
+  left: ("", false)
+ right: ("héll", true)
+
+---- knowledge::preview::tests::independent_scalar_boundary_oracle_for_every_short_input_limit stdout ----
+
+thread 'knowledge::preview::tests::independent_scalar_boundary_oracle_for_every_short_input_limit' (64029082) panicked at crates/qboot-core/src/knowledge/preview.rs:68:13:
+assertion `left == right` failed: "ASCII\r\n\0 ", 0
+  left: false
+ right: true
+
+
+failures:
+    knowledge::preview::tests::independent_character_boundaries_do_not_expand_to_graphemes
+    knowledge::preview::tests::independent_empty_zero_whitespace_nul_bom_and_crlf_are_exact
+    knowledge::preview::tests::independent_fixed_multibyte_boundaries_and_maximum_limit
+    knowledge::preview::tests::independent_scalar_boundary_oracle_for_every_short_input_limit
+    knowledge::preview::tests::the_disputed_five_byte_example_preserves_the_accent
+
+test result: FAILED. 0 passed; 5 failed; 0 ignored; 0 measured; 340 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `-p qboot-core --lib`

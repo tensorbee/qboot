@@ -80,10 +80,18 @@ task cards) go through the review loop with their own lenses (spec/15 §2). Its 
 Questions created by contradictions, playback `?tmp` tags, review findings
 `question_for_user`, spec-writer/story-splitter `new_questions` or a user note are
 written to `docs/interview/<scope>/adhoc.md` (same marker format as a round file,
-`<!-- qboot:round layer=… number=0 -->`), and `answer_ref` points there. Missing
-fields are filled as: contradictions → `category = "contradictions"`,
-`why` = the explanation, `proposed_default = ""` (no default; `default` is not a valid
-answer when empty); review findings → `category` = the lens, `why` = the claim.
+`<!-- qboot:round layer=… number=0 -->`), and `answer_ref` points there.
+Every new model question supplies plain-English `question`, `why` (decision impact),
+`recommendation_reason`, two to six distinct `options`, and `proposed_default`
+exactly equal to one offered option. Canonical `why` retains impact and the exact
+recommendation reason together; legacy wording and v1 premise fingerprints remain
+unchanged. Contradictions retain their explanation/between IDs and category
+`contradictions`; review questions retain their lens as category. Never invent a
+recommendation from a finding's suggested fix. A legacy or fix-only finding needs
+a bounded, blind-reviewed framing operation before it can become a new question.
+Every card offers explicit recommendation acceptance, choices and free entry;
+recommendations are never submitted automatically. A late answer response may
+clear only the submitted context/revision, preserving newer unsent drafts.
 `round` = the current round number. Answers in `adhoc.md` are ingested by
 `IngestAnswers` together with the current round. Any new open question while the
 layer is in `playback`, `drafting` or `review` offers `Reopen` (the layer cannot pass
@@ -156,7 +164,9 @@ Story interviews use layer code `STY` for their IDs (`Q-STY-001`, `R-STY-001`,
 `PlanSprint0` requires backlog `approved`. It produces walking-skeleton task cards:
 repository structure, one end-to-end path through every container in the
 architecture with no business logic, `scripts/check.sh` wired into a CI script,
-and `sprints/sprint-0/plan.md` listing the cards in dependency order. After this,
+and `sprints/sprint-0/plan.md` listing the cards in dependency order. Sprint 0
+cards live under `sprints/sprint-0/tasks/TASK-NNN.md`, outside the frozen backlog
+artifact set (user decision, 5 November 2026). After this,
 `state.project.sprint0_ready = true`.
 
 ## 8. `state.toml`
