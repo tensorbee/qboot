@@ -14,3 +14,8 @@ Git has one registered worktree, the active qboot tree. No stale worktree was
 found, and no worktree/code/evidence/pilot/bundle was deleted. Future validations
 must rebuild local Docker images rather than assuming the deleted cache exists.
 Continue inspecting and reclaiming obsolete task resources as requested.
+
+The resume inventory found eight containers belonging to other projects and no
+qboot container to remove. Current validation created no Docker stack or worktree.
+Temporary source-proof trees, frozen model probe and both CI scheduling wrappers
+were removed after their checks. Preserve the active build caches and evidence.

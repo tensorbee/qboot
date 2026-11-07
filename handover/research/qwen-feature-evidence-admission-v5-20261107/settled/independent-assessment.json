@@ -1,0 +1,14 @@
+{
+  "review_subject": "one faithfulness admission unit only",
+  "accepted_unit": true,
+  "elapsed_ms": 141616,
+  "candidate_unchanged": true,
+  "candidate_hash": "c878ea83f464993df42fc7065b1d42866de3d41e6495f4c903cc2f92d2ed5c1f",
+  "logical_calls": 1,
+  "transport_attempts": 1,
+  "published_proposal": false,
+  "findings": [],
+  "limits": "No whole-design acceptance, target code, author repair, real operator approval or frontier-level qualification. This control cannot publish; normal Engine still requires five lenses.",
+  "mechanical_guard_result": "Explicit-contract contrast is admitted without invented evidence or retry; no blanket rejection.",
+  "remaining_semantic_limit": "The saved candidate still lacks a named wrap-mode test intention. No testability/whole-design certification is inferred from this lens."
+}

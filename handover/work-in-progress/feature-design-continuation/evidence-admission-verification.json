@@ -1,0 +1,32 @@
+{
+  "source_commit": "d54179d769b5773278e99ec272ead7e6aefed668",
+  "source_manifest_sha256": "02cc3fe99f452919be0c3d41e8139fa8a9a873bdbfb9f06e37209f880c3b4e88",
+  "matching_source_inputs": 747,
+  "full_ci_passed": true,
+  "ci_stages": [
+    "fmt",
+    "clippy",
+    "test",
+    "insta",
+    "bindings",
+    "lint",
+    "format",
+    "typecheck",
+    "vitest",
+    "e2e",
+    "schemas"
+  ],
+  "ci_elapsed_seconds": 671.9,
+  "full_ci_log_sha256": "59a1b3395238cb58993ee628c84cf728377e8522dc6bb083419524abdd248919",
+  "core_tests": 386,
+  "feature_proposal_tests": 12,
+  "ui_tests": 61,
+  "browser_performance_checks": 232,
+  "p95_ms": 4,
+  "thousand_row_scroll_fps": 60,
+  "maximum_dom_rows": 38,
+  "temporary_ci_wrapper_removed": true,
+  "temporary_frozen_probe_removed": true,
+  "both_diagnostic_projects_unchanged": true,
+  "limits": "Current macOS development source only; no whole-feature/frontier-level Qwen qualification, native interaction, Linux/Windows or release distribution."
+}

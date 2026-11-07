@@ -1,0 +1,62 @@
+{
+  "scope": "Read-only one-lens admission controls using unchanged saved Qwen output. The development harness narrows to faithfulness; the Engine still requires all five lenses and this control cannot publish. Not whole-design or whole-feature qualification.",
+  "cases": {
+    "sparse": {
+      "original_project": "handover/research/qwen-feature-design-diagnostic-20261107/project",
+      "saved_call": "handover/research/qwen-feature-design-diagnostic-20261107/project/.qboot/log/calls/20261107T150852-repairer-01M6V8WAADZF160MJT1R9CHEZ9.json",
+      "saved_call_sha256": "81dcf920029a2f74c405ff92a1dd26d80f910f65b7acde546ac19d886e4d7c19",
+      "canonical_copy_hashes": {
+        "Cargo.toml": "31acb3342bbd2f4dd0afab85f83c3302fc0216db0038273a09cd0ac33889e3b2",
+        "CONVENTIONS.md": "9c2f9fdcd03594c3c480e741c7b0311d8d172f46e92523fc91de53fdc6611c65",
+        "qboot.toml": "48d8ec42f5545736feebbd79e34033b1ca4d0aeb190a8589dabaad710096fd0d",
+        ".qboot/ids.toml": "bd5bbc90ff4c4594446ecfada15d5dca6b898eb2a851692be7c3dddf24b29871",
+        ".qboot/state.toml": "b832bccbe161baa9294b7cc1b402df7b7a5afab8db7e70e6fd4351feedb9481d",
+        "backlog/backlog.toml": "3bfcc561283e15597635efbb8b64ccaef80f0fba959fad115a7c7533a90a6e7f",
+        "docs/requirements.md": "c51b59d00d05c682e39372dee667dda3332148bdfee03d8ef55f2e87620a1b97",
+        "docs/architecture.md": "b99ec513bf32cd690e002be995ce4c0993fb49568790736703369071349004c8",
+        "docs/assumptions.md": "cbca7f4e2eb9a01d0b0f05bcc49082ee9ff8191c6dd9fb28cd646b7f810dd941",
+        "docs/requirements.toml": "9c45357fa5beb57cb85f31f79fe9c4aebadedb815b1cc45a0b822e775d384f46",
+        "docs/intake.md": "5d7c72476483cc2c49c1b2aa24d5ccb23bd27243ec9fa3930bf358fcd2c0cb73",
+        "docs/questions.md": "f98fa85462b0b39a9a84e556ced8ad38550ca04d740e5914ce98e138334f7426",
+        "docs/assumptions.toml": "fd91808252ed549ca43966106a64f58162ce2a43a74f94362950d4bd9a16282b",
+        "docs/questions.toml": "504128c5f3980b1a73d72c9cd9956c2775ccd044052f51dd966f5d1b832f51a4",
+        "scripts/check.sh": "c34927a1ef2fe87b446aba740916715a11db2444b799d30f84ecef7d91b6b117",
+        "src/lib.rs": "a33db20869249b28af01c8e0cde00b70a603f5aa4bb715aae2044b84dbdd9c8e",
+        "backlog/stories/STORY-001.md": "f83ef827f2738667286e8433cf1b5abede11478e1425361422894bd55b6a2bbd"
+      }
+    },
+    "settled": {
+      "original_project": "handover/research/qwen-feature-design-review-v2-20261107/settled/project",
+      "saved_call": "handover/research/qwen-feature-design-review-v2-20261107/settled/project/.qboot/log/calls/20261107T160933-repairer-01M6VCBE1XM1N048SCY71MZBF1.json",
+      "saved_call_sha256": "5e62fba5d3f5ce0fe9e30cfa42e6a0c2213b2adb14a5a33035c7e5f62a9cedec",
+      "canonical_copy_hashes": {
+        "Cargo.toml": "31acb3342bbd2f4dd0afab85f83c3302fc0216db0038273a09cd0ac33889e3b2",
+        "CONVENTIONS.md": "9c2f9fdcd03594c3c480e741c7b0311d8d172f46e92523fc91de53fdc6611c65",
+        "qboot.toml": "48d8ec42f5545736feebbd79e34033b1ca4d0aeb190a8589dabaad710096fd0d",
+        ".qboot/ids.toml": "bd5bbc90ff4c4594446ecfada15d5dca6b898eb2a851692be7c3dddf24b29871",
+        ".qboot/state.toml": "6e755f4a5ebd81c54d2d4c86d58baa67820b0ce99d63dd8030608109386fc592",
+        "backlog/backlog.toml": "3bfcc561283e15597635efbb8b64ccaef80f0fba959fad115a7c7533a90a6e7f",
+        "docs/requirements.md": "5e22e7f9369df0707482e4cc33f646923f5f69bd578dffd256404e8549736adb",
+        "docs/architecture.md": "b99ec513bf32cd690e002be995ce4c0993fb49568790736703369071349004c8",
+        "docs/assumptions.md": "cbca7f4e2eb9a01d0b0f05bcc49082ee9ff8191c6dd9fb28cd646b7f810dd941",
+        "docs/requirements.toml": "960cef97b420233af66d65c3262b844351242e7c49146b3e1b473a03b791b25e",
+        "docs/intake.md": "5d7c72476483cc2c49c1b2aa24d5ccb23bd27243ec9fa3930bf358fcd2c0cb73",
+        "docs/questions.md": "f98fa85462b0b39a9a84e556ced8ad38550ca04d740e5914ce98e138334f7426",
+        "docs/assumptions.toml": "fd91808252ed549ca43966106a64f58162ce2a43a74f94362950d4bd9a16282b",
+        "docs/questions.toml": "504128c5f3980b1a73d72c9cd9956c2775ccd044052f51dd966f5d1b832f51a4",
+        "scripts/check.sh": "c34927a1ef2fe87b446aba740916715a11db2444b799d30f84ecef7d91b6b117",
+        "src/lib.rs": "a33db20869249b28af01c8e0cde00b70a603f5aa4bb715aae2044b84dbdd9c8e",
+        "docs/contracts/arithmetic.md": "baf4e67848dab54eae4a1e788c8b9438b581eadec970bf5fc3f442ad4c27fdcb",
+        "backlog/stories/STORY-001.md": "f83ef827f2738667286e8433cf1b5abede11478e1425361422894bd55b6a2bbd"
+      }
+    }
+  },
+  "model_mode": "faithfulness",
+  "model_execution": "serial sparse then settled",
+  "review_deadline_seconds": 900,
+  "configured_retries": "ModelConfig default two output retries; actual captured configuration is authoritative.",
+  "source_commit": "d54179d769b5773278e99ec272ead7e6aefed668",
+  "source_manifest": "handover/work-in-progress/feature-design-continuation/evidence-admission-source-manifest.json",
+  "source_manifest_sha256": "02cc3fe99f452919be0c3d41e8139fa8a9a873bdbfb9f06e37209f880c3b4e88",
+  "probe_binary_sha256": "75255b519b83f78918b800e4491667c8b1925ede396f3f33063399c52624f756"
+}

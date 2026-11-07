@@ -1,8 +1,11 @@
 # Proposed next gate: admitting mandatory feature reviews
 
 Operator approved the recommended bounded-retry/stop rule on 7 November 2026.
-Implementation follows the active v4 controls/CI, without changing their live source.
-The current feature loop still retains
+Implemented in source checkpoint `d54179d` after the v4 controls/CI finished.
+Focused Engine/unit/mutation checks and live one-lens Qwen admission controls pass;
+renewed full CI and current native checks pass. The exact 747-input manifest,
+raw logs and verification record are in the continuation evidence directory.
+The legacy feature loop previously retained
 spec/15 semantics: only verified blocking findings force repair; unsupported
 findings are dropped and kept in the ledger. This note does not change that rule.
 

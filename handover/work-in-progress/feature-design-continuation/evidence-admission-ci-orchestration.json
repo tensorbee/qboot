@@ -1,0 +1,9 @@
+{
+  "real_pnpm": "/Users/atulsharma/.local/share/fnm/node-versions/v24.16.0/installation/bin/pnpm",
+  "real_pnpm_version": "11.8.0",
+  "wrapper_source": "#!/usr/bin/env python3\nimport json, os, pathlib, sys, time\nargs = sys.argv[1:]\nif args == ['-C', 'app', 'e2e']:\n    print('[validation scheduling] Waiting for both serial Qwen probes before real pnpm e2e.', flush=True)\n    until = time.monotonic() + 1800\n    while True:\n        try:\n            rows = json.loads(pathlib.Path('/Users/atulsharma/Documents/projects/tensorbee/qboot/handover/research/qwen-feature-evidence-admission-v5-20261107/process-results.json').read_text())\n            done = {row['case'] for row in rows} == {'sparse', 'settled'}\n        except (OSError, ValueError, KeyError, TypeError):\n            done = False\n        if done:\n            break\n        if time.monotonic() >= until:\n            raise SystemExit('Model-probe wait expired; browser checks were NOT run.')\n        time.sleep(5)\n    print('[validation scheduling] Both probes finished; executing real pnpm with unchanged arguments.', flush=True)\nos.execv('/Users/atulsharma/.local/share/fnm/node-versions/v24.16.0/installation/bin/pnpm', ['/Users/atulsharma/.local/share/fnm/node-versions/v24.16.0/installation/bin/pnpm', *args])\n",
+  "wrapper_sha256": "57b7056fe101bb49240edc571a5f7b41df843e620b22c7ff708bbc290df6b102",
+  "purpose": "Scheduling only: every invocation delegates to the real executable with unchanged arguments. Only e2e waits for both serial probes. No tests, assertions, masks or tolerances are removed or changed.",
+  "xtask_ci_exit": 0,
+  "temporary_wrapper_removed": true
+}

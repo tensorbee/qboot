@@ -1,186 +1,149 @@
-# Feature design continuation, 7 November 2026
+# Feature-design continuation, 7 November 2026
 
-Working branch: `m11-feature-design-proposals`, based on transfer commit
-`0999ef6c32f5d36e1851f0ce7b869c53ded0b8f3`. The five-file approved-story patch is
-already applied here. Do not apply it again. The original transfer bundle/main
-checkpoint is unchanged. M11 remains open.
+Implementation checkpoint: `d54179d769b5773278e99ec272ead7e6aefed668` on
+`m11-feature-design-proposals`, based on transfer commit
+`0999ef6c32f5d36e1851f0ce7b869c53ded0b8f3`. The resolver patch is already applied;
+do not apply it again. Original main/transfer bundle is unchanged. M11 remains open.
 
-## Implemented on this branch
+The approved evidence-admission guard is implemented, passes focused checks and
+live local-Qwen admission controls, and is included in the current native bundle.
+Final guard CI passes in `evidence-admission-full-ci.log` (671.9 seconds): 386 core,
+61 UI and all 232 browser/performance checks, p95 = 4 ms. All 747 source hashes match;
+both diagnostic projects are unchanged and all temporary probe/CI wrappers are removed.
+See `evidence-admission-verification.json`.
 
-- The borrowed approved-story resolver checks canonical membership, exact loaded
-  and approved bytes, parsed anchors, bounded reads and retained witnesses.
-- The feature packet binds approved story/ACs and recorded upstream documents,
-  selected canonical stores, observed manifests/source/guidance and explicitly
-  missing or unclassified assurance registries. Rust `crates/<member>/src/` and
-  member manifests are included. Unregistered uploads are not promoted.
-- Reads have a 128-file/16 MiB phase quota, 1 MiB per file, at most 512 inventory
-  paths and 12,000 packet tokens. The final assembled prompt must also fit its
-  model budget. Required inputs are not truncated. Unsupported files remain
-  explicitly uninspected; no relevance or guard-applicability certification exists.
-- `ProposeFeatureDesign` is a real typed Engine operation. A dedicated schema and
-  prompt propose LLD behaviour/AC mapping, interfaces/errors, state/data, boundaries,
-  dependencies, assurance notes, test intentions, citations, questions and upstream
-  changes. Five mandatory blind lenses follow deterministic checks and bounded
-  repair. All five lenses review the whole draft using ordinary findings. Each
-  question also receives its own prose assessment with the original pointer and
-  complete normative inputs. Passing and failing assessments retain the full
-  candidate hash; publication requires exact coverage of every question.
-- The complete packet/candidate/ledger/blockers are saved as one immutable private
-  `.qboot/features/STORY-NNN/proposals/<run>.json`. Approved files, IDs, sprint state
-  and Git refs are untouched. Review acceptance never grants implementation rights.
-  Questions and upstream changes remain proposals, not operator answers.
-- Feature review kind/scope pairing, original resume identity/witnesses and source
-  freshness are checked. Custom author/reviewer/repairer templates cannot omit the
-  packet. Reviewers must receive the candidate; repairers must receive the
-  candidate, failures and history. Every role receives the exact story parameter.
+## Implemented boundary
 
-## Verification and evidence
+- A borrowed approved-story resolver binds exact canonical Backlog membership,
+  approved bytes, loaded raw hashes, parsed anchors and retained freshness witnesses.
+- A literal feature packet includes story/ACs, selected canonical stores, recorded
+  approved upstream documents, observed manifests/source/guidance and explicitly
+  missing or unclassified assurance registries. Rust workspace member sources and
+  manifests are included. Unregistered uploads are never promoted.
+- Packet reads have 128-file/16 MiB phase quotas, 1 MiB per file, 512 inventory paths
+  and 12,000 packet tokens. The final prompt must also fit. Normative inputs are
+  never truncated. Unsupported paths remain uninspected; relevance selection and
+  guard applicability are not certified. G11/StageInputs have separate capture rules.
+- Typed `ProposeFeatureDesign` runs deterministic coverage/citation/question checks,
+  five blind whole-design lenses and one independent assessment for each original
+  `/questions/N`. Only the proposed candidate narrows for question units; required
+  inputs remain complete. Passing assessments bind the complete candidate version.
+- Custom prompts must retain the packet, reviewers must receive the candidate, and
+  repairers must receive candidate/failures/history. Original scope/resume/source
+  witnesses are retained rather than recaptured after outside edits.
+- Mandatory feature critics validate allowed evidence and literal bindings before
+  admission. Invalid evidence retries the same critic within the existing model
+  output limit. Exhaustion stops unreviewed without author repair. Valid negative
+  reviews remain negative; reported severity and legacy review rules are unchanged.
+  Question check evidence derives from that exact response and selected unit only.
+- Interrupted feature records are unpassed and list completed whole-design lenses
+  only. Publication requires every question assessment and all five lenses on the
+  exact accepted candidate. One immutable private record retains packet, candidate,
+  ledger and blockers; it writes no canonical IDs, approved design, sprint or Git.
+  Review acceptance is never implementation authority.
 
-The approved feature evidence-admission guard is implemented. Two real runtime
-regressions failed before it was wired; all twelve feature integration tests and
-four admission unit tests now pass. A single-check dispatch mutation produced the
-expected runtime failure, then exact source restoration passed. Invalid evidence
-retries only that critic under the configured model-output limit. Exhaustion records
-an unpassed, unreviewed attempt with completed lenses only; valid negative findings
-retain their severity and operator-stop semantics. Legacy reviews retain their
-existing rule. New full CI/native qualification is pending for this guard source.
+## Current verification
 
-The prior v4 macOS ARM64 app builds at 25.19 MiB, passes strict local ad-hoc
-signature verification and completes real embedded-worker PDF/DOCX jobs (two and
-three units). `question-units-native-validation.json` binds the earlier result to all 746
-source inputs. The later `semantic-guidance-native-validation.json` binds the
-same checks to the refined reviewer guidance. Pre-guard v4 app SHA256:
-`bc235a6fcd5cd99cb4d0baf28cc8fe598c968bc11b2b66e3a7e184939c6b9669`.
-Embedded worker SHA256:
+All twelve Engine feature-proposal tests and four admission unit tests pass.
+Runtime red-first checks and single-check dispatch removal demonstrate enforcement;
+exact restoration passes. Valid negative/operator-decision and negative question
+assessment cases are admitted without retrying them until pass. Strict core/all-target
+lint and generated bindings pass. The earlier two needless-borrow lint diagnostics
+are preserved separately from the corrected pass.
+
+All 45 fixture exports are structurally accounted for: hashes/receipt-key ordering,
+one real role and two initialization paths. Eleven Sources baseline changes are
+confined to receipt/version metadata rows; both contact sheets were visually reviewed.
+All 20 Sources checks pass. No assertion, mask or tolerance was changed. Raw logs
+and captured Playwright error contexts retain their original whitespace; the explicit
+whitespace audit verifies every other committed file without normalizing evidence.
+
+The final 25.21 MiB macOS ARM64 app passes strict local ad-hoc signature verification
+and real embedded-worker PDF/DOCX jobs (two and three units).
+`evidence-admission-native-validation.json` binds 747 matching inputs to source
+checkpoint `d54179d`. App SHA256:
+`f7cf83364260359ce137cdf5eb052263b99db7d1a66c653dd67cb41a7a3e850a`.
+Embedded release worker SHA256:
 `cc8960e9701c942519c36d44850311f5ab073bbb7f39b4f9d545dba8ecec79bf`.
-This does not claim native UI interaction, notarization or Linux/Windows validation.
+This is development packaging, not native interaction, notarization or distribution.
 
-Focused controls pass: five execution, eight source, eight packet and nine proposal
-integration tests; six private resolver/packet/publication tests; seven
-question-assessment unit tests; five model-schema tests. The first current full CI
-(`question-units-final-full-ci.log`) passed strict Rust lint, workspace tests,
-snapshots, bindings, TypeScript and all 61 UI checks, then failed nine Sources
-screenshots (220 browser checks passed; three did not run). All 36 failure files
-are retained in `question-units-browser-failure/`. Visual inspection and exact
-pixel audits establish that all eleven baseline changes from the original
-checkpoint are confined to receipt/version metadata rows. Source content and
-original document hashes are unchanged. The 20 Sources checks pass after renewal;
-no assertions, masks or tolerances changed. Refined-guidance full CI passed in
-`semantic-guidance-full-ci.log` (986.4 seconds including model wait): 382 core,
-61 UI and all 232 browser/performance checks, p95 = 4 ms. This is the exact v4
-source, before the newly approved guard. `run-quiet-ci.py` delegates every step to real tools
-with unchanged arguments, delaying only browser launch until both serial probes
-finish. Its orchestration record captures the exact temporary scheduling wrapper,
-real pnpm version, child exit status and cleanup. No check is replaced or skipped.
+`run-evidence-ci.py` runs real `cargo xtask ci`, delegating all pnpm calls to the
+real executable with unchanged arguments. Only browser launch waits for both serial
+model controls; no check is replaced or skipped. The orchestration record retains
+the exact scheduling wrapper, tool version, child exit and temporary cleanup.
 
-Earlier logs remain historical: `whole-lld-full-ci.log` reached 231 browser passes
-but missed the strict performance threshold at p95 = 16 ms (required < 16 ms).
-A quiet rerun passed all 232 checks at p95 = 4 ms. The first broader v1 run also
-failed receipt screenshots, and `full-ci-paused.log` was deliberately stopped at
-the user's pause request. None is relabelled as a green full run for this source.
+Historical v4 guidance source passed full CI in 986.4 seconds including model wait:
+382 core, 61 UI and 232 browser/performance checks, p95 = 4 ms. Its exact source delta
+reconstructs all 746 manifest hashes. Earlier failed receipt screenshots, the
+p95 = 16 ms failure, quiet p95 = 4 ms rerun, compile mistakes, socket refusal and
+user-paused run are preserved and never relabelled as current full success.
 
-Actual runtime reds precede kind/scope, resume binding, duplicate packet-input,
-Rust-workspace selection and schema registration fixes. Single-check mutations
-removed final packet freshness, citation-version equality and accepted-question
-review coverage; the unchanged negative controls failed, then exact original
-source bytes were restored. Separate runtime reds cover whole-design/question
-routing, per-question units and required candidate context in custom templates. The
-manifests and raw logs distinguish runtime failures from the initial test-code
-compile mistakes and sandbox socket refusal. No test assertion was weakened.
+## Qwen evidence and limitations
 
-The new real-Qwen run is in
-`../../research/qwen-feature-design-diagnostic-20261107/`. It uses a fresh synthetic
-approved story and automatic qboot packet, not the original pilot or an end-to-end
-owner-intent qualification. The first citation restriction triggered repair; the
-repaired draft reached critique. All five lenses returned no findings.
-Independent debug execution exposes a problem with its unqualified total-function
-claim. The draft does acknowledge debug overflow panics; do not misreport that it
-denied them. The run completed in 704.5 seconds with seven logical/transport calls
-and saved a reviewed private proposal. Independent semantic quality failed; this
-does not increase the six accepted coding helpers. The exact result is in
-`independent-assessment.json`. The compact
-source delta was applied in scratch and all 29 hashes verified; scratch was removed.
+- [v1 generation](../../research/qwen-feature-design-diagnostic-20261107/): automatic
+  packet, bounded repair and five empty reviews saved a reviewed draft, but independent
+  quality failed. The draft asserts unsupported approval/total-return claims while
+  acknowledging debug panic. An exact-source overflow control disproves total return.
+- [v2 generation](../../research/qwen-feature-design-review-v2-20261107/): sparse policy
+  ambiguity stops unreviewed at the repair cap. The settled control times out during
+  its second review. The repairer returned the author's unchanged candidate; it did
+  not add clarification. Separate correction records preserve the original mistaken
+  human assessment and prove equality; raw calls are unchanged.
+- [v3 units](../../research/qwen-feature-question-units-v3-20261107/): the ambiguous
+  question is blocked; the unchanged settled candidate passes five lenses. A separate
+  [known-bad regression](../../research/qwen-feature-semantic-regression-20261107/)
+  still passes incorrectly, with two minor findings and missed total-return claims.
+- [v4 guidance](../../research/qwen-feature-semantic-review-v4-20261107/): an actual
+  runtime failure precedes the targeted instruction change, with engine severity
+  semantics preserved. The unchanged bad draft is rejected in 829.5 seconds with a
+  verified internal contradiction; the explicit-contract contrast passes in 672.9
+  seconds, retaining minor placement/wrap-test findings. Some other blocking findings
+  have nonliteral evidence and are dropped under the then-current rule.
+- [v5 admission](../../research/qwen-feature-evidence-admission-v5-20261107/): one
+  faithfulness unit per unchanged candidate, same frozen executable, no publication.
+  The bad case's invented quote is rejected; one retry supplies a valid blocking
+  finding and remains negative (68.1 seconds, one logical/two transport calls). The
+  explicit-contract contrast passes that unit without retry (141.6 seconds). The
+  temporary executable is removed. These partial controls cannot establish whole-LLD
+  acceptance; the normal Engine still requires all five lenses and every question.
 
-## Still required
+These use synthetic preapproved projects, not real operator approval or held-out
+features. The settled candidate lacks a named wrap-mode test intention and is not
+certified gold. Local identity is observed, not a weight pin or Doctor qualification.
+Concurrent compilation/load makes timings unsuitable for causal comparisons. Console
+`budget=0` is unset development-adapter metadata; captured requests/configuration are
+authoritative. Accepted Qwen coding helpers remain six. No target code is rewritten.
 
-This branch has no feature-proposal screen, canonical question promotion/answer
-activation, feature microtask generation/approval/execution, classified skills and
-guards, or sprint verification/review/close. Private draft questions are not a second
-canonical question tracker. Proposal resume/recovery UI and retention of structured
-review failures when freshness prevents proposal publication also need work; raw
-model call logs retain those requests/responses. Linux/Windows qualification, native interaction and remaining release acceptance
-are pending. The current local native package check above supersedes older native
-build proof only for this exact source.
+## Remaining work
 
-Renew broad checks, inspect any generated receipt/image changes, record independent
-Qwen findings, then continue the LLD → microtask → approved execution path. Accepted
-Qwen coding-helper count remains six. The original Sprint 0 pilot stays stopped
-until the smaller-task workflow is ready and the operator explicitly revisits it.
+Feature UI, canonical question promotion/typed answers, approved microtask generation
+and execution, selective skills/guard registries, independent microscope and sprint
+verification/review/close remain open. Preserve exact displayed/proposal/input
+witnesses. Structured failure-ledger retention after freshness/cancellation and
+resume/recovery UI need work; raw calls survive. Linux/Windows, native interaction
+and remaining release acceptance are unqualified for this source.
 
-The revised reviewer instructions distinguish approved contracts from observed
-signatures and challenge universal claims. v2 fresh generation controls are complete
-in `../../research/qwen-feature-design-review-v2-20261107/`: the ambiguous case
-exhausted its bounded review and remained unreviewed; the explicitly settled case
-was cancelled after the 1,200-second harness deadline during its second review.
-That positive control is inconclusive. Its reviewer requested clearer integration
-test placement even though conventions already covered it; blocking severity is
-debatable. A later direct comparison proved that the repairer returned the author's
-unchanged candidate. It did not add clarification. Separate evaluation-correction
-records preserve and correct the earlier human assessment; raw logs are unchanged. Neither result is a new coding qualification.
+The evidence stopping-rule choice is settled: bounded same-unit retry, then
+unreviewed stop; valid negatives and legacy rules are preserved. Do not ask again.
+The [guard design record](../../research/feature-review-evidence-admission-20261107.md)
+and [source review](source-review-20261107.md) explain its limits. Literal citations
+and repeated critics do not prove meaning. Continue toward explicit contract claims
+and qboot-generated precise tasks, then a fresh owner-intent → Qwen-only feature
+qualification. The original Sprint 0 pilot stays stopped until the smaller-task
+workflow is ready and the operator explicitly revisits it.
 
-v3 read-only controls are complete in
-`../../research/qwen-feature-question-units-v3-20261107/`. The unchanged ambiguous
-question was blocked in 79.7 seconds (one logical call, two transport attempts),
-with original question pointer and the same required-input hash as v2. All five
-whole-design lenses accepted the unchanged settled candidate returned by the v2
-repairer in
-557.0 seconds (five logical/transport calls). No author/repair call or proposal
-publication occurred. The settled candidate lacks a named test intention for
-wrapping with overflow checks disabled; these controls do not certify exhaustive
-boundary coverage. Fixtures had synthetic preapproved contracts, not real operator
-approval. Changes in prompts, scope and concurrent load prevent causal speed or
-quality comparisons. Exact raw calls, independent assessments and apply/hash-verified
-source deltas are preserved. Console `budget=0` in this development adapter means
-unset display metadata; actual request budgets come from captured configuration.
-Never rewrite the accepted v1 diagnostic or relabel these controls as frontier-level
-quality. Accepted coding-helper count stays six.
+Resource cleanup is recorded in `../resource-cleanup-20261107/`: nine obsolete qboot
+containers, four images and dangling cache were removed, recovering about 111 GiB
+at that check. No stale worktree was found. Other projects and unknown/data volumes
+were preserved. Temporary proof trees, frozen probe and CI wrappers are removed;
+retain active caches, immutable evidence, pilot and original bundle.
 
-The unchanged v1 bad candidate passed a further v3 whole-design regression in
-`../../research/qwen-feature-semantic-regression-20261107/` (588.8 seconds): two
-source-attribution findings were minor and no lens challenged universal total-return
-claims. Independent quality failed. That result produced an actual runtime red
-before refining the model's correctness/severity and evidence instructions; engine
-severity semantics remain unchanged. The paired v4 controls are in
-`../../research/qwen-feature-semantic-review-v4-20261107/`. The unchanged bad candidate
-now stops as unreviewed in 829.5 seconds, five logical/transport calls, with a verified
-blocking internal contradiction from the gaps lens. No timeout, author rewrite or
-publication occurred. Some other blocking findings still have nonliteral evidence
-and are dropped; some suggested fixes remain inadequate. This is one specific
-regression pass, not general reliability. The explicit-contract contrast passed all five lenses in 672.9 seconds, five
-logical/transport calls. It retains minor findings about placement and wrap-mode
-coverage. Its previously noted absent wrap-mode test intention means it is not a
-certified gold candidate.
+## Restore the portable continuation
 
-A concrete next-gate proposal is
-[`feature-review-evidence-admission-20261107.md`](../../research/feature-review-evidence-admission-20261107.md).
-The operator approved bounded retry of invalid mandatory feature-review evidence,
-then stopping as unreviewed if it remains invalid. The feature-scope exception is
-now implemented and focused controls pass; full renewed qualification is pending.
-Legacy reviews retain their existing rules. This choice is settled; do not ask again.
-
-
-Resource cleanup is recorded in `../resource-cleanup-20261107/`: nine obsolete
-containers, four qboot images and dangling cache were removed; host free space rose
-about 111 GiB. No stale Git worktree was found. Preserve active/unknown data and
-immutable evidence; reclaim only confirmed obsolete owned resources.
-
-## Portable continuation checkpoint
-
-The separately named incremental bundle `handover/qboot-m11-feature-design-20261107.bundle`
-contains this branch's commits after `0999ef6c32f5d36e1851f0ce7b869c53ded0b8f3`.
-It requires that baseline history; it does not replace the original self-contained
-`qboot-transfer-20261107.bundle`. Copy both bundles and checksums. After cloning the
-original bundle as described in `handover/CLAUDE-TRANSFER.md`, from the new clone:
+`handover/qboot-m11-feature-design-20261107.bundle` carries this branch after baseline
+`0999ef6c`. It requires the original self-contained `qboot-transfer-20261107.bundle`;
+keep both and their checksums. Clone the original as described in
+`handover/CLAUDE-TRANSFER.md`, then from the clone:
 
 ```sh
 shasum -a 256 -c ../qboot-m11-feature-design-20261107.bundle.sha256
@@ -190,9 +153,8 @@ git switch m11-feature-design-proposals
 git status --short
 ```
 
-The paths assume the bundles sit beside the new `qboot/` directory. Copy the
-optional `.bundle.verification.json` record as well; transport files are deliberately
-ignored by Git to avoid recursive bundles and self-referential checksums. Rebuild tools
-and dependencies on the destination. No old `/tmp` path or removed Docker image
-is required. A bundle verification record and checksums are kept beside the bundle;
-no push, merge, tag or pilot restart is part of this checkpoint.
+These paths assume bundles sit beside the new `qboot/` folder. Copy the optional
+`.bundle.verification.json` record too. Transport files are ignored to avoid recursive
+bundles/self-referential hashes. Rebuild on the destination; no `/tmp` path, local
+binary or deleted Docker image is required. No push, merge, tag or pilot restart
+is part of this checkpoint.

@@ -1,0 +1,10 @@
+[
+  {
+    "case": "sparse",
+    "exit_code": 0
+  },
+  {
+    "case": "settled",
+    "exit_code": 0
+  }
+]

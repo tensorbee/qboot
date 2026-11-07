@@ -7,7 +7,8 @@ reviews are implemented. Refined reviewer guidance rejects the unchanged known-b
 draft and accepts the explicit-contract contrast, with the documented limitations.
 That v4 source passes full CI and native checks. The subsequently approved feature
 evidence-admission gate passes focused runtime red/green and mutation controls;
-its renewed full CI/native checks are pending. Valid negative findings and legacy
+its renewed full CI/native checks pass (386 core, 61 UI, 232 browser/performance,
+p95 = 4 ms; local signed-development bundle with real PDF/DOCX jobs). Valid negative findings and legacy
 review behaviour are preserved. Feature execution/UI and M11 remain incomplete.
 
 ## Verified decision-packet integration, 7 November

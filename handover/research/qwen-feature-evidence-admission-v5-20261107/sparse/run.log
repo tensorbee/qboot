@@ -1,0 +1,8 @@
+progress {"runId":"20261107181934-feature_design-99ca","artifact":".qboot/features/STORY-001/proposals/20261107181934-feature_design-99ca.json","state":"precheck","attempt":1,"maxAttempts":1,"failing":0,"lens":null}
+progress {"runId":"20261107181934-feature_design-99ca","artifact":".qboot/features/STORY-001/proposals/20261107181934-feature_design-99ca.json","state":"critique","attempt":1,"maxAttempts":1,"failing":0,"lens":null}
+progress {"runId":"20261107181934-feature_design-99ca","artifact":".qboot/features/STORY-001/proposals/20261107181934-feature_design-99ca.json","state":"critique","attempt":1,"maxAttempts":1,"failing":0,"lens":"faithfulness"}
+model {"type":"started","callId":"01M6VKSGMC8QW1K64VXRQJ28CT","role":"reviewer","estPromptTokens":4631,"budget":0}
+model {"type":"retry","callId":"01M6VKSGMC8QW1K64VXRQJ28CT","attempt":2,"reason":"model.semantic_invalid: /findings/0/evidence: Evidence does not verify: the excerpt \"R-CON-001 text: \"add returns the arithmetic sum of its two inputs.\" — no types are stated\" is not in the artifact. Use exact text from this unit or a permitted active ID/current check. Preserve valid findings and their severity; this retry requests admissible evidence, not a passing verdict."}
+model {"type":"finished","callId":"01M6VKSGMC8QW1K64VXRQJ28CT","promptTokens":4977,"completionTokens":630,"estimated":false,"elapsedMs":67961}
+progress {"runId":"20261107181934-feature_design-99ca","artifact":".qboot/features/STORY-001/proposals/20261107181934-feature_design-99ca.json","state":"escalate","attempt":1,"maxAttempts":1,"failing":1,"lens":null}
+outcome false

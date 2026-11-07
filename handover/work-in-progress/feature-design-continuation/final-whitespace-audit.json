@@ -1,0 +1,14 @@
+{
+  "scope": "Validation-results commit after d54179d",
+  "raw_log_warning_paths": [
+    "handover/work-in-progress/feature-design-continuation/evidence-admission-full-ci.log",
+    "handover/work-in-progress/feature-design-continuation/evidence-admission-native-build.log"
+  ],
+  "all_other_staged_files_check_exit": 0,
+  "raw_evidence_preserved": true,
+  "raw_git_check_output": "handover/work-in-progress/feature-design-continuation/evidence-admission-full-ci.log:2156: trailing whitespace.\n+[WebServer] [plugin builtin:vite-reporter] \nhandover/work-in-progress/feature-design-continuation/evidence-admission-native-build.log:39: trailing whitespace.\n+[plugin builtin:vite-reporter] \nhandover/work-in-progress/feature-design-continuation/evidence-admission-native-build.log:63: new blank line at EOF.\n",
+  "log_sha256": {
+    "handover/work-in-progress/feature-design-continuation/evidence-admission-full-ci.log": "59a1b3395238cb58993ee628c84cf728377e8522dc6bb083419524abdd248919",
+    "handover/work-in-progress/feature-design-continuation/evidence-admission-native-build.log": "d1fe8b669ba727dc5e70decb2f1f7281d0793a8758c36d0bdc2b7bfb61c13289"
+  }
+}

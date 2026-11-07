@@ -5,7 +5,8 @@ Current branch continuation:
 Approved-story packets and private reviewed LLD proposals are implemented. The v4
 semantic-review guidance source passed paired development controls, full CI and
 native checks. The operator-approved evidence-admission gate is implemented with
-focused positive/negative and mutation controls; renew its broad/native validation.
+focused positive/negative and mutation controls. Renewed full CI and native checks
+pass: 386 core, 61 UI, 232 browser/performance, p95 = 4 ms; real PDF/DOCX jobs.
 Feature UI, canonical answer activation, microtasks, assurance and sprint closure
 remain open. Do not reapply the old isolated resolver patch to this branch.
 

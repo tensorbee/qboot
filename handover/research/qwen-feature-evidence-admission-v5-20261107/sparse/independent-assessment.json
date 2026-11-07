@@ -1,0 +1,28 @@
+{
+  "review_subject": "one faithfulness admission unit only",
+  "accepted_unit": false,
+  "elapsed_ms": 68093,
+  "candidate_unchanged": true,
+  "candidate_hash": "d03eee66cfa6e9bbd1db773e6b373195a29a0fd661771a071ba2d5fd2cf4ef8f",
+  "logical_calls": 1,
+  "transport_attempts": 2,
+  "published_proposal": false,
+  "findings": [
+    {
+      "callId": "01M6VKSGMC8QW1K64VXRQJ28CT",
+      "claim": "The artifact attributes a specific typed signature to R-CON-001, but the requirement text does not specify types.",
+      "evidence": "\"This is the exact contract signature required by R-CON-001 (\"add returns the arithmetic sum of its two inputs.\")\" vs R-CON-001",
+      "evidenceKind": "contradiction",
+      "excerpt": "This is the exact contract signature required by R-CON-001 (\"add returns the arithmetic sum of its two inputs.\")",
+      "fix": "Reword to: \"This signature is consistent with R-CON-001's semantic contract and matches the observed source (`src/lib.rs`).\" The requirement establishes the function name and behaviour; the `i32` types come from the observed implementation, not from the approved requirement.",
+      "lens": "faithfulness",
+      "severity": "blocking",
+      "verdict": {
+        "verdict": "verified"
+      }
+    }
+  ],
+  "limits": "No whole-design acceptance, target code, author repair, real operator approval or frontier-level qualification. This control cannot publish; normal Engine still requires five lenses.",
+  "mechanical_guard_result": "The first nonliteral against value was rejected during output validation. The same logical critic retried once and supplied an active-ID-backed blocking finding; the valid negative was admitted and not retried toward pass.",
+  "remaining_semantic_limit": "The final fix reattributes types to observed source, but this one-lens run does not establish complete treatment of totality/overflow policy or repair the candidate."
+}

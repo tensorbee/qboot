@@ -32,3 +32,10 @@ v4 checks. A future precision gate should make public-contract claims explicit,
 retain their approved/observed/proposed basis, and surface missing owner policy
 before microtask generation. Adding more blind critics alone is not qualification.
 This is a design direction for remaining M11 work, not an activated schema or policy.
+
+Follow-up: the operator approved bounded feature-evidence admission. Source
+checkpoint d54179d implements it, with runtime red/green, dispatch mutation and
+valid-negative controls. The live one-lens Qwen check rejects an invented quotation,
+retries the same critic and admits its corrected negative finding. Full current
+CI and native checks pass. This closes the mechanical evidence-admission gap, not
+the independent semantic correctness or whole-feature qualification requirement.

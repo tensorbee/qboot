@@ -1,0 +1,21 @@
+{
+  "source_commit": "d54179d769b5773278e99ec272ead7e6aefed668",
+  "source_manifest_sha256": "02cc3fe99f452919be0c3d41e8139fa8a9a873bdbfb9f06e37209f880c3b4e88",
+  "matching_source_inputs": 747,
+  "application_sha256": "f7cf83364260359ce137cdf5eb052263b99db7d1a66c653dd67cb41a7a3e850a",
+  "embedded_worker_sha256": "cc8960e9701c942519c36d44850311f5ab073bbb7f39b4f9d545dba8ecec79bf",
+  "jobs": [
+    {
+      "format": "pdf",
+      "outcome": "ready",
+      "units": 2
+    },
+    {
+      "format": "docx",
+      "outcome": "ready",
+      "units": 3
+    }
+  ],
+  "strict_local_ad_hoc_signature_verified": true,
+  "limits": "macOS ARM64 development bundle only; no native UI interaction, notarization, distribution or Linux/Windows qualification."
+}
