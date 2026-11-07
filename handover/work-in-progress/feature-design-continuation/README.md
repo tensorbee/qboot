@@ -146,7 +146,7 @@ keep both and their checksums. Clone the original as described in
 `handover/CLAUDE-TRANSFER.md`, then from the clone:
 
 ```sh
-shasum -a 256 -c ../qboot-m11-feature-design-20261107.bundle.sha256
+(cd .. && shasum -a 256 -c qboot-m11-feature-design-20261107.bundle.sha256)
 git bundle verify ../qboot-m11-feature-design-20261107.bundle
 git fetch ../qboot-m11-feature-design-20261107.bundle refs/heads/m11-feature-design-proposals:refs/heads/m11-feature-design-proposals
 git switch m11-feature-design-proposals
