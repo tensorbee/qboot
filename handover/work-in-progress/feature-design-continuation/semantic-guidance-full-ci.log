@@ -1,0 +1,2422 @@
+== fmt ==
+== clippy ==
+    Checking qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+   Compiling qboot-app v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-app)
+    Checking qboot-testkit v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-testkit)
+    Checking qboot-extract-worker v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-extract-worker)
+    Checking qboot-model v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-model)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 1m 17s
+== test ==
+   Compiling qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+   Compiling qboot-app v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-app)
+   Compiling qboot-testkit v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-testkit)
+   Compiling qboot-extract-worker v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-extract-worker)
+   Compiling qboot-model v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-model)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1m 25s
+     Running unittests src/lib.rs (target/debug/deps/qboot_app-c525d0b26af5f78a)
+
+running 6 tests
+test notifications::tests::notices_respect_focus_and_the_users_setting ... ok
+test menu::tests::menu_ids_round_trip ... ok
+test prefs::tests::invalid_or_out_of_range_values_fall_back ... ok
+test prefs::tests::round_trip_preserves_unknown_tables ... ok
+test projects::source_job_tests::source_jobs_are_window_scoped_cancelled_on_close_and_cleared_only_by_their_owner ... ok
+test extractor::tests::prepared_application_payload_is_pinned_and_tampering_is_rejected ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.50s
+
+     Running unittests src/main.rs (target/debug/deps/qboot_app-16102d22fe6b138d)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/bindings.rs (target/debug/deps/bindings-0dac04fe3dd0dee3)
+
+running 1 test
+test bindings_are_up_to_date ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 41.95s
+
+     Running unittests src/lib.rs (target/debug/deps/qboot_core-7874f6088ad34751)
+
+running 382 tests
+test capabilities::tests::names_by_host_port_model ... ok
+test code_loop::red_reports::pytest_requires_one_failed_case_and_rejects_skips_and_collection_errors ... ok
+test assets::tests::prompt_list_matches_assets ... ok
+test blocks::tests::lines_point_at_source ... ok
+test assets::tests::template_list_matches_assets ... ok
+test code_loop::red_reports::vitest_requires_the_named_failed_assertion_and_its_stub_origin ... ok
+test capabilities::tests::round_trips ... ok
+test conduct::code::configuration::tests::declarations_preserve_inheritance_without_inventing_effective_configuration ... ok
+test conduct::code::configuration::tests::pinned_configuration_is_literal_data_and_fully_charged_to_the_author_budget ... ok
+test conduct::code::configuration::tests::facts_refuse_changed_removed_inserted_and_nonordinary_manifests ... ok
+test blocks::tests::document_blocks_snapshot ... ok
+test conduct::removal_tests::removals_cannot_cross_a_linked_parent ... ok
+test calls::tests::retry_export_preserves_each_response_and_never_overwrites ... ok
+test conduct::code::configuration::tests::custom_code_prompts_cannot_drop_mandatory_inputs_to_fit_a_budget ... ok
+test config::tests::every_descriptor_has_a_value ... ok
+test config::tests::defaults_when_no_files ... ok
+test config::tests::broken_toml_reports_its_line ... ok
+test config::tests::model_keys_go_to_the_project_and_ui_keys_to_the_user ... ok
+test config::tests::extra_body_and_role_temperatures_apply ... ok
+test config::tests::project_overrides_user_overrides_default ... ok
+test config::tests::validation_rules ... ok
+test config::tests::unknown_keys_warn_with_line_and_invalid_values_error_with_allowed_values ... ok
+test contracts_check::tests::check_skips_when_there_are_no_rust_blocks ... ok
+test config::tests::set_creates_the_file_and_round_trips_through_load ... ok
+test conduct::code::configuration::tests::manifest_and_task_admission_bounds_fail_closed ... ok
+test config::tests::set_preserves_comments_and_unknown_keys ... ok
+test contracts_check::tests::extract_rewrites_signatures_and_maps_lines ... ok
+test contracts_check::tests::missing_names_reads_cargo_json ... ok
+test contracts_check::tests::stubs_plain_and_generic ... ok
+test docs::tests::g5_code_followed_by_traced_list_still_fails ... ok
+test contracts_check::tests::task_stub_syntax_preserves_unknown_types_and_rejects_incomplete_or_excessive_input ... ok
+test docs::tests::g5_code_followed_by_traced_paragraph_passes ... ok
+test docs::tests::g5_code_followed_by_untraced_paragraph_fails ... ok
+test docs::tests::g5_code_inside_traced_list_item_passes ... ok
+test docs::tests::g5_code_inside_untraced_list_item_fails ... ok
+test docs::tests::g5_exempt_heading ... ok
+test docs::tests::g5_incomplete_tag_reports_unknown ... ok
+test docs::tests::g5_indented_code_needs_a_traced_paragraph ... ok
+test docs::tests::g5_one_passing_tag_is_enough ... ok
+test docs::tests::g5_open_questions_and_out_of_scope_are_not_exempt ... ok
+test docs::tests::g5_rendered_vision_passes ... ok
+test docs::tests::g5_superseded_beats_unknown_in_the_same_statement ... ok
+test contracts_check::tests::recursive_syntax_is_refused_before_entering_the_parser ... ok
+test docs::tests::g5_superseded_id_with_replacement ... ok
+test docs::tests::g5_tag_needs_every_id_active ... ok
+test docs::tests::g5_superseded_id_without_replacement ... ok
+test docs::tests::g5_text_before_first_heading_is_ignored ... ok
+test docs::tests::g5_table_body_rows ... ok
+test docs::tests::g5_unknown_id ... ok
+test docs::tests::g5_untraced_list_item_and_nested_item ... ok
+test docs::tests::g5_untraced_paragraph ... ok
+test docs::tests::g5_untraced_snippet_truncates_at_60 ... ok
+test docs::tests::g6_complete_vision_passes ... ok
+test docs::tests::g6_code_block_counts_as_content ... ok
+test docs::tests::g6_duplicate_heading ... ok
+test docs::tests::g6_empty_heading ... ok
+test docs::tests::g6_empty_non_goals_passes ... ok
+test docs::tests::g6_heading_out_of_order ... ok
+test docs::tests::g6_headings_match_case_insensitively ... ok
+test docs::tests::g6_missing_heading ... ok
+test docs::tests::g6_unexpected_heading_is_a_warning ... ok
+test docs::tests::render_code_without_language ... ok
+test docs::tests::render_vision_exact ... ok
+test docs::tests::templates_for_each_document_kind ... ok
+test docs::tests::render_contract_marker_carries_form ... ok
+test docs::tests::spec_draft_deserialises_schema_defaults ... ok
+test doctor::tests::poll_reports_online_offline_and_unlisted ... ok
+test doctor::tests::context_shortfall_offers_the_served_value ... ok
+test drafting::tests::adr_slugs_ignore_the_number_prefix ... ok
+test doctor::tests::all_pass_writes_capabilities_and_streams_progress ... ok
+test drafting::tests::contract_headings_name_their_form ... ok
+test conduct::code::configuration::tests::aggregate_reads_and_emitted_facts_share_bounded_admission ... ok
+test doctor::tests::unlisted_model_offers_a_listed_qwen ... ok
+test contracts_check::tests::check_reports_a_type_error_at_the_doc_line ... ok
+test contracts_check::tests::check_stubs_undefined_types ... ok
+test engine::source_views::tests::inactive_queries_do_not_create_a_store_or_adopt_legacy_documents ... ok
+test conduct::decision_packet::tests::a_packet_edit_after_freezing_cannot_become_the_call_binding ... ok
+test engine::documents::tests::degraded_read_only_or_missing_checkpoint_cannot_refresh_or_adopt_history ... ok
+test conduct::decision_packet::tests::resumed_packets_keep_the_original_token_after_a_late_edit ... ok
+test engine::tests::ignores_scratch_and_logs ... ok
+test engine::tests::pending_notifications_reject_links_and_oversized_files_before_hashing ... ok
+test engine::source_views::tests::corrupt_checkpoint_is_paused_without_read_side_repair ... ok
+test engine::tests::project_writes_and_views_refuse_outside_links ... ok
+test engine::watch::census::tests::limits_fail_instead_of_returning_a_partial_map_and_private_history_is_not_walked ... ok
+test engine::watch::census::tests::same_size_edits_restored_mtime_modes_and_replacements_remain_distinct ... ok
+test engine::watch::census::tests::links_special_files_and_large_files_are_observed_without_opening_contents ... ok
+test engine::watch::tests::access_is_ignored_but_pathless_rescan_errors_and_ancestors_invalidate ... ok
+test engine::watch::tests::a_queued_worker_cannot_resume_a_replacement_repair_registration ... ok
+test engine::watch::tests::incomplete_census_preserves_baseline_and_readiness_recovers_only_on_success ... ok
+test engine::watch::tests::metadata_only_notifications_reload_even_when_bytes_are_unchanged ... ok
+test engine::documents::tests::framework_writes_do_not_recursively_become_sources_and_ownership_changes_invalidate_cache ... ok
+test engine::watch::tests::raw_notifications_invalidate_before_debounce_and_overflow_fails_closed ... ok
+test engine::watch::tests::notification_reads_share_a_byte_budget_and_never_cache_partial_files ... ok
+test evidence::tests::check_matches_failing_prefix_or_not ... ok
+test evidence::tests::contradiction_may_quote_the_inputs_but_an_excerpt_may_not ... ok
+test engine::watch::tests::worker_does_not_keep_the_project_alive_or_wait_for_sender_disconnect ... ok
+test evidence::tests::contradiction_with_active_and_inactive_id ... ok
+test evidence::tests::contradiction_with_second_excerpt ... ok
+test evidence::tests::counterexample_is_dropped ... ok
+test evidence::tests::excerpt_doc_name_matches_file_name ... ok
+test evidence::tests::excerpt_found_despite_whitespace ... ok
+test evidence::tests::excerpt_is_case_sensitive ... ok
+test evidence::tests::excerpt_not_found ... ok
+test evidence::tests::excerpt_too_short ... ok
+test evidence::tests::excerpt_unknown_doc_searches_every_doc ... ok
+test evidence::tests::malformed_evidence_is_dropped ... ok
+test evidence::tests::normalise_collapses_whitespace ... ok
+test evidence::tests::missing_id_cases ... ok
+test engine::documents::tests::engine_tracking_preserves_originals_and_invalidates_stale_observations ... ok
+test engine::watch::tests::in_flight_hash_observations_cannot_hide_repairs_or_flood_the_command_queue ... ok
+test engine::source_views::tests::restoring_registered_bytes_preserves_history_without_claiming_the_file_was_removed ... ok
+test execution::plan::tests::member_reads_share_one_byte_budget_and_refuse_before_io_when_exhausted ... ok
+test engine::documents::tests::native_watcher_reconciles_nested_sources_and_removals_without_a_model ... ok
+test engine::source_views::tests::selected_history_is_retained_across_corrections_removals_and_read_only_reopen ... ok
+test execution::publication::batch::admission_tests::a_foreign_edit_while_preparing_the_payload_is_preserved ... ok
+test execution::publication::batch::admission_tests::repeated_observations_share_one_quota_and_zero_refuses_before_io ... ok
+test execution::publication::batch::admission_tests::untrusted_serialized_layouts_do_not_produce_an_admitted_batch ... ok
+test execution::publication::batch::legacy_path_tests::legacy_code_filename_with_hash_is_not_treated_as_a_document_fragment ... ok
+test execution::publication::batch::reserved_path_tests::targets_cannot_alias_private_staging_or_the_pending_slot ... ok
+test execution::publication::batch::target_tests::a_new_file_or_mode_change_after_admission_is_preserved ... ok
+test execution::publication::batch::tests::a_target_changed_after_the_authority_check_is_not_overwritten ... ok
+test execution::publication::batch::tests::invalid_staging_ids_and_duplicate_paths_refuse_before_staging ... ok
+test execution::publication::batch::tests::strict_publication_requires_the_payload_but_legacy_recovery_can_reconstruct_it ... ok
+test execution::publication::wire_tests::legacy_staged_write_encoding_preserves_exact_field_order_and_bytes ... ok
+test export::tests::diagram_export_is_separate_and_keeps_approved_source_unchanged ... ok
+test execution::plan::tests::a_reviewed_proposal_is_not_an_executable_plan ... ok
+test feature_design::packet::tests::exhausted_or_failed_source_reads_cannot_start_another_disk_read ... ok
+test feature_design::packet::tests::edits_after_reading_are_not_adopted_as_a_new_packet_baseline ... ok
+test feature_design::tests::a_failed_lookup_burns_the_shared_buffer_phase_budget ... ok
+test feature_design::proposal::tests::a_complete_design_review_cannot_publish_unreviewed_questions ... ok
+test feature_design::tests::no_budget_refuses_before_a_source_lookup_and_oversized_reads_burn_it ... ok
+test formats::doc::tests::parses_header_title_and_sections ... ok
+test formats::doc::tests::story_needs_an_id ... ok
+test formats::markers::tests::errors_carry_file_and_line ... ok
+test formats::markers::tests::open_marker_quotes_when_needed ... ok
+test formats::markers::tests::parses_blocks_and_attrs ... ok
+test formats::markers::tests::plain_comments_and_crlf_free_text_are_untouched ... ok
+test feature_design::tests::changes_after_approval_or_exact_reads_are_never_recaptured ... ok
+test formats::markers::tests::set_content_changes_only_that_block ... ok
+test formats::markers::tests::writes_unchanged_input_byte_for_byte ... ok
+test formats::round::tests::answer_content_cannot_escape_its_block_or_create_framework_markers ... ok
+test formats::round::tests::answer_grammar ... ok
+test formats::round::tests::errors_point_at_lines ... ok
+test formats::round::tests::parses_header_questions_and_answers ... ok
+test formats::round::tests::set_answer_keeps_user_text_and_adds_missing_blocks ... ok
+test formats::stores::tests::errors_have_lines ... ok
+test formats::stores::tests::every_store_round_trips ... ok
+test formats::stores::tests::requirements_round_trip_and_keep_unknown_keys ... ok
+test formats::trace::tests::finds_trace_tags_and_skips_links ... ok
+test formats::trace::tests::id_references_have_lines ... ok
+test formats::trace::tests::recognises_ids ... ok
+test formats::views::tests::views_snapshot ... ok
+test formats::markers::tests::round_trips ... ok
+test fsio::confined::append::tests::append_rejects_links_hardlinks_and_changed_baselines ... ok
+test fsio::confined::append::tests::concurrent_append_or_replacement_preserves_other_writes_and_reports_conflict ... ok
+test fsio::tests::closing_a_project_lock_releases_it_despite_an_inherited_descriptor ... ok
+test fsio::tests::atomic_write_and_tags ... ok
+test fsio::tests::project_lock_never_truncates_linked_outside_files ... ok
+test fsio::tests::second_lock_is_refused_until_released ... ok
+test hash::tests::artifacts_follow_spec_04_section_10 ... ok
+test hash::tests::hash_ignores_other_layers_and_changes_with_own_artifacts ... ok
+test ids::tests::allocates_padded_and_never_reuses ... ok
+test hash::tests::virtual_paths_are_canonical_and_layer_scoped ... ok
+test init::plan::tests::a_destination_created_after_preflight_is_never_replaced ... ok
+test init::plan::tests::an_invalid_plan_cannot_publish_files_before_receipt_admission ... ok
+test init::plan::tests::a_gitignore_edit_after_preflight_stops_without_rewriting_the_prefix ... ok
+test init::plan::tests::invalid_or_overlapping_kept_paths_are_rejected_before_mutations ... ok
+test intake::tests::every_defaulted_optional_answer_is_an_assumption ... ok
+test intake::tests::languages_pick_templates_and_checks ... ok
+test intake::tests::sixteen_questions_in_order ... ok
+test intake::tests::validation_reports_every_problem_by_question ... ok
+test knowledge::catalogue::hashes::tests::independent_accepts_lowercase_hex ... ok
+test knowledge::catalogue::hashes::tests::independent_rejects_noncanonical_characters ... ok
+test knowledge::catalogue::hashes::tests::independent_rejects_wrong_lengths ... ok
+test knowledge::catalogue::paths::tests::independent_accepts_lexically_safe_paths ... ok
+test knowledge::catalogue::paths::tests::independent_enforces_utf8_byte_boundaries ... ok
+test knowledge::catalogue::paths::tests::independent_rejects_invalid_paths ... ok
+test knowledge::extractor::tests::control_frames_are_bounded_before_publication_or_input_allocation ... ok
+test knowledge::extractor::tests::limits_and_policy_identity_cannot_silently_expand ... ok
+test knowledge::extractor::tests::returned_content_must_obey_the_acknowledged_reduced_policy ... ok
+test knowledge::extractor::vm::tests::independent_accepts_six_ascii_whitespace_bytes_and_leading_zeros ... ok
+test knowledge::extractor::vm::tests::independent_checks_decimal_add_and_rounding_overflow ... ok
+test knowledge::extractor::vm::tests::independent_enforces_raw_256_byte_admission_before_trim ... ok
+test knowledge::extractor::vm::tests::independent_rejects_non_ascii_signs_and_inner_tokens ... ok
+test knowledge::generation::fragment::tests::independent_admits_exact_raw_byte_boundary_and_rejects_one_byte_more ... ok
+test knowledge::generation::fragment::tests::independent_preserves_crlf_indentation_attributes_and_eof_without_outside_text ... ok
+test knowledge::generation::fragment::tests::independent_preserves_real_generated_contradiction_and_review_bodies ... ok
+test knowledge::generation::fragment::tests::independent_rejects_duplicate_matching_questions_and_whole_round_parse_failures ... ok
+test knowledge::generation::fragment::tests::independent_selects_exact_question_only_and_does_not_invent_id_policy ... ok
+test knowledge::generation::tests::exact_decorated_block_and_semantic_context_round_trip_without_reconstruction ... ok
+test knowledge::generation::tests::malformed_mismatched_and_over_budget_pairs_cannot_be_retained_as_valid_data ... ok
+test knowledge::generation::tests::whole_round_capture_binds_header_location_and_preserves_the_actual_fragment ... ok
+test knowledge::information_id::tests::independent_accepts_plausible_information_ids ... ok
+test knowledge::information_id::tests::independent_checks_byte_length_boundaries ... ok
+test knowledge::information_id::tests::independent_checks_every_ascii_byte_class ... ok
+test knowledge::information_id::tests::independent_rejects_unicode_whitespace_and_path_ids ... ok
+test knowledge::input::evidence::tests::independent_accepts_full_lowercase_hex_alphabet ... ok
+test knowledge::input::evidence::tests::independent_binds_each_field_and_optional_presence ... ok
+test knowledge::input::evidence::tests::independent_known_sha256_json_tuple_vectors ... ok
+test knowledge::input::evidence::tests::independent_rejects_invalid_required_and_optional_digests ... ok
+test knowledge::input::row::tests::independent_copies_exact_semantics_and_supplied_scope ... ok
+test knowledge::input::row::tests::independent_ignores_nonsemantic_metadata_without_claiming_authority ... ok
+test knowledge::input::row::tests::independent_propagates_fingerprint_failures_and_allows_empty_optional_fields ... ok
+test knowledge::input::row::tests::independent_requires_exact_layer_and_story_scope ... ok
+test knowledge::input::tests::clear_skip_option_and_free_text_retain_the_existing_answer_grammar ... ok
+test knowledge::input::tests::default_answer_identity_changes_when_its_question_premise_changes ... ok
+test knowledge::input::tests::fabricated_bindings_unsafe_references_and_oversized_context_fail_closed ... ok
+test knowledge::preview::tests::independent_character_boundaries_do_not_expand_to_graphemes ... ok
+test knowledge::preview::tests::independent_empty_zero_whitespace_nul_bom_and_crlf_are_exact ... ok
+test knowledge::preview::tests::independent_fixed_multibyte_boundaries_and_maximum_limit ... ok
+test knowledge::preview::tests::independent_scalar_boundary_oracle_for_every_short_input_limit ... ok
+test knowledge::preview::tests::the_disputed_five_byte_example_preserves_the_accent ... ok
+test init::plan::tests::gitignore_newline_cases_preserve_the_user_prefix_and_add_only_missing_lines ... ok
+test knowledge::scan::tests::descriptor_open_rejects_a_link_even_without_the_earlier_type_check ... ok
+test knowledge::scan::tests::failed_reads_consume_the_aggregate_budget_and_stop_further_reads ... ok
+test knowledge::store::checkpoint::tests::cancellation_at_the_final_guard_preserves_the_live_checkpoint ... ok
+test knowledge::store::checkpoint::tests::a_changed_checkpoint_or_foreign_intent_is_preserved_and_never_adopted ... ok
+test knowledge::store::checkpoint::tests::failed_authority_preserves_liveness_and_read_only_inspection_writes_nothing ... ok
+test execution::plan::tests::a_backlog_copy_cannot_replace_the_approved_card ... ok
+test knowledge::store::checkpoint::tests::uncertain_presence_publication_keeps_a_recoverable_exact_intent ... ok
+test knowledge::store::checkpoint::tests::reopening_recovers_each_exact_document_checkpoint_boundary ... ok
+test knowledge::store::documents::tests::history_is_paged_and_confined_to_the_selected_origin_and_capture_prefix ... ok
+test knowledge::store::extraction::tests::replay_rejects_an_extraction_object_changed_between_verification_and_parsing ... ok
+test knowledge::store::inputs::tests::a_new_committed_event_has_a_new_citation_version_even_when_raw_receipt_is_reused ... ok
+test knowledge::store::inputs::tests::admission_cannot_append_an_event_that_exceeds_reopening_budget ... ok
+test execution::plan::tests::explicit_approval_resolves_exact_cards_without_changing_the_backlog ... ok
+test knowledge::store::inputs::tests::authority_drift_after_event_preserves_the_old_checkpoint_and_pending_intent ... ok
+test knowledge::store::extraction::tests::binary_replay_admission_charges_repeated_raw_verification_before_publication ... ok
+test engine::source_views::tests::preview_and_pages_are_bounded_and_capture_tails_are_not_observed_versions ... ok
+test knowledge::store::inputs::tests::conflicting_request_ids_stale_predecessors_and_unactivated_stores_are_refused ... ok
+test knowledge::store::inputs::tests::known_missing_or_malformed_input_checkpoints_are_never_recreated ... ok
+test knowledge::store::inputs::tests::linked_or_special_input_metadata_cannot_redirect_or_block_access ... ok
+test knowledge::store::inputs::tests::held_project_descriptor_cannot_be_redirected_by_replacing_its_old_path ... ok
+test knowledge::store::inputs::tests::uncommitted_capture_is_not_an_input_and_known_anchor_or_tail_loss_is_detected ... ok
+test conduct::sprint::tests::pending_plan_recovery_preserves_unexpected_metadata_and_source_edits ... ok
+test knowledge::store::inputs::tests::information_events_are_committed_and_idempotency_precedes_later_predecessors ... ok
+test knowledge::store::inputs::tests::repeated_receipts_do_not_allow_a_fabricated_original_byte_count ... ok
+test knowledge::store::presence::admission_tests::ownership_version_changes_are_recorded_and_observation_stamps_cannot_cross_epochs ... ok
+test knowledge::store::inputs::tests::unrecorded_event_after_an_intent_is_preserved_and_cannot_be_adopted ... ok
+test knowledge::store::presence::admission_tests::journal_admission_is_bounded_and_capacity_does_not_break_idempotence ... ok
+test knowledge::store::presence::prefix_advance_tests::a_damaged_presence_index_does_not_erase_access_to_retained_evidence ... ok
+test knowledge::store::presence::predecessor_tests::refresh_cannot_adopt_a_truncated_presence_tail_as_a_new_baseline ... ok
+test knowledge::store::presence::supersession_tests::rehashing_cannot_revive_a_superseded_capture_inside_the_recorded_prefix ... ok
+test execution::plan::tests::resolving_a_plan_cannot_rebase_outside_edits ... ok
+test knowledge::store::presence::batch_tests::a_batch_still_rejects_predecessor_damage_before_committing_presence ... ok
+test knowledge::store::presence::prefix_advance_tests::advancing_a_capture_prefix_also_revalidates_entries_not_in_the_delta ... ok
+test knowledge::store::presence::tests::changed_watch_generation_retains_captures_but_never_commits_stale_liveness ... ok
+test knowledge::store::inputs::tests::each_interrupted_input_commit_recovers_only_its_recorded_request_once ... ok
+test knowledge::store::presence::tests::missing_tail_is_detected_with_an_expected_head_and_generation_exhaustion_stops ... ok
+test knowledge::store::question_pairs::tests::failed_partial_reads_exhaust_the_shared_budget_before_any_retry ... ok
+test knowledge::store::question_pairs::tests::retained_pair_is_immutable_reopenable_and_does_not_become_a_user_source ... ok
+test knowledge::store::question_pairs::tests::pair_object_or_block_tampering_links_and_read_budgets_fail_closed ... ok
+test knowledge::store::presence::tests::unreported_changes_and_incomplete_confirmation_cannot_remove_known_sources ... ok
+test knowledge::store::presence::tests::interrupted_presence_publication_requires_reopen_and_replays_exactly_once ... ok
+test knowledge::store::tests::dropping_the_writer_unlocks_even_if_a_spawn_inherited_its_descriptor ... ok
+test project::tests::editor_templates ... ok
+test project::tests::layer_of_paths ... ok
+test knowledge::store::tests::admission_preserves_replayability_and_capacity_does_not_block_idempotence ... ok
+test project::tests::safe_join_refuses_escapes ... ok
+test prompts::tests::bad_prompts_fail_fast_with_lines ... ok
+test knowledge::store::tests::an_object_without_a_receipt_is_uncommitted_and_can_be_reused_after_a_crash ... ok
+test prompts::tests::interviewer_slots_and_task ... ok
+test prompts::tests::every_shipped_prompt_parses ... ok
+test prompts::tests::system_parameters_are_validated_and_values_are_not_nested_templates ... ok
+test knowledge::store::question_pairs::tests::interrupted_immutable_publication_retries_without_promoting_or_overwriting ... ok
+test prompts::tests::project_copy_wins_and_reset_restores ... ok
+test project::tests::parsed_bytes_and_absence_cannot_be_rebound_to_a_later_read ... ok
+test knowledge::store::presence::tests::rehashed_foreign_receipts_and_impossible_removals_are_refused ... ok
+test review::question_assessment::tests::a_question_unit_requires_exact_selected_coverage_and_binds_the_whole_candidate ... ok
+test review::question_assessment::tests::declared_pass_cannot_hide_duplicate_answers_or_extra_decisions ... ok
+test review::question_assessment::tests::a_projection_cannot_rewrite_the_asked_question_as_a_broader_matter ... ok
+test review::tests::ledger_lines_never_include_artifact_text ... ok
+test review::tests::stop_rules ... ok
+test runner::digest::tests::cargo_build_digest_lists_errors_only ... ok
+test runner::digest::tests::cargo_test_digest_lists_failing_tests ... ok
+test runner::digest::tests::cargo_without_code_uses_error ... ok
+test runner::digest::tests::failing_tests_are_capped_at_five ... ok
+test runner::digest::tests::junit_digest_lists_failures_and_errors ... ok
+test runner::digest::tests::junit_message_falls_back_and_unescapes ... ok
+test runner::digest::tests::raw_keeps_head_and_tail ... ok
+test runner::digest::tests::signature_ignores_order_and_message_text ... ok
+test runner::digest::tests::tsc_digest_accepts_both_formats ... ok
+test runner::digest::tests::unparsed_output_keeps_head_and_tail_for_every_tool ... ok
+test runner::digest::tests::vitest_digest_lists_failed_assertions ... ok
+test runner::digest::tests::vitest_uses_title_when_full_name_is_missing ... ok
+test review::question_assessment::tests::sets_and_conjunctions_are_allowed_and_passing_witness_is_complete ... ok
+test knowledge::store::tests::post_publication_errors_poison_the_writer_and_reopening_does_not_fork ... ok
+test runner::process::tests::a_missing_directory_fails_to_start ... ok
+test review::question_assessment::tests::uncertain_is_a_blocker_not_an_invalid_output ... ok
+test runner::process::tests::an_ordinary_large_line_within_the_stream_budget_is_preserved ... ok
+test review::question_assessment::tests::repeated_settled_context_is_allowed_and_large_batches_are_not_trimmed ... ok
+test runner::process::tests::colours_are_stripped ... ok
+test conduct::sprint::retired_tests::retired_code_and_audit_resumes_refuse_before_calls_or_writes ... ok
+test runner::process::tests::a_long_unterminated_line_is_bounded_before_ui_delivery_and_cannot_pass ... ok
+test runner::process::tests::cancel_stops_the_command ... ok
+test runner::process::tests::streams_lines_and_reports_exit_codes ... ok
+test snapshot::tests::current_layer_is_first_not_approved ... ok
+test snapshot::tests::next_step_counts_open_questions ... ok
+test snapshot::tests::serialises_with_camel_case_fields_and_snake_case_enums ... ok
+test state::tests::parses_the_spec_example_and_round_trips ... ok
+test state::tests::phase_is_first_unapproved_layer ... ok
+test state::tests::rejects_unknown_layers_and_states_with_lines ... ok
+test validators::tests::a_contradiction_may_not_ask_an_analysed_question_again ... ok
+test validators::tests::answer_analysis_cannot_supersede_a_requirement_from_another_scope ... ok
+test validators::tests::answer_analysis_duplicate_key ... ok
+test validators::tests::answer_analysis_missing_assumption ... ok
+test validators::tests::answer_analysis_reads_in_order ... ok
+test validators::tests::answer_analysis_source_not_in_round ... ok
+test validators::tests::answer_analysis_superseded_by_unknown ... ok
+test validators::tests::answer_analysis_superseded_inactive ... ok
+test validators::tests::answer_analysis_superseded_unknown ... ok
+test validators::tests::answer_analysis_unused_answer ... ok
+test validators::tests::answer_analysis_wrong_assumption_kind ... ok
+test validators::tests::architecture_with_two_adrs_passes ... ok
+test validators::tests::below_threshold_is_not_a_duplicate ... ok
+test validators::tests::category_update_covers_uncited_answers ... ok
+test validators::tests::contracts_with_form_passes ... ok
+test validators::tests::contradiction_questions_must_be_real_questions ... ok
+test validators::tests::diagram_set_ac_tags ... ok
+test validators::tests::diagram_set_duplicate_name ... ok
+test validators::tests::diagram_set_invalid_diagram ... ok
+test validators::tests::diagram_set_invalid_element ... ok
+test validators::tests::diagram_set_min_of_kind ... ok
+test validators::tests::diagram_set_missing_diagram ... ok
+test validators::tests::diagram_set_not_drawn_but_cited ... ok
+test validators::tests::diagram_set_not_drawn_unknown ... ok
+test validators::tests::diagram_set_odd_shapes_do_not_panic ... ok
+test validators::tests::diagram_set_question_without_tmp ... ok
+test validators::tests::diagram_set_reads_in_order ... ok
+test validators::tests::diagram_set_requirement_not_drawn ... ok
+test validators::tests::diagram_set_tmp_without_question ... ok
+test validators::tests::diagram_set_unknown_tag ... ok
+test validators::tests::diagram_set_unknown_tag_paths ... ok
+test validators::tests::normalise_cases ... ok
+test validators::tests::odd_shapes_do_not_panic ... ok
+test validators::tests::open_or_skipped_contradictions_are_not_raised_again ... ok
+test validators::tests::question_batch_duplicate_in_batch ... ok
+test validators::tests::question_batch_duplicate_key ... ok
+test validators::tests::question_batch_duplicate_question ... ok
+test validators::tests::question_batch_reads_in_order ... ok
+test validators::tests::question_batch_too_many ... ok
+test runner::workspace::tests::copy_when_there_is_no_git ... ok
+test validators::tests::question_batch_unknown_category ... ok
+test validators::tests::retired_assumptions_must_be_active_and_listed_once ... ok
+test validators::tests::question_batch_unknown_id ... ok
+test validators::tests::review_findings_lens_mismatch ... ok
+test validators::tests::similarity_values ... ok
+test validators::tests::spec_draft_doc_not_allowed ... ok
+test validators::tests::spec_draft_adr_key ... ok
+test validators::tests::spec_draft_duplicate_doc ... ok
+test validators::tests::spec_draft_form ... ok
+test validators::tests::spec_draft_headings ... ok
+test validators::tests::spec_draft_duplicate_question_key ... ok
+test validators::tests::spec_draft_missing_doc ... ok
+test validators::tests::spec_draft_odd_shapes_do_not_panic ... ok
+test validators::tests::spec_draft_superseded_trace ... ok
+test validators::tests::spec_draft_reports_checks_in_order ... ok
+test validators::tests::spec_draft_unknown_trace ... ok
+test validators::tests::spec_draft_tmp_without_question ... ok
+test validators::tests::valid_analysis_has_no_issues ... ok
+test validators::tests::spec_draft_untraced_block ... ok
+test validators::tests::valid_batch_has_no_issues ... ok
+test validators::tests::valid_vision_draft_has_no_issues ... ok
+test validators::tests::valid_vision_set_has_no_issues ... ok
+test workflow::tests::every_state_and_trigger ... ok
+test workflow::tests::guards_refuse_with_their_gate ... ok
+test runner::process::tests::continuous_output_still_observes_timeout_and_cancellation ... ok
+test review::question_assessment::tests::every_decision_and_option_must_be_present_with_local_literal_anchors ... ok
+test runner::process::tests::environment_is_cleaned_and_output_capped ... ok
+test runner::workspace::tests::worktree_when_there_is_a_commit ... ok
+test knowledge::store::presence::batch_tests::an_unchanged_refresh_validates_history_twice_not_once_per_document ... ok
+test execution::plan::tests::a_resolved_task_cannot_be_used_for_another_project ... ok
+test runner::process::tests::a_hanging_command_and_its_children_are_killed_at_the_timeout ... ok
+test conduct::publication::tests::preparing_an_intent_cannot_adopt_metadata_changed_after_its_final_payload_was_computed ... ok
+test conduct::publication::tests::damaged_oversized_or_foreign_destination_intents_do_not_write_project_files ... ok
+test conduct::publication::tests::recovery_can_reconstruct_a_missing_private_payload_from_the_recorded_intent ... ok
+test conduct::publication::tests::watcher_resume_recovers_pending_publication_before_starting_any_review ... ok
+test conduct::publication::tests::recovery_pins_context_metadata_even_when_it_does_not_write_that_file ... ok
+test execution::plan::tests::shared_plan_acceptance_still_rejects_a_task_state_with_another_identity ... ok
+test conduct::publication::tests::recovery_preserves_outside_source_metadata_and_payload_edits ... ok
+test conduct::sprint::tests::plan_reservation_and_activation_recover_at_every_write_without_model_calls ... ok
+test conduct::publication::tests::reopening_recovers_every_publication_boundary_without_repeating_model_calls has been running for over 60 seconds
+test conduct::publication::tests::reopening_recovers_every_publication_boundary_without_repeating_model_calls ... ok
+
+test result: ok. 382 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 115.46s
+
+     Running tests/binary_view.rs (target/debug/deps/binary_view-555354c0f1fd0f66)
+
+running 2 tests
+test binary_metadata_refuses_missing_files_links_special_files_and_unsafe_paths ... ok
+test binary_view_returns_no_raw_body_even_when_the_bytes_happen_to_be_utf8 ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+
+     Running tests/catalogue.rs (target/debug/deps/catalogue-1d21490b4e0c6db8)
+
+running 6 tests
+test corrupt_initialization_authority_never_falls_back_to_directory_globs ... ok
+test missing_known_authority_or_invalid_members_cannot_shrink_the_catalogue ... ok
+test canonical_loading_and_sidebar_listing_do_not_eagerly_read_uploaded_binary_content ... ok
+test references_in_contract_folders_do_not_join_or_invalidate_approved_design ... ok
+test unregistered_workflow_shaped_references_are_not_domain_inputs ... ok
+test registered_round_headers_must_match_their_scope_and_filename ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.44s
+
+     Running tests/code_loop.rs (target/debug/deps/code_loop-72349e9d46ad59d1)
+
+running 21 tests
+test an_authorized_rewrite_preserves_other_tests_and_handles_rust_literals ... ok
+test approved_dispute_schema_accepts_no_code_but_rejects_mixed_responses ... ok
+test implementer_cannot_change_frozen_tests_or_escape_the_task ... ok
+test red_first_requires_a_real_discovered_failure_from_the_stub ... ok
+test non_rust_test_repairs_cannot_omit_the_approved_task_inputs ... ok
+test outside_edits_after_planning_cannot_become_a_new_task_baseline ... ok
+test a_repair_that_weakens_frozen_tests_escalates_immediately ... ok
+test a_metadata_destination_failure_cannot_partially_publish_reviewed_source ... ok
+test code_authors_and_reviewers_receive_the_actual_project_type ... ok
+test normal_code_loop_freezes_red_tests_before_accepting_implementation ... ok
+test reapproving_a_changed_design_does_not_revalidate_old_execution ... ok
+test blind_contract_review_repairs_a_wrong_expectation_before_test_freeze ... ok
+test edits_during_author_or_blind_review_preserve_the_candidate_without_accepting_it ... ok
+test an_escalated_audit_resumes_without_losing_the_disputed_candidate ... ok
+test an_upheld_dispute_rewrites_tests_and_must_pass_red_first_again ... ok
+test changed_audit_subjects_and_cache_mappings_refuse_before_resume_or_reuse ... ok
+test an_operator_decision_cannot_freeze_tests_or_accept_implementation ... ok
+test a_failed_first_auditor_call_leaves_no_dangling_cache_and_reopens_without_lost_work ... ok
+test audit_requests_require_a_ruling_and_keep_the_same_schema_and_rust_facts_on_repair ... ok
+test implementation_path_guidance_stays_literal_for_author_repair_and_review ... ok
+test a_failing_counterexample_is_audited_before_it_joins_frozen_tests ... ok
+
+test result: ok. 21 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 55.05s
+
+     Running tests/context.rs (target/debug/deps/context-8708507a3b08b9d9)
+
+running 7 tests
+test an_unfinished_template_parameter_is_refused ... ok
+test missing_task_and_system_parameters_are_refused_before_source_reads ... ok
+test expanded_system_instructions_count_toward_the_call_budget ... ok
+test decision_packet_slots_refuse_outside_the_packet_preparation_path ... ok
+test explicit_files_outside_the_sidebar_are_read_and_witnessed_without_adoption ... ok
+test braces_in_source_text_and_parameter_values_are_never_template_parameters ... ok
+test explicit_sources_keep_exact_bytes_missing_inputs_and_glob_population ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/decision_packets.rs (target/debug/deps/decision_packets-21e81ca22887b0ff)
+
+running 16 tests
+test a_custom_decision_slot_with_packet_mode_off_refuses_before_calling ... ok
+test freshness_escalation_preserves_completed_question_assessment ... ok
+test packet_targets_use_the_existing_trimmed_case_insensitive_category_rule ... ok
+test packet_intake_uses_current_configured_facts_and_labels_the_initial_view ... ok
+test an_opted_in_round_receives_a_frozen_automatically_selected_decision ... ok
+test legacy_rounds_keep_their_existing_batch_behavior ... ok
+test packet_limits_match_effective_engine_limits ... ok
+test custom_repair_and_review_prompts_cannot_omit_the_bound_packet ... ok
+test an_empty_packet_result_does_not_confirm_unknown_coverage ... ok
+test packet_mode_keeps_the_existing_round_cap_and_stops_before_another_call ... ok
+test later_packets_retain_the_saved_owner_answer_for_author_repair_and_both_reviews ... ok
+test a_well_formed_negative_projection_blocks_once_and_retains_its_witness ... ok
+test a_resumed_packet_reuses_the_original_target_and_refuses_changed_sources ... ok
+test targeted_rounds_repair_multiple_decisions_and_wrong_categories ... ok
+test blocked_categories_must_name_real_scopes_and_categories ... ok
+test packet_prose_review_cannot_accept_without_option_assessment ... ok
+
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 7.33s
+
+     Running tests/engine.rs (target/debug/deps/engine-d9dc3cfd56377827)
+
+running 5 tests
+test demo_files_round_trip_byte_for_byte ... ok
+test parse_errors_are_reported_with_file_and_line ... ok
+test a_second_open_is_read_only_until_the_first_closes ... ok
+test qboot_writes_are_tagged_and_check_writes_a_report ... ok
+test external_edit_moves_layers_within_one_second ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 4.22s
+
+     Running tests/execution.rs (target/debug/deps/execution-ba732c457974cafd)
+
+running 5 tests
+test a_feature_review_kind_cannot_be_relabelled_into_an_unprotected_scope ... ok
+test malformed_feature_review_scopes_refuse_even_with_current_inputs ... ok
+test feature_design_review_cannot_accept_missing_or_stale_workspace_witnesses ... ok
+test policy_reading_refuses_links_fifos_and_oversized_files_without_falling_back ... ok
+test accepted_writes_advance_only_the_declared_outputs_on_the_exact_baseline ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.27s
+
+     Running tests/extracted.rs (target/debug/deps/extracted-709acf9f9d9df9c3)
+
+running 8 tests
+test mismatched_raw_bytes_tampered_units_and_wrong_format_anchors_are_rejected ... ok
+test empty_binary_originals_can_record_extraction_needed_but_never_ready ... ok
+test stale_raw_versions_and_wrong_extractor_identity_cannot_be_published ... ok
+test docx_part_paragraph_anchors_and_empty_outcomes_are_explicit ... ok
+test extracted_units_remain_bound_to_retained_binary_bytes_across_reopening ... ok
+test rehashed_receipt_metadata_cannot_mislabel_the_extraction_outcome ... ok
+test utf8_receipt_encoding_stays_compatible_and_binary_units_enforce_budgets ... ok
+test rescanning_preserves_binary_extraction_and_raw_replacement_requires_extraction_again ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.17s
+
+     Running tests/feature_design_sources.rs (target/debug/deps/feature_design_sources-a7670eead89bcd15)
+
+running 8 tests
+test parsing_an_exact_buffer_preserves_crlf_and_does_not_read_current_disk ... ok
+test an_unbound_feature_review_refuses_before_its_author_request ... ok
+test fresh_workspace_equality_cannot_admit_stale_loaded_intake ... ok
+test even_semantically_unchanged_config_bytes_must_match_the_loaded_version ... ok
+test an_approved_story_is_parsed_from_its_pinned_bytes_without_writes ... ok
+test membership_approval_and_loaded_hashes_are_required ... ok
+test retained_story_and_private_metadata_edits_refuse_without_recapture ... ok
+test resumed_feature_reviews_cannot_change_their_identity_or_input_witnesses ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.63s
+
+     Running tests/feature_packets.rs (target/debug/deps/feature_packets-d5cadd7a121272b7)
+
+running 8 tests
+test rust_workspace_members_supply_their_manifests_and_source ... ok
+test unregistered_reference_content_is_not_promoted_to_approved_design ... ok
+test a_present_registry_is_unclassified_data_not_a_passing_guard ... ok
+test qboot_builds_literal_approved_and_observed_inputs_without_claiming_execution ... ok
+test unsupported_files_stay_uninspected_and_over_budget_never_returns_partial_inputs ... ok
+test malformed_or_oversized_selected_source_refuses_instead_of_becoming_empty_text ... ok
+test repository_and_new_private_registry_changes_invalidate_the_same_packet ... ok
+test missing_loaded_hashes_or_modified_parsed_stores_cannot_supply_facts ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.66s
+
+     Running tests/feature_proposals.rs (target/debug/deps/feature_proposals-a8f2bd984ab81cf8)
+
+running 9 tests
+test read_only_or_over_budget_proposals_make_no_model_requests ... ok
+test an_outside_edit_during_the_author_call_cannot_publish_a_draft ... ok
+test draft_checks_bind_exact_acs_source_versions_quotes_and_framed_questions ... ok
+test engine_reviews_and_saves_one_private_draft_without_changing_approved_files ... ok
+test reviewed_questions_and_upstream_changes_remain_unanswered_proposals ... ok
+test each_draft_question_has_its_own_review_unit_and_original_pointer ... ok
+test custom_prompts_cannot_omit_the_packet_and_all_roles_receive_the_story_parameter ... ok
+test late_edits_during_repair_or_final_critique_cannot_save_an_accepted_proposal ... ok
+test invalid_traces_repair_before_critique_and_exhausted_repairs_remain_unreviewed ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.72s
+
+     Running tests/init.rs (target/debug/deps/init-3815a8be47490087)
+
+running 8 tests
+test initialization_rejects_linked_document_parents_without_outside_writes ... ok
+test existing_document_collisions_are_preserved_before_any_initialization_write ... ok
+test linked_gitignore_and_oversized_capabilities_fail_before_project_writes ... ok
+test init_writes_a_loadable_project_and_refuses_twice ... ok
+test init_keeps_existing_files_and_appends_to_gitignore ... ok
+test init_receipt_proves_created_bytes_without_adopting_kept_or_appended_files ... ok
+test receipts_keep_authored_hashes_after_edits_and_reject_tampering_or_missing_evidence ... ok
+test rust_skeleton_passes_g12_and_a_broken_build_stays_in_the_workspace ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.59s
+
+     Running tests/interview.rs (target/debug/deps/interview-96f9f1b7f22cab79)
+
+running 47 tests
+test a_pending_link_cannot_supply_a_user_fix_or_repair_context ... ok
+test an_empty_reviewed_round_counts_zero_without_bypassing_coverage ... ok
+test changed_prompt_bytes_are_rejected_before_an_ordinary_round_is_published ... ok
+test a_changed_original_review_input_cannot_supply_a_question_recommendation ... ok
+test analysis_findings_that_need_a_decision_wait_in_the_panel ... ok
+test ask_refuses_a_stale_displayed_run_or_changed_finding_before_writes_or_model_calls ... ok
+test a_new_editor_save_cannot_be_clobbered_or_accepted_over_a_delayed_repair ... ok
+test discarding_a_resumed_multi_output_review_clears_all_its_current_pointers ... ok
+test displayed_question_carries_its_semantic_fingerprint_without_claiming_authority ... ok
+test asking_a_fix_only_finding_requires_reviewed_question_framing ... ok
+test a_draft_cannot_overwrite_an_uploaded_source_at_its_canonical_destination ... ok
+test a_requirement_left_out_fails_precheck_and_is_repaired ... ok
+test a_repair_too_large_for_the_context_escalates_and_keeps_the_draft ... ok
+test a_blocking_finding_is_repaired_and_not_raised_again ... ok
+test a_failed_redraft_and_discard_preserve_last_successful_authorship ... ok
+test answers_in_the_app_and_in_the_file_behave_identically ... ok
+test after_reopen_only_new_answers_are_analysed_and_assumptions_can_retire ... ok
+test a_skipped_contradiction_is_not_raised_again ... ok
+test editor_catch_up_can_accept_an_edit_before_its_notification_updates_the_hash_cache ... ok
+test editor_repair_stays_registered_when_a_real_prompt_input_changes_during_setup ... ok
+test missing_template_parameters_stop_before_any_model_request ... ok
+test escalation_fix_it_myself_resumes_when_the_file_changes ... ok
+test over_budget_context_is_refused_before_sending ... ok
+test escalation_override_is_refused_and_discard_clears_it ... ok
+test duplicate_question_fails_precheck_and_a_repair_fixes_it ... ok
+test escalation_retry_with_a_note_repairs_once_more ... ok
+test fix_it_myself_observes_an_edit_even_if_an_older_notification_cached_the_same_bytes ... ok
+test explicit_prompt_references_outside_the_sidebar_cannot_change_during_a_call ... ok
+test evidence_kinds_an_analysis_cannot_carry_are_dropped ... ok
+test missing_assumption_fails_precheck_and_a_repair_fixes_it ... ok
+test stop_rule_attempt_cap ... ok
+test stop_rule_cycle ... ok
+test stop_rule_no_progress ... ok
+test stop_rule_same_signature ... ok
+test resumed_interview_repairs_receive_the_same_actual_project_type ... ok
+test the_interviewer_receives_the_actual_project_type ... ok
+test submitted_answer_cannot_publish_injected_question_markers_or_partial_state ... ok
+test findings_only_escalation_can_be_accepted_with_an_override ... ok
+test playback_questions_are_answered_then_the_interview_reopens ... ok
+test repair_requests_carry_digest_and_ledger_and_no_earlier_messages ... ok
+test playback_marks_redraws_and_diffs_exactly_the_changed_elements ... ok
+test prose_review_repairs_an_unsupported_completion_claim_before_acceptance ... ok
+test reviewer_calls_see_neither_the_author_reasoning_nor_other_lenses ... ok
+test unverified_findings_are_dropped_logged_and_never_block ... ok
+test three_rounds_reach_g3_and_stores_match_golden_files ... ok
+test vision_is_drafted_reviewed_and_approved_end_to_end ... ok
+test architecture_and_contracts_approve_then_go_stale_when_vision_changes ... ok
+
+test result: ok. 47 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 22.82s
+
+     Running tests/knowledge.rs (target/debug/deps/knowledge-83a81ff2325e53ed)
+
+running 9 tests
+test identical_content_is_idempotent_despite_later_receipt_time ... ok
+test invalid_origins_empty_extraction_and_invalid_time_fail_closed ... ok
+test multiple_current_versions_are_ambiguous_and_not_silently_selected ... ok
+test replacement_retains_identity_but_cannot_support_an_old_quote_in_a_new_draft ... ok
+test tampered_source_and_extraction_are_not_accepted_as_evidence ... ok
+test answers_and_volunteered_information_have_the_same_citation_guards ... ok
+test fabricated_blank_and_wrong_unit_quotes_fail ... ok
+test source_versions_round_trip_and_preserve_exact_original_text ... ok
+test resource_limits_reject_amplified_inputs_without_truncating_them ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/knowledge_checkpoint.rs (target/debug/deps/knowledge_checkpoint-fda8f5e4a9cca708)
+
+running 2 tests
+test a_tracked_reopen_refuses_a_missing_or_corrupt_checkpoint ... ok
+test a_tracked_reopen_cannot_adopt_a_truncated_presence_tail ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.11s
+
+     Running tests/knowledge_presence.rs (target/debug/deps/knowledge_presence-c611a5081a8d5962)
+
+running 5 tests
+test incomplete_scans_preserve_the_last_committed_inventory ... ok
+test document_removal_changes_presence_without_erasing_the_retained_receipt ... ok
+test ownership_matches_are_present_but_not_reingested_and_outside_edits_are_distinguished ... ok
+test nested_updates_copies_and_renames_keep_distinct_sources_and_repeated_scans_are_idempotent ... ok
+test extraction_states_are_honest_and_original_bytes_remain_available ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.21s
+
+     Running tests/knowledge_scan.rs (target/debug/deps/knowledge_scan-5a26fb8911e45250)
+
+running 6 tests
+test special_files_are_explicit_problems ... ok
+test invalid_root_types_are_rejected_before_scanning ... ok
+test ownership_is_hash_bound_and_never_granted_by_a_document_marker ... ok
+test file_and_directory_symlinks_are_reported_without_reading_their_targets ... ok
+test nested_formats_and_original_binary_bytes_are_tracked_without_claiming_extraction ... ok
+test scan_budgets_report_incomplete_instead_of_a_successful_partial_inventory ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/knowledge_store.rs (target/debug/deps/knowledge_store-2305efefdc7e9232)
+
+running 8 tests
+test store_links_cannot_redirect_writes_and_existing_objects_are_never_overwritten ... ok
+test a_second_writer_and_write_through_a_read_only_handle_are_refused ... ok
+test idempotent_rescan_rechecks_objects_and_read_only_open_creates_nothing ... ok
+test tampered_receipt_metadata_and_missing_originals_fail_closed ... ok
+test a_pending_extraction_supersedes_the_previous_extracted_revision ... ok
+test captures_survive_reopening_with_exact_bytes_versions_and_receipt_time ... ok
+test rescan_is_idempotent_and_corrections_restore_history_without_replacing_it ... ok
+test changed_content_cannot_append_after_a_known_capture_prefix_is_damaged ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.15s
+
+     Running tests/operator_questions.rs (target/debug/deps/operator_questions-68d28ea202b7d469)
+
+running 10 tests
+test question_framing_cannot_manufacture_framework_blocks ... ok
+test generated_choices_match_the_answer_parsers_unambiguous_labels ... ok
+test recommendation_must_be_an_exact_choice_and_framing_must_not_be_blank ... ok
+test supplied_non_round_choices_survive_canonical_store_and_question_document ... ok
+test contradiction_choices_survive_canonical_store_and_question_document ... ok
+test canonical_answer_reference_controls_writes_and_ingestion ... ok
+test questions_outside_the_active_interview_expose_the_same_canonical_card ... ok
+test a_review_decision_cannot_also_authorize_an_automatic_fix ... ok
+test recommendation_reason_is_required_and_legacy_question_fingerprints_stay_verifiable ... ok
+test generated_question_schemas_require_two_distinct_options_and_an_explanation ... ok
+
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s
+
+     Running tests/planning.rs (target/debug/deps/planning-534873ca9d8b62a4)
+
+running 13 tests
+test sprint0_trace_diagnostic_identifies_the_invalid_reference_not_the_valid_one ... ok
+test reorder_preserves_priority_and_unknown_fields_and_cannot_change_column ... ok
+test story_role_context_resolves_referenced_requirements_without_unrelated_content ... ok
+test g8_requires_each_contract_transition_and_accepts_coverage_across_stories ... ok
+test story_questions_and_requirements_have_explicit_scope_and_global_ids ... ok
+test g10_checks_lines_context_and_symlink_escape ... ok
+test split_test_and_card_round_trip_without_replacing_human_sections ... ok
+test story_set_review_decisions_become_tracked_questions ... ok
+test task_cover_schema_matches_test_list_lifecycle_refs ... ok
+test oversized_task_is_sent_back_to_carder_once_then_escalates ... ok
+test test_list_review_question_blocks_ready_and_automatic_backlog_review ... ok
+test story_wireframes_are_reviewed_scoped_and_versioned ... ok
+test reviewed_split_and_refinement_approve_backlog_and_freeze_story_edits ... ok
+
+test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.00s
+
+     Running tests/replanning.rs (target/debug/deps/replanning-523b36a3c4862b47)
+
+running 7 tests
+test rehashed_preview_cannot_change_allocator_or_override_deterministic_failures ... ok
+test a_rust_plan_prototype_must_survive_the_actual_stub_transform_before_approval ... ok
+test planning_produces_a_reviewed_proposal_without_activating_or_running_it ... ok
+test superseded_unapproved_drafts_never_reuse_their_reserved_identifiers ... ok
+test a_legacy_plan_without_execution_witnesses_can_be_archived_and_replaced ... ok
+test approval_rejects_changed_inputs_without_writing_anything ... ok
+test replacement_preserves_accepted_work_and_archives_its_observed_predecessor ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 13.93s
+
+     Running tests/transcript.rs (target/debug/deps/transcript-109363827afe770b)
+
+running 3 tests
+test vtt_keeps_metadata_and_overlapping_cues_without_treating_notes_as_speech ... ok
+test malformed_empty_or_partially_invalid_transcripts_fail_without_silent_fallback ... ok
+test srt_retains_originals_and_binds_quotes_to_timestamps_and_lines ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/debug/deps/qboot_diagram-0e36dc8957236884)
+
+running 35 tests
+test diff::tests::merged_restores_annotations_whose_line_exists ... ok
+test diff::tests::merged_puts_back_removed_node_and_edge ... ok
+test diff::tests::merged_appends_removed_fields_and_skips_dangling_relation ... ok
+test diff::tests::merged_restores_messages_and_transitions ... ok
+test diff::tests::changed_summary_stops_at_two_fields ... ok
+test diff::tests::wireframe_added_removed_and_changed ... ok
+test diff::tests::identical_diagrams_have_no_changes ... ok
+test diff::tests::edge_endpoint_change ... ok
+test diff::tests::state_added_removed_and_changed ... ok
+test diff::tests::graph_added_removed_and_changed ... ok
+test diff::tests::wireframe_screen_label_when_lines_match ... ok
+test export::tests::escapes_quotes ... ok
+test diff::tests::er_added_removed_and_changed ... ok
+test export::tests::er_diagram ... ok
+test export::tests::missing_body ... ok
+test diff::tests::sequence_added_removed_and_changed ... ok
+test diff::tests::kind_change_lists_every_element ... ok
+test diff::tests::defaults_and_empty_label_are_not_changes ... ok
+test export::tests::wireframe_unsupported ... ok
+test diff::tests::tag_order_is_not_a_change ... ok
+test export::tests::graph_with_group_async_edge_and_tags ... ok
+test widgets::tests::columns_count_chars_and_error_takes_the_rest ... ok
+test export::tests::state_diagram ... ok
+test widgets::tests::mixed_lines_split_exactly ... ok
+test export::tests::sequence_mermaid_and_dot_unsupported ... ok
+test widgets::tests::each_widget_is_one_span ... ok
+test widgets::tests::plain_text_merges_and_near_misses_stay_plain ... ok
+test sequence::tests::max_sequence_fits_and_is_stable ... ok
+test sequence::tests::login_flow_renders ... ok
+test wireframe::tests::annotated_spans_use_the_first_id_and_out_of_range_is_skipped ... ok
+test sequence::tests::compact_form_collapses_tags ... ok
+test wireframe::tests::gutter_fits_exactly_and_lists_one_column_over ... ok
+test wireframe::tests::login_gutter_unicode_and_ascii ... ok
+test wireframe::tests::several_annotations_spill_or_join ... ok
+test wireframe::tests::wide_screen_lists_annotations ... ok
+
+test result: ok. 35 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/fixtures.rs (target/debug/deps/fixtures-9f0d50621ad3dacf)
+
+running 6 tests
+test every_kind_has_small_max_and_overflow_fixtures ... ok
+test fixtures_are_valid ... ok
+test overflow_fixtures_fall_back ... ok
+test ascii_snapshots_of_the_small_fixtures ... ok
+test text_snapshots ... ok
+test scene_snapshots ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.10s
+
+     Running tests/properties.rs (target/debug/deps/properties-fd8aa180fe75bf43)
+
+running 5 tests
+test sequences ... ok
+test ers ... ok
+test wireframes ... ok
+test graphs ... ok
+test states ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.60s
+
+     Running unittests src/lib.rs (target/debug/deps/qboot_extract_worker-805a752b64c5e6c7)
+
+running 11 tests
+test xml::tests::entity_processing_and_xml_resource_limits_fail_closed ... ok
+test xml::tests::unsupported_word_content_and_invalid_main_structure_cannot_claim_complete ... ok
+test xml::tests::declared_legacy_encodings_cannot_silently_change_source_meaning ... ok
+test xml::tests::hidden_and_dynamic_content_is_explicitly_incomplete ... ok
+test docx::tests::namespaced_body_headers_and_footnotes_retain_exact_paragraph_anchors ... ok
+test docx::tests::tables_are_explicitly_partial_and_revisions_or_unsafe_members_are_not_accepted ... ok
+test docx::tests::missing_referenced_stories_and_invalid_main_parts_cannot_claim_complete_extraction ... ok
+test pdf::tests::inline_images_without_xobjects_cannot_claim_complete_extraction ... ok
+test docx::tests::archive_population_and_actual_xml_decompression_are_bounded ... ok
+test pdf::tests::real_pdf_text_has_original_page_anchors_and_unicode ... ok
+test pdf::tests::image_only_and_mixed_pdf_pages_never_claim_complete_text ... ok
+
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running unittests src/main.rs (target/debug/deps/qboot_extract_worker-0e17374b4f6efae8)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/engine.rs (target/debug/deps/engine-dc2fde5d90b35ebc)
+
+running 5 tests
+test retries_only_typed_observation_or_exact_selection_admission_refusals ... ok
+test extracted_document_is_published_with_a_durable_inventory_checkpoint ... ok
+test an_unchanged_source_requires_a_fresh_selection_after_a_guarded_worker_refusal ... ok
+test a_changed_document_cannot_receive_an_old_result_and_only_one_job_runs ... ok
+test stale_selected_receipt_or_inventory_head_refuses_before_the_worker_is_launched ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 12.26s
+
+     Running tests/limits.rs (target/debug/deps/limits-43ffb31f3b8338af)
+
+running 2 tests
+test resource_probe_child ... ok
+test installed_limits_really_refuse_allocation_and_terminate_cpu_work ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.03s
+
+     Running tests/process.rs (target/debug/deps/process-b17cc80030c60a78)
+
+running 4 tests
+test oversized_frames_hanging_workers_and_cancellation_do_not_publish_sources ... ok
+test dropping_an_extraction_future_terminates_its_owned_process_group ... ok
+test no_document_bytes_are_sent_without_an_installed_limit_ack ... ok
+test actual_process_acknowledges_limits_and_extracts_pdf_and_docx_with_raw_binding ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.59s
+
+     Running unittests src/lib.rs (target/debug/deps/qboot_model-258facd397d96b77)
+
+running 25 tests
+test client::tests::truncates_by_chars ... ok
+test client::tests::retry_message_format ... ok
+test config::tests::profiles_round_trip ... ok
+test extract::tests::prose_around_json_and_braces_in_strings ... ok
+test config::tests::budget_matches_spec ... ok
+test config::tests::root_url_strips_v1 ... ok
+test probe::tests::formats ... ok
+test extract::tests::fenced_block ... ok
+test extract::tests::errors ... ok
+test think::tests::strips_think_block ... ok
+test think::tests::keeps_partial_tags_that_never_complete ... ok
+test sse::tests::finish_flushes_unterminated_event ... ok
+test think::tests::orphan_close_moves_head_to_reasoning ... ok
+test tokens::tests::prose_and_code_rates ... ok
+test sse::tests::parses_events_split_anywhere ... ok
+test calllog::tests::file_name_and_round_trip ... ok
+test schema::tests::builtin_list_matches_assets ... ok
+test think::tests::any_chunking ... ok
+test schema::tests::reports_at_most_ten_issues_with_paths ... ok
+test schema::tests::unknown_schema_is_none ... ok
+test schema::tests::wire_json_lists_required_properties_first ... ok
+test schema::tests::cross_file_refs_are_inlined ... ok
+test schema::tests::bundled_schemas_have_no_refs_or_ids ... ok
+test schema::tests::server_schemas_use_only_complete_any_of_alternatives ... ok
+test think::tests::any_two_way_split ... ok
+
+test result: ok. 25 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.10s
+
+     Running tests/client.rs (target/debug/deps/client-c8b0285e6d614b6b)
+
+running 22 tests
+test client_errors_do_not_retry ... ok
+test reasoning_that_uses_up_the_allowance_is_not_retried ... ok
+test prompt_only_mode_appends_the_schema ... ok
+test separate_reasoning_content_is_captured ... ok
+test prose_and_fences_around_json_are_stripped ... ok
+test extra_body_and_role_temperature_are_sent ... ok
+test schema_invalid_retry_lists_paths ... ok
+test no_json_then_valid_retries_once ... ok
+test http_500_retries_with_backoff ... ok
+test malformed_json_retry_carries_errors_and_previous_output ... ok
+test semantic_errors_retry_then_exhaust ... ok
+test mid_stream_disconnect_retries_on_a_new_request ... ok
+test rate_limit_429_backs_off ... ok
+test inline_think_block_is_reasoning_not_output ... ok
+test repeated_500_fails_after_two_backoffs ... ok
+test cancellation_closes_the_stream_quickly ... ok
+test valid_output_first_time ... ok
+test token_count_uses_tokenize_when_available ... ok
+test unreachable_server_after_retries ... ok
+test token_events_are_coalesced_and_usage_estimated_when_missing ... ok
+test server_extras_cannot_replace_the_bound_prompt_model_schema_or_output_limits ... ok
+test first_token_timeout ... ok
+
+test result: ok. 22 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.08s
+
+     Running tests/probe.rs (target/debug/deps/probe-f4fb740ddedd88fc)
+
+running 9 tests
+test unreachable_server_fails_first_and_skips_the_rest ... ok
+test no_reasoning ... ok
+test unlisted_model_suggests_one_and_skips_model_checks ... ok
+test prompt_only_when_the_server_rejects_schemas ... ok
+test ollama_native_with_separate_reasoning_and_served_context ... ok
+test truncating_context_fails_the_recall_test ... ok
+test ollama_serving_less_context_than_configured_fails_with_fix ... ok
+test llama_cpp_inline_reasoning_tokenize_and_recall ... ok
+test configured_profile_that_does_not_match_warns ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.08s
+
+     Running tests/schemas.rs (target/debug/deps/schemas-30dc3b06649be8b3)
+
+running 5 tests
+test every_schema_compiles ... ok
+test feature_drafts_require_complete_design_and_framed_questions_without_execution_claims ... ok
+test samples_with_a_broken_field_are_rejected ... ok
+test audit_rulings_require_a_decision_without_requiring_one_from_a_repairer_dispute ... ok
+test every_output_schema_has_a_valid_sample ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s
+
+     Running unittests src/lib.rs (target/debug/deps/qboot_testkit-f85933cc4f314b7b)
+
+running 1 test
+test demo::tests::demo_opens_cleanly_midway_through_architecture ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+
+     Running unittests src/bin/mock-model.rs (target/debug/deps/mock_model-bd54b3fb9cbc485f)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/record-scenario.rs (target/debug/deps/record_scenario-62db47ff00d44d29)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/record.rs (target/debug/deps/record-811a257f73eb5707)
+
+running 5 tests
+test maps_other_error_codes_and_keeps_raw_on_failure ... ok
+test records_attempts_slots_and_parsed_responses ... ok
+test refuses_to_overwrite_unless_asked ... ok
+test filters_by_since_and_role ... ok
+test cli_prints_count_and_honours_flags ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.41s
+
+     Running tests/scenarios.rs (target/debug/deps/scenarios-e57bb64060545b52)
+
+running 2 tests
+test table_faults_parse ... ok
+test smoke_scenario_loads_with_faults_and_responses ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/main.rs (target/debug/deps/xtask-efbde5e7702c12ab)
+
+running 4 tests
+test brand::tests::replaces_root_attribute ... ok
+test brand::tests::recolours_fill_and_stroke_only ... ok
+test extractor::bundle::tests::build_destinations_cannot_escape_the_payload_directory ... ok
+test extractor::bundle::integrity_tests::payload_validation_binds_source_target_profile_length_and_exact_executable ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+   Doc-tests qboot_app
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests qboot_core
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests qboot_diagram
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests qboot_extract_worker
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests qboot_model
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests qboot_testkit
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+== insta ==
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.39s
+     Running unittests src/lib.rs (target/debug/deps/qboot_app-c525d0b26af5f78a)
+
+running 6 tests
+test notifications::tests::notices_respect_focus_and_the_users_setting ... ok
+test menu::tests::menu_ids_round_trip ... ok
+test prefs::tests::invalid_or_out_of_range_values_fall_back ... ok
+test prefs::tests::round_trip_preserves_unknown_tables ... ok
+test projects::source_job_tests::source_jobs_are_window_scoped_cancelled_on_close_and_cleared_only_by_their_owner ... ok
+test extractor::tests::prepared_application_payload_is_pinned_and_tampering_is_rejected ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.38s
+
+     Running unittests src/main.rs (target/debug/deps/qboot_app-16102d22fe6b138d)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/bindings.rs (target/debug/deps/bindings-0dac04fe3dd0dee3)
+
+running 1 test
+test bindings_are_up_to_date ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 39.18s
+
+     Running unittests src/lib.rs (target/debug/deps/qboot_core-7874f6088ad34751)
+
+running 382 tests
+test capabilities::tests::names_by_host_port_model ... ok
+test code_loop::red_reports::pytest_requires_one_failed_case_and_rejects_skips_and_collection_errors ... ok
+test blocks::tests::lines_point_at_source ... ok
+test assets::tests::prompt_list_matches_assets ... ok
+test code_loop::red_reports::vitest_requires_the_named_failed_assertion_and_its_stub_origin ... ok
+test capabilities::tests::round_trips ... ok
+test assets::tests::template_list_matches_assets ... ok
+test conduct::code::configuration::tests::pinned_configuration_is_literal_data_and_fully_charged_to_the_author_budget ... ok
+test conduct::code::configuration::tests::facts_refuse_changed_removed_inserted_and_nonordinary_manifests ... ok
+test conduct::code::configuration::tests::declarations_preserve_inheritance_without_inventing_effective_configuration ... ok
+test blocks::tests::document_blocks_snapshot ... ok
+test conduct::removal_tests::removals_cannot_cross_a_linked_parent ... ok
+test config::tests::broken_toml_reports_its_line ... ok
+test conduct::code::configuration::tests::custom_code_prompts_cannot_drop_mandatory_inputs_to_fit_a_budget ... ok
+test calls::tests::retry_export_preserves_each_response_and_never_overwrites ... ok
+test config::tests::every_descriptor_has_a_value ... ok
+test config::tests::defaults_when_no_files ... ok
+test config::tests::model_keys_go_to_the_project_and_ui_keys_to_the_user ... ok
+test config::tests::extra_body_and_role_temperatures_apply ... ok
+test config::tests::project_overrides_user_overrides_default ... ok
+test config::tests::unknown_keys_warn_with_line_and_invalid_values_error_with_allowed_values ... ok
+test config::tests::validation_rules ... ok
+test conduct::code::configuration::tests::manifest_and_task_admission_bounds_fail_closed ... ok
+test contracts_check::tests::check_skips_when_there_are_no_rust_blocks ... ok
+test contracts_check::tests::extract_rewrites_signatures_and_maps_lines ... ok
+test config::tests::set_creates_the_file_and_round_trips_through_load ... ok
+test contracts_check::tests::missing_names_reads_cargo_json ... ok
+test contracts_check::tests::stubs_plain_and_generic ... ok
+test config::tests::set_preserves_comments_and_unknown_keys ... ok
+test docs::tests::g5_code_followed_by_traced_list_still_fails ... ok
+test contracts_check::tests::task_stub_syntax_preserves_unknown_types_and_rejects_incomplete_or_excessive_input ... ok
+test docs::tests::g5_code_followed_by_traced_paragraph_passes ... ok
+test docs::tests::g5_code_followed_by_untraced_paragraph_fails ... ok
+test docs::tests::g5_code_inside_traced_list_item_passes ... ok
+test docs::tests::g5_code_inside_untraced_list_item_fails ... ok
+test docs::tests::g5_exempt_heading ... ok
+test docs::tests::g5_indented_code_needs_a_traced_paragraph ... ok
+test docs::tests::g5_incomplete_tag_reports_unknown ... ok
+test docs::tests::g5_one_passing_tag_is_enough ... ok
+test docs::tests::g5_open_questions_and_out_of_scope_are_not_exempt ... ok
+test docs::tests::g5_rendered_vision_passes ... ok
+test docs::tests::g5_superseded_beats_unknown_in_the_same_statement ... ok
+test docs::tests::g5_superseded_id_with_replacement ... ok
+test docs::tests::g5_superseded_id_without_replacement ... ok
+test docs::tests::g5_table_body_rows ... ok
+test docs::tests::g5_tag_needs_every_id_active ... ok
+test docs::tests::g5_text_before_first_heading_is_ignored ... ok
+test docs::tests::g5_unknown_id ... ok
+test docs::tests::g5_untraced_paragraph ... ok
+test docs::tests::g5_untraced_list_item_and_nested_item ... ok
+test docs::tests::g5_untraced_snippet_truncates_at_60 ... ok
+test contracts_check::tests::recursive_syntax_is_refused_before_entering_the_parser ... ok
+test docs::tests::g6_complete_vision_passes ... ok
+test docs::tests::g6_code_block_counts_as_content ... ok
+test docs::tests::g6_duplicate_heading ... ok
+test docs::tests::g6_empty_non_goals_passes ... ok
+test docs::tests::g6_heading_out_of_order ... ok
+test docs::tests::g6_empty_heading ... ok
+test docs::tests::g6_missing_heading ... ok
+test docs::tests::g6_headings_match_case_insensitively ... ok
+test docs::tests::g6_unexpected_heading_is_a_warning ... ok
+test docs::tests::render_code_without_language ... ok
+test docs::tests::render_contract_marker_carries_form ... ok
+test docs::tests::render_vision_exact ... ok
+test docs::tests::spec_draft_deserialises_schema_defaults ... ok
+test docs::tests::templates_for_each_document_kind ... ok
+test doctor::tests::poll_reports_online_offline_and_unlisted ... ok
+test doctor::tests::all_pass_writes_capabilities_and_streams_progress ... ok
+test drafting::tests::adr_slugs_ignore_the_number_prefix ... ok
+test doctor::tests::context_shortfall_offers_the_served_value ... ok
+test drafting::tests::contract_headings_name_their_form ... ok
+test doctor::tests::unlisted_model_offers_a_listed_qwen ... ok
+test conduct::code::configuration::tests::aggregate_reads_and_emitted_facts_share_bounded_admission ... ok
+test contracts_check::tests::check_reports_a_type_error_at_the_doc_line ... ok
+test contracts_check::tests::check_stubs_undefined_types ... ok
+test engine::source_views::tests::inactive_queries_do_not_create_a_store_or_adopt_legacy_documents ... ok
+test conduct::decision_packet::tests::a_packet_edit_after_freezing_cannot_become_the_call_binding ... ok
+test engine::documents::tests::degraded_read_only_or_missing_checkpoint_cannot_refresh_or_adopt_history ... ok
+test conduct::decision_packet::tests::resumed_packets_keep_the_original_token_after_a_late_edit ... ok
+test engine::tests::ignores_scratch_and_logs ... ok
+test engine::tests::pending_notifications_reject_links_and_oversized_files_before_hashing ... ok
+test engine::tests::project_writes_and_views_refuse_outside_links ... ok
+test engine::source_views::tests::corrupt_checkpoint_is_paused_without_read_side_repair ... ok
+test engine::watch::census::tests::limits_fail_instead_of_returning_a_partial_map_and_private_history_is_not_walked ... ok
+test engine::watch::census::tests::links_special_files_and_large_files_are_observed_without_opening_contents ... ok
+test engine::watch::census::tests::same_size_edits_restored_mtime_modes_and_replacements_remain_distinct ... ok
+test engine::documents::tests::framework_writes_do_not_recursively_become_sources_and_ownership_changes_invalidate_cache ... ok
+test engine::watch::tests::access_is_ignored_but_pathless_rescan_errors_and_ancestors_invalidate ... ok
+test engine::watch::tests::a_queued_worker_cannot_resume_a_replacement_repair_registration ... ok
+test engine::watch::tests::incomplete_census_preserves_baseline_and_readiness_recovers_only_on_success ... ok
+test engine::watch::tests::metadata_only_notifications_reload_even_when_bytes_are_unchanged ... ok
+test engine::watch::tests::raw_notifications_invalidate_before_debounce_and_overflow_fails_closed ... ok
+test engine::watch::tests::notification_reads_share_a_byte_budget_and_never_cache_partial_files ... ok
+test evidence::tests::check_matches_failing_prefix_or_not ... ok
+test evidence::tests::contradiction_may_quote_the_inputs_but_an_excerpt_may_not ... ok
+test evidence::tests::contradiction_with_active_and_inactive_id ... ok
+test engine::documents::tests::engine_tracking_preserves_originals_and_invalidates_stale_observations ... ok
+test evidence::tests::contradiction_with_second_excerpt ... ok
+test evidence::tests::counterexample_is_dropped ... ok
+test evidence::tests::excerpt_doc_name_matches_file_name ... ok
+test evidence::tests::excerpt_found_despite_whitespace ... ok
+test evidence::tests::excerpt_is_case_sensitive ... ok
+test evidence::tests::excerpt_not_found ... ok
+test evidence::tests::excerpt_too_short ... ok
+test evidence::tests::excerpt_unknown_doc_searches_every_doc ... ok
+test evidence::tests::malformed_evidence_is_dropped ... ok
+test evidence::tests::missing_id_cases ... ok
+test evidence::tests::normalise_collapses_whitespace ... ok
+test engine::watch::tests::worker_does_not_keep_the_project_alive_or_wait_for_sender_disconnect ... ok
+test engine::watch::tests::in_flight_hash_observations_cannot_hide_repairs_or_flood_the_command_queue ... ok
+test engine::source_views::tests::restoring_registered_bytes_preserves_history_without_claiming_the_file_was_removed ... ok
+test execution::plan::tests::member_reads_share_one_byte_budget_and_refuse_before_io_when_exhausted ... ok
+test engine::documents::tests::native_watcher_reconciles_nested_sources_and_removals_without_a_model ... ok
+test engine::source_views::tests::selected_history_is_retained_across_corrections_removals_and_read_only_reopen ... ok
+test execution::publication::batch::admission_tests::a_foreign_edit_while_preparing_the_payload_is_preserved ... ok
+test execution::publication::batch::admission_tests::repeated_observations_share_one_quota_and_zero_refuses_before_io ... ok
+test execution::publication::batch::admission_tests::untrusted_serialized_layouts_do_not_produce_an_admitted_batch ... ok
+test execution::publication::batch::legacy_path_tests::legacy_code_filename_with_hash_is_not_treated_as_a_document_fragment ... ok
+test execution::publication::batch::reserved_path_tests::targets_cannot_alias_private_staging_or_the_pending_slot ... ok
+test execution::publication::batch::target_tests::a_new_file_or_mode_change_after_admission_is_preserved ... ok
+test execution::publication::batch::tests::a_target_changed_after_the_authority_check_is_not_overwritten ... ok
+test execution::publication::batch::tests::invalid_staging_ids_and_duplicate_paths_refuse_before_staging ... ok
+test execution::publication::batch::tests::strict_publication_requires_the_payload_but_legacy_recovery_can_reconstruct_it ... ok
+test execution::publication::wire_tests::legacy_staged_write_encoding_preserves_exact_field_order_and_bytes ... ok
+test export::tests::diagram_export_is_separate_and_keeps_approved_source_unchanged ... ok
+test execution::plan::tests::a_reviewed_proposal_is_not_an_executable_plan ... ok
+test feature_design::packet::tests::exhausted_or_failed_source_reads_cannot_start_another_disk_read ... ok
+test feature_design::packet::tests::edits_after_reading_are_not_adopted_as_a_new_packet_baseline ... ok
+test feature_design::tests::a_failed_lookup_burns_the_shared_buffer_phase_budget ... ok
+test feature_design::proposal::tests::a_complete_design_review_cannot_publish_unreviewed_questions ... ok
+test feature_design::tests::no_budget_refuses_before_a_source_lookup_and_oversized_reads_burn_it ... ok
+test formats::doc::tests::parses_header_title_and_sections ... ok
+test formats::doc::tests::story_needs_an_id ... ok
+test formats::markers::tests::errors_carry_file_and_line ... ok
+test formats::markers::tests::open_marker_quotes_when_needed ... ok
+test formats::markers::tests::parses_blocks_and_attrs ... ok
+test formats::markers::tests::plain_comments_and_crlf_free_text_are_untouched ... ok
+test formats::markers::tests::round_trips ... ok
+test formats::markers::tests::set_content_changes_only_that_block ... ok
+test formats::markers::tests::writes_unchanged_input_byte_for_byte ... ok
+test formats::round::tests::answer_content_cannot_escape_its_block_or_create_framework_markers ... ok
+test formats::round::tests::answer_grammar ... ok
+test formats::round::tests::errors_point_at_lines ... ok
+test formats::round::tests::parses_header_questions_and_answers ... ok
+test formats::round::tests::set_answer_keeps_user_text_and_adds_missing_blocks ... ok
+test formats::stores::tests::errors_have_lines ... ok
+test formats::stores::tests::every_store_round_trips ... ok
+test formats::stores::tests::requirements_round_trip_and_keep_unknown_keys ... ok
+test formats::trace::tests::finds_trace_tags_and_skips_links ... ok
+test formats::trace::tests::id_references_have_lines ... ok
+test formats::trace::tests::recognises_ids ... ok
+test formats::views::tests::views_snapshot ... ok
+test fsio::confined::append::tests::append_rejects_links_hardlinks_and_changed_baselines ... ok
+test fsio::confined::append::tests::concurrent_append_or_replacement_preserves_other_writes_and_reports_conflict ... ok
+test fsio::tests::atomic_write_and_tags ... ok
+test fsio::tests::closing_a_project_lock_releases_it_despite_an_inherited_descriptor ... ok
+test fsio::tests::project_lock_never_truncates_linked_outside_files ... ok
+test fsio::tests::second_lock_is_refused_until_released ... ok
+test hash::tests::artifacts_follow_spec_04_section_10 ... ok
+test hash::tests::hash_ignores_other_layers_and_changes_with_own_artifacts ... ok
+test hash::tests::virtual_paths_are_canonical_and_layer_scoped ... ok
+test ids::tests::allocates_padded_and_never_reuses ... ok
+test init::plan::tests::a_destination_created_after_preflight_is_never_replaced ... ok
+test init::plan::tests::a_gitignore_edit_after_preflight_stops_without_rewriting_the_prefix ... ok
+test feature_design::tests::changes_after_approval_or_exact_reads_are_never_recaptured ... ok
+test init::plan::tests::an_invalid_plan_cannot_publish_files_before_receipt_admission ... ok
+test init::plan::tests::invalid_or_overlapping_kept_paths_are_rejected_before_mutations ... ok
+test intake::tests::every_defaulted_optional_answer_is_an_assumption ... ok
+test intake::tests::languages_pick_templates_and_checks ... ok
+test intake::tests::sixteen_questions_in_order ... ok
+test intake::tests::validation_reports_every_problem_by_question ... ok
+test knowledge::catalogue::hashes::tests::independent_accepts_lowercase_hex ... ok
+test knowledge::catalogue::hashes::tests::independent_rejects_noncanonical_characters ... ok
+test knowledge::catalogue::hashes::tests::independent_rejects_wrong_lengths ... ok
+test knowledge::catalogue::paths::tests::independent_accepts_lexically_safe_paths ... ok
+test knowledge::catalogue::paths::tests::independent_enforces_utf8_byte_boundaries ... ok
+test knowledge::catalogue::paths::tests::independent_rejects_invalid_paths ... ok
+test knowledge::extractor::tests::control_frames_are_bounded_before_publication_or_input_allocation ... ok
+test knowledge::extractor::tests::limits_and_policy_identity_cannot_silently_expand ... ok
+test knowledge::extractor::tests::returned_content_must_obey_the_acknowledged_reduced_policy ... ok
+test knowledge::extractor::vm::tests::independent_accepts_six_ascii_whitespace_bytes_and_leading_zeros ... ok
+test knowledge::extractor::vm::tests::independent_checks_decimal_add_and_rounding_overflow ... ok
+test knowledge::extractor::vm::tests::independent_enforces_raw_256_byte_admission_before_trim ... ok
+test knowledge::extractor::vm::tests::independent_rejects_non_ascii_signs_and_inner_tokens ... ok
+test knowledge::generation::fragment::tests::independent_admits_exact_raw_byte_boundary_and_rejects_one_byte_more ... ok
+test knowledge::generation::fragment::tests::independent_preserves_crlf_indentation_attributes_and_eof_without_outside_text ... ok
+test knowledge::generation::fragment::tests::independent_preserves_real_generated_contradiction_and_review_bodies ... ok
+test knowledge::generation::fragment::tests::independent_rejects_duplicate_matching_questions_and_whole_round_parse_failures ... ok
+test knowledge::generation::fragment::tests::independent_selects_exact_question_only_and_does_not_invent_id_policy ... ok
+test knowledge::generation::tests::exact_decorated_block_and_semantic_context_round_trip_without_reconstruction ... ok
+test knowledge::generation::tests::malformed_mismatched_and_over_budget_pairs_cannot_be_retained_as_valid_data ... ok
+test knowledge::generation::tests::whole_round_capture_binds_header_location_and_preserves_the_actual_fragment ... ok
+test knowledge::information_id::tests::independent_accepts_plausible_information_ids ... ok
+test knowledge::information_id::tests::independent_checks_byte_length_boundaries ... ok
+test knowledge::information_id::tests::independent_checks_every_ascii_byte_class ... ok
+test knowledge::information_id::tests::independent_rejects_unicode_whitespace_and_path_ids ... ok
+test knowledge::input::evidence::tests::independent_accepts_full_lowercase_hex_alphabet ... ok
+test knowledge::input::evidence::tests::independent_binds_each_field_and_optional_presence ... ok
+test knowledge::input::evidence::tests::independent_known_sha256_json_tuple_vectors ... ok
+test knowledge::input::evidence::tests::independent_rejects_invalid_required_and_optional_digests ... ok
+test knowledge::input::row::tests::independent_copies_exact_semantics_and_supplied_scope ... ok
+test knowledge::input::row::tests::independent_ignores_nonsemantic_metadata_without_claiming_authority ... ok
+test knowledge::input::row::tests::independent_propagates_fingerprint_failures_and_allows_empty_optional_fields ... ok
+test knowledge::input::row::tests::independent_requires_exact_layer_and_story_scope ... ok
+test knowledge::input::tests::clear_skip_option_and_free_text_retain_the_existing_answer_grammar ... ok
+test knowledge::input::tests::default_answer_identity_changes_when_its_question_premise_changes ... ok
+test knowledge::input::tests::fabricated_bindings_unsafe_references_and_oversized_context_fail_closed ... ok
+test knowledge::preview::tests::independent_character_boundaries_do_not_expand_to_graphemes ... ok
+test knowledge::preview::tests::independent_empty_zero_whitespace_nul_bom_and_crlf_are_exact ... ok
+test knowledge::preview::tests::independent_fixed_multibyte_boundaries_and_maximum_limit ... ok
+test knowledge::preview::tests::independent_scalar_boundary_oracle_for_every_short_input_limit ... ok
+test knowledge::preview::tests::the_disputed_five_byte_example_preserves_the_accent ... ok
+test knowledge::scan::tests::descriptor_open_rejects_a_link_even_without_the_earlier_type_check ... ok
+test init::plan::tests::gitignore_newline_cases_preserve_the_user_prefix_and_add_only_missing_lines ... ok
+test knowledge::scan::tests::failed_reads_consume_the_aggregate_budget_and_stop_further_reads ... ok
+test knowledge::store::checkpoint::tests::cancellation_at_the_final_guard_preserves_the_live_checkpoint ... ok
+test knowledge::store::checkpoint::tests::a_changed_checkpoint_or_foreign_intent_is_preserved_and_never_adopted ... ok
+test knowledge::store::checkpoint::tests::failed_authority_preserves_liveness_and_read_only_inspection_writes_nothing ... ok
+test execution::plan::tests::a_backlog_copy_cannot_replace_the_approved_card ... ok
+test knowledge::store::documents::tests::history_is_paged_and_confined_to_the_selected_origin_and_capture_prefix ... ok
+test knowledge::store::checkpoint::tests::reopening_recovers_each_exact_document_checkpoint_boundary ... ok
+test knowledge::store::checkpoint::tests::uncertain_presence_publication_keeps_a_recoverable_exact_intent ... ok
+test knowledge::store::extraction::tests::replay_rejects_an_extraction_object_changed_between_verification_and_parsing ... ok
+test knowledge::store::inputs::tests::a_new_committed_event_has_a_new_citation_version_even_when_raw_receipt_is_reused ... ok
+test knowledge::store::inputs::tests::admission_cannot_append_an_event_that_exceeds_reopening_budget ... ok
+test knowledge::store::extraction::tests::binary_replay_admission_charges_repeated_raw_verification_before_publication ... ok
+test knowledge::store::inputs::tests::authority_drift_after_event_preserves_the_old_checkpoint_and_pending_intent ... ok
+test knowledge::store::inputs::tests::conflicting_request_ids_stale_predecessors_and_unactivated_stores_are_refused ... ok
+test knowledge::store::inputs::tests::held_project_descriptor_cannot_be_redirected_by_replacing_its_old_path ... ok
+test execution::plan::tests::explicit_approval_resolves_exact_cards_without_changing_the_backlog ... ok
+test knowledge::store::inputs::tests::known_missing_or_malformed_input_checkpoints_are_never_recreated ... ok
+test knowledge::store::inputs::tests::information_events_are_committed_and_idempotency_precedes_later_predecessors ... ok
+test knowledge::store::inputs::tests::linked_or_special_input_metadata_cannot_redirect_or_block_access ... ok
+test engine::source_views::tests::preview_and_pages_are_bounded_and_capture_tails_are_not_observed_versions ... ok
+test knowledge::store::inputs::tests::unrecorded_event_after_an_intent_is_preserved_and_cannot_be_adopted ... ok
+test knowledge::store::inputs::tests::uncommitted_capture_is_not_an_input_and_known_anchor_or_tail_loss_is_detected ... ok
+test knowledge::store::presence::admission_tests::ownership_version_changes_are_recorded_and_observation_stamps_cannot_cross_epochs ... ok
+test knowledge::store::inputs::tests::repeated_receipts_do_not_allow_a_fabricated_original_byte_count ... ok
+test knowledge::store::presence::admission_tests::journal_admission_is_bounded_and_capacity_does_not_break_idempotence ... ok
+test conduct::sprint::tests::pending_plan_recovery_preserves_unexpected_metadata_and_source_edits ... ok
+test knowledge::store::presence::predecessor_tests::refresh_cannot_adopt_a_truncated_presence_tail_as_a_new_baseline ... ok
+test knowledge::store::inputs::tests::each_interrupted_input_commit_recovers_only_its_recorded_request_once ... ok
+test knowledge::store::presence::prefix_advance_tests::a_damaged_presence_index_does_not_erase_access_to_retained_evidence ... ok
+test execution::plan::tests::resolving_a_plan_cannot_rebase_outside_edits ... ok
+test knowledge::store::presence::supersession_tests::rehashing_cannot_revive_a_superseded_capture_inside_the_recorded_prefix ... ok
+test knowledge::store::presence::batch_tests::a_batch_still_rejects_predecessor_damage_before_committing_presence ... ok
+test knowledge::store::presence::tests::changed_watch_generation_retains_captures_but_never_commits_stale_liveness ... ok
+test knowledge::store::presence::prefix_advance_tests::advancing_a_capture_prefix_also_revalidates_entries_not_in_the_delta ... ok
+test knowledge::store::presence::tests::missing_tail_is_detected_with_an_expected_head_and_generation_exhaustion_stops ... ok
+test knowledge::store::presence::tests::interrupted_presence_publication_requires_reopen_and_replays_exactly_once ... ok
+test knowledge::store::question_pairs::tests::failed_partial_reads_exhaust_the_shared_budget_before_any_retry ... ok
+test knowledge::store::question_pairs::tests::pair_object_or_block_tampering_links_and_read_budgets_fail_closed ... ok
+test knowledge::store::question_pairs::tests::retained_pair_is_immutable_reopenable_and_does_not_become_a_user_source ... ok
+test knowledge::store::tests::dropping_the_writer_unlocks_even_if_a_spawn_inherited_its_descriptor ... ok
+test knowledge::store::tests::an_object_without_a_receipt_is_uncommitted_and_can_be_reused_after_a_crash ... ok
+test knowledge::store::presence::tests::unreported_changes_and_incomplete_confirmation_cannot_remove_known_sources ... ok
+test project::tests::editor_templates ... ok
+test knowledge::store::tests::admission_preserves_replayability_and_capacity_does_not_block_idempotence ... ok
+test project::tests::layer_of_paths ... ok
+test project::tests::safe_join_refuses_escapes ... ok
+test prompts::tests::bad_prompts_fail_fast_with_lines ... ok
+test prompts::tests::every_shipped_prompt_parses ... ok
+test prompts::tests::interviewer_slots_and_task ... ok
+test prompts::tests::system_parameters_are_validated_and_values_are_not_nested_templates ... ok
+test prompts::tests::project_copy_wins_and_reset_restores ... ok
+test knowledge::store::question_pairs::tests::interrupted_immutable_publication_retries_without_promoting_or_overwriting ... ok
+test project::tests::parsed_bytes_and_absence_cannot_be_rebound_to_a_later_read ... ok
+test review::question_assessment::tests::a_projection_cannot_rewrite_the_asked_question_as_a_broader_matter ... ok
+test knowledge::store::presence::tests::rehashed_foreign_receipts_and_impossible_removals_are_refused ... ok
+test review::question_assessment::tests::a_question_unit_requires_exact_selected_coverage_and_binds_the_whole_candidate ... ok
+test review::question_assessment::tests::declared_pass_cannot_hide_duplicate_answers_or_extra_decisions ... ok
+test review::tests::ledger_lines_never_include_artifact_text ... ok
+test review::tests::stop_rules ... ok
+test runner::digest::tests::cargo_build_digest_lists_errors_only ... ok
+test runner::digest::tests::cargo_test_digest_lists_failing_tests ... ok
+test runner::digest::tests::cargo_without_code_uses_error ... ok
+test runner::digest::tests::failing_tests_are_capped_at_five ... ok
+test runner::digest::tests::junit_digest_lists_failures_and_errors ... ok
+test runner::digest::tests::junit_message_falls_back_and_unescapes ... ok
+test runner::digest::tests::raw_keeps_head_and_tail ... ok
+test runner::digest::tests::signature_ignores_order_and_message_text ... ok
+test runner::digest::tests::tsc_digest_accepts_both_formats ... ok
+test runner::digest::tests::unparsed_output_keeps_head_and_tail_for_every_tool ... ok
+test runner::digest::tests::vitest_digest_lists_failed_assertions ... ok
+test runner::digest::tests::vitest_uses_title_when_full_name_is_missing ... ok
+test review::question_assessment::tests::repeated_settled_context_is_allowed_and_large_batches_are_not_trimmed ... ok
+test review::question_assessment::tests::uncertain_is_a_blocker_not_an_invalid_output ... ok
+test runner::process::tests::a_missing_directory_fails_to_start ... ok
+test review::question_assessment::tests::sets_and_conjunctions_are_allowed_and_passing_witness_is_complete ... ok
+test knowledge::store::tests::post_publication_errors_poison_the_writer_and_reopening_does_not_fork ... ok
+test runner::process::tests::an_ordinary_large_line_within_the_stream_budget_is_preserved ... ok
+test runner::process::tests::colours_are_stripped ... ok
+test runner::process::tests::cancel_stops_the_command ... ok
+test runner::process::tests::a_long_unterminated_line_is_bounded_before_ui_delivery_and_cannot_pass ... ok
+test runner::process::tests::streams_lines_and_reports_exit_codes ... ok
+test runner::workspace::tests::copy_when_there_is_no_git ... ok
+test snapshot::tests::current_layer_is_first_not_approved ... ok
+test snapshot::tests::next_step_counts_open_questions ... ok
+test snapshot::tests::serialises_with_camel_case_fields_and_snake_case_enums ... ok
+test state::tests::parses_the_spec_example_and_round_trips ... ok
+test state::tests::phase_is_first_unapproved_layer ... ok
+test state::tests::rejects_unknown_layers_and_states_with_lines ... ok
+test validators::tests::a_contradiction_may_not_ask_an_analysed_question_again ... ok
+test validators::tests::answer_analysis_cannot_supersede_a_requirement_from_another_scope ... ok
+test validators::tests::answer_analysis_duplicate_key ... ok
+test validators::tests::answer_analysis_missing_assumption ... ok
+test validators::tests::answer_analysis_reads_in_order ... ok
+test validators::tests::answer_analysis_source_not_in_round ... ok
+test validators::tests::answer_analysis_superseded_by_unknown ... ok
+test validators::tests::answer_analysis_superseded_inactive ... ok
+test validators::tests::answer_analysis_superseded_unknown ... ok
+test validators::tests::answer_analysis_unused_answer ... ok
+test validators::tests::answer_analysis_wrong_assumption_kind ... ok
+test validators::tests::architecture_with_two_adrs_passes ... ok
+test validators::tests::below_threshold_is_not_a_duplicate ... ok
+test validators::tests::category_update_covers_uncited_answers ... ok
+test validators::tests::contracts_with_form_passes ... ok
+test validators::tests::contradiction_questions_must_be_real_questions ... ok
+test validators::tests::diagram_set_ac_tags ... ok
+test validators::tests::diagram_set_duplicate_name ... ok
+test validators::tests::diagram_set_invalid_diagram ... ok
+test validators::tests::diagram_set_invalid_element ... ok
+test validators::tests::diagram_set_min_of_kind ... ok
+test validators::tests::diagram_set_missing_diagram ... ok
+test validators::tests::diagram_set_not_drawn_but_cited ... ok
+test validators::tests::diagram_set_not_drawn_unknown ... ok
+test validators::tests::diagram_set_odd_shapes_do_not_panic ... ok
+test validators::tests::diagram_set_question_without_tmp ... ok
+test validators::tests::diagram_set_reads_in_order ... ok
+test validators::tests::diagram_set_requirement_not_drawn ... ok
+test validators::tests::diagram_set_tmp_without_question ... ok
+test validators::tests::diagram_set_unknown_tag ... ok
+test validators::tests::diagram_set_unknown_tag_paths ... ok
+test validators::tests::normalise_cases ... ok
+test validators::tests::odd_shapes_do_not_panic ... ok
+test validators::tests::open_or_skipped_contradictions_are_not_raised_again ... ok
+test validators::tests::question_batch_duplicate_in_batch ... ok
+test validators::tests::question_batch_duplicate_key ... ok
+test validators::tests::question_batch_duplicate_question ... ok
+test validators::tests::question_batch_reads_in_order ... ok
+test validators::tests::question_batch_too_many ... ok
+test validators::tests::question_batch_unknown_category ... ok
+test validators::tests::question_batch_unknown_id ... ok
+test validators::tests::retired_assumptions_must_be_active_and_listed_once ... ok
+test validators::tests::review_findings_lens_mismatch ... ok
+test validators::tests::similarity_values ... ok
+test validators::tests::spec_draft_adr_key ... ok
+test validators::tests::spec_draft_doc_not_allowed ... ok
+test validators::tests::spec_draft_duplicate_doc ... ok
+test validators::tests::spec_draft_duplicate_question_key ... ok
+test validators::tests::spec_draft_form ... ok
+test validators::tests::spec_draft_headings ... ok
+test validators::tests::spec_draft_missing_doc ... ok
+test validators::tests::spec_draft_odd_shapes_do_not_panic ... ok
+test validators::tests::spec_draft_reports_checks_in_order ... ok
+test validators::tests::spec_draft_superseded_trace ... ok
+test validators::tests::spec_draft_tmp_without_question ... ok
+test validators::tests::spec_draft_unknown_trace ... ok
+test validators::tests::spec_draft_untraced_block ... ok
+test validators::tests::valid_analysis_has_no_issues ... ok
+test validators::tests::valid_batch_has_no_issues ... ok
+test validators::tests::valid_vision_draft_has_no_issues ... ok
+test validators::tests::valid_vision_set_has_no_issues ... ok
+test workflow::tests::every_state_and_trigger ... ok
+test workflow::tests::guards_refuse_with_their_gate ... ok
+test runner::process::tests::continuous_output_still_observes_timeout_and_cancellation ... ok
+test runner::process::tests::environment_is_cleaned_and_output_capped ... ok
+test review::question_assessment::tests::every_decision_and_option_must_be_present_with_local_literal_anchors ... ok
+test runner::workspace::tests::worktree_when_there_is_a_commit ... ok
+test conduct::sprint::retired_tests::retired_code_and_audit_resumes_refuse_before_calls_or_writes ... ok
+test knowledge::store::presence::batch_tests::an_unchanged_refresh_validates_history_twice_not_once_per_document ... ok
+test execution::plan::tests::a_resolved_task_cannot_be_used_for_another_project ... ok
+test runner::process::tests::a_hanging_command_and_its_children_are_killed_at_the_timeout ... ok
+test conduct::publication::tests::preparing_an_intent_cannot_adopt_metadata_changed_after_its_final_payload_was_computed ... ok
+test conduct::publication::tests::recovery_can_reconstruct_a_missing_private_payload_from_the_recorded_intent ... ok
+test conduct::publication::tests::damaged_oversized_or_foreign_destination_intents_do_not_write_project_files ... ok
+test conduct::publication::tests::watcher_resume_recovers_pending_publication_before_starting_any_review ... ok
+test conduct::publication::tests::recovery_pins_context_metadata_even_when_it_does_not_write_that_file ... ok
+test execution::plan::tests::shared_plan_acceptance_still_rejects_a_task_state_with_another_identity ... ok
+test conduct::publication::tests::recovery_preserves_outside_source_metadata_and_payload_edits ... ok
+test conduct::sprint::tests::plan_reservation_and_activation_recover_at_every_write_without_model_calls ... ok
+test conduct::publication::tests::reopening_recovers_every_publication_boundary_without_repeating_model_calls has been running for over 60 seconds
+test conduct::publication::tests::reopening_recovers_every_publication_boundary_without_repeating_model_calls ... ok
+
+test result: ok. 382 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 117.66s
+
+     Running tests/binary_view.rs (target/debug/deps/binary_view-555354c0f1fd0f66)
+
+running 2 tests
+test binary_metadata_refuses_missing_files_links_special_files_and_unsafe_paths ... ok
+test binary_view_returns_no_raw_body_even_when_the_bytes_happen_to_be_utf8 ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.08s
+
+     Running tests/catalogue.rs (target/debug/deps/catalogue-1d21490b4e0c6db8)
+
+running 6 tests
+test corrupt_initialization_authority_never_falls_back_to_directory_globs ... ok
+test canonical_loading_and_sidebar_listing_do_not_eagerly_read_uploaded_binary_content ... ok
+test missing_known_authority_or_invalid_members_cannot_shrink_the_catalogue ... ok
+test unregistered_workflow_shaped_references_are_not_domain_inputs ... ok
+test references_in_contract_folders_do_not_join_or_invalidate_approved_design ... ok
+test registered_round_headers_must_match_their_scope_and_filename ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.27s
+
+     Running tests/code_loop.rs (target/debug/deps/code_loop-72349e9d46ad59d1)
+
+running 21 tests
+test an_authorized_rewrite_preserves_other_tests_and_handles_rust_literals ... ok
+test approved_dispute_schema_accepts_no_code_but_rejects_mixed_responses ... ok
+test implementer_cannot_change_frozen_tests_or_escape_the_task ... ok
+test red_first_requires_a_real_discovered_failure_from_the_stub ... ok
+test non_rust_test_repairs_cannot_omit_the_approved_task_inputs ... ok
+test outside_edits_after_planning_cannot_become_a_new_task_baseline ... ok
+test a_repair_that_weakens_frozen_tests_escalates_immediately ... ok
+test a_metadata_destination_failure_cannot_partially_publish_reviewed_source ... ok
+test reapproving_a_changed_design_does_not_revalidate_old_execution ... ok
+test normal_code_loop_freezes_red_tests_before_accepting_implementation ... ok
+test code_authors_and_reviewers_receive_the_actual_project_type ... ok
+test blind_contract_review_repairs_a_wrong_expectation_before_test_freeze ... ok
+test changed_audit_subjects_and_cache_mappings_refuse_before_resume_or_reuse ... ok
+test an_escalated_audit_resumes_without_losing_the_disputed_candidate ... ok
+test edits_during_author_or_blind_review_preserve_the_candidate_without_accepting_it ... ok
+test an_operator_decision_cannot_freeze_tests_or_accept_implementation ... ok
+test a_failed_first_auditor_call_leaves_no_dangling_cache_and_reopens_without_lost_work ... ok
+test audit_requests_require_a_ruling_and_keep_the_same_schema_and_rust_facts_on_repair ... ok
+test an_upheld_dispute_rewrites_tests_and_must_pass_red_first_again ... ok
+test implementation_path_guidance_stays_literal_for_author_repair_and_review ... ok
+test a_failing_counterexample_is_audited_before_it_joins_frozen_tests ... ok
+
+test result: ok. 21 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 52.60s
+
+     Running tests/context.rs (target/debug/deps/context-8708507a3b08b9d9)
+
+running 7 tests
+test an_unfinished_template_parameter_is_refused ... ok
+test missing_task_and_system_parameters_are_refused_before_source_reads ... ok
+test braces_in_source_text_and_parameter_values_are_never_template_parameters ... ok
+test decision_packet_slots_refuse_outside_the_packet_preparation_path ... ok
+test expanded_system_instructions_count_toward_the_call_budget ... ok
+test explicit_files_outside_the_sidebar_are_read_and_witnessed_without_adoption ... ok
+test explicit_sources_keep_exact_bytes_missing_inputs_and_glob_population ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/decision_packets.rs (target/debug/deps/decision_packets-21e81ca22887b0ff)
+
+running 16 tests
+test a_custom_decision_slot_with_packet_mode_off_refuses_before_calling ... ok
+test freshness_escalation_preserves_completed_question_assessment ... ok
+test custom_repair_and_review_prompts_cannot_omit_the_bound_packet ... ok
+test packet_targets_use_the_existing_trimmed_case_insensitive_category_rule ... ok
+test legacy_rounds_keep_their_existing_batch_behavior ... ok
+test an_opted_in_round_receives_a_frozen_automatically_selected_decision ... ok
+test packet_limits_match_effective_engine_limits ... ok
+test packet_intake_uses_current_configured_facts_and_labels_the_initial_view ... ok
+test an_empty_packet_result_does_not_confirm_unknown_coverage ... ok
+test packet_mode_keeps_the_existing_round_cap_and_stops_before_another_call ... ok
+test later_packets_retain_the_saved_owner_answer_for_author_repair_and_both_reviews ... ok
+test a_well_formed_negative_projection_blocks_once_and_retains_its_witness ... ok
+test a_resumed_packet_reuses_the_original_target_and_refuses_changed_sources ... ok
+test targeted_rounds_repair_multiple_decisions_and_wrong_categories ... ok
+test blocked_categories_must_name_real_scopes_and_categories ... ok
+test packet_prose_review_cannot_accept_without_option_assessment ... ok
+
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 6.95s
+
+     Running tests/engine.rs (target/debug/deps/engine-d9dc3cfd56377827)
+
+running 5 tests
+test demo_files_round_trip_byte_for_byte ... ok
+test parse_errors_are_reported_with_file_and_line ... ok
+test a_second_open_is_read_only_until_the_first_closes ... ok
+test qboot_writes_are_tagged_and_check_writes_a_report ... ok
+test external_edit_moves_layers_within_one_second ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.75s
+
+     Running tests/execution.rs (target/debug/deps/execution-ba732c457974cafd)
+
+running 5 tests
+test malformed_feature_review_scopes_refuse_even_with_current_inputs ... ok
+test a_feature_review_kind_cannot_be_relabelled_into_an_unprotected_scope ... ok
+test feature_design_review_cannot_accept_missing_or_stale_workspace_witnesses ... ok
+test policy_reading_refuses_links_fifos_and_oversized_files_without_falling_back ... ok
+test accepted_writes_advance_only_the_declared_outputs_on_the_exact_baseline ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.14s
+
+     Running tests/extracted.rs (target/debug/deps/extracted-709acf9f9d9df9c3)
+
+running 8 tests
+test mismatched_raw_bytes_tampered_units_and_wrong_format_anchors_are_rejected ... ok
+test docx_part_paragraph_anchors_and_empty_outcomes_are_explicit ... ok
+test empty_binary_originals_can_record_extraction_needed_but_never_ready ... ok
+test extracted_units_remain_bound_to_retained_binary_bytes_across_reopening ... ok
+test stale_raw_versions_and_wrong_extractor_identity_cannot_be_published ... ok
+test rehashed_receipt_metadata_cannot_mislabel_the_extraction_outcome ... ok
+test utf8_receipt_encoding_stays_compatible_and_binary_units_enforce_budgets ... ok
+test rescanning_preserves_binary_extraction_and_raw_replacement_requires_extraction_again ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.15s
+
+     Running tests/feature_design_sources.rs (target/debug/deps/feature_design_sources-a7670eead89bcd15)
+
+running 8 tests
+test parsing_an_exact_buffer_preserves_crlf_and_does_not_read_current_disk ... ok
+test an_unbound_feature_review_refuses_before_its_author_request ... ok
+test even_semantically_unchanged_config_bytes_must_match_the_loaded_version ... ok
+test fresh_workspace_equality_cannot_admit_stale_loaded_intake ... ok
+test membership_approval_and_loaded_hashes_are_required ... ok
+test an_approved_story_is_parsed_from_its_pinned_bytes_without_writes ... ok
+test retained_story_and_private_metadata_edits_refuse_without_recapture ... ok
+test resumed_feature_reviews_cannot_change_their_identity_or_input_witnesses ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.32s
+
+     Running tests/feature_packets.rs (target/debug/deps/feature_packets-d5cadd7a121272b7)
+
+running 8 tests
+test a_present_registry_is_unclassified_data_not_a_passing_guard ... ok
+test rust_workspace_members_supply_their_manifests_and_source ... ok
+test unregistered_reference_content_is_not_promoted_to_approved_design ... ok
+test qboot_builds_literal_approved_and_observed_inputs_without_claiming_execution ... ok
+test unsupported_files_stay_uninspected_and_over_budget_never_returns_partial_inputs ... ok
+test malformed_or_oversized_selected_source_refuses_instead_of_becoming_empty_text ... ok
+test repository_and_new_private_registry_changes_invalidate_the_same_packet ... ok
+test missing_loaded_hashes_or_modified_parsed_stores_cannot_supply_facts ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.39s
+
+     Running tests/feature_proposals.rs (target/debug/deps/feature_proposals-a8f2bd984ab81cf8)
+
+running 9 tests
+test read_only_or_over_budget_proposals_make_no_model_requests ... ok
+test an_outside_edit_during_the_author_call_cannot_publish_a_draft ... ok
+test draft_checks_bind_exact_acs_source_versions_quotes_and_framed_questions ... ok
+test reviewed_questions_and_upstream_changes_remain_unanswered_proposals ... ok
+test engine_reviews_and_saves_one_private_draft_without_changing_approved_files ... ok
+test custom_prompts_cannot_omit_the_packet_and_all_roles_receive_the_story_parameter ... ok
+test each_draft_question_has_its_own_review_unit_and_original_pointer ... ok
+test late_edits_during_repair_or_final_critique_cannot_save_an_accepted_proposal ... ok
+test invalid_traces_repair_before_critique_and_exhausted_repairs_remain_unreviewed ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.60s
+
+     Running tests/init.rs (target/debug/deps/init-3815a8be47490087)
+
+running 8 tests
+test initialization_rejects_linked_document_parents_without_outside_writes ... ok
+test existing_document_collisions_are_preserved_before_any_initialization_write ... ok
+test linked_gitignore_and_oversized_capabilities_fail_before_project_writes ... ok
+test receipts_keep_authored_hashes_after_edits_and_reject_tampering_or_missing_evidence ... ok
+test init_keeps_existing_files_and_appends_to_gitignore ... ok
+test init_receipt_proves_created_bytes_without_adopting_kept_or_appended_files ... ok
+test init_writes_a_loadable_project_and_refuses_twice ... ok
+test rust_skeleton_passes_g12_and_a_broken_build_stays_in_the_workspace ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.18s
+
+     Running tests/interview.rs (target/debug/deps/interview-96f9f1b7f22cab79)
+
+running 47 tests
+test a_pending_link_cannot_supply_a_user_fix_or_repair_context ... ok
+test an_empty_reviewed_round_counts_zero_without_bypassing_coverage ... ok
+test changed_prompt_bytes_are_rejected_before_an_ordinary_round_is_published ... ok
+test a_changed_original_review_input_cannot_supply_a_question_recommendation ... ok
+test ask_refuses_a_stale_displayed_run_or_changed_finding_before_writes_or_model_calls ... ok
+test analysis_findings_that_need_a_decision_wait_in_the_panel ... ok
+test a_new_editor_save_cannot_be_clobbered_or_accepted_over_a_delayed_repair ... ok
+test asking_a_fix_only_finding_requires_reviewed_question_framing ... ok
+test displayed_question_carries_its_semantic_fingerprint_without_claiming_authority ... ok
+test a_requirement_left_out_fails_precheck_and_is_repaired ... ok
+test a_repair_too_large_for_the_context_escalates_and_keeps_the_draft ... ok
+test discarding_a_resumed_multi_output_review_clears_all_its_current_pointers ... ok
+test a_draft_cannot_overwrite_an_uploaded_source_at_its_canonical_destination ... ok
+test a_blocking_finding_is_repaired_and_not_raised_again ... ok
+test a_failed_redraft_and_discard_preserve_last_successful_authorship ... ok
+test answers_in_the_app_and_in_the_file_behave_identically ... ok
+test after_reopen_only_new_answers_are_analysed_and_assumptions_can_retire ... ok
+test a_skipped_contradiction_is_not_raised_again ... ok
+test editor_catch_up_can_accept_an_edit_before_its_notification_updates_the_hash_cache ... ok
+test missing_template_parameters_stop_before_any_model_request ... ok
+test over_budget_context_is_refused_before_sending ... ok
+test editor_repair_stays_registered_when_a_real_prompt_input_changes_during_setup ... ok
+test escalation_fix_it_myself_resumes_when_the_file_changes ... ok
+test duplicate_question_fails_precheck_and_a_repair_fixes_it ... ok
+test escalation_retry_with_a_note_repairs_once_more ... ok
+test escalation_override_is_refused_and_discard_clears_it ... ok
+test fix_it_myself_observes_an_edit_even_if_an_older_notification_cached_the_same_bytes ... ok
+test explicit_prompt_references_outside_the_sidebar_cannot_change_during_a_call ... ok
+test evidence_kinds_an_analysis_cannot_carry_are_dropped ... ok
+test missing_assumption_fails_precheck_and_a_repair_fixes_it ... ok
+test stop_rule_attempt_cap ... ok
+test stop_rule_cycle ... ok
+test stop_rule_no_progress ... ok
+test resumed_interview_repairs_receive_the_same_actual_project_type ... ok
+test stop_rule_same_signature ... ok
+test findings_only_escalation_can_be_accepted_with_an_override ... ok
+test the_interviewer_receives_the_actual_project_type ... ok
+test playback_questions_are_answered_then_the_interview_reopens ... ok
+test submitted_answer_cannot_publish_injected_question_markers_or_partial_state ... ok
+test playback_marks_redraws_and_diffs_exactly_the_changed_elements ... ok
+test repair_requests_carry_digest_and_ledger_and_no_earlier_messages ... ok
+test prose_review_repairs_an_unsupported_completion_claim_before_acceptance ... ok
+test reviewer_calls_see_neither_the_author_reasoning_nor_other_lenses ... ok
+test unverified_findings_are_dropped_logged_and_never_block ... ok
+test three_rounds_reach_g3_and_stores_match_golden_files ... ok
+test architecture_and_contracts_approve_then_go_stale_when_vision_changes ... ok
+test vision_is_drafted_reviewed_and_approved_end_to_end ... ok
+
+test result: ok. 47 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 19.81s
+
+     Running tests/knowledge.rs (target/debug/deps/knowledge-83a81ff2325e53ed)
+
+running 9 tests
+test identical_content_is_idempotent_despite_later_receipt_time ... ok
+test invalid_origins_empty_extraction_and_invalid_time_fail_closed ... ok
+test answers_and_volunteered_information_have_the_same_citation_guards ... ok
+test multiple_current_versions_are_ambiguous_and_not_silently_selected ... ok
+test replacement_retains_identity_but_cannot_support_an_old_quote_in_a_new_draft ... ok
+test source_versions_round_trip_and_preserve_exact_original_text ... ok
+test tampered_source_and_extraction_are_not_accepted_as_evidence ... ok
+test fabricated_blank_and_wrong_unit_quotes_fail ... ok
+test resource_limits_reject_amplified_inputs_without_truncating_them ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/knowledge_checkpoint.rs (target/debug/deps/knowledge_checkpoint-fda8f5e4a9cca708)
+
+running 2 tests
+test a_tracked_reopen_cannot_adopt_a_truncated_presence_tail ... ok
+test a_tracked_reopen_refuses_a_missing_or_corrupt_checkpoint ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.09s
+
+     Running tests/knowledge_presence.rs (target/debug/deps/knowledge_presence-c611a5081a8d5962)
+
+running 5 tests
+test incomplete_scans_preserve_the_last_committed_inventory ... ok
+test document_removal_changes_presence_without_erasing_the_retained_receipt ... ok
+test ownership_matches_are_present_but_not_reingested_and_outside_edits_are_distinguished ... ok
+test nested_updates_copies_and_renames_keep_distinct_sources_and_repeated_scans_are_idempotent ... ok
+test extraction_states_are_honest_and_original_bytes_remain_available ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.19s
+
+     Running tests/knowledge_scan.rs (target/debug/deps/knowledge_scan-5a26fb8911e45250)
+
+running 6 tests
+test special_files_are_explicit_problems ... ok
+test invalid_root_types_are_rejected_before_scanning ... ok
+test ownership_is_hash_bound_and_never_granted_by_a_document_marker ... ok
+test nested_formats_and_original_binary_bytes_are_tracked_without_claiming_extraction ... ok
+test file_and_directory_symlinks_are_reported_without_reading_their_targets ... ok
+test scan_budgets_report_incomplete_instead_of_a_successful_partial_inventory ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/knowledge_store.rs (target/debug/deps/knowledge_store-2305efefdc7e9232)
+
+running 8 tests
+test store_links_cannot_redirect_writes_and_existing_objects_are_never_overwritten ... ok
+test a_second_writer_and_write_through_a_read_only_handle_are_refused ... ok
+test tampered_receipt_metadata_and_missing_originals_fail_closed ... ok
+test idempotent_rescan_rechecks_objects_and_read_only_open_creates_nothing ... ok
+test captures_survive_reopening_with_exact_bytes_versions_and_receipt_time ... ok
+test a_pending_extraction_supersedes_the_previous_extracted_revision ... ok
+test rescan_is_idempotent_and_corrections_restore_history_without_replacing_it ... ok
+test changed_content_cannot_append_after_a_known_capture_prefix_is_damaged ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.14s
+
+     Running tests/operator_questions.rs (target/debug/deps/operator_questions-68d28ea202b7d469)
+
+running 10 tests
+test question_framing_cannot_manufacture_framework_blocks ... ok
+test generated_choices_match_the_answer_parsers_unambiguous_labels ... ok
+test recommendation_must_be_an_exact_choice_and_framing_must_not_be_blank ... ok
+test supplied_non_round_choices_survive_canonical_store_and_question_document ... ok
+test contradiction_choices_survive_canonical_store_and_question_document ... ok
+test canonical_answer_reference_controls_writes_and_ingestion ... ok
+test questions_outside_the_active_interview_expose_the_same_canonical_card ... ok
+test recommendation_reason_is_required_and_legacy_question_fingerprints_stay_verifiable ... ok
+test a_review_decision_cannot_also_authorize_an_automatic_fix ... ok
+test generated_question_schemas_require_two_distinct_options_and_an_explanation ... ok
+
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+     Running tests/planning.rs (target/debug/deps/planning-534873ca9d8b62a4)
+
+running 13 tests
+test reorder_preserves_priority_and_unknown_fields_and_cannot_change_column ... ok
+test sprint0_trace_diagnostic_identifies_the_invalid_reference_not_the_valid_one ... ok
+test story_role_context_resolves_referenced_requirements_without_unrelated_content ... ok
+test story_questions_and_requirements_have_explicit_scope_and_global_ids ... ok
+test g8_requires_each_contract_transition_and_accepts_coverage_across_stories ... ok
+test g10_checks_lines_context_and_symlink_escape ... ok
+test split_test_and_card_round_trip_without_replacing_human_sections ... ok
+test task_cover_schema_matches_test_list_lifecycle_refs ... ok
+test oversized_task_is_sent_back_to_carder_once_then_escalates ... ok
+test story_set_review_decisions_become_tracked_questions ... ok
+test test_list_review_question_blocks_ready_and_automatic_backlog_review ... ok
+test story_wireframes_are_reviewed_scoped_and_versioned ... ok
+test reviewed_split_and_refinement_approve_backlog_and_freeze_story_edits ... ok
+
+test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.63s
+
+     Running tests/replanning.rs (target/debug/deps/replanning-523b36a3c4862b47)
+
+running 7 tests
+test rehashed_preview_cannot_change_allocator_or_override_deterministic_failures ... ok
+test a_rust_plan_prototype_must_survive_the_actual_stub_transform_before_approval ... ok
+test planning_produces_a_reviewed_proposal_without_activating_or_running_it ... ok
+test superseded_unapproved_drafts_never_reuse_their_reserved_identifiers ... ok
+test a_legacy_plan_without_execution_witnesses_can_be_archived_and_replaced ... ok
+test approval_rejects_changed_inputs_without_writing_anything ... ok
+test replacement_preserves_accepted_work_and_archives_its_observed_predecessor ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 7.01s
+
+     Running tests/transcript.rs (target/debug/deps/transcript-109363827afe770b)
+
+running 3 tests
+test vtt_keeps_metadata_and_overlapping_cues_without_treating_notes_as_speech ... ok
+test malformed_empty_or_partially_invalid_transcripts_fail_without_silent_fallback ... ok
+test srt_retains_originals_and_binds_quotes_to_timestamps_and_lines ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/debug/deps/qboot_diagram-0e36dc8957236884)
+
+running 35 tests
+test diff::tests::identical_diagrams_have_no_changes ... ok
+test diff::tests::kind_change_lists_every_element ... ok
+test diff::tests::merged_appends_removed_fields_and_skips_dangling_relation ... ok
+test diff::tests::merged_puts_back_removed_node_and_edge ... ok
+test diff::tests::changed_summary_stops_at_two_fields ... ok
+test diff::tests::defaults_and_empty_label_are_not_changes ... ok
+test diff::tests::edge_endpoint_change ... ok
+test diff::tests::merged_restores_messages_and_transitions ... ok
+test diff::tests::merged_restores_annotations_whose_line_exists ... ok
+test diff::tests::wireframe_screen_label_when_lines_match ... ok
+test diff::tests::er_added_removed_and_changed ... ok
+test diff::tests::wireframe_added_removed_and_changed ... ok
+test diff::tests::graph_added_removed_and_changed ... ok
+test diff::tests::tag_order_is_not_a_change ... ok
+test diff::tests::state_added_removed_and_changed ... ok
+test diff::tests::sequence_added_removed_and_changed ... ok
+test export::tests::escapes_quotes ... ok
+test export::tests::er_diagram ... ok
+test export::tests::missing_body ... ok
+test export::tests::graph_with_group_async_edge_and_tags ... ok
+test export::tests::sequence_mermaid_and_dot_unsupported ... ok
+test export::tests::wireframe_unsupported ... ok
+test export::tests::state_diagram ... ok
+test widgets::tests::columns_count_chars_and_error_takes_the_rest ... ok
+test sequence::tests::login_flow_renders ... ok
+test widgets::tests::mixed_lines_split_exactly ... ok
+test widgets::tests::each_widget_is_one_span ... ok
+test widgets::tests::plain_text_merges_and_near_misses_stay_plain ... ok
+test sequence::tests::max_sequence_fits_and_is_stable ... ok
+test wireframe::tests::annotated_spans_use_the_first_id_and_out_of_range_is_skipped ... ok
+test sequence::tests::compact_form_collapses_tags ... ok
+test wireframe::tests::gutter_fits_exactly_and_lists_one_column_over ... ok
+test wireframe::tests::login_gutter_unicode_and_ascii ... ok
+test wireframe::tests::several_annotations_spill_or_join ... ok
+test wireframe::tests::wide_screen_lists_annotations ... ok
+
+test result: ok. 35 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/fixtures.rs (target/debug/deps/fixtures-9f0d50621ad3dacf)
+
+running 6 tests
+test every_kind_has_small_max_and_overflow_fixtures ... ok
+test fixtures_are_valid ... ok
+test overflow_fixtures_fall_back ... ok
+test ascii_snapshots_of_the_small_fixtures ... ok
+test text_snapshots ... ok
+test scene_snapshots ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+
+     Running tests/properties.rs (target/debug/deps/properties-fd8aa180fe75bf43)
+
+running 5 tests
+test sequences ... ok
+test ers ... ok
+test wireframes ... ok
+test graphs ... ok
+test states ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.32s
+
+     Running unittests src/lib.rs (target/debug/deps/qboot_extract_worker-805a752b64c5e6c7)
+
+running 11 tests
+test xml::tests::declared_legacy_encodings_cannot_silently_change_source_meaning ... ok
+test xml::tests::entity_processing_and_xml_resource_limits_fail_closed ... ok
+test xml::tests::hidden_and_dynamic_content_is_explicitly_incomplete ... ok
+test xml::tests::unsupported_word_content_and_invalid_main_structure_cannot_claim_complete ... ok
+test docx::tests::namespaced_body_headers_and_footnotes_retain_exact_paragraph_anchors ... ok
+test docx::tests::tables_are_explicitly_partial_and_revisions_or_unsafe_members_are_not_accepted ... ok
+test pdf::tests::inline_images_without_xobjects_cannot_claim_complete_extraction ... ok
+test docx::tests::missing_referenced_stories_and_invalid_main_parts_cannot_claim_complete_extraction ... ok
+test docx::tests::archive_population_and_actual_xml_decompression_are_bounded ... ok
+test pdf::tests::real_pdf_text_has_original_page_anchors_and_unicode ... ok
+test pdf::tests::image_only_and_mixed_pdf_pages_never_claim_complete_text ... ok
+
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/main.rs (target/debug/deps/qboot_extract_worker-0e17374b4f6efae8)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/engine.rs (target/debug/deps/engine-dc2fde5d90b35ebc)
+
+running 5 tests
+test retries_only_typed_observation_or_exact_selection_admission_refusals ... ok
+test an_unchanged_source_requires_a_fresh_selection_after_a_guarded_worker_refusal ... ok
+test extracted_document_is_published_with_a_durable_inventory_checkpoint ... ok
+test stale_selected_receipt_or_inventory_head_refuses_before_the_worker_is_launched ... ok
+test a_changed_document_cannot_receive_an_old_result_and_only_one_job_runs ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 6.49s
+
+     Running tests/limits.rs (target/debug/deps/limits-43ffb31f3b8338af)
+
+running 2 tests
+test resource_probe_child ... ok
+test installed_limits_really_refuse_allocation_and_terminate_cpu_work ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.01s
+
+     Running tests/process.rs (target/debug/deps/process-b17cc80030c60a78)
+
+running 4 tests
+test dropping_an_extraction_future_terminates_its_owned_process_group ... ok
+test oversized_frames_hanging_workers_and_cancellation_do_not_publish_sources ... ok
+test actual_process_acknowledges_limits_and_extracts_pdf_and_docx_with_raw_binding ... ok
+test no_document_bytes_are_sent_without_an_installed_limit_ack ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.54s
+
+     Running unittests src/lib.rs (target/debug/deps/qboot_model-258facd397d96b77)
+
+running 25 tests
+test client::tests::retry_message_format ... ok
+test client::tests::truncates_by_chars ... ok
+test config::tests::profiles_round_trip ... ok
+test config::tests::budget_matches_spec ... ok
+test extract::tests::prose_around_json_and_braces_in_strings ... ok
+test config::tests::root_url_strips_v1 ... ok
+test extract::tests::fenced_block ... ok
+test probe::tests::formats ... ok
+test extract::tests::errors ... ok
+test schema::tests::builtin_list_matches_assets ... ok
+test sse::tests::finish_flushes_unterminated_event ... ok
+test calllog::tests::file_name_and_round_trip ... ok
+test think::tests::strips_think_block ... ok
+test think::tests::keeps_partial_tags_that_never_complete ... ok
+test think::tests::orphan_close_moves_head_to_reasoning ... ok
+test tokens::tests::prose_and_code_rates ... ok
+test sse::tests::parses_events_split_anywhere ... ok
+test think::tests::any_chunking ... ok
+test schema::tests::wire_json_lists_required_properties_first ... ok
+test schema::tests::cross_file_refs_are_inlined ... ok
+test schema::tests::reports_at_most_ten_issues_with_paths ... ok
+test schema::tests::unknown_schema_is_none ... ok
+test schema::tests::bundled_schemas_have_no_refs_or_ids ... ok
+test schema::tests::server_schemas_use_only_complete_any_of_alternatives ... ok
+test think::tests::any_two_way_split ... ok
+
+test result: ok. 25 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+
+     Running tests/client.rs (target/debug/deps/client-c8b0285e6d614b6b)
+
+running 22 tests
+test client_errors_do_not_retry ... ok
+test reasoning_that_uses_up_the_allowance_is_not_retried ... ok
+test prompt_only_mode_appends_the_schema ... ok
+test separate_reasoning_content_is_captured ... ok
+test extra_body_and_role_temperature_are_sent ... ok
+test prose_and_fences_around_json_are_stripped ... ok
+test schema_invalid_retry_lists_paths ... ok
+test no_json_then_valid_retries_once ... ok
+test mid_stream_disconnect_retries_on_a_new_request ... ok
+test http_500_retries_with_backoff ... ok
+test semantic_errors_retry_then_exhaust ... ok
+test malformed_json_retry_carries_errors_and_previous_output ... ok
+test inline_think_block_is_reasoning_not_output ... ok
+test rate_limit_429_backs_off ... ok
+test valid_output_first_time ... ok
+test token_count_uses_tokenize_when_available ... ok
+test repeated_500_fails_after_two_backoffs ... ok
+test cancellation_closes_the_stream_quickly ... ok
+test token_events_are_coalesced_and_usage_estimated_when_missing ... ok
+test unreachable_server_after_retries ... ok
+test server_extras_cannot_replace_the_bound_prompt_model_schema_or_output_limits ... ok
+test first_token_timeout ... ok
+
+test result: ok. 22 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.04s
+
+     Running tests/probe.rs (target/debug/deps/probe-f4fb740ddedd88fc)
+
+running 9 tests
+test unreachable_server_fails_first_and_skips_the_rest ... ok
+test ollama_native_with_separate_reasoning_and_served_context ... ok
+test no_reasoning ... ok
+test ollama_serving_less_context_than_configured_fails_with_fix ... ok
+test unlisted_model_suggests_one_and_skips_model_checks ... ok
+test prompt_only_when_the_server_rejects_schemas ... ok
+test llama_cpp_inline_reasoning_tokenize_and_recall ... ok
+test truncating_context_fails_the_recall_test ... ok
+test configured_profile_that_does_not_match_warns ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+
+     Running tests/schemas.rs (target/debug/deps/schemas-30dc3b06649be8b3)
+
+running 5 tests
+test audit_rulings_require_a_decision_without_requiring_one_from_a_repairer_dispute ... ok
+test every_schema_compiles ... ok
+test feature_drafts_require_complete_design_and_framed_questions_without_execution_claims ... ok
+test samples_with_a_broken_field_are_rejected ... ok
+test every_output_schema_has_a_valid_sample ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+     Running unittests src/lib.rs (target/debug/deps/qboot_testkit-f85933cc4f314b7b)
+
+running 1 test
+test demo::tests::demo_opens_cleanly_midway_through_architecture ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+     Running unittests src/bin/mock-model.rs (target/debug/deps/mock_model-bd54b3fb9cbc485f)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/record-scenario.rs (target/debug/deps/record_scenario-62db47ff00d44d29)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/record.rs (target/debug/deps/record-811a257f73eb5707)
+
+running 5 tests
+test maps_other_error_codes_and_keeps_raw_on_failure ... ok
+test records_attempts_slots_and_parsed_responses ... ok
+test refuses_to_overwrite_unless_asked ... ok
+test filters_by_since_and_role ... ok
+test cli_prints_count_and_honours_flags ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.22s
+
+     Running tests/scenarios.rs (target/debug/deps/scenarios-e57bb64060545b52)
+
+running 2 tests
+test table_faults_parse ... ok
+test smoke_scenario_loads_with_faults_and_responses ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/main.rs (target/debug/deps/xtask-efbde5e7702c12ab)
+
+running 4 tests
+test brand::tests::replaces_root_attribute ... ok
+test brand::tests::recolours_fill_and_stroke_only ... ok
+test extractor::bundle::tests::build_destinations_cannot_escape_the_payload_directory ... ok
+test extractor::bundle::integrity_tests::payload_validation_binds_source_target_profile_length_and_exact_executable ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+   Doc-tests qboot_app
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests qboot_core
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests qboot_diagram
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests qboot_extract_worker
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests qboot_model
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests qboot_testkit
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+info: no unreferenced snapshots found
+info: no snapshots to review
+== bindings ==
+
+running 1 test
+.
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 21.15s
+
+== lint ==
+$ eslint . && stylelint "src/**/*.css"
+== format ==
+$ prettier --check .
+Checking formatting...
+All matched files use Prettier code style!
+== typecheck ==
+$ tsc --noEmit
+== vitest ==
+$ vitest run
+
+ RUN  v5.0.5 /Users/atulsharma/Documents/projects/tensorbee/qboot/app
+
+
+ Test Files  8 passed (8)
+      Tests  61 passed (61)
+   Start at  17:55:45
+   Duration  1.16s (environment 54%, transform 21%, setup 12%, import 8%, tests 5%)
+
+== e2e ==
+[validation scheduling] Waiting for both serial Qwen probes before real pnpm e2e.
+[validation scheduling] Both probes finished; executing real pnpm with unchanged arguments.
+$ playwright test
+[WebServer] (node:32132) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] $ vite build --mode e2e --outDir dist-e2e
+[WebServer] (node:32164) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] [plugin builtin:vite-reporter] 
+[WebServer] (!) Some chunks are larger than 500 kB after minification. Consider:
+[WebServer] - Using dynamic import() to code-split the application
+[WebServer] - Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+[WebServer] - Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+[WebServer] (node:32188) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] $ vite preview --mode e2e --outDir dist-e2e --port 4317 --strictPort
+[WebServer] (node:32221) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 232 tests using 9 workers
+
+(node:32237) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:32238) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:32241) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:32239) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:32245) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:32244) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:32240) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:32243) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:32242) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓    7 [webkit] › e2e/backlog.spec.ts:33:7 › small 1024×700 › story refine Story (1.8s)
+  ✓    8 [webkit] › e2e/backlog.spec.ts:49:5 › large 1440×900 › drag in progress and forbidden column (2.0s)
+  ✓    3 [webkit] › e2e/backlog.spec.ts:33:7 › large 1440×900 › story refine Questions (2.0s)
+  ✓    6 [webkit] › e2e/backlog.spec.ts:33:7 › large 1440×900 › story refine Wireframes (2.0s)
+  ✓    1 [webkit] › e2e/backlog.spec.ts:33:7 › large 1440×900 › story refine Tests (2.0s)
+  ✓    2 [webkit] › e2e/backlog.spec.ts:33:7 › large 1440×900 › story refine Story (2.0s)
+  ✓    5 [webkit] › e2e/backlog.spec.ts:33:7 › large 1440×900 › story refine Tasks (2.1s)
+  ✓    9 [webkit] › e2e/backlog.spec.ts:21:5 › small 1024×700 › backlog board and sortable list (2.5s)
+  ✓   15 [webkit] › e2e/backlog.spec.ts:66:1 › keyboard reorder sends only story and destination (555ms)
+  ✓    4 [webkit] › e2e/backlog.spec.ts:21:5 › large 1440×900 › backlog board and sortable list (2.8s)
+  ✓   10 [webkit] › e2e/backlog.spec.ts:33:7 › small 1024×700 › story refine Questions (1.4s)
+  ✓   14 [webkit] › e2e/backlog.spec.ts:49:5 › small 1024×700 › drag in progress and forbidden column (1.3s)
+  ✓   11 [webkit] › e2e/backlog.spec.ts:33:7 › small 1024×700 › story refine Wireframes (1.4s)
+  ✓   12 [webkit] › e2e/backlog.spec.ts:33:7 › small 1024×700 › story refine Tests (1.4s)
+  ✓   13 [webkit] › e2e/backlog.spec.ts:33:7 › small 1024×700 › story refine Tasks (1.5s)
+  ✓   18 [webkit] › e2e/calls.spec.ts:30:1 › call history virtualizes large logs and filters (1.3s)
+  ✓   22 [webkit] › e2e/diagrams.spec.ts:10:7 › tensorbee-dark › er-small (495ms)
+  ✓   21 [webkit] › e2e/diagrams.spec.ts:10:7 › tensorbee-dark › er-overflow (526ms)
+  ✓   19 [webkit] › e2e/calls.spec.ts:42:1 › empty calls explain how to populate history (1.2s)
+  ✓   20 [webkit] › e2e/diagrams.spec.ts:10:7 › tensorbee-dark › er-max (796ms)
+  ✓   23 [webkit] › e2e/diagrams.spec.ts:10:7 › tensorbee-dark › graph-actor-tags (542ms)
+  ✓   24 [webkit] › e2e/diagrams.spec.ts:10:7 › tensorbee-dark › graph-max (553ms)
+  ✓   16 [webkit] › e2e/calls.spec.ts:7:5 › large call history › inspect retries, validation and scenario export (2.3s)
+  ✓   17 [webkit] › e2e/calls.spec.ts:7:5 › small call history › inspect retries, validation and scenario export (2.0s)
+  ✓   27 [webkit] › e2e/diagrams.spec.ts:10:7 › tensorbee-dark › graph-small (516ms)
+  ✓   26 [webkit] › e2e/diagrams.spec.ts:10:7 › tensorbee-dark › sequence-max (549ms)
+  ✓   30 [webkit] › e2e/diagrams.spec.ts:10:7 › tensorbee-dark › sequence-overflow (517ms)
+  ✓   28 [webkit] › e2e/diagrams.spec.ts:10:7 › tensorbee-dark › sequence-small (541ms)
+  ✓   25 [webkit] › e2e/diagrams.spec.ts:10:7 › tensorbee-dark › graph-overflow (735ms)
+  ✓   31 [webkit] › e2e/diagrams.spec.ts:10:7 › tensorbee-dark › state-overflow (548ms)
+  ✓   29 [webkit] › e2e/diagrams.spec.ts:10:7 › tensorbee-dark › state-max (773ms)
+  ✓   32 [webkit] › e2e/diagrams.spec.ts:10:7 › tensorbee-dark › wireframe-overflow (509ms)
+  ✓   33 [webkit] › e2e/diagrams.spec.ts:10:7 › tensorbee-dark › wireframe-small (514ms)
+  ✓   34 [webkit] › e2e/diagrams.spec.ts:10:7 › tensorbee-dark › state-small (510ms)
+  ✓   37 [webkit] › e2e/diagrams.spec.ts:10:7 › tensorbee-light › er-overflow (510ms)
+  ✓   38 [webkit] › e2e/diagrams.spec.ts:10:7 › tensorbee-light › er-small (501ms)
+  ✓   39 [webkit] › e2e/diagrams.spec.ts:10:7 › tensorbee-light › graph-actor-tags (544ms)
+  ✓   35 [webkit] › e2e/diagrams.spec.ts:10:7 › tensorbee-dark › wireframe-max (689ms)
+  ✓   40 [webkit] › e2e/diagrams.spec.ts:10:7 › tensorbee-light › graph-max (574ms)
+  ✓   36 [webkit] › e2e/diagrams.spec.ts:10:7 › tensorbee-light › er-max (815ms)
+  ✓   42 [webkit] › e2e/diagrams.spec.ts:10:7 › tensorbee-light › graph-small (493ms)
+  ✓   43 [webkit] › e2e/diagrams.spec.ts:10:7 › tensorbee-light › sequence-max (504ms)
+  ✓   44 [webkit] › e2e/diagrams.spec.ts:10:7 › tensorbee-light › sequence-overflow (480ms)
+  ✓   45 [webkit] › e2e/diagrams.spec.ts:10:7 › tensorbee-light › sequence-small (498ms)
+  ✓   41 [webkit] › e2e/diagrams.spec.ts:10:7 › tensorbee-light › graph-overflow (738ms)
+  ✓   47 [webkit] › e2e/diagrams.spec.ts:10:7 › tensorbee-light › state-overflow (553ms)
+  ✓   48 [webkit] › e2e/diagrams.spec.ts:10:7 › tensorbee-light › state-small (505ms)
+graph-max: 55 items, mean render 0.50 ms, max 10.00 ms
+  ✓   46 [webkit] › e2e/diagrams.spec.ts:10:7 › tensorbee-light › state-max (792ms)
+  ✓   51 [webkit] › e2e/diagrams.spec.ts:10:7 › tensorbee-light › wireframe-small (485ms)
+state-max: 51 items, mean render 0.20 ms, max 1.00 ms
+  ✓   50 [webkit] › e2e/diagrams.spec.ts:10:7 › tensorbee-light › wireframe-overflow (532ms)
+  ✓   53 [webkit] › e2e/diagrams.spec.ts:35:1 › selecting an element highlights it (428ms)
+  ✓   49 [webkit] › e2e/diagrams.spec.ts:10:7 › tensorbee-light › wireframe-max (699ms)
+er-max: 148 items, mean render 0.33 ms, max 1.00 ms
+sequence-max: 44 items, mean render 0.13 ms, max 1.00 ms
+wireframe-max: 149 items, mean render 0.30 ms, max 1.00 ms
+  ✓   52 [webkit] › e2e/diagrams.spec.ts:21:1 › the max-size scenes render within one frame (< 16 ms) (803ms)
+  ✓   62 [webkit] › e2e/drafting.spec.ts:113:3 › document review actions › F repairs with the selected finding, Q asks instead (673ms)
+  ✓   54 [webkit] › e2e/drafting.spec.ts:51:5 › large 1440×900 › document review with gutter marks and findings (1.5s)
+  ✓   56 [webkit] › e2e/drafting.spec.ts:76:5 › large 1440×900 › approval dialog with a failing gate (1.4s)
+  ✓   60 [webkit] › e2e/drafting.spec.ts:76:5 › small 1024×700 › approval dialog with a failing gate (1.3s)
+  ✓   58 [webkit] › e2e/drafting.spec.ts:51:5 › small 1024×700 › document review with gutter marks and findings (1.4s)
+  ✓   55 [webkit] › e2e/drafting.spec.ts:61:5 › large 1440×900 › selected finding and trace in the inspector (1.7s)
+  ✓   59 [webkit] › e2e/drafting.spec.ts:61:5 › small 1024×700 › selected finding and trace in the inspector (1.5s)
+  ✓   63 [webkit] › e2e/drafting.spec.ts:136:3 › document review actions › a redraft note goes through the composer (630ms)
+  ✓   64 [webkit] › e2e/drafting.spec.ts:154:3 › document review actions › fix first issue opens the untraced line (615ms)
+  ✓   66 [webkit] › e2e/init.spec.ts:88:7 › large 1440×900 › input: text (989ms)
+  ✓   67 [webkit] › e2e/init.spec.ts:88:7 › large 1440×900 › input: list (1.1s)
+  ✓   68 [webkit] › e2e/init.spec.ts:88:7 › large 1440×900 › input: choice (1.0s)
+  ✓   69 [webkit] › e2e/init.spec.ts:88:7 › large 1440×900 › input: multi-text (1.1s)
+  ✓   65 [webkit] › e2e/drafting.spec.ts:164:3 › document review actions › playback offers drafting only when its gates pass (1.3s)
+  ✓   70 [webkit] › e2e/init.spec.ts:88:7 › large 1440×900 › input: number (995ms)
+  ✓   71 [webkit] › e2e/init.spec.ts:88:7 › large 1440×900 › input: commands (970ms)
+  ✓   61 [webkit] › e2e/drafting.spec.ts:88:5 › small 1024×700 › approval passes and the stepper turns approved (3.2s)
+  ✓   57 [webkit] › e2e/drafting.spec.ts:88:5 › large 1440×900 › approval passes and the stepper turns approved (3.4s)
+  ✓   72 [webkit] › e2e/init.spec.ts:88:7 › large 1440×900 › input: endpoint (1.0s)
+  ✓   77 [webkit] › e2e/init.spec.ts:88:7 › small 1024×700 › input: text (923ms)
+  ✓   73 [webkit] › e2e/init.spec.ts:97:5 › large 1440×900 › summary (1.2s)
+  ✓   74 [webkit] › e2e/init.spec.ts:112:7 › large 1440×900 › G12 running (1.2s)
+  ✓   75 [webkit] › e2e/init.spec.ts:112:7 › large 1440×900 › G12 pass (1.3s)
+  ✓   78 [webkit] › e2e/init.spec.ts:88:7 › small 1024×700 › input: list (1.0s)
+  ✓   76 [webkit] › e2e/init.spec.ts:112:7 › large 1440×900 › G12 fail (1.3s)
+  ✓   79 [webkit] › e2e/init.spec.ts:88:7 › small 1024×700 › input: choice (1.1s)
+  ✓   80 [webkit] › e2e/init.spec.ts:88:7 › small 1024×700 › input: multi-text (1.1s)
+  ✓   81 [webkit] › e2e/init.spec.ts:88:7 › small 1024×700 › input: number (1.1s)
+  ✓   82 [webkit] › e2e/init.spec.ts:88:7 › small 1024×700 › input: commands (1.1s)
+  ✓   83 [webkit] › e2e/init.spec.ts:88:7 › small 1024×700 › input: endpoint (1.1s)
+  ✓   88 [webkit] › e2e/init.spec.ts:142:3 › behaviour › Enter moves on, Tab accepts a default, Finish stops at the first missing answer (468ms)
+  ✓   90 [webkit] › e2e/init.spec.ts:180:3 › behaviour › a folder that is not a project offers init; one that is offers to open (546ms)
+  ✓   84 [webkit] › e2e/init.spec.ts:97:5 › small 1024×700 › summary (1.3s)
+  ✓   85 [webkit] › e2e/init.spec.ts:112:7 › small 1024×700 › G12 running (1.3s)
+  ✓   86 [webkit] › e2e/init.spec.ts:112:7 › small 1024×700 › G12 pass (1.3s)
+  ✓   91 [webkit] › e2e/interaction.spec.ts:12:1 › F6 cycles sidebar → main → composer → inspector (565ms)
+  ✓   92 [webkit] › e2e/interaction.spec.ts:24:1 › theme toggles live with no reload (585ms)
+  ✓   87 [webkit] › e2e/init.spec.ts:112:7 › small 1024×700 › G12 fail (1.4s)
+  ✓   89 [webkit] › e2e/init.spec.ts:158:3 › behaviour › Create sends the answers and opens the project at the end (964ms)
+  ✓   93 [webkit] › e2e/interaction.spec.ts:32:1 › palette runs the selected command (706ms)
+  ✓   94 [webkit] › e2e/interaction.spec.ts:45:1 › stepper click selects the layer (632ms)
+  ✓   95 [webkit] › e2e/interaction.spec.ts:57:1 › dragging a divider resizes and saves the pane (653ms)
+  ✓   96 [webkit] › e2e/interaction.spec.ts:77:1 › composer: / completion, Enter runs, unknown command warns (611ms)
+  ✓  102 [webkit] › e2e/interview.spec.ts:64:5 › large 1440×900 › streaming model panel (742ms)
+  ✓  105 [webkit] › e2e/interview.spec.ts:93:5 › large 1440×900 › interview not yet run (597ms)
+  ✓  103 [webkit] › e2e/interview.spec.ts:77:5 › large 1440×900 › retry state (742ms)
+  ✓   99 [webkit] › e2e/interview.spec.ts:37:5 › large 1440×900 › all answered bar (1.5s)
+  ✓   98 [webkit] › e2e/interview.spec.ts:29:5 › large 1440×900 › interview with mixed answers (1.6s)
+  ✓  101 [webkit] › e2e/interview.spec.ts:53:5 › large 1440×900 › coverage inspector (1.5s)
+  ✓  100 [webkit] › e2e/interview.spec.ts:44:5 › large 1440×900 › round summary (1.7s)
+  ✓  104 [webkit] › e2e/interview.spec.ts:86:5 › large 1440×900 › escalation card (1.4s)
+  ✓  106 [webkit] › e2e/interview.spec.ts:29:5 › small 1024×700 › interview with mixed answers (1.2s)
+  ✓  110 [webkit] › e2e/interview.spec.ts:64:5 › small 1024×700 › streaming model panel (664ms)
+  ✓  107 [webkit] › e2e/interview.spec.ts:37:5 › small 1024×700 › all answered bar (1.2s)
+  ✓  111 [webkit] › e2e/interview.spec.ts:77:5 › small 1024×700 › retry state (695ms)
+  ✓  113 [webkit] › e2e/interview.spec.ts:93:5 › small 1024×700 › interview not yet run (543ms)
+  ✓  108 [webkit] › e2e/interview.spec.ts:44:5 › small 1024×700 › round summary (1.4s)
+  ✓  114 [webkit] › e2e/interview.spec.ts:104:3 › answering › keyboard: ⏎ answers in the composer, D defaults, all answered offers analysis (629ms)
+  ✓  116 [webkit] › e2e/interview.spec.ts:149:3 › answering › escalation actions send ResolveEscalation; override is disabled (624ms)
+  ✓  109 [webkit] › e2e/interview.spec.ts:53:5 › small 1024×700 › coverage inspector (1.4s)
+  ✓  112 [webkit] › e2e/interview.spec.ts:86:5 › small 1024×700 › escalation card (1.2s)
+  ✓  115 [webkit] › e2e/interview.spec.ts:132:3 › answering › options answer with their number; S skips (679ms)
+  ✓  124 [webkit] › e2e/layout.spec.ts:51:1 › narrow inspector is a slide-over (549ms)
+  ✓  122 [webkit] › e2e/layout.spec.ts:32:1 › live resize sweep keeps the layout intact (605ms)
+  ✓  117 [webkit] › e2e/layout.spec.ts:15:3 › 960×600 is narrow with nothing clipped (1.2s)
+  ✓  123 [webkit] › e2e/layout.spec.ts:41:1 › rail expands on focus and hover (616ms)
+  ✓  118 [webkit] › e2e/layout.spec.ts:15:3 › 1100×700 is rail with nothing clipped (1.2s)
+  ✓  119 [webkit] › e2e/layout.spec.ts:15:3 › 1360×800 is wide with nothing clipped (1.4s)
+  ✓  120 [webkit] › e2e/layout.spec.ts:15:3 › 1920×1080 is wide with nothing clipped (1.4s)
+  ✓  125 [webkit] › e2e/model.spec.ts:27:5 › large 1440×900 › doctor all pass (810ms)
+  ✓  121 [webkit] › e2e/layout.spec.ts:15:3 › 2560×1440 is wide with nothing clipped (1.5s)
+  ✓  130 [webkit] › e2e/model.spec.ts:27:5 › small 1024×700 › doctor all pass (768ms)
+  ✓   97 [webkit] › e2e/interaction.spec.ts:89:1 › toasts dismiss themselves after 4 s (4.9s)
+  ✓  126 [webkit] › e2e/model.spec.ts:16:5 › large 1440×900 › doctor running (1.3s)
+  ✓  129 [webkit] › e2e/model.spec.ts:16:5 › small 1024×700 › doctor running (1.2s)
+  ✓  128 [webkit] › e2e/model.spec.ts:45:5 › large 1440×900 › settings with a validation error (1.3s)
+  ✓  127 [webkit] › e2e/model.spec.ts:34:5 › large 1440×900 › doctor failure expanded (1.4s)
+  ✓  133 [webkit] › e2e/model.spec.ts:64:3 › behaviour › pill shows the live model and opens Doctor (515ms)
+  ✓  134 [webkit] › e2e/model.spec.ts:72:3 › behaviour › pill turns critical when Rust reports the server offline (471ms)
+  ✓  138 [webkit] › e2e/model.spec.ts:133:3 › behaviour › Welcome offers the model check and the menu opens Doctor and Settings (510ms)
+  ✓  136 [webkit] › e2e/model.spec.ts:99:3 › behaviour › ⌘R re-runs; closing cancels (606ms)
+  ✓  137 [webkit] › e2e/model.spec.ts:111:3 › behaviour › valid edits are saved and show their source (658ms)
+  ✓  135 [webkit] › e2e/model.spec.ts:89:3 › behaviour › a one-click fix saves the setting and re-runs Doctor (737ms)
+  ✓  132 [webkit] › e2e/model.spec.ts:45:5 › small 1024×700 › settings with a validation error (1.2s)
+  ✓  131 [webkit] › e2e/model.spec.ts:34:5 › small 1024×700 › doctor failure expanded (1.4s)
+  ✓  143 [webkit] › e2e/playback.spec.ts:85:5 › large 1440×900 › before the first drawing (606ms)
+  ✓  142 [webkit] › e2e/playback.spec.ts:78:5 › large 1440×900 › view as text (717ms)
+  ✓  147 [webkit] › e2e/playback.spec.ts:78:5 › small 1024×700 › view as text (639ms)
+  ✓  139 [webkit] › e2e/playback.spec.ts:44:5 › large 1440×900 › playback with an open question in the legend (1.5s)
+  ✓  140 [webkit] › e2e/playback.spec.ts:53:5 › large 1440×900 › selection shows traces and notes in the inspector (1.6s)
+  ✓  148 [webkit] › e2e/playback.spec.ts:85:5 › small 1024×700 › before the first drawing (538ms)
+  ✓  144 [webkit] › e2e/playback.spec.ts:44:5 › small 1024×700 › playback with an open question in the legend (1.2s)
+  ✓  141 [webkit] › e2e/playback.spec.ts:67:5 › large 1440×900 › diff view after a redraw (1.7s)
+  ✓  149 [webkit] › e2e/playback.spec.ts:96:5 › every diagram kind in the viewer › er (754ms)
+  ✓  146 [webkit] › e2e/playback.spec.ts:67:5 › small 1024×700 › diff view after a redraw (1.3s)
+  ✓  145 [webkit] › e2e/playback.spec.ts:53:5 › small 1024×700 › selection shows traces and notes in the inspector (1.4s)
+  ✓  150 [webkit] › e2e/playback.spec.ts:96:5 › every diagram kind in the viewer › graph (774ms)
+  ✓  151 [webkit] › e2e/playback.spec.ts:96:5 › every diagram kind in the viewer › sequence (750ms)
+  ✓  152 [webkit] › e2e/playback.spec.ts:96:5 › every diagram kind in the viewer › state (794ms)
+  ✓  153 [webkit] › e2e/playback.spec.ts:96:5 › every diagram kind in the viewer › wireframe (766ms)
+  ✓  154 [webkit] › e2e/playback.spec.ts:116:3 › interaction › Tab moves the selection in reading order (687ms)
+  ✓  156 [webkit] › e2e/playback.spec.ts:162:3 › interaction › drawing runs the playback command and shows the result (612ms)
+  ✓  155 [webkit] › e2e/playback.spec.ts:132:3 › interaction › M writes a note on the selected element; A answers its open question (671ms)
+  ✓  158 [webkit] › e2e/project.spec.ts:35:5 › large 1440×900 › toml viewer (664ms)
+  ✓  161 [webkit] › e2e/project.spec.ts:70:5 › large 1440×900 › read-only window (640ms)
+  ✓  164 [webkit] › e2e/project.spec.ts:35:5 › small 1024×700 › toml viewer (561ms)
+  ✓  157 [webkit] › e2e/project.spec.ts:22:5 › large 1440×900 › markdown viewer (1.5s)
+  ✓  167 [webkit] › e2e/project.spec.ts:70:5 › small 1024×700 › read-only window (526ms)
+  ✓  162 [webkit] › e2e/project.spec.ts:80:5 › large 1440×900 › gate report (1.2s)
+  ✓  159 [webkit] › e2e/project.spec.ts:42:5 › large 1440×900 › error view (1.5s)
+  ✓  163 [webkit] › e2e/project.spec.ts:22:5 › small 1024×700 › markdown viewer (1.2s)
+  ✓  160 [webkit] › e2e/project.spec.ts:56:5 › large 1440×900 › stale layer with impact list (1.5s)
+  ✓  165 [webkit] › e2e/project.spec.ts:42:5 › small 1024×700 › error view (1.3s)
+  ✓  166 [webkit] › e2e/project.spec.ts:56:5 › small 1024×700 › stale layer with impact list (1.3s)
+  ✓  169 [webkit] › e2e/project.spec.ts:104:3 › behaviour › the Files tree works from the keyboard (576ms)
+  ✓  170 [webkit] › e2e/project.spec.ts:127:3 › behaviour › Mark reviewed rechecks the stale layer (508ms)
+  ✓  172 [webkit] › e2e/project.spec.ts:166:3 › behaviour › a layer moving after an edit is announced (452ms)
+  ✓  171 [webkit] › e2e/project.spec.ts:140:3 › behaviour › an external edit of the open file reloads it with a toast (505ms)
+  ✓  174 [webkit] › e2e/project.spec.ts:210:3 › behaviour › Welcome lists recent projects and forgets one (441ms)
+  ✓  168 [webkit] › e2e/project.spec.ts:80:5 › small 1024×700 › gate report (1.1s)
+  ✓  173 [webkit] › e2e/project.spec.ts:181:3 › behaviour › a settings field edited on disk while typing asks how to merge (1.4s)
+  ✓  176 [webkit] › e2e/sources.spec.ts:71:5 › Sources large › retains prior text and provenance after correction and removal (1.5s)
+  ✓  182 [webkit] › e2e/sources.spec.ts:191:5 › Sources large › legacy binary viewing uses metadata without activating Sources (1.3s)
+  ✓  178 [webkit] › e2e/sources.spec.ts:117:5 › Sources large › cancels without replacing the retained source (1.5s)
+  ✓  179 [webkit] › e2e/sources.spec.ts:133:5 › Sources large › shows DOCX paragraph and transcript timestamp provenance (1.6s)
+  ✓  177 [webkit] › e2e/sources.spec.ts:99:5 › Sources large › shows partial coverage and flags a completed scan extraction (1.9s)
+  ✓  175 [webkit] › e2e/sources.spec.ts:41:5 › Sources large › extracts a selected PDF locally with the model offline (2.5s)
+  ✓  183 [webkit] › e2e/sources.spec.ts:208:5 › Sources large › untracked binary paths keep original-file actions in activated projects (1.2s)
+  ✓  180 [webkit] › e2e/sources.spec.ts:152:5 › Sources large › disables mutation for retained observations and absent workers (2.5s)
+  ✓  186 [webkit] › e2e/sources.spec.ts:71:5 › Sources small › retains prior text and provenance after correction and removal (1.2s)
+  ✓  184 [webkit] › e2e/sources.spec.ts:223:5 › Sources large › restored registered files show retained history without a removal claim (1.4s)
+  ✓  188 [webkit] › e2e/sources.spec.ts:117:5 › Sources small › cancels without replacing the retained source (1.3s)
+  ✓  181 [webkit] › e2e/sources.spec.ts:170:5 › Sources large › failed and stale jobs cannot attach text to an old selection (3.2s)
+  ✓  187 [webkit] › e2e/sources.spec.ts:99:5 › Sources small › shows partial coverage and flags a completed scan extraction (1.7s)
+  ✓  185 [webkit] › e2e/sources.spec.ts:41:5 › Sources small › extracts a selected PDF locally with the model offline (2.1s)
+  ✓  189 [webkit] › e2e/sources.spec.ts:133:5 › Sources small › shows DOCX paragraph and transcript timestamp provenance (1.4s)
+  ✓  193 [webkit] › e2e/sources.spec.ts:208:5 › Sources small › untracked binary paths keep original-file actions in activated projects (1.1s)
+  ✓  192 [webkit] › e2e/sources.spec.ts:191:5 › Sources small › legacy binary viewing uses metadata without activating Sources (1.2s)
+  ✓  198 [webkit] › e2e/sprint0.spec.ts:40:1 › continue sends a Sprint 0 command and renders the returned state (530ms)
+  ✓  194 [webkit] › e2e/sources.spec.ts:223:5 › Sources small › restored registered files show retained history without a removal claim (1.2s)
+  ✓  190 [webkit] › e2e/sources.spec.ts:152:5 › Sources small › disables mutation for retained observations and absent workers (2.1s)
+  ✓  197 [webkit] › e2e/sprint0.spec.ts:30:1 › planning stays blocked until the design is approved (1.1s)
+  ✓  201 [webkit] › e2e/sprint0.spec.ts:87:1 › plan approval is available offline while generation and execution wait (516ms)
+  ✓  202 [webkit] › e2e/sprint0.spec.ts:95:1 › stale preview explains why approval is blocked and can be regenerated (533ms)
+  ✓  203 [webkit] › e2e/sprint0.spec.ts:110:1 › a proposed plan link opens its unpublished task preview (538ms)
+  ✓  200 [webkit] › e2e/sprint0.spec.ts:52:5 › small plan approval › preview then explicitly approve without running tasks (1.3s)
+  ✓  196 [webkit] › e2e/sprint0.spec.ts:7:5 › small Sprint 0 › review the plan and accepted code task (1.9s)
+  ✓  199 [webkit] › e2e/sprint0.spec.ts:52:5 › large plan approval › preview then explicitly approve without running tasks (1.6s)
+  ✓  191 [webkit] › e2e/sources.spec.ts:170:5 › Sources small › failed and stale jobs cannot attach text to an old selection (3.1s)
+  ✓  195 [webkit] › e2e/sprint0.spec.ts:7:5 › large Sprint 0 › review the plan and accepted code task (2.4s)
+  ✓  205 [webkit] › e2e/theme.spec.ts:56:5 › large theme switcher › welcome offers the same saved preference (1.0s)
+  ✓  208 [webkit] › e2e/visual.spec.ts:10:5 › large 1440×900 › launch screen (612ms)
+  ✓  207 [webkit] › e2e/theme.spec.ts:56:5 › small theme switcher › welcome offers the same saved preference (1.0s)
+  ✓  209 [webkit] › e2e/visual.spec.ts:16:5 › large 1440×900 › welcome (992ms)
+  ✓  213 [webkit] › e2e/visual.spec.ts:46:5 › large 1440×900 › toast (664ms)
+  ✓  215 [webkit] › e2e/visual.spec.ts:65:5 › large 1440×900 › inspector on a layer (573ms)
+  ✓  211 [webkit] › e2e/visual.spec.ts:28:5 › large 1440×900 › help (1.2s)
+  ✓  210 [webkit] › e2e/visual.spec.ts:22:5 › large 1440×900 › demo home (1.3s)
+  ✓  216 [webkit] › e2e/visual.spec.ts:76:5 › large 1440×900 › composer completion (605ms)
+  ✓  214 [webkit] › e2e/visual.spec.ts:55:5 › large 1440×900 › confirm dialog (1.2s)
+  ✓  217 [webkit] › e2e/visual.spec.ts:83:5 › large 1440×900 › error boundary (578ms)
+  ✓  212 [webkit] › e2e/visual.spec.ts:36:5 › large 1440×900 › command palette (1.4s)
+  ✓  218 [webkit] › e2e/visual.spec.ts:10:5 › small 1024×700 › launch screen (595ms)
+  ✓  223 [webkit] › e2e/visual.spec.ts:46:5 › small 1024×700 › toast (615ms)
+  ✓  219 [webkit] › e2e/visual.spec.ts:16:5 › small 1024×700 › welcome (967ms)
+  ✓  225 [webkit] › e2e/visual.spec.ts:65:5 › small 1024×700 › inspector on a layer (597ms)
+  ✓  220 [webkit] › e2e/visual.spec.ts:22:5 › small 1024×700 › demo home (1.2s)
+  ✓  221 [webkit] › e2e/visual.spec.ts:28:5 › small 1024×700 › help (1.1s)
+  ✓  224 [webkit] › e2e/visual.spec.ts:55:5 › small 1024×700 › confirm dialog (1.1s)
+  ✓  226 [webkit] › e2e/visual.spec.ts:76:5 › small 1024×700 › composer completion (576ms)
+  ✓  227 [webkit] › e2e/visual.spec.ts:83:5 › small 1024×700 › error boundary (504ms)
+  ✓  222 [webkit] › e2e/visual.spec.ts:36:5 › small 1024×700 › command palette (1.3s)
+  ✓  206 [webkit] › e2e/theme.spec.ts:9:5 › small theme switcher › saves every theme, follows system appearance and survives reopening (3.7s)
+  ✓  204 [webkit] › e2e/theme.spec.ts:9:5 › large theme switcher › saves every theme, follows system appearance and survives reopening (4.3s)
+  ✓  228 [webkit] › e2e/visual.spec.ts:93:3 › tensorbee-light home and welcome (2.0s)
+  ✓  229 [webkit] › e2e/visual.spec.ts:93:3 › high-contrast home and welcome (1.9s)
+(node:33474) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+key-to-frame work p50 2.00 ms, p95 4.00 ms
+  ✓  230 [performance] › e2e/perf.spec.ts:8:1 › key press work fits in one frame (p95 < 16 ms) (1.3s)
+  ✓  231 [performance] › e2e/perf.spec.ts:32:1 › opening the palette and help causes no long tasks (499ms)
+1000-row scroll 60.00 fps; at most 38 DOM rows
+  ✓  232 [performance] › e2e/perf.spec.ts:54:1 › a thousand call rows scroll at 60 fps with bounded DOM size (2.4s)
+
+  232 passed (36.9s)
+== schemas ==
+
+running 5 tests
+.....
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+
+== ci passed in 986.4s ==

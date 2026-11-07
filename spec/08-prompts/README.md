@@ -102,6 +102,7 @@ time to the schema and validator of the role that authored the artifact.
 | `answer-analyst.md` | Turns answers into requirements, assumptions, coverage | answer_analysis |
 | `playback.md` | Draws the layer's understanding as diagram IR | diagram_set |
 | `spec-writer.md` | Writes layer documents as traced blocks | spec_draft |
+| `feature-designer.md` | Proposes a feature LLD from an exact approved-story packet, without changing approval or execution state | feature_design |
 | `reviewer.md` | Reviews any artifact through one lens per call, blind, with checkable evidence (spec/15 §5) | review_findings |
 | `repairer.md` | Fixes an artifact from a failure digest or verified findings (spec/15 §3.2) | the author's schema |
 | `story-splitter.md` | Epics and stories from approved layers | story_set |

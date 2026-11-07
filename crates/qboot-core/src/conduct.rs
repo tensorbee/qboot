@@ -3,6 +3,7 @@
 //! loop in `review`; this module calls the model, writes files and records.
 mod code;
 mod decision_packet;
+mod feature;
 #[cfg(unix)]
 mod publication;
 mod question_framing;

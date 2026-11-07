@@ -1,0 +1,218 @@
+[
+  {
+    "file": "sources-Sources-large-disa-64c12-rvations-and-absent-workers-webkit/source-readonly-large-actual.png",
+    "size": [
+      1440,
+      900
+    ],
+    "changed_pixels": 4017,
+    "bbox": [
+      279,
+      408,
+      731,
+      520
+    ],
+    "changed_row_bands": [
+      [
+        408,
+        426
+      ],
+      [
+        510,
+        520
+      ]
+    ]
+  },
+  {
+    "file": "sources-Sources-large-extr-bccd6-ally-with-the-model-offline-webkit/source-pdf-large-actual.png",
+    "size": [
+      1440,
+      900
+    ],
+    "changed_pixels": 4017,
+    "bbox": [
+      279,
+      299,
+      731,
+      411
+    ],
+    "changed_row_bands": [
+      [
+        299,
+        317
+      ],
+      [
+        401,
+        411
+      ]
+    ]
+  },
+  {
+    "file": "sources-Sources-large-show-777c7-a-completed-scan-extraction-webkit/source-partial-large-actual.png",
+    "size": [
+      1440,
+      900
+    ],
+    "changed_pixels": 4117,
+    "bbox": [
+      272,
+      299,
+      731,
+      411
+    ],
+    "changed_row_bands": [
+      [
+        299,
+        317
+      ],
+      [
+        401,
+        411
+      ]
+    ]
+  },
+  {
+    "file": "sources-Sources-large-show-ebf05-script-timestamp-provenance-webkit/source-docx-large-actual.png",
+    "size": [
+      1440,
+      900
+    ],
+    "changed_pixels": 4139,
+    "bbox": [
+      272,
+      299,
+      731,
+      411
+    ],
+    "changed_row_bands": [
+      [
+        299,
+        317
+      ],
+      [
+        401,
+        411
+      ]
+    ]
+  },
+  {
+    "file": "sources-Sources-small-disa-e8b4f-rvations-and-absent-workers-webkit/source-readonly-small-actual.png",
+    "size": [
+      1024,
+      700
+    ],
+    "changed_pixels": 4017,
+    "bbox": [
+      95,
+      408,
+      547,
+      520
+    ],
+    "changed_row_bands": [
+      [
+        408,
+        426
+      ],
+      [
+        510,
+        520
+      ]
+    ]
+  },
+  {
+    "file": "sources-Sources-small-extr-20499-ally-with-the-model-offline-webkit/source-pdf-small-actual.png",
+    "size": [
+      1024,
+      700
+    ],
+    "changed_pixels": 4017,
+    "bbox": [
+      95,
+      299,
+      547,
+      411
+    ],
+    "changed_row_bands": [
+      [
+        299,
+        317
+      ],
+      [
+        401,
+        411
+      ]
+    ]
+  },
+  {
+    "file": "sources-Sources-small-rest-b1174-ory-without-a-removal-claim-webkit/source-managed-history-small-actual.png",
+    "size": [
+      1024,
+      700
+    ],
+    "changed_pixels": 3838,
+    "bbox": [
+      88,
+      332,
+      547,
+      444
+    ],
+    "changed_row_bands": [
+      [
+        332,
+        350
+      ],
+      [
+        434,
+        444
+      ]
+    ]
+  },
+  {
+    "file": "sources-Sources-small-show-cd978-a-completed-scan-extraction-webkit/source-partial-small-actual.png",
+    "size": [
+      1024,
+      700
+    ],
+    "changed_pixels": 4117,
+    "bbox": [
+      88,
+      299,
+      547,
+      411
+    ],
+    "changed_row_bands": [
+      [
+        299,
+        317
+      ],
+      [
+        401,
+        411
+      ]
+    ]
+  },
+  {
+    "file": "sources-Sources-small-show-fb4c4-script-timestamp-provenance-webkit/source-docx-small-actual.png",
+    "size": [
+      1024,
+      700
+    ],
+    "changed_pixels": 3796,
+    "bbox": [
+      88,
+      299,
+      547,
+      411
+    ],
+    "changed_row_bands": [
+      [
+        299,
+        317
+      ],
+      [
+        401,
+        411
+      ]
+    ]
+  }
+]

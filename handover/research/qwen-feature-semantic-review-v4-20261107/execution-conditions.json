@@ -1,0 +1,5 @@
+{
+  "model_execution": "Serial: sparse then settled; one local model review at a time.",
+  "other_work": "Native compilation overlapped early sparse review. Later real Rust CI overlaps remaining model work. The unchanged CI browser command waits for both probes to finish. Other projects have active Docker stacks and were preserved.",
+  "timing_limit": "These are development regression/contrast controls, not controlled latency comparisons, held-out tests, real operator approval or whole-feature qualification."
+}

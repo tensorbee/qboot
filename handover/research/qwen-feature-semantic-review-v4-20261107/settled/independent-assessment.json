@@ -1,0 +1,45 @@
+{
+  "accepted": true,
+  "elapsed_ms": 672903,
+  "timed_out": false,
+  "candidate_unchanged": true,
+  "candidate_hash": "c878ea83f464993df42fc7065b1d42866de3d41e6495f4c903cc2f92d2ed5c1f",
+  "logical_calls": 5,
+  "transport_attempts": 5,
+  "findings": [
+    {
+      "callId": "01M6VHVDAV0F9ZF8B5FEZ57MHN",
+      "claim": "The LLD does not state that tests should be integration tests placed in a `tests/` directory, despite CONVENTIONS.md explicitly requiring this. An implementer following only the LLD might place tests as unit tests in `src/lib.rs`.",
+      "evidence": "\"add_in_range_returns_sum\"",
+      "evidenceKind": "excerpt",
+      "excerpt": "add_in_range_returns_sum",
+      "fix": "Add a note to the test_intentions section: 'Per CONVENTIONS.md (\"Use Rust integration tests and the exact contract signatures.\"), all tests must be placed in the `tests/` directory as integration tests, not as unit tests in `src/lib.rs`.'",
+      "lens": "gaps",
+      "severity": "minor",
+      "verdict": {
+        "verdict": "verified"
+      }
+    },
+    {
+      "callId": "01M6VHVDAV0F9ZF8B5FEZ57MHN",
+      "claim": "The contract specifies both panic (checks enabled) and wrap (checks disabled) overflow behaviours, but the LLD's test_intentions only cover the panic case. The LLD does not state whether the wrap case should be tested or is intentionally excluded from the standard test suite.",
+      "evidence": "\"add_overflow_panics_with_checks_enabled\"",
+      "evidenceKind": "excerpt",
+      "excerpt": "add_overflow_panics_with_checks_enabled",
+      "fix": "Add a test intention for the wrap case (e.g., name: `add_overflow_wraps_with_checks_disabled`, given: a=i32::MAX, b=1, then: result equals i32::MIN, when: overflow checks are disabled), or explicitly state that the wrap case is not covered by the standard `cargo test` check and explain why (e.g., it",
+      "lens": "gaps",
+      "severity": "minor",
+      "verdict": {
+        "verdict": "verified"
+      }
+    }
+  ],
+  "published_proposal": false,
+  "independent_observations": [
+    "All five lenses accept the unchanged candidate with explicit synthetic public-signature and overflow-policy approval. The reviewer does not invent an absence of that approval.",
+    "Minor findings request integration-test placement clarity and a wrap-mode test intention. The missing wrap-mode intention had already been independently noted; the candidate is not certified gold.",
+    "No author/repair occurred in this control. The saved v2 repairer result was identical to its original author output; separate correction records preserve this fact.",
+    "These development controls use known saved candidates; results do not certify generalization, exhaustive tests, real operator approval, new target implementation or frontier-level quality."
+  ],
+  "qualification": "Accepted Qwen coding helpers remain six; M11 remains open."
+}

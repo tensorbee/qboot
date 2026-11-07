@@ -1,0 +1,23 @@
+   Compiling qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+   Compiling qboot-testkit v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-testkit)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 6.42s
+     Running tests/feature_proposals.rs (target/debug/deps/feature_proposals-1845f90724ab484b)
+
+running 1 test
+test custom_prompts_cannot_omit_the_packet_and_all_roles_receive_the_story_parameter ... FAILED
+
+failures:
+
+---- custom_prompts_cannot_omit_the_packet_and_all_roles_receive_the_story_parameter stdout ----
+
+thread 'custom_prompts_cannot_omit_the_packet_and_all_roles_receive_the_story_parameter' (1084423) panicked at crates/qboot-core/tests/feature_proposals.rs:292:13:
+repairer lost the actual candidate
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    custom_prompts_cannot_omit_the_packet_and_all_roles_receive_the_story_parameter
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 8 filtered out; finished in 0.57s
+
+error: test failed, to rerun pass `-p qboot-core --test feature_proposals`

@@ -26,6 +26,43 @@ fn every_schema_compiles() {
 }
 
 #[test]
+fn feature_drafts_require_complete_design_and_framed_questions_without_execution_claims() {
+    let s = store();
+    let value: Value = serde_json::from_str(
+        &fs::read_to_string(fixtures().join("feature_design/library.json")).unwrap(),
+    )
+    .unwrap();
+    assert!(
+        s.validate("feature_design", &value)
+            .is_some_and(|issues| issues.is_empty()),
+        "the dedicated feature draft schema must be registered"
+    );
+    for field in [
+        "behaviour",
+        "interfaces",
+        "state_data",
+        "errors",
+        "boundaries",
+        "test_intentions",
+        "citations",
+        "assurance_notes",
+    ] {
+        let mut missing = value.clone();
+        missing.as_object_mut().unwrap().remove(field);
+        assert!(
+            !s.validate("feature_design", &missing).unwrap().is_empty(),
+            "{field}"
+        );
+    }
+    let mut claimed = value.clone();
+    claimed["approved"] = true.into();
+    assert!(!s.validate("feature_design", &claimed).unwrap().is_empty());
+    let mut unframed = value;
+    unframed["questions"] = serde_json::json!([{"question":"May the interface change?"}]);
+    assert!(!s.validate("feature_design", &unframed).unwrap().is_empty());
+}
+
+#[test]
 fn audit_rulings_require_a_decision_without_requiring_one_from_a_repairer_dispute() {
     let s = store();
     let dispute = serde_json::json!({"test_name":"unicode_prefix", "spec_ref":"R-CON-001", "reason":"The byte boundary preserves the accent."});

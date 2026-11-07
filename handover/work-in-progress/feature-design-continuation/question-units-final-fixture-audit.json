@@ -1,0 +1,37 @@
+{
+  "exports": 45,
+  "fixture_sha256": "df3ab2e5a80f211649b07c4b60f4dc92057d4aeb9eb21e7ef1ebb848e154d226",
+  "changed_exports": [
+    "demoBoot",
+    "brokenBoot",
+    "staleBoot",
+    "lockedBoot",
+    "initReport",
+    "interviewStartBoot",
+    "interviewBoot",
+    "interviewAnsweredBoot",
+    "interviewAnalysedBoot",
+    "escalatedBoot",
+    "playbackEmptyBoot",
+    "playbackBoot",
+    "playbackRedrawnBoot",
+    "draftReviewBoot",
+    "approvedBoot",
+    "backlogBoot",
+    "sprintStaleProposalBoot",
+    "sprintProposedBoot",
+    "sprintPlannedBoot",
+    "sprintReadyBoot",
+    "sourcesBoot",
+    "sourceStates",
+    "sourceDetails",
+    "sourceProjects"
+  ],
+  "allowed_changes": [
+    "SHA256 values and receipt-key ordering",
+    "one added feature-designer role",
+    "two added initialization prompt/schema paths"
+  ],
+  "unexplained_exports": [],
+  "method": "Parse every exported JSON value; preserve data types, array order and populations except the three named additions; normalize only SHA256 and receipt-key order. No test assertions or image tolerances change."
+}

@@ -1,0 +1,11 @@
+{
+  "exports": 45,
+  "fixture_sha256": "421ee624adb5f291fd593b150fca48befcd4c028a4b31982e74f0e2c72bee8b9",
+  "unexplained_exports": [],
+  "allowed_changes": [
+    "SHA256 values and receipt-key ordering",
+    "feature-designer role",
+    "two initialization paths"
+  ],
+  "method": "Same structural normalization as question-units-final-fixture-audit.json. Array order, scalar data and populations otherwise preserved; no assertion or tolerance changes."
+}

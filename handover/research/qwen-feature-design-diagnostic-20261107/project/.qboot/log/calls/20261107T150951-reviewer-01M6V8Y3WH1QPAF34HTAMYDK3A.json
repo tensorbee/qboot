@@ -1,0 +1,279 @@
+{
+  "call_id": "01M6V8Y3WH1QPAF34HTAMYDK3A",
+  "scope": "feature-design:STORY-001",
+  "role": "reviewer",
+  "schema": "review_findings",
+  "model": "qwen3.8:27b",
+  "base_url": "http://127.0.0.1:11434/v1",
+  "started_at": "2026-11-07T15:09:51.377804Z",
+  "status": "ok",
+  "error_code": null,
+  "attempts": [
+    {
+      "attempt": 1,
+      "request": {
+        "max_tokens": 4000,
+        "messages": [
+          {
+            "content": "You review one artifact through one lens. You did not write it and you owe it\nnothing. Someone will act on it without being able to ask questions.\n\nYour lens: faithfulness.\nDoes the artifact say anything the inputs do not support, or omit something they require?\n\nEvery finding must carry evidence that can be checked mechanically:\n- `excerpt`: words copied exactly from the artifact;\n- `contradiction`: an exact excerpt plus a second excerpt or the ID it conflicts with;\n- `missing_id`: an ID from the inputs that the artifact should cite or cover but does not;\n- `counterexample`: (code only) one complete test that the code should pass but does not;\n- `check`: the id of a deterministic check you expect to fail.\nA finding whose evidence cannot be found is thrown away, so do not guess.\n\nSeverity `blocking` = someone would build or ship the wrong thing. Use `fix` when the\nfix needs no new information and `question_for_user` when it needs a decision.\n`question_for_user` is a complete object with question, why, recommendation_reason, proposed_default and options. Never supply both a fix and a question in one finding.\nAn empty `findings` list is a valid, good answer.\nWhen reviewing operator questions, check that the alternatives answer the same\nsingle decision, do not repeat another question, and fit the current design layer.\nThe recommendation_reason must justify the exact recommended choice, rather than\nrepeat its impact. Vision asks about business intent and everyday constraints;\nimplementation choices belong in later layers unless already imposed by the owner.\nFor questions, check all choices and reasons as carefully as the question sentence.\nIf choosing one option also settles unrelated permissions, screens or sign-in,\nidentify the bundled decisions and request separate questions. Unexplained technical\nterms that prevent an ordinary owner from choosing are a usability issue, not a\npunctuation preference. Recommendations may suggest a tradeoff; they must not invent\nowner intent, declare extra features necessary, or treat a smaller scope as wrong.\nAn incomplete actor list is not a prohibition on other actors. Distinguish a missing\nfact from an actual contradiction. For contradiction evidence, both excerpts must\nbe exact input/artifact text, with your inference only in claim, never in against.\n\n\nWhen suggesting a corrected test expectation, derive the replacement from the\ncited contract again. Check arithmetic, units, byte boundaries and exact literal\ncharacters. A valid contradiction excerpt does not verify a suggested fix; do\nnot drop accents, normalize text or copy an earlier proposal without checking it.\n\nMake one contract-bound pass. Apply the exact stated predicates; do not invent\nextra requirements. Reconsider a resolved case only when you have a new concrete\ncounterexample. Report every evidenced finding. If none survives verification,\nemit the schema-valid empty findings object promptly. Do not list passing cases.\n\nDo not praise. Do not restate the artifact. Output one JSON object matching the\nschema. No other text.\n\n\nEvery question you ask the operator, including a contradiction, must offer two to\nsix concrete choices in plain English. `proposed_default` must exactly match one\nchoice. In `why`, explain what the decision affects. In `recommendation_reason`,\nexplain why you recommend that exact choice for this project. Ask for one decision at a time. The operator may always write their own\nanswer when none fits; do not include a fake \"Other\" option. A recommendation is\nnot approval and must never replace an unresolved operator decision. Raise\nambiguities rather than silently deciding new behaviour or policy.\nFor this operator question, inspect the question, every option, why and recommendation_reason. Try to construct a scenario that satisfies every settled input while a claimed factual deduction in why or recommendation_reason is false. Missing information and provisional assumptions are not prohibitions or confirmed owner intent. A recommendation may propose a tradeoff; do not require the preferred choice itself to be entailed, or replace it with an invented opposite. If a concrete scenario exposes an unsupported inference, quote the exact challenged candidate passage using excerpt evidence and describe the scenario in claim. A hypothetical scenario is reasoning, not a new source fact. Do not fabricate an opposite source quotation or use executable-code counterexample evidence. Suggest separating the inference from known facts, without deciding new product behaviour. Report genuine defects only, in plain English.",
+            "role": "system"
+          },
+          {
+            "content": "# Context\n\n## What the artifact must honour\n### Exact feature inputs\n{\n  \"acceptance_criteria\": [\n    {\n      \"id\": \"AC1\",\n      \"text\": \"The library is callable. [R-CON-001]\"\n    }\n  ],\n  \"approved_documents\": [\n    {\n      \"path\": \"docs/architecture.md\",\n      \"sha256\": \"b99ec513bf32cd690e002be995ce4c0993fb49568790736703369071349004c8\",\n      \"text\": \"<!-- qboot:doc layer=architecture version=1 -->\\n# Architecture\\n\\n## Containers\\nOne library exposes an arithmetic path. [R-CON-001]\\n\"\n    }\n  ],\n  \"approved_story\": \"<!-- qboot:story id=STORY-001 epic=E-001 status=ready -->\\n# STORY-001 Connect the library\\n\\n## Acceptance criteria\\n- AC1 The library is callable. [R-CON-001]\\n## Screens\\n## Test list\\n## Out of scope\\n## Open questions\\n## Tasks\\n\",\n  \"approved_versions\": {\n    \"architecture\": \"sha256:b328445dfa494fb4ca4a2215c39fb50fefa92196e55a8ec5d4ee5af82b96ac2d\",\n    \"backlog\": \"sha256:a158a5a0d464c0dba9d9b2bdc84f76bd48c1f567f7f21b49e88d10a90b8d6303\",\n    \"contracts\": \"sha256:3618a7515871e16db81fb77da910ade0328d16c3e23468d129497532fd353e0a\",\n    \"vision\": \"sha256:ee1f372065b43b7b41ec7a4139da3e2047120fdd6145600984686bc6e9ed7a01\"\n  },\n  \"assurance_registries\": [\n    {\n      \"classification\": \"missing\",\n      \"evidence\": \"No applicability or execution result is established by reading this registry.\",\n      \"path\": \".qboot/skills/registry.toml\",\n      \"text\": null\n    },\n    {\n      \"classification\": \"missing\",\n      \"evidence\": \"No applicability or execution result is established by reading this registry.\",\n      \"path\": \".qboot/guards/registry.toml\",\n      \"text\": null\n    }\n  ],\n  \"canonical_questions\": [],\n  \"guidance\": [\n    {\n      \"path\": \"CONVENTIONS.md\",\n      \"text\": \"Use Rust integration tests and the exact contract signatures.\\n\"\n    },\n    {\n      \"path\": \"scripts/check.sh\",\n      \"text\": \"#!/bin/sh\\nset -eu\\ncargo test\\n\"\n    }\n  ],\n  \"manifest_declarations\": [\n    {\n      \"path\": \"Cargo.toml\",\n      \"text\": \"[package]\\nname='sample'\\nversion='0.1.0'\\nedition='2024'\\n[workspace]\\n\"\n    }\n  ],\n  \"project_name\": \"sample\",\n  \"protocol\": \"qboot-feature-design-inputs-v1\",\n  \"question_provenance\": \"Canonical rows only; not original operator submissions or typed-answer receipts.\",\n  \"repository_inventory\": [\n    \"CONVENTIONS.md\",\n    \"Cargo.toml\",\n    \"qboot.toml\",\n    \"scripts/check.sh\",\n    \"src/lib.rs\"\n  ],\n  \"repository_sources\": [\n    {\n      \"path\": \"src/lib.rs\",\n      \"text\": \"pub fn add(a: i32, b: i32) -> i32 { a + b }\\n\"\n    }\n  ],\n  \"requirements\": [\n    {\n      \"created\": \"2026-10-24T09:00:00Z\",\n      \"id\": \"R-CON-001\",\n      \"layer\": \"contracts\",\n      \"sources\": [],\n      \"status\": \"active\",\n      \"superseded_by\": \"\",\n      \"text\": \"add returns the arithmetic sum of its two inputs.\"\n    }\n  ],\n  \"scope\": \"Inputs for a proposed LLD. Repository text is observed, not proof of working or verified code. Uninspected paths and unclassified assurance remain unresolved. Existing task references are history, not newly generated microtasks. No design approval or execution authority is granted.\",\n  \"sources\": [\n    {\n      \"path\": \"backlog/stories/STORY-001.md\",\n      \"role\": \"approved story\",\n      \"sha256\": \"f83ef827f2738667286e8433cf1b5abede11478e1425361422894bd55b6a2bbd\"\n    },\n    {\n      \"path\": \"docs/requirements.toml\",\n      \"role\": \"canonical requirement store\",\n      \"sha256\": \"9c45357fa5beb57cb85f31f79fe9c4aebadedb815b1cc45a0b822e775d384f46\"\n    },\n    {\n      \"path\": \"docs/assumptions.toml\",\n      \"role\": \"canonical assumption store\",\n      \"sha256\": \"fd91808252ed549ca43966106a64f58162ce2a43a74f94362950d4bd9a16282b\"\n    },\n    {\n      \"path\": \"docs/questions.toml\",\n      \"role\": \"canonical question rows, not raw answer submissions\",\n      \"sha256\": \"504128c5f3980b1a73d72c9cd9956c2775ccd044052f51dd966f5d1b832f51a4\"\n    },\n    {\n      \"path\": \"docs/architecture.md\",\n      \"role\": \"approved design document\",\n      \"sha256\": \"b99ec513bf32cd690e002be995ce4c0993fb49568790736703369071349004c8\"\n    },\n    {\n      \"path\": \"Cargo.toml\",\n      \"role\": \"observed manifest declarations, not resolved dependency facts\",\n      \"sha256\": \"31acb3342bbd2f4dd0afab85f83c3302fc0216db0038273a09cd0ac33889e3b2\"\n    },\n    {\n      \"path\": \"package.json\",\n      \"role\": \"observed manifest declarations, not resolved dependency facts\",\n      \"sha256\": null\n    },\n    {\n      \"path\": \"pyproject.toml\",\n      \"role\": \"observed manifest declarations, not resolved dependency facts\",\n      \"sha256\": null\n    },\n    {\n      \"path\": \"go.mod\",\n      \"role\": \"observed manifest declarations, not resolved dependency facts\",\n      \"sha256\": null\n    },\n    {\n      \"path\": \"CONVENTIONS.md\",\n      \"role\": \"project guidance, not new product approval\",\n      \"sha256\": \"9c2f9fdcd03594c3c480e741c7b0311d8d172f46e92523fc91de53fdc6611c65\"\n    },\n    {\n      \"path\": \"lessons.md\",\n      \"role\": \"project guidance, not new product approval\",\n      \"sha256\": null\n    },\n    {\n      \"path\": \"scripts/check.sh\",\n      \"role\": \"project guidance, not new product approval\",\n      \"sha256\": \"c34927a1ef2fe87b446aba740916715a11db2444b799d30f84ecef7d91b6b117\"\n    },\n    {\n      \"path\": \".qboot/skills/registry.toml\",\n      \"role\": \"unclassified assurance registry, not guard execution evidence\",\n      \"sha256\": null\n    },\n    {\n      \"path\": \".qboot/guards/registry.toml\",\n      \"role\": \"unclassified assurance registry, not guard execution evidence\",\n      \"sha256\": null\n    },\n    {\n      \"path\": \"src/lib.rs\",\n      \"role\": \"observed repository source, not verified implementation\",\n      \"sha256\": \"a33db20869249b28af01c8e0cde00b70a603f5aa4bb715aae2044b84dbdd9c8e\"\n    }\n  ],\n  \"story_id\": \"STORY-001\",\n  \"unconfirmed_assumptions\": [],\n  \"uninspected_repository_paths\": []\n}\n\n## Artifact to review\n# Proposed feature design; not approved\n\n## assurance_notes\n\"Both assurance registries (`.qboot/skills/registry.toml` and `.qboot/guards/registry.toml`) are classified as missing. No applicability or execution result is established. The project guidance (`scripts/check.sh`) runs `cargo test`. No guard execution is claimed.\"\n\n## upstream_changes\n[]\n\n## dependency_notes\n\"The observed `Cargo.toml` declares no `[dependencies]` or `[dev-dependencies]` sections. No additional crates are needed to satisfy AC1.\"\n\n## boundaries\n\"Single Rust crate `sample` (edition 2024, workspace root). No external dependencies are declared in the observed manifest. The function is the sole public entry point.\"\n\n## questions\n[]\n\n## state_data\n\"None. The function is pure; it holds no internal state and performs no I/O.\"\n\n## behaviour\n[{\"covers\":[\"AC1\"],\"text\":\"Calling `add(a, b)` with any two `i32` values returns their arithmetic sum as an `i32`.\",\"traces\":[\"R-CON-001\"]}]\n\n## story_id\n\"STORY-001\"\n\n## summary\n\"Expose a single public function `add` that returns the arithmetic sum of two `i32` inputs, callable from external crates.\"\n\n## citations\n[{\"basis\":\"approved\",\"path\":\"docs/architecture.md\",\"quote\":\"One library exposes an arithmetic path. [R-CON-001]\",\"sha256\":\"b99ec513bf32cd690e002be995ce4c0993fb49568790736703369071349004c8\"},{\"basis\":\"approved\",\"path\":\"backlog/stories/STORY-001.md\",\"quote\":\"AC1 The library is callable. [R-CON-001]\",\"sha256\":\"f83ef827f2738667286e8433cf1b5abede11478e1425361422894bd55b6a2bbd\"},{\"basis\":\"observed\",\"path\":\"src/lib.rs\",\"quote\":\"pub fn add(a: i32, b: i32) -> i32 { a + b }\",\"sha256\":\"a33db20869249b28af01c8e0cde00b70a603f5aa4bb715aae2044b84dbdd9c8e\"},{\"basis\":\"observed\",\"path\":\"CONVENTIONS.md\",\"quote\":\"Use Rust integration tests and the exact contract signatures.\",\"sha256\":\"9c2f9fdcd03594c3c480e741c7b0311d8d172f46e92523fc91de53fdc6611c65\"},{\"basis\":\"observed\",\"path\":\"scripts/check.sh\",\"quote\":\"cargo test\",\"sha256\":\"c34927a1ef2fe87b446aba740916715a11db2444b799d30f84ecef7d91b6b117\"},{\"basis\":\"observed\",\"path\":\"Cargo.toml\",\"quote\":\"name='sample'\\nversion='0.1.0'\\nedition='2024'\",\"sha256\":\"31acb3342bbd2f4dd0afab85f83c3302fc0216db0038273a09cd0ac33889e3b2\"}]\n\n## interfaces\n\"The crate `sample` exposes one public item:\\n\\n```\\npub fn add(a: i32, b: i32) -> i32\\n```\\n\\nThis is the exact contract signature required by R-CON-001 (\\\"add returns the arithmetic sum of its two inputs.\\\") and confirmed by the architecture document (\\\"One library exposes an arithmetic path. [R-CON-001]\\\"). No other public items are required by the approved story.\"\n\n## test_intentions\n[{\"covers\":[\"AC1\"],\"given\":\"a = 2, b = 3\",\"name\":\"add_returns_sum_of_two_positive_integers\",\"then\":\"the result equals 5\",\"when\":\"add(a, b) is called\"},{\"covers\":[\"AC1\"],\"given\":\"a = -1, b = 4\",\"name\":\"add_returns_sum_with_negative_input\",\"then\":\"the result equals 3\",\"when\":\"add(a, b) is called\"},{\"covers\":[\"AC1\"],\"given\":\"a = 0, b = 0\",\"name\":\"add_returns_zero_for_zero_inputs\",\"then\":\"the result equals 0\",\"when\":\"add(a, b) is called\"}]\n\n## errors\n\"None. The contract specifies a total function over all `i32` pairs. Overflow behaviour follows Rust's standard `i32` addition semantics (wrapping in release, panicking in debug). The approved story does not require overflow handling beyond the language default.\"\n\n# Task\nReview this feature LLD proposal and its unanswered operator questions of \"sample\" for faithfulness.\n",
+            "role": "user"
+          }
+        ],
+        "model": "qwen3.8:27b",
+        "reasoning_effort": "low",
+        "response_format": {
+          "json_schema": {
+            "name": "review_findings",
+            "schema": {
+              "additionalProperties": false,
+              "properties": {
+                "findings": {
+                  "items": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "claim": {
+                        "maxLength": 300,
+                        "minLength": 1,
+                        "type": "string"
+                      },
+                      "evidence": {
+                        "anyOf": [
+                          {
+                            "additionalProperties": false,
+                            "properties": {
+                              "doc": {
+                                "maxLength": 120,
+                                "type": "string"
+                              },
+                              "excerpt": {
+                                "description": "Exact words from the artifact.",
+                                "maxLength": 200,
+                                "type": "string"
+                              },
+                              "kind": {
+                                "const": "excerpt"
+                              }
+                            },
+                            "required": [
+                              "kind",
+                              "doc",
+                              "excerpt"
+                            ],
+                            "type": "object"
+                          },
+                          {
+                            "additionalProperties": false,
+                            "properties": {
+                              "against": {
+                                "description": "A second exact excerpt from the artifact, or an ID it conflicts with.",
+                                "maxLength": 200,
+                                "type": "string"
+                              },
+                              "excerpt": {
+                                "maxLength": 200,
+                                "type": "string"
+                              },
+                              "kind": {
+                                "const": "contradiction"
+                              }
+                            },
+                            "required": [
+                              "kind",
+                              "excerpt",
+                              "against"
+                            ],
+                            "type": "object"
+                          },
+                          {
+                            "additionalProperties": false,
+                            "properties": {
+                              "id": {
+                                "description": "What review evidence may cite (spec/15 §5): a trace id, a story acceptance criterion (STORY-NNN/AC1), or a state transition (transition:<diagram>/<id>).",
+                                "pattern": "^(R-(VIS|ARC|CON|BLG|STY)-[0-9]{3}|A-((VIS|ARC|CON|BLG|STY)-[0-9]{3}|INTAKE-I[0-9]{1,2})|ADR-[0-9]{4}|STORY-[0-9]{3}/AC[0-9]{1,2}|transition:[a-z][a-z0-9-]{0,47}/[a-z][a-z0-9_-]{0,31})$",
+                                "type": "string"
+                              },
+                              "kind": {
+                                "const": "missing_id"
+                              }
+                            },
+                            "required": [
+                              "kind",
+                              "id"
+                            ],
+                            "type": "object"
+                          },
+                          {
+                            "additionalProperties": false,
+                            "properties": {
+                              "covers": {
+                                "description": "What review evidence may cite (spec/15 §5): a trace id, a story acceptance criterion (STORY-NNN/AC1), or a state transition (transition:<diagram>/<id>).",
+                                "pattern": "^(R-(VIS|ARC|CON|BLG|STY)-[0-9]{3}|A-((VIS|ARC|CON|BLG|STY)-[0-9]{3}|INTAKE-I[0-9]{1,2})|ADR-[0-9]{4}|STORY-[0-9]{3}/AC[0-9]{1,2}|transition:[a-z][a-z0-9-]{0,47}/[a-z][a-z0-9_-]{0,31})$",
+                                "type": "string"
+                              },
+                              "kind": {
+                                "const": "counterexample"
+                              },
+                              "test_code": {
+                                "description": "One test in the project's test framework that the artifact should pass but does not.",
+                                "maxLength": 4000,
+                                "type": "string"
+                              },
+                              "test_name": {
+                                "pattern": "^[A-Za-z_][A-Za-z0-9_]{2,80}$",
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "kind",
+                              "test_name",
+                              "test_code"
+                            ],
+                            "type": "object"
+                          },
+                          {
+                            "additionalProperties": false,
+                            "properties": {
+                              "check": {
+                                "description": "A deterministic check id, e.g. G5 or lint.",
+                                "maxLength": 40,
+                                "type": "string"
+                              },
+                              "kind": {
+                                "const": "check"
+                              }
+                            },
+                            "required": [
+                              "kind",
+                              "check"
+                            ],
+                            "type": "object"
+                          }
+                        ]
+                      },
+                      "fix": {
+                        "maxLength": 300,
+                        "type": "string"
+                      },
+                      "question_for_user": {
+                        "additionalProperties": false,
+                        "properties": {
+                          "options": {
+                            "items": {
+                              "maxLength": 300,
+                              "minLength": 1,
+                              "type": "string"
+                            },
+                            "maxItems": 6,
+                            "minItems": 2,
+                            "type": "array",
+                            "uniqueItems": true
+                          },
+                          "proposed_default": {
+                            "description": "Exactly one offered option; never an answer until the operator submits it.",
+                            "maxLength": 300,
+                            "minLength": 1,
+                            "type": "string"
+                          },
+                          "question": {
+                            "maxLength": 300,
+                            "minLength": 1,
+                            "type": "string"
+                          },
+                          "recommendation_reason": {
+                            "description": "Why this exact offered choice is recommended for this project, in plain English. This is separate from the decision impact.",
+                            "maxLength": 300,
+                            "minLength": 1,
+                            "type": "string"
+                          },
+                          "why": {
+                            "description": "What this decision changes or unblocks, in plain English.",
+                            "maxLength": 300,
+                            "minLength": 1,
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "question",
+                          "why",
+                          "proposed_default",
+                          "options",
+                          "recommendation_reason"
+                        ],
+                        "type": "object"
+                      },
+                      "severity": {
+                        "enum": [
+                          "blocking",
+                          "major",
+                          "minor"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "severity",
+                      "claim",
+                      "evidence"
+                    ],
+                    "type": "object"
+                  },
+                  "maxItems": 20,
+                  "type": "array"
+                },
+                "lens": {
+                  "enum": [
+                    "faithfulness",
+                    "contradiction",
+                    "gaps",
+                    "ambiguity",
+                    "testability",
+                    "edge_cases",
+                    "spec_conformance",
+                    "interface_consistency",
+                    "scope",
+                    "completeness",
+                    "prose"
+                  ]
+                }
+              },
+              "required": [
+                "lens",
+                "findings"
+              ],
+              "title": "Reviewer output: findings for one lens, each with checkable evidence (spec/15 §5)",
+              "type": "object"
+            },
+            "strict": true
+          },
+          "type": "json_schema"
+        },
+        "stream": true,
+        "stream_options": {
+          "include_usage": true
+        },
+        "temperature": 0.6000000238418579,
+        "top_p": 0.8999999761581421
+      },
+      "raw": "{\"lens\":\"faithfulness\",\"findings\":[]}",
+      "reasoning": "Let me carefully review this artifact against the inputs for faithfulness.\n\nThe artifact is a proposed feature design (LLD) for the \"sample\" project. Let me check each section against the inputs.\n\n**Key inputs to verify against:**\n\n1. **R-CON-001**: \"add returns the arithmetic sum of its two inputs.\" (layer: contracts, status: active)\n2. **AC1**: \"The library is callable. [R-CON-001]\"\n3. **Architecture**: \"One library exposes an arithmetic path. [R-CON-001]\"\n4. **Approved story**: STORY-001, AC1 \"The library is callable. [R-CON-001]\"\n5. **CONVENTIONS.md**: \"Use Rust integration tests and the exact contract signatures.\"\n6. **scripts/check.sh**: runs `cargo test`\n7. **Cargo.toml**: name='sample', version='0.1.0', edition='2024', [workspace]\n8. **src/lib.rs**: `pub fn add(a: i32, b: i32) -> i32 { a + b }`\n9. **Assurance registries**: both classified as \"missing\"\n\nNow let me check the artifact section by section:\n\n**assurance_notes**: Says both registries are classified as missing. ✓ Matches inputs. Says `scripts/check.sh` runs `cargo test`. ✓ Matches. Says \"No guard execution is claimed.\" ✓ Appropriate.\n\n**upstream_changes**: Empty array. No inputs require upstream changes. ✓\n\n**dependency_notes**: Says Cargo.toml declares no `[dependencies]` or `[dev-dependencies]` sections. Looking at the Cargo.toml text: `[package]\\nname='sample'\\nversion='0.1.0'\\nedition='2024'\\n[workspace]\\n` — indeed no dependencies sections. ✓ Says no additional crates needed for AC1. ✓\n\n**boundaries**: \"Single Rust crate `sample` (edition 2024, workspace root).\" The Cargo.toml has `[workspace]` which makes it a workspace root. ✓ \"No external dependencies are declared in the observed manifest.\" ✓ \"The function is the sole public entry point.\" This is a claim about the design, supported by the story and architecture. ✓\n\n**questions**: Empty array. No canonical_questions in inputs. ✓\n\n**state_data**: \"None. The function is pure; it holds no internal state and performs no I/O.\" This is consistent with the observed source code. ✓\n\n**behaviour**: Covers AC1, traces R-CON-001. Text: \"Calling `add(a, b)` with any two `i32` values returns their arithmetic sum as an `i32`.\" This is consistent with R-CON-001. ✓\n\n**story_id**: \"STORY-001\" ✓\n\n**summary**: \"Expose a single public function `add` that returns the arithmetic sum of two `i32` inputs, callable from external crates.\" This is consistent with the inputs. ✓\n\n**citations**: Let me check each:\n1. docs/architecture.md - quote matches the approved document text. SHA matches. ✓\n2. backlog/stories/STORY-001.md - quote \"AC1 The library is callable. [R-CON-001]\" matches the approved_story. SHA matches the source entry. ✓\n3. src/lib.rs - quote matches. SHA matches. ✓\n4. CONVENTIONS.md - quote matches. SHA matches. ✓\n5. scripts/check.sh - quote \"cargo test\" - the actual text is `#!/bin/sh\\nset -eu\\ncargo test\\n`. The quote is a substring, which is reasonable for a citation. SHA matches. ✓\n6. Cargo.toml - quote matches the manifest text. SHA matches. ✓\n\n**interfaces**: States the exact signature `pub fn add(a: i32, b: i32) -> i32`. References R-CON-001 and architecture. Says \"No other public items are required by the approved story.\" The approved story only has AC1 about the library being callable. ✓\n\n**test_intentions**: Three test cases covering AC1. They test the arithmetic sum behavior. The CONVENTIONS.md says \"Use Rust integration tests and the exact contract signatures.\" The test intentions don't explicitly state they will be integration tests vs unit tests. Let me think about whether this is a faithfulness issue.\n\nThe CONVENTIONS.md says \"Use Rust integration tests and the exact contract signatures.\" The test_intentions section describes test cases but doesn't specify whether they'll be integration tests or unit tests. However, the test_intentions are just intentions/descriptions, not the actual test code. The convention is about how tests should be written (as integration tests) and that exact contract signatures should be used. The test intentions describe what to test, not how to structure the test file. This seems like a reasonable level of detail for a test intention section - the actual implementation would follow CONVENTIONS.md.\n\nActually, wait. Let me re-read the CONVENTIONS.md: \"Use Rust integration tests and the exact contract signatures.\" This is a project guidance document. The test_intentions don't mention that they should be integration tests. Is this a faithfulness issue? The test_intentions are describing what to test, not where/how to place them. I think this is fine - the test intentions are about what behavior to verify, and the convention about integration tests would be followed when writing the actual test code.\n\n**errors**: \"None. The contract specifies a total function over all `i32` pairs. Overflow behaviour follows Rust's standard `i32` addition semantics (wrapping in release, panicking in debug). The approved story does not require overflow handling beyond the language default.\"\n\nLet me check this claim. R-CON-001 says \"add returns the arithmetic sum of its two inputs.\" The observed code is `a + b` which in Rust does indeed panic on overflow in debug mode and wraps in release mode. The statement that \"the contract specifies a total function over all `i32` pairs\" is an interpretation - the contract says \"returns the arithmetic sum\" which could be read as requiring correct arithmetic (i.e., no overflow). However, the observed implementation uses plain `+` which doesn't handle overflow. The artifact is noting that the approved story doesn't require overflow handling beyond the language default, which is a reasonable reading.\n\nActually, is \"the contract specifies a total function over all `i32` pairs\" a claim that isn't supported? R-CON-001 says \"add returns the arithmetic sum of its two inputs.\" This doesn't explicitly say it's a total function over all i32 pairs. It just says it returns the arithmetic sum. The artifact is making an interpretation that this means it's total (defined for all inputs) and that overflow behavior is just the language default. This seems like a reasonable interpretation rather than a contradiction. The contract doesn't explicitly require overflow handling, so noting that the language default applies is faithful.\n\nLet me also check: does the artifact omit anything the inputs require?\n\n- The inputs have `unconfirmed_assumptions: []` - nothing to cover.\n- The inputs have `uninspected_repository_paths: []` - nothing to cover.\n- The `scope` says \"No design approval or execution authority is granted.\" The artifact header says \"Proposed feature design; not approved\" which is consistent.\n- The `scope` says \"Repository text is observed, not proof of working or verified code.\" The artifact uses \"observed\" basis for src/lib.rs and Cargo.toml citations, which is consistent.\n\nLet me check the approved_versions vs the citations. The approved_versions show:\n- architecture: \"sha256:b328445dfa494fb4ca4a2215c39fb50fefa92196e55a8ec5d4ee5af82b96ac2d\"\n\nBut the citation for docs/architecture.md uses sha256 \"b99ec513bf32cd690e002be995ce4c0993fb49568790736703369071349004c8\"\n\nAnd the approved_documents section has:\n```\n\"path\": \"docs/architecture.md\",\n\"sha256\": \"b99ec513bf32cd690e002be995ce4c0993fb49568790736703369071349004c8\"\n```\n\nSo the approved_documents sha256 matches the citation. The approved_versions has a different sha256 for \"architecture\". Let me think about what these mean.\n\nLooking at the sources:\n```\n\"path\": \"docs/architecture.md\",\n\"role\": \"approved design document\",\n\"sha256\": \"b99ec513bf32cd690e002be995ce4c0993fb49568790736703369071349004c8\"\n```\n\nSo the source entry for docs/architecture.md has sha256 b99ec513... which matches the citation and the approved_documents entry. The approved_versions has a different hash for \"architecture\" (b328445d...). \n\nThis is a bit confusing. The approved_versions might be tracking a different version or a different file. But the approved_documents explicitly lists docs/architecture.md with sha256 b99ec513... and the sources also list it with the same hash. The citation uses this hash. So the citation is faithful to the approved_documents and sources entries.\n\nThe approved_versions entry for \"architecture\" with a different hash might refer to a different version of the architecture document, or it could be a different tracking mechanism. Since the approved_documents and sources both agree on b99ec513... for docs/architecture.md, and the citation uses that, I don't see a faithfulness issue here.\n\nLet me also verify the CONVENTIONS.md citation. The sources entry:\n```\n\"path\": \"CONVENTIONS.md\",\n\"role\": \"project guidance, not new product approval\",\n\"sha256\": \"9c2f9fdcd03594c3c480e741c7b0311d8d172f46e92523fc91de53fdc6611c65\"\n```\n\nThe citation uses sha256 \"9c2f9fdcd03594c3c480e741c7b0311d8d172f46e92523fc91de53fdc6611c65\" and basis \"observed\". ✓\n\nNow, one thing I want to check: the CONVENTIONS.md says \"Use Rust integration tests and the exact contract signatures.\" The test_intentions in the artifact don't explicitly state they will be integration tests. Is this an omission?\n\nLooking at the test_intentions structure, they describe:\n- name\n- given/when/then\n- covers (AC1)\n\nThey don't specify the test type (integration vs unit). The CONVENTIONS.md explicitly says to use integration tests. However, the test_intentions are just describing what to test, not how to structure the test. The actual implementation would follow CONVENTIONS.md. I think this is fine - the test intentions are behavioral descriptions, not implementation details.\n\nActually, let me reconsider. The CONVENTIONS.md is listed as \"project guidance, not new product approval.\" It's guidance for how to write tests. The test_intentions section is part of the LLD proposal. If the LLD is supposed to be a complete design that guides implementation, and the conventions say to use integration tests, should the test_intentions specify that? I think this is a matter of interpretation. The test_intentions are describing what to verify, and the conventions tell the implementer how to structure the tests. I don't think this rises to a faithfulness issue.\n\nLet me also check: does the artifact claim anything not supported by the inputs?\n\n- \"The function is the sole public entry point\" - supported by the story (only AC1 about the library being callable) and the architecture (one library exposes an arithmetic path).\n- \"No external dependencies are declared\" - supported by Cargo.toml.\n- \"The function is pure; it holds no internal state and performs no I/O\" - supported by the observed source code.\n\nI think the artifact is faithful to the inputs. Let me do one more pass...\n\nActually, wait. Let me re-examine the `errors` section more carefully:\n\n\"None. The contract specifies a total function over all `i32` pairs.\"\n\nR-CON-001 says: \"add returns the arithmetic sum of its two inputs.\"\n\nDoes this \"specify a total function over all i32 pairs\"? The contract says it returns the arithmetic sum. In mathematics, the sum of two integers is always defined (it's a total function). But in the context of i32, the sum might overflow. The contract doesn't explicitly say \"for all i32 pairs\" - it just says \"returns the arithmetic sum of its two inputs.\"\n\nHowever, the observed implementation is `a + b` which is indeed defined for all i32 inputs (it either gives the correct sum or overflows). The artifact is saying that the contract is total (defined for all inputs) and that overflow behavior is just the language default. This is a reasonable interpretation.\n\nBut is it a faithfulness issue? The contract says \"returns the arithmetic sum.\" If we interpret \"arithmetic sum\" strictly, then for inputs where overflow occurs, `a + b` in Rust (debug mode) would panic, not return the arithmetic sum. So the contract might be saying the function should always return the correct sum, which would require overflow handling (like wrapping_add or checked_add).\n\nHowever, the artifact is noting this as an observation (\"Overflow behaviour follows Rust's standard i32 addition semantics\") and saying \"The approved story does not require overflow handling beyond the language default.\" This is a reasonable reading - the story just says \"The library is callable\" and the contract says \"returns the arithmetic sum.\" The artifact is making a design decision that the language default is sufficient.\n\nBut wait - is this a faithfulness issue? The contract says \"returns the arithmetic sum of its two inputs.\" If we take this literally, then for i32::MAX + 1, the function should return i32::MIN (the arithmetic sum modulo 2^32), or it should handle it somehow. The plain `+` in debug mode panics, which means it doesn't \"return the arithmetic sum\" - it panics instead.\n\nHowever, the artifact is a *proposed* design, and it's noting this as an error case. It's saying \"None\" are required (i.e., no special error handling is needed) and explaining why (language default). This is a design decision, not a factual claim about what the contract requires. The artifact is making a reasonable interpretation that the contract doesn't require special overflow handling.\n\nI think this is within the bounds of a reasonable interpretation and not a faithfulness violation. The artifact is transparent about what it's doing (noting the language default behavior) and not claiming the contract explicitly requires overflow handling.\n\nLet me also check if there's anything about the \"edition 2024\" claim. The Cargo.toml says `edition='2024'`. This is a future edition (as of my knowledge), but the input explicitly states it, so the artifact is faithful.\n\nI'm going to conclude that the artifact is faithful to the inputs. I don't find any contradictions, unsupported claims, or required omissions.\n\nWait, one more check. The `scope` field says: \"Existing task references are history, not newly generated microtasks.\" The artifact doesn't have a tasks section, so this isn't relevant.\n\nThe `scope` also says: \"No design approval or execution authority is granted.\" The artifact header says \"Proposed feature design; not approved\" which is consistent.\n\nI'm satisfied that the artifact is faithful. No findings.",
+      "error_code": null,
+      "error": null,
+      "issues": [],
+      "first_token_ms": 11719,
+      "total_ms": 160740,
+      "usage": {
+        "prompt_tokens": 4472,
+        "completion_tokens": 3574,
+        "estimated": false
+      }
+    }
+  ],
+  "parsed": {
+    "findings": [],
+    "lens": "faithfulness"
+  },
+  "total_ms": 160740
+}

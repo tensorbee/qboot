@@ -1,0 +1,12 @@
+{
+  "version": {
+    "version": "0.40.15"
+  },
+  "observed_tags": [
+    {
+      "name": "qwen3.8:27b",
+      "digest": "aaee06c39dcf2437cde036998d960e1fc1494b8191be7cc9657d01e509097813"
+    }
+  ],
+  "limitation": "Profile defaults, not Doctor qualification; tag observation is not proof of runtime weights."
+}

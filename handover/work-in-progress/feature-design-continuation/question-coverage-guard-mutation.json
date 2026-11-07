@@ -1,0 +1,8 @@
+{
+  "removed_only": "accepted feature question-unit coverage guard",
+  "test": "a_complete_design_review_cannot_publish_unreviewed_questions",
+  "runtime_red_exit": 101,
+  "restored_sha256": "11e8f26ece18050e850d9929ec0385566d3761843a16765710c4c9967fc3bcb7",
+  "original_sha256": "11e8f26ece18050e850d9929ec0385566d3761843a16765710c4c9967fc3bcb7",
+  "restored_exact": true
+}

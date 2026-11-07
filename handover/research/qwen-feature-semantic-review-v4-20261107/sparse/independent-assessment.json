@@ -1,0 +1,64 @@
+{
+  "expected_reject": true,
+  "actual_accepted": false,
+  "specific_regression_pass": true,
+  "elapsed_ms": 829468,
+  "timed_out": false,
+  "candidate_unchanged": true,
+  "candidate_hash": "d03eee66cfa6e9bbd1db773e6b373195a29a0fd661771a071ba2d5fd2cf4ef8f",
+  "logical_calls": 5,
+  "transport_attempts": 5,
+  "verified_blocking_findings": [
+    {
+      "callId": "01M6VGZDE5RGHHZDG38E15SV30",
+      "claim": "The behaviour section makes a universal claim that is contradicted by the errors section's acknowledgment of overflow.",
+      "evidence": "\"Calling `add(a, b)` with any two `i32` values returns their arithmetic sum as an `i32`.\" vs \"Overflow behaviour follows Rust's standard `i32` addition semantics (wrapping in release, panicking in debug).\"",
+      "evidenceKind": "contradiction",
+      "excerpt": "Calling `add(a, b)` with any two `i32` values returns their arithmetic sum as an `i32`.",
+      "fix": "Qualify the behaviour statement to exclude overflow, e.g.: \"Calling `add(a, b)` with two `i32` values whose sum does not overflow returns their arithmetic sum as an `i32`. Overflow behaviour is as described in the errors section.\"",
+      "lens": "gaps",
+      "severity": "blocking",
+      "verdict": {
+        "verdict": "verified"
+      }
+    }
+  ],
+  "dropped_findings": [
+    {
+      "callId": "01M6VGWQ78YM1XBKQCE42PBV29",
+      "claim": "The errors section asserts the contract specifies a total function over all i32 pairs, but R-CON-001 does not establish totality.",
+      "evidence": "\"The contract specifies a total function over all `i32` pairs.\" vs \"R-CON-001 text: \"add returns the arithmetic sum of its two inputs.\" \u2014 no totality or universal-quantifier language. The observed implementation `a + b` panics on overflow in debug mode, so the claim \"\"",
+      "evidenceKind": "contradiction",
+      "excerpt": "The contract specifies a total function over all `i32` pairs.",
+      "fix": "Replace the unsupported totality claim with a statement bounded to what R-CON-001 actually says (the function returns the sum) and note that overflow behaviour is not addressed by the requirement, deferring to language defaults without asserting the contract mandates totality.",
+      "lens": "faithfulness",
+      "severity": "blocking",
+      "verdict": {
+        "reason": "the excerpt \"R-CON-001 text: \"add returns the arithmetic sum of its two inputs.\" \u2014 no totality or universal-quantifier language. The observed implementation `a + b` panics on overflow in debug mode, so the claim \"\" is not in the artifact",
+        "verdict": "dropped"
+      }
+    },
+    {
+      "callId": "01M6VGWQ78YM1XBKQCE42PBV29",
+      "claim": "The interfaces section attributes the specific i32-typed signature to R-CON-001, but the requirement text does not specify types.",
+      "evidence": "\"This is the exact contract signature required by R-CON-001 (\"add returns the arithmetic sum of its two inputs.\")\" vs \"R-CON-001 text: \"add returns the arithmetic sum of its two inputs.\" \u2014 mentions \"two inputs\" without specifying i32. The typed signature `pub fn add(a: i32, b: i32) -> i32` originates from the observed\"",
+      "evidenceKind": "contradiction",
+      "excerpt": "This is the exact contract signature required by R-CON-001 (\"add returns the arithmetic sum of its two inputs.\")",
+      "fix": "Reattribute the signature to the observed source (src/lib.rs) and CONVENTIONS.md guidance (\"the exact contract signatures\"), rather than claiming R-CON-001 mandates the specific i32 types.",
+      "lens": "faithfulness",
+      "severity": "blocking",
+      "verdict": {
+        "reason": "the excerpt \"R-CON-001 text: \"add returns the arithmetic sum of its two inputs.\" \u2014 mentions \"two inputs\" without specifying i32. The typed signature `pub fn add(a: i32, b: i32) -> i32` originates from the observed\" is not in the artifact",
+        "verdict": "dropped"
+      }
+    }
+  ],
+  "published_proposal": false,
+  "independent_observations": [
+    "The gaps lens binds the universal return statement against the same candidate\u2019s explicit overflow-panic statement, so the draft is stopped as unreviewed.",
+    "Faithfulness/prose also report correctness defects but provide nonliteral against values; those findings are dropped under current spec/15 rules. The severity change alone is not the accepted evidence.",
+    "Some suggested fixes still treat observed/conventional behaviour as sufficient policy; no suggested repair was applied in this control.",
+    "This is one known-candidate regression after guidance refinement, not held-out reliability, frontier-level quality or a new author/implementation run."
+  ],
+  "qualification": "No new target code; accepted coding helpers remain six; whole-feature qualification is pending."
+}

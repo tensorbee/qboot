@@ -1,0 +1,21 @@
+{
+  "story_id": "STORY-001",
+  "summary": "Keep the approved arithmetic library callable.",
+  "behaviour": [
+    { "text": "Expose the existing addition function through the library.", "covers": ["AC1"], "traces": ["R-CON-001"] }
+  ],
+  "interfaces": "Preserve the existing public add function. No new public interface is proposed.",
+  "state_data": "The function is stateless; no persistent data changes are proposed.",
+  "errors": "No new error response is proposed; preserve the approved arithmetic contract.",
+  "boundaries": "This draft covers the library entry point only.",
+  "dependency_notes": "The approved story has no additional feature dependency.",
+  "assurance_notes": "Guard applicability is unresolved until the project registry is classified and its required checks run.",
+  "test_intentions": [
+    { "name": "library_is_callable", "covers": ["AC1"], "given": "A consumer imports the library.", "when": "It calls add with 1 and 2.", "then": "The result is 3." }
+  ],
+  "citations": [
+    { "path": "backlog/stories/STORY-001.md", "sha256": "0000000000000000000000000000000000000000000000000000000000000000", "basis": "approved", "quote": "The library is callable." }
+  ],
+  "questions": [],
+  "upstream_changes": []
+}

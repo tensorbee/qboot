@@ -1,0 +1,24 @@
+   Compiling qboot-model v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-model)
+   Compiling qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+   Compiling qboot-testkit v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-testkit)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 8.72s
+     Running tests/schemas.rs (target/debug/deps/schemas-1f86b28f8a24883c)
+
+running 1 test
+test feature_drafts_require_complete_design_and_framed_questions_without_execution_claims ... FAILED
+
+failures:
+
+---- feature_drafts_require_complete_design_and_framed_questions_without_execution_claims stdout ----
+
+thread 'feature_drafts_require_complete_design_and_framed_questions_without_execution_claims' (336867) panicked at crates/qboot-model/tests/schemas.rs:32:5:
+the dedicated feature draft schema must be registered
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    feature_drafts_require_complete_design_and_framed_questions_without_execution_claims
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 4 filtered out; finished in 0.02s
+
+error: test failed, to rerun pass `-p qboot-model --test schemas`

@@ -1,0 +1,18 @@
+{
+  "command": {
+    "story": "STORY-001",
+    "type": "propose_feature_design"
+  },
+  "elapsed_ms": 1102648,
+  "result": {
+    "ok": {
+      "hash": "89604bf8ba9bbd0281d744b43516f94e562a0a1ed322722d42b7af7a9bf16914",
+      "path": ".qboot/features/STORY-001/proposals/20261107153649-feature_design-01e5.json",
+      "reviewed": false,
+      "runId": "20261107153649-feature_design-01e5",
+      "story": "STORY-001",
+      "type": "feature_design_proposed"
+    }
+  },
+  "timed_out": false
+}

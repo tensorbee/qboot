@@ -1,0 +1,34 @@
+[
+  {
+    "case": "sparse",
+    "command": [
+      "cargo",
+      "run",
+      "-p",
+      "qboot-core",
+      "--example",
+      "feature_design_trial",
+      "--",
+      "handover/research/qwen-feature-design-review-v2-20261107/sparse/project",
+      "sparse"
+    ],
+    "process_exit": 0,
+    "outcome_present": true
+  },
+  {
+    "case": "settled",
+    "command": [
+      "cargo",
+      "run",
+      "-p",
+      "qboot-core",
+      "--example",
+      "feature_design_trial",
+      "--",
+      "handover/research/qwen-feature-design-review-v2-20261107/settled/project",
+      "settled"
+    ],
+    "process_exit": 0,
+    "outcome_present": true
+  }
+]

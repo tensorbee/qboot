@@ -1,0 +1,23 @@
+   Compiling qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+   Compiling qboot-testkit v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-testkit)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 4.16s
+     Running tests/feature_proposals.rs (target/debug/deps/feature_proposals-1845f90724ab484b)
+
+running 1 test
+test draft_checks_bind_exact_acs_source_versions_quotes_and_framed_questions ... FAILED
+
+failures:
+
+---- draft_checks_bind_exact_acs_source_versions_quotes_and_framed_questions stdout ----
+
+thread 'draft_checks_bind_exact_acs_source_versions_quotes_and_framed_questions' (493802) panicked at crates/qboot-core/tests/feature_proposals.rs:161:9:
+hash
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    draft_checks_bind_exact_acs_source_versions_quotes_and_framed_questions
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 7 filtered out; finished in 0.22s
+
+error: test failed, to rerun pass `-p qboot-core --test feature_proposals`

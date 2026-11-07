@@ -1,0 +1,56 @@
+{
+  "removed_containers": [
+    {
+      "name": "qboot-m11-decision-packet-linux-verify",
+      "id": "031bb9e02792996e3d4fc78145da27c184cec01afa327283ff0059f2d0adcfc8",
+      "writable_bytes": 8251764736
+    },
+    {
+      "name": "qboot-m11-decision-packet-linux",
+      "id": "62ee0db678ae282a860d8f218212946efb59482f10fab952219cea6aba501630",
+      "writable_bytes": 901120
+    },
+    {
+      "name": "qboot-m11-template-parameter-linux",
+      "id": "f6b021c0d8dab49b67dd7baa9b8d716a1134f340b4389704b09ee2eca076db52",
+      "writable_bytes": 7850004480
+    },
+    {
+      "name": "qboot-m11-publication-batch-linux",
+      "id": "4f4ede6b8d19b809d2b42d42af5bf5ed89aad97e8f2bfcd6e35747f27d898fc3",
+      "writable_bytes": 7848419328
+    },
+    {
+      "name": "qboot-m11-question-contract-linux",
+      "id": "3f9d5dab9667eee82969dd0cb3685a328ec1d2b006ef8c86483f067d875a3a8f",
+      "writable_bytes": 7597088768
+    },
+    {
+      "name": "qboot-m11-plan-authority-final-linux-verify",
+      "id": "f8b3adc151986ea6551bc7f0c6bb466648781757dc7fe53a1977373e45efe7db",
+      "writable_bytes": 5118496768
+    },
+    {
+      "name": "qboot-m11-plan-authority-final-linux-cached",
+      "id": "b4fbd9eb35c9e63f0d7f9f43f60d9a7dd7961ffc6207c3eedf615a490f61d2c7",
+      "writable_bytes": 835584
+    },
+    {
+      "name": "qboot-m11-plan-authority-final-linux",
+      "id": "b58f0bfd298e9c7e4cad7d9fe4f355100d4cea6204641f04660ce90839719277",
+      "writable_bytes": 5623808
+    },
+    {
+      "name": "qboot-m11-binary-check-20261106",
+      "id": "2475acfe27f5752fd11d6ba21427f5e39443a2ffdb16e7aa41892b441afe2e92",
+      "writable_bytes": 10840182784
+    }
+  ],
+  "removed_image_tags": [
+    "qboot-m11-plan-authority-cache:local",
+    "qboot-m11-ubuntu24-smoke:local",
+    "qboot-m11-ubuntu22-final:local",
+    "qboot-m11-ubuntu22:local"
+  ],
+  "skipped": []
+}

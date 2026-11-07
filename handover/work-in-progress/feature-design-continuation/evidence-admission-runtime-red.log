@@ -1,0 +1,31 @@
+   Compiling qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1.04s
+     Running tests/feature_proposals.rs (target/debug/deps/feature_proposals-1845f90724ab484b)
+
+running 2 tests
+test invalid_feature_critic_evidence_retries_the_same_unit_before_acceptance ... FAILED
+test exhausted_feature_critic_evidence_stops_unreviewed_without_author_repair ... FAILED
+
+failures:
+
+---- invalid_feature_critic_evidence_retries_the_same_unit_before_acceptance stdout ----
+
+thread 'invalid_feature_critic_evidence_retries_the_same_unit_before_acceptance' (1734132) panicked at crates/qboot-core/tests/feature_proposals.rs:118:5:
+assertion `left == right` failed: invalid evidence must retry its own critic unit
+  left: 1
+ right: 2
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- exhausted_feature_critic_evidence_stops_unreviewed_without_author_repair stdout ----
+
+thread 'exhausted_feature_critic_evidence_stops_unreviewed_without_author_repair' (1734131) panicked at crates/qboot-core/tests/feature_proposals.rs:184:5:
+assertion failed: !saved.ledger.attempts[0].passed
+
+
+failures:
+    exhausted_feature_critic_evidence_stops_unreviewed_without_author_repair
+    invalid_feature_critic_evidence_retries_the_same_unit_before_acceptance
+
+test result: FAILED. 0 passed; 2 failed; 0 ignored; 0 measured; 9 filtered out; finished in 4.49s
+
+error: test failed, to rerun pass `-p qboot-core --test feature_proposals`

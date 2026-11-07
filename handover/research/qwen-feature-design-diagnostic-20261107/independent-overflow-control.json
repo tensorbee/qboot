@@ -1,0 +1,18 @@
+{
+  "source_sha256": "a33db20869249b28af01c8e0cde00b70a603f5aa4bb715aae2044b84dbdd9c8e",
+  "compiler": "rustc 1.99.0 (b940084d7 2026-09-28)",
+  "flags": [
+    "--edition=2024",
+    "-C",
+    "overflow-checks=yes",
+    "-C",
+    "opt-level=0"
+  ],
+  "probe_source": "mod observed { include!(\"/Users/atulsharma/Documents/projects/tensorbee/qboot/handover/research/qwen-feature-design-diagnostic-20261107/project/src/lib.rs\"); }\nfn main() { std::panic::set_hook(Box::new(|_| {})); let ordinary=observed::add(2,3); let overflow=std::panic::catch_unwind(|| observed::add(std::hint::black_box(i32::MAX), std::hint::black_box(1))); println!(\"ordinary_sum={ordinary}; boundary_returns_value={}\",overflow.is_ok()); assert_eq!(ordinary,5); assert!(overflow.is_err()); }\n",
+  "compile_exit": 0,
+  "run_exit": 0,
+  "stdout": "ordinary_sum=5; boundary_returns_value=false\n",
+  "stderr": "",
+  "interpretation": "The observed debug-checked function returns 5 for 2+3 and panics for i32::MAX+1. This contradicts an unqualified total-function/all-pairs arithmetic-result claim. The draft itself mentions debug panics; do not claim that Qwen denied them. This control does not establish the owner's desired overflow policy.",
+  "scratch_removed": true
+}

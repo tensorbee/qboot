@@ -1,0 +1,20 @@
+   Compiling qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.82s
+     Running tests/feature_proposals.rs (target/debug/deps/feature_proposals-1845f90724ab484b)
+
+running 12 tests
+test read_only_or_over_budget_proposals_make_no_model_requests ... ok
+test draft_checks_bind_exact_acs_source_versions_quotes_and_framed_questions ... ok
+test an_outside_edit_during_the_author_call_cannot_publish_a_draft ... ok
+test exhausted_feature_critic_evidence_stops_unreviewed_without_author_repair ... ok
+test valid_negative_feature_review_is_admitted_and_stops_for_its_operator_question ... ok
+test invalid_feature_critic_evidence_retries_the_same_unit_before_acceptance ... ok
+test reviewed_questions_and_upstream_changes_remain_unanswered_proposals ... ok
+test engine_reviews_and_saves_one_private_draft_without_changing_approved_files ... ok
+test each_draft_question_has_its_own_review_unit_and_original_pointer ... ok
+test custom_prompts_cannot_omit_the_packet_and_all_roles_receive_the_story_parameter ... ok
+test late_edits_during_repair_or_final_critique_cannot_save_an_accepted_proposal ... ok
+test invalid_traces_repair_before_critique_and_exhausted_repairs_remain_unreviewed ... ok
+
+test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.46s
+

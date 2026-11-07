@@ -1,0 +1,63 @@
+{
+  "containers": [
+    {
+      "ID": "aa484f3f4ea2",
+      "Names": "lx-clone--c40fd71a-dev-1",
+      "Image": "aml-cleanroom-lx:dev",
+      "State": "running",
+      "Status": "Up 44 minutes"
+    },
+    {
+      "ID": "18bb3cb78b52",
+      "Names": "lx-clone--c40fd71a-pg-1",
+      "Image": "postgres:16",
+      "State": "running",
+      "Status": "Up 44 minutes (healthy)"
+    },
+    {
+      "ID": "ba953918701a",
+      "Names": "aml-s3476-host-rider-20261107152447-04a09c-postgres-16-1",
+      "Image": "postgres:16",
+      "State": "running",
+      "Status": "Up 2 hours (healthy)"
+    },
+    {
+      "ID": "7f537ec41db0",
+      "Names": "aml-s3476-host-rider-20261107152447-04a09c-localstack-1",
+      "Image": "localstack/localstack:3.8",
+      "State": "running",
+      "Status": "Up 2 hours (healthy)"
+    },
+    {
+      "ID": "83ac97f3fda5",
+      "Names": "lx-s3476-codex-recovery-proof--1fcb0dbf-mailpit-1",
+      "Image": "axllent/mailpit:v1.20.7",
+      "State": "running",
+      "Status": "Up 2 hours (healthy)"
+    },
+    {
+      "ID": "3b3812ed9cec",
+      "Names": "lx-s3476-codex-recovery-proof--1fcb0dbf-minio-1",
+      "Image": "ghcr.io/swat-source/minio:2024.1.16",
+      "State": "running",
+      "Status": "Up 2 hours (healthy)"
+    },
+    {
+      "ID": "d2d1431778e4",
+      "Names": "lx-s3476-codex-recovery-proof--1fcb0dbf-dev-1",
+      "Image": "aml-cleanroom-lx:dev",
+      "State": "running",
+      "Status": "Up 2 hours"
+    },
+    {
+      "ID": "16f1b588ea6b",
+      "Names": "lx-s3476-codex-recovery-proof--1fcb0dbf-pg-1",
+      "Image": "postgres:16",
+      "State": "running",
+      "Status": "Up 2 hours (healthy)"
+    }
+  ],
+  "qboot_containers": 0,
+  "removed_this_recheck": [],
+  "reason": "Only other projects have current containers. Preserve active stacks and their volumes. One active qboot Git worktree; no stale worktree to remove."
+}

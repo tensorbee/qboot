@@ -8,6 +8,10 @@ pub const PROMPTS: &[(&str, &str)] = &[
         include_str!("../../../assets/prompts/answer-analyst.md"),
     ),
     (
+        "feature-designer.md",
+        include_str!("../../../assets/prompts/feature-designer.md"),
+    ),
+    (
         "implementer.md",
         include_str!("../../../assets/prompts/implementer.md"),
     ),

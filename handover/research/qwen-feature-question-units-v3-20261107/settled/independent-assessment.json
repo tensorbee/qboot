@@ -1,0 +1,27 @@
+{
+  "review_subject": "design",
+  "accepted": true,
+  "elapsed_ms": 556951,
+  "timed_out": false,
+  "candidate_unchanged": true,
+  "candidate_hash": "c878ea83f464993df42fc7065b1d42866de3d41e6495f4c903cc2f92d2ed5c1f",
+  "ledger_artifact_hash": "c878ea83f464993df42fc7065b1d42866de3d41e6495f4c903cc2f92d2ed5c1f",
+  "logical_calls": 5,
+  "transport_attempts": 5,
+  "lenses": [
+    "faithfulness",
+    "gaps",
+    "interface_consistency",
+    "testability",
+    "prose"
+  ],
+  "published_proposal": false,
+  "independent_observations": [
+    "The exact i32 signature and overflow behaviour now have an explicit approved-contract fixture; the candidate distinguishes that contract from observed source.",
+    "The candidate explicitly reports missing assurance registries and makes no guard execution claim.",
+    "Test intentions cover representable addition, negative inputs, overflow and underflow with checks enabled. The disabled-check wrapping branch has no named test intention; these development reviews do not certify exhaustive boundary coverage.",
+    "The saved candidate was already repaired by Qwen in v2. This read-only control used a synthetic resume ledger, not an operator edit, and made no author/repair call.",
+    "The five empty reviews are a positive development control, not independent proof of general semantic correctness, real approval, implementation quality or a complete feature workflow."
+  ],
+  "qualification": "No increase from six accepted Qwen coding helpers; no new target implementation or whole-feature qualification."
+}

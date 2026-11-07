@@ -1,0 +1,21 @@
+{
+  "source_manifest": "handover/work-in-progress/feature-design-continuation/semantic-guidance-source-manifest.json",
+  "source_manifest_sha256": "00f2ef7ca4b4c6b68f781e6f7eba2b08047129222d4fc6f90f3efe116e551177",
+  "application_sha256": "bc235a6fcd5cd99cb4d0baf28cc8fe598c968bc11b2b66e3a7e184939c6b9669",
+  "embedded_worker_sha256": "cc8960e9701c942519c36d44850311f5ab073bbb7f39b4f9d545dba8ecec79bf",
+  "jobs": [
+    {
+      "format": "pdf",
+      "outcome": "ready",
+      "units": 2
+    },
+    {
+      "format": "docx",
+      "outcome": "ready",
+      "units": 3
+    }
+  ],
+  "local_ad_hoc_signature_verified": true,
+  "signature_log": "semantic-guidance-native-signature.log",
+  "limitations": "macOS ARM64 development package only. No native UI interaction, notarization, release distribution, Windows or Linux qualification."
+}

@@ -1,6 +1,13 @@
 # Continue qboot on another machine with Claude
 
 Prepared 7 November 2026. M10 is approved; the expanded M11 is **not complete**.
+Subsequent work is on `m11-feature-design-proposals`; read its
+[`continuation record`](work-in-progress/feature-design-continuation/README.md)
+before using the recovery instructions below. The original bundle still contains
+the transfer checkpoint, not these later branch changes. A separate incremental
+bundle, `qboot-m11-feature-design-20261107.bundle`, carries this continuation on top
+of the original bundle; see the continuation record for verification and restore
+instructions. Keep both bundles and their checksums together.
 The user requested a commit of the current code and a portable handover. This is
 a transfer checkpoint, not approval of the unfinished implementation or permission
 to restart the stopped pilot. Find the transfer commit with `git log -1`.
@@ -201,6 +208,11 @@ authority and has not had full desktop/native/Linux integration validation.
 
 ## Next implementation work
 
+On `m11-feature-design-proposals`, the resolver, packet and private LLD proposal
+steps 1–4 below are implemented. They remain reference invariants rather than
+instructions to reapply the old patch. Continue with the missing question/answer,
+UI and microtask authority path, without broadening execution_scope implicitly.
+
 1. Recover/review the resolver patch and keep its source guards intact. A fresh
    StageInputs snapshot alone can match while the borrowed Project still holds old
    intake/name values. Mandatory raw hashes and parsed-anchor checks are necessary.
@@ -240,6 +252,7 @@ The source-resolver design is in
 | Sprint close / Git | Update completion and design/sprint records. Commit, merge, tag and push remain separate explicit actions. This transfer commit is explicitly authorized; automatic Git behavior is not. |
 | Skills and guards | Evolve domain/technology/context skills and checks; security/workflow need guards. Ask when changing approved behavior or policy. |
 | Verification | Code/config/guards need executable red-first. Docs/skills use applicable guards plus citation, prose and meaning-preservation review. |
+| Feature-review evidence | Retry invalid evidence within the existing model-output limit, then stop as unreviewed if it remains invalid. Admit valid negative findings; preserve severity and legacy review rules. Explicitly approved 7 November. |
 | Tests before implementation | Blind test-to-contract review plus actual red-first; executable counterexamples during implementation review. |
 | Test dispute | Permit a dispute without code files; ordinary code changes still require files. |
 | Owner dialogue | Qwen asks ambiguities from interviews and uploaded material in plain English, with choices, a recommended answer and reason, plus free-text entry. |

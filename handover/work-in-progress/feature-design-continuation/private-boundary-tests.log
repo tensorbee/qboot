@@ -1,0 +1,14 @@
+   Compiling qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+   Compiling qboot-testkit v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-testkit)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 13.67s
+     Running unittests src/lib.rs (target/debug/deps/qboot_core-42371714ff1a0ef5)
+
+running 5 tests
+test feature_design::tests::a_failed_lookup_burns_the_shared_buffer_phase_budget ... ok
+test feature_design::tests::no_budget_refuses_before_a_source_lookup_and_oversized_reads_burn_it ... ok
+test feature_design::tests::changes_after_approval_or_exact_reads_are_never_recaptured ... ok
+test feature_design::packet::tests::exhausted_or_failed_source_reads_cannot_start_another_disk_read ... ok
+test feature_design::packet::tests::edits_after_reading_are_not_adopted_as_a_new_packet_baseline ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 375 filtered out; finished in 0.30s
+

@@ -1,0 +1,8 @@
+{
+  "before_sha256": "11e8f26ece18050e850d9929ec0385566d3761843a16765710c4c9967fc3bcb7",
+  "after_sha256": "ac26aa33faaa109b6ea6be0712474a42aae99f74baaaee83ce8657af9add96e3",
+  "source": "crates/qboot-core/src/feature_design/proposal.rs",
+  "change": "Refine model review instructions for unsupported approval and universal-return claims. Engine severity semantics are unchanged.",
+  "runtime_red": "semantic-regression-runtime-red.log",
+  "original_bad_candidate_preserved": true
+}

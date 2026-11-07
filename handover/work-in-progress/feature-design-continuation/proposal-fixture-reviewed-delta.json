@@ -1,0 +1,11 @@
+{
+  "exports": 45,
+  "fixture_sha256": "0c45cb6e0f75b88a3eda0974b175ca237f8c7961889448f4bad92a79cabc9fb1",
+  "allowed_changes": [
+    "SHA256 values and receipt-key ordering",
+    "one added real feature-designer prompt entry",
+    "two added initialization paths for the implemented prompt/schema"
+  ],
+  "unexplained_exports": [],
+  "note": "Structural review only; no runtime assertions, screenshot masks or thresholds are changed."
+}

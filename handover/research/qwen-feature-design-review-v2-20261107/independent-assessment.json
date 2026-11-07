@@ -1,0 +1,206 @@
+{
+  "cases": [
+    {
+      "case": "sparse",
+      "outcome": {
+        "command": {
+          "story": "STORY-001",
+          "type": "propose_feature_design"
+        },
+        "elapsed_ms": 1102648,
+        "result": {
+          "ok": {
+            "hash": "89604bf8ba9bbd0281d744b43516f94e562a0a1ed322722d42b7af7a9bf16914",
+            "path": ".qboot/features/STORY-001/proposals/20261107153649-feature_design-01e5.json",
+            "reviewed": false,
+            "runId": "20261107153649-feature_design-01e5",
+            "story": "STORY-001",
+            "type": "feature_design_proposed"
+          }
+        },
+        "timed_out": false
+      },
+      "logical_calls": 7,
+      "transport_attempts": 9,
+      "calls": [
+        {
+          "file": "20261107T153649-feature-designer-01M6VAFFYBGM2MMMBC6KS4BDSB.json",
+          "role": "feature-designer",
+          "schema": "feature_design",
+          "status": "ok",
+          "attempts": 1,
+          "lens": null,
+          "total_ms": 102120
+        },
+        {
+          "file": "20261107T153831-repairer-01M6VAJKR48A5JQGF8R6KSBRXB.json",
+          "role": "repairer",
+          "schema": "feature_design",
+          "status": "ok",
+          "attempts": 1,
+          "lens": null,
+          "total_ms": 127335
+        },
+        {
+          "file": "20261107T154039-reviewer-01M6VAPG6ZWBHNHBRHNVP5CMGD.json",
+          "role": "reviewer",
+          "schema": "review_findings",
+          "status": "ok",
+          "attempts": 1,
+          "lens": "faithfulness",
+          "total_ms": 111092
+        },
+        {
+          "file": "20261107T154230-reviewer-01M6VASWR839GV66NDG8Y8DJP9.json",
+          "role": "reviewer",
+          "schema": "review_findings",
+          "status": "ok",
+          "attempts": 1,
+          "lens": "gaps",
+          "total_ms": 123198
+        },
+        {
+          "file": "20261107T154433-reviewer-01M6VAXN3AJMP22ABW0RHZP3MD.json",
+          "role": "reviewer",
+          "schema": "review_findings",
+          "status": "ok",
+          "attempts": 1,
+          "lens": "interface_consistency",
+          "total_ms": 98148
+        },
+        {
+          "file": "20261107T154611-reviewer-01M6VB0MZM9HGVE90R8CYPAJ4D.json",
+          "role": "reviewer",
+          "schema": "review_findings",
+          "status": "ok",
+          "attempts": 1,
+          "lens": "testability",
+          "total_ms": 96936
+        },
+        {
+          "file": "20261107T154748-reviewer-01M6VB3KPPE87KQDK7FK34BWS2.json",
+          "role": "reviewer",
+          "schema": "question_assessment",
+          "status": "ok",
+          "attempts": 3,
+          "lens": "prose",
+          "total_ms": 442981
+        }
+      ]
+    },
+    {
+      "case": "settled",
+      "outcome": {
+        "command": {
+          "story": "STORY-001",
+          "type": "propose_feature_design"
+        },
+        "elapsed_ms": 1200006,
+        "result": {
+          "error": "the call was cancelled"
+        },
+        "timed_out": true
+      },
+      "logical_calls": 10,
+      "transport_attempts": 10,
+      "calls": [
+        {
+          "file": "20261107T155514-feature-designer-01M6VBH70XPNGZVKA41YKVKSP8.json",
+          "role": "feature-designer",
+          "schema": "feature_design",
+          "status": "ok",
+          "attempts": 1,
+          "lens": null,
+          "total_ms": 148019
+        },
+        {
+          "file": "20261107T155742-reviewer-01M6VBNR242AX2VA9QK547ZGW7.json",
+          "role": "reviewer",
+          "schema": "review_findings",
+          "status": "ok",
+          "attempts": 1,
+          "lens": "faithfulness",
+          "total_ms": 174514
+        },
+        {
+          "file": "20261107T160037-reviewer-01M6VBV2GQREFYTXRFHXGGRYPG.json",
+          "role": "reviewer",
+          "schema": "review_findings",
+          "status": "ok",
+          "attempts": 1,
+          "lens": "gaps",
+          "total_ms": 160806
+        },
+        {
+          "file": "20261107T160318-reviewer-01M6VBZZMGFWT2V48J9TXV44FQ.json",
+          "role": "reviewer",
+          "schema": "review_findings",
+          "status": "ok",
+          "attempts": 1,
+          "lens": "interface_consistency",
+          "total_ms": 66584
+        },
+        {
+          "file": "20261107T160424-reviewer-01M6VC20PVEAX29GR1E2QMXSNR.json",
+          "role": "reviewer",
+          "schema": "review_findings",
+          "status": "ok",
+          "attempts": 1,
+          "lens": "testability",
+          "total_ms": 200580
+        },
+        {
+          "file": "20261107T160745-reviewer-01M6VC84MM6MJV0QY0QYZFPKSV.json",
+          "role": "reviewer",
+          "schema": "review_findings",
+          "status": "ok",
+          "attempts": 1,
+          "lens": "prose",
+          "total_ms": 107889
+        },
+        {
+          "file": "20261107T160933-repairer-01M6VCBE1XM1N048SCY71MZBF1.json",
+          "role": "repairer",
+          "schema": "feature_design",
+          "status": "ok",
+          "attempts": 1,
+          "lens": null,
+          "total_ms": 90003
+        },
+        {
+          "file": "20261107T161103-reviewer-01M6VCE65B017G15WN2NNEKV9M.json",
+          "role": "reviewer",
+          "schema": "review_findings",
+          "status": "ok",
+          "attempts": 1,
+          "lens": "faithfulness",
+          "total_ms": 100096
+        },
+        {
+          "file": "20261107T161243-reviewer-01M6VCH7YS4PN375W3RNVFDTHQ.json",
+          "role": "reviewer",
+          "schema": "review_findings",
+          "status": "ok",
+          "attempts": 1,
+          "lens": "gaps",
+          "total_ms": 100891
+        },
+        {
+          "file": "20261107T161424-reviewer-01M6VCMAGHDXCGRZRB1B6CZ8M0.json",
+          "role": "reviewer",
+          "schema": "review_findings",
+          "status": "cancelled",
+          "attempts": 1,
+          "lens": null,
+          "total_ms": 49403
+        }
+      ]
+    }
+  ],
+  "assessment": [
+    "Sparse: author recognized the unsettled overflow policy. Deterministic checks required citation/default-label repair. Verified findings then blocked truncated wording and mixed/duplicate outcomes; saved unreviewed at the two-attempt cap.",
+    "Settled: author passed deterministic checks. A gaps reviewer requested explicit integration-test placement, and Qwen repaired it; the necessity of repeating that convention in LLD test intentions is debatable. The 1200-second control deadline interrupted the second review. No accepted result, so this positive control is inconclusive.",
+    "These are developer controls with synthetic approvals, not held-out or whole-feature/code qualification. Accepted coding helpers stay six.",
+    "Both compiled cases began before later question-unit code changes. The 27-file source delta preserves their exact backend version. Raw requests, replies and failed retries are unchanged."
+  ]
+}

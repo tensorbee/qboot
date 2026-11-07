@@ -1,0 +1,68 @@
+[WebServer] (node:49628) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] $ vite build --mode e2e --outDir dist-e2e
+[WebServer] (node:49658) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] [plugin builtin:vite-reporter] 
+[WebServer] (!) Some chunks are larger than 500 kB after minification. Consider:
+[WebServer] - Using dynamic import() to code-split the application
+[WebServer] - Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+[WebServer] - Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+[WebServer] (node:49682) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] $ vite preview --mode e2e --outDir dist-e2e --port 4317 --strictPort
+[WebServer] (node:49719) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 20 tests using 9 workers
+
+(node:49791) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:49790) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:49792) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:49797) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:49794) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:49795) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:49796) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:49793) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:49798) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   7 [webkit] › e2e/sources.spec.ts:208:5 › Sources large › untracked binary paths keep original-file actions in activated projects (8.1s)
+  ✓   6 [webkit] › e2e/sources.spec.ts:191:5 › Sources large › legacy binary viewing uses metadata without activating Sources (8.4s)
+/Users/atulsharma/Documents/projects/tensorbee/qboot/app/e2e/__screenshots__/sources.spec.ts/source-partial-large.png is re-generated, writing actual.
+/Users/atulsharma/Documents/projects/tensorbee/qboot/app/e2e/__screenshots__/sources.spec.ts/source-readonly-large.png is re-generated, writing actual.
+  ✓   9 [webkit] › e2e/sources.spec.ts:117:5 › Sources large › cancels without replacing the retained source (10.1s)
+  ✓   5 [webkit] › e2e/sources.spec.ts:71:5 › Sources large › retains prior text and provenance after correction and removal (10.2s)
+  ✓   2 [webkit] › e2e/sources.spec.ts:133:5 › Sources large › shows DOCX paragraph and transcript timestamp provenance (10.3s)
+  ✓   4 [webkit] › e2e/sources.spec.ts:170:5 › Sources large › failed and stale jobs cannot attach text to an old selection (10.5s)
+/Users/atulsharma/Documents/projects/tensorbee/qboot/app/e2e/__screenshots__/sources.spec.ts/source-scan-large.png is re-generated, writing actual.
+/Users/atulsharma/Documents/projects/tensorbee/qboot/app/e2e/__screenshots__/sources.spec.ts/source-pdf-large.png is re-generated, writing actual.
+  ✓  10 [webkit] › e2e/sources.spec.ts:223:5 › Sources large › restored registered files show retained history without a removal claim (5.5s)
+/Users/atulsharma/Documents/projects/tensorbee/qboot/app/e2e/__screenshots__/sources.spec.ts/source-partial-small.png is re-generated, writing actual.
+/Users/atulsharma/Documents/projects/tensorbee/qboot/app/e2e/__screenshots__/sources.spec.ts/source-docx-small.png is re-generated, writing actual.
+/Users/atulsharma/Documents/projects/tensorbee/qboot/app/e2e/__screenshots__/sources.spec.ts/source-pdf-small.png is re-generated, writing actual.
+  ✓  12 [webkit] › e2e/sources.spec.ts:71:5 › Sources small › retains prior text and provenance after correction and removal (4.4s)
+  ✓  14 [webkit] › e2e/sources.spec.ts:117:5 › Sources small › cancels without replacing the retained source (4.3s)
+  ✓   1 [webkit] › e2e/sources.spec.ts:41:5 › Sources large › extracts a selected PDF locally with the model offline (15.3s)
+  ✓   3 [webkit] › e2e/sources.spec.ts:99:5 › Sources large › shows partial coverage and flags a completed scan extraction (15.4s)
+/Users/atulsharma/Documents/projects/tensorbee/qboot/app/e2e/__screenshots__/sources.spec.ts/source-scan-small.png is re-generated, writing actual.
+  ✓   8 [webkit] › e2e/sources.spec.ts:152:5 › Sources large › disables mutation for retained observations and absent workers (16.1s)
+  ✓  11 [webkit] › e2e/sources.spec.ts:41:5 › Sources small › extracts a selected PDF locally with the model offline (7.8s)
+  ✓  15 [webkit] › e2e/sources.spec.ts:133:5 › Sources small › shows DOCX paragraph and transcript timestamp provenance (5.7s)
+/Users/atulsharma/Documents/projects/tensorbee/qboot/app/e2e/__screenshots__/sources.spec.ts/source-readonly-small.png is re-generated, writing actual.
+  ✓  13 [webkit] › e2e/sources.spec.ts:99:5 › Sources small › shows partial coverage and flags a completed scan extraction (6.7s)
+  ✓  18 [webkit] › e2e/sources.spec.ts:191:5 › Sources small › legacy binary viewing uses metadata without activating Sources (2.8s)
+/Users/atulsharma/Documents/projects/tensorbee/qboot/app/e2e/__screenshots__/sources.spec.ts/source-managed-history-small.png is re-generated, writing actual.
+  ✓  19 [webkit] › e2e/sources.spec.ts:208:5 › Sources small › untracked binary paths keep original-file actions in activated projects (2.3s)
+  ✓  20 [webkit] › e2e/sources.spec.ts:223:5 › Sources small › restored registered files show retained history without a removal claim (3.1s)
+  ✓  16 [webkit] › e2e/sources.spec.ts:152:5 › Sources small › disables mutation for retained observations and absent workers (5.4s)
+  ✓  17 [webkit] › e2e/sources.spec.ts:170:5 › Sources small › failed and stale jobs cannot attach text to an old selection (4.7s)
+
+  20 passed (41.8s)

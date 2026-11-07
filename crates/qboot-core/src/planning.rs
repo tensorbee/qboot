@@ -296,7 +296,12 @@ impl StoryDoc {
         let text = crate::fsio::read_project_text(&project.root, &story_path(id))
             .ok()
             .flatten()?;
-        let parsed = DocFile::parse(&story_path(id), &text, DocKind::Story).ok()?;
+        Self::parse(id, &text)
+    }
+
+    /// Parse the caller's exact inspected buffer without reopening its path.
+    pub fn parse(id: &str, text: &str) -> Option<Self> {
+        let parsed = DocFile::parse(&story_path(id), text, DocKind::Story).ok()?;
         if parsed.attr("id") != Some(id) {
             return None;
         }
@@ -307,7 +312,7 @@ impl StoryDoc {
             .strip_prefix(&format!("{id} "))
             .unwrap_or(parsed.title.as_deref().unwrap_or_default())
             .to_string();
-        let acceptance = section(&text, "Acceptance criteria")
+        let acceptance = section(text, "Acceptance criteria")
             .lines()
             .filter_map(|line| {
                 let line = line.strip_prefix("- ")?;
@@ -326,7 +331,7 @@ impl StoryDoc {
             })
             .collect();
         let mut tests = Vec::<PlannedTest>::new();
-        for line in section(&text, "Test list").lines() {
+        for line in section(text, "Test list").lines() {
             if let Some(line) = line.strip_prefix("- ") {
                 let name = line.split_whitespace().nth(1).unwrap_or("");
                 if !name.is_empty() {
@@ -351,15 +356,15 @@ impl StoryDoc {
                 }
             }
         }
-        let tasks = section(&text, "Tasks")
+        let tasks = section(text, "Tasks")
             .split(|c: char| c.is_whitespace() || c == ',')
             .filter(|id| numbered(id, "TASK-"))
             .map(str::to_string)
             .collect();
-        let open_questions = section(&text, "Open questions");
+        let open_questions = section(text, "Open questions");
         Some(Self {
             title,
-            text,
+            text: text.to_string(),
             acceptance,
             tests,
             tasks,

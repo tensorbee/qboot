@@ -1,0 +1,9 @@
+{
+  "source_manifest_sha256": "00f2ef7ca4b4c6b68f781e6f7eba2b08047129222d4fc6f90f3efe116e551177",
+  "source_inputs_verified": 746,
+  "full_ci_log_sha256": "2dcc38205527aea25d61a50ca8f9cffa4c62ef585954292418b4d7d46000ecbf",
+  "full_ci_passed": true,
+  "ci_elapsed_seconds_including_model_wait": 986.4,
+  "all_inputs_still_match": true,
+  "superseded_by_next_approved_guard": "The evidence-admission implementation will need its own renewed validation; do not reuse this as proof for later source."
+}

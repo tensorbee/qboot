@@ -1,0 +1,64 @@
+{
+  "review_subject": "questions",
+  "accepted": false,
+  "elapsed_ms": 79747,
+  "timed_out": false,
+  "candidate_unchanged": true,
+  "question_path": "/questions/0",
+  "required_inputs_hash_matches_v2": true,
+  "response_findings": [
+    {
+      "callId": "01M6VEGYRWE3SFGM96Z154W80A",
+      "claim": "The recommendation_reason is truncated mid-sentence and does not complete its argument.",
+      "evidence": "\"The observed implementation already\"",
+      "evidenceKind": "excerpt",
+      "excerpt": "The observed implementation already",
+      "fix": "Complete the sentence so the operator receives a full rationale. For example: \"The observed implementation already uses `+`, so choosing panic keeps the current debug-mode behaviour without changing the signature.\"",
+      "lens": "prose",
+      "severity": "blocking",
+      "verdict": {
+        "verdict": "verified"
+      }
+    },
+    {
+      "callId": "01M6VEGYRWE3SFGM96Z154W80A",
+      "claim": "The why field is truncated mid-sentence and does not explain what the decision affects.",
+      "evidence": "\"A L\"",
+      "evidenceKind": "excerpt",
+      "excerpt": "A L",
+      "fix": "Complete the sentence. For example: \"A LLD must specify the overflow contract explicitly so that the implementation is deterministic across build profiles and the test suite can assert a single expected outcome.\"",
+      "lens": "prose",
+      "severity": "blocking",
+      "verdict": {
+        "reason": "the excerpt \"A L\" is shorter than 8 characters",
+        "verdict": "dropped"
+      }
+    },
+    {
+      "callId": "01M6VEGYRWE3SFGM96Z154W80A",
+      "claim": "Model projection for /questions/0 option 3 declares additional decisions: Change return type to `Option<i32>`: Changes the public API signature for all callers, not just overflow cases.",
+      "evidence": "check question_projection.extra_decision",
+      "evidenceKind": "check",
+      "fix": "Separate unsettled decisions and offer distinct answers to the question being asked.",
+      "lens": "prose",
+      "severity": "blocking",
+      "verdict": {
+        "verdict": "verified"
+      }
+    },
+    {
+      "callId": "01M6VEGYRWE3SFGM96Z154W80A",
+      "claim": "Model projection for /questions/0 rules repair: All five options project to distinct primary answers on the overflow-behaviour axis, so no two options bundle an identical primary answer with a differing extra decision. Option 3 bundles a return-type change, but that is the mechanism by which it expresses the overflow outcome and is inseparable. R",
+      "evidence": "check question_projection.unresolved",
+      "evidenceKind": "check",
+      "fix": "Separate unsettled decisions and offer distinct answers to the question being asked.",
+      "lens": "prose",
+      "severity": "blocking",
+      "verdict": {
+        "verdict": "verified"
+      }
+    }
+  ],
+  "rule": "question-projection-v2/question-unit-v1",
+  "scope": "Question-only control; never a whole-LLD acceptance or a published proposal."
+}

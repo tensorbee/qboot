@@ -1,0 +1,23 @@
+   Compiling qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1.80s
+     Running tests/feature_packets.rs (target/debug/deps/feature_packets-4c1df45fe2bcbad7)
+
+running 1 test
+test rust_workspace_members_supply_their_manifests_and_source ... FAILED
+
+failures:
+
+---- rust_workspace_members_supply_their_manifests_and_source stdout ----
+
+thread 'rust_workspace_members_supply_their_manifests_and_source' (332203) panicked at crates/qboot-core/tests/feature_packets.rs:181:5:
+assertion failed: packet.body()["manifest_declarations"].as_array().unwrap().iter().any(|f|
+        f["path"] == "crates/library/Cargo.toml")
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    rust_workspace_members_supply_their_manifests_and_source
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 7 filtered out; finished in 0.13s
+
+error: test failed, to rerun pass `-p qboot-core --test feature_packets`

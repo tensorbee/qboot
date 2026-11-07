@@ -1,0 +1,38 @@
+[
+  {
+    "case": "sparse",
+    "mode": "questions",
+    "command": [
+      "cargo",
+      "run",
+      "-p",
+      "qboot-core",
+      "--example",
+      "feature_design_review_trial",
+      "--",
+      "handover/research/qwen-feature-question-units-v3-20261107/sparse/project",
+      "handover/research/qwen-feature-design-review-v2-20261107/sparse/project/.qboot/log/calls/20261107T153831-repairer-01M6VAJKR48A5JQGF8R6KSBRXB.json",
+      "questions"
+    ],
+    "process_exit": 0,
+    "outcome_present": true
+  },
+  {
+    "case": "settled",
+    "mode": "design",
+    "command": [
+      "cargo",
+      "run",
+      "-p",
+      "qboot-core",
+      "--example",
+      "feature_design_review_trial",
+      "--",
+      "handover/research/qwen-feature-question-units-v3-20261107/settled/project",
+      "handover/research/qwen-feature-design-review-v2-20261107/settled/project/.qboot/log/calls/20261107T160933-repairer-01M6VCBE1XM1N048SCY71MZBF1.json",
+      "design"
+    ],
+    "process_exit": 0,
+    "outcome_present": true
+  }
+]

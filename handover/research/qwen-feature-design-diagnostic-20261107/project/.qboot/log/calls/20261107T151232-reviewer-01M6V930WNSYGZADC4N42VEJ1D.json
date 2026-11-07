@@ -1,0 +1,279 @@
+{
+  "call_id": "01M6V930WNSYGZADC4N42VEJ1D",
+  "scope": "feature-design:STORY-001",
+  "role": "reviewer",
+  "schema": "review_findings",
+  "model": "qwen3.8:27b",
+  "base_url": "http://127.0.0.1:11434/v1",
+  "started_at": "2026-11-07T15:12:32.149086Z",
+  "status": "ok",
+  "error_code": null,
+  "attempts": [
+    {
+      "attempt": 1,
+      "request": {
+        "max_tokens": 4000,
+        "messages": [
+          {
+            "content": "You review one artifact through one lens. You did not write it and you owe it\nnothing. Someone will act on it without being able to ask questions.\n\nYour lens: gaps.\nWhat would an implementer need that is not stated?\n\nEvery finding must carry evidence that can be checked mechanically:\n- `excerpt`: words copied exactly from the artifact;\n- `contradiction`: an exact excerpt plus a second excerpt or the ID it conflicts with;\n- `missing_id`: an ID from the inputs that the artifact should cite or cover but does not;\n- `counterexample`: (code only) one complete test that the code should pass but does not;\n- `check`: the id of a deterministic check you expect to fail.\nA finding whose evidence cannot be found is thrown away, so do not guess.\n\nSeverity `blocking` = someone would build or ship the wrong thing. Use `fix` when the\nfix needs no new information and `question_for_user` when it needs a decision.\n`question_for_user` is a complete object with question, why, recommendation_reason, proposed_default and options. Never supply both a fix and a question in one finding.\nAn empty `findings` list is a valid, good answer.\nWhen reviewing operator questions, check that the alternatives answer the same\nsingle decision, do not repeat another question, and fit the current design layer.\nThe recommendation_reason must justify the exact recommended choice, rather than\nrepeat its impact. Vision asks about business intent and everyday constraints;\nimplementation choices belong in later layers unless already imposed by the owner.\nFor questions, check all choices and reasons as carefully as the question sentence.\nIf choosing one option also settles unrelated permissions, screens or sign-in,\nidentify the bundled decisions and request separate questions. Unexplained technical\nterms that prevent an ordinary owner from choosing are a usability issue, not a\npunctuation preference. Recommendations may suggest a tradeoff; they must not invent\nowner intent, declare extra features necessary, or treat a smaller scope as wrong.\nAn incomplete actor list is not a prohibition on other actors. Distinguish a missing\nfact from an actual contradiction. For contradiction evidence, both excerpts must\nbe exact input/artifact text, with your inference only in claim, never in against.\n\n\nWhen suggesting a corrected test expectation, derive the replacement from the\ncited contract again. Check arithmetic, units, byte boundaries and exact literal\ncharacters. A valid contradiction excerpt does not verify a suggested fix; do\nnot drop accents, normalize text or copy an earlier proposal without checking it.\n\nMake one contract-bound pass. Apply the exact stated predicates; do not invent\nextra requirements. Reconsider a resolved case only when you have a new concrete\ncounterexample. Report every evidenced finding. If none survives verification,\nemit the schema-valid empty findings object promptly. Do not list passing cases.\n\nDo not praise. Do not restate the artifact. Output one JSON object matching the\nschema. No other text.\n\n\nEvery question you ask the operator, including a contradiction, must offer two to\nsix concrete choices in plain English. `proposed_default` must exactly match one\nchoice. In `why`, explain what the decision affects. In `recommendation_reason`,\nexplain why you recommend that exact choice for this project. Ask for one decision at a time. The operator may always write their own\nanswer when none fits; do not include a fake \"Other\" option. A recommendation is\nnot approval and must never replace an unresolved operator decision. Raise\nambiguities rather than silently deciding new behaviour or policy.\n",
+            "role": "system"
+          },
+          {
+            "content": "# Context\n\n## What the artifact must honour\n### Exact feature inputs\n{\n  \"acceptance_criteria\": [\n    {\n      \"id\": \"AC1\",\n      \"text\": \"The library is callable. [R-CON-001]\"\n    }\n  ],\n  \"approved_documents\": [\n    {\n      \"path\": \"docs/architecture.md\",\n      \"sha256\": \"b99ec513bf32cd690e002be995ce4c0993fb49568790736703369071349004c8\",\n      \"text\": \"<!-- qboot:doc layer=architecture version=1 -->\\n# Architecture\\n\\n## Containers\\nOne library exposes an arithmetic path. [R-CON-001]\\n\"\n    }\n  ],\n  \"approved_story\": \"<!-- qboot:story id=STORY-001 epic=E-001 status=ready -->\\n# STORY-001 Connect the library\\n\\n## Acceptance criteria\\n- AC1 The library is callable. [R-CON-001]\\n## Screens\\n## Test list\\n## Out of scope\\n## Open questions\\n## Tasks\\n\",\n  \"approved_versions\": {\n    \"architecture\": \"sha256:b328445dfa494fb4ca4a2215c39fb50fefa92196e55a8ec5d4ee5af82b96ac2d\",\n    \"backlog\": \"sha256:a158a5a0d464c0dba9d9b2bdc84f76bd48c1f567f7f21b49e88d10a90b8d6303\",\n    \"contracts\": \"sha256:3618a7515871e16db81fb77da910ade0328d16c3e23468d129497532fd353e0a\",\n    \"vision\": \"sha256:ee1f372065b43b7b41ec7a4139da3e2047120fdd6145600984686bc6e9ed7a01\"\n  },\n  \"assurance_registries\": [\n    {\n      \"classification\": \"missing\",\n      \"evidence\": \"No applicability or execution result is established by reading this registry.\",\n      \"path\": \".qboot/skills/registry.toml\",\n      \"text\": null\n    },\n    {\n      \"classification\": \"missing\",\n      \"evidence\": \"No applicability or execution result is established by reading this registry.\",\n      \"path\": \".qboot/guards/registry.toml\",\n      \"text\": null\n    }\n  ],\n  \"canonical_questions\": [],\n  \"guidance\": [\n    {\n      \"path\": \"CONVENTIONS.md\",\n      \"text\": \"Use Rust integration tests and the exact contract signatures.\\n\"\n    },\n    {\n      \"path\": \"scripts/check.sh\",\n      \"text\": \"#!/bin/sh\\nset -eu\\ncargo test\\n\"\n    }\n  ],\n  \"manifest_declarations\": [\n    {\n      \"path\": \"Cargo.toml\",\n      \"text\": \"[package]\\nname='sample'\\nversion='0.1.0'\\nedition='2024'\\n[workspace]\\n\"\n    }\n  ],\n  \"project_name\": \"sample\",\n  \"protocol\": \"qboot-feature-design-inputs-v1\",\n  \"question_provenance\": \"Canonical rows only; not original operator submissions or typed-answer receipts.\",\n  \"repository_inventory\": [\n    \"CONVENTIONS.md\",\n    \"Cargo.toml\",\n    \"qboot.toml\",\n    \"scripts/check.sh\",\n    \"src/lib.rs\"\n  ],\n  \"repository_sources\": [\n    {\n      \"path\": \"src/lib.rs\",\n      \"text\": \"pub fn add(a: i32, b: i32) -> i32 { a + b }\\n\"\n    }\n  ],\n  \"requirements\": [\n    {\n      \"created\": \"2026-10-24T09:00:00Z\",\n      \"id\": \"R-CON-001\",\n      \"layer\": \"contracts\",\n      \"sources\": [],\n      \"status\": \"active\",\n      \"superseded_by\": \"\",\n      \"text\": \"add returns the arithmetic sum of its two inputs.\"\n    }\n  ],\n  \"scope\": \"Inputs for a proposed LLD. Repository text is observed, not proof of working or verified code. Uninspected paths and unclassified assurance remain unresolved. Existing task references are history, not newly generated microtasks. No design approval or execution authority is granted.\",\n  \"sources\": [\n    {\n      \"path\": \"backlog/stories/STORY-001.md\",\n      \"role\": \"approved story\",\n      \"sha256\": \"f83ef827f2738667286e8433cf1b5abede11478e1425361422894bd55b6a2bbd\"\n    },\n    {\n      \"path\": \"docs/requirements.toml\",\n      \"role\": \"canonical requirement store\",\n      \"sha256\": \"9c45357fa5beb57cb85f31f79fe9c4aebadedb815b1cc45a0b822e775d384f46\"\n    },\n    {\n      \"path\": \"docs/assumptions.toml\",\n      \"role\": \"canonical assumption store\",\n      \"sha256\": \"fd91808252ed549ca43966106a64f58162ce2a43a74f94362950d4bd9a16282b\"\n    },\n    {\n      \"path\": \"docs/questions.toml\",\n      \"role\": \"canonical question rows, not raw answer submissions\",\n      \"sha256\": \"504128c5f3980b1a73d72c9cd9956c2775ccd044052f51dd966f5d1b832f51a4\"\n    },\n    {\n      \"path\": \"docs/architecture.md\",\n      \"role\": \"approved design document\",\n      \"sha256\": \"b99ec513bf32cd690e002be995ce4c0993fb49568790736703369071349004c8\"\n    },\n    {\n      \"path\": \"Cargo.toml\",\n      \"role\": \"observed manifest declarations, not resolved dependency facts\",\n      \"sha256\": \"31acb3342bbd2f4dd0afab85f83c3302fc0216db0038273a09cd0ac33889e3b2\"\n    },\n    {\n      \"path\": \"package.json\",\n      \"role\": \"observed manifest declarations, not resolved dependency facts\",\n      \"sha256\": null\n    },\n    {\n      \"path\": \"pyproject.toml\",\n      \"role\": \"observed manifest declarations, not resolved dependency facts\",\n      \"sha256\": null\n    },\n    {\n      \"path\": \"go.mod\",\n      \"role\": \"observed manifest declarations, not resolved dependency facts\",\n      \"sha256\": null\n    },\n    {\n      \"path\": \"CONVENTIONS.md\",\n      \"role\": \"project guidance, not new product approval\",\n      \"sha256\": \"9c2f9fdcd03594c3c480e741c7b0311d8d172f46e92523fc91de53fdc6611c65\"\n    },\n    {\n      \"path\": \"lessons.md\",\n      \"role\": \"project guidance, not new product approval\",\n      \"sha256\": null\n    },\n    {\n      \"path\": \"scripts/check.sh\",\n      \"role\": \"project guidance, not new product approval\",\n      \"sha256\": \"c34927a1ef2fe87b446aba740916715a11db2444b799d30f84ecef7d91b6b117\"\n    },\n    {\n      \"path\": \".qboot/skills/registry.toml\",\n      \"role\": \"unclassified assurance registry, not guard execution evidence\",\n      \"sha256\": null\n    },\n    {\n      \"path\": \".qboot/guards/registry.toml\",\n      \"role\": \"unclassified assurance registry, not guard execution evidence\",\n      \"sha256\": null\n    },\n    {\n      \"path\": \"src/lib.rs\",\n      \"role\": \"observed repository source, not verified implementation\",\n      \"sha256\": \"a33db20869249b28af01c8e0cde00b70a603f5aa4bb715aae2044b84dbdd9c8e\"\n    }\n  ],\n  \"story_id\": \"STORY-001\",\n  \"unconfirmed_assumptions\": [],\n  \"uninspected_repository_paths\": []\n}\n\n## Artifact to review\n# Proposed feature design; not approved\n\n## state_data\n\"None. The function is pure; it holds no internal state and performs no I/O.\"\n\n## questions\n[]\n\n## behaviour\n[{\"covers\":[\"AC1\"],\"text\":\"Calling `add(a, b)` with any two `i32` values returns their arithmetic sum as an `i32`.\",\"traces\":[\"R-CON-001\"]}]\n\n## interfaces\n\"The crate `sample` exposes one public item:\\n\\n```\\npub fn add(a: i32, b: i32) -> i32\\n```\\n\\nThis is the exact contract signature required by R-CON-001 (\\\"add returns the arithmetic sum of its two inputs.\\\") and confirmed by the architecture document (\\\"One library exposes an arithmetic path. [R-CON-001]\\\"). No other public items are required by the approved story.\"\n\n## test_intentions\n[{\"covers\":[\"AC1\"],\"given\":\"a = 2, b = 3\",\"name\":\"add_returns_sum_of_two_positive_integers\",\"then\":\"the result equals 5\",\"when\":\"add(a, b) is called\"},{\"covers\":[\"AC1\"],\"given\":\"a = -1, b = 4\",\"name\":\"add_returns_sum_with_negative_input\",\"then\":\"the result equals 3\",\"when\":\"add(a, b) is called\"},{\"covers\":[\"AC1\"],\"given\":\"a = 0, b = 0\",\"name\":\"add_returns_zero_for_zero_inputs\",\"then\":\"the result equals 0\",\"when\":\"add(a, b) is called\"}]\n\n## story_id\n\"STORY-001\"\n\n## summary\n\"Expose a single public function `add` that returns the arithmetic sum of two `i32` inputs, callable from external crates.\"\n\n## assurance_notes\n\"Both assurance registries (`.qboot/skills/registry.toml` and `.qboot/guards/registry.toml`) are classified as missing. No applicability or execution result is established. The project guidance (`scripts/check.sh`) runs `cargo test`. No guard execution is claimed.\"\n\n## citations\n[{\"basis\":\"approved\",\"path\":\"docs/architecture.md\",\"quote\":\"One library exposes an arithmetic path. [R-CON-001]\",\"sha256\":\"b99ec513bf32cd690e002be995ce4c0993fb49568790736703369071349004c8\"},{\"basis\":\"approved\",\"path\":\"backlog/stories/STORY-001.md\",\"quote\":\"AC1 The library is callable. [R-CON-001]\",\"sha256\":\"f83ef827f2738667286e8433cf1b5abede11478e1425361422894bd55b6a2bbd\"},{\"basis\":\"observed\",\"path\":\"src/lib.rs\",\"quote\":\"pub fn add(a: i32, b: i32) -> i32 { a + b }\",\"sha256\":\"a33db20869249b28af01c8e0cde00b70a603f5aa4bb715aae2044b84dbdd9c8e\"},{\"basis\":\"observed\",\"path\":\"CONVENTIONS.md\",\"quote\":\"Use Rust integration tests and the exact contract signatures.\",\"sha256\":\"9c2f9fdcd03594c3c480e741c7b0311d8d172f46e92523fc91de53fdc6611c65\"},{\"basis\":\"observed\",\"path\":\"scripts/check.sh\",\"quote\":\"cargo test\",\"sha256\":\"c34927a1ef2fe87b446aba740916715a11db2444b799d30f84ecef7d91b6b117\"},{\"basis\":\"observed\",\"path\":\"Cargo.toml\",\"quote\":\"name='sample'\\nversion='0.1.0'\\nedition='2024'\",\"sha256\":\"31acb3342bbd2f4dd0afab85f83c3302fc0216db0038273a09cd0ac33889e3b2\"}]\n\n## upstream_changes\n[]\n\n## dependency_notes\n\"The observed `Cargo.toml` declares no `[dependencies]` or `[dev-dependencies]` sections. No additional crates are needed to satisfy AC1.\"\n\n## errors\n\"None. The contract specifies a total function over all `i32` pairs. Overflow behaviour follows Rust's standard `i32` addition semantics (wrapping in release, panicking in debug). The approved story does not require overflow handling beyond the language default.\"\n\n## boundaries\n\"Single Rust crate `sample` (edition 2024, workspace root). No external dependencies are declared in the observed manifest. The function is the sole public entry point.\"\n\n# Task\nReview this feature LLD proposal and its unanswered operator questions of \"sample\" for gaps.\n",
+            "role": "user"
+          }
+        ],
+        "model": "qwen3.8:27b",
+        "reasoning_effort": "low",
+        "response_format": {
+          "json_schema": {
+            "name": "review_findings",
+            "schema": {
+              "additionalProperties": false,
+              "properties": {
+                "findings": {
+                  "items": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "claim": {
+                        "maxLength": 300,
+                        "minLength": 1,
+                        "type": "string"
+                      },
+                      "evidence": {
+                        "anyOf": [
+                          {
+                            "additionalProperties": false,
+                            "properties": {
+                              "doc": {
+                                "maxLength": 120,
+                                "type": "string"
+                              },
+                              "excerpt": {
+                                "description": "Exact words from the artifact.",
+                                "maxLength": 200,
+                                "type": "string"
+                              },
+                              "kind": {
+                                "const": "excerpt"
+                              }
+                            },
+                            "required": [
+                              "kind",
+                              "doc",
+                              "excerpt"
+                            ],
+                            "type": "object"
+                          },
+                          {
+                            "additionalProperties": false,
+                            "properties": {
+                              "against": {
+                                "description": "A second exact excerpt from the artifact, or an ID it conflicts with.",
+                                "maxLength": 200,
+                                "type": "string"
+                              },
+                              "excerpt": {
+                                "maxLength": 200,
+                                "type": "string"
+                              },
+                              "kind": {
+                                "const": "contradiction"
+                              }
+                            },
+                            "required": [
+                              "kind",
+                              "excerpt",
+                              "against"
+                            ],
+                            "type": "object"
+                          },
+                          {
+                            "additionalProperties": false,
+                            "properties": {
+                              "id": {
+                                "description": "What review evidence may cite (spec/15 §5): a trace id, a story acceptance criterion (STORY-NNN/AC1), or a state transition (transition:<diagram>/<id>).",
+                                "pattern": "^(R-(VIS|ARC|CON|BLG|STY)-[0-9]{3}|A-((VIS|ARC|CON|BLG|STY)-[0-9]{3}|INTAKE-I[0-9]{1,2})|ADR-[0-9]{4}|STORY-[0-9]{3}/AC[0-9]{1,2}|transition:[a-z][a-z0-9-]{0,47}/[a-z][a-z0-9_-]{0,31})$",
+                                "type": "string"
+                              },
+                              "kind": {
+                                "const": "missing_id"
+                              }
+                            },
+                            "required": [
+                              "kind",
+                              "id"
+                            ],
+                            "type": "object"
+                          },
+                          {
+                            "additionalProperties": false,
+                            "properties": {
+                              "covers": {
+                                "description": "What review evidence may cite (spec/15 §5): a trace id, a story acceptance criterion (STORY-NNN/AC1), or a state transition (transition:<diagram>/<id>).",
+                                "pattern": "^(R-(VIS|ARC|CON|BLG|STY)-[0-9]{3}|A-((VIS|ARC|CON|BLG|STY)-[0-9]{3}|INTAKE-I[0-9]{1,2})|ADR-[0-9]{4}|STORY-[0-9]{3}/AC[0-9]{1,2}|transition:[a-z][a-z0-9-]{0,47}/[a-z][a-z0-9_-]{0,31})$",
+                                "type": "string"
+                              },
+                              "kind": {
+                                "const": "counterexample"
+                              },
+                              "test_code": {
+                                "description": "One test in the project's test framework that the artifact should pass but does not.",
+                                "maxLength": 4000,
+                                "type": "string"
+                              },
+                              "test_name": {
+                                "pattern": "^[A-Za-z_][A-Za-z0-9_]{2,80}$",
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "kind",
+                              "test_name",
+                              "test_code"
+                            ],
+                            "type": "object"
+                          },
+                          {
+                            "additionalProperties": false,
+                            "properties": {
+                              "check": {
+                                "description": "A deterministic check id, e.g. G5 or lint.",
+                                "maxLength": 40,
+                                "type": "string"
+                              },
+                              "kind": {
+                                "const": "check"
+                              }
+                            },
+                            "required": [
+                              "kind",
+                              "check"
+                            ],
+                            "type": "object"
+                          }
+                        ]
+                      },
+                      "fix": {
+                        "maxLength": 300,
+                        "type": "string"
+                      },
+                      "question_for_user": {
+                        "additionalProperties": false,
+                        "properties": {
+                          "options": {
+                            "items": {
+                              "maxLength": 300,
+                              "minLength": 1,
+                              "type": "string"
+                            },
+                            "maxItems": 6,
+                            "minItems": 2,
+                            "type": "array",
+                            "uniqueItems": true
+                          },
+                          "proposed_default": {
+                            "description": "Exactly one offered option; never an answer until the operator submits it.",
+                            "maxLength": 300,
+                            "minLength": 1,
+                            "type": "string"
+                          },
+                          "question": {
+                            "maxLength": 300,
+                            "minLength": 1,
+                            "type": "string"
+                          },
+                          "recommendation_reason": {
+                            "description": "Why this exact offered choice is recommended for this project, in plain English. This is separate from the decision impact.",
+                            "maxLength": 300,
+                            "minLength": 1,
+                            "type": "string"
+                          },
+                          "why": {
+                            "description": "What this decision changes or unblocks, in plain English.",
+                            "maxLength": 300,
+                            "minLength": 1,
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "question",
+                          "why",
+                          "proposed_default",
+                          "options",
+                          "recommendation_reason"
+                        ],
+                        "type": "object"
+                      },
+                      "severity": {
+                        "enum": [
+                          "blocking",
+                          "major",
+                          "minor"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "severity",
+                      "claim",
+                      "evidence"
+                    ],
+                    "type": "object"
+                  },
+                  "maxItems": 20,
+                  "type": "array"
+                },
+                "lens": {
+                  "enum": [
+                    "faithfulness",
+                    "contradiction",
+                    "gaps",
+                    "ambiguity",
+                    "testability",
+                    "edge_cases",
+                    "spec_conformance",
+                    "interface_consistency",
+                    "scope",
+                    "completeness",
+                    "prose"
+                  ]
+                }
+              },
+              "required": [
+                "lens",
+                "findings"
+              ],
+              "title": "Reviewer output: findings for one lens, each with checkable evidence (spec/15 §5)",
+              "type": "object"
+            },
+            "strict": true
+          },
+          "type": "json_schema"
+        },
+        "stream": true,
+        "stream_options": {
+          "include_usage": true
+        },
+        "temperature": 0.6000000238418579,
+        "top_p": 0.8999999761581421
+      },
+      "raw": "{\"lens\":\"gaps\",\"findings\":[]}",
+      "reasoning": "Let me review this LLD proposal for gaps — things an implementer would need that are not stated.\n\nLet me check each section against the inputs:\n\n1. **AC1**: \"The library is callable. [R-CON-001]\" — The LLD covers this with the behaviour section and test intentions.\n\n2. **R-CON-001**: \"add returns the arithmetic sum of its two inputs.\" — The LLD traces to this correctly.\n\n3. **CONVENTIONS.md**: \"Use Rust integration tests and the exact contract signatures.\" — The LLD mentions `cargo test` in assurance_notes and cites CONVENTIONS.md. But does the LLD explicitly state that tests should be *integration tests* (i.e., in a `tests/` directory) rather than unit tests (in `src/lib.rs`)? The test_intentions section describes test cases but doesn't specify where they should live. An implementer might put them as unit tests in `src/lib.rs` rather than integration tests in `tests/`. This is a gap.\n\nWait, let me re-read. The CONVENTIONS.md says \"Use Rust integration tests and the exact contract signatures.\" The LLD's assurance_notes mentions `scripts/check.sh` runs `cargo test`, and the citations include CONVENTIONS.md. But the test_intentions don't specify placement. An implementer needs to know whether to put tests in `tests/` (integration) vs `src/lib.rs` (unit). This is a genuine gap.\n\n4. **Architecture doc**: \"One library exposes an arithmetic path. [R-CON-001]\" — covered.\n\n5. **Story**: \"The library is callable.\" — The LLD's summary says \"callable from external crates.\" This aligns.\n\n6. **Cargo.toml**: `edition='2024'` — This is a valid Rust edition. The LLD mentions it in boundaries.\n\n7. **Assurance registries**: Both classified as \"missing\" — the LLD acknowledges this in assurance_notes.\n\n8. **Overflow**: The LLD addresses this in the errors section, saying it follows Rust's standard semantics. That seems reasonable.\n\nNow let me think about what an implementer would need:\n\n- **Test placement**: CONVENTIONS.md explicitly says \"Use Rust integration tests.\" The LLD doesn't state where tests go. An implementer could reasonably put them in `src/lib.rs` as unit tests. This is a gap because the convention is explicit.\n\n- **The `edition='2024'`**: This is fine, it's a valid edition.\n\n- **Workspace configuration**: The Cargo.toml has `[workspace]` section. The LLD mentions \"workspace root\" in boundaries. An implementer would need to know if this is a workspace root or a member. The manifest shows `[workspace]` with no `members` list, which means it's a workspace root with itself as the implicit member. This is standard and probably not a gap.\n\nLet me check if there are any contradictions or missing IDs:\n\n- All requirement IDs (R-CON-001) are cited.\n- All acceptance criteria (AC1) are covered.\n- The story ID (STORY-001) is present.\n\nLet me verify the citations:\n- `docs/architecture.md` sha256: `b99ec513bf32cd690e002be995ce4c0993fb49568790736703369071349004c8` — matches the input's approved_documents sha256. ✓\n- `backlog/stories/STORY-001.md` sha256: `f83ef827f2738667286e8433cf1b5abede11478e1425361422894bd55b6a2bbd` — matches the input's sources. ✓\n- `src/lib.rs` sha256: `a33db20869249b28af01c8e0cde00b70a603f5aa4bb715aae2044b84dbdd9c8e` — matches. ✓\n- `CONVENTIONS.md` sha256: `9c2f9fdcd03594c3c480e741c7b0311d8d172f46e92523fc91de53fdc6611c65` — matches. ✓\n- `scripts/check.sh` sha256: `c34927a1ef2fe87b446aba740916715a11db2444b799d30f84ecef7d91b6b117` — matches. ✓\n- `Cargo.toml` sha256: `31acb3342bbd2f4dd0afab85f83c3302fc0216db0038273a09cd0ac33889e3b2` — matches. ✓\n\nNow, the key gap I see:\n\n**CONVENTIONS.md says \"Use Rust integration tests\"** but the LLD's test_intentions don't specify test placement. An implementer could write unit tests in `src/lib.rs` instead of integration tests in `tests/`. This is a concrete gap because the convention is explicit and the LLD doesn't carry it forward into the test intentions or any other section.\n\nEvidence:\n- CONVENTIONS.md text: \"Use Rust integration tests and the exact contract signatures.\"\n- The LLD's test_intentions section describes test cases with given/when/then but never mentions file placement or test type (integration vs unit).\n\nThis is a `missing_id` type finding? No, it's more of a gap where a stated convention isn't carried into the design. Let me think about what evidence type fits.\n\nActually, looking at the evidence types:\n- `excerpt`: words copied exactly from the artifact\n- `contradiction`: an exact excerpt plus a second excerpt or the ID it conflicts with\n- `missing_id`: an ID from the inputs that the artifact should cite or cover but does not\n- `counterexample`: (code only) one complete test that the code should pass but does not\n- `check`: the id of a deterministic check you expect to fail\n\nHmm, this isn't really a contradiction (the LLD doesn't say \"use unit tests\"), it's not a missing_id (CONVENTIONS.md is cited), it's not a counterexample (no code), and it's not a check.\n\nActually wait — is this really a blocking gap? The LLD cites CONVENTIONS.md and the check script runs `cargo test`. An implementer reading CONVENTIONS.md would know to use integration tests. The LLD is a design document, not an implementation guide. The test intentions describe *what* to test, not *where*. An implementer who reads the full context (including CONVENTIONS.md) would know to put them in `tests/`.\n\nBut the LLD is supposed to be self-contained enough for an implementer to act on. If the LLD is the only thing handed to an implementer, they might not know about CONVENTIONS.md. However, the LLD does cite CONVENTIONS.md in its citations section, so the implementer would see it.\n\nI think this is borderline. Let me look for stronger gaps.\n\nActually, let me reconsider. The LLD says in its citations: \"Use Rust integration tests and the exact contract signatures.\" This is cited. The test intentions describe what to test. An implementer would reasonably understand that these should be integration tests based on the citation. I don't think this rises to a blocking gap.\n\nLet me look for other gaps:\n\n- The LLD doesn't mention what happens with `i32::MAX + 1` (overflow). But it does address this in the errors section: \"Overflow behaviour follows Rust's standard i32 addition semantics (wrapping in release, panicking in debug).\" That's reasonable.\n\n- The LLD doesn't specify whether the function should be `#[inline]` or have any other attributes. But that's an implementation detail, not a design gap.\n\n- The LLD doesn't mention documentation comments (`///`). But that's also an implementation detail.\n\n- The LLD doesn't mention whether tests should use `assert_eq!` or any specific assertion style. But that's implementation detail.\n\nI think the LLD is actually quite complete for its scope. The story is minimal (\"The library is callable\"), the requirement is minimal (\"add returns the arithmetic sum of its two inputs\"), and the LLD covers all of it.\n\nLet me check one more thing: the `approved_versions` in the inputs include:\n- \"architecture\": \"sha256:b328445dfa494fb4ca4a2215c39fb50fefa92196e55a8ec5d4ee5af82b96ac2d\"\n- \"backlog\": \"sha256:a158a5a0d464c0dba9d9b2bdc84f76bd48c1f567f7f21b49e88d10a90b8d6303\"\n- \"contracts\": \"sha256:3618a7515871e16db81fb77da910ade0328d16c3e23468d129497532fd353e0a\"\n- \"vision\": \"sha256:ee1f372065b43b7b41ec7a4139da3e2047120fdd6145600984686bc6e9ed7a01\"\n\nBut the `approved_documents` array has:\n- \"docs/architecture.md\" with sha256 \"b99ec513bf32cd690e002be995ce4c0993fb49568790736703369071349004c8\"\n\nAnd the LLD cites docs/architecture.md with sha256 \"b99ec513bf32cd690e002be995ce4c0993fb49568790736703369071349004c8\".\n\nBut the approved_versions says architecture is \"sha256:b328445dfa494fb4ca4a2215c39fb50fefa92196e55a8ec5d4ee5af82b96ac2d\".\n\nThese are different SHA256 values! The approved_versions hash for architecture (`b328445...`) differs from the approved_documents hash (`b99ec51...`). \n\nWait, let me re-read. The `approved_versions` field has:\n```\n\"architecture\": \"sha256:b328445dfa494fb4ca4a2215c39fb50fefa92196e55a8ec5d4ee5af82b96ac2d\"\n```\n\nAnd the `approved_documents` has:\n```\n\"sha256\": \"b99ec513bf32cd690e002be995ce4c0993fb49568790736703369071349004c8\"\n```\n\nThese are different. This could be a contradiction in the inputs themselves, or it could be that `approved_versions` tracks a different version than what's in `approved_documents`. The scope says \"Inputs for a proposed LLD\" so these are the inputs the LLD must honour.\n\nThe LLD cites the architecture document with sha256 `b99ec513bf32cd690e002be995ce4c0993fb49568790736703369071349004c8` (matching `approved_documents`), not the `approved_versions` hash. \n\nIs this a gap? The LLD should cite the version that's approved. If `approved_versions` is the canonical record of which version is approved, and it says `b328445...`, but the LLD cites `b99ec51...`, that's a mismatch. However, the `approved_documents` array explicitly provides the text and hash of the document, and the LLD quotes from that text. The `approved_versions` might be a different tracking mechanism.\n\nActually, looking more carefully, the `approved_versions` might be tracking the version of the *layer* (the collection of all documents in that layer), while `approved_documents` tracks individual documents. So the hash in `approved_versions` for \"architecture\" might be a hash of the entire architecture layer, not of the specific file. In that case, there's no contradiction.\n\nGiven the ambiguity, I'll not flag this as a finding since I can't definitively prove it's a contradiction.\n\nLet me also check: the LLD's `interfaces` section says \"No other public items are required by the approved story.\" This is consistent with the story which only has AC1.\n\nI think after thorough review, the LLD is reasonably complete for its scope. The story is minimal, the requirement is minimal, and the LLD covers all stated requirements without contradiction.\n\nWait, one more thought: the CONVENTIONS.md says \"Use Rust integration tests and the exact contract signatures.\" The LLD's test_intentions describe test cases but don't explicitly state they should be integration tests (in `tests/` directory). While the LLD does cite CONVENTIONS.md, the test_intentions section itself doesn't carry forward the \"integration\" requirement. An implementer who only reads the test_intentions section might write unit tests.\n\nBut is this really a gap that would cause someone to \"build or ship the wrong thing\"? Integration tests vs unit tests for a single function in a library crate — the behavioral outcome is the same. `cargo test` runs both. The only difference is file location and whether the test can only access public API (integration) vs all items (unit). Since the function is the only public item and is the only item, there's no practical difference.\n\nI'll conclude with no findings. The LLD is adequate for its scope.",
+      "error_code": null,
+      "error": null,
+      "issues": [],
+      "first_token_ms": 13897,
+      "total_ms": 146928,
+      "usage": {
+        "prompt_tokens": 4304,
+        "completion_tokens": 3314,
+        "estimated": false
+      }
+    }
+  ],
+  "parsed": {
+    "findings": [],
+    "lens": "gaps"
+  },
+  "total_ms": 146928
+}

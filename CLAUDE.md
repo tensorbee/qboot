@@ -34,6 +34,17 @@ pilot. M11 remains open; historical resume commands do not supersede that handov
    tests, insta; TS lint, format, typecheck, vitest, Playwright visual + axe; bindings
    check). Never weaken or delete a test to make it pass.
 
+## Development resource cleanup
+
+The user requested ongoing space reclamation on 7 November. After validation work,
+remove confirmed obsolete qboot Docker containers, their associated disposable
+volumes, unused qboot images and dangling build cache. Inspect ownership and current
+use first. Preserve active stacks and unknown/data volumes. Remove unused clean
+Git worktrees only after checking for uncommitted or otherwise unpreserved work.
+Keep the active worktree, stopped pilot, transfer bundle and immutable evidence.
+Record meaningful cleanup results; do not assume deleted local cache images exist
+when planning later Linux validation.
+
 ## Commands
 
 ```sh

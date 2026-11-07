@@ -1,0 +1,222 @@
+[
+  {
+    "path": "app/e2e/__screenshots__/sources.spec.ts/source-docx-large.png",
+    "changed_pixels": 4246,
+    "bbox": [
+      273,
+      299,
+      731,
+      411
+    ],
+    "changed_row_bands": [
+      [
+        299,
+        317
+      ],
+      [
+        401,
+        411
+      ]
+    ]
+  },
+  {
+    "path": "app/e2e/__screenshots__/sources.spec.ts/source-docx-small.png",
+    "changed_pixels": 4246,
+    "bbox": [
+      89,
+      299,
+      547,
+      411
+    ],
+    "changed_row_bands": [
+      [
+        299,
+        317
+      ],
+      [
+        401,
+        411
+      ]
+    ]
+  },
+  {
+    "path": "app/e2e/__screenshots__/sources.spec.ts/source-managed-history-small.png",
+    "changed_pixels": 3653,
+    "bbox": [
+      88,
+      332,
+      547,
+      444
+    ],
+    "changed_row_bands": [
+      [
+        332,
+        350
+      ],
+      [
+        434,
+        444
+      ]
+    ]
+  },
+  {
+    "path": "app/e2e/__screenshots__/sources.spec.ts/source-partial-large.png",
+    "changed_pixels": 3878,
+    "bbox": [
+      272,
+      299,
+      724,
+      411
+    ],
+    "changed_row_bands": [
+      [
+        299,
+        317
+      ],
+      [
+        401,
+        411
+      ]
+    ]
+  },
+  {
+    "path": "app/e2e/__screenshots__/sources.spec.ts/source-partial-small.png",
+    "changed_pixels": 4176,
+    "bbox": [
+      89,
+      299,
+      540,
+      411
+    ],
+    "changed_row_bands": [
+      [
+        299,
+        317
+      ],
+      [
+        401,
+        411
+      ]
+    ]
+  },
+  {
+    "path": "app/e2e/__screenshots__/sources.spec.ts/source-pdf-large.png",
+    "changed_pixels": 3798,
+    "bbox": [
+      273,
+      304,
+      731,
+      411
+    ],
+    "changed_row_bands": [
+      [
+        304,
+        313
+      ],
+      [
+        401,
+        411
+      ]
+    ]
+  },
+  {
+    "path": "app/e2e/__screenshots__/sources.spec.ts/source-pdf-small.png",
+    "changed_pixels": 3798,
+    "bbox": [
+      89,
+      304,
+      547,
+      411
+    ],
+    "changed_row_bands": [
+      [
+        304,
+        313
+      ],
+      [
+        401,
+        411
+      ]
+    ]
+  },
+  {
+    "path": "app/e2e/__screenshots__/sources.spec.ts/source-readonly-large.png",
+    "changed_pixels": 3798,
+    "bbox": [
+      273,
+      413,
+      731,
+      520
+    ],
+    "changed_row_bands": [
+      [
+        413,
+        422
+      ],
+      [
+        510,
+        520
+      ]
+    ]
+  },
+  {
+    "path": "app/e2e/__screenshots__/sources.spec.ts/source-readonly-small.png",
+    "changed_pixels": 3798,
+    "bbox": [
+      89,
+      413,
+      547,
+      520
+    ],
+    "changed_row_bands": [
+      [
+        413,
+        422
+      ],
+      [
+        510,
+        520
+      ]
+    ]
+  },
+  {
+    "path": "app/e2e/__screenshots__/sources.spec.ts/source-scan-large.png",
+    "changed_pixels": 3925,
+    "bbox": [
+      280,
+      299,
+      731,
+      411
+    ],
+    "changed_row_bands": [
+      [
+        299,
+        317
+      ],
+      [
+        401,
+        411
+      ]
+    ]
+  },
+  {
+    "path": "app/e2e/__screenshots__/sources.spec.ts/source-scan-small.png",
+    "changed_pixels": 4049,
+    "bbox": [
+      96,
+      299,
+      547,
+      411
+    ],
+    "changed_row_bands": [
+      [
+        299,
+        317
+      ],
+      [
+        401,
+        411
+      ]
+    ]
+  }
+]

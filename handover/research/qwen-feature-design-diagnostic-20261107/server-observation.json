@@ -1,0 +1,12 @@
+{
+  "server_version": {
+    "version": "0.40.15"
+  },
+  "observed_qwen_tags": [
+    {
+      "name": "qwen3.8:27b",
+      "digest": "aaee06c39dcf2437cde036998d960e1fc1494b8191be7cc9657d01e509097813"
+    }
+  ],
+  "limitation": "Tag observation, not cryptographic proof of runtime model weights. The diagnostic uses profile defaults, not Doctor qualification."
+}

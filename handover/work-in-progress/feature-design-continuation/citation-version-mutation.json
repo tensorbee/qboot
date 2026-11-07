@@ -1,0 +1,8 @@
+{
+  "mutation": "Remove only citation SHA256 equality",
+  "original_sha256": "5025161d39b446dd6d587937de7c7be8f6e22df9703f38f561a6c864bbc9d7ce",
+  "mutated_sha256": "47b97975ae996feb009caab4f92ef56cb256fd139d0c737638006145d773f98a",
+  "restored_sha256": "5025161d39b446dd6d587937de7c7be8f6e22df9703f38f561a6c864bbc9d7ce",
+  "exit_code": 101,
+  "restored_exactly": true
+}

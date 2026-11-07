@@ -1,0 +1,12 @@
+{
+  "exports": 45,
+  "changed_exports": [
+    "sprintReadyBoot",
+    "sourceStates",
+    "sourceDetails"
+  ],
+  "non_hash_differences": [],
+  "old_fixture_sha256": "f4a136c416ac3d4ff7b1e3fc792765c2b7297937f3b59b2697cc982702d126b2",
+  "new_fixture_sha256": "89ad30b4bc08446a5c56502b2f4b9561f1365996ac0b678c315db478f7a27405",
+  "method": "Parse every exported JSON value; preserve data, types, arrays and object populations; normalize only SHA256 strings and sort receipt-keyed object entries for comparison. No product assertions or image thresholds changed."
+}

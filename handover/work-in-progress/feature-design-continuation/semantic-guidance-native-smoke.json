@@ -1,0 +1,81 @@
+{
+  "application": "target/release/bundle/macos/qboot.app/Contents/MacOS/qboot-app",
+  "application_sha256": "bc235a6fcd5cd99cb4d0baf28cc8fe598c968bc11b2b66e3a7e184939c6b9669",
+  "embedded_offset": 18296654,
+  "executable_sha256": "cc8960e9701c942519c36d44850311f5ab073bbb7f39b4f9d545dba8ecec79bf",
+  "prepared_manifest": {
+    "version": 1,
+    "target": "aarch64-apple-darwin",
+    "profile": "release",
+    "source_sha256": "1d54aa7ba0fb2b4f8f2b13059f5098ca2f31baa91b1f7c44274d04cc03f220c7",
+    "executable_sha256": "cc8960e9701c942519c36d44850311f5ab073bbb7f39b4f9d545dba8ecec79bf",
+    "bytes": 2286688
+  },
+  "jobs": [
+    {
+      "format": "pdf",
+      "raw_sha256": "21e13f272aa411e23c6f657028c2db3430c348984ebfa28c8e153256da4f7fec",
+      "outcome": "ready",
+      "units": 2,
+      "coverage": {
+        "type": "pdf",
+        "pages": 2,
+        "incomplete_pages": []
+      },
+      "installed_limits": {
+        "type": "ready",
+        "protocol": 1,
+        "nonce": "packaged-extractor-smoke",
+        "pid": 69823,
+        "as_soft": 446017094656,
+        "as_hard": 446017094656,
+        "cpu_soft": 5,
+        "cpu_hard": 6,
+        "core_soft": 0,
+        "core_hard": 0,
+        "policy_sha256": "9d33d5f0774b576edaaac3fee87d26ccb4f5f3e60fe1561e4db8b1153a5dc7ac"
+      }
+    },
+    {
+      "format": "docx",
+      "raw_sha256": "ec5d6a16c466d670b325c1cf2a39c19b9dc2ed98b433f4ab513fa7aa666c99c3",
+      "outcome": "ready",
+      "units": 3,
+      "coverage": {
+        "type": "docx",
+        "main_part": "word/document.xml",
+        "parts": [
+          {
+            "part": "word/document.xml",
+            "paragraphs": 2,
+            "complete": true
+          },
+          {
+            "part": "word/footnotes.xml",
+            "paragraphs": 2,
+            "complete": true
+          },
+          {
+            "part": "word/header1.xml",
+            "paragraphs": 1,
+            "complete": true
+          }
+        ]
+      },
+      "installed_limits": {
+        "type": "ready",
+        "protocol": 1,
+        "nonce": "packaged-extractor-smoke",
+        "pid": 69854,
+        "as_soft": 446017881088,
+        "as_hard": 446017881088,
+        "cpu_soft": 5,
+        "cpu_hard": 6,
+        "core_soft": 0,
+        "core_hard": 0,
+        "policy_sha256": "9d33d5f0774b576edaaac3fee87d26ccb4f5f3e60fe1561e4db8b1153a5dc7ac"
+      }
+    }
+  ],
+  "limitation": "Proves embedded payload and real worker protocol, not GUI interaction or an OS sandbox."
+}

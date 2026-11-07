@@ -17,6 +17,8 @@ pub mod error;
 pub mod evidence;
 pub mod execution;
 pub mod export;
+#[cfg(unix)]
+pub mod feature_design;
 pub mod formats;
 pub mod fsio;
 pub mod gates;

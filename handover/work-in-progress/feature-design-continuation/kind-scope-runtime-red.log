@@ -1,0 +1,22 @@
+   Compiling qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.64s
+     Running tests/execution.rs (target/debug/deps/execution-2d397d7bd6c1bad3)
+
+running 1 test
+test a_feature_review_kind_cannot_be_relabelled_into_an_unprotected_scope ... FAILED
+
+failures:
+
+---- a_feature_review_kind_cannot_be_relabelled_into_an_unprotected_scope stdout ----
+
+thread 'a_feature_review_kind_cannot_be_relabelled_into_an_unprotected_scope' (80811) panicked at crates/qboot-core/tests/execution.rs:69:9:
+vision
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    a_feature_review_kind_cannot_be_relabelled_into_an_unprotected_scope
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 4 filtered out; finished in 0.04s
+
+error: test failed, to rerun pass `-p qboot-core --test execution`

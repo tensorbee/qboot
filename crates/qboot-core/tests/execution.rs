@@ -7,6 +7,80 @@ use qboot_core::{
 };
 use std::{fs, os::unix::fs::symlink};
 
+fn feature_review(scope: &str) -> qboot_core::review::Ledger {
+    serde_json::from_value(serde_json::json!({
+        "runId":"feature-test", "artifact":".qboot/features/STORY-001/proposal.json",
+        "kind":"feature_design", "authorRole":"feature-designer", "scope":scope,
+        "startedAt":"2026-11-07T00:00:00Z", "maxAttempts":2,
+        "attempts":[], "status":"needs_human"
+    }))
+    .unwrap()
+}
+
+#[test]
+fn feature_design_review_cannot_accept_missing_or_stale_workspace_witnesses() {
+    let dir = tempfile::tempdir().unwrap();
+    qboot_testkit::sprint0::write_project(dir.path()).unwrap();
+    let mut ledger = feature_review("feature-design:STORY-001");
+    assert!(
+        qboot_core::execution::require_current(&ledger, dir.path()).is_err(),
+        "a draft review needs an exact workspace witness even though it cannot execute a feature"
+    );
+    ledger.frozen_inputs = Some(StageInputs::capture(&Project::load(dir.path()).unwrap()).unwrap());
+    qboot_core::execution::require_current(&ledger, dir.path()).unwrap();
+    fs::write(
+        dir.path().join("src/lib.rs"),
+        "// changed repository facts\n",
+    )
+    .unwrap();
+    assert!(qboot_core::execution::require_current(&ledger, dir.path()).is_err());
+    assert!(
+        !qboot_core::execution::execution_scope(&ledger.scope),
+        "protecting a draft must not select Sprint 0 execution authority"
+    );
+}
+
+#[test]
+fn malformed_feature_review_scopes_refuse_even_with_current_inputs() {
+    let dir = tempfile::tempdir().unwrap();
+    qboot_testkit::sprint0::write_project(dir.path()).unwrap();
+    for scope in [
+        "feature-design:",
+        "feature-design:../STORY-001",
+        "feature-design:STORY-0001",
+    ] {
+        let mut ledger = feature_review(scope);
+        ledger.frozen_inputs =
+            Some(StageInputs::capture(&Project::load(dir.path()).unwrap()).unwrap());
+        assert!(
+            qboot_core::execution::require_current(&ledger, dir.path()).is_err(),
+            "{scope}"
+        );
+    }
+}
+
+#[test]
+fn a_feature_review_kind_cannot_be_relabelled_into_an_unprotected_scope() {
+    let dir = tempfile::tempdir().unwrap();
+    qboot_testkit::sprint0::write_project(dir.path()).unwrap();
+    for scope in ["vision", "story:STORY-001"] {
+        let mut ledger = feature_review(scope);
+        ledger.frozen_inputs =
+            Some(StageInputs::capture(&Project::load(dir.path()).unwrap()).unwrap());
+        assert!(
+            qboot_core::execution::require_current(&ledger, dir.path()).is_err(),
+            "{scope}"
+        );
+    }
+    let mut ledger = feature_review("feature-design:STORY-001");
+    ledger.kind = "question_batch".into();
+    ledger.frozen_inputs = Some(StageInputs::capture(&Project::load(dir.path()).unwrap()).unwrap());
+    assert!(
+        qboot_core::execution::require_current(&ledger, dir.path()).is_err(),
+        "a feature namespace must not accept another artifact kind"
+    );
+}
+
 #[test]
 fn policy_reading_refuses_links_fifos_and_oversized_files_without_falling_back() {
     let dir = tempfile::tempdir().unwrap();

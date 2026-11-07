@@ -1,0 +1,110 @@
+{
+  "containers": [
+    {
+      "id": "031bb9e02792996e3d4fc78145da27c184cec01afa327283ff0059f2d0adcfc8",
+      "name": "qboot-m11-decision-packet-linux-verify",
+      "state": "exited",
+      "image_id": "sha256:261a9cad96ab83207300c0d5585f0c5b36034d454332f130dfbf6afcb599fa20",
+      "writable_bytes": 8251764736,
+      "mounts": []
+    },
+    {
+      "id": "62ee0db678ae282a860d8f218212946efb59482f10fab952219cea6aba501630",
+      "name": "qboot-m11-decision-packet-linux",
+      "state": "exited",
+      "image_id": "sha256:261a9cad96ab83207300c0d5585f0c5b36034d454332f130dfbf6afcb599fa20",
+      "writable_bytes": 901120,
+      "mounts": []
+    },
+    {
+      "id": "f6b021c0d8dab49b67dd7baa9b8d716a1134f340b4389704b09ee2eca076db52",
+      "name": "qboot-m11-template-parameter-linux",
+      "state": "exited",
+      "image_id": "sha256:261a9cad96ab83207300c0d5585f0c5b36034d454332f130dfbf6afcb599fa20",
+      "writable_bytes": 7850004480,
+      "mounts": []
+    },
+    {
+      "id": "4f4ede6b8d19b809d2b42d42af5bf5ed89aad97e8f2bfcd6e35747f27d898fc3",
+      "name": "qboot-m11-publication-batch-linux",
+      "state": "exited",
+      "image_id": "sha256:261a9cad96ab83207300c0d5585f0c5b36034d454332f130dfbf6afcb599fa20",
+      "writable_bytes": 7848419328,
+      "mounts": []
+    },
+    {
+      "id": "3f9d5dab9667eee82969dd0cb3685a328ec1d2b006ef8c86483f067d875a3a8f",
+      "name": "qboot-m11-question-contract-linux",
+      "state": "exited",
+      "image_id": "sha256:261a9cad96ab83207300c0d5585f0c5b36034d454332f130dfbf6afcb599fa20",
+      "writable_bytes": 7597088768,
+      "mounts": []
+    },
+    {
+      "id": "f8b3adc151986ea6551bc7f0c6bb466648781757dc7fe53a1977373e45efe7db",
+      "name": "qboot-m11-plan-authority-final-linux-verify",
+      "state": "exited",
+      "image_id": "sha256:261a9cad96ab83207300c0d5585f0c5b36034d454332f130dfbf6afcb599fa20",
+      "writable_bytes": 5118496768,
+      "mounts": []
+    },
+    {
+      "id": "b4fbd9eb35c9e63f0d7f9f43f60d9a7dd7961ffc6207c3eedf615a490f61d2c7",
+      "name": "qboot-m11-plan-authority-final-linux-cached",
+      "state": "exited",
+      "image_id": "sha256:261a9cad96ab83207300c0d5585f0c5b36034d454332f130dfbf6afcb599fa20",
+      "writable_bytes": 835584,
+      "mounts": []
+    },
+    {
+      "id": "b58f0bfd298e9c7e4cad7d9fe4f355100d4cea6204641f04660ce90839719277",
+      "name": "qboot-m11-plan-authority-final-linux",
+      "state": "exited",
+      "image_id": "sha256:bbd8c30585c8c2b5ef0c76b9ed55140bb9d32b0fccb3bca52c36e9cb55bbeee6",
+      "writable_bytes": 5623808,
+      "mounts": []
+    },
+    {
+      "id": "2475acfe27f5752fd11d6ba21427f5e39443a2ffdb16e7aa41892b441afe2e92",
+      "name": "qboot-m11-binary-check-20261106",
+      "state": "exited",
+      "image_id": "sha256:bbd8c30585c8c2b5ef0c76b9ed55140bb9d32b0fccb3bca52c36e9cb55bbeee6",
+      "writable_bytes": 10840182784,
+      "mounts": [
+        {
+          "type": "bind",
+          "name": null,
+          "destination": "/input"
+        }
+      ]
+    }
+  ],
+  "images": [
+    {
+      "repository": "qboot-m11-plan-authority-cache",
+      "tag": "local",
+      "id": "261a9cad96ab",
+      "size": "36GB"
+    },
+    {
+      "repository": "qboot-m11-ubuntu24-smoke",
+      "tag": "local",
+      "id": "d7a53041110d",
+      "size": "907MB"
+    },
+    {
+      "repository": "qboot-m11-ubuntu22-final",
+      "tag": "local",
+      "id": "bbd8c30585c8",
+      "size": "22.3GB"
+    },
+    {
+      "repository": "qboot-m11-ubuntu22",
+      "tag": "local",
+      "id": "3400185b4447",
+      "size": "22.3GB"
+    }
+  ],
+  "docker_usage": "TYPE            TOTAL     ACTIVE    SIZE      RECLAIMABLE\nImages          14        6         72.17GB   31.12GB (43%)\nContainers      13        1         47.75GB   47.75GB (99%)\nLocal Volumes   250       28        104.7GB   3.222GB (3%)\nBuild Cache     35        0         20.86GB   688.7MB\n",
+  "policy": "Remove only stopped qboot validation resources and volumes exclusively associated with them; preserve the live non-qboot Compose project and unknown volumes."
+}

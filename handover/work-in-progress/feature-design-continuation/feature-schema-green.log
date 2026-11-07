@@ -1,0 +1,15 @@
+   Compiling qboot-model v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-model)
+   Compiling qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+   Compiling qboot-testkit v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-testkit)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 3.05s
+     Running tests/schemas.rs (target/debug/deps/schemas-1f86b28f8a24883c)
+
+running 5 tests
+test samples_with_a_broken_field_are_rejected ... ok
+test audit_rulings_require_a_decision_without_requiring_one_from_a_repairer_dispute ... ok
+test every_schema_compiles ... ok
+test feature_drafts_require_complete_design_and_framed_questions_without_execution_claims ... ok
+test every_output_schema_has_a_valid_sample ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+

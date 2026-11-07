@@ -1,0 +1,28 @@
+Prepared debug extractor for aarch64-apple-darwin: 12446352 bytes, dfd41375e521a02d06b61469cc2daf3fc536f90247358bfebb57668ad37a45e7
+== fmt ==
+== clippy ==
+    Checking qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+   Compiling qboot-app v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-app)
+    Checking qboot-testkit v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-testkit)
+    Checking qboot-extract-worker v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-extract-worker)
+    Checking qboot-model v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-model)
+error: items after a test module
+   --> crates/qboot-core/src/feature_design/packet.rs:211:1
+    |
+211 | mod tests {
+    | ^^^^^^^^^
+...
+268 | struct Reader<'a, 'p> {
+    | ^^^^^^^^^^^^^^^^^^^^^
+...
+276 | impl Reader<'_, '_> {
+    | ^^^^^^^^^^^^^^^^^^^
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#items_after_test_module
+    = note: `-D clippy::items-after-test-module` implied by `-D warnings`
+    = help: to override `-D warnings` add `#[allow(clippy::items_after_test_module)]`
+    = help: move the items to before the test module was defined
+
+error: could not compile `qboot-core` (lib test) due to 1 previous error
+warning: build failed, waiting for other jobs to finish...
+Error: ci step `clippy` failed (exit status: 101)

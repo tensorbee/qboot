@@ -1,0 +1,527 @@
+{
+  "version": 1,
+  "story": "STORY-001",
+  "packet": {
+    "acceptance_criteria": [
+      {
+        "id": "AC1",
+        "text": "The library is callable. [R-CON-001]"
+      }
+    ],
+    "approved_documents": [
+      {
+        "path": "docs/architecture.md",
+        "sha256": "b99ec513bf32cd690e002be995ce4c0993fb49568790736703369071349004c8",
+        "text": "<!-- qboot:doc layer=architecture version=1 -->\n# Architecture\n\n## Containers\nOne library exposes an arithmetic path. [R-CON-001]\n"
+      }
+    ],
+    "approved_story": "<!-- qboot:story id=STORY-001 epic=E-001 status=ready -->\n# STORY-001 Connect the library\n\n## Acceptance criteria\n- AC1 The library is callable. [R-CON-001]\n## Screens\n## Test list\n## Out of scope\n## Open questions\n## Tasks\n",
+    "approved_versions": {
+      "architecture": "sha256:b328445dfa494fb4ca4a2215c39fb50fefa92196e55a8ec5d4ee5af82b96ac2d",
+      "backlog": "sha256:a158a5a0d464c0dba9d9b2bdc84f76bd48c1f567f7f21b49e88d10a90b8d6303",
+      "contracts": "sha256:3618a7515871e16db81fb77da910ade0328d16c3e23468d129497532fd353e0a",
+      "vision": "sha256:ee1f372065b43b7b41ec7a4139da3e2047120fdd6145600984686bc6e9ed7a01"
+    },
+    "assurance_registries": [
+      {
+        "classification": "missing",
+        "evidence": "No applicability or execution result is established by reading this registry.",
+        "path": ".qboot/skills/registry.toml",
+        "text": null
+      },
+      {
+        "classification": "missing",
+        "evidence": "No applicability or execution result is established by reading this registry.",
+        "path": ".qboot/guards/registry.toml",
+        "text": null
+      }
+    ],
+    "canonical_questions": [],
+    "guidance": [
+      {
+        "path": "CONVENTIONS.md",
+        "text": "Use Rust integration tests and the exact contract signatures.\n"
+      },
+      {
+        "path": "scripts/check.sh",
+        "text": "#!/bin/sh\nset -eu\ncargo test\n"
+      }
+    ],
+    "manifest_declarations": [
+      {
+        "path": "Cargo.toml",
+        "text": "[package]\nname='sample'\nversion='0.1.0'\nedition='2024'\n[workspace]\n"
+      }
+    ],
+    "project_name": "sample",
+    "protocol": "qboot-feature-design-inputs-v1",
+    "question_provenance": "Canonical rows only; not original operator submissions or typed-answer receipts.",
+    "repository_inventory": [
+      "CONVENTIONS.md",
+      "Cargo.toml",
+      "qboot.toml",
+      "scripts/check.sh",
+      "src/lib.rs"
+    ],
+    "repository_sources": [
+      {
+        "path": "src/lib.rs",
+        "text": "pub fn add(a: i32, b: i32) -> i32 { a + b }\n"
+      }
+    ],
+    "requirements": [
+      {
+        "created": "2026-10-24T09:00:00Z",
+        "id": "R-CON-001",
+        "layer": "contracts",
+        "sources": [],
+        "status": "active",
+        "superseded_by": "",
+        "text": "add returns the arithmetic sum of its two inputs."
+      }
+    ],
+    "scope": "Inputs for a proposed LLD. Repository text is observed, not proof of working or verified code. Uninspected paths and unclassified assurance remain unresolved. Existing task references are history, not newly generated microtasks. No design approval or execution authority is granted.",
+    "sources": [
+      {
+        "path": "backlog/stories/STORY-001.md",
+        "role": "approved story",
+        "sha256": "f83ef827f2738667286e8433cf1b5abede11478e1425361422894bd55b6a2bbd"
+      },
+      {
+        "path": "docs/requirements.toml",
+        "role": "canonical requirement store",
+        "sha256": "9c45357fa5beb57cb85f31f79fe9c4aebadedb815b1cc45a0b822e775d384f46"
+      },
+      {
+        "path": "docs/assumptions.toml",
+        "role": "canonical assumption store",
+        "sha256": "fd91808252ed549ca43966106a64f58162ce2a43a74f94362950d4bd9a16282b"
+      },
+      {
+        "path": "docs/questions.toml",
+        "role": "canonical question rows, not raw answer submissions",
+        "sha256": "504128c5f3980b1a73d72c9cd9956c2775ccd044052f51dd966f5d1b832f51a4"
+      },
+      {
+        "path": "docs/architecture.md",
+        "role": "approved design document",
+        "sha256": "b99ec513bf32cd690e002be995ce4c0993fb49568790736703369071349004c8"
+      },
+      {
+        "path": "Cargo.toml",
+        "role": "observed manifest declarations, not resolved dependency facts",
+        "sha256": "31acb3342bbd2f4dd0afab85f83c3302fc0216db0038273a09cd0ac33889e3b2"
+      },
+      {
+        "path": "package.json",
+        "role": "observed manifest declarations, not resolved dependency facts",
+        "sha256": null
+      },
+      {
+        "path": "pyproject.toml",
+        "role": "observed manifest declarations, not resolved dependency facts",
+        "sha256": null
+      },
+      {
+        "path": "go.mod",
+        "role": "observed manifest declarations, not resolved dependency facts",
+        "sha256": null
+      },
+      {
+        "path": "CONVENTIONS.md",
+        "role": "project guidance, not new product approval",
+        "sha256": "9c2f9fdcd03594c3c480e741c7b0311d8d172f46e92523fc91de53fdc6611c65"
+      },
+      {
+        "path": "lessons.md",
+        "role": "project guidance, not new product approval",
+        "sha256": null
+      },
+      {
+        "path": "scripts/check.sh",
+        "role": "project guidance, not new product approval",
+        "sha256": "c34927a1ef2fe87b446aba740916715a11db2444b799d30f84ecef7d91b6b117"
+      },
+      {
+        "path": ".qboot/skills/registry.toml",
+        "role": "unclassified assurance registry, not guard execution evidence",
+        "sha256": null
+      },
+      {
+        "path": ".qboot/guards/registry.toml",
+        "role": "unclassified assurance registry, not guard execution evidence",
+        "sha256": null
+      },
+      {
+        "path": "src/lib.rs",
+        "role": "observed repository source, not verified implementation",
+        "sha256": "a33db20869249b28af01c8e0cde00b70a603f5aa4bb715aae2044b84dbdd9c8e"
+      }
+    ],
+    "story_id": "STORY-001",
+    "unconfirmed_assumptions": [],
+    "uninspected_repository_paths": []
+  },
+  "candidate": {
+    "assurance_notes": "Both assurance registries are classified as missing:\n- `.qboot/skills/registry.toml`: \"No applicability or execution result is established by reading this registry.\"\n- `.qboot/guards/registry.toml`: \"No applicability or execution result is established by reading this registry.\"\n\nNo guard execution or skill applicability is established. The check script `scripts/check.sh` (sha256:c34927a1ef2fe87b446aba740916715a11db2444b799d30f84ecef7d91b6b117) runs `cargo test`, which is the project's verification entry point.",
+    "behaviour": [
+      {
+        "covers": [
+          "AC1"
+        ],
+        "text": "Calling `add(a, b)` with two i32 values whose arithmetic sum is representable in i32 returns that sum.",
+        "traces": [
+          "R-CON-001"
+        ]
+      }
+    ],
+    "boundaries": "Input domain is i32 (range -2147483648 to 2147483647). The sum of two i32 values may exceed this range. The approved requirement does not specify the outcome for such cases.",
+    "citations": [
+      {
+        "basis": "approved",
+        "path": "backlog/stories/STORY-001.md",
+        "quote": "AC1 The library is callable. [R-CON-001]",
+        "sha256": "f83ef827f2738667286e8433cf1b5abede11478e1425361422894bd55b6a2bbd"
+      },
+      {
+        "basis": "approved",
+        "path": "docs/architecture.md",
+        "quote": "One library exposes an arithmetic path. [R-CON-001]",
+        "sha256": "b99ec513bf32cd690e002be995ce4c0993fb49568790736703369071349004c8"
+      },
+      {
+        "basis": "observed",
+        "path": "CONVENTIONS.md",
+        "quote": "Use Rust integration tests and the exact contract signatures.",
+        "sha256": "9c2f9fdcd03594c3c480e741c7b0311d8d172f46e92523fc91de53fdc6611c65"
+      },
+      {
+        "basis": "observed",
+        "path": "src/lib.rs",
+        "quote": "pub fn add(a: i32, b: i32) -> i32 { a + b }",
+        "sha256": "a33db20869249b28af01c8e0cde00b70a603f5aa4bb715aae2044b84dbdd9c8e"
+      },
+      {
+        "basis": "observed",
+        "path": "Cargo.toml",
+        "quote": "name='sample'",
+        "sha256": "31acb3342bbd2f4dd0afab85f83c3302fc0216db0038273a09cd0ac33889e3b2"
+      },
+      {
+        "basis": "observed",
+        "path": "scripts/check.sh",
+        "quote": "cargo test",
+        "sha256": "c34927a1ef2fe87b446aba740916715a11db2444b799d30f84ecef7d91b6b117"
+      }
+    ],
+    "dependency_notes": "No external dependencies are declared in Cargo.toml (sha256:31acb3342bbd2f4dd0afab85f83c3302fc0216db0038273a09cd0ac33889e3b2). The function uses only the Rust standard library arithmetic operator.",
+    "errors": "The approved requirement R-CON-001 states \"add returns the arithmetic sum of its two inputs\" without specifying overflow behaviour. The observed implementation uses `a + b`, which panics on overflow in debug builds and wraps in release builds. This is an unresolved product decision (see questions).",
+    "interfaces": "The library crate `sample` (Cargo.toml: `name='sample'`) exposes one public function:\n\n```\npub fn add(a: i32, b: i32) -> i32\n```\n\nThis signature is observed in `src/lib.rs` (sha256:a33db20869249b28af01c8e0cde00b70a603f5aa4bb715aae2044b84dbdd9c8e) and is consistent with R-CON-001 (\"add returns the arithmetic sum of its two inputs\"). CONVENTIONS.md (sha256:9c2f9fdcd03594c3c480e741c7b0311d8d172f46e92523fc91de53fdc6611c65) directs: \"Use Rust integration tests and the exact contract signatures.\"",
+    "questions": [
+      {
+        "options": [
+          "Panic on overflow (Rust debug-mode `+` behaviour)",
+          "Wrap around silently (Rust release-mode `+` behaviour)",
+          "Use `wrapping_add` explicitly (always wraps regardless of build profile)",
+          "Change return type to `Option<i32>` using `checked_add` (None on overflow)",
+          "Use `saturating_add` (clamp to i32::MIN or i32::MAX)"
+        ],
+        "proposed_default": "Panic on overflow (Rust debug-mode `+` behaviour)",
+        "question": "What should `add` do when the arithmetic sum of two i32 values overflows the i32 range?",
+        "recommendation_reason": "The requirement says the function \"returns the arithmetic sum.\" A panic clearly signals that the sum could not be represented, which is more honest than silently producing a wrong value. It also preserves the existing `i32` return type, avoiding a contract change. The observed implementation already",
+        "why": "R-CON-001 states \"add returns the arithmetic sum of its two inputs\" without specifying the outcome when the sum is not representable in i32. The observed implementation uses `a + b`, which panics in debug mode and wraps in release mode, but an observed implementation is not an approved contract. A L"
+      }
+    ],
+    "state_data": "No persistent state. The function is pure: it takes two i32 values and returns one i32 value. No mutable global state, no file I/O, no network.",
+    "story_id": "STORY-001",
+    "summary": "Establish that the sample library exposes a callable `add` function whose behaviour matches R-CON-001, verified by a Rust integration test.",
+    "test_intentions": [
+      {
+        "covers": [
+          "AC1"
+        ],
+        "given": "a = 2, b = 3",
+        "name": "add_returns_sum_of_two_positive_values",
+        "then": "the result is 5",
+        "when": "add(a, b) is called"
+      },
+      {
+        "covers": [
+          "AC1"
+        ],
+        "given": "a = -1, b = 1",
+        "name": "add_returns_sum_with_negative_values",
+        "then": "the result is 0",
+        "when": "add(a, b) is called"
+      },
+      {
+        "covers": [
+          "AC1"
+        ],
+        "given": "a = 0, b = 42",
+        "name": "add_returns_sum_with_zero",
+        "then": "the result is 42",
+        "when": "add(a, b) is called"
+      }
+    ],
+    "upstream_changes": []
+  },
+  "ledger": {
+    "runId": "20261107153649-feature_design-01e5",
+    "artifact": ".qboot/features/STORY-001/proposals/20261107153649-feature_design-01e5.json",
+    "kind": "feature_design",
+    "authorRole": "feature-designer",
+    "scope": "feature-design:STORY-001",
+    "startedAt": "2026-11-07T15:38:31Z",
+    "maxAttempts": 2,
+    "attempts": [
+      {
+        "n": 1,
+        "role": "feature-designer",
+        "callId": "01M6VAFFYBGM2MMMBC6KS4BDSB",
+        "artifactHash": "3b50754dc76a74078d519b54db8b64286cf97bfcccf4c5f86734c34e0cc9757a",
+        "summary": "first draft",
+        "failingChecks": 2,
+        "signature": "sha256:9b82f380d7d193aaae5f3fc385a11848eae2ce7ad6925bf80696db35beeaa533",
+        "passed": false,
+        "digest": [
+          "feature_design.invalid /citations/1: Cite an exact visible source version, literal excerpt and its approved/observed status.",
+          "operator_question.proposed_default /questions/0/proposed_default: Recommend exactly one of the offered choices, using its exact wording. The operator must still submit an answer."
+        ]
+      },
+      {
+        "n": 2,
+        "role": "repairer",
+        "callId": "01M6VAJKR48A5JQGF8R6KSBRXB",
+        "artifactHash": "d252f2d7374e2ab21ac25203f7054a91ff667dab2a9f045ccdc687ea8291db2e",
+        "summary": "citations: 5 changed, 1 removed; questions: 1 changed",
+        "failingChecks": 9,
+        "signature": "sha256:a2947269ae2c95a511042bddb602a1eb3c055160556b7b76430b7add955f5af7",
+        "passed": false,
+        "digest": [
+          "critique.faithfulness \"but an observed implementation is not an approved contract. A L\": The `why` field of the overflow question is truncated mid-sentence, ending with the fragment \"A L\". An operator cannot make an informed decision with incomplete reasoning. Fix: Complete the `why` text so it ends with a grammatically complete sentence that explains what the decision affects. The current text cuts off after \"A L\" which appears to be the start of an unfinished word (likely \"A LLD\" or similar). Provide the full sentence.",
+          "critique.faithfulness \"It also preserves the existing `i32` return type, avoiding a contract change. The observed implementation already\": The `recommendation_reason` field of the overflow question is truncated mid-sentence, ending with \"The observed implementation already\". The operator cannot evaluate the full rationale for the recommended option. Fix: Complete the `recommendation_reason` text so it ends with a grammatically complete sentence. The current text cuts off after \"The observed implementation already\" which is clearly an unfinished clause. Provide the full sentence that was intended.",
+          "critique.gaps \"The observed implementation already\": The question's `recommendation_reason` field is truncated mid-sentence, ending at \"The observed implementation already\", leaving the operator without the full rationale for the proposed default. Fix: Complete the `recommendation_reason` field with the full sentence that was intended, e.g. \"The observed implementation already uses `a + b`, which panics on overflow in debug mode, so choosing panic aligns the contract with the current debug-mode behaviour without requiring a code change.\"",
+          "critique.prose \"The observed implementation already\": The recommendation_reason field is truncated mid-sentence, leaving the operator without the complete rationale for the proposed default. Fix: Complete the sentence. For example: \"The observed implementation already uses `a + b`, which panics in debug mode.\"",
+          "critique.prose \"but an observed implementation is not an approved contract. A L\": The why field is truncated mid-sentence, leaving the operator without the complete explanation of why this decision is needed. Fix: Complete the sentence. For example: \"A LLD must specify the overflow outcome so that implementers and test writers have a single unambiguous target.\"",
+          "critique.prose check question_projection.duplicate_primary: Model projection for /questions/0 groups option 2 with an earlier option on the same primary answer (What should `add` do when the arithmetic sum of two i32 values overflows the i32 range?). Fix: Separate unsettled decisions and offer distinct answers to the question being asked.",
+          "critique.prose check question_projection.extra_decision: Model projection for /questions/0 option 2 declares additional decisions: always wraps regardless of build profile: Commits to profile-independent wrapping via an explicit mechanism, a guarantee not present in option 1. Fix: Separate unsettled decisions and offer distinct answers to the question being asked.",
+          "critique.prose check question_projection.extra_decision: Model projection for /questions/0 option 3 declares additional decisions: Change return type to `Option<i32>`: Changes the function signature from i32 to Option<i32>, a contract-level change beyond just the overflow outcome. Fix: Separate unsettled decisions and offer distinct answers to the question being asked.",
+          "critique.prose check question_projection.unresolved: Model projection for /questions/0 rules repair: Options 1 and 2 share the primary answer (wrap) but vary an additional decision: option 1 relies on the implicit release-mode default (profile-dependent), while option 2 commits to an explicit mechanism that always wraps regardless of build profile. An operator who simply wants wrapping without a nu Fix: Separate unsettled decisions and offer distinct answers to the question being asked."
+        ],
+        "lenses": [
+          "faithfulness",
+          "gaps",
+          "interface_consistency",
+          "testability",
+          "prose"
+        ],
+        "findings": [
+          {
+            "lens": "faithfulness",
+            "callId": "01M6VAPG6ZWBHNHBRHNVP5CMGD",
+            "severity": "blocking",
+            "claim": "The `why` field of the overflow question is truncated mid-sentence, ending with the fragment \"A L\". An operator cannot make an informed decision with incomplete reasoning.",
+            "evidenceKind": "excerpt",
+            "evidence": "\"but an observed implementation is not an approved contract. A L\"",
+            "excerpt": "but an observed implementation is not an approved contract. A L",
+            "verdict": {
+              "verdict": "verified"
+            },
+            "fix": "Complete the `why` text so it ends with a grammatically complete sentence that explains what the decision affects. The current text cuts off after \"A L\" which appears to be the start of an unfinished word (likely \"A LLD\" or similar). Provide the full sentence."
+          },
+          {
+            "lens": "faithfulness",
+            "callId": "01M6VAPG6ZWBHNHBRHNVP5CMGD",
+            "severity": "blocking",
+            "claim": "The `recommendation_reason` field of the overflow question is truncated mid-sentence, ending with \"The observed implementation already\". The operator cannot evaluate the full rationale for the recommended option.",
+            "evidenceKind": "excerpt",
+            "evidence": "\"It also preserves the existing `i32` return type, avoiding a contract change. The observed implementation already\"",
+            "excerpt": "It also preserves the existing `i32` return type, avoiding a contract change. The observed implementation already",
+            "verdict": {
+              "verdict": "verified"
+            },
+            "fix": "Complete the `recommendation_reason` text so it ends with a grammatically complete sentence. The current text cuts off after \"The observed implementation already\" which is clearly an unfinished clause. Provide the full sentence that was intended."
+          },
+          {
+            "lens": "gaps",
+            "callId": "01M6VASWR839GV66NDG8Y8DJP9",
+            "severity": "blocking",
+            "claim": "The question's `recommendation_reason` field is truncated mid-sentence, ending at \"The observed implementation already\", leaving the operator without the full rationale for the proposed default.",
+            "evidenceKind": "excerpt",
+            "evidence": "\"The observed implementation already\"",
+            "excerpt": "The observed implementation already",
+            "verdict": {
+              "verdict": "verified"
+            },
+            "fix": "Complete the `recommendation_reason` field with the full sentence that was intended, e.g. \"The observed implementation already uses `a + b`, which panics on overflow in debug mode, so choosing panic aligns the contract with the current debug-mode behaviour without requiring a code change.\""
+          },
+          {
+            "lens": "gaps",
+            "callId": "01M6VASWR839GV66NDG8Y8DJP9",
+            "severity": "blocking",
+            "claim": "The question's `why` field is truncated mid-sentence, ending at \"A L\", preventing the operator from understanding the full context for why this decision is needed.",
+            "evidenceKind": "excerpt",
+            "evidence": "\"A L\"",
+            "excerpt": "A L",
+            "verdict": {
+              "verdict": "dropped",
+              "reason": "the excerpt \"A L\" is shorter than 8 characters"
+            },
+            "fix": "Complete the `why` field with the full explanation, e.g. \"A LLD must specify the overflow outcome before tests can be written and the contract is considered complete. Without this decision, the behaviour section's qualifier 'whose arithmetic sum is representable in i32' leaves the function's total-1"
+          },
+          {
+            "lens": "prose",
+            "callId": "01M6VB3KPPE87KQDK7FK34BWS2",
+            "severity": "blocking",
+            "claim": "The recommendation_reason field is truncated mid-sentence, leaving the operator without the complete rationale for the proposed default.",
+            "evidenceKind": "excerpt",
+            "evidence": "\"The observed implementation already\"",
+            "excerpt": "The observed implementation already",
+            "verdict": {
+              "verdict": "verified"
+            },
+            "fix": "Complete the sentence. For example: \"The observed implementation already uses `a + b`, which panics in debug mode.\""
+          },
+          {
+            "lens": "prose",
+            "callId": "01M6VB3KPPE87KQDK7FK34BWS2",
+            "severity": "blocking",
+            "claim": "The why field is truncated mid-sentence, leaving the operator without the complete explanation of why this decision is needed.",
+            "evidenceKind": "excerpt",
+            "evidence": "\"but an observed implementation is not an approved contract. A L\"",
+            "excerpt": "but an observed implementation is not an approved contract. A L",
+            "verdict": {
+              "verdict": "verified"
+            },
+            "fix": "Complete the sentence. For example: \"A LLD must specify the overflow outcome so that implementers and test writers have a single unambiguous target.\""
+          },
+          {
+            "lens": "prose",
+            "callId": "01M6VB3KPPE87KQDK7FK34BWS2",
+            "severity": "blocking",
+            "claim": "Model projection for /questions/0 groups option 2 with an earlier option on the same primary answer (What should `add` do when the arithmetic sum of two i32 values overflows the i32 range?).",
+            "evidenceKind": "check",
+            "evidence": "check question_projection.duplicate_primary",
+            "verdict": {
+              "verdict": "verified"
+            },
+            "fix": "Separate unsettled decisions and offer distinct answers to the question being asked."
+          },
+          {
+            "lens": "prose",
+            "callId": "01M6VB3KPPE87KQDK7FK34BWS2",
+            "severity": "blocking",
+            "claim": "Model projection for /questions/0 option 2 declares additional decisions: always wraps regardless of build profile: Commits to profile-independent wrapping via an explicit mechanism, a guarantee not present in option 1.",
+            "evidenceKind": "check",
+            "evidence": "check question_projection.extra_decision",
+            "verdict": {
+              "verdict": "verified"
+            },
+            "fix": "Separate unsettled decisions and offer distinct answers to the question being asked."
+          },
+          {
+            "lens": "prose",
+            "callId": "01M6VB3KPPE87KQDK7FK34BWS2",
+            "severity": "blocking",
+            "claim": "Model projection for /questions/0 option 3 declares additional decisions: Change return type to `Option<i32>`: Changes the function signature from i32 to Option<i32>, a contract-level change beyond just the overflow outcome.",
+            "evidenceKind": "check",
+            "evidence": "check question_projection.extra_decision",
+            "verdict": {
+              "verdict": "verified"
+            },
+            "fix": "Separate unsettled decisions and offer distinct answers to the question being asked."
+          },
+          {
+            "lens": "prose",
+            "callId": "01M6VB3KPPE87KQDK7FK34BWS2",
+            "severity": "blocking",
+            "claim": "Model projection for /questions/0 rules repair: Options 1 and 2 share the primary answer (wrap) but vary an additional decision: option 1 relies on the implicit release-mode default (profile-dependent), while option 2 commits to an explicit mechanism that always wraps regardless of build profile. An operator who simply wants wrapping without a nu",
+            "evidenceKind": "check",
+            "evidence": "check question_projection.unresolved",
+            "verdict": {
+              "verdict": "verified"
+            },
+            "fix": "Separate unsettled decisions and offer distinct answers to the question being asked."
+          }
+        ],
+        "questionAssessments": [
+          {
+            "callId": "01M6VB3KPPE87KQDK7FK34BWS2",
+            "artifactHash": "d252f2d7374e2ab21ac25203f7054a91ff667dab2a9f045ccdc687ea8291db2e",
+            "inputsHash": "275f66e518e3017c1791f72319b362087e1bf09041a80254023b7ca3c5de59d0",
+            "responseHash": "1bbb506f49789d49bcafb3cb006de7d562ab32d86ab19ebbaf2370ae1a27b9ac",
+            "rule": "question-projection-v2",
+            "schemaHash": "e55e7553af5334634958ea20d19ec55e5074e32d79f31b31aaca3fdd6716a26c",
+            "responseJson": "{\"findings\":[{\"claim\":\"The recommendation_reason field is truncated mid-sentence, leaving the operator without the complete rationale for the proposed default.\",\"evidence\":{\"doc\":\"artifact\",\"excerpt\":\"The observed implementation already\",\"kind\":\"excerpt\"},\"fix\":\"Complete the sentence. For example: \\\"The observed implementation already uses `a + b`, which panics in debug mode.\\\"\",\"severity\":\"blocking\"},{\"claim\":\"The why field is truncated mid-sentence, leaving the operator without the complete explanation of why this decision is needed.\",\"evidence\":{\"doc\":\"artifact\",\"excerpt\":\"but an observed implementation is not an approved contract. A L\",\"kind\":\"excerpt\"},\"fix\":\"Complete the sentence. For example: \\\"A LLD must specify the overflow outcome so that implementers and test writers have a single unambiguous target.\\\"\",\"severity\":\"blocking\"}],\"lens\":\"prose\",\"question_checks\":[{\"explanation\":\"Options 1 and 2 share the primary answer (wrap) but vary an additional decision: option 1 relies on the implicit release-mode default (profile-dependent), while option 2 commits to an explicit mechanism that always wraps regardless of build profile. An operator who simply wants wrapping without a nu\",\"options\":[{\"extra_commitments\":[],\"index\":0,\"primary_answer\":[\"panic\"]},{\"extra_commitments\":[],\"index\":1,\"primary_answer\":[\"wrap\"]},{\"extra_commitments\":[{\"decision\":\"Commits to profile-independent wrapping via an explicit mechanism, a guarantee not present in option 1.\",\"excerpt\":\"always wraps regardless of build profile\"}],\"index\":2,\"primary_answer\":[\"wrap\"]},{\"extra_commitments\":[{\"decision\":\"Changes the function signature from i32 to Option<i32>, a contract-level change beyond just the overflow outcome.\",\"excerpt\":\"Change return type to `Option<i32>`\"}],\"index\":3,\"primary_answer\":[\"None on overflow\"]},{\"extra_commitments\":[],\"index\":4,\"primary_answer\":[\"saturating_add\"]}],\"primary_axis\":\"What should `add` do when the arithmetic sum of two i32 values overflows the i32 range?\",\"question_path\":\"/questions/0\",\"ruling\":\"repair\"}]}",
+            "derivedChecks": [
+              "question_projection.duplicate_primary",
+              "question_projection.extra_decision",
+              "question_projection.unresolved"
+            ]
+          }
+        ]
+      }
+    ],
+    "status": "needs_human",
+    "stop": "max_attempts",
+    "notes": [],
+    "finishedAt": "2026-11-07T15:55:11Z",
+    "frozenInputs": {
+      "design": {
+        "approvals": {
+          "architecture": "sha256:b328445dfa494fb4ca4a2215c39fb50fefa92196e55a8ec5d4ee5af82b96ac2d",
+          "backlog": "sha256:a158a5a0d464c0dba9d9b2bdc84f76bd48c1f567f7f21b49e88d10a90b8d6303",
+          "contracts": "sha256:3618a7515871e16db81fb77da910ade0328d16c3e23468d129497532fd353e0a",
+          "vision": "sha256:ee1f372065b43b7b41ec7a4139da3e2047120fdd6145600984686bc6e9ed7a01"
+        },
+        "policyHash": "26a8ef1150e964140b2822c805b9d38390debd8f93af018358815ddd9e42026c"
+      },
+      "files": {
+        "CONVENTIONS.md": "9c2f9fdcd03594c3c480e741c7b0311d8d172f46e92523fc91de53fdc6611c65:0",
+        "Cargo.toml": "31acb3342bbd2f4dd0afab85f83c3302fc0216db0038273a09cd0ac33889e3b2:0",
+        "backlog/backlog.toml": "3bfcc561283e15597635efbb8b64ccaef80f0fba959fad115a7c7533a90a6e7f:0",
+        "backlog/stories/STORY-001.md": "f83ef827f2738667286e8433cf1b5abede11478e1425361422894bd55b6a2bbd:0",
+        "docs/architecture.md": "b99ec513bf32cd690e002be995ce4c0993fb49568790736703369071349004c8:0",
+        "docs/assumptions.md": "cbca7f4e2eb9a01d0b0f05bcc49082ee9ff8191c6dd9fb28cd646b7f810dd941:0",
+        "docs/assumptions.toml": "fd91808252ed549ca43966106a64f58162ce2a43a74f94362950d4bd9a16282b:0",
+        "docs/intake.md": "5d7c72476483cc2c49c1b2aa24d5ccb23bd27243ec9fa3930bf358fcd2c0cb73:0",
+        "docs/questions.md": "f98fa85462b0b39a9a84e556ced8ad38550ca04d740e5914ce98e138334f7426:0",
+        "docs/questions.toml": "504128c5f3980b1a73d72c9cd9956c2775ccd044052f51dd966f5d1b832f51a4:0",
+        "docs/requirements.md": "c51b59d00d05c682e39372dee667dda3332148bdfee03d8ef55f2e87620a1b97:0",
+        "docs/requirements.toml": "9c45357fa5beb57cb85f31f79fe9c4aebadedb815b1cc45a0b822e775d384f46:0",
+        "qboot.toml": "a18a793fc7015bfc7debd759b9bbcda574041207ee72325213fcd3ae4b0a6d54:0",
+        "scripts/check.sh": "c34927a1ef2fe87b446aba740916715a11db2444b799d30f84ecef7d91b6b117:0",
+        "src/lib.rs": "a33db20869249b28af01c8e0cde00b70a603f5aa4bb715aae2044b84dbdd9c8e:0"
+      }
+    },
+    "metadataInputs": {
+      ".qboot/guards/registry.toml": "absent",
+      ".qboot/prompts/feature-designer.md": "absent",
+      ".qboot/prompts/repairer.md": "absent",
+      ".qboot/prompts/reviewer.md": "absent",
+      ".qboot/skills/registry.toml": "absent",
+      ".qboot/state.toml": "b832bccbe161baa9294b7cc1b402df7b7a5afab8db7e70e6fd4351feedb9481d:644",
+      "CONVENTIONS.md": "9c2f9fdcd03594c3c480e741c7b0311d8d172f46e92523fc91de53fdc6611c65:644",
+      "Cargo.toml": "31acb3342bbd2f4dd0afab85f83c3302fc0216db0038273a09cd0ac33889e3b2:644",
+      "backlog/backlog.toml": "3bfcc561283e15597635efbb8b64ccaef80f0fba959fad115a7c7533a90a6e7f:644",
+      "backlog/stories/STORY-001.md": "f83ef827f2738667286e8433cf1b5abede11478e1425361422894bd55b6a2bbd:644",
+      "docs/architecture.md": "b99ec513bf32cd690e002be995ce4c0993fb49568790736703369071349004c8:644",
+      "docs/assumptions.toml": "fd91808252ed549ca43966106a64f58162ce2a43a74f94362950d4bd9a16282b:644",
+      "docs/questions.toml": "504128c5f3980b1a73d72c9cd9956c2775ccd044052f51dd966f5d1b832f51a4:644",
+      "docs/requirements.toml": "9c45357fa5beb57cb85f31f79fe9c4aebadedb815b1cc45a0b822e775d384f46:644",
+      "go.mod": "absent",
+      "lessons.md": "absent",
+      "package.json": "absent",
+      "pyproject.toml": "absent",
+      "qboot.toml": "48d8ec42f5545736feebbd79e34033b1ca4d0aeb190a8589dabaad710096fd0d:644",
+      "scripts/check.sh": "c34927a1ef2fe87b446aba740916715a11db2444b799d30f84ecef7d91b6b117:644",
+      "src/lib.rs": "a33db20869249b28af01c8e0cde00b70a603f5aa4bb715aae2044b84dbdd9c8e:644"
+    }
+  },
+  "blockers": [
+    "Draft only: feature-plan approval and guard applicability/execution are not established.",
+    "The bounded design review needs attention.",
+    "Answer the proposed operator questions through the canonical question workflow."
+  ]
+}

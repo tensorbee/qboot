@@ -202,6 +202,19 @@ blocking finding or as an attempt). Verified findings keep their severity; only
 `blocking` findings send the loop to Repair. `major`/`minor` are shown to the human at
 the next gate.
 
+Mandatory `feature_design` reviews have an explicitly approved exception (7 November
+2026): validate permitted evidence kinds and literal bindings before admitting each
+whole-design or per-question critic response. Invalid evidence retries the same unit
+within the configured model-output retry limit. Exhaustion stops as unreviewed,
+retaining the unchanged candidate and raw calls; it does not invoke author repair on
+an unadmitted review. Record interrupted feature attempts as unpassed, retaining only
+completed whole-design lenses and previously admitted question assessments. Other
+review kinds keep the drop-and-continue rule above. Preserve reported severity.
+Valid negative findings and uncertain/negative question projections are admitted,
+not retried until they become passing. Derive any check evidence from that exact
+response/candidate/unit, never another question or an earlier response. Literal
+admission is not proof of semantic correctness or review completeness.
+
 ### 5.2 Lenses
 
 Each critique call applies one lens with its own short instruction block in the

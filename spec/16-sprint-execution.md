@@ -58,6 +58,43 @@ results; it is not an undisclosed runtime dependency of the generated-project fl
    Write the completion record and select the next sprint. Do not commit, merge,
    tag or push as a side effect of planning, execution or closure.
 
+## Feature LLD proposal boundary
+
+`ProposeFeatureDesign` prepares bounded literal inputs for one exact approved
+story: ACs, selected canonical requirement/assumption/question rows, recorded
+approved documents, observed manifests/source/guidance and explicitly unclassified
+assurance registries. Read quotas and the complete prompt budget refuse overflow;
+normative inputs are never silently truncated. Repository text is observation,
+not evidence that code works. Raw legacy question rows are not typed submissions.
+
+The `feature_design` draft includes behaviour/AC mapping, interfaces, errors,
+state/data, boundaries, dependency and assurance notes, test intentions, exact
+source citations, proposed questions and upstream changes. Mandatory blind
+faithfulness, gaps, interface consistency, testability and prose review follow
+deterministic checks. These five whole-design calls use ordinary findings. Each
+proposed question then receives a separate prose/question-assessment call, with its
+original `/questions/N` pointer and all normative packet inputs. Only the candidate
+projection narrows to that question. Retain every assessment, including passes,
+bound to the complete candidate hash. Publication requires exactly one current
+assessment per question; whole-design passes cannot substitute for missing units.
+Custom prompts must retain the complete feature inputs in author, review and repair
+calls, the candidate in review calls, and the candidate/failures/history in repair
+calls.
+
+Before completing each mandatory feature critic unit, require permitted evidence
+kinds and literal source/candidate bindings. Retry invalid evidence within the
+existing model-output limit, then stop as unreviewed if it remains invalid. This
+operator-approved exception is defined in spec/15 §5.1. Valid negative critiques
+remain negative, severities are preserved, and unrelated legacy reviews are unchanged.
+
+Save the complete packet, candidate, bounded review ledger and blockers in one
+immutable private `.qboot/features/STORY-NNN/proposals/<run>.json` record. Recheck
+the original design, policy, workspace and metadata witnesses before calls and
+saving; outside edits cannot become a fresh baseline. This writes no IDs, approved
+backlog/design files, sprint plan or execution state. A reviewed draft may still
+contain unanswered questions and proposed upstream changes. Neither its review
+status nor this private record grants feature-plan approval or permission to code.
+
 ## Skills and technology/domain context
 
 Use one canonical project skill registry, with small independently selectable

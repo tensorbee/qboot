@@ -1,5 +1,14 @@
 # M11 progress — Sprint 0, code loop and release
 
+Current continuation is on `m11-feature-design-proposals`; see
+[`work-in-progress/feature-design-continuation/README.md`](work-in-progress/feature-design-continuation/README.md).
+Approved-story packets, private reviewed LLD proposals and independent per-question
+reviews are implemented. Refined reviewer guidance rejects the unchanged known-bad
+draft and accepts the explicit-contract contrast, with the documented limitations.
+That v4 source passes full CI and native checks. The subsequently approved feature
+evidence-admission gate passes focused runtime red/green and mutation controls;
+its renewed full CI/native checks are pending. Valid negative findings and legacy
+review behaviour are preserved. Feature execution/UI and M11 remain incomplete.
 
 ## Verified decision-packet integration, 7 November
 

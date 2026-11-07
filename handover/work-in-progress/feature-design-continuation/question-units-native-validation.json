@@ -1,0 +1,21 @@
+{
+  "source_manifest": "handover/work-in-progress/feature-design-continuation/final-validation-source-manifest.json",
+  "source_manifest_sha256": "109ba9a422ff652e6f2dd8dcfe4448de2d201b9845de6c77e24017d5549d75bc",
+  "application_sha256": "92c4db90f4afcd4159e2a022f6637034a43b7f3bec346286c42fb6127af97531",
+  "embedded_worker_sha256": "cc8960e9701c942519c36d44850311f5ab073bbb7f39b4f9d545dba8ecec79bf",
+  "jobs": [
+    {
+      "format": "pdf",
+      "outcome": "ready",
+      "units": 2
+    },
+    {
+      "format": "docx",
+      "outcome": "ready",
+      "units": 3
+    }
+  ],
+  "local_ad_hoc_signature_verified": true,
+  "signature_log": "question-units-native-signature.log",
+  "limitations": "macOS ARM64 development package only. No new native UI interaction, notarization, release distribution, Windows or Linux qualification."
+}

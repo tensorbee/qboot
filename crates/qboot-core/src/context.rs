@@ -764,12 +764,21 @@ pub(crate) fn inputs_observed(
     prompt: &Prompt,
     params: &Params,
 ) -> Result<(String, std::collections::BTreeMap<String, String>), CoreError> {
+    inputs_observed_with(project, prompt, params, None)
+}
+
+pub(crate) fn inputs_observed_with(
+    project: &Project,
+    prompt: &Prompt,
+    params: &Params,
+    review: Option<&ReviewSlots>,
+) -> Result<(String, std::collections::BTreeMap<String, String>), CoreError> {
     let reader = Reader::new(project);
     reader.template(prompt);
     let project = &reader;
     let mut out = Vec::new();
     for slot in prompt.slots.iter().filter(|s| s.priority == 1) {
-        if let Some(text) = render(project, &slot.source, params, None)? {
+        if let Some(text) = render(project, &slot.source, params, review)? {
             out.push(format!("### {}\n{}", slot.name, text.trim_end()));
         }
     }

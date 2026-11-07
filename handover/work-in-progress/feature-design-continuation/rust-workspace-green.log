@@ -1,0 +1,17 @@
+   Compiling qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+   Compiling qboot-testkit v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-testkit)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 3.27s
+     Running tests/feature_packets.rs (target/debug/deps/feature_packets-4c1df45fe2bcbad7)
+
+running 8 tests
+test a_present_registry_is_unclassified_data_not_a_passing_guard ... ok
+test rust_workspace_members_supply_their_manifests_and_source ... ok
+test unregistered_reference_content_is_not_promoted_to_approved_design ... ok
+test qboot_builds_literal_approved_and_observed_inputs_without_claiming_execution ... ok
+test unsupported_files_stay_uninspected_and_over_budget_never_returns_partial_inputs ... ok
+test malformed_or_oversized_selected_source_refuses_instead_of_becoming_empty_text ... ok
+test repository_and_new_private_registry_changes_invalidate_the_same_packet ... ok
+test missing_loaded_hashes_or_modified_parsed_stores_cannot_supply_facts ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.34s
+

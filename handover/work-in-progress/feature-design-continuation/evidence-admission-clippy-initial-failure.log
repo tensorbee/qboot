@@ -1,0 +1,20 @@
+    Checking qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+error: this expression creates a reference which is immediately dereferenced by the compiler
+   --> crates/qboot-core/src/review.rs:966:9
+    |
+966 |         &spec.kind,
+    |         ^^^^^^^^^^ help: change this to: `spec.kind`
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#needless_borrow
+    = note: `-D clippy::needless-borrow` implied by `-D warnings`
+    = help: to override `-D warnings` add `#[allow(clippy::needless_borrow)]`
+
+error: this expression creates a reference which is immediately dereferenced by the compiler
+   --> crates/qboot-core/src/review.rs:969:9
+    |
+969 |         &c.evidence_kinds,
+    |         ^^^^^^^^^^^^^^^^^ help: change this to: `c.evidence_kinds`
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#needless_borrow
+
+error: could not compile `qboot-core` (lib) due to 2 previous errors

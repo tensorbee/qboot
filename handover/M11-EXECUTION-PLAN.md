@@ -1,5 +1,13 @@
 # Expanded M11 implementation sequence
 
+Current branch continuation:
+[`work-in-progress/feature-design-continuation/README.md`](work-in-progress/feature-design-continuation/README.md).
+Approved-story packets and private reviewed LLD proposals are implemented. The v4
+semantic-review guidance source passed paired development controls, full CI and
+native checks. The operator-approved evidence-admission gate is implemented with
+focused positive/negative and mutation controls; renew its broad/native validation.
+Feature UI, canonical answer activation, microtasks, assurance and sprint closure
+remain open. Do not reapply the old isolated resolver patch to this branch.
 
 ## Verified decision-packet integration, 7 November
 

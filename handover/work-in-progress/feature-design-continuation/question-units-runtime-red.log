@@ -1,0 +1,22 @@
+   Compiling qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 2.80s
+     Running tests/feature_proposals.rs (target/debug/deps/feature_proposals-1845f90724ab484b)
+
+running 1 test
+test each_draft_question_has_its_own_review_unit_and_original_pointer ... FAILED
+
+failures:
+
+---- each_draft_question_has_its_own_review_unit_and_original_pointer stdout ----
+
+thread 'each_draft_question_has_its_own_review_unit_and_original_pointer' (1054442) panicked at crates/qboot-core/tests/feature_proposals.rs:436:5:
+complete independent question units must be accepted without combining their replies
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    each_draft_question_has_its_own_review_unit_and_original_pointer
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 8 filtered out; finished in 0.79s
+
+error: test failed, to rerun pass `-p qboot-core --test feature_proposals`

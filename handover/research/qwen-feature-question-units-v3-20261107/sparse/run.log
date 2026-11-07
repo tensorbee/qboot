@@ -1,0 +1,12 @@
+   Compiling qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+   Compiling qboot-testkit v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-testkit)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 5.03s
+     Running `target/debug/examples/feature_design_review_trial handover/research/qwen-feature-question-units-v3-20261107/sparse/project handover/research/qwen-feature-design-review-v2-20261107/sparse/project/.qboot/log/calls/20261107T153831-repairer-01M6VAJKR48A5JQGF8R6KSBRXB.json questions`
+progress {"runId":"20261107164731-feature_design-7b98","artifact":".qboot/features/STORY-001/proposals/20261107164731-feature_design-7b98.json","state":"precheck","attempt":1,"maxAttempts":1,"failing":0,"lens":null}
+progress {"runId":"20261107164731-feature_design-7b98","artifact":".qboot/features/STORY-001/proposals/20261107164731-feature_design-7b98.json","state":"critique","attempt":1,"maxAttempts":1,"failing":0,"lens":null}
+progress {"runId":"20261107164731-feature_design-7b98","artifact":".qboot/features/STORY-001/proposals/20261107164731-feature_design-7b98.json","state":"critique","attempt":1,"maxAttempts":1,"failing":0,"lens":"prose"}
+model {"type":"started","callId":"01M6VEGYRWE3SFGM96Z154W80A","role":"reviewer","estPromptTokens":4879,"budget":0}
+model {"type":"retry","callId":"01M6VEGYRWE3SFGM96Z154W80A","attempt":2,"reason":"model.semantic_invalid: /questions/0: each primary label must quote its own option (case/whitespace folded)"}
+model {"type":"finished","callId":"01M6VEGYRWE3SFGM96Z154W80A","promptTokens":4980,"completionTokens":964,"estimated":false,"elapsedMs":79621}
+progress {"runId":"20261107164731-feature_design-7b98","artifact":".qboot/features/STORY-001/proposals/20261107164731-feature_design-7b98.json","state":"escalate","attempt":1,"maxAttempts":1,"failing":3,"lens":null}
+outcome false

@@ -7,5 +7,6 @@
 /.pnpm-store/
 /handover/*.bundle
 /handover/*.bundle.sha256
+/handover/*.bundle.verification.json
 
 /crates/qboot-app/.extract-worker/

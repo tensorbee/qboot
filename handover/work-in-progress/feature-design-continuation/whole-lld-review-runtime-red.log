@@ -1,0 +1,24 @@
+   Compiling qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1.01s
+     Running tests/feature_proposals.rs (target/debug/deps/feature_proposals-1845f90724ab484b)
+
+running 1 test
+test engine_reviews_and_saves_one_private_draft_without_changing_approved_files ... FAILED
+
+failures:
+
+---- engine_reviews_and_saves_one_private_draft_without_changing_approved_files stdout ----
+
+thread 'engine_reviews_and_saves_one_private_draft_without_changing_approved_files' (849252) panicked at crates/qboot-core/tests/feature_proposals.rs:113:5:
+assertion `left == right` failed: a draft with no questions still needs whole-LLD prose review
+  left: String("question_assessment")
+ right: "review_findings"
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    engine_reviews_and_saves_one_private_draft_without_changing_approved_files
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 7 filtered out; finished in 0.53s
+
+error: test failed, to rerun pass `-p qboot-core --test feature_proposals`

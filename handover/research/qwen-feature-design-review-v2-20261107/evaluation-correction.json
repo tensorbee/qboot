@@ -1,0 +1,10 @@
+{
+  "corrects": "independent-assessment.json observation claiming Qwen repaired the test-placement request",
+  "original_assessment_sha256": "2bbd9173bffcf3a431359196bcb0c32c7e23ad405c63c910d9f0bd40c9907e5d",
+  "author_call": "handover/research/qwen-feature-design-review-v2-20261107/settled/project/.qboot/log/calls/20261107T155514-feature-designer-01M6VBH70XPNGZVKA41YKVKSP8.json",
+  "repairer_call": "handover/research/qwen-feature-design-review-v2-20261107/settled/project/.qboot/log/calls/20261107T160933-repairer-01M6VCBE1XM1N048SCY71MZBF1.json",
+  "parsed_candidates_identical": true,
+  "canonical_utf8_candidate_sha256": "c878ea83f464993df42fc7065b1d42866de3d41e6495f4c903cc2f92d2ed5c1f",
+  "correct_fact": "The repairer returned the author\u2019s unchanged candidate. It did not add the requested placement clarification. The reviewer request\u2019s blocking severity remains debatable, and the second review timed out. No successful repair is claimed.",
+  "raw_calls_and_original_assessment_preserved": true
+}

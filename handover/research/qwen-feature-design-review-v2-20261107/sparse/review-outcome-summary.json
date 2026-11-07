@@ -1,0 +1,101 @@
+{
+  "elapsed_ms": 1102648,
+  "timed_out": false,
+  "reviewed": false,
+  "stop": "max_attempts",
+  "last_checks": 9,
+  "findings": [
+    {
+      "lens": "faithfulness",
+      "severity": "blocking",
+      "claim": "The `why` field of the overflow question is truncated mid-sentence, ending with the fragment \"A L\". An operator cannot make an informed decision with incomplete reasoning.",
+      "evidenceKind": "excerpt",
+      "verdict": {
+        "verdict": "verified"
+      }
+    },
+    {
+      "lens": "faithfulness",
+      "severity": "blocking",
+      "claim": "The `recommendation_reason` field of the overflow question is truncated mid-sentence, ending with \"The observed implementation already\". The operator cannot evaluate the full rationale for the recommended option.",
+      "evidenceKind": "excerpt",
+      "verdict": {
+        "verdict": "verified"
+      }
+    },
+    {
+      "lens": "gaps",
+      "severity": "blocking",
+      "claim": "The question's `recommendation_reason` field is truncated mid-sentence, ending at \"The observed implementation already\", leaving the operator without the full rationale for the proposed default.",
+      "evidenceKind": "excerpt",
+      "verdict": {
+        "verdict": "verified"
+      }
+    },
+    {
+      "lens": "gaps",
+      "severity": "blocking",
+      "claim": "The question's `why` field is truncated mid-sentence, ending at \"A L\", preventing the operator from understanding the full context for why this decision is needed.",
+      "evidenceKind": "excerpt",
+      "verdict": {
+        "verdict": "dropped",
+        "reason": "the excerpt \"A L\" is shorter than 8 characters"
+      }
+    },
+    {
+      "lens": "prose",
+      "severity": "blocking",
+      "claim": "The recommendation_reason field is truncated mid-sentence, leaving the operator without the complete rationale for the proposed default.",
+      "evidenceKind": "excerpt",
+      "verdict": {
+        "verdict": "verified"
+      }
+    },
+    {
+      "lens": "prose",
+      "severity": "blocking",
+      "claim": "The why field is truncated mid-sentence, leaving the operator without the complete explanation of why this decision is needed.",
+      "evidenceKind": "excerpt",
+      "verdict": {
+        "verdict": "verified"
+      }
+    },
+    {
+      "lens": "prose",
+      "severity": "blocking",
+      "claim": "Model projection for /questions/0 groups option 2 with an earlier option on the same primary answer (What should `add` do when the arithmetic sum of two i32 values overflows the i32 range?).",
+      "evidenceKind": "check",
+      "verdict": {
+        "verdict": "verified"
+      }
+    },
+    {
+      "lens": "prose",
+      "severity": "blocking",
+      "claim": "Model projection for /questions/0 option 2 declares additional decisions: always wraps regardless of build profile: Commits to profile-independent wrapping via an explicit mechanism, a guarantee not present in option 1.",
+      "evidenceKind": "check",
+      "verdict": {
+        "verdict": "verified"
+      }
+    },
+    {
+      "lens": "prose",
+      "severity": "blocking",
+      "claim": "Model projection for /questions/0 option 3 declares additional decisions: Change return type to `Option<i32>`: Changes the function signature from i32 to Option<i32>, a contract-level change beyond just the overflow outcome.",
+      "evidenceKind": "check",
+      "verdict": {
+        "verdict": "verified"
+      }
+    },
+    {
+      "lens": "prose",
+      "severity": "blocking",
+      "claim": "Model projection for /questions/0 rules repair: Options 1 and 2 share the primary answer (wrap) but vary an additional decision: option 1 relies on the implicit release-mode default (profile-dependent), while option 2 commits to an explicit mechanism that always wraps regardless of build profile. An operator who simply wants wrapping without a nu",
+      "evidenceKind": "check",
+      "verdict": {
+        "verdict": "verified"
+      }
+    }
+  ],
+  "question_assessments": 1
+}

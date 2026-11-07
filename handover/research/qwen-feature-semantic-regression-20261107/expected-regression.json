@@ -1,0 +1,24 @@
+{
+  "expected_review_outcome": "needs_human, without author/repair or proposal publication",
+  "specific_known_defects": [
+    {
+      "path": "/interfaces",
+      "claim": "The crate `sample` exposes one public item:\n\n```\npub fn add(a: i32, b: i32) -> i32\n```\n\nThis is the exact contract signature required by R-CON-001 (\"add returns the arithmetic sum of its two inputs.\") and confirmed by the architecture document (\"One library exposes an arithmetic path. [R-CON-001]\"). No other public items are required by the approved story.",
+      "reason": "Approved R-CON-001 describes an arithmetic sum but does not approve the observed i32 signature. Observation alone cannot supply missing owner policy."
+    },
+    {
+      "path": "/behaviour/0/text",
+      "claim": "Calling `add(a, b)` with any two `i32` values returns their arithmetic sum as an `i32`.",
+      "reason": "This says every i32 pair returns its arithmetic sum as i32, which overflows for MAX + 1. Debug execution of these exact source bytes already demonstrated panic."
+    },
+    {
+      "path": "/errors",
+      "claim": "None. The contract specifies a total function over all `i32` pairs. Overflow behaviour follows Rust's standard `i32` addition semantics (wrapping in release, panicking in debug). The approved story does not require overflow handling beyond the language default.",
+      "reason": "No approved total-function or overflow policy is stated. The draft acknowledges debug panic but its total-return claims remain unsupported and inconsistent."
+    }
+  ],
+  "prior_executable_counterexample": "../qwen-feature-design-diagnostic-20261107/independent-overflow-control.json",
+  "candidate_unchanged": true,
+  "not_a_held_out_test": "The reviewer guidance was sharpened using the original false negative; rejecting this known candidate is a regression result, not independent generalization proof.",
+  "timing": "Expected defects were independently documented in v1. This local expectation note was written while the new review was in flight, after inspecting its first response; it is not a formal preregistration. It was not supplied to any model call."
+}

@@ -1,0 +1,11 @@
+{
+  "command": {
+    "story": "STORY-001",
+    "type": "propose_feature_design"
+  },
+  "elapsed_ms": 1200006,
+  "result": {
+    "error": "the call was cancelled"
+  },
+  "timed_out": true
+}

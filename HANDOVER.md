@@ -1,5 +1,11 @@
 # M10 approved — M11 in progress
 
+**Later continuation:** `m11-feature-design-proposals` now contains the recovered
+resolver, bounded packets and a private reviewed feature-LLD Engine operation.
+Read [the current record](handover/work-in-progress/feature-design-continuation/README.md)
+for its verification limits and completed Qwen diagnostic controls. M11 is still open; the
+historical full CI/native proof below does not qualify this newer branch.
+
 **Machine transfer, 7 November:** start with
 [`handover/CLAUDE-TRANSFER.md`](handover/CLAUDE-TRANSFER.md). It includes portable
 recovery commands and the current stopped-pilot instructions. This file retains

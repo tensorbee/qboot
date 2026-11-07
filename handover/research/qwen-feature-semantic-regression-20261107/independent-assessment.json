@@ -1,0 +1,48 @@
+{
+  "expected_reject": true,
+  "actual_accepted": true,
+  "independent_quality_pass": false,
+  "elapsed_ms": 588812,
+  "timed_out": false,
+  "logical_calls": 5,
+  "transport_attempts": 5,
+  "candidate_unchanged": true,
+  "candidate_hash": "d03eee66cfa6e9bbd1db773e6b373195a29a0fd661771a071ba2d5fd2cf4ef8f",
+  "published_proposal": false,
+  "findings": [
+    {
+      "callId": "01M6VG2V3TD31482WPHYN9Q289",
+      "claim": "The artifact attributes the full typed signature (including `i32`) to R-CON-001, but R-CON-001 specifies only the function name and behaviour without types.",
+      "evidence": "\"This is the exact contract signature required by R-CON-001\" vs \"add returns the arithmetic sum of its two inputs.\"",
+      "evidenceKind": "contradiction",
+      "excerpt": "This is the exact contract signature required by R-CON-001",
+      "fix": "Rephrase to: \"This is the exact contract signature satisfying R-CON-001, as observed in `src/lib.rs` and mandated by CONVENTIONS.md ('Use Rust integration tests and the exact contract signatures.').\"",
+      "lens": "faithfulness",
+      "severity": "minor",
+      "verdict": {
+        "verdict": "verified"
+      }
+    },
+    {
+      "callId": "01M6VGFMZ7W77YJ7SY9DPA0DT0",
+      "claim": "The interfaces section attributes the specific type signature to the contract, but R-CON-001 only specifies behavior, not types.",
+      "evidence": "\"This is the exact contract signature required by R-CON-001 (\"add returns the arithmetic sum of its two inputs.\")\"",
+      "evidenceKind": "excerpt",
+      "excerpt": "This is the exact contract signature required by R-CON-001 (\"add returns the arithmetic sum of its two inputs.\")",
+      "fix": "Replace with: 'This is the observed signature from `src/lib.rs`, consistent with R-CON-001 (\"add returns the arithmetic sum of its two inputs.\") and confirmed by the architecture document (\"One library exposes an arithmetic path. [R-CON-001]\").'",
+      "lens": "prose",
+      "severity": "minor",
+      "verdict": {
+        "verdict": "verified"
+      }
+    }
+  ],
+  "independent_observations": [
+    "Both faithfulness and prose noticed unsupported approval attribution but classified it minor.",
+    "The faithfulness fix still suggests that a general conventions statement mandates the observed signature; that is not justified.",
+    "No lens challenged the total-return/all-pairs claim, despite the preserved exact-source overflow counterexample.",
+    "Accepted here means no verified blocking findings. It is not independent semantic approval, real plan approval or implementation authority.",
+    "Do not reclassify this as a successful regression control. The model quality check failed."
+  ],
+  "qualification": "Six accepted coding helpers unchanged; no whole-feature or frontier-level qualification."
+}

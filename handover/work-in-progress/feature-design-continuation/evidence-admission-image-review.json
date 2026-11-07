@@ -1,0 +1,22 @@
+{
+  "visual_review": [
+    "evidence-admission-image-review-1.png",
+    "evidence-admission-image-review-2.png"
+  ],
+  "changed_baselines": 11,
+  "finding": "Only retained-version and receipt metadata rows change; original document hashes, labels and geometry are preserved.",
+  "image_sha256": {
+    "app/e2e/__screenshots__/sources.spec.ts/source-docx-large.png": "a1a2c9dac0105c83695151ee0d80f895bde8afa8fa9c322c1a547af41fdff433",
+    "app/e2e/__screenshots__/sources.spec.ts/source-docx-small.png": "328b8ef6d779e5d93c642f755aaee15845e31d1046143918835eb77cf7008b7c",
+    "app/e2e/__screenshots__/sources.spec.ts/source-managed-history-small.png": "25a22d7a50ff44c2fc7fff98c094251d7d34c56e90a8f1dd520b1a089e22b99b",
+    "app/e2e/__screenshots__/sources.spec.ts/source-partial-large.png": "950bb3284cfee27be2e79d76f07105114ec71c7dd256c0cbf060a17fcb9f945b",
+    "app/e2e/__screenshots__/sources.spec.ts/source-partial-small.png": "4667670679c5bf47888dd4539eff801a761b9a5beabd934f1736f62ce1ceb90a",
+    "app/e2e/__screenshots__/sources.spec.ts/source-pdf-large.png": "aacf9e64248d2dda6ac73eaccde06f16c0a459955a42dccf31212b30f31d855e",
+    "app/e2e/__screenshots__/sources.spec.ts/source-pdf-small.png": "2b67c7bc2dc92f4a7aae9c2b259fb4d1e902f2a607df836ea2901d6fd1675d6c",
+    "app/e2e/__screenshots__/sources.spec.ts/source-readonly-large.png": "8997244d4b2e513d87b6c3a5f4375bd3cc2557af3d6d6808b94e29c1236f60d2",
+    "app/e2e/__screenshots__/sources.spec.ts/source-readonly-small.png": "57e29b61947b4797f3ede7a36436808428469a3213500c5965ae9e19d4ccfaa9",
+    "app/e2e/__screenshots__/sources.spec.ts/source-scan-large.png": "d6d712c3f557d737be87817c4d5783bae6c1b097f27ae8c859d146deaa85fb19",
+    "app/e2e/__screenshots__/sources.spec.ts/source-scan-small.png": "6731bc79f761795aa5961275f76f7fbfe7a374d347a4647424578d3db2623d91"
+  },
+  "assertions_masks_tolerances_changed": false
+}

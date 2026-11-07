@@ -1,0 +1,23 @@
+{
+  "visually_inspected": [
+    "question-units-image-review-1.png",
+    "question-units-image-review-2.png",
+    "question-units-browser-failure/expected-above-actual-contact.png"
+  ],
+  "changed_baselines": 11,
+  "assessment": "All changed pixels lie in retained-version/receipt metadata rows. Original document hashes, labels, geometry and substantive content remain unchanged.",
+  "image_sha256": {
+    "app/e2e/__screenshots__/sources.spec.ts/source-docx-large.png": "31c1aa29e7d04a92bfdf6b8d6008ebe423de2873484580e2d2eec6572c03fab5",
+    "app/e2e/__screenshots__/sources.spec.ts/source-docx-small.png": "7c41a38b6f7cb9a385fd9236474fea0f64daf5da5fbc1aa008391263cf067822",
+    "app/e2e/__screenshots__/sources.spec.ts/source-managed-history-small.png": "0ee7cde22634396a278e833969b705273f8d58f4dfa82eaa19cedc72a96d51b7",
+    "app/e2e/__screenshots__/sources.spec.ts/source-partial-large.png": "85e4e769298f25533eadb3cd38f70e1f3b1b2ce82066aec401e72d576035e147",
+    "app/e2e/__screenshots__/sources.spec.ts/source-partial-small.png": "918b17f4a71e8be68327ec07c2e60d017e3b3086a2f5003a44d90e27704fd275",
+    "app/e2e/__screenshots__/sources.spec.ts/source-pdf-large.png": "34b237f35dee10126252bfac8865e6639c234cd452605393a60f02010f0357e5",
+    "app/e2e/__screenshots__/sources.spec.ts/source-pdf-small.png": "d1e087ada292d8f06c8a95fe9cfb8ca3b01c1a202037ff8d1d13cf9d3dfc9aed",
+    "app/e2e/__screenshots__/sources.spec.ts/source-readonly-large.png": "47896881b6312bd704fbc8a9302e84eda4ff47a0d028aa188da326cfcef478a5",
+    "app/e2e/__screenshots__/sources.spec.ts/source-readonly-small.png": "67c601fd005a7b7e55a7005314bd236d26927ca4369c6f1e026f79dddaff08d2",
+    "app/e2e/__screenshots__/sources.spec.ts/source-scan-large.png": "2879e64cc063196de60a97c01534550ef4c096f3ea2d32d9a761f72cbb5ab688",
+    "app/e2e/__screenshots__/sources.spec.ts/source-scan-small.png": "5ca5e70cddd96a30ec3ec0dc635548c3d7ce2e94ece63e6248f98307b93f368f"
+  },
+  "test_assertions_masks_thresholds_changed": false
+}

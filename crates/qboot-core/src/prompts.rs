@@ -285,20 +285,30 @@ impl Prompt {
 
     /// A custom review/repair template cannot omit or truncate required inputs.
     pub(crate) fn require_review_inputs(&mut self) {
+        self.require_source("review:inputs", "Required review inputs");
+    }
+
+    pub(crate) fn require_review_artifact(&mut self) {
+        self.require_source("review:artifact", "Required candidate");
+    }
+
+    pub(crate) fn require_repair_context(&mut self) {
+        self.require_review_artifact();
+        self.require_source("review:digest", "Required repair failures");
+        self.require_source("review:ledger", "Required repair history");
+    }
+
+    fn require_source(&mut self, source: &str, name: &str) {
         let mut found = false;
-        for slot in self
-            .slots
-            .iter_mut()
-            .filter(|s| s.source == "review:inputs")
-        {
+        for slot in self.slots.iter_mut().filter(|s| s.source == source) {
             slot.priority = 1;
             slot.truncate = None;
             found = true;
         }
         if !found {
             self.slots.push(Slot {
-                name: "Required review inputs".into(),
-                source: "review:inputs".into(),
+                name: name.into(),
+                source: source.into(),
                 priority: 1,
                 truncate: None,
             });

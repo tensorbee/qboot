@@ -17,6 +17,7 @@ use crate::prompts::Prompt;
 use crate::runner::digest::{Diagnostic, Digest};
 use crate::validators::SemanticIssue;
 
+mod feature_admission;
 pub mod question_assessment;
 
 pub const REVIEW_DIR: &str = ".qboot/review";
@@ -272,6 +273,14 @@ pub fn new_run_id(kind: &str) -> String {
         .duration_since(std::time::UNIX_EPOCH)
         .map_or(0, |d| d.subsec_nanos());
     format!("{stamp}-{kind}-{:04x}", salt % 0xffff)
+}
+
+fn review_story(scope: &str) -> Option<&str> {
+    crate::planning::scope_story(scope).or_else(|| {
+        scope
+            .strip_prefix("feature-design:")
+            .filter(|id| crate::planning::numbered(id, "STORY-"))
+    })
 }
 
 /// A digest from semantic issues: one diagnostic per issue, located by the
@@ -868,7 +877,12 @@ async fn critique_lens(
     spec: &Spec<'_>,
     c: &Critique<'_>,
     lens: &str,
-    (docs, evidence, artifact): (&[RenderedDoc], &EvidenceContext, &serde_json::Value),
+    (docs, evidence, artifact, question_path): (
+        &[RenderedDoc],
+        &EvidenceContext,
+        &serde_json::Value,
+        Option<&str>,
+    ),
     events: &EventSink,
     cancel: CancellationToken,
 ) -> Result<AssessedLens, CoreError> {
@@ -885,19 +899,26 @@ async fn critique_lens(
             ("artifact_kind", c.artifact_kind.clone()),
             ("project_name", spec.project_name.clone()),
             ("layer", spec.scope.clone()),
+            ("story_id", review_story(&spec.scope).unwrap_or("").into()),
         ],
     }
     .with_project(spec.project);
     let mut reviewer = c.reviewer.clone();
-    if c.question_review {
+    let question_review =
+        c.question_review && (spec.kind != "feature_design" || question_path.is_some());
+    if question_review {
         reviewer.system.push('\n');
         reviewer
             .system
             .push_str(crate::operator_question::review_instructions(lens));
     }
-    let assessed = c.question_review && lens == "prose";
+    let assessed = question_review && lens == "prose";
     if assessed {
-        let reserve = question_assessment::output_reserve(artifact);
+        let reserve = match question_path {
+            Some(path) => question_assessment::question_output_reserve(artifact, path)
+                .map_err(CoreError::Refused)?,
+            None => question_assessment::output_reserve(artifact),
+        };
         if reserve > reviewer.max_tokens {
             return Err(CoreError::OverBudget {
                 tokens: reserve,
@@ -912,6 +933,9 @@ async fn critique_lens(
         }
         reviewer.system.push('\n');
         reviewer.system.push_str(question_assessment::INSTRUCTIONS);
+        if let Some(path) = question_path {
+            reviewer.system.push_str(&format!("\nThis unit contains only the original candidate question {path}. Return exactly one question_check for that exact pointer, covering every option. Other draft questions and sections are outside this unit; do not invent or assess them. Keep explanations concise and complete."));
+        }
     }
     let asm = crate::context::assemble(spec.project, &reviewer, &params, Some(&slots), c.budget)?;
     crate::context::require_inputs(spec.project, &spec.metadata_inputs, &asm.metadata_inputs)?;
@@ -931,10 +955,24 @@ async fn critique_lens(
         max_tokens: c.reviewer.max_tokens,
     };
     let validation: Box<dyn qboot_model::SemanticValidator<serde_json::Value> + '_> = if assessed {
-        Box::new(question_assessment::Check(artifact))
+        match question_path {
+            Some(path) => Box::new(question_assessment::ScopedCheck(artifact, path)),
+            None => Box::new(question_assessment::Check(artifact)),
+        }
     } else {
         Box::new(LensCheck(lens.to_string()))
     };
+    let validation = feature_admission::wrap(
+        spec.kind,
+        validation,
+        evidence,
+        c.evidence_kinds,
+        assessed.then_some(feature_admission::Projection {
+            artifact,
+            inputs: &spec.inputs,
+            path: question_path,
+        }),
+    );
     let r = client
         .chat_json_scoped::<serde_json::Value>(
             req,
@@ -946,9 +984,17 @@ async fn critique_lens(
         .await
         .map_err(|e| CoreError::Model(e.to_string(), e.code()))?;
     let (assessment, derived) = if assessed {
-        let (record, findings) =
-            question_assessment::derive(&r.value, artifact, &spec.inputs, &r.call_id.0)
-                .map_err(CoreError::Refused)?;
+        let (record, findings) = match question_path {
+            Some(path) => question_assessment::derive_question(
+                &r.value,
+                artifact,
+                &spec.inputs,
+                &r.call_id.0,
+                path,
+            ),
+            None => question_assessment::derive(&r.value, artifact, &spec.inputs, &r.call_id.0),
+        }
+        .map_err(CoreError::Refused)?;
         (Some(record), findings)
     } else {
         (None, Vec::new())
@@ -1141,7 +1187,25 @@ pub async fn run(
     cancel: CancellationToken,
     progress: &(dyn Fn(Progress) + Send + Sync),
 ) -> Result<End, CoreError> {
-    let decision_must_stop = crate::execution::execution_scope(&spec.scope)
+    let frozen_scope = crate::execution::requires_frozen_inputs(spec.kind, &spec.scope)?;
+    if let Some((ledger, _)) = &spec.resume
+        && (spec.kind == "feature_design"
+            || ledger.kind == "feature_design"
+            || ledger.scope.starts_with("feature-design:"))
+        && (ledger.kind != spec.kind
+            || ledger.scope != spec.scope
+            || ledger.artifact != spec.artifact
+            || ledger.run_id != spec.run_id
+            || ledger.author_role != spec.author_role
+            || spec.frozen_inputs.is_none()
+            || ledger.frozen_inputs != spec.frozen_inputs
+            || ledger.metadata_inputs != spec.metadata_inputs)
+    {
+        return Err(CoreError::Refused(
+            "a resumed feature review must retain its exact identity and input witnesses".into(),
+        ));
+    }
+    let decision_must_stop = frozen_scope
         || matches!(
             spec.kind,
             "code_change" | "question_framing" | "question_batch"
@@ -1157,12 +1221,7 @@ pub async fn run(
                     .unwrap_or("")
                     .into(),
             ),
-            (
-                "story_id",
-                crate::planning::scope_story(&spec.scope)
-                    .unwrap_or("")
-                    .into(),
-            ),
+            ("story_id", review_story(&spec.scope).unwrap_or("").into()),
         ],
     };
     crate::context::merge_inputs(
@@ -1210,7 +1269,7 @@ pub async fn run(
                 &spec.project.root,
                 &spec.metadata_inputs,
             )?;
-            if crate::execution::execution_scope(&spec.scope)
+            if frozen_scope
                 && spec
                     .frozen_inputs
                     .as_ref()
@@ -1340,7 +1399,7 @@ pub async fn run(
                     if let Some(scope) = &c.in_scope {
                         ctx.in_scope = scope.clone();
                     }
-                    if let Some(story) = crate::planning::scope_story(&spec.scope) {
+                    if let Some(story) = review_story(&spec.scope) {
                         for (_, text) in &ctx.docs {
                             for token in text.split(|c: char| !c.is_ascii_alphanumeric()) {
                                 if token.strip_prefix("AC").is_some_and(|n| {
@@ -1356,17 +1415,48 @@ pub async fn run(
                     }
                     let mut found = Vec::new();
                     let mut assessments = Vec::new();
-                    for lens in &c.lenses {
+                    let mut completed_lenses = Vec::new();
+                    let mut units: Vec<_> =
+                        c.lenses.iter().map(|lens| (lens.clone(), None)).collect();
+                    if spec.kind == "feature_design" && c.question_review {
+                        for n in 0..current["questions"].as_array().map_or(0, Vec::len) {
+                            units.push(("prose".into(), Some(format!("/questions/{n}"))));
+                        }
+                    }
+                    for (lens, question_path) in &units {
                         if crate::execution::require_current(&ledger, &spec.project.root).is_err() {
                             break;
                         }
                         report_lens(ReviewState::Critique, n + 1, 0, Some(lens));
+                        let scoped_docs = if let Some(path) = question_path {
+                            let question = current.pointer(path).ok_or_else(|| {
+                                CoreError::Refused("selected review question disappeared".into())
+                            })?;
+                            Some(vec![RenderedDoc {
+                                name: format!("operator question {path}"),
+                                head: format!("# Proposed operator question {path}; unanswered"),
+                                sections: vec![question.to_string()],
+                            }])
+                        } else {
+                            None
+                        };
+                        let mut scoped_evidence = scoped_docs
+                            .as_ref()
+                            .map(|docs| evidence_context(docs, &spec.inputs, &c.active_ids));
+                        if let (Some(evidence), Some(scope)) = (&mut scoped_evidence, &c.in_scope) {
+                            evidence.in_scope = scope.clone();
+                        }
                         match critique_lens(
                             client,
                             &spec,
                             c,
                             lens,
-                            (&docs, &ctx, &current),
+                            (
+                                scoped_docs.as_deref().unwrap_or(&docs),
+                                scoped_evidence.as_ref().unwrap_or(&ctx),
+                                &current,
+                                question_path.as_deref(),
+                            ),
                             events,
                             cancel.clone(),
                         )
@@ -1375,6 +1465,9 @@ pub async fn run(
                             Ok(f) => {
                                 found.extend(f.findings);
                                 assessments.extend(f.assessment);
+                                if question_path.is_none() {
+                                    completed_lenses.push(lens.clone());
+                                }
                             }
                             Err(CoreError::Model(_, "model.cancelled")) => {
                                 return Err(CoreError::Model(
@@ -1385,6 +1478,10 @@ pub async fn run(
                             Err(CoreError::Model(message, code)) => {
                                 report(ReviewState::Escalate, n + 1, 0);
                                 rec.lenses = c.lenses.clone();
+                                if spec.kind == "feature_design" {
+                                    rec.lenses = completed_lenses;
+                                    rec.passed = false;
+                                }
                                 rec.findings = found;
                                 rec.question_assessments = assessments;
                                 ledger.attempts.push(rec);
@@ -1401,6 +1498,10 @@ pub async fn run(
                             Err(e @ CoreError::OverBudget { .. }) => {
                                 report(ReviewState::Escalate, n + 1, 0);
                                 rec.lenses = c.lenses.clone();
+                                if spec.kind == "feature_design" {
+                                    rec.lenses = completed_lenses;
+                                    rec.passed = false;
+                                }
                                 rec.findings = found;
                                 rec.question_assessments = assessments;
                                 ledger.attempts.push(rec);
@@ -1550,6 +1651,7 @@ pub async fn run(
                 ("attempt", (n + 1).to_string()),
                 ("max_attempts", ledger.max_attempts.to_string()),
                 ("layer", spec.scope.clone()),
+                ("story_id", review_story(&spec.scope).unwrap_or("").into()),
             ],
         }
         .with_project(spec.project);

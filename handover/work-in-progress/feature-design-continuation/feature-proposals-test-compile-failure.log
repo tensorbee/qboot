@@ -1,0 +1,13 @@
+   Compiling qboot-model v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-model)
+   Compiling qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+   Compiling qboot-testkit v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-testkit)
+error[E0609]: no field `user` on type `qboot_testkit::mock::Recorded`
+   --> crates/qboot-core/tests/feature_proposals.rs:229:29
+    |
+229 |         assert!(requests[1].user.contains("qboot-feature-design-inputs-v1"));
+    |                             ^^^^ unknown field
+    |
+    = note: available fields are: `role`, `call_id`, `body`
+
+For more information about this error, try `rustc --explain E0609`.
+error: could not compile `qboot-core` (test "feature_proposals") due to 1 previous error

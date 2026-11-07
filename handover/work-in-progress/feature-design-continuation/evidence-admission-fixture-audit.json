@@ -1,0 +1,11 @@
+{
+  "exports": 45,
+  "fixture_sha256": "f53a581e725a3c522156e4ae9ee98708ff7bd5b75bba6422fc2d612953b456dd",
+  "unexplained_exports": [],
+  "allowed_changes": [
+    "SHA256 values and receipt-key ordering",
+    "feature-designer role",
+    "two initialization paths"
+  ],
+  "test_assertions_masks_tolerances_changed": false
+}

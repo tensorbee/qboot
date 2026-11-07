@@ -1,0 +1,8 @@
+{
+  "mutation": "Skip final packet.require_current before returning constructed inputs",
+  "original_sha256": "d8ca3ea1895fede4ba69a2e0b56f5682c6daad1ef491874bcfc79e0496995a89",
+  "mutated_sha256": "3e99ce67e09ed918d8ca34dd18e0885ae6b87be901d625ea0efde8486739721d",
+  "restored_sha256": "d8ca3ea1895fede4ba69a2e0b56f5682c6daad1ef491874bcfc79e0496995a89",
+  "exit_code": 101,
+  "restored_exactly": true
+}

@@ -1,0 +1,23 @@
+   Compiling qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+   Compiling qboot-testkit v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-testkit)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 2.99s
+     Running tests/feature_design_sources.rs (target/debug/deps/feature_design_sources-1215c9fa21e35935)
+
+running 1 test
+test resumed_feature_reviews_cannot_change_their_identity_or_input_witnesses ... FAILED
+
+failures:
+
+---- resumed_feature_reviews_cannot_change_their_identity_or_input_witnesses stdout ----
+
+thread 'resumed_feature_reviews_cannot_change_their_identity_or_input_witnesses' (137116) panicked at crates/qboot-core/tests/feature_design_sources.rs:275:9:
+namespace
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    resumed_feature_reviews_cannot_change_their_identity_or_input_witnesses
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 7 filtered out; finished in 0.07s
+
+error: test failed, to rerun pass `-p qboot-core --test feature_design_sources`

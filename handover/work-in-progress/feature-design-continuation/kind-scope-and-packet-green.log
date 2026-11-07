@@ -1,0 +1,38 @@
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.19s
+     Running tests/execution.rs (target/debug/deps/execution-2d397d7bd6c1bad3)
+
+running 5 tests
+test feature_design_review_cannot_accept_missing_or_stale_workspace_witnesses ... ok
+test malformed_feature_review_scopes_refuse_even_with_current_inputs ... ok
+test a_feature_review_kind_cannot_be_relabelled_into_an_unprotected_scope ... ok
+test policy_reading_refuses_links_fifos_and_oversized_files_without_falling_back ... ok
+test accepted_writes_advance_only_the_declared_outputs_on_the_exact_baseline ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.13s
+
+     Running tests/feature_design_sources.rs (target/debug/deps/feature_design_sources-1215c9fa21e35935)
+
+running 7 tests
+test parsing_an_exact_buffer_preserves_crlf_and_does_not_read_current_disk ... ok
+test an_unbound_feature_review_refuses_before_its_author_request ... ok
+test even_semantically_unchanged_config_bytes_must_match_the_loaded_version ... ok
+test fresh_workspace_equality_cannot_admit_stale_loaded_intake ... ok
+test an_approved_story_is_parsed_from_its_pinned_bytes_without_writes ... ok
+test membership_approval_and_loaded_hashes_are_required ... ok
+test retained_story_and_private_metadata_edits_refuse_without_recapture ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.25s
+
+     Running tests/feature_packets.rs (target/debug/deps/feature_packets-4c1df45fe2bcbad7)
+
+running 7 tests
+test a_present_registry_is_unclassified_data_not_a_passing_guard ... ok
+test unregistered_reference_content_is_not_promoted_to_approved_design ... ok
+test qboot_builds_literal_approved_and_observed_inputs_without_claiming_execution ... ok
+test unsupported_files_stay_uninspected_and_over_budget_never_returns_partial_inputs ... ok
+test malformed_or_oversized_selected_source_refuses_instead_of_becoming_empty_text ... ok
+test repository_and_new_private_registry_changes_invalidate_the_same_packet ... ok
+test missing_loaded_hashes_or_modified_parsed_stores_cannot_supply_facts ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.38s
+

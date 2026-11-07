@@ -27,6 +27,10 @@ pub struct AssessmentRecord {
     /// Complete admitted response, including passing projections and findings.
     pub response_json: String,
     pub derived_checks: Vec<String>,
+    /// A single original candidate pointer; absent for legacy full-batch review.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    #[cfg_attr(feature = "ts", ts(optional))]
+    pub question_path: Option<String>,
 }
 
 #[derive(Deserialize)]
@@ -85,83 +89,103 @@ fn label(s: &str) -> String {
 pub struct Check<'a>(pub &'a Value);
 impl SemanticValidator<Value> for Check<'_> {
     fn validate(&self, value: &Value) -> Vec<Issue> {
-        let mut issues: Vec<_> = crate::validators::review_findings(value, "prose")
-            .into_iter()
-            .map(|i| Issue::new(i.path, i.message))
-            .collect();
-        let parsed = match serde_json::from_value::<Assessment>(value.clone()) {
-            Ok(a) => a,
-            Err(e) => {
-                issues.push(Issue::new("/question_checks", e.to_string()));
-                return issues;
-            }
+        check_assessment(value, self.0, None)
+    }
+}
+
+pub(crate) struct ScopedCheck<'a>(pub &'a Value, pub &'a str);
+impl SemanticValidator<Value> for ScopedCheck<'_> {
+    fn validate(&self, value: &Value) -> Vec<Issue> {
+        check_assessment(value, self.0, Some(self.1))
+    }
+}
+
+fn check_assessment(value: &Value, artifact: &Value, selected: Option<&str>) -> Vec<Issue> {
+    let mut issues: Vec<_> = crate::validators::review_findings(value, "prose")
+        .into_iter()
+        .map(|i| Issue::new(i.path, i.message))
+        .collect();
+    let parsed = match serde_json::from_value::<Assessment>(value.clone()) {
+        Ok(a) => a,
+        Err(e) => {
+            issues.push(Issue::new("/question_checks", e.to_string()));
+            return issues;
+        }
+    };
+    let mut expected = questions(artifact);
+    if let Some(path) = selected {
+        if !expected.contains_key(path) {
+            return vec![Issue::new(
+                path,
+                "the selected review question does not exist",
+            )];
+        }
+        expected.retain(|p, _| p == path);
+    }
+    let mut seen = BTreeSet::new();
+    for q in &parsed.question_checks {
+        let path = &q.question_path;
+        let Some(options) = expected
+            .get(path)
+            .and_then(|q| q.get("options"))
+            .and_then(Value::as_array)
+        else {
+            issues.push(Issue::new(path, "assessment refers to an absent decision"));
+            continue;
         };
-        let expected = questions(self.0);
-        let mut seen = BTreeSet::new();
-        for q in &parsed.question_checks {
-            let path = &q.question_path;
-            let Some(options) = expected
-                .get(path)
-                .and_then(|q| q.get("options"))
-                .and_then(Value::as_array)
-            else {
-                issues.push(Issue::new(path, "assessment refers to an absent decision"));
+        if !seen.insert(path.clone()) {
+            issues.push(Issue::new(path, "decision assessed twice"));
+        }
+        if expected
+            .get(path)
+            .and_then(|q| q.get("question"))
+            .and_then(Value::as_str)
+            != Some(q.primary_axis.as_str())
+        {
+            issues.push(Issue::new(path, "primary_axis must copy the exact question text, without broadening or paraphrasing it"));
+        }
+        if q.primary_axis.trim().is_empty() || q.explanation.trim().is_empty() {
+            issues.push(Issue::new(path, "axis and explanation must contain words"));
+        }
+        let mut indices = BTreeSet::new();
+        for o in &q.options {
+            let Some(option) = options.get(o.index).and_then(Value::as_str) else {
+                issues.push(Issue::new(path, "assessment refers to an absent option"));
                 continue;
             };
-            if !seen.insert(path.clone()) {
-                issues.push(Issue::new(path, "decision assessed twice"));
+            if !indices.insert(o.index) {
+                issues.push(Issue::new(path, "option assessed twice"));
             }
-            if expected
-                .get(path)
-                .and_then(|q| q.get("question"))
-                .and_then(Value::as_str)
-                != Some(q.primary_axis.as_str())
+            if o.primary_answer.is_empty()
+                || o.primary_answer
+                    .iter()
+                    .any(|s| s.trim().is_empty() || !label(option).contains(&label(s)))
             {
-                issues.push(Issue::new(path, "primary_axis must copy the exact question text, without broadening or paraphrasing it"));
+                issues.push(Issue::new(
+                    path,
+                    "each primary label must quote its own option (case/whitespace folded)",
+                ));
             }
-            if q.primary_axis.trim().is_empty() || q.explanation.trim().is_empty() {
-                issues.push(Issue::new(path, "axis and explanation must contain words"));
-            }
-            let mut indices = BTreeSet::new();
-            for o in &q.options {
-                let Some(option) = options.get(o.index).and_then(Value::as_str) else {
-                    issues.push(Issue::new(path, "assessment refers to an absent option"));
-                    continue;
-                };
-                if !indices.insert(o.index) {
-                    issues.push(Issue::new(path, "option assessed twice"));
-                }
-                if o.primary_answer.is_empty()
-                    || o.primary_answer
-                        .iter()
-                        .any(|s| s.trim().is_empty() || !label(option).contains(&label(s)))
+            for extra in &o.extra_commitments {
+                if extra.excerpt.trim().is_empty()
+                    || !option.contains(&extra.excerpt)
+                    || extra.decision.trim().is_empty()
                 {
-                    issues.push(Issue::new(
-                        path,
-                        "each primary label must quote its own option (case/whitespace folded)",
-                    ));
-                }
-                for extra in &o.extra_commitments {
-                    if extra.excerpt.trim().is_empty()
-                        || !option.contains(&extra.excerpt)
-                        || extra.decision.trim().is_empty()
-                    {
-                        issues.push(Issue::new(path, "added decisions need an exact nonempty quotation from their own option and an explanation"));
-                    }
+                    issues.push(Issue::new(path, "added decisions need an exact nonempty quotation from their own option and an explanation"));
                 }
             }
-            if indices.len() != options.len() {
-                issues.push(Issue::new(path, "assess every option exactly once"));
-            }
         }
-        if seen != expected.keys().cloned().collect() {
-            issues.push(Issue::new(
-                "/question_checks",
-                "assess every question and contradiction exactly once",
-            ));
+        if indices.len() != options.len() {
+            issues.push(Issue::new(path, "assess every option exactly once"));
         }
-        issues
     }
+    if seen != expected.keys().cloned().collect() {
+        issues.push(Issue::new(
+            "/question_checks",
+            "assess every question and contradiction exactly once",
+        ));
+    }
+    issues
 }
 
 /// A conservative output-space preflight, not a guarantee of model compliance.
@@ -180,6 +204,14 @@ pub fn output_reserve(artifact: &Value) -> u32 {
     })
 }
 
+pub(crate) fn question_output_reserve(artifact: &Value, path: &str) -> Result<u32, String> {
+    let expected = questions(artifact);
+    let q = expected
+        .get(path)
+        .ok_or("the selected review question does not exist")?;
+    Ok(output_reserve(&serde_json::json!({"questions":[q]})))
+}
+
 /// Called only for an admitted response. These findings describe what the
 /// model's recorded projection says, rather than claiming semantic certainty.
 pub fn derive(
@@ -187,6 +219,26 @@ pub fn derive(
     artifact: &Value,
     inputs: &str,
     call_id: &str,
+) -> Result<(AssessmentRecord, Vec<FindingRecord>), String> {
+    derive_scoped(value, artifact, inputs, call_id, None)
+}
+
+pub(crate) fn derive_question(
+    value: &Value,
+    artifact: &Value,
+    inputs: &str,
+    call_id: &str,
+    path: &str,
+) -> Result<(AssessmentRecord, Vec<FindingRecord>), String> {
+    derive_scoped(value, artifact, inputs, call_id, Some(path))
+}
+
+fn derive_scoped(
+    value: &Value,
+    artifact: &Value,
+    inputs: &str,
+    call_id: &str,
+    selected: Option<&str>,
 ) -> Result<(AssessmentRecord, Vec<FindingRecord>), String> {
     static SCHEMAS: OnceLock<Result<qboot_model::SchemaStore, String>> = OnceLock::new();
     let schemas = SCHEMAS
@@ -197,7 +249,7 @@ pub fn derive(
         .validate("question_assessment", value)
         .ok_or("assessment schema missing")?
         .is_empty()
-        || !Check(artifact).validate(value).is_empty()
+        || !check_assessment(value, artifact, selected).is_empty()
     {
         return Err("cannot derive blockers from an unadmitted question assessment".into());
     }
@@ -267,10 +319,15 @@ pub fn derive(
             artifact_hash: artifact_hash(artifact),
             inputs_hash: crate::hash::sha256_hex(inputs.as_bytes()),
             response_hash: artifact_hash(value),
-            rule: RULE.into(),
+            rule: if selected.is_some() {
+                format!("{RULE}/question-unit-v1")
+            } else {
+                RULE.into()
+            },
             schema_hash: artifact_hash(schema),
             response_json: value.to_string(),
             derived_checks: derived_checks.into_iter().collect(),
+            question_path: selected.map(str::to_string),
         },
         findings,
     ))
@@ -301,6 +358,46 @@ mod tests {
             .unwrap()
             .is_empty()
             && Check(a).validate(v).is_empty()
+    }
+    #[test]
+    fn a_question_unit_requires_exact_selected_coverage_and_binds_the_whole_candidate() {
+        let mut whole = artifact();
+        let duplicate = whole["questions"][0].clone();
+        whole["questions"].as_array_mut().unwrap().push(duplicate);
+        let mut response = assessment();
+        response["question_checks"][0]["question_path"] = "/questions/1".into();
+        assert!(
+            ScopedCheck(&whole, "/questions/1")
+                .validate(&response)
+                .is_empty()
+        );
+        assert!(!Check(&whole).validate(&response).is_empty());
+        for path in ["/questions/0", "/questions/2", "/questions/../0"] {
+            assert!(
+                !ScopedCheck(&whole, path).validate(&response).is_empty(),
+                "{path}"
+            );
+        }
+        let (record, findings) = derive_question(
+            &response,
+            &whole,
+            "complete approved inputs",
+            "call-unit",
+            "/questions/1",
+        )
+        .unwrap();
+        assert!(findings.is_empty());
+        assert_eq!(record.question_path.as_deref(), Some("/questions/1"));
+        assert_eq!(record.artifact_hash, artifact_hash(&whole));
+        assert!(question_output_reserve(&whole, "/questions/1").unwrap() < output_reserve(&whole));
+        assert!(question_output_reserve(&whole, "/questions/2").is_err());
+        let (legacy, _) = derive(&assessment(), &artifact(), "inputs", "legacy").unwrap();
+        assert!(
+            serde_json::to_value(legacy)
+                .unwrap()
+                .get("questionPath")
+                .is_none()
+        );
     }
     #[test]
     fn sets_and_conjunctions_are_allowed_and_passing_witness_is_complete() {

@@ -55,6 +55,20 @@ impl DesignInputs {
             ("execution", include_str!("execution.rs")),
             ("plan_authority", include_str!("execution/plan.rs")),
             ("review", include_str!("review.rs")),
+            ("feature_design_sources", include_str!("feature_design.rs")),
+            (
+                "feature_design_packet",
+                include_str!("feature_design/packet.rs"),
+            ),
+            (
+                "feature_design_proposal",
+                include_str!("feature_design/proposal.rs"),
+            ),
+            ("feature_design_conduct", include_str!("conduct/feature.rs")),
+            (
+                "feature_review_admission",
+                include_str!("review/feature_admission.rs"),
+            ),
             (
                 "question_assessment",
                 include_str!("review/question_assessment.rs"),
@@ -778,6 +792,25 @@ pub fn execution_scope(scope: &str) -> bool {
     scope == "sprint0" || scope == crate::sprint0::proposal::SCOPE || scope.starts_with("code:")
 }
 
+/// A feature draft needs current design/workspace witnesses without acquiring
+/// Sprint 0 plan or code-execution authority.
+pub fn requires_frozen_inputs(kind: &str, scope: &str) -> Result<bool, CoreError> {
+    if let Some(story) = scope.strip_prefix("feature-design:") {
+        if kind != "feature_design" || !crate::planning::numbered(story, "STORY-") {
+            return Err(CoreError::Refused(
+                "invalid feature-design review kind or scope".into(),
+            ));
+        }
+        return Ok(true);
+    }
+    if kind == "feature_design" {
+        return Err(CoreError::Refused(
+            "feature-design reviews require a canonical story scope".into(),
+        ));
+    }
+    Ok(execution_scope(scope))
+}
+
 pub fn require_current(ledger: &crate::review::Ledger, root: &Path) -> Result<(), CoreError> {
     #[cfg(unix)]
     if !ledger.publication_inputs.is_empty() {
@@ -785,7 +818,7 @@ pub fn require_current(ledger: &crate::review::Ledger, root: &Path) -> Result<()
     } else if !ledger.metadata_inputs.is_empty() {
         publication::require_metadata(root, &ledger.metadata_inputs)?;
     }
-    if execution_scope(&ledger.scope)
+    if requires_frozen_inputs(&ledger.kind, &ledger.scope)?
         && ledger
             .frozen_inputs
             .as_ref()

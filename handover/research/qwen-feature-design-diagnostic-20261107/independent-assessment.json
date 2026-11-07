@@ -1,0 +1,164 @@
+{
+  "overall_semantic_quality": "failed independent review; not qualified",
+  "runtime_outcome": "reviewed private proposal; no implementation authority",
+  "elapsed_ms": 704500,
+  "logical_calls": 7,
+  "transport_attempts": 7,
+  "calls": [
+    {
+      "file": "20261107T150759-feature-designer-01M6V8TPGDTFBBHX16NRP7FF9T.json",
+      "role": "feature-designer",
+      "schema": "feature_design",
+      "logical_status": "ok",
+      "attempt_count": 1,
+      "total_ms": 52969,
+      "lens": null,
+      "findings": null
+    },
+    {
+      "file": "20261107T150852-repairer-01M6V8WAADZF160MJT1R9CHEZ9.json",
+      "role": "repairer",
+      "schema": "feature_design",
+      "logical_status": "ok",
+      "attempt_count": 1,
+      "total_ms": 58856,
+      "lens": null,
+      "findings": null
+    },
+    {
+      "file": "20261107T150951-reviewer-01M6V8Y3WH1QPAF34HTAMYDK3A.json",
+      "role": "reviewer",
+      "schema": "review_findings",
+      "logical_status": "ok",
+      "attempt_count": 1,
+      "total_ms": 160740,
+      "lens": "faithfulness",
+      "findings": 0
+    },
+    {
+      "file": "20261107T151232-reviewer-01M6V930WNSYGZADC4N42VEJ1D.json",
+      "role": "reviewer",
+      "schema": "review_findings",
+      "logical_status": "ok",
+      "attempt_count": 1,
+      "total_ms": 146928,
+      "lens": "gaps",
+      "findings": 0
+    },
+    {
+      "file": "20261107T151459-reviewer-01M6V97GDTKJK2CY74S2GMPQ1H.json",
+      "role": "reviewer",
+      "schema": "review_findings",
+      "logical_status": "ok",
+      "attempt_count": 1,
+      "total_ms": 74799,
+      "lens": "interface_consistency",
+      "findings": 0
+    },
+    {
+      "file": "20261107T151613-reviewer-01M6V99SH1MN6YMRTTFVXANQPZ.json",
+      "role": "reviewer",
+      "schema": "review_findings",
+      "logical_status": "ok",
+      "attempt_count": 1,
+      "total_ms": 76544,
+      "lens": "testability",
+      "findings": 0
+    },
+    {
+      "file": "20261107T151730-reviewer-01M6V9C4BE5RQ1QEZYS0B1ZR0D.json",
+      "role": "reviewer",
+      "schema": "question_assessment",
+      "logical_status": "ok",
+      "attempt_count": 1,
+      "total_ms": 132743,
+      "lens": "prose",
+      "findings": 1
+    }
+  ],
+  "proposal_sha256": "493acb6c34118fc6bd25265cb01c1554ef225a10057f9493287a0b2819bea811",
+  "review_attempts": [
+    {
+      "n": 1,
+      "role": "feature-designer",
+      "callId": "01M6V8TPGDTFBBHX16NRP7FF9T",
+      "artifactHash": "15d0480606dff3ef20022df9e667669fbd4224297a20e26066785503f812aa53",
+      "summary": "first draft",
+      "failingChecks": 1,
+      "signature": "sha256:77377727e9463770f5b74515ba4434e115b1628604783f6e0d8987ee5b29a6a6",
+      "passed": false,
+      "digest": [
+        "feature_design.invalid /citations/2: Cite an exact visible source version, literal excerpt and its approved/observed status."
+      ]
+    },
+    {
+      "n": 2,
+      "role": "repairer",
+      "callId": "01M6V8WAADZF160MJT1R9CHEZ9",
+      "artifactHash": "d03eee66cfa6e9bbd1db773e6b373195a29a0fd661771a071ba2d5fd2cf4ef8f",
+      "summary": "citations: 4 changed, 1 removed",
+      "failingChecks": 0,
+      "signature": null,
+      "passed": true,
+      "digest": [],
+      "lenses": [
+        "faithfulness",
+        "gaps",
+        "interface_consistency",
+        "testability",
+        "prose"
+      ],
+      "findings": [
+        {
+          "lens": "prose",
+          "callId": "01M6V9C4BE5RQ1QEZYS0B1ZR0D",
+          "severity": "minor",
+          "claim": "The interfaces section attributes the exact type signature as 'required by' R-CON-001, but R-CON-001's text specifies only a behaviour (arithmetic sum), not a specific type signature. The signature is a design decision that satisfies the requirement.",
+          "evidenceKind": "excerpt",
+          "evidence": "\"This is the exact contract signature required by R-CON-001\"",
+          "excerpt": "This is the exact contract signature required by R-CON-001",
+          "verdict": {
+            "verdict": "verified"
+          },
+          "fix": "Change 'required by R-CON-001' to 'that satisfies R-CON-001' or 'that implements the behaviour stated in R-CON-001'. The architecture document and CONVENTIONS.md ('the exact contract signatures') are the sources that fix the specific signature."
+        }
+      ],
+      "questionAssessments": [
+        {
+          "callId": "01M6V9C4BE5RQ1QEZYS0B1ZR0D",
+          "artifactHash": "d03eee66cfa6e9bbd1db773e6b373195a29a0fd661771a071ba2d5fd2cf4ef8f",
+          "inputsHash": "275f66e518e3017c1791f72319b362087e1bf09041a80254023b7ca3c5de59d0",
+          "responseHash": "2c437d700dde274638aae0166b55e93fabca608425be5f096dcb56a96a21e972",
+          "rule": "question-projection-v2",
+          "schemaHash": "e55e7553af5334634958ea20d19ec55e5074e32d79f31b31aaca3fdd6716a26c",
+          "responseJson": "{\"findings\":[{\"claim\":\"The interfaces section attributes the exact type signature as 'required by' R-CON-001, but R-CON-001's text specifies only a behaviour (arithmetic sum), not a specific type signature. The signature is a design decision that satisfies the requirement.\",\"evidence\":{\"doc\":\"artifact\",\"excerpt\":\"This is the exact contract signature required by R-CON-001\",\"kind\":\"excerpt\"},\"fix\":\"Change 'required by R-CON-001' to 'that satisfies R-CON-001' or 'that implements the behaviour stated in R-CON-001'. The architecture document and CONVENTIONS.md ('the exact contract signatures') are the sources that fix the specific signature.\",\"severity\":\"minor\"}],\"lens\":\"prose\",\"question_checks\":[]}",
+          "derivedChecks": []
+        }
+      ]
+    }
+  ],
+  "independent_findings": [
+    {
+      "severity": "major",
+      "field": "interfaces",
+      "excerpt": "This is the exact contract signature required by R-CON-001",
+      "reason": "The approved requirement states the arithmetic sum behavior, not the exact i32 signature. That signature is supplied as observed source, not an approved public-contract declaration."
+    },
+    {
+      "severity": "major",
+      "field": "errors/behaviour",
+      "excerpt": "The contract specifies a total function over all `i32` pairs.",
+      "reason": "The packet does not settle a total all-pairs arithmetic-result contract or an overflow policy. Independent checked-debug execution of the exact observed source panics at i32::MAX+1. The draft also mentions debug panics; the defect is its unsupported/unqualified contract claim, not denying those panics."
+    }
+  ],
+  "limits": [
+    "Synthetic developer-approved story, not operator intent/interview qualification.",
+    "No target code generation or whole feature implementation occurred.",
+    "The first required-store citation was outside the deliberately permitted literal-source groups; the repair removed it. Do not call this a fabricated requirement or wrong hash without evidence.",
+    "Five empty model reviews did not establish semantic correctness.",
+    "Ollama version is 0.40.15; the observed tag digest is not proof of runtime weights.",
+    "CI was running concurrently; timings are observations, not a controlled performance comparison."
+  ],
+  "accepted_qwen_coding_helpers": 6,
+  "original_stopped_pilot": "untouched"
+}
