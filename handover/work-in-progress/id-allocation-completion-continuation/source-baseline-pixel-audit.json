@@ -1,0 +1,235 @@
+{
+  "comparison": "Exact RGB comparison to Git HEAD; all original bytes retained. Diagnostic crops do not change assertions, masks or tolerances.",
+  "images": [
+    {
+      "path": "app/e2e/__screenshots__/sources.spec.ts/source-docx-large.png",
+      "size": [
+        1440,
+        900
+      ],
+      "changed_bbox": [
+        272,
+        299,
+        725,
+        412
+      ],
+      "changed_row_bands": [
+        [
+          299,
+          317
+        ],
+        [
+          401,
+          411
+        ]
+      ]
+    },
+    {
+      "path": "app/e2e/__screenshots__/sources.spec.ts/source-docx-small.png",
+      "size": [
+        1024,
+        700
+      ],
+      "changed_bbox": [
+        88,
+        299,
+        541,
+        412
+      ],
+      "changed_row_bands": [
+        [
+          299,
+          317
+        ],
+        [
+          401,
+          411
+        ]
+      ]
+    },
+    {
+      "path": "app/e2e/__screenshots__/sources.spec.ts/source-managed-history-small.png",
+      "size": [
+        1024,
+        700
+      ],
+      "changed_bbox": [
+        88,
+        332,
+        548,
+        445
+      ],
+      "changed_row_bands": [
+        [
+          332,
+          350
+        ],
+        [
+          434,
+          444
+        ]
+      ]
+    },
+    {
+      "path": "app/e2e/__screenshots__/sources.spec.ts/source-partial-small.png",
+      "size": [
+        1024,
+        700
+      ],
+      "changed_bbox": [
+        88,
+        299,
+        548,
+        412
+      ],
+      "changed_row_bands": [
+        [
+          299,
+          317
+        ],
+        [
+          401,
+          411
+        ]
+      ]
+    },
+    {
+      "path": "app/e2e/__screenshots__/sources.spec.ts/source-pdf-large.png",
+      "size": [
+        1440,
+        900
+      ],
+      "changed_bbox": [
+        272,
+        299,
+        732,
+        412
+      ],
+      "changed_row_bands": [
+        [
+          299,
+          317
+        ],
+        [
+          401,
+          411
+        ]
+      ]
+    },
+    {
+      "path": "app/e2e/__screenshots__/sources.spec.ts/source-pdf-small.png",
+      "size": [
+        1024,
+        700
+      ],
+      "changed_bbox": [
+        88,
+        299,
+        548,
+        412
+      ],
+      "changed_row_bands": [
+        [
+          299,
+          317
+        ],
+        [
+          401,
+          411
+        ]
+      ]
+    },
+    {
+      "path": "app/e2e/__screenshots__/sources.spec.ts/source-readonly-large.png",
+      "size": [
+        1440,
+        900
+      ],
+      "changed_bbox": [
+        272,
+        408,
+        732,
+        521
+      ],
+      "changed_row_bands": [
+        [
+          408,
+          426
+        ],
+        [
+          510,
+          520
+        ]
+      ]
+    },
+    {
+      "path": "app/e2e/__screenshots__/sources.spec.ts/source-readonly-small.png",
+      "size": [
+        1024,
+        700
+      ],
+      "changed_bbox": [
+        88,
+        408,
+        548,
+        521
+      ],
+      "changed_row_bands": [
+        [
+          408,
+          426
+        ],
+        [
+          510,
+          520
+        ]
+      ]
+    },
+    {
+      "path": "app/e2e/__screenshots__/sources.spec.ts/source-scan-large.png",
+      "size": [
+        1440,
+        900
+      ],
+      "changed_bbox": [
+        272,
+        299,
+        732,
+        412
+      ],
+      "changed_row_bands": [
+        [
+          299,
+          317
+        ],
+        [
+          401,
+          411
+        ]
+      ]
+    },
+    {
+      "path": "app/e2e/__screenshots__/sources.spec.ts/source-scan-small.png",
+      "size": [
+        1024,
+        700
+      ],
+      "changed_bbox": [
+        88,
+        299,
+        548,
+        412
+      ],
+      "changed_row_bands": [
+        [
+          299,
+          317
+        ],
+        [
+          401,
+          411
+        ]
+      ]
+    }
+  ]
+}

@@ -51,6 +51,8 @@ pub enum StopReason {
     NoProgress,
     /// The model failed (output still invalid after its own retries).
     ModelFailure,
+    /// The fixed project namespace cannot allocate this output.
+    IdCapacity,
     /// The artifact no longer fits a repair or review call's context budget.
     TooLarge,
     FrozenInput,
@@ -68,6 +70,7 @@ impl StopReason {
             StopReason::Cycle => "a repair returned an artifact it had already produced",
             StopReason::NoProgress => "the number of failing checks stopped going down",
             StopReason::ModelFailure => "the model did not return valid output",
+            StopReason::IdCapacity => "the supported ID range has no room for this output",
             StopReason::TooLarge => {
                 "the artifact is too large for a repair or review within the context budget"
             }
@@ -642,6 +645,39 @@ pub struct Progress {
     pub failing: u32,
     /// The lens of the running critique call (spec/09 §5.13 title).
     pub lens: Option<String>,
+}
+
+/// Retain an actual reviewed attempt when a final framework allocation guard
+/// refuses publication. No new model attempt or accepted result is invented.
+pub(crate) fn capacity_failed(ledger: &mut Ledger, issues: &[SemanticIssue]) {
+    let digest = digest_from("id_capacity", &ledger.artifact, issues);
+    if let Some(last) = ledger.attempts.last_mut() {
+        let old = last
+            .digest
+            .iter()
+            .filter(|line| line.starts_with("ids.") || line.starts_with("task_cards.ids_exhausted"))
+            .count();
+        last.digest.retain(|line| {
+            !line.starts_with("ids.") && !line.starts_with("task_cards.ids_exhausted")
+        });
+        last.failing_checks = last
+            .failing_checks
+            .saturating_sub(u32::try_from(old).unwrap_or(u32::MAX))
+            .saturating_add(u32::try_from(issues.len()).unwrap_or(u32::MAX));
+        last.digest.extend(issues.iter().map(|i| {
+            format!(
+                "{} {}: {}",
+                i.code,
+                if i.path.is_empty() { "/" } else { &i.path },
+                i.message
+            )
+        }));
+        last.signature = Some(digest.signature());
+        last.passed = false;
+    }
+    ledger.status = ReviewStatus::NeedsHuman;
+    ledger.stop = Some(StopReason::IdCapacity);
+    ledger.finished_at = Some(crate::engine::now_rfc3339());
 }
 
 pub type Check<'a> = Box<dyn Fn(&serde_json::Value) -> Vec<SemanticIssue> + Send + Sync + 'a>;
@@ -1556,7 +1592,13 @@ pub async fn run(
                     };
                 }
                 ledger.attempts.push(rec);
-                let immediate = if issues.iter().any(|i| i.code == "code.frozen_input") {
+                let immediate = if issues.iter().any(|i| i.code == "ids.exhausted")
+                    || (spec.kind == "task_cards"
+                        && spec.project.ids.check_capacity("TASK", 1).is_err()
+                        && issues.iter().any(|i| i.code == "task_cards.ids_exhausted"))
+                {
+                    Some(StopReason::IdCapacity)
+                } else if issues.iter().any(|i| i.code == "code.frozen_input") {
                     Some(StopReason::FrozenInput)
                 } else if issues.iter().any(|i| i.code == "code.dispute") {
                     Some(StopReason::TestDispute)
@@ -1630,6 +1672,22 @@ pub async fn run(
                 }
             }
         };
+        if issues.iter().any(|i| i.code == "ids.exhausted")
+            || (spec.kind == "task_cards"
+                && spec.project.ids.check_capacity("TASK", 1).is_err()
+                && issues.iter().any(|i| i.code == "task_cards.ids_exhausted"))
+        {
+            capacity_failed(&mut ledger, &issues);
+            report(
+                ReviewState::Escalate,
+                u32::try_from(ledger.attempts.len()).unwrap_or(u32::MAX),
+                u32::try_from(issues.len()).unwrap_or(u32::MAX),
+            );
+            return Ok(End::Escalated {
+                value: Some(current),
+                ledger,
+            });
+        }
         let n = u32::try_from(ledger.attempts.len()).unwrap_or(u32::MAX);
         let failing = u32::try_from(issues.len()).unwrap_or(u32::MAX);
         // Repair: a fresh call with the digest and ledger, never earlier messages.

@@ -1,0 +1,13 @@
+[package]
+name="qboot-exact-edit-none-dev-harness"
+version="0.0.0"
+edition="2024"
+[workspace]
+[dependencies]
+qboot-core={path="../../../../crates/qboot-core"}
+qboot-model={path="../../../../crates/qboot-model"}
+qboot-testkit={path="../../../../crates/qboot-testkit"}
+anyhow="=1.0.104"
+serde_json="1"
+tokio={version="=1.54.1",features=["rt-multi-thread","macros"]}
+toml="=1.1.8"

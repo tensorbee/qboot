@@ -1,6 +1,33 @@
 # Continue qboot on another machine with Claude
 
-Latest verified checkpoint: complete selected-finding question publication passes
+Latest local-Qwen follow-up: three isolated exact-edit helper cases stopped
+without an accepted plan or implementation. Six real calls used at most 2,451
+input tokens; a complete-context case was blocked for proposing a write to the
+read-only oracle. The fixture/context and evidence-retention limits are explicit
+in the [stopped helper report](work-in-progress/qwen-exact-edit-helper-20261108/README.md). Accepted helper count
+stays six. Bounded exact edits are operator-approved but still require implementation.
+
+Latest verified checkpoint: complete ID-allocation guards and local transport controls
+pass full CI in 1438.1s against 760 matching source/configuration inputs
+(503 core unit, 61 UI, 232 browser/performance checks; keypress p95
+5 ms, scroll 60.00 fps). The 26.77 MiB macOS app passes strict local
+signature verification and real embedded PDF/DOCX jobs. Imported counters refuse
+before model calls while unanchored legacy projects retain inferred IDs; exhausted namespaces stop without publication or pointless
+repair. Complete author/critic populations are checked together and unchanged
+retries retain their actual review. Empty rounds, existing story identities and
+ADR redrafts still work at full counters. An independent actual-file guard
+mutation reaches the mock model and fails its oracle; exact source bytes are
+restored. Real local Git/archive controls preserve strict provenance and expose
+Git's directory/mode loss. Retained Sprint 0 proposals obey the same fixed-width
+checks as new publication, with genuine historical-review refusal controls.
+No product restore/export action is implemented.
+See the [allocation and transport qualification](work-in-progress/id-allocation-legacy-continuation/qualification.json).
+Production generation/typed activation stays off; M11 remains open. The copied
+project restoration flow choice remains pending. Next are lifecycle successors,
+typed intake/event-aware analysis, cited synthesis and guarded feature execution.
+No new real-Qwen helper or whole-feature qualification is claimed.
+
+Earlier verified checkpoint: complete selected-finding question publication passes
 full CI in 1249.3s against 758 matching source/configuration inputs
 (485 core unit, 61 UI, 232 browser/performance checks; keypress p95
 5 ms, scroll 60.03 fps). The 26.69 MiB macOS app passes strict local
@@ -248,7 +275,7 @@ answer, design approval or target-code generation occurred. Its configuration-fi
 example was illustrative; do not falsely claim it mandated configuration files.
 Recommendations may propose tradeoffs and need not be entailed by owner statements.
 
-Most recent diagnostics used Ollama 0.40.13 at `http://127.0.0.1:11434/v1`, model
+Earlier 6–7 November diagnostics used Ollama 0.40.13 at `http://127.0.0.1:11434/v1`, model
 alias `qwen3.8:27b`, credential-free local setup and `reasoning_effort=low`. The
 observed tag digest was
 `aaee06c39dcf2437cde036998d960e1fc1494b8191be7cc9657d01e509097813`.

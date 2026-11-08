@@ -1,6 +1,26 @@
 # Expanded M11 implementation sequence
 
-Latest verified checkpoint: complete selected-finding question publication passes
+Latest verified checkpoint: complete ID-allocation guards and local transport controls
+pass full CI in 1438.1s against 760 matching source/configuration inputs
+(503 core unit, 61 UI, 232 browser/performance checks; keypress p95
+5 ms, scroll 60.00 fps). The 26.77 MiB macOS app passes strict local
+signature verification and real embedded PDF/DOCX jobs. Imported counters refuse
+before model calls while unanchored legacy projects retain inferred IDs; exhausted namespaces stop without publication or pointless
+repair. Complete author/critic populations are checked together and unchanged
+retries retain their actual review. Empty rounds, existing story identities and
+ADR redrafts still work at full counters. An independent actual-file guard
+mutation reaches the mock model and fails its oracle; exact source bytes are
+restored. Real local Git/archive controls preserve strict provenance and expose
+Git's directory/mode loss. Retained Sprint 0 proposals obey the same fixed-width
+checks as new publication, with genuine historical-review refusal controls.
+No product restore/export action is implemented.
+See the [allocation and transport qualification](work-in-progress/id-allocation-legacy-continuation/qualification.json).
+Production generation/typed activation stays off; M11 remains open. The copied
+project restoration flow choice remains pending. Next are lifecycle successors,
+typed intake/event-aware analysis, cited synthesis and guarded feature execution.
+No new real-Qwen helper or whole-feature qualification is claimed.
+
+Earlier verified checkpoint: complete selected-finding question publication passes
 full CI in 1249.3s against 758 matching source/configuration inputs
 (485 core unit, 61 UI, 232 browser/performance checks; keypress p95
 5 ms, scroll 60.03 fps). The 26.69 MiB macOS app passes strict local
@@ -429,3 +449,47 @@ interruption points, historical retry and changed-evidence controls pass; all co
 suites pass with 413 unit tests, plus strict lint. New full CI/native validation is
 not yet claimed for this later source. Production activation remains off, and
 M11 is still open.
+
+## Approved decision: small changes in large files
+
+The operator approved bounded exact edits on 8 November. Implementation and
+qualification remain required. This record does not itself change the current
+code-output schema or qualify a new Qwen coding helper.
+
+The current [code-change schema](../assets/schemas/code_change.schema.json)
+requires complete file contents and caps each file at 60,000 characters. In the
+inspected qboot checkpoint, conduct.rs had 137,454 characters and 3,557 lines;
+conduct/question_publication.rs had 325,676 characters and 7,480 lines. Neither
+file can be returned through that schema, even for a one-line fix. The default
+6,000-input-token microtask budget is a separate constraint. Increasing that
+budget alone cannot make these complete files fit the existing output schema.
+
+Recommended: add a compatible bounded-edit result for existing files, retaining
+complete-file results for small/new files and the separate test-dispute result.
+The model returns exact old/new text for a declared edit span and the expected
+whole-file source hash. qboot applies it to retained original bytes, then verifies
+the complete reconstructed candidate through the existing test/review flow.
+The model receives no direct file-write or command authority.
+
+Required boundaries for that proposal:
+
+- Each edited path and literal context span belongs to the approved task. Bind
+  the source hash, selected spans, prompt and applicable guard/approval versions.
+- Require unique exact old text, reject overlapping edits, preserve UTF-8/raw
+  bytes outside each edit and refuse stale source hashes. Do not normalize or
+  silently search for an approximate match. An insertion needs an exact anchor.
+- Reconstruct the candidate before review. Enforce the total changed-line,
+  prompt/output and file-count limits, including every generated edit. Split
+  oversized tasks instead of truncating their context or result.
+- Preserve declared-file ownership, frozen tests, path/symlink confinement,
+  executable-mode restrictions, independent counterexamples and durable save
+  recovery. An edit result cannot relax any existing implementation guard.
+- Keep old complete-file output readable. Select the compatible new contract
+  explicitly in the prepared microtask, with actual red-first controls for
+  large-file edits, stale/ambiguous/overlapping edits and attempted test changes.
+
+Alternative: retain complete-file output and require a separately reviewed file
+split or operator intervention before editing an oversized file. That keeps the
+old protocol but can interrupt the Qwen-only workflow. The operator selected the
+bounded-edit proposal instead. No completed refactor or schema implementation
+is implied by that approval.

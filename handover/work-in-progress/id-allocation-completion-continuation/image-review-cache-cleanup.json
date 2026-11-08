@@ -1,0 +1,6 @@
+{
+  "path": "/private/tmp/qboot-id-completion-image-review",
+  "logical_file_bytes_removed": 13600080,
+  "removed": true,
+  "scope": "Only the task-owned temporary Pillow installation; physical disk reclamation is not measured."
+}

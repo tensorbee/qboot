@@ -1,0 +1,21 @@
+{
+  "removed": [
+    {
+      "path": "/private/tmp/qboot-qwen-dev-20261108-exact/project/target",
+      "logical_file_bytes_removed": 4918496
+    },
+    {
+      "path": "/private/tmp/qboot-qwen-dev-20261108-exact/project-none/target",
+      "logical_file_bytes_removed": 4919692
+    },
+    {
+      "path": "/private/tmp/qboot-qwen-dev-20261108-exact/project-module/target",
+      "logical_file_bytes_removed": 4920228
+    },
+    {
+      "path": "/private/tmp/qboot-exact-edit-helper-red",
+      "logical_file_bytes_removed": 1122104
+    }
+  ],
+  "retained": "Stopped projects, source/oracle bytes, calls, ledgers and archive; active qboot target and original stopped SMTP pilot retained. Physical disk reclamation is not measured."
+}

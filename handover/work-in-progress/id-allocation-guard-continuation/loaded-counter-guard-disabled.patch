@@ -1,0 +1,14 @@
+--- guarded/conduct.rs
++++ mutated/conduct.rs
+@@ -482,11 +482,6 @@
+         if slot.is_some() {
+             return Err(refused("a model call is already running"));
+         }
+-        let allocator = crate::fsio::read_project_text(self.root(), crate::project::IDS)?
+-            .ok_or_else(|| {
+-                refused("The ID allocator is missing. Restore it before starting a model task.")
+-            })?;
+-        crate::ids::Ids::parse(crate::project::IDS, &allocator)?.check_ranges()?;
+         self.project().ids.check_ranges()?;
+         let token = CancellationToken::new();
+         *slot = Some(token.clone());

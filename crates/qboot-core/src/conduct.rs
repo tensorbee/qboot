@@ -4,6 +4,7 @@
 mod code;
 mod decision_packet;
 mod feature;
+mod id_capacity;
 #[cfg(unix)]
 mod publication;
 mod question_framing;
@@ -481,6 +482,7 @@ impl Engine {
         if slot.is_some() {
             return Err(refused("a model call is already running"));
         }
+        id_capacity::require_allocator(&self.project())?;
         let token = CancellationToken::new();
         *slot = Some(token.clone());
         Ok(TaskGuard {
@@ -871,6 +873,10 @@ impl Engine {
         if text.trim().is_empty() {
             return Err(refused("write an answer first"));
         }
+        id_capacity::require_allocator(&project)?;
+        project
+            .ids
+            .check_capacity(&format!("Q-{}", interview::code(scope)), 1)?;
         let (c, _) = interview::answer_category(&project, scope, &known.name, text);
         self.apply(&c)?;
         self.reload();
@@ -1493,6 +1499,37 @@ impl Engine {
         let guard = self.begin()?;
         let project = self.project().clone();
         let scope = ledger.scope.clone();
+        if ledger.stop == Some(review::StopReason::IdCapacity)
+            && let Some(attempt) = ledger.attempts.last()
+            && attempt.artifact_hash == review::artifact_hash(&value)
+        {
+            let reviewed = if matches!(
+                kind,
+                Kind::SpecDraft
+                    | Kind::StorySet
+                    | Kind::Wireframes
+                    | Kind::TestList
+                    | Kind::TaskCards
+            ) {
+                attempt
+                    .findings
+                    .iter()
+                    .filter(|finding| finding.asks())
+                    .count()
+            } else {
+                0
+            };
+            if !id_capacity::checks(&project, kind, &scope, &value, reviewed).is_empty() {
+                self.emit(Event::Notice {
+                    level: NoticeLevel::Warning,
+                    text: "The unchanged output still cannot fit the supported ID range. No repair call was sent.".into(),
+                });
+                return Ok(Outcome::Escalated {
+                    run_id: ledger.run_id,
+                    artifact: ledger.artifact,
+                });
+            }
+        }
         let round = interview::last_round(&project, &scope).map_or(0, |(n, _)| n);
         let params = Params {
             values: vec![
@@ -2001,6 +2038,16 @@ impl Engine {
                 )
             }
         };
+        let original_precheck = precheck;
+        let capacity_scope = scope.to_string();
+        let precheck: review::Check<'a> = Box::new(move |value| {
+            let issues = id_capacity::author_checks(project, kind, &capacity_scope, value);
+            if issues.is_empty() {
+                original_precheck(value)
+            } else {
+                issues
+            }
+        });
         let mut critique = critique_for(project, kind, scope, &client, self.root())?;
         if has_decision_packet && let Some(c) = &mut critique {
             c.reviewer.require_review_inputs();
@@ -2146,6 +2193,40 @@ impl Engine {
             )
         });
         let project = self.project().clone();
+        let capacity = id_capacity::checks(&project, kind, &scope, &value, asks.len());
+        if !capacity.is_empty() {
+            #[cfg(unix)]
+            if project.catalogue.is_some()
+                && crate::knowledge::store::generations::enabled(&project)?
+                && matches!(
+                    kind,
+                    Kind::QuestionBatch
+                        | Kind::AnswerAnalysis
+                        | Kind::DiagramSet
+                        | Kind::SpecDraft
+                        | Kind::StorySet
+                        | Kind::Wireframes
+                        | Kind::TestList
+                        | Kind::TaskCards
+                        | Kind::QuestionFraming
+                )
+                && let Some(outcome) =
+                    crate::knowledge::store::generations::committed_question_outcome(
+                        &project, &ledger, &value,
+                    )?
+            {
+                return Ok(outcome);
+            }
+            review::capacity_failed(&mut ledger, &capacity);
+            drop(publication);
+            self.record(&ledger, Some(&value), reason.as_deref())?;
+            self.reload();
+            self.emit(Event::Notice {level:NoticeLevel::Warning,text:"The reviewed output cannot fit the supported ID range. No canonical output was published.".into()});
+            return Ok(Outcome::Escalated {
+                run_id: ledger.run_id,
+                artifact: ledger.artifact,
+            });
+        }
         let outcome = match kind {
             Kind::QuestionFraming => self.publish_framed_question(&project, &value, &mut ledger)?,
 

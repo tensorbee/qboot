@@ -205,23 +205,8 @@ pub fn check(project: &Project, value: &Value) -> Vec<SemanticIssue> {
     let Ok(cards) = serde_json::from_value::<TaskCards>(value.clone()) else {
         return vec![issue("sprint0.shape", "invalid task cards".into())];
     };
-    if u32::try_from(cards.tasks.len())
-        .ok()
-        .and_then(|n| {
-            project
-                .ids
-                .high_water
-                .get("TASK")
-                .copied()
-                .unwrap_or(0)
-                .checked_add(n)
-        })
-        .is_none()
-    {
-        errors.push(issue(
-            "sprint0.ids",
-            "TASK identifier space is exhausted".into(),
-        ));
+    if let Err(error) = project.ids.check_capacity("TASK", cards.tasks.len()) {
+        errors.push(issue("sprint0.ids", error.message));
         return errors;
     }
     let keys: BTreeSet<_> = cards.tasks.iter().map(|t| t.key.clone()).collect();
@@ -330,17 +315,7 @@ pub fn check(project: &Project, value: &Value) -> Vec<SemanticIssue> {
 
 pub fn apply(project: &Project, cards: &TaskCards) -> Changes {
     let mut ids = project.ids.clone();
-    if u32::try_from(cards.tasks.len())
-        .ok()
-        .and_then(|n| {
-            ids.high_water
-                .get("TASK")
-                .copied()
-                .unwrap_or(0)
-                .checked_add(n)
-        })
-        .is_none()
-    {
+    if ids.check_capacity("TASK", cards.tasks.len()).is_err() {
         return Changes::default();
     }
     let keys: BTreeMap<_, _> = cards

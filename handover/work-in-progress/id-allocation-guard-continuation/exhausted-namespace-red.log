@@ -1,0 +1,27 @@
+   Compiling qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+   Compiling qboot-testkit v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-testkit)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 8.06s
+     Running unittests src/lib.rs (target/debug/deps/qboot_core-42371714ff1a0ef5)
+
+running 4 tests
+
+thread 'conduct::question_publication::tests::exhausted_question_ids_stop_as_a_project_guard_before_publication' (5338654) panicked at crates/qboot-core/src/conduct/question_publication.rs:7039:22:
+capacity must stop as an unreviewed project guard: Ok(Round { round: 1, questions: ["Q-VIS-1000"] })
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+test conduct::question_publication::tests::exhausted_question_ids_stop_as_a_project_guard_before_publication ... FAILED
+
+thread 'conduct::question_publication::tests::exhausted_requirement_ids_stop_without_repairing_away_owner_information' (5338655) panicked at crates/qboot-core/src/conduct/question_publication.rs:7039:22:
+capacity must stop as an unreviewed project guard: Ok(Analysed { summary: RoundSummary { round: 1, requirements: [SummaryItem { id: "R-VIS-1000", text: "The coordinator sends invitations." }], superseded: [], assumptions: [], retired: [], coverage: [CoverageChange { category: "actors", from: "unknown", to: "confirmed" }], contradictions: [SummaryItem { id: "Q-VIS-002", text: "Which deployment should the pilot use?" }] } })
+test conduct::question_publication::tests::exhausted_requirement_ids_stop_without_repairing_away_owner_information ... FAILED
+test feature_design::packet::tests::exhausted_or_failed_source_reads_cannot_start_another_disk_read ... ok
+test conduct::question_publication::tests::refinement_replay_refuses_exhausted_or_imported_task_counters_without_allocating ... ok
+
+failures:
+
+failures:
+    conduct::question_publication::tests::exhausted_question_ids_stop_as_a_project_guard_before_publication
+    conduct::question_publication::tests::exhausted_requirement_ids_stop_without_repairing_away_owner_information
+
+test result: FAILED. 2 passed; 2 failed; 0 ignored; 0 measured; 487 filtered out; finished in 3.29s
+
+error: test failed, to rerun pass `-p qboot-core --lib`

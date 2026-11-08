@@ -1,0 +1,14 @@
+   Compiling qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+   Compiling qboot-testkit v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-testkit)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 8.45s
+     Running unittests src/lib.rs (target/debug/deps/qboot_core-42371714ff1a0ef5)
+
+running 5 tests
+test conduct::sprint::tests::a_retained_real_wide_id_sprint_proposal_cannot_be_loaded_or_approved ... ok
+test conduct::sprint::tests::pending_plan_recovery_preserves_unexpected_metadata_and_source_edits ... ok
+test conduct::sprint::tests::sprint_planning_keeps_its_last_valid_task_id_and_stops_at_exhaustion ... ok
+test conduct::sprint::tests::sprint_proposal_admission_refuses_a_real_legacy_review_with_wide_task_ids ... ok
+test conduct::sprint::tests::plan_reservation_and_activation_recover_at_every_write_without_model_calls ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 498 filtered out; finished in 17.12s
+

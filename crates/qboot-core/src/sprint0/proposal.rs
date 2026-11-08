@@ -84,17 +84,8 @@ impl Envelope {
     ) -> Result<Self, CoreError> {
         let cards: crate::planning::artifacts::TaskCards =
             serde_json::from_value(value.clone()).map_err(|e| fail(e.to_string()))?;
-        if project
-            .ids
-            .high_water
-            .get("TASK")
-            .copied()
-            .unwrap_or(0)
-            .checked_add(u32::try_from(cards.tasks.len()).map_err(|e| fail(e.to_string()))?)
-            .is_none()
-        {
-            return Err(fail("TASK identifier space is exhausted"));
-        }
+        project.ids.check_ranges()?;
+        project.ids.check_capacity("TASK", cards.tasks.len())?;
         let changes = super::apply(project, &cards);
         let ids = changes
             .files
@@ -208,17 +199,10 @@ impl Envelope {
         }
         let cards: crate::planning::artifacts::TaskCards =
             serde_json::from_value(body.value.clone()).map_err(|e| fail(e.to_string()))?;
-        if body
-            .original_ids
-            .high_water
-            .get("TASK")
-            .copied()
-            .unwrap_or(0)
-            .checked_add(u32::try_from(cards.tasks.len()).map_err(|e| fail(e.to_string()))?)
-            .is_none()
-        {
-            return Err(fail("TASK identifier space is exhausted"));
-        }
+        Ids::parse(crate::project::IDS, &body.original_ids_source)?.check_ranges()?;
+        body.original_ids.check_ranges()?;
+        body.original_ids
+            .check_capacity("TASK", cards.tasks.len())?;
         let mut original = project.clone();
         original.ids = body.original_ids.clone();
         let changes = super::apply(&original, &cards);

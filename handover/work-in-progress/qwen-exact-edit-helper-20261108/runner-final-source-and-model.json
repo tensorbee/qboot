@@ -1,0 +1,39 @@
+{
+  "binary_sha256": "bbc21760df6a7e29883895f52a25121f41cdb59fa9161c4c90956a6f645ee1fe",
+  "runner_source_sha256": "a877e35e18ddd2354141506266292e5bdc04fe38d32c40b8b9172132f7750165",
+  "contract_sha256": "1e65d706a4ff2a4cd0ce0c5d37ae7977a2505938d2899224ed058bb34528f43f",
+  "oracle_sha256": "793b4f3c5782bc33ccd504c3a0af41717122c22a8b22fa0e780618d5ee2c3d10",
+  "source_manifest": "../id-allocation-legacy-continuation/source-manifest.json",
+  "scope": "Development fixture, manually supplied primitive contract and synthetic design approvals. Plan/test/code calls use the real qboot Engine. No human approval or automatic feature-planning qualification.",
+  "version": {
+    "version": "0.40.15"
+  },
+  "tags": [
+    {
+      "name": "qwen3.8:27b",
+      "model": "qwen3.8:27b",
+      "modified_at": "2026-09-26T20:03:45.208225947+01:00",
+      "size": 17741872154,
+      "digest": "aaee06c39dcf2437cde036998d960e1fc1494b8191be7cc9657d01e509097813",
+      "details": {
+        "parent_model": "qwen3.8:27b-q4_K_M",
+        "format": "gguf",
+        "family": "qwen35",
+        "families": [
+          "qwen35"
+        ],
+        "parameter_size": "27.3B",
+        "quantization_level": "Q4_K_M",
+        "context_length": 262144,
+        "embedding_length": 5120,
+        "runner": "llamacpp"
+      },
+      "capabilities": [
+        "completion",
+        "vision",
+        "tools",
+        "thinking"
+      ]
+    }
+  ]
+}

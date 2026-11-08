@@ -1,0 +1,56 @@
+
+running 9 tests
+test ambiguous_matches_include_overlapping_occurrences ... ok
+test empty_missing_unchanged_and_duplicate_edits_refuse ... ok
+test intersecting_source_ranges_refuse ... ok
+test edits_use_original_coordinates_and_ignore_request_order ... FAILED
+test edit_population_is_bounded ... FAILED
+test unicode_is_exact_and_never_normalized ... FAILED
+test a_small_change_can_reconstruct_a_large_file ... FAILED
+test exact_change_preserves_unrelated_bytes ... FAILED
+test size_limits_count_utf8_bytes_for_source_and_result ... FAILED
+
+failures:
+
+---- edits_use_original_coordinates_and_ignore_request_order stdout ----
+
+thread 'edits_use_original_coordinates_and_ignore_request_order' (5850744) panicked at handover/work-in-progress/qwen-exact-edit-helper-20261108/harness.rs:12:83:
+called `Result::unwrap()` on an `Err` value: "not implemented"
+
+---- edit_population_is_bounded stdout ----
+
+thread 'edit_population_is_bounded' (5850743) panicked at handover/work-in-progress/qwen-exact-edit-helper-20261108/harness.rs:60:5:
+assertion failed: reconstruct(&source, &edits[..32], 1000).is_ok()
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- unicode_is_exact_and_never_normalized stdout ----
+
+thread 'unicode_is_exact_and_never_normalized' (5850749) panicked at handover/work-in-progress/qwen-exact-edit-helper-20261108/harness.rs:41:64:
+called `Result::unwrap()` on an `Err` value: "not implemented"
+
+---- a_small_change_can_reconstruct_a_large_file stdout ----
+
+thread 'a_small_change_can_reconstruct_a_large_file' (5850741) panicked at handover/work-in-progress/qwen-exact-edit-helper-20261108/harness.rs:68:103:
+called `Result::unwrap()` on an `Err` value: "not implemented"
+
+---- exact_change_preserves_unrelated_bytes stdout ----
+
+thread 'exact_change_preserves_unrelated_bytes' (5850746) panicked at handover/work-in-progress/qwen-exact-edit-helper-20261108/harness.rs:7:75:
+called `Result::unwrap()` on an `Err` value: "not implemented"
+
+---- size_limits_count_utf8_bytes_for_source_and_result stdout ----
+
+thread 'size_limits_count_utf8_bytes_for_source_and_result' (5850748) panicked at handover/work-in-progress/qwen-exact-edit-helper-20261108/harness.rs:50:51:
+called `Result::unwrap()` on an `Err` value: "not implemented"
+
+
+failures:
+    a_small_change_can_reconstruct_a_large_file
+    edit_population_is_bounded
+    edits_use_original_coordinates_and_ignore_request_order
+    exact_change_preserves_unrelated_bytes
+    size_limits_count_utf8_bytes_for_source_and_result
+    unicode_is_exact_and_never_normalized
+
+test result: FAILED. 3 passed; 6 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

@@ -1,0 +1,61 @@
+exit=Some(101)
+
+running 9 tests
+test ambiguous_matches_include_overlapping_occurrences ... ok
+test intersecting_source_ranges_refuse ... ok
+test empty_missing_unchanged_and_duplicate_edits_refuse ... ok
+test exact_change_preserves_unrelated_bytes ... FAILED
+test a_small_change_can_reconstruct_a_large_file ... FAILED
+test edit_population_is_bounded ... FAILED
+test edits_use_original_coordinates_and_ignore_request_order ... FAILED
+test size_limits_count_utf8_bytes_for_source_and_result ... FAILED
+test unicode_is_exact_and_never_normalized ... FAILED
+
+failures:
+
+---- exact_change_preserves_unrelated_bytes stdout ----
+
+thread 'exact_change_preserves_unrelated_bytes' (5958962) panicked at tests/acceptance.rs:5:75:
+called `Result::unwrap()` on an `Err` value: "not implemented"
+
+---- a_small_change_can_reconstruct_a_large_file stdout ----
+
+thread 'a_small_change_can_reconstruct_a_large_file' (5958957) panicked at tests/acceptance.rs:66:103:
+called `Result::unwrap()` on an `Err` value: "not implemented"
+
+---- edit_population_is_bounded stdout ----
+
+thread 'edit_population_is_bounded' (5958959) panicked at tests/acceptance.rs:58:5:
+assertion failed: reconstruct(&source, &edits[..32], 1000).is_ok()
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- edits_use_original_coordinates_and_ignore_request_order stdout ----
+
+thread 'edits_use_original_coordinates_and_ignore_request_order' (5958960) panicked at tests/acceptance.rs:10:83:
+called `Result::unwrap()` on an `Err` value: "not implemented"
+
+---- size_limits_count_utf8_bytes_for_source_and_result stdout ----
+
+thread 'size_limits_count_utf8_bytes_for_source_and_result' (5958964) panicked at tests/acceptance.rs:48:51:
+called `Result::unwrap()` on an `Err` value: "not implemented"
+
+---- unicode_is_exact_and_never_normalized stdout ----
+
+thread 'unicode_is_exact_and_never_normalized' (5958965) panicked at tests/acceptance.rs:39:64:
+called `Result::unwrap()` on an `Err` value: "not implemented"
+
+
+failures:
+    a_small_change_can_reconstruct_a_large_file
+    edit_population_is_bounded
+    edits_use_original_coordinates_and_ignore_request_order
+    exact_change_preserves_unrelated_bytes
+    size_limits_count_utf8_bytes_for_source_and_result
+    unicode_is_exact_and_never_normalized
+
+test result: FAILED. 3 passed; 6 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.00s
+     Running tests/acceptance.rs (target/debug/deps/acceptance-73b59c429214beb1)
+error: test failed, to rerun pass `--test acceptance`

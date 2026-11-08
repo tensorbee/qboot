@@ -138,6 +138,30 @@ fn unique<'a>(items: impl Iterator<Item = &'a str>, what: &str, issues: &mut Vec
     }
 }
 
+/// Count only new identities; re-splitting unchanged titles preserves IDs.
+pub(crate) fn new_story_id_counts(before: &Backlog, set: &StorySet) -> (usize, usize) {
+    (
+        set.epics
+            .iter()
+            .filter(|e| {
+                !before
+                    .epics
+                    .iter()
+                    .any(|old| identity(&old.title) == identity(&e.title))
+            })
+            .count(),
+        set.stories
+            .iter()
+            .filter(|s| {
+                !before
+                    .stories
+                    .iter()
+                    .any(|old| identity(&old.title) == identity(&s.title))
+            })
+            .count(),
+    )
+}
+
 pub fn check_stories(project: &Project, value: &Value) -> Vec<SemanticIssue> {
     let mut issues = schema("story_set", value);
     issues.extend(crate::operator_question::check_array(

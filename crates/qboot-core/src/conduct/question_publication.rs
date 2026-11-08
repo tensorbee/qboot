@@ -6616,4 +6616,865 @@ mod tests {
         }
         assert_eq!(server.requests().len(), 3);
     }
+
+    fn transport_command(command: &mut std::process::Command) {
+        let result = command.output().unwrap();
+        assert!(
+            result.status.success(),
+            "transport command failed: {:?}\n{}",
+            command,
+            String::from_utf8_lossy(&result.stderr)
+        );
+    }
+    fn transport_git(root: &std::path::Path, args: &[&str]) {
+        let mut command = std::process::Command::new("git");
+        command
+            .current_dir(root)
+            .args([
+                "-c",
+                "user.name=Qboot transport test",
+                "-c",
+                "user.email=transport@example.invalid",
+                "-c",
+                "commit.gpgsign=false",
+                "-c",
+                "core.hooksPath=/dev/null",
+                "-c",
+                "core.autocrlf=false",
+            ])
+            .args(args)
+            .env("GIT_CONFIG_GLOBAL", "/dev/null")
+            .env("GIT_CONFIG_NOSYSTEM", "1")
+            .env("GIT_TERMINAL_PROMPT", "0");
+        transport_command(&mut command);
+    }
+    fn transport_tree(
+        root: &std::path::Path,
+    ) -> std::collections::BTreeMap<String, (Vec<u8>, u32)> {
+        use std::os::unix::fs::PermissionsExt;
+        let mut result = std::collections::BTreeMap::new();
+        let mut stack = vec![root.to_path_buf()];
+        while let Some(dir) = stack.pop() {
+            for entry in fs::read_dir(dir).unwrap() {
+                let entry = entry.unwrap();
+                let path = entry.path();
+                let rel = path
+                    .strip_prefix(root)
+                    .unwrap()
+                    .to_string_lossy()
+                    .into_owned();
+                if rel == ".git" || rel.starts_with(".git/") {
+                    continue;
+                }
+                let metadata = fs::symlink_metadata(&path).unwrap();
+                assert!(!metadata.file_type().is_symlink());
+                let mode = metadata.permissions().mode() & 0o777;
+                if metadata.is_dir() {
+                    result.insert(format!("{rel}/"), (Vec::new(), mode));
+                    stack.push(path);
+                } else {
+                    result.insert(rel, (fs::read(path).unwrap(), mode));
+                }
+            }
+        }
+        result
+    }
+    fn transport_archive(
+        source: &std::path::Path,
+        archive: &std::path::Path,
+        destination: &std::path::Path,
+    ) {
+        transport_command(
+            std::process::Command::new("tar")
+                .arg("-cf")
+                .arg(archive)
+                .arg("-C")
+                .arg(source)
+                .arg("."),
+        );
+        fs::create_dir(destination).unwrap();
+        transport_command(
+            std::process::Command::new("tar")
+                .arg("-xpf")
+                .arg(archive)
+                .arg("-C")
+                .arg(destination),
+        );
+    }
+
+    #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+    async fn real_project_transport_preserves_archive_provenance_and_exposes_git_mode_loss() {
+        let (temp, engine, server, command) = ready_selected_finding().await;
+        let root = temp.path().join("project");
+        engine.run(command).await.unwrap();
+        let qid = engine
+            .project()
+            .questions
+            .items
+            .iter()
+            .find(|q| q.origin == "review")
+            .unwrap()
+            .id
+            .clone();
+        let pair = crate::knowledge::store::Store::open_read(&root)
+            .unwrap()
+            .generated_question_pair(&qid, "vision")
+            .unwrap();
+        drop(engine);
+        let original = transport_tree(&root);
+        let archive = temp.path().join("project.tar");
+        let restored = temp.path().join("archive-restored");
+        transport_archive(&root, &archive, &restored);
+        assert_eq!(
+            transport_tree(&restored),
+            original,
+            "real tar extraction must retain the complete project bytes and modes"
+        );
+        let actual = crate::knowledge::store::Store::open_read(&restored)
+            .unwrap()
+            .generated_question_pair(&qid, "vision")
+            .unwrap();
+        assert_eq!(actual, pair);
+        transport_git(&root, &["init", "-q"]);
+        transport_git(&root, &["add", "-f", "."]);
+        transport_git(&root, &["commit", "-q", "-m", "Project transport fixture"]);
+        let cloned = temp.path().join("git-restored");
+        transport_git(
+            temp.path(),
+            &[
+                "clone",
+                "--no-local",
+                &root.to_string_lossy(),
+                &cloned.to_string_lossy(),
+            ],
+        );
+        let clone_before = transport_tree(&cloned);
+        assert_eq!(
+            original
+                .keys()
+                .filter(|p| !p.ends_with('/'))
+                .collect::<Vec<_>>(),
+            clone_before
+                .keys()
+                .filter(|p| !p.ends_with('/'))
+                .collect::<Vec<_>>(),
+            "Git must retain every project file, including all private provenance"
+        );
+        let mut modes = Vec::new();
+        let mut empty_directories = Vec::new();
+        for (path, (bytes, mode)) in &original {
+            let Some((copied, copied_mode)) = clone_before.get(path) else {
+                assert!(path.ends_with('/'));
+                assert!(
+                    !original
+                        .keys()
+                        .any(|child| child.starts_with(path) && !child.ends_with('/')),
+                    "Git cannot omit a directory containing a required file: {path}"
+                );
+                empty_directories.push(path.clone());
+                continue;
+            };
+            assert_eq!(copied, bytes, "{path}");
+            if copied_mode != mode {
+                modes.push((path.clone(), *mode, *copied_mode));
+            }
+        }
+        assert!(
+            !modes.is_empty(),
+            "real Git must exercise its permission normalization"
+        );
+        let directory_error = crate::knowledge::store::Store::open_read(&cloned)
+            .and_then(|s| s.generated_question_pair(&qid, "vision"))
+            .unwrap_err();
+        assert!(
+            directory_error.to_string().contains("os error 2"),
+            "the actual Git copy lost the required empty receipts directory: {directory_error}"
+        );
+        assert_eq!(
+            transport_tree(&cloned),
+            clone_before,
+            "read-only lookup cannot create missing directories or repair permissions"
+        );
+        // Diagnostic isolation only: recreate the one evidenced empty directory
+        // in this disposable copy, then exercise the independent mode guard.
+        let receipts = ".qboot/knowledge/receipts/";
+        assert!(empty_directories.iter().any(|p| p == receipts));
+        assert!(
+            !original
+                .keys()
+                .any(|p| p.starts_with(receipts) && !p.ends_with('/'))
+        );
+        fs::create_dir(cloned.join(receipts)).unwrap();
+        use std::os::unix::fs::PermissionsExt;
+        fs::set_permissions(
+            cloned.join(receipts),
+            fs::Permissions::from_mode(original[receipts].1),
+        )
+        .unwrap();
+        let before_mode_lookup = transport_tree(&cloned);
+        let error = crate::knowledge::store::Store::open_read(&cloned)
+            .and_then(|s| s.generated_question_pair(&qid, "vision"))
+            .unwrap_err();
+        assert!(
+            error.to_string().contains("mode") || error.to_string().contains("permissions"),
+            "the byte-exact copy must now reach its actual private-permission guard: {error}"
+        );
+        assert_eq!(
+            transport_tree(&cloned),
+            before_mode_lookup,
+            "read-only lookup cannot repair imported permissions"
+        );
+        eprintln!(
+            "real transport: {} project entries; {} omitted empty directories; {} Git mode changes; read-only refusal: {}",
+            original.len(),
+            empty_directories.len(),
+            modes.len(),
+            error
+        );
+        assert_eq!(server.requests().len(), 3);
+    }
+
+    #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+    async fn real_archive_restore_recovers_an_interrupted_selected_finding_without_rebasing_tokens()
+    {
+        for point in [0, 3] {
+            let (temp, engine, server, command) = ready_selected_finding().await;
+            let root = temp.path().join("project");
+            *engine.inner.publication_fault.lock().unwrap() = Some(("vision".into(), point));
+            assert!(engine.run(command).await.is_err());
+            let pending = fs::read(root.join(".qboot/execution/publication.json")).unwrap();
+            let frozen: serde_json::Value = serde_json::from_slice(&pending).unwrap();
+            drop(engine);
+            let restored = temp.path().join("pending-restored");
+            transport_archive(&root, &temp.path().join("pending.tar"), &restored);
+            assert_eq!(
+                fs::read(restored.join(".qboot/execution/publication.json")).unwrap(),
+                pending
+            );
+            let readonly = Engine::open(&restored, true).unwrap();
+            assert_eq!(
+                fs::read(restored.join(".qboot/execution/publication.json")).unwrap(),
+                pending
+            );
+            drop(readonly);
+            let recovered = Engine::open(&restored, false).unwrap();
+            assert!(!crate::execution::publication::pending(&restored));
+            for output in frozen["body"]["writes"].as_array().unwrap() {
+                assert_eq!(
+                    fs::read(restored.join(output["path"].as_str().unwrap())).unwrap(),
+                    output["content"].as_str().unwrap().as_bytes()
+                );
+            }
+            let qid = recovered
+                .project()
+                .questions
+                .items
+                .iter()
+                .find(|q| q.origin == "review")
+                .unwrap()
+                .id
+                .clone();
+            assert!(
+                crate::knowledge::store::Store::open_read(&restored)
+                    .unwrap()
+                    .generated_question_pair(&qid, "vision")
+                    .is_ok()
+            );
+            assert_eq!(
+                fs::read(root.join(".qboot/execution/publication.json")).unwrap(),
+                pending,
+                "restoring a second root cannot mutate the source project"
+            );
+            assert_eq!(server.requests().len(), 3);
+            assert!(server.failures().is_empty(), "{:?}", server.failures());
+        }
+    }
+
+    async fn invalid_counter_refuses_without_a_model_call_or_canonical_write(analysis: bool) {
+        let mut calls = vec![ScriptedCall::new("interviewer", &batch().to_string())];
+        if analysis {
+            calls.push(ScriptedCall::new(
+                "answer-analyst",
+                &analysis_value().to_string(),
+            ));
+        }
+        let (temp, engine, server) = setup(calls, "generation-fixture").await;
+        let root = temp.path().join("project");
+        let config = fs::read_to_string(root.join("qboot.toml")).unwrap() + "\nanalysis=[]\n";
+        engine.write("qboot.toml", config.as_bytes()).unwrap();
+        engine.run(Command::Reload).await.unwrap();
+        if analysis {
+            engine
+                .run(Command::RunRound {
+                    scope: "vision".into(),
+                })
+                .await
+                .unwrap();
+            engine
+                .run(Command::SetAnswer {
+                    scope: "vision".into(),
+                    qid: "Q-VIS-001".into(),
+                    answer: "1".into(),
+                })
+                .await
+                .unwrap();
+        }
+        let prefix = if analysis { "R-VIS" } else { "Q-VIS" };
+        let mut ids = engine.project().ids.clone();
+        ids.high_water.insert(prefix.into(), u32::MAX);
+        engine
+            .write(crate::project::IDS, ids.write().as_bytes())
+            .unwrap();
+        engine.run(Command::Reload).await.unwrap();
+        let paths = [
+            QUESTIONS,
+            crate::project::IDS,
+            crate::project::STATE,
+            "docs/requirements.toml",
+            "docs/assumptions.toml",
+        ];
+        let before: Vec<_> = paths
+            .iter()
+            .map(|p| fs::read(root.join(p)).unwrap())
+            .collect();
+        let worker = engine.clone();
+        let result = tokio::spawn(async move {
+            worker
+                .run(if analysis {
+                    Command::IngestAnswers {
+                        scope: "vision".into(),
+                    }
+                } else {
+                    Command::RunRound {
+                        scope: "vision".into(),
+                    }
+                })
+                .await
+        })
+        .await;
+        assert!(
+            result.is_ok(),
+            "an invalid {prefix} counter must refuse, never panic: {result:?}"
+        );
+        let result = result.unwrap();
+        assert!(
+            matches!(result,Err(ref e) if e.to_string().contains("ID")),
+            "invalid allocator control must stop before the model: {result:?}"
+        );
+        for (path, bytes) in paths.iter().zip(before) {
+            assert_eq!(fs::read(root.join(path)).unwrap(), bytes);
+        }
+        assert!(!crate::execution::publication::pending(&root));
+        assert_eq!(server.requests().len(), usize::from(analysis));
+        assert_eq!(server.remaining(), 1);
+    }
+
+    #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+    async fn an_invalid_question_counter_cannot_panic_the_interview_workflow() {
+        invalid_counter_refuses_without_a_model_call_or_canonical_write(false).await;
+    }
+    #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+    async fn an_invalid_requirement_counter_cannot_panic_answer_analysis() {
+        invalid_counter_refuses_without_a_model_call_or_canonical_write(true).await;
+    }
+
+    async fn exhausted_namespace_stops_before_repair_or_publication(analysis: bool) {
+        let value = if analysis { analysis_value() } else { batch() };
+        let mut calls = vec![ScriptedCall::new("interviewer", &batch().to_string())];
+        if analysis {
+            calls.push(ScriptedCall::new("answer-analyst", &value.to_string()));
+        }
+        calls.push(ScriptedCall::new("repairer", &value.to_string()));
+        let (temp, engine, server) = setup(calls, "generation-fixture").await;
+        let root = temp.path().join("project");
+        let config = fs::read_to_string(root.join("qboot.toml")).unwrap() + "\nanalysis=[]\n";
+        engine.write("qboot.toml", config.as_bytes()).unwrap();
+        engine.run(Command::Reload).await.unwrap();
+        if analysis {
+            engine
+                .run(Command::RunRound {
+                    scope: "vision".into(),
+                })
+                .await
+                .unwrap();
+            engine
+                .run(Command::SetAnswer {
+                    scope: "vision".into(),
+                    qid: "Q-VIS-001".into(),
+                    answer: "1".into(),
+                })
+                .await
+                .unwrap();
+        }
+        let mut ids = engine.project().ids.clone();
+        ids.high_water
+            .insert(if analysis { "R-VIS" } else { "Q-VIS" }.into(), 999);
+        engine
+            .write(crate::project::IDS, ids.write().as_bytes())
+            .unwrap();
+        engine.run(Command::Reload).await.unwrap();
+        let paths = [
+            QUESTIONS,
+            crate::project::IDS,
+            "docs/requirements.toml",
+            "docs/assumptions.toml",
+        ];
+        let before: Vec<_> = paths
+            .iter()
+            .map(|p| fs::read(root.join(p)).unwrap())
+            .collect();
+        let result = engine
+            .run(if analysis {
+                Command::IngestAnswers {
+                    scope: "vision".into(),
+                }
+            } else {
+                Command::RunRound {
+                    scope: "vision".into(),
+                }
+            })
+            .await;
+        let run = match result {
+            Ok(crate::engine::Outcome::Escalated { run_id, .. }) => run_id,
+            other => panic!("capacity must stop as an unreviewed project guard: {other:?}"),
+        };
+        let ledger: crate::review::Ledger = toml::from_str(
+            &fs::read_to_string(root.join(crate::review::ledger_path(&run))).unwrap(),
+        )
+        .unwrap();
+        assert_eq!(
+            serde_json::to_value(ledger.stop).unwrap(),
+            json!("id_capacity")
+        );
+        assert_eq!(ledger.attempts.len(), 1);
+        assert_eq!(ledger.status, crate::review::ReviewStatus::NeedsHuman);
+        assert!(ledger.attempts[0].failing_checks > 0);
+        for (path, bytes) in paths.iter().zip(before) {
+            assert_eq!(fs::read(root.join(path)).unwrap(), bytes);
+        }
+        assert!(!crate::execution::publication::pending(&root));
+        assert_eq!(server.requests().len(), if analysis { 2 } else { 1 });
+        assert_eq!(
+            server.remaining(),
+            1,
+            "a model cannot repair an exhausted project namespace"
+        );
+        assert!(server.failures().is_empty(), "{:?}", server.failures());
+    }
+    #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+    async fn exhausted_question_ids_stop_as_a_project_guard_before_publication() {
+        exhausted_namespace_stops_before_repair_or_publication(false).await;
+    }
+    #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+    async fn exhausted_requirement_ids_stop_without_repairing_away_owner_information() {
+        exhausted_namespace_stops_before_repair_or_publication(true).await;
+    }
+
+    #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+    async fn a_zero_allocation_round_still_passes_when_its_namespaces_are_full() {
+        let value = json!({"questions":[],"contradictions":[],"coverage_view":[]});
+        let (temp, engine, server) = setup(
+            vec![ScriptedCall::new("interviewer", &value.to_string())],
+            "generation-fixture",
+        )
+        .await;
+        let root = temp.path().join("project");
+        let mut ids = engine.project().ids.clone();
+        for prefix in ["Q-VIS", "R-VIS", "A-VIS"] {
+            ids.high_water.insert(prefix.into(), 999);
+        }
+        engine
+            .write(crate::project::IDS, ids.write().as_bytes())
+            .unwrap();
+        engine.run(Command::Reload).await.unwrap();
+        let before = fs::read(root.join(crate::project::IDS)).unwrap();
+        let outcome = engine
+            .run(Command::RunRound {
+                scope: "vision".into(),
+            })
+            .await
+            .unwrap();
+        assert!(
+            matches!(outcome, crate::engine::Outcome::Round {ref questions,..} if questions.is_empty()),
+            "{outcome:?}"
+        );
+        assert_eq!(fs::read(root.join(crate::project::IDS)).unwrap(), before);
+        assert!(Project::load(&root).unwrap().questions.items.is_empty());
+        assert_eq!(server.requests().len(), 1);
+        assert!(server.failures().is_empty(), "{:?}", server.failures());
+    }
+
+    #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+    async fn a_batch_with_remaining_headroom_can_be_repaired_before_allocating_its_last_id() {
+        let mut value = batch();
+        let mut second = value["questions"][0].clone();
+        second["key"] = json!("tmp:2");
+        second["question"] = json!("Who receives invitations?");
+        value["questions"].as_array_mut().unwrap().push(second);
+        let (temp, engine, server) = setup(
+            vec![
+                ScriptedCall::new("interviewer", &value.to_string()),
+                ScriptedCall::new("repairer", &batch().to_string()),
+            ],
+            "generation-fixture",
+        )
+        .await;
+        let root = temp.path().join("project");
+        let mut ids = engine.project().ids.clone();
+        ids.high_water.insert("Q-VIS".into(), 998);
+        engine
+            .write(crate::project::IDS, ids.write().as_bytes())
+            .unwrap();
+        engine.run(Command::Reload).await.unwrap();
+        let outcome = engine
+            .run(Command::RunRound {
+                scope: "vision".into(),
+            })
+            .await
+            .unwrap();
+        assert!(
+            matches!(outcome,crate::engine::Outcome::Round {ref questions,..} if questions == &vec!["Q-VIS-999".to_string()]),
+            "{outcome:?}"
+        );
+        let project = Project::load(&root).unwrap();
+        assert_eq!(project.ids.high_water["Q-VIS"], 999);
+        assert_eq!(project.questions.items.len(), 1);
+        let run = &project.state.review["docs/interview/vision/round-01.md"].run_id;
+        let ledger: crate::review::Ledger = toml::from_str(
+            &fs::read_to_string(root.join(crate::review::ledger_path(run))).unwrap(),
+        )
+        .unwrap();
+        assert_eq!(ledger.status, crate::review::ReviewStatus::Accepted);
+        assert_eq!(ledger.attempts.len(), 2);
+        assert!(
+            ledger.attempts[0]
+                .digest
+                .iter()
+                .any(|d| d.starts_with("ids.batch_capacity"))
+        );
+        assert!(ledger.attempts[1].passed);
+        assert_eq!(server.requests().len(), 2);
+        assert!(server.failures().is_empty(), "{:?}", server.failures());
+    }
+
+    #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+    async fn story_identity_reuse_needs_no_free_epic_or_story_ids() {
+        let value = story_set_without_questions();
+        let (temp, engine, server) = ready_story_split(
+            value.clone(),
+            vec![ScriptedCall::new("story-splitter", &value.to_string())],
+        )
+        .await;
+        engine.run(close_backlog()).await.unwrap();
+        let root = temp.path().join("project");
+        let mut ids = engine.project().ids.clone();
+        for prefix in ["E", "STORY", "Q-BLG"] {
+            ids.high_water.insert(prefix.into(), 999);
+        }
+        engine
+            .write(crate::project::IDS, ids.write().as_bytes())
+            .unwrap();
+        engine.run(Command::Reload).await.unwrap();
+        let outcome = engine.run(Command::Split).await.unwrap();
+        assert!(
+            matches!(outcome, crate::engine::Outcome::Drafted { .. }),
+            "{outcome:?}"
+        );
+        let project = Project::load(&root).unwrap();
+        assert_eq!(project.backlog.epics[0].id, "E-001");
+        assert_eq!(project.backlog.stories[0].id, "STORY-001");
+        assert_eq!(project.ids, ids);
+        assert!(!root.join("backlog/stories/STORY-1000.md").exists());
+        assert_eq!(server.requests().len(), 4);
+        assert!(server.failures().is_empty(), "{:?}", server.failures());
+    }
+
+    #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+    async fn new_story_splits_stop_if_either_identity_namespace_is_exhausted() {
+        for prefix in ["E", "STORY"] {
+            let (temp, engine, server) =
+                ready_story_split(story_set_without_questions(), vec![]).await;
+            let root = temp.path().join("project");
+            let mut ids = engine.project().ids.clone();
+            ids.high_water.insert(prefix.into(), 999);
+            engine
+                .write(crate::project::IDS, ids.write().as_bytes())
+                .unwrap();
+            engine.run(Command::Reload).await.unwrap();
+            let before = fs::read(root.join(crate::project::IDS)).unwrap();
+            let outcome = engine.run(close_backlog()).await.unwrap();
+            let crate::engine::Outcome::Escalated { run_id, .. } = outcome else {
+                panic!("the complete split must stop before allocating any identity: {outcome:?}");
+            };
+            let ledger: crate::review::Ledger = toml::from_str(
+                &fs::read_to_string(root.join(crate::review::ledger_path(&run_id))).unwrap(),
+            )
+            .unwrap();
+            assert_eq!(ledger.stop, Some(crate::review::StopReason::IdCapacity));
+            assert_eq!(ledger.attempts.len(), 1);
+            assert_eq!(fs::read(root.join(crate::project::IDS)).unwrap(), before);
+            assert!(!root.join("backlog/stories/STORY-001.md").exists());
+            assert!(!crate::execution::publication::pending(&root));
+            assert_eq!(server.requests().len(), 3);
+            assert!(server.failures().is_empty(), "{:?}", server.failures());
+        }
+    }
+
+    #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+    async fn full_adr_namespace_blocks_new_decisions_but_allows_a_real_redraft() {
+        for reuse in [false, true] {
+            let (temp, engine, original_server) = ready_architecture_draft().await;
+            let root = temp.path().join("project");
+            let mut second_server = None;
+            if reuse {
+                engine
+                    .run(Command::Draft {
+                        layer: Layer::Architecture,
+                    })
+                    .await
+                    .unwrap();
+                let run = engine.project().state.review["docs/architecture.md"]
+                    .run_id
+                    .clone();
+                let mut value: serde_json::Value = serde_json::from_slice(
+                    &fs::read(root.join(crate::review::pending_path(&run))).unwrap(),
+                )
+                .unwrap();
+                value["new_questions"] = json!([]);
+                value["documents"][0]["sections"][0]["blocks"][0]["traces"] = json!(["R-ARC-001"]);
+                let server = MockServer::start(Scenario::new(vec![ScriptedCall::new(
+                    "repairer",
+                    &value.to_string(),
+                )]))
+                .await
+                .unwrap();
+                let client = Client::new(
+                    ModelConfig {
+                        base_url: server.base_url(),
+                        ..Default::default()
+                    },
+                    Capabilities::for_profile(ServerProfile::LlamaCpp),
+                    Arc::new(SchemaStore::builtin().unwrap()),
+                )
+                .unwrap();
+                engine.set_model(Some(Arc::new(client)));
+                second_server = Some(server);
+            }
+            let mut ids = engine.project().ids.clone();
+            ids.high_water.insert("ADR".into(), 9999);
+            engine
+                .write(crate::project::IDS, ids.write().as_bytes())
+                .unwrap();
+            engine.run(Command::Reload).await.unwrap();
+            let before = fs::read(root.join(crate::project::IDS)).unwrap();
+            let outcome = engine
+                .run(if reuse {
+                    Command::Redraft {
+                        layer: Layer::Architecture,
+                        note: Some("Keep the existing local storage decision.".into()),
+                        finding: None,
+                    }
+                } else {
+                    Command::Draft {
+                        layer: Layer::Architecture,
+                    }
+                })
+                .await
+                .unwrap();
+            if reuse {
+                assert!(
+                    matches!(outcome, crate::engine::Outcome::Drafted { .. }),
+                    "{outcome:?}"
+                );
+                assert!(root.join("docs/adr/ADR-0001-use-local-storage.md").exists());
+                assert_eq!(fs::read(root.join(crate::project::IDS)).unwrap(), before);
+            } else {
+                let crate::engine::Outcome::Escalated { run_id, .. } = outcome else {
+                    panic!("a new ADR cannot exceed four digits: {outcome:?}");
+                };
+                let ledger: crate::review::Ledger = toml::from_str(
+                    &fs::read_to_string(root.join(crate::review::ledger_path(&run_id))).unwrap(),
+                )
+                .unwrap();
+                assert_eq!(ledger.stop, Some(crate::review::StopReason::IdCapacity));
+                assert_eq!(ledger.attempts.len(), 1);
+                assert_eq!(fs::read(root.join(crate::project::IDS)).unwrap(), before);
+                assert!(!root.join("docs/architecture.md").exists());
+            }
+            assert!(
+                !root
+                    .join("docs/adr/ADR-10000-use-local-storage.md")
+                    .exists()
+            );
+            assert!(!crate::execution::publication::pending(&root));
+            assert_eq!(original_server.requests().len(), 8);
+            assert!(
+                original_server.failures().is_empty(),
+                "{:?}",
+                original_server.failures()
+            );
+            if let Some(server) = second_server {
+                assert_eq!(server.requests().len(), 1);
+                assert!(server.failures().is_empty(), "{:?}", server.failures());
+            }
+        }
+    }
+
+    #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+    async fn category_answers_cannot_bypass_exhausted_or_invalid_question_counters() {
+        for mark in [999, u32::MAX] {
+            let (temp, engine, server) = setup(
+                vec![ScriptedCall::new("interviewer", &batch().to_string())],
+                "generation-fixture",
+            )
+            .await;
+            let root = temp.path().join("project");
+            let mut config: toml::Value =
+                toml::from_str(&fs::read_to_string(root.join("qboot.toml")).unwrap()).unwrap();
+            config
+                .as_table_mut()
+                .unwrap()
+                .entry("interview")
+                .or_insert_with(|| toml::Value::Table(Default::default()))
+                .as_table_mut()
+                .unwrap()
+                .insert("max_rounds".into(), toml::Value::Integer(1));
+            engine
+                .write("qboot.toml", toml::to_string(&config).unwrap().as_bytes())
+                .unwrap();
+            engine.run(Command::Reload).await.unwrap();
+            engine
+                .run(Command::RunRound {
+                    scope: "vision".into(),
+                })
+                .await
+                .unwrap();
+            assert!(crate::interview::view(&engine.project(), "vision").cap_reached);
+            let mut ids = engine.project().ids.clone();
+            ids.high_water.insert("Q-VIS".into(), mark);
+            engine
+                .write(crate::project::IDS, ids.write().as_bytes())
+                .unwrap();
+            engine.run(Command::Reload).await.unwrap();
+            let before = transport_tree(&root);
+            let outcome = engine
+                .run(Command::AnswerCategory {
+                    scope: "vision".into(),
+                    category: "actors".into(),
+                    text: "A coordinator sends invitations.".into(),
+                })
+                .await;
+            assert!(
+                matches!(outcome,Err(ref e) if e.to_string().contains("ID")),
+                "{outcome:?}"
+            );
+            assert_eq!(transport_tree(&root), before);
+            assert_eq!(server.requests().len(), 1);
+        }
+    }
+
+    #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+    async fn model_start_rechecks_the_actual_allocator_before_using_loaded_counters() {
+        for kind in ["missing", "malformed", "out-of-range"] {
+            let (temp, engine, server) = setup(vec![], "generation-fixture").await;
+            let root = temp.path().join("project");
+            let target = root.join(crate::project::IDS);
+            match kind {
+                "missing" => fs::remove_file(&target).unwrap(),
+                "malformed" => fs::write(&target, b"[not valid TOML").unwrap(),
+                _ => {
+                    let mut ids = engine.project().ids.clone();
+                    ids.high_water.insert("Q-VIS".into(), u32::MAX);
+                    fs::write(&target, ids.write()).unwrap();
+                }
+            }
+            let before = transport_tree(&root);
+            assert!(
+                engine
+                    .run(Command::RunRound {
+                        scope: "vision".into()
+                    })
+                    .await
+                    .is_err(),
+                "{kind}"
+            );
+            assert!(server.requests().is_empty(), "{kind}");
+            assert_eq!(transport_tree(&root), before, "{kind}");
+        }
+    }
+
+    #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+    async fn combined_author_and_critic_capacity_stops_publication_and_unchanged_retries() {
+        let critique=json!({"lens":"contradiction","findings":[{"severity":"blocking","claim":"Invitation cancellation needs an explicit decision.","evidence":{"kind":"contradiction","excerpt":"The coordinator sends invitations.","against":"Who can cancel an invitation?"},"question_for_user":framed_value()}]}).to_string();
+        let (temp, engine, server) = ready_draft(
+            document_value(),
+            vec![ScriptedCall::new("reviewer", &critique)],
+        )
+        .await;
+        let root = temp.path().join("project");
+        let config = fs::read_to_string(root.join("qboot.toml"))
+            .unwrap()
+            .replace("documents=[]", "documents=[\"contradiction\"]");
+        engine.write("qboot.toml", config.as_bytes()).unwrap();
+        engine.run(Command::Reload).await.unwrap();
+        let mut ids = engine.project().ids.clone();
+        ids.high_water.insert("Q-VIS".into(), 998);
+        engine
+            .write(crate::project::IDS, ids.write().as_bytes())
+            .unwrap();
+        engine.run(Command::Reload).await.unwrap();
+        let paths = [
+            QUESTIONS,
+            crate::project::IDS,
+            "docs/vision.md",
+            "docs/interview/vision/adhoc.md",
+        ];
+        let before: Vec<_> = paths.iter().map(|p| fs::read(root.join(p)).ok()).collect();
+        let outcome = engine
+            .run(Command::Draft {
+                layer: Layer::Vision,
+            })
+            .await
+            .unwrap();
+        let run_id = match outcome {
+            crate::engine::Outcome::Escalated { run_id, .. } => run_id,
+            other => panic!("two questions cannot share one available ID: {other:?}"),
+        };
+        let ledger_path = crate::review::ledger_path(&run_id);
+        let ledger_bytes = fs::read(root.join(&ledger_path)).unwrap();
+        let ledger: crate::review::Ledger =
+            toml::from_str(std::str::from_utf8(&ledger_bytes).unwrap()).unwrap();
+        assert_eq!(ledger.stop, Some(crate::review::StopReason::IdCapacity));
+        assert_eq!(ledger.status, crate::review::ReviewStatus::NeedsHuman);
+        assert_eq!(ledger.attempts.len(), 1);
+        assert_eq!(ledger.attempts[0].role, "spec-writer");
+        assert_eq!(ledger.attempts[0].findings.len(), 1);
+        assert!(ledger.attempts[0].findings[0].asks());
+        assert!(!ledger.attempts[0].passed);
+        assert!(
+            ledger.attempts[0]
+                .digest
+                .iter()
+                .any(|d| d.starts_with("ids.batch_capacity"))
+        );
+        let retry = engine
+            .run(Command::ResolveEscalation {
+                run_id: run_id.clone(),
+                action: crate::conduct::EscalationAction::RetryWithNote {
+                    note: "Preserve both decisions.".into(),
+                },
+            })
+            .await;
+        assert!(
+            matches!(retry, Ok(crate::engine::Outcome::Escalated {run_id: ref id,..}) if id == &run_id),
+            "an unchanged allocator failure cannot be sent to a repairer: {retry:?}"
+        );
+        assert_eq!(fs::read(root.join(&ledger_path)).unwrap(), ledger_bytes);
+        for (path, bytes) in paths.iter().zip(before) {
+            assert_eq!(fs::read(root.join(path)).ok(), bytes);
+        }
+        assert!(!crate::execution::publication::pending(&root));
+        assert_eq!(server.requests().len(), 5);
+        assert!(server.failures().is_empty(), "{:?}", server.failures());
+    }
 }

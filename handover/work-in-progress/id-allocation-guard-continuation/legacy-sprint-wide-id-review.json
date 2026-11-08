@@ -1,0 +1,190 @@
+[
+  {
+    "hash": "b7c4ac4934161932a40d7865422b2853a4c42b11d2b8e720d9339e39dd2494a8",
+    "body": {
+      "version": 1,
+      "run_id": "20261108073800-task_cards-b9fa",
+      "prepared_at": "2026-11-08T07:38:01Z",
+      "inputs": {
+        "design": {
+          "approvals": {
+            "architecture": "sha256:b328445dfa494fb4ca4a2215c39fb50fefa92196e55a8ec5d4ee5af82b96ac2d",
+            "backlog": "sha256:a158a5a0d464c0dba9d9b2bdc84f76bd48c1f567f7f21b49e88d10a90b8d6303",
+            "contracts": "sha256:3618a7515871e16db81fb77da910ade0328d16c3e23468d129497532fd353e0a",
+            "vision": "sha256:ee1f372065b43b7b41ec7a4139da3e2047120fdd6145600984686bc6e9ed7a01"
+          },
+          "policyHash": "60bc38066c3eef153904896307c74a536f19d177365d1d6d22b4b51bdc322ef6"
+        },
+        "files": {
+          "CONVENTIONS.md": "9c2f9fdcd03594c3c480e741c7b0311d8d172f46e92523fc91de53fdc6611c65:0",
+          "Cargo.toml": "31acb3342bbd2f4dd0afab85f83c3302fc0216db0038273a09cd0ac33889e3b2:0",
+          "backlog/backlog.toml": "3bfcc561283e15597635efbb8b64ccaef80f0fba959fad115a7c7533a90a6e7f:0",
+          "backlog/stories/STORY-001.md": "f83ef827f2738667286e8433cf1b5abede11478e1425361422894bd55b6a2bbd:0",
+          "docs/architecture.md": "b99ec513bf32cd690e002be995ce4c0993fb49568790736703369071349004c8:0",
+          "docs/assumptions.md": "cbca7f4e2eb9a01d0b0f05bcc49082ee9ff8191c6dd9fb28cd646b7f810dd941:0",
+          "docs/assumptions.toml": "fd91808252ed549ca43966106a64f58162ce2a43a74f94362950d4bd9a16282b:0",
+          "docs/intake.md": "5d7c72476483cc2c49c1b2aa24d5ccb23bd27243ec9fa3930bf358fcd2c0cb73:0",
+          "docs/questions.md": "f98fa85462b0b39a9a84e556ced8ad38550ca04d740e5914ce98e138334f7426:0",
+          "docs/questions.toml": "504128c5f3980b1a73d72c9cd9956c2775ccd044052f51dd966f5d1b832f51a4:0",
+          "docs/requirements.md": "c51b59d00d05c682e39372dee667dda3332148bdfee03d8ef55f2e87620a1b97:0",
+          "docs/requirements.toml": "9c45357fa5beb57cb85f31f79fe9c4aebadedb815b1cc45a0b822e775d384f46:0",
+          "qboot.toml": "ffa8cb4989b0b0f58c7573a9a612e360e4c0b069fe5132cf82e3b9ef85f41351:0",
+          "scripts/check.sh": "c34927a1ef2fe87b446aba740916715a11db2444b799d30f84ecef7d91b6b117:0",
+          "src/lib.rs": "a33db20869249b28af01c8e0cde00b70a603f5aa4bb715aae2044b84dbdd9c8e:0"
+        }
+      },
+      "original_state": "schema_version = 1\n\n[project]\nphase = \"backlog\"\nsprint0_ready = false\n\n[layer.architecture]\nstate = \"approved\"\nrounds = 1\nreview_attempts = 0\napproved_at = \"2026-11-05T10:00:00Z\"\napproved_hash = \"sha256:b328445dfa494fb4ca4a2215c39fb50fefa92196e55a8ec5d4ee5af82b96ac2d\"\nartifacts = [\"docs/architecture.md\", \"docs/assumptions.toml#ARC\", \"docs/requirements.toml#ARC\"]\nopen_questions = 0\n\n[layer.architecture.artifact_hashes]\n\"docs/architecture.md\" = \"b99ec513bf32cd690e002be995ce4c0993fb49568790736703369071349004c8\"\n\"docs/assumptions.toml#ARC\" = \"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\"\n\"docs/requirements.toml#ARC\" = \"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\"\n\n[layer.backlog]\nstate = \"approved\"\nrounds = 1\nreview_attempts = 0\napproved_at = \"2026-11-05T10:00:00Z\"\napproved_hash = \"sha256:a158a5a0d464c0dba9d9b2bdc84f76bd48c1f567f7f21b49e88d10a90b8d6303\"\nartifacts = [\"backlog/backlog.toml\", \"backlog/stories/STORY-001.md\", \"docs/assumptions.toml#BLG\", \"docs/assumptions.toml#STY\", \"docs/requirements.toml#BLG\", \"docs/requirements.toml#STY\"]\nopen_questions = 0\n\n[layer.backlog.artifact_hashes]\n\"backlog/backlog.toml\" = \"3bfcc561283e15597635efbb8b64ccaef80f0fba959fad115a7c7533a90a6e7f\"\n\"backlog/stories/STORY-001.md\" = \"f83ef827f2738667286e8433cf1b5abede11478e1425361422894bd55b6a2bbd\"\n\"docs/assumptions.toml#BLG\" = \"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\"\n\"docs/assumptions.toml#STY\" = \"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\"\n\"docs/requirements.toml#BLG\" = \"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\"\n\"docs/requirements.toml#STY\" = \"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\"\n\n[layer.contracts]\nstate = \"approved\"\nrounds = 1\nreview_attempts = 0\napproved_at = \"2026-11-05T10:00:00Z\"\napproved_hash = \"sha256:3618a7515871e16db81fb77da910ade0328d16c3e23468d129497532fd353e0a\"\nartifacts = [\"docs/assumptions.toml#CON\", \"docs/requirements.toml#CON\"]\nopen_questions = 0\n\n[layer.contracts.artifact_hashes]\n\"docs/assumptions.toml#CON\" = \"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\"\n\"docs/requirements.toml#CON\" = \"2980b1517542d325cbdd12214f822884c4cabe5bad07a36dca80b47422005cfd\"\n\n[layer.vision]\nstate = \"approved\"\nrounds = 1\nreview_attempts = 0\napproved_at = \"2026-11-05T10:00:00Z\"\napproved_hash = \"sha256:ee1f372065b43b7b41ec7a4139da3e2047120fdd6145600984686bc6e9ed7a01\"\nartifacts = [\"docs/assumptions.toml#VIS\", \"docs/requirements.toml#VIS\"]\nopen_questions = 0\n\n[layer.vision.artifact_hashes]\n\"docs/assumptions.toml#VIS\" = \"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\"\n\"docs/requirements.toml#VIS\" = \"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\"\n",
+      "original_ids_source": "[high_water]\nE = 1\nR-CON = 1\nSTORY = 1\nTASK = 999\n",
+      "original_ids": {
+        "high_water": {
+          "E": 1,
+          "R-CON": 1,
+          "STORY": 1,
+          "TASK": 999
+        }
+      },
+      "reserved_ids": {
+        "high_water": {
+          "E": 1,
+          "R-CON": 1,
+          "STORY": 1,
+          "TASK": 1000
+        }
+      },
+      "predecessor": null,
+      "context_metadata": {
+        ".qboot/execution/sprint-0.json": "absent"
+      },
+      "value": {
+        "tasks": [
+          {
+            "behaviour": [
+              {
+                "text": "Expose addition",
+                "traces": [
+                  "R-CON-001"
+                ]
+              }
+            ],
+            "context_files": [
+              "CONVENTIONS.md"
+            ],
+            "contract": {
+              "code": "pub fn add(a: i32, b: i32) -> i32;",
+              "language": "rust"
+            },
+            "depends_on": [],
+            "edge_cases": [],
+            "est_lines": 30,
+            "files": [
+              "src/lib.rs",
+              "new:tests/add.rs"
+            ],
+            "key": "tmp:1",
+            "story": "sprint0",
+            "tests": [
+              {
+                "covers": [
+                  "R-CON-001"
+                ],
+                "name": "adds_values"
+              }
+            ],
+            "title": "Connect addition"
+          }
+        ]
+      },
+      "files": [
+        {
+          "path": "sprints/sprint-0/tasks/TASK-1000.md",
+          "content": "<!-- qboot:task id=TASK-1000 story=sprint0 size=30 depends=\"\" -->\n# TASK-1000 Connect addition\n\n## Files touched\n- src/lib.rs\n- new:tests/add.rs\n\n## Contract\n```rust\npub fn add(a: i32, b: i32) -> i32;\n```\nTraces: [R-CON-001]\n\n## Behaviour\n1. Expose addition [R-CON-001]\n\n## Tests\n- adds_values [R-CON-001]\n\n## Edge cases\n\n## Definition of done\n- scripts/check.sh passes\n\n## Context budget\n- CONVENTIONS.md\n"
+        },
+        {
+          "path": "sprints/sprint-0/plan.md",
+          "content": "# Sprint 0 — Walking skeleton\n\nConnect one minimal end-to-end path through every architecture container. Business rules remain in the backlog.\n\n## Tasks in dependency order\n- [TASK-1000](tasks/TASK-1000.md)\n\n## Verification\n\nRun the task tests against generated stubs first, freeze accepted tests, then implement and run scripts/check.sh.\n"
+        }
+      ],
+      "note": null,
+      "review_reason": null
+    }
+  },
+  {
+    "runId": "20261108073800-task_cards-b9fa",
+    "artifact": ".qboot/sprints/sprint-0/proposal.json",
+    "kind": "task_cards",
+    "authorRole": "task-carder",
+    "scope": "sprint0-proposal",
+    "startedAt": "2026-11-08T07:38:00Z",
+    "maxAttempts": 2,
+    "attempts": [
+      {
+        "n": 1,
+        "role": "task-carder",
+        "callId": "01M6X1FFVB7A0KHXMKWS8QMVYZ",
+        "artifactHash": "eed34c74dc98c4052a20a8057d6cae1960ac760d49fb0bcf23a858d8c3c4088c",
+        "summary": "first draft",
+        "failingChecks": 0,
+        "signature": null,
+        "passed": true,
+        "digest": [],
+        "lenses": [
+          "completeness"
+        ]
+      }
+    ],
+    "status": "accepted",
+    "stop": null,
+    "notes": [],
+    "finishedAt": "2026-11-08T07:38:01Z",
+    "frozenInputs": {
+      "design": {
+        "approvals": {
+          "architecture": "sha256:b328445dfa494fb4ca4a2215c39fb50fefa92196e55a8ec5d4ee5af82b96ac2d",
+          "backlog": "sha256:a158a5a0d464c0dba9d9b2bdc84f76bd48c1f567f7f21b49e88d10a90b8d6303",
+          "contracts": "sha256:3618a7515871e16db81fb77da910ade0328d16c3e23468d129497532fd353e0a",
+          "vision": "sha256:ee1f372065b43b7b41ec7a4139da3e2047120fdd6145600984686bc6e9ed7a01"
+        },
+        "policyHash": "60bc38066c3eef153904896307c74a536f19d177365d1d6d22b4b51bdc322ef6"
+      },
+      "files": {
+        "CONVENTIONS.md": "9c2f9fdcd03594c3c480e741c7b0311d8d172f46e92523fc91de53fdc6611c65:0",
+        "Cargo.toml": "31acb3342bbd2f4dd0afab85f83c3302fc0216db0038273a09cd0ac33889e3b2:0",
+        "backlog/backlog.toml": "3bfcc561283e15597635efbb8b64ccaef80f0fba959fad115a7c7533a90a6e7f:0",
+        "backlog/stories/STORY-001.md": "f83ef827f2738667286e8433cf1b5abede11478e1425361422894bd55b6a2bbd:0",
+        "docs/architecture.md": "b99ec513bf32cd690e002be995ce4c0993fb49568790736703369071349004c8:0",
+        "docs/assumptions.md": "cbca7f4e2eb9a01d0b0f05bcc49082ee9ff8191c6dd9fb28cd646b7f810dd941:0",
+        "docs/assumptions.toml": "fd91808252ed549ca43966106a64f58162ce2a43a74f94362950d4bd9a16282b:0",
+        "docs/intake.md": "5d7c72476483cc2c49c1b2aa24d5ccb23bd27243ec9fa3930bf358fcd2c0cb73:0",
+        "docs/questions.md": "f98fa85462b0b39a9a84e556ced8ad38550ca04d740e5914ce98e138334f7426:0",
+        "docs/questions.toml": "504128c5f3980b1a73d72c9cd9956c2775ccd044052f51dd966f5d1b832f51a4:0",
+        "docs/requirements.md": "c51b59d00d05c682e39372dee667dda3332148bdfee03d8ef55f2e87620a1b97:0",
+        "docs/requirements.toml": "9c45357fa5beb57cb85f31f79fe9c4aebadedb815b1cc45a0b822e775d384f46:0",
+        "qboot.toml": "ffa8cb4989b0b0f58c7573a9a612e360e4c0b069fe5132cf82e3b9ef85f41351:0",
+        "scripts/check.sh": "c34927a1ef2fe87b446aba740916715a11db2444b799d30f84ecef7d91b6b117:0",
+        "src/lib.rs": "a33db20869249b28af01c8e0cde00b70a603f5aa4bb715aae2044b84dbdd9c8e:0"
+      }
+    },
+    "metadataInputs": {
+      ".qboot/execution/sprint-0.json": "absent",
+      ".qboot/ids.toml": "1ccb71e257bf985683cc1fc51cc1ce0339db70d93fe8849310441645bf1e2711:644",
+      ".qboot/prompts/repairer.md": "absent",
+      ".qboot/prompts/reviewer.md": "absent",
+      ".qboot/prompts/task-carder.md": "absent",
+      ".qboot/review/20261108073800-task_cards-b9fa.artifact.json": "absent",
+      ".qboot/review/20261108073800-task_cards-b9fa.toml": "absent",
+      ".qboot/sprints/sprint-0/proposal.json": "absent",
+      ".qboot/state.toml": "b832bccbe161baa9294b7cc1b402df7b7a5afab8db7e70e6fd4351feedb9481d:644",
+      "CONVENTIONS.md": "9c2f9fdcd03594c3c480e741c7b0311d8d172f46e92523fc91de53fdc6611c65:644",
+      "backlog/stories/STORY-001.md": "f83ef827f2738667286e8433cf1b5abede11478e1425361422894bd55b6a2bbd:644",
+      "docs/architecture.md": "b99ec513bf32cd690e002be995ce4c0993fb49568790736703369071349004c8:644"
+    },
+    "planIds": {
+      "high_water": {
+        "E": 1,
+        "R-CON": 1,
+        "STORY": 1,
+        "TASK": 999
+      }
+    }
+  }
+]

@@ -96,3 +96,50 @@ a folder-copy simulation alone is insufficient.
 Whole-feature Qwen-only implementation qualification, cited wiki synthesis, feature
 LLD promotion/microtasks, evolving skills/guards and sprint review/close remain
 separate required work. Do not restart the stopped SMTP pilot from this note.
+
+## Next implementation constraints from the actual input APIs
+
+The 8 November allocation qualification leaves these sources unchanged. The
+following are implementation dependencies, not delivered operations or approval
+to activate the incomplete flow.
+
+`TextSource::capture` and `InformationRequest::new` both reject blank text. An
+answer clear can contain empty or whitespace-only raw bytes, so it must not be
+smuggled through information intake, given invented extracted text, or represented
+by reusing the prior answer's positive citation. Retain its exact raw bytes and
+question binding in an explicit clear event. A clear withdraws the current answer;
+it supplies no supporting factual passage. Existing nonempty extraction rules
+and old source/receipt hashes must stay intact.
+
+The current input event/checkpoint structures use version 1, deny unknown fields
+and require a nonempty UTF-8 receipt for every event. A compatible answer-capable
+event must explicitly distinguish answer, information and clear operations. Old
+version-1 encodings and hashes remain readable unchanged. New evidence versions
+must bind the committed event and actual AnswerBinding, not only the raw receipt.
+Repeated identical text under a changed premise is a different answer version.
+
+Use small implementation units with executable boundaries:
+
+1. Initialization-backed input activation and a known durable prefix. Ordinary
+   opening cannot create an absent anchor, reset history or adopt a manually
+   written checkpoint. Production activation remains off during this unit.
+2. Compatible event decoding, exact raw/binding retention, request idempotence and
+   predecessor checks for answer, correction and clear. Positive and tampered
+   replay controls must cover both old information events and new event types.
+3. One recoverable owner for the event, current-input checkpoint, canonical round,
+   question/status views and known prefix. Do not commit an input through the
+   independent information writer while another owner is projecting its answer.
+   Test every write boundary, outside edits, missing originals and read-only open.
+4. Engine requests and scoped UI drafts that retain the request ID, predecessor,
+   semantic fingerprint and pair/reference seen when editing starts. Navigation,
+   reload or submit cannot silently refresh that context and overwrite the draft.
+5. Event-aware analysis that selects exact committed versions, treats a clear as
+   withdrawal, and retains the real analysis cursor with the reviewed canonical
+   changes. Switch the category-cap action only when information reaches this
+   same complete flow without allocating a synthetic question.
+
+The generation journal currently permits status changes alone for an existing
+question. A meaning/reference successor needs its own genuine reviewed producer
+and retained predecessor before activation. Old answer events remain historical
+evidence; they cannot become answers to the successor premise merely because the
+question ID or raw answer text stayed the same.

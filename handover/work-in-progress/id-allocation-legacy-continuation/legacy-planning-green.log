@@ -1,0 +1,22 @@
+   Compiling qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+   Compiling qboot-testkit v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-testkit)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 6.43s
+     Running tests/planning.rs (target/debug/deps/planning-b6825c843d5209f8)
+
+running 13 tests
+test g8_requires_each_contract_transition_and_accepts_coverage_across_stories ... ok
+test g10_checks_lines_context_and_symlink_escape ... ok
+test reorder_preserves_priority_and_unknown_fields_and_cannot_change_column ... ok
+test oversized_task_is_sent_back_to_carder_once_then_escalates ... ok
+test split_test_and_card_round_trip_without_replacing_human_sections ... ok
+test sprint0_trace_diagnostic_identifies_the_invalid_reference_not_the_valid_one ... ok
+test story_questions_and_requirements_have_explicit_scope_and_global_ids ... ok
+test story_role_context_resolves_referenced_requirements_without_unrelated_content ... ok
+test story_set_review_decisions_become_tracked_questions ... ok
+test reviewed_split_and_refinement_approve_backlog_and_freeze_story_edits ... ok
+test task_cover_schema_matches_test_list_lifecycle_refs ... ok
+test story_wireframes_are_reviewed_scoped_and_versioned ... ok
+test test_list_review_question_blocks_ready_and_automatic_backlog_review ... ok
+
+test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.88s
+

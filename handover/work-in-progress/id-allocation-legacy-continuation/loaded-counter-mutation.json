@@ -1,0 +1,15 @@
+{
+  "source_file": "crates/qboot-core/src/conduct/id_capacity.rs",
+  "guard": "Read and validate the actual allocator before starting any model task, even if loaded counters remain valid.",
+  "mutation": "Remove only the actual-file admission from the shared allocator admission; retain loaded-counter validation and all test assertions.",
+  "negative_exit_code": 101,
+  "negative_observation": "The malformed on-disk allocator reaches the mock model despite valid loaded counters; the no-request oracle fails. Missing files are independently refused by context assembly.",
+  "original_sha256": "d27c8308e9b8bc7d4c5974172373146f3fa575f0fc9b45da3be7bb2ab698ddd4",
+  "restored_sha256": "d27c8308e9b8bc7d4c5974172373146f3fa575f0fc9b45da3be7bb2ab698ddd4",
+  "exact_restoration": true,
+  "positive_checks": [
+    "loaded-counter-control/loaded-counter-positive-before.log",
+    "loaded-counter-control/loaded-counter-positive-restored.log"
+  ],
+  "M11_complete": false
+}

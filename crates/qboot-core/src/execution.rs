@@ -291,6 +291,7 @@ impl DesignInputs {
             ),
             ("conduct_sprint", include_str!("conduct/sprint.rs")),
             ("ids", include_str!("ids.rs")),
+            ("id_capacity", include_str!("conduct/id_capacity.rs")),
             (
                 "conduct_publication",
                 include_str!("conduct/publication.rs"),

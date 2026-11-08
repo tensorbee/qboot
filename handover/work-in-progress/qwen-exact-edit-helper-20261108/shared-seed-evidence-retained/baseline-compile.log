@@ -1,0 +1,5 @@
+
+   Compiling exact_edit_fixture v0.0.0 (/private/tmp/qboot-qwen-dev-20261108-exact/project-none)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.47s
+  Executable unittests src/lib.rs (target/debug/deps/exact_edit_fixture-00707748eb035a02)
+  Executable tests/acceptance.rs (target/debug/deps/acceptance-73b59c429214beb1)

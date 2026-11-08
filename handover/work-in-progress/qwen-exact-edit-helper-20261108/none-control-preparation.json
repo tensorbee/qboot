@@ -1,0 +1,18 @@
+{
+  "hypothesis": "The server advertises false and named low/medium/xhigh controls. After low exhausts the unchanged role output limit, test explicit disabled thinking in a separate real-Engine fixture.",
+  "changed_setting": "reasoning_effort: low -> none",
+  "unchanged": "Contract, conventions, independent oracles, prompts, role output caps, model alias and all root application sources.",
+  "separate_project": "/private/tmp/qboot-qwen-dev-20261108-exact/project-none",
+  "source_sha256": "16301f802f11775e19c1f1579d0e59460ee543883a8c029f7bce41b419eb1f3f",
+  "source_documents": [
+    {
+      "title": "Ollama thinking discovery",
+      "url": "https://docs.ollama.com/capabilities/thinking"
+    },
+    {
+      "title": "Installed-version OpenAI reasoning conversion source",
+      "url": "https://raw.githubusercontent.com/ollama/ollama/v0.40.15/openai/openai.go"
+    }
+  ],
+  "limits": "One observational comparison, not a randomized causal result or a production default change. The first stopped fixture remains untouched. No accepted helper or whole-feature qualification yet."
+}

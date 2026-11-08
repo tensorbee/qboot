@@ -1,0 +1,3 @@
+EVENT {"type":"review","progress":{"runId":"20261108081108-task_cards-d75a","artifact":".qboot/sprints/sprint-0/proposal.json","state":"author","attempt":1,"maxAttempts":2,"failing":0,"lens":null}}
+EVENT {"type":"model","activity":{"type":"started","callId":"01M6X3C50ZSW3M99EFX944096P","role":"task-carder","estPromptTokens":1494,"budget":13660}}
+Error: the model hit its 6000-token output limit before completing a usable answer; reasoning used much of that allowance. Try a smaller question batch, a supported lower reasoning setting in [model.extra_body], or a larger role output allowance

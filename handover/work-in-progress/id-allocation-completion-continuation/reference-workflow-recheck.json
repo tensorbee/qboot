@@ -1,0 +1,74 @@
+{
+  "scope": "Read-only follow-up to the operator-requested workflow study. These are implementation recommendations, not qualified qboot runtime capabilities or new operator approvals.",
+  "source_root": "/Users/atulsharma/Documents/projects/swat-source/aml-cleanroom",
+  "sources": [
+    {
+      "path": "AGENTS.md",
+      "sha256": "fdd435924a20e6c6fc902f538bc356949d2d15c9b31e78efab8372c7392d46e0",
+      "bytes": 13749
+    },
+    {
+      "path": "CLAUDE.md",
+      "sha256": "433f5da9def5a13ac867e36fcad2dbe6fb8680f655c52cc193f42f66182160d9",
+      "bytes": 18501
+    },
+    {
+      "path": ".claude/WORKFLOW.md",
+      "sha256": "2069e39b691ba29ae701ac43fdc20748447227c49718479613360c58c5e9cdc8",
+      "bytes": 37038
+    },
+    {
+      "path": ".claude/commands/run-sprint.md",
+      "sha256": "f2356c192d2558c77bbb4aa99b87fee4b8dd52e8b5e04777240ec267c63cfd54",
+      "bytes": 59730
+    },
+    {
+      "path": ".claude/commands/close-sprint.md",
+      "sha256": "843cba370e630d369cec3c348586f9b7f9ccb7115d47310b533bfc810ad5dacc",
+      "bytes": 24586
+    },
+    {
+      "path": ".claude/commands/microscope.md",
+      "sha256": "a6c89dd9d68f5b3098f715e4c946735ccd36564b9c214519d89994d899cc047a",
+      "bytes": 11013
+    },
+    {
+      "path": ".claude/commands/verify.md",
+      "sha256": "76365336361ef902ee1d9a447ac8f451837a52bee7a2100fd466495cade6f8d2",
+      "bytes": 118703
+    },
+    {
+      "path": ".claude/commands/sprint-review.md",
+      "sha256": "ed1c9268f118e959a8e0d9e918f3d450d7383762305d6a947ec0f204a9f30a7d",
+      "bytes": 5528
+    }
+  ],
+  "findings": [
+    {
+      "source": ".claude/commands/run-sprint.md",
+      "observation": "Per-story work selects guards from changed inputs; consolidated workspace verification belongs to the settled sprint head.",
+      "qboot_adaptation": "Bind each microtask to an independently derived required guard population. Reuse passing evidence only for exact subject, runner, policy and environment versions; require the broad final sprint gate."
+    },
+    {
+      "source": "CLAUDE.md",
+      "observation": "A test timeout does not prove the process stopped, and a per-process test-thread flag does not serialize shared databases.",
+      "qboot_adaptation": "Use durable run identity and resource ownership. Resume or explicitly stop the known process rather than launching a duplicate after a UI or tool timeout."
+    },
+    {
+      "source": "AGENTS.md",
+      "observation": "The Git index and stash are shared across worktrees/agents and cannot isolate concurrent ownership.",
+      "qboot_adaptation": "Keep approved execution serial by default and bind each writer to an exclusive workspace. Git commit, merge, tag and push remain separate explicit operator actions."
+    },
+    {
+      "source": ".claude/commands/microscope.md",
+      "observation": "Pre-completion review examines the actual working diff; it does not require a completed as-built record first.",
+      "qboot_adaptation": "Review a settled task/feature snapshot before completion. Retain exact source and proving evidence for every applicable lens, including prose and terminology obligations."
+    },
+    {
+      "source": ".claude/commands/close-sprint.md",
+      "observation": "The reference close command includes Git merge/tag/push operations after its explicit invocation.",
+      "qboot_adaptation": "Do not copy that action policy. The operator already chose qboot sprint closure to update delivery/design records only; Git actions remain separately explicit."
+    }
+  ],
+  "domain_policy": "The reference PHI/zone/crypto controls are domain-specific. Generate or adapt them only when the qboot-managed project actually requires them; do not impose medical-domain policy on every project."
+}

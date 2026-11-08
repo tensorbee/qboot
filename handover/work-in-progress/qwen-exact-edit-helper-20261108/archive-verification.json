@@ -1,0 +1,7 @@
+{
+  "files_checked": 82,
+  "mismatches": [],
+  "archive_sha256": "83fa6052a79d76941ff1315ca483dc543919b9fe43bfc921fb0ac5c1e6812aee",
+  "path_types": "Only safe relative directories and regular files.",
+  "limitation": "The documented low-case startup-log loss remains; successful archive verification does not recreate it."
+}

@@ -1,0 +1,20 @@
+   Compiling qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+   Compiling qboot-testkit v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-testkit)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 6.89s
+     Running unittests src/lib.rs (target/debug/deps/qboot_core-42371714ff1a0ef5)
+
+running 1 test
+
+thread 'conduct::question_publication::tests::combined_author_and_critic_capacity_stops_publication_and_unchanged_retries' (5363440) panicked at crates/qboot-core/src/conduct/question_publication.rs:7111:9:
+an unchanged allocator failure cannot be sent to a repairer: Err(Refused("spec-writer task template needs parameter `required_headings`; this call was not sent"))
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+test conduct::question_publication::tests::combined_author_and_critic_capacity_stops_publication_and_unchanged_retries ... FAILED
+
+failures:
+
+failures:
+    conduct::question_publication::tests::combined_author_and_critic_capacity_stops_publication_and_unchanged_retries
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 491 filtered out; finished in 1.44s
+
+error: test failed, to rerun pass `-p qboot-core --lib`

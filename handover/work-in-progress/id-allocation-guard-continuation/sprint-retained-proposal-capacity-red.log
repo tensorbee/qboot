@@ -1,0 +1,20 @@
+   Compiling qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+   Compiling qboot-testkit v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-testkit)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 6.90s
+     Running unittests src/lib.rs (target/debug/deps/qboot_core-42371714ff1a0ef5)
+
+running 1 test
+
+thread 'conduct::sprint::tests::a_retained_real_wide_id_sprint_proposal_cannot_be_loaded_or_approved' (5718124) panicked at crates/qboot-core/src/conduct/sprint.rs:450:9:
+a retained, genuine old review still must obey the supported task namespace
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+test conduct::sprint::tests::a_retained_real_wide_id_sprint_proposal_cannot_be_loaded_or_approved ... FAILED
+
+failures:
+
+failures:
+    conduct::sprint::tests::a_retained_real_wide_id_sprint_proposal_cannot_be_loaded_or_approved
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 502 filtered out; finished in 0.05s
+
+error: test failed, to rerun pass `-p qboot-core --lib`

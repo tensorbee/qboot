@@ -1,0 +1,7 @@
+{
+  "fixture_correction": "Add only the required form=module document marker so contracts:for:sprint0 includes the existing exact API and rules. No target code, generated card or oracle is repaired by the frontier model.",
+  "reasoning_setting": "none",
+  "source_sha256": "856d2dbece824001a391b82abc9c8ed411506a00de9f4cdbbe6c2314b69db045",
+  "prior_cases": "Both stopped cases remain untouched; earlier missing-contract packets are preserved.",
+  "scope": "Manually specified development primitive, not automatic feature-planning qualification."
+}

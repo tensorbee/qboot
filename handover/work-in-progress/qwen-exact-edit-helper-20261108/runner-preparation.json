@@ -1,0 +1,10 @@
+{
+  "scope": "Manually specified isolated development helper through qboot Engine. Not automatic LLD/task-boundary or whole-feature qualification.",
+  "base_archive_sha256": "3288e6ab324733d314e0e7617c6090c18ba7110a6f76e335e8275666c1f4c6e7",
+  "independent_harness_sha256": "78415c81638442390fecf11fe20ca59c0eb58044c9c870b88551e822504b9881",
+  "adapted_oracle_sha256": "793b4f3c5782bc33ccd504c3a0af41717122c22a8b22fa0e780618d5ee2c3d10",
+  "oracle_adaptation": "Module import only; every test body and assertion retained unchanged.",
+  "runner_source_sha256": "e858b9c4b2c70f2004324d7d243e67c3aa06d3dc80d2dc458275d835470dd21e",
+  "scratch_project": "/private/tmp/qboot-qwen-dev-20261108-exact/project",
+  "accepted_Qwen_helpers_before_run": 6
+}

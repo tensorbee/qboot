@@ -1,0 +1,5 @@
+{
+  "harness_sha256": "78415c81638442390fecf11fe20ca59c0eb58044c9c870b88551e822504b9881",
+  "scope": "Development coding helper with a manually specified primitive. Not qboot-generated LLD/microtasks or whole-feature Qwen qualification.",
+  "approved_direction": "Operator chose bounded exact edits on 8 November; the primitive alone does not confer path, source-version, approval or write authority."
+}

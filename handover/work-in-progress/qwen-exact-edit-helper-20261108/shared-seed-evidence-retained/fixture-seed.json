@@ -1,0 +1,12 @@
+{
+  "humanApprovalClaim": false,
+  "independentTests": "tests/acceptance.rs",
+  "independentTestsSha256": "793b4f3c5782bc33ccd504c3a0af41717122c22a8b22fa0e780618d5ee2c3d10",
+  "initialImplementation": "deliberately incorrect error-only reconstruction",
+  "kind": "development_fixture_seed",
+  "maxImplementationLines": 150,
+  "preexistingCiEntrypoint": "scripts/ci.sh",
+  "purpose": "bounded local-Qwen exact edit reconstruction experiment",
+  "realModelReviewClaim": false,
+  "signature": "pub fn reconstruct(source: &str, edits: &[(&str, &str)], max_bytes: usize) -> Result<String, String>;"
+}

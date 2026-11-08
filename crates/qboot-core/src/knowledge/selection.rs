@@ -237,6 +237,9 @@ pub(crate) fn question_changes(
     input: Option<&str>,
     created: &str,
 ) -> Result<Changes, CoreError> {
+    project
+        .ids
+        .check_capacity(&format!("Q-{}", crate::interview::code(&b.scope)), 1)?;
     let mut p = project.clone();
     let mut ids = p.ids.clone();
     let mut changes = Changes::default();

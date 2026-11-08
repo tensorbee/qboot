@@ -1,6 +1,33 @@
 # M10 approved — M11 in progress
 
-Latest verified checkpoint: complete selected-finding question publication passes
+Latest local-Qwen follow-up: three isolated exact-edit helper cases stopped
+without an accepted plan or implementation. Six real calls used at most 2,451
+input tokens; a complete-context case was blocked for proposing a write to the
+read-only oracle. The fixture/context and evidence-retention limits are explicit
+in the [stopped helper report](handover/work-in-progress/qwen-exact-edit-helper-20261108/README.md). Accepted helper count
+stays six. Bounded exact edits are operator-approved but still require implementation.
+
+Latest verified checkpoint: complete ID-allocation guards and local transport controls
+pass full CI in 1438.1s against 760 matching source/configuration inputs
+(503 core unit, 61 UI, 232 browser/performance checks; keypress p95
+5 ms, scroll 60.00 fps). The 26.77 MiB macOS app passes strict local
+signature verification and real embedded PDF/DOCX jobs. Imported counters refuse
+before model calls while unanchored legacy projects retain inferred IDs; exhausted namespaces stop without publication or pointless
+repair. Complete author/critic populations are checked together and unchanged
+retries retain their actual review. Empty rounds, existing story identities and
+ADR redrafts still work at full counters. An independent actual-file guard
+mutation reaches the mock model and fails its oracle; exact source bytes are
+restored. Real local Git/archive controls preserve strict provenance and expose
+Git's directory/mode loss. Retained Sprint 0 proposals obey the same fixed-width
+checks as new publication, with genuine historical-review refusal controls.
+No product restore/export action is implemented.
+See the [allocation and transport qualification](handover/work-in-progress/id-allocation-legacy-continuation/qualification.json).
+Production generation/typed activation stays off; M11 remains open. The copied
+project restoration flow choice remains pending. Next are lifecycle successors,
+typed intake/event-aware analysis, cited synthesis and guarded feature execution.
+No new real-Qwen helper or whole-feature qualification is claimed.
+
+Earlier verified checkpoint: complete selected-finding question publication passes
 full CI in 1249.3s against 758 matching source/configuration inputs
 (485 core unit, 61 UI, 232 browser/performance checks; keypress p95
 5 ms, scroll 60.03 fps). The 26.69 MiB macOS app passes strict local

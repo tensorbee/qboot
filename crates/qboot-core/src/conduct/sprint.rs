@@ -306,6 +306,174 @@ mod tests {
     }
 
     #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+    async fn sprint_proposal_admission_refuses_a_real_legacy_review_with_wide_task_ids() {
+        let (dir, engine, server) = setup().await;
+        let mut ids = engine.project().ids.clone();
+        ids.high_water.insert("TASK".into(), 999);
+        engine
+            .write(crate::project::IDS, ids.write().as_bytes())
+            .unwrap();
+        engine.reload();
+        let project = engine.project().clone();
+        let params = Params {
+            values: vec![
+                ("layer", "sprint0".into()),
+                ("story_id", "sprint0".into()),
+                ("project_name", project.name.clone()),
+            ],
+        };
+        let mut spec = engine
+            .spec(&project, Kind::Sprint0, proposal::SCOPE, &params, None)
+            .unwrap();
+        // Exercise the actual old review protocol, which checked u32 overflow
+        // but not the three-digit namespace. The calls and review are genuine;
+        // no accepted ledger or model response is manufactured by the test.
+        spec.precheck = Box::new(|value| {
+            crate::sprint0::check(&project, value)
+                .into_iter()
+                .filter(|issue| issue.code != "sprint0.ids")
+                .collect()
+        });
+        let (sink, pump) = engine.sink((
+            spec.budget,
+            spec.repair_budget,
+            spec.critique.as_ref().map_or(0, |c| c.budget),
+        ));
+        let client = engine.client().unwrap();
+        let result = review::run(&client, spec, &sink, CancellationToken::new(), &|_| {})
+            .await
+            .unwrap();
+        drop(sink);
+        pump.await.unwrap();
+        let End::Accepted { value, ledger } = result else {
+            panic!("the historical review must genuinely pass")
+        };
+        assert_eq!(ledger.plan_ids.as_ref(), Some(&ids));
+        assert_eq!(ledger.attempts.len(), 1);
+        assert!(ledger.attempts[0].passed);
+        assert_eq!(server.requests().len(), 2);
+        assert!(server.failures().is_empty(), "{:?}", server.failures());
+        let before = fs::read(dir.path().join(crate::project::IDS)).unwrap();
+        let result = Envelope::new(&project, &ledger, value, None, None);
+        if let Ok(envelope) = &result
+            && let Ok(path) = std::env::var("QBOOT_CAPTURE_LEGACY_SPRINT_REVIEW")
+        {
+            use std::io::Write;
+            let mut file = fs::OpenOptions::new()
+                .write(true)
+                .create_new(true)
+                .open(path)
+                .unwrap();
+            file.write_all(&serde_json::to_vec_pretty(&(envelope, &ledger)).unwrap())
+                .unwrap();
+        }
+        assert!(
+            result.is_err(),
+            "a genuine old accepted review cannot authorize TASK-1000: {result:?}"
+        );
+        assert_eq!(
+            fs::read(dir.path().join(crate::project::IDS)).unwrap(),
+            before
+        );
+        assert!(!publication::pending(dir.path()));
+    }
+
+    #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+    async fn sprint_planning_keeps_its_last_valid_task_id_and_stops_at_exhaustion() {
+        for mark in [998, 999] {
+            let (dir, engine, server) = setup().await;
+            let mut ids = engine.project().ids.clone();
+            ids.high_water.insert("TASK".into(), mark);
+            engine
+                .write(crate::project::IDS, ids.write().as_bytes())
+                .unwrap();
+            engine.reload();
+            let outcome = engine.run(Command::PlanSprint0).await.unwrap();
+            if mark == 998 {
+                let Outcome::PlanProposed { run_id, hash } = outcome else {
+                    panic!("{outcome:?}")
+                };
+                assert_eq!(engine.project().ids.high_water["TASK"], 999);
+                engine
+                    .run(Command::ApproveSprint0 { run_id, hash })
+                    .await
+                    .unwrap();
+                assert!(
+                    dir.path()
+                        .join(crate::sprint0::task_path("TASK-999"))
+                        .exists()
+                );
+                assert_eq!(server.requests().len(), 2);
+            } else {
+                let Outcome::Escalated { run_id, .. } = outcome else {
+                    panic!("{outcome:?}")
+                };
+                let ledger = review::load_ledger(dir.path(), &run_id).unwrap();
+                assert_eq!(ledger.stop, Some(review::StopReason::IdCapacity));
+                assert_eq!(ledger.attempts.len(), 1);
+                assert_eq!(engine.project().ids, ids);
+                assert_eq!(server.requests().len(), 1);
+                assert_eq!(server.remaining(), 1);
+            }
+            assert!(
+                !dir.path()
+                    .join(crate::sprint0::task_path("TASK-1000"))
+                    .exists()
+            );
+            assert!(!publication::pending(dir.path()));
+            assert!(server.failures().is_empty(), "{:?}", server.failures());
+        }
+    }
+
+    #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+    async fn a_retained_real_wide_id_sprint_proposal_cannot_be_loaded_or_approved() {
+        let bytes = include_bytes!(
+            "../../../../handover/work-in-progress/id-allocation-guard-continuation/legacy-sprint-wide-id-review.json"
+        );
+        let (envelope, ledger): (Envelope, Ledger) = serde_json::from_slice(bytes).unwrap();
+        assert_eq!(envelope.body.original_ids.high_water["TASK"], 999);
+        assert_eq!(envelope.body.reserved_ids.high_water["TASK"], 1000);
+        assert_eq!(ledger.status, ReviewStatus::Accepted);
+        assert!(ledger.attempts[0].passed);
+        let (dir, engine, server) = setup().await;
+        // Restore the actual historical reservation, not a fabricated approval.
+        let files = proposal::reservation_files(&envelope, &ledger).unwrap();
+        for file in &files {
+            let path = dir.path().join(&file.path);
+            fs::create_dir_all(path.parent().unwrap()).unwrap();
+            fs::write(path, &file.content).unwrap();
+        }
+        let before: Vec<_> = files
+            .iter()
+            .map(|file| fs::read(dir.path().join(&file.path)).unwrap())
+            .collect();
+        assert!(
+            proposal::load(dir.path(), &ledger.run_id).is_err(),
+            "a retained, genuine old review still must obey the supported task namespace"
+        );
+        let result = engine
+            .run(Command::ApproveSprint0 {
+                run_id: ledger.run_id,
+                hash: envelope.hash,
+            })
+            .await;
+        assert!(
+            matches!(result, Err(ref error) if error.to_string().contains("ID")),
+            "{result:?}"
+        );
+        for (file, bytes) in files.iter().zip(before) {
+            assert_eq!(fs::read(dir.path().join(&file.path)).unwrap(), bytes);
+        }
+        assert!(
+            !dir.path()
+                .join(crate::sprint0::task_path("TASK-1000"))
+                .exists()
+        );
+        assert!(!publication::pending(dir.path()));
+        assert!(server.requests().is_empty());
+    }
+
+    #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
     async fn plan_reservation_and_activation_recover_at_every_write_without_model_calls() {
         for activation in [false, true] {
             for point in 0..=if activation { 7 } else { 8 } {

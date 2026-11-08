@@ -1,0 +1,24 @@
+{
+  "scope": "Canonical ID admission, unchanged retry guards and real local project transport controls; M11 remains open",
+  "source_inputs": 760,
+  "source_manifest_sha256": "f0e1fd77833fc70c9713784e8c157dee759c353532159add3b05c2b3f439325e",
+  "bundle_mib": 26.77,
+  "bundle_size_basis": "Tauri bundle report before local signing",
+  "bundle_logical_file_bytes": 27928718,
+  "application_bytes": 27843488,
+  "application_sha256": "491fd6580ed8903ebdb8e8c566d379273710abd8cea2248efd291adfb8c11918",
+  "signature": "Local ad-hoc; strict verification passed",
+  "worker_sha256": "3da171bdfa4282ced9cfa719a7d05954a2e2cf8a6bcebd3f97a1703be52ca332",
+  "real_jobs": [
+    "PDF: two units",
+    "DOCX: three units"
+  ],
+  "excluded_claims": [
+    "GUI interaction",
+    "notarization",
+    "distribution signing",
+    "Windows/Linux desktop qualification",
+    "production generation activation",
+    "whole-feature Qwen qualification"
+  ]
+}

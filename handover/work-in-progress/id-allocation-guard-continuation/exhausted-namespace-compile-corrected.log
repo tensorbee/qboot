@@ -1,0 +1,13 @@
+   Compiling qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+   Compiling qboot-testkit v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-testkit)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 14.49s
+     Running unittests src/lib.rs (target/debug/deps/qboot_core-42371714ff1a0ef5)
+
+running 4 tests
+test conduct::question_publication::tests::exhausted_question_ids_stop_as_a_project_guard_before_publication ... ok
+test conduct::question_publication::tests::exhausted_requirement_ids_stop_without_repairing_away_owner_information ... ok
+test feature_design::packet::tests::exhausted_or_failed_source_reads_cannot_start_another_disk_read ... ok
+test conduct::question_publication::tests::refinement_replay_refuses_exhausted_or_imported_task_counters_without_allocating ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 487 filtered out; finished in 2.97s
+

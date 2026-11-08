@@ -1,0 +1,14 @@
+   Compiling qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+error[E0599]: no variant, associated function, or constant named `CodeChange` found for enum `conduct::Kind` in the current scope
+   --> crates/qboot-core/src/conduct/id_capacity.rs:79:32
+    |
+ 79 |         Kind::TestList | Kind::CodeChange => {}
+    |                                ^^^^^^^^^^ variant, associated function, or constant not found in `conduct::Kind`
+    |
+   ::: crates/qboot-core/src/conduct.rs:130:1
+    |
+130 | enum Kind {
+    | --------- variant, associated function, or constant `CodeChange` not found for this enum
+
+For more information about this error, try `rustc --explain E0599`.
+error: could not compile `qboot-core` (lib) due to 1 previous error

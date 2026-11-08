@@ -162,13 +162,16 @@ impl SplitInputs {
                 "The saved split has duplicate identities or unknown story links.",
             ));
         }
-        let (mut changes, backlog) =
-            super::artifacts::story_documents(&self.backlog()?, set, ids, |id| {
-                self.files
-                    .get(&super::story_path(id))
-                    .and_then(Option::as_deref)
-                    .and_then(|text| super::StoryDoc::parse(id, text))
-            });
+        let before = self.backlog()?;
+        let (epics, stories) = super::artifacts::new_story_id_counts(&before, set);
+        ids.check_capacity("E", epics)?;
+        ids.check_capacity("STORY", stories)?;
+        let (mut changes, backlog) = super::artifacts::story_documents(&before, set, ids, |id| {
+            self.files
+                .get(&super::story_path(id))
+                .and_then(Option::as_deref)
+                .and_then(|text| super::StoryDoc::parse(id, text))
+        });
         super::artifacts::save_backlog(&mut changes, &backlog);
         Ok(changes)
     }

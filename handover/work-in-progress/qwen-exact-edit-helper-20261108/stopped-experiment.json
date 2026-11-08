@@ -1,0 +1,644 @@
+{
+  "scope": "Stopped, unaccepted development helper experiments through the actual Engine; no implementation or plan was accepted. No automatic LLD/microtask or whole-feature qualification.",
+  "archive": "stopped-fixtures.tar.gz",
+  "archive_sha256": "83fa6052a79d76941ff1315ca483dc543919b9fe43bfc921fb0ac5c1e6812aee",
+  "files": [
+    {
+      "path": "project/.qboot/ids.toml",
+      "sha256": "bd5bbc90ff4c4594446ecfada15d5dca6b898eb2a851692be7c3dddf24b29871",
+      "bytes": 23,
+      "mode": 420
+    },
+    {
+      "path": "project/.qboot/lock",
+      "sha256": "c9d561f02b630162e1029dd0a0c84ff72812ca700f8b5deb866a53eee4f0b58f",
+      "bytes": 6,
+      "mode": 384
+    },
+    {
+      "path": "project/.qboot/log/calls/20261108T081108-task-carder-01M6X3C50ZSW3M99EFX944096P.json",
+      "sha256": "bcec4498288bd2b0bab69445028c010edd39b66c773ff3611d94b04edef1f5ac",
+      "bytes": 37559,
+      "mode": 420
+    },
+    {
+      "path": "project/.qboot/state.toml",
+      "sha256": "0e74994ae8ab46e3f1f26ce9a8d1cbd582ede6512841d5c96941ad53e7302e9b",
+      "bytes": 2882,
+      "mode": 420
+    },
+    {
+      "path": "project/CONVENTIONS.md",
+      "sha256": "6703be48ccc3b858cbe4933866135e8b32bf49e0b1327c24cf604b74767837ea",
+      "bytes": 469,
+      "mode": 420
+    },
+    {
+      "path": "project/Cargo.lock",
+      "sha256": "a94233ccdb2f36431c9fdd0e13c513e2dc09281eac361c65543e098f09871606",
+      "bytes": 162,
+      "mode": 420
+    },
+    {
+      "path": "project/Cargo.toml",
+      "sha256": "e898880b729f6740b72c780aae7bb652e683927a3f3363f3d0ec00f45e621150",
+      "bytes": 79,
+      "mode": 420
+    },
+    {
+      "path": "project/backlog/backlog.toml",
+      "sha256": "f04c00e670d35bc8ab4d898d6411e6197f7628621ace3f2330d5b84ea3fffe5b",
+      "bytes": 165,
+      "mode": 420
+    },
+    {
+      "path": "project/backlog/stories/STORY-001.md",
+      "sha256": "93cdd7da3683182616cf04d20402d561c69526b9ba4b6e71a56cbc57519223b6",
+      "bytes": 439,
+      "mode": 420
+    },
+    {
+      "path": "project/docs/architecture.md",
+      "sha256": "9b19a566e84ff73d1dfd6e0ae1350fafd278b2a8c3d651d86b3daeb3fac3b0fa",
+      "bytes": 271,
+      "mode": 420
+    },
+    {
+      "path": "project/docs/assumptions.md",
+      "sha256": "cbca7f4e2eb9a01d0b0f05bcc49082ee9ff8191c6dd9fb28cd646b7f810dd941",
+      "bytes": 86,
+      "mode": 420
+    },
+    {
+      "path": "project/docs/assumptions.toml",
+      "sha256": "fd91808252ed549ca43966106a64f58162ce2a43a74f94362950d4bd9a16282b",
+      "bytes": 16,
+      "mode": 420
+    },
+    {
+      "path": "project/docs/contracts/catalogue.md",
+      "sha256": "1e65d706a4ff2a4cd0ce0c5d37ae7977a2505938d2899224ed058bb34528f43f",
+      "bytes": 2084,
+      "mode": 420
+    },
+    {
+      "path": "project/docs/intake.md",
+      "sha256": "5a04795575cedda8ac4845081a6fa14f347bd353055834d82f6d790162a74c62",
+      "bytes": 191,
+      "mode": 420
+    },
+    {
+      "path": "project/docs/questions.md",
+      "sha256": "f98fa85462b0b39a9a84e556ced8ad38550ca04d740e5914ce98e138334f7426",
+      "bytes": 82,
+      "mode": 420
+    },
+    {
+      "path": "project/docs/questions.toml",
+      "sha256": "504128c5f3980b1a73d72c9cd9956c2775ccd044052f51dd966f5d1b832f51a4",
+      "bytes": 14,
+      "mode": 420
+    },
+    {
+      "path": "project/docs/requirements.md",
+      "sha256": "52df8b6ef81ec2a7b524721f203903b195495fe7b275edbf3fedf77323d669d6",
+      "bytes": 376,
+      "mode": 420
+    },
+    {
+      "path": "project/docs/requirements.toml",
+      "sha256": "45f3db29ff1f4d2b5c853600610fa9ef79ccd23158d588360a2b32c82dc9e2c4",
+      "bytes": 360,
+      "mode": 420
+    },
+    {
+      "path": "project/qboot.toml",
+      "sha256": "07148ec58f62087bba66e156ecd5e630166c484832271cef8453e138d7f8f00b",
+      "bytes": 380,
+      "mode": 420
+    },
+    {
+      "path": "project/scripts/check.sh",
+      "sha256": "c13adc3d8259619f9cc17613094ee9655402f254113fd3d545f7aa40e60d759d",
+      "bytes": 171,
+      "mode": 420
+    },
+    {
+      "path": "project/scripts/ci.sh",
+      "sha256": "c3b720fa7bd9dd57b34b71bd21a220e55c51be6dfb532365024091bf556440fa",
+      "bytes": 45,
+      "mode": 420
+    },
+    {
+      "path": "project/src/lib.rs",
+      "sha256": "65a79db99d894d77b70f5098e2240e810a565ba441c10113d15957d5e214551b",
+      "bytes": 118,
+      "mode": 420
+    },
+    {
+      "path": "project/tests/acceptance.rs",
+      "sha256": "793b4f3c5782bc33ccd504c3a0af41717122c22a8b22fa0e780618d5ee2c3d10",
+      "bytes": 2750,
+      "mode": 292
+    },
+    {
+      "path": "project-none/.qboot/ids.toml",
+      "sha256": "bd5bbc90ff4c4594446ecfada15d5dca6b898eb2a851692be7c3dddf24b29871",
+      "bytes": 23,
+      "mode": 420
+    },
+    {
+      "path": "project-none/.qboot/lock",
+      "sha256": "3b110888b9df9dc4ac72c532c07feb039a36bcda8f2af0240432fa70da762368",
+      "bytes": 6,
+      "mode": 384
+    },
+    {
+      "path": "project-none/.qboot/log/calls/20261108T081933-task-carder-01M6X3VJEZ5PZ46PA5AGRM9312.json",
+      "sha256": "a501b79a7bb6b0d390f703183b5139300530e552c03e80b8529dc0c729866184",
+      "bytes": 18297,
+      "mode": 420
+    },
+    {
+      "path": "project-none/.qboot/log/calls/20261108T081953-task-carder-01M6X3W56Q77N5WDZPC7DWB9CY.json",
+      "sha256": "ec851026a11d0a36f3172b7b834a3a05ba651112ba1860698ea67609c065b575",
+      "bytes": 21755,
+      "mode": 420
+    },
+    {
+      "path": "project-none/.qboot/review/20261108081933-task_cards-47e0.artifact.json",
+      "sha256": "de90a93c92e91d585ab6ee65875c5ce5b3abec7f20046539a81c6132057635a5",
+      "bytes": 3053,
+      "mode": 384
+    },
+    {
+      "path": "project-none/.qboot/review/20261108081933-task_cards-47e0.toml",
+      "sha256": "4ebdae7f917374afd06835d8f204c319b925372ec6d69bf0ffcebe70c44f4ed7",
+      "bytes": 4523,
+      "mode": 384
+    },
+    {
+      "path": "project-none/.qboot/state.toml",
+      "sha256": "44dbcb2c25d0983c3e89e7cbdd4f9b801a2fe9ed7fe986c40ab205392e7d0f14",
+      "bytes": 3025,
+      "mode": 420
+    },
+    {
+      "path": "project-none/CONVENTIONS.md",
+      "sha256": "6703be48ccc3b858cbe4933866135e8b32bf49e0b1327c24cf604b74767837ea",
+      "bytes": 469,
+      "mode": 420
+    },
+    {
+      "path": "project-none/Cargo.lock",
+      "sha256": "a94233ccdb2f36431c9fdd0e13c513e2dc09281eac361c65543e098f09871606",
+      "bytes": 162,
+      "mode": 420
+    },
+    {
+      "path": "project-none/Cargo.toml",
+      "sha256": "e898880b729f6740b72c780aae7bb652e683927a3f3363f3d0ec00f45e621150",
+      "bytes": 79,
+      "mode": 420
+    },
+    {
+      "path": "project-none/backlog/backlog.toml",
+      "sha256": "f04c00e670d35bc8ab4d898d6411e6197f7628621ace3f2330d5b84ea3fffe5b",
+      "bytes": 165,
+      "mode": 420
+    },
+    {
+      "path": "project-none/backlog/stories/STORY-001.md",
+      "sha256": "93cdd7da3683182616cf04d20402d561c69526b9ba4b6e71a56cbc57519223b6",
+      "bytes": 439,
+      "mode": 420
+    },
+    {
+      "path": "project-none/docs/architecture.md",
+      "sha256": "9b19a566e84ff73d1dfd6e0ae1350fafd278b2a8c3d651d86b3daeb3fac3b0fa",
+      "bytes": 271,
+      "mode": 420
+    },
+    {
+      "path": "project-none/docs/assumptions.md",
+      "sha256": "cbca7f4e2eb9a01d0b0f05bcc49082ee9ff8191c6dd9fb28cd646b7f810dd941",
+      "bytes": 86,
+      "mode": 420
+    },
+    {
+      "path": "project-none/docs/assumptions.toml",
+      "sha256": "fd91808252ed549ca43966106a64f58162ce2a43a74f94362950d4bd9a16282b",
+      "bytes": 16,
+      "mode": 420
+    },
+    {
+      "path": "project-none/docs/contracts/catalogue.md",
+      "sha256": "1e65d706a4ff2a4cd0ce0c5d37ae7977a2505938d2899224ed058bb34528f43f",
+      "bytes": 2084,
+      "mode": 420
+    },
+    {
+      "path": "project-none/docs/intake.md",
+      "sha256": "5a04795575cedda8ac4845081a6fa14f347bd353055834d82f6d790162a74c62",
+      "bytes": 191,
+      "mode": 420
+    },
+    {
+      "path": "project-none/docs/questions.md",
+      "sha256": "f98fa85462b0b39a9a84e556ced8ad38550ca04d740e5914ce98e138334f7426",
+      "bytes": 82,
+      "mode": 420
+    },
+    {
+      "path": "project-none/docs/questions.toml",
+      "sha256": "504128c5f3980b1a73d72c9cd9956c2775ccd044052f51dd966f5d1b832f51a4",
+      "bytes": 14,
+      "mode": 420
+    },
+    {
+      "path": "project-none/docs/reports/reviews/20261108081933-task_cards-47e0-sprint0-proposal.md",
+      "sha256": "5f13c896fb79dfb9ddc1dfb897e35bbb05365488d15d368ba318883ca6c357c4",
+      "bytes": 798,
+      "mode": 420
+    },
+    {
+      "path": "project-none/docs/requirements.md",
+      "sha256": "52df8b6ef81ec2a7b524721f203903b195495fe7b275edbf3fedf77323d669d6",
+      "bytes": 376,
+      "mode": 420
+    },
+    {
+      "path": "project-none/docs/requirements.toml",
+      "sha256": "45f3db29ff1f4d2b5c853600610fa9ef79ccd23158d588360a2b32c82dc9e2c4",
+      "bytes": 360,
+      "mode": 420
+    },
+    {
+      "path": "project-none/qboot.toml",
+      "sha256": "1e3daa429e423c6b494961a7d8ea297d31d6c1513b0d8a323023a403c48bc4ca",
+      "bytes": 381,
+      "mode": 420
+    },
+    {
+      "path": "project-none/scripts/check.sh",
+      "sha256": "c13adc3d8259619f9cc17613094ee9655402f254113fd3d545f7aa40e60d759d",
+      "bytes": 171,
+      "mode": 420
+    },
+    {
+      "path": "project-none/scripts/ci.sh",
+      "sha256": "c3b720fa7bd9dd57b34b71bd21a220e55c51be6dfb532365024091bf556440fa",
+      "bytes": 45,
+      "mode": 420
+    },
+    {
+      "path": "project-none/src/lib.rs",
+      "sha256": "65a79db99d894d77b70f5098e2240e810a565ba441c10113d15957d5e214551b",
+      "bytes": 118,
+      "mode": 420
+    },
+    {
+      "path": "project-none/tests/acceptance.rs",
+      "sha256": "793b4f3c5782bc33ccd504c3a0af41717122c22a8b22fa0e780618d5ee2c3d10",
+      "bytes": 2750,
+      "mode": 292
+    },
+    {
+      "path": "project-module/.qboot/ids.toml",
+      "sha256": "bd5bbc90ff4c4594446ecfada15d5dca6b898eb2a851692be7c3dddf24b29871",
+      "bytes": 23,
+      "mode": 420
+    },
+    {
+      "path": "project-module/.qboot/lock",
+      "sha256": "4d1d88834ecfc88c4d66d78f507a510f179d77feed34192b63e7fbf8cc7ec5be",
+      "bytes": 5,
+      "mode": 384
+    },
+    {
+      "path": "project-module/.qboot/log/calls/20261108T082721-task-carder-01M6X49THYG7CRFZ8KCV2950ES.json",
+      "sha256": "24d061df7c009715db275b3c76b688a2c22804a2666c8ed38b7985eae8d64d3f",
+      "bytes": 20512,
+      "mode": 420
+    },
+    {
+      "path": "project-module/.qboot/log/calls/20261108T082739-task-carder-01M6X4ACJKJ4XH4EP6STWF1YSV.json",
+      "sha256": "fdb07242c9bb23ae49fee951e51763b128f5156983061800e68f68cbfdef826a",
+      "bytes": 20913,
+      "mode": 420
+    },
+    {
+      "path": "project-module/.qboot/log/calls/20261108T082753-reviewer-01M6X4ASYENZNA8D4348A976ZF.json",
+      "sha256": "62cd774e3e9d3df813f5978187e82545b83e62e799d11c8f3b7f4eeff7936aa4",
+      "bytes": 22003,
+      "mode": 420
+    },
+    {
+      "path": "project-module/.qboot/review/20261108082720-task_cards-3f0c.artifact.json",
+      "sha256": "c3826b5a3ceec0a44ee56e3910158ed66611d9658c0067cb5e70785355a691f3",
+      "bytes": 1729,
+      "mode": 384
+    },
+    {
+      "path": "project-module/.qboot/review/20261108082720-task_cards-3f0c.toml",
+      "sha256": "47d7195ea3643313ddcdedec2a08a41e0f99367fada83253405201dc606d0685",
+      "bytes": 5749,
+      "mode": 384
+    },
+    {
+      "path": "project-module/.qboot/state.toml",
+      "sha256": "b65691cfffd387ebb887b5aaf9870f1e8d711d982f8cfb7d6377aa9116aeac29",
+      "bytes": 3025,
+      "mode": 420
+    },
+    {
+      "path": "project-module/CONVENTIONS.md",
+      "sha256": "6703be48ccc3b858cbe4933866135e8b32bf49e0b1327c24cf604b74767837ea",
+      "bytes": 469,
+      "mode": 420
+    },
+    {
+      "path": "project-module/Cargo.lock",
+      "sha256": "a94233ccdb2f36431c9fdd0e13c513e2dc09281eac361c65543e098f09871606",
+      "bytes": 162,
+      "mode": 420
+    },
+    {
+      "path": "project-module/Cargo.toml",
+      "sha256": "e898880b729f6740b72c780aae7bb652e683927a3f3363f3d0ec00f45e621150",
+      "bytes": 79,
+      "mode": 420
+    },
+    {
+      "path": "project-module/backlog/backlog.toml",
+      "sha256": "f04c00e670d35bc8ab4d898d6411e6197f7628621ace3f2330d5b84ea3fffe5b",
+      "bytes": 165,
+      "mode": 420
+    },
+    {
+      "path": "project-module/backlog/stories/STORY-001.md",
+      "sha256": "93cdd7da3683182616cf04d20402d561c69526b9ba4b6e71a56cbc57519223b6",
+      "bytes": 439,
+      "mode": 420
+    },
+    {
+      "path": "project-module/docs/architecture.md",
+      "sha256": "9b19a566e84ff73d1dfd6e0ae1350fafd278b2a8c3d651d86b3daeb3fac3b0fa",
+      "bytes": 271,
+      "mode": 420
+    },
+    {
+      "path": "project-module/docs/assumptions.md",
+      "sha256": "cbca7f4e2eb9a01d0b0f05bcc49082ee9ff8191c6dd9fb28cd646b7f810dd941",
+      "bytes": 86,
+      "mode": 420
+    },
+    {
+      "path": "project-module/docs/assumptions.toml",
+      "sha256": "fd91808252ed549ca43966106a64f58162ce2a43a74f94362950d4bd9a16282b",
+      "bytes": 16,
+      "mode": 420
+    },
+    {
+      "path": "project-module/docs/contracts/catalogue.md",
+      "sha256": "eb12f9591186e134d67f74a929a1e286b695d8a2d7b6347a8016d620a097c584",
+      "bytes": 2096,
+      "mode": 420
+    },
+    {
+      "path": "project-module/docs/intake.md",
+      "sha256": "5a04795575cedda8ac4845081a6fa14f347bd353055834d82f6d790162a74c62",
+      "bytes": 191,
+      "mode": 420
+    },
+    {
+      "path": "project-module/docs/questions.md",
+      "sha256": "f98fa85462b0b39a9a84e556ced8ad38550ca04d740e5914ce98e138334f7426",
+      "bytes": 82,
+      "mode": 420
+    },
+    {
+      "path": "project-module/docs/questions.toml",
+      "sha256": "504128c5f3980b1a73d72c9cd9956c2775ccd044052f51dd966f5d1b832f51a4",
+      "bytes": 14,
+      "mode": 420
+    },
+    {
+      "path": "project-module/docs/reports/reviews/20261108082720-task_cards-3f0c-sprint0-proposal.md",
+      "sha256": "841110b05a27076c11e5ea0d9292e3816395b907189cda66d5b6b0d97013f05a",
+      "bytes": 1236,
+      "mode": 420
+    },
+    {
+      "path": "project-module/docs/requirements.md",
+      "sha256": "52df8b6ef81ec2a7b524721f203903b195495fe7b275edbf3fedf77323d669d6",
+      "bytes": 376,
+      "mode": 420
+    },
+    {
+      "path": "project-module/docs/requirements.toml",
+      "sha256": "45f3db29ff1f4d2b5c853600610fa9ef79ccd23158d588360a2b32c82dc9e2c4",
+      "bytes": 360,
+      "mode": 420
+    },
+    {
+      "path": "project-module/qboot.toml",
+      "sha256": "1e3daa429e423c6b494961a7d8ea297d31d6c1513b0d8a323023a403c48bc4ca",
+      "bytes": 381,
+      "mode": 420
+    },
+    {
+      "path": "project-module/scripts/check.sh",
+      "sha256": "c13adc3d8259619f9cc17613094ee9655402f254113fd3d545f7aa40e60d759d",
+      "bytes": 171,
+      "mode": 420
+    },
+    {
+      "path": "project-module/scripts/ci.sh",
+      "sha256": "c3b720fa7bd9dd57b34b71bd21a220e55c51be6dfb532365024091bf556440fa",
+      "bytes": 45,
+      "mode": 420
+    },
+    {
+      "path": "project-module/src/lib.rs",
+      "sha256": "65a79db99d894d77b70f5098e2240e810a565ba441c10113d15957d5e214551b",
+      "bytes": 118,
+      "mode": 420
+    },
+    {
+      "path": "project-module/tests/acceptance.rs",
+      "sha256": "793b4f3c5782bc33ccd504c3a0af41717122c22a8b22fa0e780618d5ee2c3d10",
+      "bytes": 2750,
+      "mode": 292
+    },
+    {
+      "path": "project-module.evidence/baseline-compile.log",
+      "sha256": "01bb640024564125cd1c2047909c7c19ce61be12ba350cd2b3c6e95395cc1b34",
+      "bytes": 344,
+      "mode": 420
+    },
+    {
+      "path": "project-module.evidence/baseline-independent-red.log",
+      "sha256": "2d4cc3b54fb32500ea17a739392dc239c9f3e04e65615d5103202b1f7b4c8084",
+      "bytes": 2596,
+      "mode": 420
+    },
+    {
+      "path": "project-module.evidence/fixture-seed.json",
+      "sha256": "c4a084187501bd6955844eba3da0396df6054231de0b07558e92b4a881310452",
+      "bytes": 595,
+      "mode": 420
+    },
+    {
+      "path": "project-module.evidence/module-context-preflight.json",
+      "sha256": "5c5ab092f1219986803956b7aa92f9cb1ce9b861fada598e9dfaa4ec97575dfb",
+      "bytes": 179,
+      "mode": 420
+    }
+  ],
+  "cases": [
+    {
+      "project": "project",
+      "calls": [
+        {
+          "file": "20261108T081108-task-carder-01M6X3C50ZSW3M99EFX944096P.json",
+          "role": "task-carder",
+          "status": "failed",
+          "error_code": "model.reasoning_exhausted",
+          "total_ms": 269017,
+          "usages": [
+            {
+              "prompt_tokens": 1149,
+              "completion_tokens": 6000,
+              "estimated": false
+            }
+          ]
+        }
+      ],
+      "ledgers": [],
+      "implementation_unchanged": true,
+      "oracle_sha256": "793b4f3c5782bc33ccd504c3a0af41717122c22a8b22fa0e780618d5ee2c3d10"
+    },
+    {
+      "project": "project-none",
+      "calls": [
+        {
+          "file": "20261108T081933-task-carder-01M6X3VJEZ5PZ46PA5AGRM9312.json",
+          "role": "task-carder",
+          "status": "ok",
+          "error_code": null,
+          "total_ms": 19091,
+          "usages": [
+            {
+              "prompt_tokens": 1125,
+              "completion_tokens": 802,
+              "estimated": false
+            }
+          ]
+        },
+        {
+          "file": "20261108T081953-task-carder-01M6X3W56Q77N5WDZPC7DWB9CY.json",
+          "role": "task-carder",
+          "status": "ok",
+          "error_code": null,
+          "total_ms": 19416,
+          "usages": [
+            {
+              "prompt_tokens": 1971,
+              "completion_tokens": 895,
+              "estimated": false
+            }
+          ]
+        }
+      ],
+      "ledgers": [
+        {
+          "run": "20261108081933-task_cards-47e0",
+          "status": "needs_human",
+          "stop": "max_attempts",
+          "diagnostics": [
+            [
+              "sprint0.contract_stub sprints/sprint-0/plan.md: tmp:1: Rust contract expression/type complexity exceeds the stub-syntax budget; split the task",
+              "sprint0.test sprints/sprint-0/plan.md: duplicate test smoke_compile"
+            ],
+            [
+              "sprint0.test sprints/sprint-0/plan.md: duplicate test smoke_compile"
+            ]
+          ]
+        }
+      ],
+      "implementation_unchanged": true,
+      "oracle_sha256": "793b4f3c5782bc33ccd504c3a0af41717122c22a8b22fa0e780618d5ee2c3d10"
+    },
+    {
+      "project": "project-module",
+      "calls": [
+        {
+          "file": "20261108T082721-task-carder-01M6X49THYG7CRFZ8KCV2950ES.json",
+          "role": "task-carder",
+          "status": "ok",
+          "error_code": null,
+          "total_ms": 18299,
+          "usages": [
+            {
+              "prompt_tokens": 1638,
+              "completion_tokens": 827,
+              "estimated": false
+            }
+          ]
+        },
+        {
+          "file": "20261108T082739-task-carder-01M6X4ACJKJ4XH4EP6STWF1YSV.json",
+          "role": "task-carder",
+          "status": "ok",
+          "error_code": null,
+          "total_ms": 13580,
+          "usages": [
+            {
+              "prompt_tokens": 2451,
+              "completion_tokens": 493,
+              "estimated": false
+            }
+          ]
+        },
+        {
+          "file": "20261108T082753-reviewer-01M6X4ASYENZNA8D4348A976ZF.json",
+          "role": "reviewer",
+          "status": "ok",
+          "error_code": null,
+          "total_ms": 8146,
+          "usages": [
+            {
+              "prompt_tokens": 2190,
+              "completion_tokens": 196,
+              "estimated": false
+            }
+          ]
+        }
+      ],
+      "ledgers": [
+        {
+          "run": "20261108082720-task_cards-3f0c",
+          "status": "needs_human",
+          "stop": "max_attempts",
+          "diagnostics": [
+            [
+              "sprint0.test sprints/sprint-0/plan.md: duplicate test generated_reconstructs_exact_edits",
+              "sprint0.test sprints/sprint-0/plan.md: duplicate test generated_rejects_invalid_edits"
+            ],
+            [
+              "critique.completeness \"- new:tests/acceptance.rs\" vs \"Independent tests/acceptance.rs is read-only and outside every task write list.\": The task instructs the implementer to create a new file `tests/acceptance.rs`, which directly contradicts the convention that this file is read-only and must not be modified or created by the task. Fix: Remove `new:tests/acceptance.rs` from the 'Files touched' list and ensure the implementation does not attempt to write to this file. The task should only modify `Cargo.toml` and `src/lib.rs`."
+            ]
+          ]
+        }
+      ],
+      "implementation_unchanged": true,
+      "oracle_sha256": "793b4f3c5782bc33ccd504c3a0af41717122c22a8b22fa0e780618d5ee2c3d10"
+    }
+  ],
+  "maximum_observed_input_tokens": 2451,
+  "accepted_Qwen_helpers": 6,
+  "new_accepted_helpers": 0,
+  "earlier_evidence_loss": "Low/none startup logs shared a parent and the low startup logs were overwritten. The latest shared startup logs are separately retained; model calls and ledgers remain per project. See seed-evidence-namespace-correction.json.",
+  "next_boundary": "Ground task planning in actual existing-code paths and immutable file permissions/ownership before allowing task scopes. Correct module-marker context is necessary but did not prevent a proposed write to the independent oracle. Keep all stopped cases unchanged; do not manually rewrite their cards or resume them past exhausted repairs."
+}

@@ -1,0 +1,33 @@
+   Compiling qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+   Compiling qboot-testkit v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-testkit)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 8.94s
+     Running unittests src/lib.rs (target/debug/deps/qboot_core-42371714ff1a0ef5)
+
+running 4 tests
+
+thread 'tokio-rt-worker' (5291899) panicked at crates/qboot-core/src/ids.rs:51:9:
+attempt to add with overflow
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+thread 'conduct::question_publication::tests::an_invalid_question_counter_cannot_panic_the_interview_workflow' (5291897) panicked at crates/qboot-core/src/conduct/question_publication.rs:6955:9:
+an invalid Q-VIS counter must refuse, never panic: Err(JoinError::Panic(Id(7), "attempt to add with overflow", ...))
+test conduct::question_publication::tests::an_invalid_question_counter_cannot_panic_the_interview_workflow ... FAILED
+test init::plan::tests::an_invalid_plan_cannot_publish_files_before_receipt_admission ... ok
+test review::question_assessment::tests::uncertain_is_a_blocker_not_an_invalid_output ... ok
+
+thread 'tokio-rt-worker' (5291900) panicked at crates/qboot-core/src/ids.rs:51:9:
+attempt to add with overflow
+
+thread 'conduct::question_publication::tests::an_invalid_requirement_counter_cannot_panic_answer_analysis' (5291898) panicked at crates/qboot-core/src/conduct/question_publication.rs:6955:9:
+an invalid R-VIS counter must refuse, never panic: Err(JoinError::Panic(Id(19), "attempt to add with overflow", ...))
+test conduct::question_publication::tests::an_invalid_requirement_counter_cannot_panic_answer_analysis ... FAILED
+
+failures:
+
+failures:
+    conduct::question_publication::tests::an_invalid_question_counter_cannot_panic_the_interview_workflow
+    conduct::question_publication::tests::an_invalid_requirement_counter_cannot_panic_answer_analysis
+
+test result: FAILED. 2 passed; 2 failed; 0 ignored; 0 measured; 485 filtered out; finished in 0.98s
+
+error: test failed, to rerun pass `-p qboot-core --lib`

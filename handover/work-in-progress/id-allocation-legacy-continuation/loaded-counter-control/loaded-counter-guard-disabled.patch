@@ -1,0 +1,19 @@
+--- guarded/id_capacity.rs
++++ mutated/id_capacity.rs
+@@ -11,16 +11,6 @@
+ /// initialization evidence must retain its allocator; present files are always
+ /// validated, including when no catalogue has been activated.
+ pub(super) fn require_allocator(project: &Project) -> Result<(), crate::error::CoreError> {
+-    if let Some(allocator) = crate::fsio::read_project_text(&project.root, crate::project::IDS)? {
+-        Ids::parse(crate::project::IDS, &allocator)?.check_ranges()?;
+-    } else if project.catalogue.is_some()
+-        || project.state.project.catalogue_version.is_some()
+-        || crate::init::receipt::load(&project.root)?.is_some()
+-    {
+-        return Err(crate::error::CoreError::Refused(
+-            "The ID allocator is missing. Restore it before starting a model task.".into(),
+-        ));
+-    }
+     project.ids.check_ranges()?;
+     Ok(())
+ }

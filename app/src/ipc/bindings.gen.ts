@@ -371,7 +371,7 @@ contradictions: Array<SummaryItem>, };
 
 export type ReviewState = "author" | "precheck" | "verify" | "critique" | "repair" | "accept" | "escalate";
 
-export type StopReason = "max_attempts" | "same_signature" | "cycle" | "no_progress" | "model_failure" | "too_large" | "frozen_input" | "test_dispute" | "counterexample" | "operator_decision";
+export type StopReason = "max_attempts" | "same_signature" | "cycle" | "no_progress" | "model_failure" | "id_capacity" | "too_large" | "frozen_input" | "test_dispute" | "counterexample" | "operator_decision";
 
 export type ReviewStatus = "accepted" | "needs_human" | "overridden" | "discarded";
 

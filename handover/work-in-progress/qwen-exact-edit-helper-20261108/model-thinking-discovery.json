@@ -1,0 +1,29 @@
+{
+  "capabilities": [
+    "completion",
+    "vision",
+    "tools",
+    "thinking"
+  ],
+  "thinking": {
+    "values": [
+      false,
+      "low",
+      "medium",
+      "xhigh"
+    ],
+    "default": "medium"
+  },
+  "parameters": "top_k                          20\ntop_p                          0.95\ndraft_num_predict              4\nmin_p                          0\npresence_penalty               0\nrepeat_penalty                 1\ntemperature                    1",
+  "details": {
+    "parent_model": "qwen3.8:27b-q4_K_M",
+    "format": "gguf",
+    "family": "qwen35",
+    "families": [
+      "qwen35"
+    ],
+    "parameter_size": "27.3B",
+    "quantization_level": "Q4_K_M",
+    "runner": "llamacpp"
+  }
+}

@@ -1,0 +1,15 @@
+EVENT {"type":"review","progress":{"runId":"20261108081933-task_cards-47e0","artifact":".qboot/sprints/sprint-0/proposal.json","state":"author","attempt":1,"maxAttempts":2,"failing":0,"lens":null}}
+EVENT {"type":"model","activity":{"type":"started","callId":"01M6X3VJEZ5PZ46PA5AGRM9312","role":"task-carder","estPromptTokens":1494,"budget":13660}}
+EVENT {"type":"model","activity":{"type":"finished","callId":"01M6X3VJEZ5PZ46PA5AGRM9312","promptTokens":1125,"completionTokens":802,"estimated":false,"elapsedMs":19102}}
+EVENT {"type":"review","progress":{"runId":"20261108081933-task_cards-47e0","artifact":".qboot/sprints/sprint-0/proposal.json","state":"precheck","attempt":1,"maxAttempts":2,"failing":0,"lens":null}}
+EVENT {"type":"review","progress":{"runId":"20261108081933-task_cards-47e0","artifact":".qboot/sprints/sprint-0/proposal.json","state":"repair","attempt":2,"maxAttempts":2,"failing":2,"lens":null}}
+EVENT {"type":"model","activity":{"type":"started","callId":"01M6X3W56Q77N5WDZPC7DWB9CY","role":"task-carder","estPromptTokens":2357,"budget":13660}}
+EVENT {"type":"model","activity":{"type":"finished","callId":"01M6X3W56Q77N5WDZPC7DWB9CY","promptTokens":1971,"completionTokens":895,"estimated":false,"elapsedMs":19419}}
+EVENT {"type":"review","progress":{"runId":"20261108081933-task_cards-47e0","artifact":".qboot/sprints/sprint-0/proposal.json","state":"precheck","attempt":2,"maxAttempts":2,"failing":0,"lens":null}}
+EVENT {"type":"review","progress":{"runId":"20261108081933-task_cards-47e0","artifact":".qboot/sprints/sprint-0/proposal.json","state":"escalate","attempt":2,"maxAttempts":2,"failing":1,"lens":null}}
+EVENT {"type":"file_changed","path":".qboot/review/20261108081933-task_cards-47e0.artifact.json","origin":"qboot"}
+EVENT {"type":"file_changed","path":".qboot/review/20261108081933-task_cards-47e0.toml","origin":"qboot"}
+EVENT {"type":"file_changed","path":"docs/reports/reviews/20261108081933-task_cards-47e0-sprint0-proposal.md","origin":"qboot"}
+EVENT {"type":"file_changed","path":".qboot/state.toml","origin":"qboot"}
+EVENT {"type":"notice","level":"warning","text":"The task cards needs you: the attempt limit was reached."}
+OUTCOME {"type":"escalated","runId":"20261108081933-task_cards-47e0","artifact":".qboot/sprints/sprint-0/proposal.json"}

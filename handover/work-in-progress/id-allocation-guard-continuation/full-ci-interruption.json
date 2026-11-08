@@ -1,0 +1,20 @@
+{
+  "reason": "Stop before changing frozen sources: allocation census found retained Sprint 0 proposals still admit four-digit TASK IDs. Interrupted validation is not a CI pass.",
+  "processes": [
+    {
+      "pid": 8267,
+      "parent": 8258,
+      "command": "target/debug/xtask ci"
+    },
+    {
+      "pid": 8720,
+      "parent": 8267,
+      "command": "/Users/atulsharma/.rustup/toolchains/stable-aarch64-apple-darwin/bin/cargo test --workspace"
+    },
+    {
+      "pid": 10757,
+      "parent": 8720,
+      "command": "/Users/atulsharma/Documents/projects/tensorbee/qboot/target/debug/deps/qboot_core-7874f6088ad34751"
+    }
+  ]
+}

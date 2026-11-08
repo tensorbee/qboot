@@ -1058,6 +1058,13 @@ impl Intent {
             .into_iter()
             .flat_map(|a| a.findings.iter().filter(|f| f.asks()))
             .collect();
+        ids.check_capacity(
+            &format!("Q-{}", interview::code(&self.scope)),
+            prompts
+                .len()
+                .checked_add(findings.len())
+                .ok_or_else(|| refused("Question allocation count overflow."))?,
+        )?;
         let mut authored = Vec::new();
         for _ in prompts {
             authored.push(ids.next(&format!("Q-{}", interview::code(&self.scope))));
@@ -1375,7 +1382,14 @@ impl Intent {
                     (crate::formats::trace::is_id(id) && id.starts_with("ADR-"))
                         .then(|| id.to_string())
                 });
-            adr_ids.insert(doc.title.clone(), old.unwrap_or_else(|| ids.next("ADR")));
+            let id = match old {
+                Some(id) => id,
+                None => {
+                    ids.check_capacity("ADR", 1)?;
+                    ids.next("ADR")
+                }
+            };
+            adr_ids.insert(doc.title.clone(), id);
         }
         let mut documents = Vec::new();
         for doc in &draft.documents {

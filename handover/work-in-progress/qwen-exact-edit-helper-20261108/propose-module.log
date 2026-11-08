@@ -1,0 +1,19 @@
+EVENT {"type":"review","progress":{"runId":"20261108082720-task_cards-3f0c","artifact":".qboot/sprints/sprint-0/proposal.json","state":"author","attempt":1,"maxAttempts":2,"failing":0,"lens":null}}
+EVENT {"type":"model","activity":{"type":"started","callId":"01M6X49THYG7CRFZ8KCV2950ES","role":"task-carder","estPromptTokens":2163,"budget":13660}}
+EVENT {"type":"model","activity":{"type":"finished","callId":"01M6X49THYG7CRFZ8KCV2950ES","promptTokens":1638,"completionTokens":827,"estimated":false,"elapsedMs":18362}}
+EVENT {"type":"review","progress":{"runId":"20261108082720-task_cards-3f0c","artifact":".qboot/sprints/sprint-0/proposal.json","state":"precheck","attempt":1,"maxAttempts":2,"failing":0,"lens":null}}
+EVENT {"type":"review","progress":{"runId":"20261108082720-task_cards-3f0c","artifact":".qboot/sprints/sprint-0/proposal.json","state":"repair","attempt":2,"maxAttempts":2,"failing":2,"lens":null}}
+EVENT {"type":"model","activity":{"type":"started","callId":"01M6X4ACJKJ4XH4EP6STWF1YSV","role":"task-carder","estPromptTokens":2987,"budget":13660}}
+EVENT {"type":"model","activity":{"type":"finished","callId":"01M6X4ACJKJ4XH4EP6STWF1YSV","promptTokens":2451,"completionTokens":493,"estimated":false,"elapsedMs":13581}}
+EVENT {"type":"review","progress":{"runId":"20261108082720-task_cards-3f0c","artifact":".qboot/sprints/sprint-0/proposal.json","state":"precheck","attempt":2,"maxAttempts":2,"failing":0,"lens":null}}
+EVENT {"type":"review","progress":{"runId":"20261108082720-task_cards-3f0c","artifact":".qboot/sprints/sprint-0/proposal.json","state":"critique","attempt":2,"maxAttempts":2,"failing":0,"lens":null}}
+EVENT {"type":"review","progress":{"runId":"20261108082720-task_cards-3f0c","artifact":".qboot/sprints/sprint-0/proposal.json","state":"critique","attempt":2,"maxAttempts":2,"failing":0,"lens":"completeness"}}
+EVENT {"type":"model","activity":{"type":"started","callId":"01M6X4ASYENZNA8D4348A976ZF","role":"reviewer","estPromptTokens":2929,"budget":15660}}
+EVENT {"type":"model","activity":{"type":"finished","callId":"01M6X4ASYENZNA8D4348A976ZF","promptTokens":2190,"completionTokens":196,"estimated":false,"elapsedMs":8149}}
+EVENT {"type":"review","progress":{"runId":"20261108082720-task_cards-3f0c","artifact":".qboot/sprints/sprint-0/proposal.json","state":"escalate","attempt":2,"maxAttempts":2,"failing":1,"lens":null}}
+EVENT {"type":"file_changed","path":".qboot/review/20261108082720-task_cards-3f0c.artifact.json","origin":"qboot"}
+EVENT {"type":"file_changed","path":".qboot/review/20261108082720-task_cards-3f0c.toml","origin":"qboot"}
+EVENT {"type":"file_changed","path":"docs/reports/reviews/20261108082720-task_cards-3f0c-sprint0-proposal.md","origin":"qboot"}
+EVENT {"type":"file_changed","path":".qboot/state.toml","origin":"qboot"}
+EVENT {"type":"notice","level":"warning","text":"The task cards needs you: the attempt limit was reached."}
+OUTCOME {"type":"escalated","runId":"20261108082720-task_cards-3f0c","artifact":".qboot/sprints/sprint-0/proposal.json"}

@@ -1,0 +1,8 @@
+{
+  "finding": "The adapted old harness wrote baseline/seed logs beside each project. Sibling low/none cases shared that parent, so the none seed overwrote the low startup logs. Per-project model calls, review ledgers and stopped sources remain intact.",
+  "loss": "The original low-case startup log bytes are no longer separately available. Do not claim a complete retained per-case startup record.",
+  "preserved": "The latest none-case shared baseline logs are copied byte-for-byte under shared-seed-evidence-retained/. Independent frozen WIP red-first tests predate both model cases.",
+  "correction": "The module-marker variant stores baseline, seed, approval, context and run metadata in project-module.evidence/, a separate namespace.",
+  "driver_put_sites_corrected": 6,
+  "module_runner_source_sha256": "cbb2c166080552c86f1c11411ad960a7cdaf6c238bd2273618e71185198f1981"
+}
