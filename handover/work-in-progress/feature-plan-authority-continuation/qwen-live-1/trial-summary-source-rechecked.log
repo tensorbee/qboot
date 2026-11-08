@@ -1,0 +1,1 @@
+{"calls": 11, "completed": 10, "cancelled": 1, "admitted_blocking_findings": 2, "task_calls": 0, "published_proposals": 0, "deadline_seconds": 1200, "measured_completed_prompt_tokens": {"min": 3285, "max": 5415}, "source_files_match": true, "driver_matches": false}

@@ -64,7 +64,19 @@ impl DesignInputs {
             ),
             ("plan_authority", include_str!("execution/plan.rs")),
             ("review", include_str!("review.rs")),
+            (
+                "retained_feature_drafts",
+                include_str!("feature_design/proposal/retained.rs"),
+            ),
+            (
+                "feature_critic_records",
+                include_str!("review/feature_critic.rs"),
+            ),
             ("feature_design_sources", include_str!("feature_design.rs")),
+            (
+                "retained_feature_tasks",
+                include_str!("feature_design/proposal/tasks/retained.rs"),
+            ),
             (
                 "feature_design_packet",
                 include_str!("feature_design/packet.rs"),
@@ -74,6 +86,10 @@ impl DesignInputs {
                 include_str!("feature_design/proposal.rs"),
             ),
             ("feature_design_conduct", include_str!("conduct/feature.rs")),
+            (
+                "feature_task_proposals",
+                include_str!("feature_design/proposal/tasks.rs"),
+            ),
             (
                 "question_round_publication",
                 include_str!("execution/publication/round.rs"),
@@ -859,6 +875,19 @@ pub fn execution_scope(scope: &str) -> bool {
 /// A feature draft needs current design/workspace witnesses without acquiring
 /// Sprint 0 plan or code-execution authority.
 pub fn requires_frozen_inputs(kind: &str, scope: &str) -> Result<bool, CoreError> {
+    if let Some(story) = scope.strip_prefix("feature-tasks:") {
+        if kind != "feature_tasks" || !crate::planning::numbered(story, "STORY-") {
+            return Err(CoreError::Refused(
+                "invalid feature-task review kind or scope".into(),
+            ));
+        }
+        return Ok(true);
+    }
+    if kind == "feature_tasks" {
+        return Err(CoreError::Refused(
+            "feature-task reviews require a canonical story scope".into(),
+        ));
+    }
     if let Some(story) = scope.strip_prefix("feature-design:") {
         if kind != "feature_design" || !crate::planning::numbered(story, "STORY-") {
             return Err(CoreError::Refused(

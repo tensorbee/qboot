@@ -6,7 +6,7 @@ use std::collections::BTreeMap;
 mod packet;
 pub use packet::FeaturePacket;
 mod proposal;
-pub use proposal::FeatureProposal;
+pub use proposal::{FeatureProposal, FeatureTaskProposal, RetainedDraft, RetainedTasks};
 
 use crate::{
     Layer,

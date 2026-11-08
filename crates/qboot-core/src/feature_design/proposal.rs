@@ -11,6 +11,10 @@ use qboot_model::{ChatRequest, Client};
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
 use std::collections::BTreeSet;
+mod retained;
+mod tasks;
+pub use retained::RetainedDraft;
+pub use tasks::{FeatureTaskProposal, RetainedTasks};
 
 const LIMIT: usize = 4 * 1024 * 1024;
 const REVIEW_GUIDANCE: &str = "\nReview every proposed section shown in this unit. Whole-design units cover behaviour, interfaces, errors, state/data, boundaries, tests and source citations. A question-only unit covers just its named question; do not require absent draft sections. Source roles matter: an observed implementation or manifest cannot establish an approved contract or owner policy. A requirement mentioning an operation does not by itself approve every detail of its observed signature or behavior. Challenge universal claims such as all inputs, always, total, none and no errors: try a boundary case consistent with the actual approved text. Absence of a stated policy is unknown, not approval of the language default or current implementation. If a claim exceeds approved evidence, quote its exact candidate passage and explain the gap or concrete counter-scenario. Do not invent an opposite source quotation or decide new behavior. Ask a fully framed operator question when product policy is needed. Do not demand changes that are already settled by an exact approved source. Keep explanations below 180 characters where possible; preserve complete sentences and exact excerpts. Unsupported claims that an approved requirement mandates a public signature or policy are blocking correctness defects, not minor wording issues. A universal return/result claim that fails a compatible boundary case is also blocking even when another section acknowledges that case. Check numeric limits, empty/missing values and error paths when applicable. Report these as excerpt-supported gaps; do not fabricate an opposite requirement. A fix must remove the unsupported approval claim, bound the behaviour to what is established, or propose a complete owner question/upstream change for unsettled product policy. Observed code and general conventions cannot supply missing approval. Internal implementation choices may be proposed as choices; never relabel them approved facts. Report genuine defects only.";
@@ -59,7 +63,116 @@ fn path(story: &str, run: &str) -> Result<String, CoreError> {
     Ok(format!(".qboot/features/{story}/proposals/{run}.json"))
 }
 
+fn render_feature(value: &Value) -> Vec<RenderedDoc> {
+    vec![RenderedDoc {
+        name: "feature LLD proposal".into(),
+        head: "# Proposed feature design; not approved".into(),
+        sections: value
+            .as_object()
+            .into_iter()
+            .flatten()
+            .map(|(key, value)| {
+                format!(
+                    "## {key}\n{}",
+                    value
+                        .as_str()
+                        .map(str::to_string)
+                        .unwrap_or_else(|| value.to_string())
+                )
+            })
+            .collect(),
+    }]
+}
+
+fn proposal_blockers(candidate: Option<&Value>, reviewed: bool) -> Vec<String> {
+    let mut blockers = vec![
+        "Draft only: feature-plan approval and guard applicability/execution are not established."
+            .into(),
+    ];
+    if !reviewed {
+        blockers.push("The bounded design review needs attention.".into());
+    }
+    if let Some(v) = candidate {
+        if !array(v, "questions").is_empty() {
+            blockers.push(
+                "Answer the proposed operator questions through the canonical question workflow."
+                    .into(),
+            );
+        }
+        if !array(v, "upstream_changes").is_empty() {
+            blockers.push(
+                "Review and approve the proposed upstream changes before implementation.".into(),
+            );
+        }
+    }
+    blockers
+}
+
 impl FeaturePacket<'_, '_> {
+    fn review_sources(&self) -> Result<(Prompt, Params, ReviewSlots), CoreError> {
+        let owner = self.owner();
+        let project = owner.project;
+        let params = Params {
+            values: vec![
+                ("layer", format!("feature-design:{}", owner.id)),
+                ("story_id", owner.id.clone()),
+                ("project_name", project.name.clone()),
+            ],
+        }
+        .with_project(project);
+        let mut author = Prompt::load(&project.root, "feature-designer")?;
+        if author.role != "feature-designer" || author.schema.as_deref() != Some("feature_design") {
+            return Err(fail(
+                "the feature designer must retain its role and output schema",
+            ));
+        }
+        author.require_review_inputs();
+        let slots = ReviewSlots {
+            inputs: serde_json::to_string_pretty(self.body()).map_err(|e| fail(e.to_string()))?,
+            ..Default::default()
+        };
+        Ok((author, params, slots))
+    }
+
+    fn review_ids(&self) -> BTreeSet<String> {
+        let owner = self.owner();
+        let mut ids: BTreeSet<String> = [
+            "requirements",
+            "unconfirmed_assumptions",
+            "canonical_questions",
+        ]
+        .iter()
+        .flat_map(|field| array(self.body(), field))
+        .map(|row| text(row, "id").to_string())
+        .collect();
+        ids.extend(owner.doc.acceptance.iter().map(|a| a.id.clone()));
+        ids.extend(
+            owner
+                .doc
+                .acceptance
+                .iter()
+                .map(|a| format!("{}/{}", owner.id, a.id)),
+        );
+        ids
+    }
+
+    fn recorded_evidence(
+        &self,
+        value: &Value,
+        ledger: &Ledger,
+    ) -> Result<crate::evidence::EvidenceContext, CoreError> {
+        let (author, params, slots) = self.review_sources()?;
+        let (inputs, versions) =
+            context::inputs_observed_with(self.owner().project, &author, &params, Some(&slots))?;
+        context::require_inputs(self.owner().project, &ledger.metadata_inputs, &versions)?;
+        Ok(review::contextual_evidence(
+            &render_feature(value),
+            &inputs,
+            &self.review_ids(),
+            None,
+            &ledger.scope,
+        ))
+    }
     /// Mechanical trace/coverage/provenance checks. Meaning still needs blind review.
     pub fn check_draft(&self, value: &Value) -> Vec<SemanticIssue> {
         let mut issues = match qboot_model::SchemaStore::builtin() {
@@ -162,27 +275,8 @@ impl FeaturePacket<'_, '_> {
         let project = owner.project;
         let scope = format!("feature-design:{}", owner.id);
         let artifact = path(&owner.id, &run)?;
-        let params = Params {
-            values: vec![
-                ("layer", scope.clone()),
-                ("story_id", owner.id.clone()),
-                ("project_name", project.name.clone()),
-            ],
-        }
-        .with_project(project);
-        let inputs = serde_json::to_string_pretty(self.body()).map_err(|e| fail(e.to_string()))?;
-        let mut author = Prompt::load(&project.root, "feature-designer")?;
-        if author.role != "feature-designer" || author.schema.as_deref() != Some("feature_design") {
-            return Err(fail(
-                "the feature designer must retain its role and output schema",
-            ));
-        }
-        author.require_review_inputs();
+        let (author, params, slots) = self.review_sources()?;
         let budget = client.config().prompt_budget(author.max_tokens);
-        let slots = ReviewSlots {
-            inputs: inputs.clone(),
-            ..Default::default()
-        };
         let asm = context::assemble(project, &author, &params, Some(&slots), budget)?;
         let mut metadata = self.metadata_inputs().clone();
         context::merge_inputs(&mut metadata, asm.metadata_inputs)?;
@@ -202,23 +296,7 @@ impl FeaturePacket<'_, '_> {
                 context::declared_inputs(project, prompt, &params)?,
             )?;
         }
-        let mut active_ids: BTreeSet<String> = [
-            "requirements",
-            "unconfirmed_assumptions",
-            "canonical_questions",
-        ]
-        .iter()
-        .flat_map(|field| array(self.body(), field))
-        .map(|row| text(row, "id").to_string())
-        .collect();
-        active_ids.extend(owner.doc.acceptance.iter().map(|a| a.id.clone()));
-        active_ids.extend(
-            owner
-                .doc
-                .acceptance
-                .iter()
-                .map(|a| format!("{}/{}", owner.id, a.id)),
-        );
+        let active_ids = self.review_ids();
         self.require_current()?;
         publication::require_metadata(&project.root, &metadata)?;
         Ok(Spec {
@@ -257,26 +335,7 @@ impl FeaturePacket<'_, '_> {
                 reviewer,
                 artifact_kind: "feature LLD proposal and its unanswered operator questions".into(),
                 evidence_kinds: review::DOCUMENT_EVIDENCE,
-                render: Box::new(|v| {
-                    vec![RenderedDoc {
-                        name: "feature LLD proposal".into(),
-                        head: "# Proposed feature design; not approved".into(),
-                        sections: v
-                            .as_object()
-                            .into_iter()
-                            .flatten()
-                            .map(|(key, value)| {
-                                format!(
-                                    "## {key}\n{}",
-                                    value
-                                        .as_str()
-                                        .map(str::to_string)
-                                        .unwrap_or_else(|| value.to_string())
-                                )
-                            })
-                            .collect(),
-                    }]
-                }),
+                render: Box::new(render_feature),
                 active_ids,
                 in_scope: None,
             }),
@@ -287,13 +346,12 @@ impl FeaturePacket<'_, '_> {
         })
     }
 
-    /// Save one complete reviewed draft without updating canonical design/state.
-    pub(crate) fn save_review(&self, end: End) -> Result<(String, String, bool), CoreError> {
-        self.require_current()?;
-        let (candidate, ledger, reviewed) = match end {
-            End::Accepted { value, ledger } => (Some(value), ledger, true),
-            End::Escalated { value, ledger } => (value, ledger, false),
-        };
+    fn validate_saved_review(
+        &self,
+        candidate: &Option<Value>,
+        ledger: &Ledger,
+        reviewed: bool,
+    ) -> Result<(), CoreError> {
         let owner = self.owner();
         if ledger.kind != "feature_design"
             || ledger.scope != format!("feature-design:{}", owner.id)
@@ -307,7 +365,7 @@ impl FeaturePacket<'_, '_> {
                 return Err(fail("feature review lost a packet source witness"));
             }
         }
-        crate::execution::require_current(&ledger, &owner.project.root)?;
+        crate::execution::require_current(ledger, &owner.project.root)?;
         if (reviewed && ledger.status != ReviewStatus::Accepted)
             || (!reviewed && ledger.status != ReviewStatus::NeedsHuman)
         {
@@ -330,7 +388,7 @@ impl FeaturePacket<'_, '_> {
                         .as_ref()
                         .is_none_or(|v| last.artifact_hash != review::artifact_hash(v))
                     || last.lenses != LENSES
-                    || review::awaiting_operator_decision(&ledger)
+                    || review::awaiting_operator_decision(ledger)
             })
         {
             return Err(fail(
@@ -364,22 +422,48 @@ impl FeaturePacket<'_, '_> {
                     "accepted feature questions lack their complete version-bound review units",
                 ));
             }
-        }
-        let mut blockers = vec!["Draft only: feature-plan approval and guard applicability/execution are not established.".into()];
-        if !reviewed {
-            blockers.push("The bounded design review needs attention.".into());
-        }
-        if let Some(v) = &candidate {
-            if !array(v, "questions").is_empty() {
-                blockers.push("Answer the proposed operator questions through the canonical question workflow.".into());
+            if last.feature_critics.len() != LENSES.len() {
+                return Err(fail(
+                    "the accepted feature lacks its complete retained critic responses",
+                ));
             }
-            if !array(v, "upstream_changes").is_empty() {
-                blockers.push(
-                    "Review and approve the proposed upstream changes before implementation."
-                        .into(),
-                );
+            let context = self.recorded_evidence(value, ledger)?;
+            let mut calls = BTreeSet::from([last.call_id.as_str()]);
+            for (record, lens) in last.feature_critics.iter().zip(LENSES) {
+                if !calls.insert(&record.call_id) {
+                    return Err(fail(
+                        "a retained critic reuses another unit's call identity",
+                    ));
+                }
+                record.require_passing(lens, value, &context)?;
+            }
+            for record in &last.question_assessments {
+                if !calls.insert(&record.call_id) {
+                    return Err(fail(
+                        "a question assessment reuses another unit's call identity",
+                    ));
+                }
+                review::question_assessment::require_passing_unit(
+                    record,
+                    value,
+                    &context.inputs,
+                    &self.review_ids(),
+                )?;
             }
         }
+        Ok(())
+    }
+
+    /// Save one complete reviewed draft without updating canonical design/state.
+    pub(crate) fn save_review(&self, end: End) -> Result<(String, String, bool), CoreError> {
+        self.require_current()?;
+        let (candidate, ledger, reviewed) = match end {
+            End::Accepted { value, ledger } => (Some(value), ledger, true),
+            End::Escalated { value, ledger } => (value, ledger, false),
+        };
+        self.validate_saved_review(&candidate, &ledger, reviewed)?;
+        let owner = self.owner();
+        let blockers = proposal_blockers(candidate.as_ref(), reviewed);
         let proposal = FeatureProposal {
             version: 1,
             story: owner.id.clone(),
@@ -433,9 +517,14 @@ mod tests {
         })).unwrap();
         ledger.frozen_inputs = Some(owner.inputs.clone());
         ledger.metadata_inputs = packet.metadata_inputs().clone();
+        let error = packet
+            .save_review(End::Accepted { value, ledger })
+            .unwrap_err();
         assert!(
-            packet.save_review(End::Accepted { value, ledger }).is_err(),
-            "whole-design passes cannot replace missing question-unit evidence"
+            error.to_string().contains(
+                "accepted feature questions lack their complete version-bound review units"
+            ),
+            "whole-design passes cannot replace missing question-unit evidence: {error}"
         );
         assert!(!dir.path().join(".qboot/features").exists());
     }

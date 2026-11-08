@@ -1,6 +1,56 @@
 # M10 approved — M11 in progress
 
-Latest verified checkpoint: scoped model inputs and explicit copied-project restoration
+Latest verified checkpoint: reviewed private feature-task proposals and retained critic evidence
+passes full CI in 1927.1s against 781 matching source/configuration inputs.
+Both 521-unit core passes succeed (687.67s / 434.36s), alongside
+61 UI and 242 browser/performance checks. Keypress p95 is 5 ms;
+scroll is 60.00 fps with at most 38 DOM rows. The 27.53 MiB macOS app passes
+strict local ad-hoc signature verification and real embedded PDF/DOCX jobs.
+
+Feature reviews retain complete admitted whole-candidate critic responses, including
+passes, with their actual call IDs, candidate/input/schema/response hashes and
+protocol version. Retained design/task handles replay their checks against original
+source witnesses; a status flag, changed blocker list or newly claimed file hash
+cannot substitute for missing or negative review evidence. An unanswered feature
+reviewer question stops planning without rewriting its original severity. Legacy
+review wire encoding remains unchanged when the new evidence population is empty.
+
+`ProposeFeatureTasks` now generates and reviews private code-task proposals from an
+exact retained feature design. Deterministic preflight preserves approved story and
+design tests exactly once, checks criterion/trace coverage, earlier-task dependency
+order, inspected context, ordinary permitted targets and literal edit scopes, and
+limits estimates to 150 changed lines or the lower project limit. Its card/context
+6,000-token preflight is an early refusal check; the final complete per-role feature
+execution packets and their compulsory bound are not implemented. The model client
+also enforces a lower configured input budget for calls that select a bound. Real
+red-first oracles and actual-file quotation/task-size mutations demonstrate the new
+guards. All 45 fixture exports differ only in hash text/key ordering; ten changed
+Sources screenshots were inspected as exact RGB hash-only differences. Their
+baseline refresh preceded the full CI browser phase; production sources stayed fixed.
+See the [qualification](handover/work-in-progress/feature-task-qualification/qualification.json) and [implementation evidence](handover/work-in-progress/feature-plan-authority-continuation/).
+
+The real local-Qwen diagnostic made 11 calls: ten completed and one was cancelled
+at its fixed 20-minute developer deadline. Blind review found missing lower-bound
+overflow tests and an uncovered verification profile; Qwen repaired both without
+manual draft/task/code changes. Mandatory re-review did not finish, no design or task
+proposal was published, and task generation was never reached. This synthetic,
+developer-settled arithmetic sample is not intent/interview or whole-feature coding
+qualification. The shared driver SHA observed during the trial is retained, but concurrent CI
+replaced that target and the loaded executable image was not independently pinned;
+byte-identical runtime reproduction is not claimed.
+See the [raw trial and limitations](handover/work-in-progress/feature-plan-authority-continuation/qwen-live-1/trial-summary.json). Accepted Qwen helper count remains six.
+
+M11 remains open. Feature plan approval, canonical sprint LLD/task publication,
+complete skill/guard selection, serial feature execution, as-built evidence and
+sprint review/close remain required. Current preflight also does not model context
+created by earlier dependency outputs. Complete typed intake/lifecycle and cited
+synthesis are still required. Production generation/typed activation stays off,
+and the original SMTP pilot stays stopped. The [next vertical slice](handover/work-in-progress/feature-task-qualification/next-vertical-slice.json) records
+actual remaining authority boundaries, not delivered functionality. This checkpoint
+does not qualify native GUI interaction, Linux/Windows desktop or distribution
+signing. Push/merge/tag and a refreshed transfer bundle remain separate actions.
+
+Earlier verified checkpoint: scoped model inputs and explicit copied-project restoration
 passes full CI in 1695.7s against 775 matching source/configuration inputs.
 Both 516-unit core passes succeed (457.87s / 512.13s), with
 61 UI and 242 browser/performance checks. Keypress p95 is 5 ms;

@@ -1,0 +1,7 @@
+{
+  "path": "/private/tmp/qboot-feature-task-pixels",
+  "reason": "Task-owned temporary Pillow environment; both screenshot review sheets have been inspected and all original/difference evidence is retained in the repository.",
+  "files": 1128,
+  "logical_bytes": 25099653,
+  "removed": true
+}

@@ -286,6 +286,7 @@ async fn engine_reviews_and_saves_one_private_draft_without_changing_approved_fi
         path,
         hash,
         reviewed,
+        run_id,
         ..
     } = engine
         .run(Command::ProposeFeatureDesign {
@@ -303,6 +304,152 @@ async fn engine_reviews_and_saves_one_private_draft_without_changing_approved_fi
     assert_eq!(saved.candidate, Some(value));
     assert_eq!(saved.ledger.attempts.len(), 1);
     assert_eq!(saved.ledger.attempts[0].lenses.len(), 5);
+    let project = Project::load(dir.path()).unwrap();
+    let story = ApprovedStory::resolve(&project, "STORY-001").unwrap();
+    let packet = story.packet(12_000).unwrap();
+    let retained = packet.retained_draft(&run_id, &hash).unwrap();
+    assert_eq!(retained.proposal().candidate, saved.candidate);
+    assert_eq!(retained.path(), path);
+    retained.require_current().unwrap();
+    assert_eq!(fs::read(dir.path().join(&path)).unwrap(), bytes);
+    let recorded: Value = serde_json::from_slice(&bytes).unwrap();
+    let units = recorded["ledger"]["attempts"][0]["featureCritics"]
+        .as_array()
+        .unwrap_or_else(|| {
+            panic!("every whole-design critic, including a pass, needs its retained response")
+        });
+    assert_eq!(units.len(), 5);
+    let logs = review_logs(dir.path());
+    let mut ids = std::collections::BTreeSet::new();
+    for (unit, lens) in units.iter().zip([
+        "faithfulness",
+        "gaps",
+        "interface_consistency",
+        "testability",
+        "prose",
+    ]) {
+        assert_eq!(unit["lens"], lens);
+        assert_eq!(unit["artifactHash"], saved.ledger.attempts[0].artifact_hash);
+        assert!(ids.insert(unit["callId"].as_str().unwrap()));
+        let response: Value = serde_json::from_str(unit["responseJson"].as_str().unwrap()).unwrap();
+        let actual = logs
+            .iter()
+            .find(|log| log["call_id"] == unit["callId"])
+            .unwrap_or_else(|| panic!("the retained critic must refer to its actual model call"));
+        assert_eq!(response, actual["parsed"]);
+        assert_eq!(
+            unit["responseHash"],
+            qboot_core::review::artifact_hash(&response)
+        );
+        assert_eq!(
+            unit["schemaHash"],
+            qboot_core::review::artifact_hash(
+                SchemaStore::builtin()
+                    .unwrap()
+                    .bundled("review_findings")
+                    .unwrap()
+            )
+        );
+    }
+    assert!(packet.retained_draft(&run_id, &"0".repeat(64)).is_err());
+    for change in [
+        "missing critic",
+        "critic order",
+        "input binding",
+        "candidate binding",
+        "reused call",
+        "schema",
+        "rehash false quote",
+        "hidden blocker",
+        "blockers",
+        "unfinished",
+        "packet",
+        "metadata",
+    ] {
+        let mut forged: FeatureProposal = serde_json::from_slice(&bytes).unwrap();
+        let last = &mut forged.ledger.attempts[0];
+        match change {
+            "missing critic" => {
+                last.feature_critics.pop();
+            }
+            "critic order" => last.feature_critics.swap(0, 1),
+            "input binding" => last.feature_critics[0].inputs_hash = "0".repeat(64),
+            "candidate binding" => last.feature_critics[0].artifact_hash = "0".repeat(64),
+            "reused call" => {
+                last.feature_critics[1].call_id = last.feature_critics[0].call_id.clone()
+            }
+            "schema" => last.feature_critics[0].schema_hash = "0".repeat(64),
+            "rehash false quote" | "hidden blocker" => {
+                let excerpt = if change == "hidden blocker" {
+                    saved.candidate.as_ref().unwrap()["summary"]
+                        .as_str()
+                        .unwrap()
+                } else {
+                    "A fabricated quotation from a source that never said this."
+                };
+                let response = json!({"lens":"faithfulness","findings":[{"severity":if change=="hidden blocker" {"blocking"} else {"minor"},"claim":"The boundary needs attention.","evidence":{"kind":"excerpt","doc":"artifact","excerpt":excerpt},"fix":"Clarify this boundary."}]});
+                last.feature_critics[0].response_json = response.to_string();
+                last.feature_critics[0].response_hash =
+                    qboot_core::review::artifact_hash(&response);
+            }
+            "blockers" => forged.blockers.clear(),
+            "unfinished" => forged.ledger.finished_at = None,
+            "packet" => forged.packet["project_name"] = "An unrelated project".into(),
+            "metadata" => {
+                forged
+                    .ledger
+                    .metadata_inputs
+                    .remove(packet.metadata_inputs().keys().next().unwrap());
+            }
+            _ => unreachable!(),
+        }
+        let altered = serde_json::to_vec_pretty(&forged).unwrap();
+        fs::write(dir.path().join(&path), &altered).unwrap();
+        let hash = qboot_core::hash::sha256_hex(&altered);
+        assert!(
+            retained.require_current().is_err(),
+            "the old handle must retain its original file version: {change}"
+        );
+        assert!(
+            packet.retained_draft(&run_id, &hash).is_err(),
+            "a rehashed status label cannot supply missing review evidence: {change}"
+        );
+        assert_eq!(
+            fs::read(dir.path().join(&path)).unwrap(),
+            altered,
+            "inspection must not repair its subject"
+        );
+        fs::write(dir.path().join(&path), &bytes).unwrap();
+    }
+    retained.require_current().unwrap();
+    assert_eq!(
+        server.requests().len(),
+        6,
+        "resolving and rejecting retained drafts never calls the model"
+    );
+    {
+        use std::os::unix::fs::{PermissionsExt, symlink};
+        let private = dir.path().join(&path);
+        fs::set_permissions(&private, fs::Permissions::from_mode(0o644)).unwrap();
+        assert!(retained.require_current().is_err());
+        assert!(packet.retained_draft(&run_id, &hash).is_err());
+        fs::set_permissions(&private, fs::Permissions::from_mode(0o600)).unwrap();
+        let outside = tempfile::tempdir().unwrap();
+        let original = outside.path().join("original-draft.json");
+        fs::write(&original, &bytes).unwrap();
+        fs::set_permissions(&original, fs::Permissions::from_mode(0o600)).unwrap();
+        fs::remove_file(&private).unwrap();
+        symlink(&original, &private).unwrap();
+        assert!(
+            packet.retained_draft(&run_id, &hash).is_err(),
+            "a source hash cannot authorize following an outside link"
+        );
+        assert_eq!(fs::read(&original).unwrap(), bytes);
+        fs::remove_file(&private).unwrap();
+        fs::write(&private, &bytes).unwrap();
+        fs::set_permissions(&private, fs::Permissions::from_mode(0o600)).unwrap();
+    }
+    retained.require_current().unwrap();
     assert!(!saved.blockers.is_empty());
     assert_eq!(saved.packet["protocol"], "qboot-feature-design-inputs-v1");
     assert_eq!(before, canonical(dir.path()));
@@ -646,7 +793,13 @@ async fn each_draft_question_has_its_own_review_unit_and_original_pointer() {
     let server = MockServer::start(Scenario::new(calls)).await.unwrap();
     let engine = Engine::open(dir.path(), false).unwrap();
     engine.set_model(Some(Arc::new(client(&server, dir.path(), 32_768))));
-    let Outcome::FeatureDesignProposed { path, reviewed, .. } = engine
+    let Outcome::FeatureDesignProposed {
+        path,
+        hash,
+        run_id,
+        reviewed,
+        ..
+    } = engine
         .run(Command::ProposeFeatureDesign {
             story: "STORY-001".into(),
         })
@@ -659,11 +812,53 @@ async fn each_draft_question_has_its_own_review_unit_and_original_pointer() {
         reviewed,
         "complete independent question units must be accepted without combining their replies"
     );
-    let saved: Value = serde_json::from_slice(&fs::read(dir.path().join(path)).unwrap()).unwrap();
+    let bytes = fs::read(dir.path().join(&path)).unwrap();
+    let saved: Value = serde_json::from_slice(&bytes).unwrap();
     let assessments = saved["ledger"]["attempts"][0]["questionAssessments"]
         .as_array()
         .unwrap();
     assert_eq!(assessments.len(), 2);
+    let project = Project::load(dir.path()).unwrap();
+    let owner = ApprovedStory::resolve(&project, "STORY-001").unwrap();
+    let packet = owner.packet(12_000).unwrap();
+    let retained = packet.retained_draft(&run_id, &hash).unwrap();
+    assert!(
+        retained
+            .proposal()
+            .blockers
+            .iter()
+            .any(|b| b.contains("Answer the proposed operator questions"))
+    );
+    for change in ["missing", "input", "pointer", "rehash projection"] {
+        let mut forged: FeatureProposal = serde_json::from_slice(&bytes).unwrap();
+        let records = &mut forged.ledger.attempts[0].question_assessments;
+        match change {
+            "missing" => {
+                records.pop();
+            }
+            "input" => records[0].inputs_hash = "0".repeat(64),
+            "pointer" => records[0].question_path = Some("/questions/1".into()),
+            "rehash projection" => {
+                let mut response: Value = serde_json::from_str(&records[0].response_json).unwrap();
+                response["question_checks"][0]["primary_axis"] =
+                    "Which unrelated extra policy should be added?".into();
+                records[0].response_json = response.to_string();
+                records[0].response_hash = qboot_core::review::artifact_hash(&response);
+            }
+            _ => unreachable!(),
+        }
+        let altered = serde_json::to_vec_pretty(&forged).unwrap();
+        fs::write(dir.path().join(&path), &altered).unwrap();
+        assert!(
+            packet
+                .retained_draft(&run_id, &qboot_core::hash::sha256_hex(&altered))
+                .is_err(),
+            "{change}"
+        );
+        assert_eq!(fs::read(dir.path().join(&path)).unwrap(), altered);
+        fs::write(dir.path().join(&path), &bytes).unwrap();
+    }
+    retained.require_current().unwrap();
     for n in 0..2 {
         assert_eq!(assessments[n]["questionPath"], format!("/questions/{n}"));
         let request = &server.requests()[6 + n].body;

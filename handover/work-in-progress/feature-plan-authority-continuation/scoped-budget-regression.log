@@ -1,0 +1,12 @@
+    Blocking waiting for file lock on build directory
+   Compiling qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 7.46s
+     Running tests/code_loop.rs (target/debug/deps/code_loop-32db8d222e8ee08a)
+
+running 3 tests
+test scoped_task_refuses_oversized_required_author_context_before_calling_the_model ... ok
+test scoped_review_overflow_retains_the_candidate_as_unreviewed_without_freezing_tests ... ok
+test scoped_execution_records_the_input_limit_for_every_author_and_review ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 25 filtered out; finished in 6.24s
+

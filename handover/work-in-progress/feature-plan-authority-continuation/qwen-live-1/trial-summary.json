@@ -1,0 +1,509 @@
+{
+  "driver_witness": {
+    "captured": {
+      "path": "target/debug/examples/feature_task_trial",
+      "bytes": 81226672,
+      "sha256": "58586654131a1623d57cb0861c4765c05b321bad6772bd6b1c004151447b5cec"
+    },
+    "current_sha256": "3419bb64df48a6079f7d86c2c2f36d6d22cf313df791fea6d63512c445b3f728",
+    "current_matches_captured": false,
+    "limitation": "The SHA was observed from the shared target executable while the trial was live; the loaded executable image was not independently pinned. Concurrent CI may replace that target. Exact source witnesses and the observed SHA are retained, but original executable bytes were not archived and byte-identical runtime reproduction is not claimed."
+  },
+  "scope": "Synthetic developer-approved arithmetic story through the real ProposeFeatureDesign Engine command; planned ProposeFeatureTasks was never reached. Not an intent/interview or whole-feature coding qualification.",
+  "model": "Local qwen3.8:27b via Ollama profile; weights not cryptographically pinned; no Doctor qualification",
+  "calls": [
+    {
+      "path": "project/.qboot/log/calls/20261108T151157-feature-designer-01M6XVENXZJJRN0FBF6MBMKPF8.json",
+      "sha256": "c97174f8cb63dd174cc971f42942f92f7bdd2ff3363a7b2979292e23af9c64f7",
+      "call_id": "01M6XVENXZJJRN0FBF6MBMKPF8",
+      "role": "feature-designer",
+      "status": "ok",
+      "error_code": null,
+      "attempts": 1,
+      "total_ms": 146707,
+      "usage": [
+        {
+          "prompt_tokens": 3285,
+          "completion_tokens": 2936,
+          "estimated": false
+        }
+      ]
+    },
+    {
+      "path": "project/.qboot/log/calls/20261108T151424-reviewer-01M6XVK5B0GR143EEYB1HMD96D.json",
+      "sha256": "122bd6c43d1f1669a74f8a95223ee6db79cd04d6967446769092b4dd4ab0eecd",
+      "call_id": "01M6XVK5B0GR143EEYB1HMD96D",
+      "role": "reviewer",
+      "status": "ok",
+      "error_code": null,
+      "attempts": 1,
+      "total_ms": 128303,
+      "usage": [
+        {
+          "prompt_tokens": 5181,
+          "completion_tokens": 2565,
+          "estimated": false
+        }
+      ]
+    },
+    {
+      "path": "project/.qboot/log/calls/20261108T151632-reviewer-01M6XVQ2R0RNX3XG4KEJ3K2838.json",
+      "sha256": "35b3f67d6b6bb3429cf81b6e6d77cba3ab2785c310b81c58513e8a4056de4e50",
+      "call_id": "01M6XVQ2R0RNX3XG4KEJ3K2838",
+      "role": "reviewer",
+      "status": "ok",
+      "error_code": null,
+      "attempts": 1,
+      "total_ms": 143337,
+      "usage": [
+        {
+          "prompt_tokens": 5173,
+          "completion_tokens": 2569,
+          "estimated": false
+        }
+      ]
+    },
+    {
+      "path": "project/.qboot/log/calls/20261108T151856-reviewer-01M6XVVESM4GY65CYEX7PBVYVB.json",
+      "sha256": "047538337021109f7f46e39310f46d852288b877928db4e5501c9c82a6119be6",
+      "call_id": "01M6XVVESM4GY65CYEX7PBVYVB",
+      "role": "reviewer",
+      "status": "ok",
+      "error_code": null,
+      "attempts": 1,
+      "total_ms": 111841,
+      "usage": [
+        {
+          "prompt_tokens": 5177,
+          "completion_tokens": 2383,
+          "estimated": false
+        }
+      ]
+    },
+    {
+      "path": "project/.qboot/log/calls/20261108T152047-reviewer-01M6XVYW2RK6EBG8XMAWTD5WKP.json",
+      "sha256": "0d8a86849fb7d974dfcc63b55a71ac7de081f4cb936075f1b64237ad362222d3",
+      "call_id": "01M6XVYW2RK6EBG8XMAWTD5WKP",
+      "role": "reviewer",
+      "status": "ok",
+      "error_code": null,
+      "attempts": 1,
+      "total_ms": 141829,
+      "usage": [
+        {
+          "prompt_tokens": 5174,
+          "completion_tokens": 2581,
+          "estimated": false
+        }
+      ]
+    },
+    {
+      "path": "project/.qboot/log/calls/20261108T152309-reviewer-01M6XW36N7DQJR530MNGTRFSBJ.json",
+      "sha256": "13dc38f427d66079533dd35de297277550a79ef26a3a4f524599fe62e03341e8",
+      "call_id": "01M6XW36N7DQJR530MNGTRFSBJ",
+      "role": "reviewer",
+      "status": "ok",
+      "error_code": null,
+      "attempts": 1,
+      "total_ms": 82725,
+      "usage": [
+        {
+          "prompt_tokens": 5297,
+          "completion_tokens": 1572,
+          "estimated": false
+        }
+      ]
+    },
+    {
+      "path": "project/.qboot/log/calls/20261108T152432-repairer-01M6XW5QGRWF559DVPVZVAWAJ6.json",
+      "sha256": "78f06f5e2357736146ac6677bb2d1ed190a8267a7a71fc42708c75734814bf22",
+      "call_id": "01M6XW5QGRWF559DVPVZVAWAJ6",
+      "role": "repairer",
+      "status": "ok",
+      "error_code": null,
+      "attempts": 1,
+      "total_ms": 93431,
+      "usage": [
+        {
+          "prompt_tokens": 5179,
+          "completion_tokens": 2109,
+          "estimated": false
+        }
+      ]
+    },
+    {
+      "path": "project/.qboot/log/calls/20261108T152606-reviewer-01M6XW8K0HSH1ECX2VT2F2Q23G.json",
+      "sha256": "27dad641a7581f836b7754b7101ae90e3d3ded0ad60be23e21ed0f3be802f35c",
+      "call_id": "01M6XW8K0HSH1ECX2VT2F2Q23G",
+      "role": "reviewer",
+      "status": "ok",
+      "error_code": null,
+      "attempts": 1,
+      "total_ms": 85579,
+      "usage": [
+        {
+          "prompt_tokens": 5415,
+          "completion_tokens": 1535,
+          "estimated": false
+        }
+      ]
+    },
+    {
+      "path": "project/.qboot/log/calls/20261108T152732-reviewer-01M6XWB6N56C9F4QBQ38EYSFSC.json",
+      "sha256": "ce600e7468178f4bfa0aeee93d4f7a4a01a9f3454c4092786bd7369a9c8ccc46",
+      "call_id": "01M6XWB6N56C9F4QBQ38EYSFSC",
+      "role": "reviewer",
+      "status": "ok",
+      "error_code": null,
+      "attempts": 1,
+      "total_ms": 113271,
+      "usage": [
+        {
+          "prompt_tokens": 5407,
+          "completion_tokens": 1884,
+          "estimated": false
+        }
+      ]
+    },
+    {
+      "path": "project/.qboot/log/calls/20261108T152925-reviewer-01M6XWENB0PFM4SM945HPZFTRW.json",
+      "sha256": "11aeca0b4b0c33a97222bc0ebdbb938642c332021c4b9d9db1323d1446036802",
+      "call_id": "01M6XWENB0PFM4SM945HPZFTRW",
+      "role": "reviewer",
+      "status": "ok",
+      "error_code": null,
+      "attempts": 1,
+      "total_ms": 102776,
+      "usage": [
+        {
+          "prompt_tokens": 5411,
+          "completion_tokens": 1955,
+          "estimated": false
+        }
+      ]
+    },
+    {
+      "path": "project/.qboot/log/calls/20261108T153108-reviewer-01M6XWHSRWW3H8CKG862K6A0E5.json",
+      "sha256": "97156dc990b7b83eb958c1d204839632771dcb862069bb2cf0a88132ac4b41a4",
+      "call_id": "01M6XWHSRWW3H8CKG862K6A0E5",
+      "role": "reviewer",
+      "status": "cancelled",
+      "error_code": "model.cancelled",
+      "attempts": 1,
+      "total_ms": 48959,
+      "usage": [
+        null
+      ]
+    }
+  ],
+  "elapsed_ms": 1200004,
+  "deadline_seconds": 1200,
+  "outcome": "Diagnostic deadline cancelled the fourth critic of the repaired design; no reviewed proposal was published.",
+  "observed_first_pass_findings": [
+    {
+      "call": "01M6XVQ2R0RNX3XG4KEJ3K2838",
+      "lens": "gaps",
+      "finding": {
+        "claim": "Test intentions cover only upper overflow (exceeds i32::MAX) but the behaviour section and contract require coverage of both directions (above MAX and below MIN).",
+        "evidence": {
+          "against": "Two i32 values whose sum exceeds i32::MAX (e.g. i32::MAX and 1).",
+          "excerpt": "Given two i32 values whose mathematical sum exceeds i32::MAX or is below i32::MIN, when `add` is called with Rust overflow checks enabled, then it panics.",
+          "kind": "contradiction"
+        },
+        "fix": "Add a test intention for lower overflow: given i32::MIN and -1, when called with overflow checks enabled, it panics; when called with overflow checks disabled, it wraps to i32::MAX.",
+        "severity": "blocking"
+      }
+    },
+    {
+      "call": "01M6XVYW2RK6EBG8XMAWTD5WKP",
+      "lens": "testability",
+      "finding": {
+        "claim": "The test intention for wrap-on-overflow cannot be verified by the project's standard check script because `cargo test` runs in debug mode where overflow checks are enabled, causing a panic instead of wrapping.",
+        "evidence": {
+          "against": "cargo test",
+          "excerpt": "add_wraps_on_overflow_without_checks",
+          "kind": "contradiction"
+        },
+        "fix": "Either (a) add `cargo test --release` to the check script to cover the wrap path, or (b) mark the wrap test intention as requiring a non-standard invocation and document that it is not covered by the default check, or (c) ask the operator which verification strategy they prefer.",
+        "severity": "blocking"
+      }
+    }
+  ],
+  "draft_responses": [
+    {
+      "call": "01M6XVENXZJJRN0FBF6MBMKPF8",
+      "role": "feature-designer",
+      "candidate": {
+        "assurance_notes": "Guidance requires Rust integration tests using the exact contract signatures. [CONVENTIONS.md] The check script runs `cargo test`. [scripts/check.sh] Both assurance registries (.qboot/skills/registry.toml and .qboot/guards/registry.toml) are classified missing; no applicability or execution result is established.",
+        "behaviour": [
+          {
+            "covers": [
+              "AC1"
+            ],
+            "text": "Given two i32 values whose mathematical sum fits in i32, when `add` is called, then it returns that exact sum.",
+            "traces": [
+              "R-CON-001"
+            ]
+          },
+          {
+            "covers": [
+              "AC1"
+            ],
+            "text": "Given two i32 values whose mathematical sum exceeds i32::MAX or is below i32::MIN, when `add` is called with Rust overflow checks enabled, then it panics.",
+            "traces": [
+              "R-CON-001"
+            ]
+          },
+          {
+            "covers": [
+              "AC1"
+            ],
+            "text": "Given two i32 values whose mathematical sum exceeds i32::MAX or is below i32::MIN, when `add` is called with Rust overflow checks disabled, then it wraps modulo 2^32.",
+            "traces": [
+              "R-CON-001"
+            ]
+          }
+        ],
+        "boundaries": "Input domain is all i32 values. Output is the exact sum when it fits in i32; otherwise the overflow-checks policy applies.",
+        "citations": [
+          {
+            "basis": "approved",
+            "path": "docs/contracts/arithmetic.md",
+            "quote": "pub fn add(a: i32, b: i32) -> i32;",
+            "sha256": "baf4e67848dab54eae4a1e788c8b9438b581eadec970bf5fc3f442ad4c27fdcb"
+          },
+          {
+            "basis": "approved",
+            "path": "docs/contracts/arithmetic.md",
+            "quote": "Return the exact mathematical sum when it fits in i32. When the sum is outside that range, panic if Rust overflow checks are enabled and wrap if they are disabled.",
+            "sha256": "baf4e67848dab54eae4a1e788c8b9438b581eadec970bf5fc3f442ad4c27fdcb"
+          },
+          {
+            "basis": "approved",
+            "path": "docs/architecture.md",
+            "quote": "One library exposes an arithmetic path. [R-CON-001]",
+            "sha256": "b99ec513bf32cd690e002be995ce4c0993fb49568790736703369071349004c8"
+          },
+          {
+            "basis": "observed",
+            "path": "CONVENTIONS.md",
+            "quote": "Use Rust integration tests and the exact contract signatures.",
+            "sha256": "9c2f9fdcd03594c3c480e741c7b0311d8d172f46e92523fc91de53fdc6611c65"
+          },
+          {
+            "basis": "observed",
+            "path": "scripts/check.sh",
+            "quote": "cargo test",
+            "sha256": "c34927a1ef2fe87b446aba740916715a11db2444b799d30f84ecef7d91b6b117"
+          },
+          {
+            "basis": "observed",
+            "path": "src/lib.rs",
+            "quote": "pub fn add(a: i32, b: i32) -> i32 { a + b }",
+            "sha256": "a33db20869249b28af01c8e0cde00b70a603f5aa4bb715aae2044b84dbdd9c8e"
+          },
+          {
+            "basis": "observed",
+            "path": "Cargo.toml",
+            "quote": "name='sample'",
+            "sha256": "31acb3342bbd2f4dd0afab85f83c3302fc0216db0038273a09cd0ac33889e3b2"
+          }
+        ],
+        "dependency_notes": "No dependencies beyond the Rust standard library. Manifest declares package `sample`, edition 2024. [Cargo.toml]",
+        "errors": "No error type. Overflow follows Rust overflow-checks policy: panic when enabled, wrap when disabled. [docs/contracts/arithmetic.md]",
+        "interfaces": "Sole public function: `pub fn add(a: i32, b: i32) -> i32`. No additional public function is required. [docs/contracts/arithmetic.md]",
+        "questions": [],
+        "state_data": "Stateless. No mutable state, no I/O, no error return value. [docs/contracts/arithmetic.md]",
+        "story_id": "STORY-001",
+        "summary": "Expose the `add` function as the sole public API of the `sample` library, callable with two i32 arguments and returning their arithmetic sum per the approved contract.",
+        "test_intentions": [
+          {
+            "covers": [
+              "AC1"
+            ],
+            "given": "Two i32 values whose sum fits in i32 (e.g. 1 and 2).",
+            "name": "add_returns_exact_sum_in_range",
+            "then": "The return value equals the mathematical sum (3).",
+            "when": "`add` is called with those values."
+          },
+          {
+            "covers": [
+              "AC1"
+            ],
+            "given": "Two i32 values whose sum exceeds i32::MAX (e.g. i32::MAX and 1).",
+            "name": "add_panics_on_overflow_with_checks",
+            "then": "The call panics.",
+            "when": "`add` is called with overflow checks enabled (debug build)."
+          },
+          {
+            "covers": [
+              "AC1"
+            ],
+            "given": "Two i32 values whose sum exceeds i32::MAX (e.g. i32::MAX and 1).",
+            "name": "add_wraps_on_overflow_without_checks",
+            "then": "The return value equals the wrapped result (i32::MIN).",
+            "when": "`add` is called with overflow checks disabled (release build or overflow-checks=false)."
+          }
+        ],
+        "upstream_changes": []
+      }
+    },
+    {
+      "call": "01M6XW5QGRWF559DVPVZVAWAJ6",
+      "role": "repairer",
+      "candidate": {
+        "assurance_notes": "Guidance requires Rust integration tests using the exact contract signatures. [CONVENTIONS.md] The check script runs `cargo test` in debug mode (overflow checks enabled). [scripts/check.sh] Both assurance registries (.qboot/skills/registry.toml and .qboot/guards/registry.toml) are classified missing; no applicability or execution result is established. Wrap-on-overflow tests require a non-standard invocation (`cargo test --release` or `RUSTFLAGS=\"-C overflow-checks=false\" cargo test`) and are not covered by the default check script.",
+        "behaviour": [
+          {
+            "covers": [
+              "AC1"
+            ],
+            "text": "Given two i32 values whose mathematical sum fits in i32, when `add` is called, then it returns that exact sum.",
+            "traces": [
+              "R-CON-001"
+            ]
+          },
+          {
+            "covers": [
+              "AC1"
+            ],
+            "text": "Given two i32 values whose mathematical sum exceeds i32::MAX or is below i32::MIN, when `add` is called with Rust overflow checks enabled, then it panics.",
+            "traces": [
+              "R-CON-001"
+            ]
+          },
+          {
+            "covers": [
+              "AC1"
+            ],
+            "text": "Given two i32 values whose mathematical sum exceeds i32::MAX or is below i32::MIN, when `add` is called with Rust overflow checks disabled, then it wraps modulo 2^32.",
+            "traces": [
+              "R-CON-001"
+            ]
+          }
+        ],
+        "boundaries": "Input domain is all i32 values. Output is the exact sum when it fits in i32; otherwise the overflow-checks policy applies.",
+        "citations": [
+          {
+            "basis": "approved",
+            "path": "docs/contracts/arithmetic.md",
+            "quote": "pub fn add(a: i32, b: i32) -> i32;",
+            "sha256": "baf4e67848dab54eae4a1e788c8b9438b581eadec970bf5fc3f442ad4c27fdcb"
+          },
+          {
+            "basis": "approved",
+            "path": "docs/contracts/arithmetic.md",
+            "quote": "Return the exact mathematical sum when it fits in i32. When the sum is outside that range, panic if Rust overflow checks are enabled and wrap if they are disabled.",
+            "sha256": "baf4e67848dab54eae4a1e788c8b9438b581eadec970bf5fc3f442ad4c27fdcb"
+          },
+          {
+            "basis": "approved",
+            "path": "docs/architecture.md",
+            "quote": "One library exposes an arithmetic path. [R-CON-001]",
+            "sha256": "b99ec513bf32cd690e002be995ce4c0993fb49568790736703369071349004c8"
+          },
+          {
+            "basis": "observed",
+            "path": "CONVENTIONS.md",
+            "quote": "Use Rust integration tests and the exact contract signatures.",
+            "sha256": "9c2f9fdcd03594c3c480e741c7b0311d8d172f46e92523fc91de53fdc6611c65"
+          },
+          {
+            "basis": "observed",
+            "path": "scripts/check.sh",
+            "quote": "cargo test",
+            "sha256": "c34927a1ef2fe87b446aba740916715a11db2444b799d30f84ecef7d91b6b117"
+          },
+          {
+            "basis": "observed",
+            "path": "src/lib.rs",
+            "quote": "pub fn add(a: i32, b: i32) -> i32 { a + b }",
+            "sha256": "a33db20869249b28af01c8e0cde00b70a603f5aa4bb715aae2044b84dbdd9c8e"
+          },
+          {
+            "basis": "observed",
+            "path": "Cargo.toml",
+            "quote": "name='sample'",
+            "sha256": "31acb3342bbd2f4dd0afab85f83c3302fc0216db0038273a09cd0ac33889e3b2"
+          }
+        ],
+        "dependency_notes": "No dependencies beyond the Rust standard library. Manifest declares package `sample`, edition 2024. [Cargo.toml]",
+        "errors": "No error type. Overflow follows Rust overflow-checks policy: panic when enabled, wrap when disabled. [docs/contracts/arithmetic.md]",
+        "interfaces": "Sole public function: `pub fn add(a: i32, b: i32) -> i32`. No additional public function is required. [docs/contracts/arithmetic.md]",
+        "questions": [],
+        "state_data": "Stateless. No mutable state, no I/O, no error return value. [docs/contracts/arithmetic.md]",
+        "story_id": "STORY-001",
+        "summary": "Expose the `add` function as the sole public API of the `sample` library, callable with two i32 arguments and returning their arithmetic sum per the approved contract.",
+        "test_intentions": [
+          {
+            "covers": [
+              "AC1"
+            ],
+            "given": "Two i32 values whose sum fits in i32 (e.g. 1 and 2).",
+            "name": "add_returns_exact_sum_in_range",
+            "then": "The return value equals the mathematical sum (3).",
+            "when": "`add` is called with those values."
+          },
+          {
+            "covers": [
+              "AC1"
+            ],
+            "given": "Two i32 values whose sum exceeds i32::MAX (e.g. i32::MAX and 1).",
+            "name": "add_panics_on_upper_overflow_with_checks",
+            "then": "The call panics.",
+            "when": "`add` is called with overflow checks enabled (debug build)."
+          },
+          {
+            "covers": [
+              "AC1"
+            ],
+            "given": "Two i32 values whose sum is below i32::MIN (e.g. i32::MIN and -1).",
+            "name": "add_panics_on_lower_overflow_with_checks",
+            "then": "The call panics.",
+            "when": "`add` is called with overflow checks enabled (debug build)."
+          },
+          {
+            "covers": [
+              "AC1"
+            ],
+            "given": "Two i32 values whose sum exceeds i32::MAX (e.g. i32::MAX and 1).",
+            "name": "add_wraps_on_upper_overflow_without_checks",
+            "then": "The return value equals the wrapped result (i32::MIN). Note: requires non-standard invocation; not covered by default `cargo test`.",
+            "when": "`add` is called with overflow checks disabled (release build or overflow-checks=false)."
+          },
+          {
+            "covers": [
+              "AC1"
+            ],
+            "given": "Two i32 values whose sum is below i32::MIN (e.g. i32::MIN and -1).",
+            "name": "add_wraps_on_lower_overflow_without_checks",
+            "then": "The return value equals the wrapped result (i32::MAX). Note: requires non-standard invocation; not covered by default `cargo test`.",
+            "when": "`add` is called with overflow checks disabled (release build or overflow-checks=false)."
+          }
+        ],
+        "upstream_changes": []
+      }
+    }
+  ],
+  "measured_completed_input_tokens": {
+    "min": 3285,
+    "max": 5415
+  },
+  "positive_observation": "Blind review found missing lower-bound overflow tests and default-command/profile coverage. Qwen repaired both without manual draft/task/code changes, then re-review began.",
+  "limits": [
+    "The repaired design did not complete its mandatory review",
+    "No task-carder call occurred",
+    "No plan approval, task execution, compiler check or independent target-code acceptance occurred",
+    "The 6000-token code-task bound is not qualified by these design-role measurements",
+    "This sample starts with a fictitious developer-settled contract, not an operator interview",
+    "The fixed diagnostic time allowance, rather than a proven planning or code defect, ended the run"
+  ],
+  "proposed_framework_lessons": [
+    "Carry exact test setup and verification profiles into generated execution packets, rather than retaining names alone",
+    "Measure real critic latency and allocate a sufficient development-trial time allowance without dropping mandatory review lenses or weakening evidence checks",
+    "Retain original input witnesses and completed call evidence across long-running work; never invent a passing status after cancellation"
+  ],
+  "Qwen_helper_accepted_count": 6,
+  "Qwen_whole_feature_qualified": false,
+  "M11_complete": false
+}

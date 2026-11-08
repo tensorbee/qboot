@@ -76,6 +76,119 @@ async fn run(
 }
 
 #[tokio::test]
+async fn bounded_calls_charge_the_schema_against_a_lower_configured_model_budget() {
+    use qboot_model::CallLimits;
+    let server = mock(vec![ScriptedCall::new("interviewer", QUESTIONS)]).await;
+    let logs = tempfile::tempdir().unwrap();
+    let cfg = ModelConfig {
+        base_url: server.base_url(),
+        context_tokens: 4096,
+        budget_ratio: 0.5,
+        ..ModelConfig::default()
+    };
+    let mut req = request();
+    req.max_tokens = 1998;
+    assert_eq!(cfg.prompt_budget(req.max_tokens), 50);
+    assert!(
+        qboot_model::tokens::estimate(&req.system).tokens
+            + qboot_model::tokens::estimate(&req.user).tokens
+            < 50,
+        "the ordinary messages fit; the complete native schema must also be admitted"
+    );
+    let client = Client::with_policy(cfg, native(), schemas(), fast_policy())
+        .unwrap()
+        .with_log_dir(logs.path().into());
+    let result = client
+        .chat_json_with_limits::<Value>(
+            req,
+            &NoValidation,
+            &EventSink::none(),
+            CancellationToken::new(),
+            CallLimits {
+                scope: Some("lower-model-budget"),
+                input_tokens: Some(6000),
+            },
+        )
+        .await;
+    assert!(
+        matches!(result, Err(ModelError::InputBudget { budget: 50, .. })),
+        "{result:?}"
+    );
+    assert!(
+        server.requests().is_empty(),
+        "a larger caller ceiling must not override the configured model budget"
+    );
+    let path = std::fs::read_dir(logs.path())
+        .unwrap()
+        .next()
+        .unwrap()
+        .unwrap()
+        .path();
+    let log: CallLog = serde_json::from_slice(&std::fs::read(path).unwrap()).unwrap();
+    assert_eq!(log.input_limit_tokens, Some(50));
+    assert_eq!(log.status, CallStatus::Failed);
+}
+
+#[tokio::test]
+async fn bounded_reported_usage_must_fit_the_lower_configured_model_budget() {
+    use qboot_model::CallLimits;
+    let mut call = ScriptedCall::new("interviewer", QUESTIONS);
+    call.faults.push(Fault::UsagePromptTokens(2500));
+    let server = mock(vec![call]).await;
+    let logs = tempfile::tempdir().unwrap();
+    let cfg = ModelConfig {
+        base_url: server.base_url(),
+        context_tokens: 6000,
+        budget_ratio: 0.5,
+        ..ModelConfig::default()
+    };
+    let mut req = request();
+    req.schema = None;
+    req.max_tokens = 1000;
+    assert_eq!(cfg.prompt_budget(req.max_tokens), 2000);
+    let client = Client::with_policy(cfg, native(), schemas(), fast_policy())
+        .unwrap()
+        .with_log_dir(logs.path().into());
+    let result = client
+        .chat_json_with_limits::<Value>(
+            req,
+            &NoValidation,
+            &EventSink::none(),
+            CancellationToken::new(),
+            CallLimits {
+                scope: Some("lower-measured-budget"),
+                input_tokens: Some(6000),
+            },
+        )
+        .await;
+    assert!(
+        matches!(
+            result,
+            Err(ModelError::InputBudget {
+                tokens: 2500,
+                budget: 2000
+            })
+        ),
+        "{result:?}"
+    );
+    assert_eq!(
+        server.requests().len(),
+        1,
+        "reported admission failure cannot trigger an output repair"
+    );
+    let path = std::fs::read_dir(logs.path())
+        .unwrap()
+        .next()
+        .unwrap()
+        .unwrap()
+        .path();
+    let log: CallLog = serde_json::from_slice(&std::fs::read(path).unwrap()).unwrap();
+    assert_eq!(log.input_limit_tokens, Some(2000));
+    assert_eq!(log.error_code.as_deref(), Some("model.input_budget"));
+    assert!(log.parsed.is_none());
+}
+
+#[tokio::test]
 async fn bounded_calls_refuse_complete_schema_and_retry_context_before_sending() {
     use qboot_model::CallLimits;
     let server = mock(vec![ScriptedCall::new("interviewer", QUESTIONS)]).await;

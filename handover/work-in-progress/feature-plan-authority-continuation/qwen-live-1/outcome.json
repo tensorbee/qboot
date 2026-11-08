@@ -1,0 +1,8 @@
+{
+  "elapsed_ms": 1200004,
+  "result": {
+    "error": "the call was cancelled"
+  },
+  "timed_out": true,
+  "workflow": "ProposeFeatureDesign then ProposeFeatureTasks only for a reviewed, question-free, current design; no plan approval or code execution"
+}

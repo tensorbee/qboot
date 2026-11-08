@@ -1,0 +1,39 @@
+   Compiling qboot-model v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-model)
+   Compiling qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+   Compiling qboot-testkit v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-testkit)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 5.22s
+     Running tests/client.rs (target/debug/deps/client-464c4adf77e5b26e)
+
+running 29 tests
+test bounded_calls_refuse_complete_schema_and_retry_context_before_sending ... ok
+test client_errors_do_not_retry ... ok
+test bounded_calls_charge_the_schema_against_a_lower_configured_model_budget ... ok
+test prose_and_fences_around_json_are_stripped ... ok
+test prompt_only_mode_appends_the_schema ... ok
+test bounded_calls_preserve_valid_measured_results_and_their_limits ... ok
+test extra_body_and_role_temperature_are_sent ... ok
+test bounded_reported_usage_must_fit_the_lower_configured_model_budget ... ok
+test no_json_then_valid_retries_once ... ok
+test bounded_call_cannot_accept_missing_usage_but_legacy_calls_keep_estimates ... ok
+test reasoning_that_uses_up_the_allowance_is_not_retried ... ok
+test mid_stream_disconnect_retries_on_a_new_request ... ok
+test http_500_retries_with_backoff ... ok
+test malformed_json_retry_carries_errors_and_previous_output ... ok
+test bounded_calls_recheck_corrective_retry_messages ... ok
+test inline_think_block_is_reasoning_not_output ... ok
+test schema_invalid_retry_lists_paths ... ok
+test separate_reasoning_content_is_captured ... ok
+test rate_limit_429_backs_off ... ok
+test token_count_uses_tokenize_when_available ... ok
+test valid_output_first_time ... ok
+test semantic_errors_retry_then_exhaust ... ok
+test cancellation_closes_the_stream_quickly ... ok
+test bounded_calls_reject_reported_overflow_or_over_budget_usage_without_retry ... ok
+test repeated_500_fails_after_two_backoffs ... ok
+test unreachable_server_after_retries ... ok
+test token_events_are_coalesced_and_usage_estimated_when_missing ... ok
+test server_extras_cannot_replace_the_bound_prompt_model_schema_or_output_limits ... ok
+test first_token_timeout ... ok
+
+test result: ok. 29 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.04s
+

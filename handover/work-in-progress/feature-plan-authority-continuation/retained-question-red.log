@@ -1,0 +1,23 @@
+   Compiling qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+   Compiling qboot-testkit v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-testkit)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 18.47s
+     Running unittests src/lib.rs (target/debug/deps/qboot_core-42371714ff1a0ef5)
+
+running 1 test
+test review::feature_critic::tests::a_retained_operator_question_cannot_be_hidden_by_a_pass_label ... FAILED
+
+failures:
+
+---- review::feature_critic::tests::a_retained_operator_question_cannot_be_hidden_by_a_pass_label stdout ----
+
+thread 'review::feature_critic::tests::a_retained_operator_question_cannot_be_hidden_by_a_pass_label' (7420811) panicked at crates/qboot-core/src/review/feature_critic.rs:202:73:
+called `Result::unwrap_err()` on an `Ok` value: ()
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    review::feature_critic::tests::a_retained_operator_question_cannot_be_hidden_by_a_pass_label
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 520 filtered out; finished in 0.03s
+
+error: test failed, to rerun pass `-p qboot-core --lib`

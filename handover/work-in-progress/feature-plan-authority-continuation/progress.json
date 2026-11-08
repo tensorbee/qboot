@@ -1,0 +1,39 @@
+{
+  "baseline_commit": "c58411c2bdd4573285680b01047ec31e44ae3d96",
+  "scope": "Uncommitted feature-task planning continuation; not a qualified release",
+  "implemented": [
+    "Bounded calls also respect lower configured model input budgets",
+    "Complete literal feature critic response retention and replay",
+    "Read-only source-bound retained design and task handles",
+    "Typed private design-to-microtask proposal route",
+    "150 changed-line preflight and exact trace/test/dependency/context checks",
+    "Unanswered feature reviewer decisions stop without severity rewriting"
+  ],
+  "focused_results": {
+    "feature_design_tests": 12,
+    "feature_task_tests": 6,
+    "strict_clippy_passed": true
+  },
+  "independent_guards": {
+    "critic-quote-current-proof.json": {
+      "mutation": "Skip every retained finding's literal evidence admission",
+      "oracle": "review::feature_critic::tests::rehashing_a_response_cannot_admit_an_invented_source_quote",
+      "mutantExit": 101,
+      "sourceRestoredExactly": true,
+      "sourceSha256": "272d113b03899b51620c8e34233aedce2070798c4470741c48d45f5549c4f483"
+    },
+    "task-line-proof.json": {
+      "mutation": "Disable only the actual feature-task estimated-line guard",
+      "oracle": "task_boundaries_refuse_limits_invalid_traces_graphs_and_invented_context",
+      "mutantExit": 101,
+      "sourceRestoredExactly": true,
+      "sourceSha256": "60d3cd99659910a09f688766f2fc23c3365ac70617d60dd547021017dd93f643"
+    }
+  },
+  "qualification": "Complete CI passed in 1927.1s against 781 matching final inputs; both 521-core passes (687.67s / 434.36s), 61 UI and 242 browser/performance checks passed. Current native app 27.53 MiB passes strict local ad-hoc signature and real PDF/DOCX jobs.",
+  "real_Qwen": "11 actual calls: 10 completed and 1 cancelled at the fixed 1200-second diagnostic deadline. Two genuine blocking defects were found and repaired. Second-round review remained incomplete; no published design/task proposal or task-carder call. Raw evidence and runtime-witness limitation retained in qwen-live-1/trial-summary.json.",
+  "Qwen_helper_accepted_count": 6,
+  "M11_complete": false,
+  "production_generation_and_typed_activation": false,
+  "native_current_build": "27.53 MiB; strict local ad-hoc signature verification and real embedded PDF/DOCX jobs passed"
+}

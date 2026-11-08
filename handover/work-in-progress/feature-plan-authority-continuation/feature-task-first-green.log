@@ -1,0 +1,30 @@
+   Compiling qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+   Compiling qboot-testkit v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-testkit)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 12.80s
+     Running tests/feature_task_proposals.rs (target/debug/deps/feature_task_proposals-6304509e6d6f7263)
+
+running 2 tests
+test framework_generates_reviewed_private_tasks_from_the_exact_retained_design ... FAILED
+test task_boundaries_refuse_limits_invalid_traces_graphs_and_invented_context ... FAILED
+
+failures:
+
+---- framework_generates_reviewed_private_tasks_from_the_exact_retained_design stdout ----
+
+thread 'framework_generates_reviewed_private_tasks_from_the_exact_retained_design' (7414685) panicked at crates/qboot-core/tests/feature_task_proposals.rs:83:64:
+called `Result::unwrap()` on an `Err` value: Operation not permitted (os error 1)
+
+---- task_boundaries_refuse_limits_invalid_traces_graphs_and_invented_context stdout ----
+
+thread 'task_boundaries_refuse_limits_invalid_traces_graphs_and_invented_context' (7414686) panicked at crates/qboot-core/tests/feature_task_proposals.rs:145:64:
+called `Result::unwrap()` on an `Err` value: Operation not permitted (os error 1)
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    framework_generates_reviewed_private_tasks_from_the_exact_retained_design
+    task_boundaries_refuse_limits_invalid_traces_graphs_and_invented_context
+
+test result: FAILED. 0 passed; 2 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+error: test failed, to rerun pass `-p qboot-core --test feature_task_proposals`

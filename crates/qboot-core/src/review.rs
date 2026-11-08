@@ -18,7 +18,13 @@ use crate::runner::digest::{Diagnostic, Digest};
 use crate::validators::SemanticIssue;
 
 mod feature_admission;
+mod feature_critic;
+pub use feature_critic::FeatureCritic;
 pub mod question_assessment;
+
+pub(crate) fn feature_kind(kind: &str) -> bool {
+    matches!(kind, "feature_design" | "feature_tasks")
+}
 
 pub const REVIEW_DIR: &str = ".qboot/review";
 pub const REPORT_DIR: &str = "docs/reports/reviews";
@@ -119,6 +125,9 @@ pub struct AttemptRecord {
     /// Complete option assessments, including passing responses, bound to this attempt.
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub question_assessments: Vec<question_assessment::AssessmentRecord>,
+    /// Admitted whole-feature critic responses, including passing calls.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub feature_critics: Vec<FeatureCritic>,
 }
 
 /// A finding's severity (`review_findings`).
@@ -177,6 +186,15 @@ impl FindingRecord {
             && (self.question.is_some() || self.question_prompt.is_some())
     }
 
+    // Feature planning must stop for an actual unanswered operator decision,
+    // without changing the admitted reviewer's severity or legacy review rules.
+    fn needs_operator(&self, kind: &str) -> bool {
+        self.asks()
+            || (feature_kind(kind)
+                && self.verified()
+                && (self.question.is_some() || self.question_prompt.is_some()))
+    }
+
     /// Sends the loop to Repair (spec/15 §5.1: only verified blocking findings).
     pub fn blocks(&self) -> bool {
         self.verified() && self.severity == Severity::Blocking && !self.asks()
@@ -200,7 +218,7 @@ pub(crate) fn awaiting_operator_decision(ledger: &Ledger) -> bool {
     ledger
         .attempts
         .last()
-        .is_some_and(|a| a.findings.iter().any(FindingRecord::asks))
+        .is_some_and(|a| a.findings.iter().any(|f| f.needs_operator(&ledger.kind)))
 }
 
 /// `.qboot/review/<run_id>.toml` (spec/15 §7).
@@ -282,6 +300,7 @@ fn review_story(scope: &str) -> Option<&str> {
     crate::planning::scope_story(scope).or_else(|| {
         scope
             .strip_prefix("feature-design:")
+            .or_else(|| scope.strip_prefix("feature-tasks:"))
             .filter(|id| crate::planning::numbered(id, "STORY-"))
     })
 }
@@ -821,6 +840,49 @@ pub fn evidence_context(
     }
 }
 
+pub(crate) fn contextual_evidence(
+    docs: &[RenderedDoc],
+    inputs: &str,
+    active_ids: &std::collections::BTreeSet<String>,
+    in_scope: Option<&std::collections::BTreeSet<String>>,
+    scope: &str,
+) -> EvidenceContext {
+    let mut context = evidence_context(docs, inputs, active_ids);
+    if let Some(in_scope) = in_scope {
+        context.in_scope = in_scope.clone();
+    }
+    if let Some(story) = review_story(scope) {
+        for (_, text) in &context.docs {
+            for token in text.split(|c: char| !c.is_ascii_alphanumeric()) {
+                if token
+                    .strip_prefix("AC")
+                    .is_some_and(|n| !n.is_empty() && n.bytes().all(|b| b.is_ascii_digit()))
+                {
+                    let id = format!("{story}/{token}");
+                    if context.active_ids.contains(&id) {
+                        context.cited.insert(id);
+                    }
+                }
+            }
+        }
+    }
+    context
+}
+
+pub(crate) fn question_documents(
+    artifact: &serde_json::Value,
+    path: &str,
+) -> Result<Vec<RenderedDoc>, CoreError> {
+    let question = artifact
+        .pointer(path)
+        .ok_or_else(|| CoreError::Refused("selected review question disappeared".into()))?;
+    Ok(vec![RenderedDoc {
+        name: format!("operator question {path}"),
+        head: format!("# Proposed operator question {path}; unanswered"),
+        sections: vec![question.to_string()],
+    }])
+}
+
 /// Evidence kinds valid per artifact (spec/15 §5.1 "Valid for"); `check` is
 /// valid for any artifact.
 pub const DOCUMENT_EVIDENCE: &[&str] = &["excerpt", "contradiction", "missing_id", "check"];
@@ -1110,15 +1172,28 @@ async fn critique_lens(
         })
         .collect();
     found.extend(derived);
+    let feature_critic = if feature_kind(spec.kind) && question_path.is_none() {
+        Some(FeatureCritic::capture(
+            lens,
+            &r.call_id.0,
+            &r.value,
+            artifact,
+            &local_evidence,
+        )?)
+    } else {
+        None
+    };
     Ok(AssessedLens {
         findings: found,
         assessment,
+        feature_critic,
     })
 }
 
 struct AssessedLens {
     findings: Vec<FindingRecord>,
     assessment: Option<question_assessment::AssessmentRecord>,
+    feature_critic: Option<FeatureCritic>,
 }
 
 pub enum End {
@@ -1215,6 +1290,7 @@ fn record_attempt(
         lenses: Vec::new(),
         findings: Vec::new(),
         question_assessments: Vec::new(),
+        feature_critics: Vec::new(),
     }
 }
 
@@ -1230,8 +1306,8 @@ pub async fn run(
 ) -> Result<End, CoreError> {
     let frozen_scope = crate::execution::requires_frozen_inputs(spec.kind, &spec.scope)?;
     if let Some((ledger, _)) = &spec.resume
-        && (spec.kind == "feature_design"
-            || ledger.kind == "feature_design"
+        && (feature_kind(spec.kind)
+            || feature_kind(&ledger.kind)
             || ledger.scope.starts_with("feature-design:"))
         && (ledger.kind != spec.kind
             || ledger.scope != spec.scope
@@ -1439,26 +1515,16 @@ pub async fn run(
                 {
                     report(ReviewState::Critique, n + 1, 0);
                     let docs = (c.render)(&current);
-                    let mut ctx = evidence_context(&docs, &spec.inputs, &c.active_ids);
-                    if let Some(scope) = &c.in_scope {
-                        ctx.in_scope = scope.clone();
-                    }
-                    if let Some(story) = review_story(&spec.scope) {
-                        for (_, text) in &ctx.docs {
-                            for token in text.split(|c: char| !c.is_ascii_alphanumeric()) {
-                                if token.strip_prefix("AC").is_some_and(|n| {
-                                    !n.is_empty() && n.bytes().all(|b| b.is_ascii_digit())
-                                }) {
-                                    let id = format!("{story}/{token}");
-                                    if ctx.active_ids.contains(&id) {
-                                        ctx.cited.insert(id);
-                                    }
-                                }
-                            }
-                        }
-                    }
+                    let ctx = contextual_evidence(
+                        &docs,
+                        &spec.inputs,
+                        &c.active_ids,
+                        c.in_scope.as_ref(),
+                        &spec.scope,
+                    );
                     let mut found = Vec::new();
                     let mut assessments = Vec::new();
+                    let mut feature_critics = Vec::new();
                     let mut completed_lenses = Vec::new();
                     let mut units: Vec<_> =
                         c.lenses.iter().map(|lens| (lens.clone(), None)).collect();
@@ -1473,14 +1539,7 @@ pub async fn run(
                         }
                         report_lens(ReviewState::Critique, n + 1, 0, Some(lens));
                         let scoped_docs = if let Some(path) = question_path {
-                            let question = current.pointer(path).ok_or_else(|| {
-                                CoreError::Refused("selected review question disappeared".into())
-                            })?;
-                            Some(vec![RenderedDoc {
-                                name: format!("operator question {path}"),
-                                head: format!("# Proposed operator question {path}; unanswered"),
-                                sections: vec![question.to_string()],
-                            }])
+                            Some(question_documents(&current, path)?)
                         } else {
                             None
                         };
@@ -1509,6 +1568,7 @@ pub async fn run(
                             Ok(f) => {
                                 found.extend(f.findings);
                                 assessments.extend(f.assessment);
+                                feature_critics.extend(f.feature_critic);
                                 if question_path.is_none() {
                                     completed_lenses.push(lens.clone());
                                 }
@@ -1522,12 +1582,13 @@ pub async fn run(
                             Err(CoreError::Model(message, code)) => {
                                 report(ReviewState::Escalate, n + 1, 0);
                                 rec.lenses = c.lenses.clone();
-                                if spec.kind == "feature_design" || spec.input_limit.is_some() {
+                                if feature_kind(spec.kind) || spec.input_limit.is_some() {
                                     rec.lenses = completed_lenses;
                                     rec.passed = false;
                                 }
                                 rec.findings = found;
                                 rec.question_assessments = assessments;
+                                rec.feature_critics = feature_critics;
                                 ledger.attempts.push(rec);
                                 ledger.stop = Some(if code == "model.input_budget" {
                                     StopReason::TooLarge
@@ -1546,12 +1607,13 @@ pub async fn run(
                             Err(e @ CoreError::OverBudget { .. }) => {
                                 report(ReviewState::Escalate, n + 1, 0);
                                 rec.lenses = c.lenses.clone();
-                                if spec.kind == "feature_design" || spec.input_limit.is_some() {
+                                if feature_kind(spec.kind) || spec.input_limit.is_some() {
                                     rec.lenses = completed_lenses;
                                     rec.passed = false;
                                 }
                                 rec.findings = found;
                                 rec.question_assessments = assessments;
+                                rec.feature_critics = feature_critics;
                                 ledger.attempts.push(rec);
                                 ledger.stop = Some(StopReason::TooLarge);
                                 ledger.notes.push(format!("{lens} review not sent: {e}"));
@@ -1566,13 +1628,20 @@ pub async fn run(
                     }
                     issues = found
                         .iter()
-                        .filter(|f| f.blocks() || (decision_must_stop && f.asks()))
+                        .filter(|f| {
+                            f.blocks() || (decision_must_stop && f.needs_operator(spec.kind))
+                        })
                         .map(FindingRecord::issue)
                         .collect();
                     rec = AttemptRecord {
-                        lenses: c.lenses.clone(),
+                        lenses: if feature_kind(spec.kind) {
+                            completed_lenses
+                        } else {
+                            c.lenses.clone()
+                        },
                         findings: found,
                         question_assessments: assessments,
+                        feature_critics,
                         ..record_attempt(
                             n + 1,
                             &made,
@@ -1593,6 +1662,7 @@ pub async fn run(
                         lenses: rec.lenses,
                         findings: rec.findings,
                         question_assessments: rec.question_assessments,
+                        feature_critics: rec.feature_critics,
                         ..record_attempt(
                             n + 1,
                             &made,
@@ -1674,7 +1744,10 @@ pub async fn run(
                         .map(|a| {
                             a.findings
                                 .iter()
-                                .filter(|f| f.blocks() || (decision_must_stop && f.asks()))
+                                .filter(|f| {
+                                    f.blocks()
+                                        || (decision_must_stop && f.needs_operator(spec.kind))
+                                })
                                 .map(FindingRecord::issue)
                                 .collect()
                         })
@@ -1827,7 +1900,16 @@ mod tests {
             lenses: Vec::new(),
             findings: Vec::new(),
             question_assessments: Vec::new(),
+            feature_critics: Vec::new(),
         }
+    }
+
+    #[test]
+    fn legacy_attempt_wire_bytes_do_not_gain_empty_feature_critic_fields() {
+        let original = r#"{"n":1,"role":"interviewer","callId":"old-call","artifactHash":"old-hash","summary":"original","failingChecks":0,"signature":null,"passed":true,"digest":[]}"#;
+        let record: AttemptRecord = serde_json::from_str(original).unwrap();
+        assert!(record.feature_critics.is_empty());
+        assert_eq!(serde_json::to_string(&record).unwrap(), original);
     }
 
     #[test]

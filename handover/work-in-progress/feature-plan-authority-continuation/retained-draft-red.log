@@ -1,0 +1,42 @@
+   Compiling qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+   Compiling qboot-testkit v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-testkit)
+error[E0027]: pattern does not mention field `story`
+   --> crates/qboot-core/tests/feature_proposals.rs:285:9
+    |
+285 |       let Outcome::FeatureDesignProposed {
+    |  _________^
+286 | |         path,
+287 | |         hash,
+288 | |         reviewed,
+289 | |         run_id,
+290 | |     } = engine
+    | |_____^ missing field `story`
+    |
+help: include the missing field in the pattern
+    |
+289 -         run_id,
+290 -     } = engine
+289 +         run_id, story } = engine
+    |
+help: if you don't care about this missing field, you can explicitly ignore it
+    |
+289 -         run_id,
+290 -     } = engine
+289 +         run_id, story: _ } = engine
+    |
+help: or always ignore missing fields here
+    |
+289 -         run_id,
+290 -     } = engine
+289 +         run_id, .. } = engine
+    |
+
+error[E0599]: no method named `retained_draft` found for struct `FeaturePacket<'a, 'project>` in the current scope
+   --> crates/qboot-core/tests/feature_proposals.rs:309:25
+    |
+309 |     let retained=packet.retained_draft(&run_id,&hash).unwrap();
+    |                         ^^^^^^^^^^^^^^ method not found in `FeaturePacket<'_, '_>`
+
+Some errors have detailed explanations: E0027, E0599.
+For more information about an error, try `rustc --explain E0027`.
+error: could not compile `qboot-core` (test "feature_proposals") due to 2 previous errors

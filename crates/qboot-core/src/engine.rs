@@ -137,6 +137,11 @@ pub enum Command {
     ProposeFeatureDesign {
         story: String,
     },
+    ProposeFeatureTasks {
+        story: String,
+        design_run_id: String,
+        design_hash: String,
+    },
     ApproveSprint0 {
         run_id: String,
         hash: String,
@@ -222,6 +227,13 @@ pub enum Command {
 )]
 #[cfg_attr(feature = "ts", derive(ts_rs::TS))]
 pub enum Outcome {
+    FeatureTasksProposed {
+        story: String,
+        run_id: String,
+        path: String,
+        hash: String,
+        reviewed: bool,
+    },
     FeatureDesignProposed {
         story: String,
         run_id: String,
@@ -671,6 +683,14 @@ impl Engine {
             Command::PlanSprint0 => self.plan_sprint0().await,
             Command::ProposeSprint0 => self.propose_sprint0().await,
             Command::ProposeFeatureDesign { story } => self.propose_feature_design(&story).await,
+            Command::ProposeFeatureTasks {
+                story,
+                design_run_id,
+                design_hash,
+            } => {
+                self.propose_feature_tasks(&story, &design_run_id, &design_hash)
+                    .await
+            }
             Command::ApproveSprint0 { run_id, hash } => self.approve_sprint0(&run_id, &hash),
             Command::RunCodeTask { task_id } => self.run_code_task(&task_id).await,
             Command::ReorderStory { story, before } => {

@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/Users/atulsharma/Documents/projects/tensorbee/qboot/handover/work-in-progress/feature-plan-authority-continuation/prove-critic-quote-guard.py", line 28, in <module>
+    assert "unwrap_err()" in evidence and "Ok value: ()" in evidence
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

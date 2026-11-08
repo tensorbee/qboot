@@ -1,0 +1,29 @@
+    Blocking waiting for file lock on build directory
+    Checking qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+error: this expression creates a reference which is immediately dereferenced by the compiler
+   --> crates/qboot-core/src/feature_design/proposal.rs:366:43
+    |
+366 |         crate::execution::require_current(&ledger, &owner.project.root)?;
+    |                                           ^^^^^^^ help: change this to: `ledger`
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#needless_borrow
+    = note: `-D clippy::needless-borrow` implied by `-D warnings`
+    = help: to override `-D warnings` add `#[allow(clippy::needless_borrow)]`
+
+error: this expression creates a reference which is immediately dereferenced by the compiler
+   --> crates/qboot-core/src/feature_design/proposal.rs:389:59
+    |
+389 |                     || review::awaiting_operator_decision(&ledger)
+    |                                                           ^^^^^^^ help: change this to: `ledger`
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#needless_borrow
+
+error: this expression creates a reference which is immediately dereferenced by the compiler
+   --> crates/qboot-core/src/feature_design/proposal.rs:428:57
+    |
+428 |             let context = self.recorded_evidence(value, &ledger)?;
+    |                                                         ^^^^^^^ help: change this to: `ledger`
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#needless_borrow
+
+error: could not compile `qboot-core` (lib) due to 3 previous errors

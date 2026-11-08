@@ -1,0 +1,41 @@
+   Compiling qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+   Compiling qboot-testkit v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-testkit)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 4.32s
+     Running `target/debug/examples/feature_task_trial handover/work-in-progress/feature-plan-authority-continuation/qwen-live-1/project settled`
+event {"type":"review","progress":{"runId":"20261108151157-feature_design-0c9e","artifact":".qboot/features/STORY-001/proposals/20261108151157-feature_design-0c9e.json","state":"author","attempt":1,"maxAttempts":2,"failing":0,"lens":null}}
+event {"type":"model","activity":{"type":"started","callId":"01M6XVENXZJJRN0FBF6MBMKPF8","role":"feature-designer","estPromptTokens":2947,"budget":13660}}
+event {"type":"review","progress":{"runId":"20261108151157-feature_design-0c9e","artifact":".qboot/features/STORY-001/proposals/20261108151157-feature_design-0c9e.json","state":"precheck","attempt":1,"maxAttempts":2,"failing":0,"lens":null}}
+event {"type":"model","activity":{"type":"finished","callId":"01M6XVENXZJJRN0FBF6MBMKPF8","promptTokens":3285,"completionTokens":2936,"estimated":false,"elapsedMs":146709}}
+event {"type":"review","progress":{"runId":"20261108151157-feature_design-0c9e","artifact":".qboot/features/STORY-001/proposals/20261108151157-feature_design-0c9e.json","state":"critique","attempt":1,"maxAttempts":2,"failing":0,"lens":null}}
+event {"type":"review","progress":{"runId":"20261108151157-feature_design-0c9e","artifact":".qboot/features/STORY-001/proposals/20261108151157-feature_design-0c9e.json","state":"critique","attempt":1,"maxAttempts":2,"failing":0,"lens":"faithfulness"}}
+event {"type":"model","activity":{"type":"started","callId":"01M6XVK5B0GR143EEYB1HMD96D","role":"reviewer","estPromptTokens":5118,"budget":15660}}
+event {"type":"review","progress":{"runId":"20261108151157-feature_design-0c9e","artifact":".qboot/features/STORY-001/proposals/20261108151157-feature_design-0c9e.json","state":"critique","attempt":1,"maxAttempts":2,"failing":0,"lens":"gaps"}}
+event {"type":"model","activity":{"type":"finished","callId":"01M6XVK5B0GR143EEYB1HMD96D","promptTokens":5181,"completionTokens":2565,"estimated":false,"elapsedMs":128305}}
+event {"type":"model","activity":{"type":"started","callId":"01M6XVQ2R0RNX3XG4KEJ3K2838","role":"reviewer","estPromptTokens":5100,"budget":15660}}
+event {"type":"review","progress":{"runId":"20261108151157-feature_design-0c9e","artifact":".qboot/features/STORY-001/proposals/20261108151157-feature_design-0c9e.json","state":"critique","attempt":1,"maxAttempts":2,"failing":0,"lens":"interface_consistency"}}
+event {"type":"model","activity":{"type":"finished","callId":"01M6XVQ2R0RNX3XG4KEJ3K2838","promptTokens":5173,"completionTokens":2569,"estimated":false,"elapsedMs":143340}}
+event {"type":"model","activity":{"type":"started","callId":"01M6XVVESM4GY65CYEX7PBVYVB","role":"reviewer","estPromptTokens":5115,"budget":15660}}
+event {"type":"review","progress":{"runId":"20261108151157-feature_design-0c9e","artifact":".qboot/features/STORY-001/proposals/20261108151157-feature_design-0c9e.json","state":"critique","attempt":1,"maxAttempts":2,"failing":0,"lens":"testability"}}
+event {"type":"model","activity":{"type":"finished","callId":"01M6XVVESM4GY65CYEX7PBVYVB","promptTokens":5177,"completionTokens":2383,"estimated":false,"elapsedMs":111843}}
+event {"type":"model","activity":{"type":"started","callId":"01M6XVYW2RK6EBG8XMAWTD5WKP","role":"reviewer","estPromptTokens":5103,"budget":15660}}
+event {"type":"review","progress":{"runId":"20261108151157-feature_design-0c9e","artifact":".qboot/features/STORY-001/proposals/20261108151157-feature_design-0c9e.json","state":"critique","attempt":1,"maxAttempts":2,"failing":0,"lens":"prose"}}
+event {"type":"model","activity":{"type":"finished","callId":"01M6XVYW2RK6EBG8XMAWTD5WKP","promptTokens":5174,"completionTokens":2581,"estimated":false,"elapsedMs":141832}}
+event {"type":"model","activity":{"type":"started","callId":"01M6XW36N7DQJR530MNGTRFSBJ","role":"reviewer","estPromptTokens":5340,"budget":15660}}
+event {"type":"review","progress":{"runId":"20261108151157-feature_design-0c9e","artifact":".qboot/features/STORY-001/proposals/20261108151157-feature_design-0c9e.json","state":"repair","attempt":2,"maxAttempts":2,"failing":2,"lens":null}}
+event {"type":"model","activity":{"type":"finished","callId":"01M6XW36N7DQJR530MNGTRFSBJ","promptTokens":5297,"completionTokens":1572,"estimated":false,"elapsedMs":82733}}
+event {"type":"model","activity":{"type":"started","callId":"01M6XW5QGRWF559DVPVZVAWAJ6","role":"repairer","estPromptTokens":4567,"budget":11660}}
+event {"type":"review","progress":{"runId":"20261108151157-feature_design-0c9e","artifact":".qboot/features/STORY-001/proposals/20261108151157-feature_design-0c9e.json","state":"precheck","attempt":2,"maxAttempts":2,"failing":0,"lens":null}}
+event {"type":"model","activity":{"type":"finished","callId":"01M6XW5QGRWF559DVPVZVAWAJ6","promptTokens":5179,"completionTokens":2109,"estimated":false,"elapsedMs":93435}}
+event {"type":"review","progress":{"runId":"20261108151157-feature_design-0c9e","artifact":".qboot/features/STORY-001/proposals/20261108151157-feature_design-0c9e.json","state":"critique","attempt":2,"maxAttempts":2,"failing":0,"lens":null}}
+event {"type":"review","progress":{"runId":"20261108151157-feature_design-0c9e","artifact":".qboot/features/STORY-001/proposals/20261108151157-feature_design-0c9e.json","state":"critique","attempt":2,"maxAttempts":2,"failing":0,"lens":"faithfulness"}}
+event {"type":"model","activity":{"type":"started","callId":"01M6XW8K0HSH1ECX2VT2F2Q23G","role":"reviewer","estPromptTokens":5411,"budget":15660}}
+event {"type":"review","progress":{"runId":"20261108151157-feature_design-0c9e","artifact":".qboot/features/STORY-001/proposals/20261108151157-feature_design-0c9e.json","state":"critique","attempt":2,"maxAttempts":2,"failing":0,"lens":"gaps"}}
+event {"type":"model","activity":{"type":"finished","callId":"01M6XW8K0HSH1ECX2VT2F2Q23G","promptTokens":5415,"completionTokens":1535,"estimated":false,"elapsedMs":85583}}
+event {"type":"model","activity":{"type":"started","callId":"01M6XWB6N56C9F4QBQ38EYSFSC","role":"reviewer","estPromptTokens":5394,"budget":15660}}
+event {"type":"review","progress":{"runId":"20261108151157-feature_design-0c9e","artifact":".qboot/features/STORY-001/proposals/20261108151157-feature_design-0c9e.json","state":"critique","attempt":2,"maxAttempts":2,"failing":0,"lens":"interface_consistency"}}
+event {"type":"model","activity":{"type":"finished","callId":"01M6XWB6N56C9F4QBQ38EYSFSC","promptTokens":5407,"completionTokens":1884,"estimated":false,"elapsedMs":113274}}
+event {"type":"model","activity":{"type":"started","callId":"01M6XWENB0PFM4SM945HPZFTRW","role":"reviewer","estPromptTokens":5408,"budget":15660}}
+event {"type":"model","activity":{"type":"finished","callId":"01M6XWENB0PFM4SM945HPZFTRW","promptTokens":5411,"completionTokens":1955,"estimated":false,"elapsedMs":102780}}
+event {"type":"review","progress":{"runId":"20261108151157-feature_design-0c9e","artifact":".qboot/features/STORY-001/proposals/20261108151157-feature_design-0c9e.json","state":"critique","attempt":2,"maxAttempts":2,"failing":0,"lens":"testability"}}
+event {"type":"model","activity":{"type":"started","callId":"01M6XWHSRWW3H8CKG862K6A0E5","role":"reviewer","estPromptTokens":5397,"budget":15660}}
+outcome {"error":"the call was cancelled"}

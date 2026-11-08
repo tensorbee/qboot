@@ -1,0 +1,33 @@
+   Compiling qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+error[E0599]: no method named `require_current` found for enum `Value` in the current scope
+   --> crates/qboot-core/tests/feature_proposals.rs:410:22
+    |
+410 |             retained.require_current().is_err(),
+    |                      ^^^^^^^^^^^^^^^ method not found in `Value`
+    |
+note: there's an earlier shadowed binding `retained` of type `RetainedDraft<'_, '_, '_>` that has method `require_current` available
+   --> crates/qboot-core/tests/feature_proposals.rs:310:9
+    |
+310 |     let retained = packet.retained_draft(&run_id, &hash).unwrap();
+    |         ^^^^^^^^ `retained` of type `RetainedDraft<'_, '_, '_>` that has method `require_current` defined earlier here
+...
+315 |     let retained: Value = serde_json::from_slice(&bytes).unwrap();
+    |         -------- earlier `retained` shadowed here with type `Value`
+
+error[E0599]: no method named `require_current` found for enum `Value` in the current scope
+   --> crates/qboot-core/tests/feature_proposals.rs:424:14
+    |
+424 |     retained.require_current().unwrap();
+    |              ^^^^^^^^^^^^^^^ method not found in `Value`
+    |
+note: there's an earlier shadowed binding `retained` of type `RetainedDraft<'_, '_, '_>` that has method `require_current` available
+   --> crates/qboot-core/tests/feature_proposals.rs:310:9
+    |
+310 |     let retained = packet.retained_draft(&run_id, &hash).unwrap();
+    |         ^^^^^^^^ `retained` of type `RetainedDraft<'_, '_, '_>` that has method `require_current` defined earlier here
+...
+315 |     let retained: Value = serde_json::from_slice(&bytes).unwrap();
+    |         -------- earlier `retained` shadowed here with type `Value`
+
+For more information about this error, try `rustc --explain E0599`.
+error: could not compile `qboot-core` (test "feature_proposals") due to 2 previous errors

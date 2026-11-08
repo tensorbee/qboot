@@ -58,7 +58,8 @@ pub struct Usage {
     pub estimated: bool,
 }
 
-/// Explicit per-call limits; ordinary calls preserve their existing behaviour.
+/// Explicit per-call ceilings also respect the configured output reservation
+/// and prompt budget. Ordinary calls preserve their existing behaviour.
 #[derive(Debug, Clone, Copy, Default)]
 pub struct CallLimits<'a> {
     pub scope: Option<&'a str>,
@@ -252,10 +253,13 @@ impl Client {
         }
         let call_id = CallId::new();
         let started = Instant::now();
+        let input_limit = limits
+            .input_tokens
+            .map(|limit| limit.min(self.cfg.prompt_budget(req.max_tokens)));
         let mut log = CallLog {
             call_id: call_id.0.clone(),
             scope: limits.scope.map(str::to_string),
-            input_limit_tokens: limits.input_tokens,
+            input_limit_tokens: input_limit,
             role: req.role.clone(),
             schema: req.schema.clone(),
             model: self.cfg.name.clone(),
@@ -287,7 +291,7 @@ impl Client {
             let body = self.body(&req, &messages);
             let attempt_started = Instant::now();
             let attempt_no = log.attempts.len() as u8 + 1;
-            if let Some(budget) = limits.input_tokens {
+            if let Some(budget) = input_limit {
                 // Include native schema, all messages and corrective retry
                 // messages. No context is silently dropped to make it fit.
                 let tokens = estimate(&body.to_string()).tokens;
@@ -336,7 +340,7 @@ impl Client {
             };
             output_attempt += 1;
 
-            if let Some(budget) = limits.input_tokens {
+            if let Some(budget) = input_limit {
                 let error = match out.usage {
                     Some(usage) if usage.prompt_tokens > budget => Some(ModelError::InputBudget {
                         tokens: usage.prompt_tokens,

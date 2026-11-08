@@ -26,7 +26,7 @@ pub(super) fn wrap<'a>(
     kinds: &'a [&'a str],
     projection: Option<Projection<'a>>,
 ) -> Box<dyn SemanticValidator<Value> + 'a> {
-    if kind == "feature_design" {
+    if super::feature_kind(kind) {
         Box::new(Check {
             base,
             context,

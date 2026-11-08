@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/Users/atulsharma/Documents/projects/tensorbee/qboot/handover/work-in-progress/feature-plan-authority-continuation/qwen-live-1/summarize-trial.py", line 26, in <module>
+    assert sha(root/source['driver']['path'])==source['driver']['sha256']
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

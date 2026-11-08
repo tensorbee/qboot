@@ -1,0 +1,22 @@
+   Compiling qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.91s
+     Running tests/feature_task_proposals.rs (target/debug/deps/feature_task_proposals-6304509e6d6f7263)
+
+running 1 test
+test framework_generates_reviewed_private_tasks_from_the_exact_retained_design ... FAILED
+
+failures:
+
+---- framework_generates_reviewed_private_tasks_from_the_exact_retained_design stdout ----
+
+thread 'framework_generates_reviewed_private_tasks_from_the_exact_retained_design' (7428848) panicked at crates/qboot-core/tests/feature_task_proposals.rs:103:9:
+reviewed private tasks
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    framework_generates_reviewed_private_tasks_from_the_exact_retained_design
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 2 filtered out; finished in 1.58s
+
+error: test failed, to rerun pass `-p qboot-core --test feature_task_proposals`

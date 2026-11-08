@@ -1,0 +1,34 @@
+{
+  "scope": "Confirmed task-owned disposable resources only",
+  "temporary_pixel_environment": {
+    "path": "/private/tmp/qboot-feature-task-pixels",
+    "reason": "Task-owned temporary Pillow environment; both screenshot review sheets have been inspected and all original/difference evidence is retained in the repository.",
+    "files": 1128,
+    "logical_bytes": 25099653,
+    "removed": true
+  },
+  "docker": {
+    "context": "desktop-linux",
+    "active_containers": 6,
+    "active_images": 6,
+    "active_volumes": 31,
+    "container_image_volume_reclaimable_bytes": 0,
+    "deleted_containers": 0,
+    "deleted_images": 0,
+    "deleted_volumes": 0,
+    "build_cache": "80.25 MB unreferenced cache; qboot ownership is not established, so it is preserved",
+    "ownership": "All listed containers/images are foreign cleanroom recovery/retention resources; no unused qboot stack is present"
+  },
+  "git": {
+    "worktrees": 1,
+    "removed": 0,
+    "reason": "The only worktree is the active dirty qboot checkout"
+  },
+  "preserved": [
+    "Active or unknown Docker data/cache",
+    "Active build target and extraction payloads",
+    "Original stopped SMTP pilot",
+    "Transfer bundle",
+    "Immutable failed and passing evidence"
+  ]
+}

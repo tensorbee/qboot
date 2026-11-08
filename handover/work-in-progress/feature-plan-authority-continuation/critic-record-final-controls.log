@@ -1,0 +1,31 @@
+   Compiling qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+   Compiling qboot-testkit v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-testkit)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 15.08s
+     Running unittests src/lib.rs (target/debug/deps/qboot_core-42371714ff1a0ef5)
+
+running 22 tests
+test knowledge::preview::tests::independent_fixed_multibyte_boundaries_and_maximum_limit ... ok
+test knowledge::preview::tests::the_disputed_five_byte_example_preserves_the_accent ... ok
+test knowledge::preview::tests::independent_character_boundaries_do_not_expand_to_graphemes ... ok
+test knowledge::preview::tests::independent_empty_zero_whitespace_nul_bom_and_crlf_are_exact ... ok
+test knowledge::preview::tests::independent_scalar_boundary_oracle_for_every_short_input_limit ... ok
+test review::tests::stop_rules ... ok
+test review::tests::ledger_lines_never_include_artifact_text ... ok
+test review::feature_admission::tests::another_question_cannot_supply_an_excerpt_for_this_unit ... ok
+test review::tests::legacy_attempt_wire_bytes_do_not_gain_empty_feature_critic_fields ... ok
+test review::feature_admission::tests::invalid_literals_and_disallowed_evidence_are_rejected_only_for_feature_reviews ... ok
+test review::feature_admission::tests::literal_negative_evidence_is_admitted_without_rewriting_severity ... ok
+test review::feature_critic::tests::rehashing_a_response_cannot_admit_an_invented_source_quote ... ok
+test review::feature_critic::tests::valid_negative_responses_are_retained_but_cannot_become_passes ... ok
+test review::question_assessment::tests::sets_and_conjunctions_are_allowed_and_passing_witness_is_complete ... ok
+test review::feature_admission::tests::valid_negative_projections_are_admitted_but_checks_cannot_be_borrowed ... ok
+test review::question_assessment::tests::a_question_unit_requires_exact_selected_coverage_and_binds_the_whole_candidate ... ok
+test review::question_assessment::tests::declared_pass_cannot_hide_duplicate_answers_or_extra_decisions ... ok
+test review::question_assessment::tests::a_projection_cannot_rewrite_the_asked_question_as_a_broader_matter ... ok
+test review::question_assessment::tests::uncertain_is_a_blocker_not_an_invalid_output ... ok
+test review::feature_critic::tests::retained_passes_bind_the_complete_response_candidate_inputs_and_protocol ... ok
+test review::question_assessment::tests::repeated_settled_context_is_allowed_and_large_batches_are_not_trimmed ... ok
+test review::question_assessment::tests::every_decision_and_option_must_be_present_with_local_literal_anchors ... ok
+
+test result: ok. 22 passed; 0 failed; 0 ignored; 0 measured; 498 filtered out; finished in 0.19s
+

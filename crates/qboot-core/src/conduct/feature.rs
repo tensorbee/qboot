@@ -50,3 +50,55 @@ impl Engine {
         }
     }
 }
+
+impl Engine {
+    pub(crate) async fn propose_feature_tasks(
+        &self,
+        story: &str,
+        design_run: &str,
+        design_hash: &str,
+    ) -> Result<Outcome, CoreError> {
+        self.writable()?;
+        #[cfg(not(unix))]
+        {
+            let _ = (story, design_run, design_hash);
+            Err(refused(
+                "feature task planning requires a supported Unix platform",
+            ))
+        }
+        #[cfg(unix)]
+        {
+            let guard = self.begin()?;
+            self.reload();
+            let project = self.project().clone();
+            let approved = crate::feature_design::ApprovedStory::resolve(&project, story)?;
+            let client = self.client()?;
+            let packet = approved.packet(client.config().prompt_budget(6000))?;
+            let retained = packet.retained_draft(design_run, design_hash)?;
+            let run_id = review::new_run_id("feature_tasks");
+            let spec = retained.task_review_spec(&client, run_id.clone())?;
+            let review_budget = spec.critique.as_ref().map_or(0, |c| c.budget);
+            let (sink, pump) = self.sink((spec.budget, spec.repair_budget, review_budget));
+            let engine = self.clone();
+            let progress = move |p| engine.emit(Event::Review { progress: p });
+            let end = review::run(&client, spec, &sink, guard.token.clone(), &progress).await;
+            drop(sink);
+            let _ = pump.await;
+            let _publication = self
+                .inner
+                .publication
+                .lock()
+                .unwrap_or_else(|e| e.into_inner());
+            self.writable()?;
+            let (path, hash, reviewed) = retained.save_tasks(end?)?;
+            self.emit(Event::Notice{level: if reviewed {NoticeLevel::Info} else {NoticeLevel::Warning}, text: if reviewed {"Reviewed feature task draft saved. Plan approval and assurance checks are still required.".into()} else {"Feature task draft needs attention before plan approval.".into()}});
+            Ok(Outcome::FeatureTasksProposed {
+                story: story.into(),
+                run_id,
+                path,
+                hash,
+                reviewed,
+            })
+        }
+    }
+}

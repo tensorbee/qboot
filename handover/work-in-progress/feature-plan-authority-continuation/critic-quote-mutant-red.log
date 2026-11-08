@@ -1,0 +1,20 @@
+   Compiling qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+   Compiling qboot-testkit v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-testkit)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 12.64s
+     Running unittests src/lib.rs (target/debug/deps/qboot_core-42371714ff1a0ef5)
+
+running 1 test
+
+thread 'review::feature_critic::tests::rehashing_a_response_cannot_admit_an_invented_source_quote' (7349672) panicked at crates/qboot-core/src/review/feature_critic.rs:209:14:
+called `Result::unwrap_err()` on an `Ok` value: ()
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+test review::feature_critic::tests::rehashing_a_response_cannot_admit_an_invented_source_quote ... FAILED
+
+failures:
+
+failures:
+    review::feature_critic::tests::rehashing_a_response_cannot_admit_an_invented_source_quote
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 519 filtered out; finished in 0.03s
+
+error: test failed, to rerun pass `-p qboot-core --lib`

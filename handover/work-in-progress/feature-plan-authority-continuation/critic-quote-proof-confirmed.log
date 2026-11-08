@@ -1,0 +1,1 @@
+{"mutation": "Skip every retained finding's literal evidence admission", "oracle": "review::feature_critic::tests::rehashing_a_response_cannot_admit_an_invented_source_quote", "mutantExit": 101, "sourceRestoredExactly": true, "sourceSha256": "3ed40133d52e0323e2747e57093bedc45360d415e89d78983e55390f9fd907eb"}

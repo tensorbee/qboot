@@ -1,0 +1,1 @@
+{"mutation": "Disable only the actual feature-task estimated-line guard", "oracle": "task_boundaries_refuse_limits_invalid_traces_graphs_and_invented_context", "mutantExit": 101, "sourceRestoredExactly": true, "sourceSha256": "60d3cd99659910a09f688766f2fc23c3365ac70617d60dd547021017dd93f643"}

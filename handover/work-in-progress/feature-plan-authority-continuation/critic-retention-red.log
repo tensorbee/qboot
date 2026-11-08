@@ -1,0 +1,21 @@
+   Compiling qboot-model v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-model)
+   Compiling qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+   Compiling qboot-testkit v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-testkit)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 8.12s
+     Running tests/feature_proposals.rs (target/debug/deps/feature_proposals-1845f90724ab484b)
+
+running 1 test
+
+thread 'engine_reviews_and_saves_one_private_draft_without_changing_approved_files' (7276254) panicked at crates/qboot-core/tests/feature_proposals.rs:307:78:
+every whole-design critic, including a pass, needs its retained response
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+test engine_reviews_and_saves_one_private_draft_without_changing_approved_files ... FAILED
+
+failures:
+
+failures:
+    engine_reviews_and_saves_one_private_draft_without_changing_approved_files
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 11 filtered out; finished in 0.63s
+
+error: test failed, to rerun pass `-p qboot-core --test feature_proposals`

@@ -233,6 +233,67 @@ pub(crate) fn derive_question(
     derive_scoped(value, artifact, inputs, call_id, Some(path))
 }
 
+/// Recheck the retained response, not just its declared pass/hash fields.
+/// Used only for feature question units, with their original candidate pointer.
+pub(crate) fn require_passing_unit(
+    record: &AssessmentRecord,
+    artifact: &Value,
+    inputs: &str,
+    active_ids: &BTreeSet<String>,
+) -> Result<(), crate::error::CoreError> {
+    let refused = |message: String| {
+        crate::error::CoreError::Refused(format!("feature question evidence: {message}"))
+    };
+    let path = record
+        .question_path
+        .as_deref()
+        .ok_or_else(|| refused("missing original question pointer".into()))?;
+    if record.call_id.is_empty()
+        || record.call_id.len() > 160
+        || record.response_json.len() > 256 * 1024
+    {
+        return Err(refused("invalid retained identity or response size".into()));
+    }
+    let response: Value =
+        serde_json::from_str(&record.response_json).map_err(|e| refused(e.to_string()))?;
+    let (derived, findings) =
+        derive_question(&response, artifact, inputs, &record.call_id, path).map_err(refused)?;
+    if &derived != record
+        || findings
+            .iter()
+            .any(|finding| finding.blocks() || finding.asks())
+    {
+        return Err(refused(
+            "the recorded projection or original bindings do not pass".into(),
+        ));
+    }
+    let docs = super::question_documents(artifact, path)?;
+    let context = super::evidence_context(&docs, inputs, active_ids);
+    let check = super::feature_admission::wrap(
+        "feature_design",
+        Box::new(ScopedCheck(artifact, path)),
+        &context,
+        super::DOCUMENT_EVIDENCE,
+        Some(super::feature_admission::Projection {
+            artifact,
+            inputs,
+            path: Some(path),
+        }),
+    );
+    if !check.validate(&response).is_empty()
+        || response["findings"]
+            .as_array()
+            .into_iter()
+            .flatten()
+            .any(|f| f["severity"] == "blocking")
+    {
+        return Err(refused(
+            "the retained question response has invalid or blocking evidence".into(),
+        ));
+    }
+    Ok(())
+}
+
 fn derive_scoped(
     value: &Value,
     artifact: &Value,

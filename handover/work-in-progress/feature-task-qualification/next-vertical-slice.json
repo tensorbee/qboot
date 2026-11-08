@@ -1,0 +1,56 @@
+{
+  "scope": "Read-only assessment of the next implementation unit; no approval/execution delivery claim",
+  "foundation_delivered": [
+    "Typed ProposeFeatureDesign and ProposeFeatureTasks routes",
+    "Complete admitted critic responses and question-unit evidence",
+    "RetainedDraft and RetainedTasks source-bound handles",
+    "Private immutable proposal records; reviewed drafts remain distinct from approved work"
+  ],
+  "next_vertical_slice": {
+    "intent": "One genuine approved story, canonical reviewed LLD, exact approved feature plan and two serial dependency-ordered tasks, retaining existing Sprint 0 behavior",
+    "authority": "Prepare an exact immutable feature-plan envelope from RetainedTasks, reserve globally unique task IDs, include original state/IDs/metadata and all approved design, role, source, skill/guard/checker versions. Explicit approval publishes canonical sprints/sprint-N plan/task/LLD records through existing no-replace recoverable publication. Draft flags never grant permission.",
+    "assurance": "Before an executable plan is approvable, resolve one canonical skill and guard registry. Missing/unclassified applicability remains unresolved. Security/workflow duties must be derived from design and changed surfaces, independently of implementer declarations; guards need nonzero subjects and genuine positive/negative or mutation proof. New guidance is reviewed, and changed policy/behavior returns to the operator.",
+    "execution": "Generalize AcceptedPlan/TaskRef and durable history by explicit plan identity. Keep Sprint 0 wrappers and inherited freezes. Expected inputs advance only through recorded accepted writes. Apply the full serialized 6000-input bound for every feature microtask, including new-file cards without edit_scope.",
+    "context": "Current task preflight counts the complete rendered card and selected sources. It is only an early refusal check; complete role/schema/retry/frozen-test/configuration/skill/guard packets still need plan-owned selection and bounded admission.",
+    "review_close": "Require current verification, microscope and sprint-review evidence before closure. Closure only records completion/as-built links and selects the next sprint; it changes no Git refs.",
+    "dependent_outputs": "Plan generation must distinguish original inspected inputs from outputs created by earlier approved dependencies. Future-file context is not present in the initial packet and must not be fabricated. Derive successor bytes only from accepted transition records; enforce complete role budgets when those outputs exist. Exact scopes that overlap changed regions need a fresh reviewed scope, while unchanged anchored regions may only advance through proven recorded writes. Current private task preflight does not yet model future dependency outputs.",
+    "progressive_source_selection": "The present complete FeaturePacket is deliberately bounded to 12,000 tokens and reads selected source files whole; it refuses larger projects before task selection. General feature planning still needs reviewed progressive selection of source-bound literal windows and relevant approved clauses, with complete normative/assurance duties retained. Inventory or observed code must never establish missing product approval. This capability is not delivered by the current exact-edit card field or raw card/context preflight."
+  },
+  "actual_boundaries": [
+    {
+      "path": "crates/qboot-core/src/execution/plan.rs",
+      "limitation": "AcceptedPlan::sprint0 is the only plan authority resolver"
+    },
+    {
+      "path": "crates/qboot-core/src/execution.rs",
+      "limitation": "History, plan_record and replay_inputs still select Sprint 0 records"
+    },
+    {
+      "path": "crates/qboot-core/src/conduct/code.rs",
+      "limitation": "Code commands still select Sprint 0 membership, gate, source paths and state"
+    },
+    {
+      "path": "crates/qboot-core/src/code_loop.rs",
+      "limitation": "Frozen-test ancestry and active test-state lookup are Sprint 0-specific"
+    },
+    {
+      "path": "crates/qboot-core/src/execution/publication.rs",
+      "limitation": "Metadata population and plan-specific publication validation still use Sprint 0 ownership"
+    },
+    {
+      "path": "crates/qboot-core/src/feature_design/proposal/tasks.rs",
+      "limitation": "Reviewed code-task proposal only; documentation/skill-only task kinds and complete assurance duties are not modeled yet"
+    }
+  ],
+  "required_negative_controls": [
+    "Rehashed draft flags cannot authorize code",
+    "An active plan with altered member, source, prompt, skill, guard or checker bytes refuses",
+    "A feature new-file microtask cannot omit its complete input bound",
+    "A later plan cannot discard predecessor frozen tests or accepted transition evidence",
+    "Missing guard classification, zero-subject scans and unexecuted checks cannot accept or close",
+    "Outside edits during exact-plan preparation/publication or reopen never become a new baseline",
+    "No Git ref or remote operation occurs on sprint close"
+  ],
+  "qualification_limit": "A real Qwen trial must start from intent and ordinary answers and generate its own boundaries. The current synthetic arithmetic diagnostic is not that whole-feature qualification.",
+  "M11_complete": false
+}

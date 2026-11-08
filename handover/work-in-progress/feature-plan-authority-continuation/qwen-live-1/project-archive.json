@@ -1,0 +1,190 @@
+{
+  "archive": "project-evidence.tar.gz",
+  "archive_sha256": "9869e86b5f1a87d6fee2f49f2fe0e6448d819efa34bfbc32bc1001bdd0095548",
+  "archive_bytes": 87211,
+  "scope": "Exact synthetic diagnostic project and raw model calls, retaining original private permissions. Inspection evidence only; no plan/code approval or whole-feature qualification.",
+  "files": [
+    {
+      "path": ".qboot/ids.toml",
+      "sha256": "bd5bbc90ff4c4594446ecfada15d5dca6b898eb2a851692be7c3dddf24b29871",
+      "bytes": 23,
+      "mode": 420
+    },
+    {
+      "path": ".qboot/lock",
+      "sha256": "3f4a9cf56dcea305a4777a552f5845858cce06bccf884cbcbed6d7afddf2df04",
+      "bytes": 6,
+      "mode": 384
+    },
+    {
+      "path": ".qboot/log/calls/20261108T151157-feature-designer-01M6XVENXZJJRN0FBF6MBMKPF8.json",
+      "sha256": "c97174f8cb63dd174cc971f42942f92f7bdd2ff3363a7b2979292e23af9c64f7",
+      "bytes": 35969,
+      "mode": 420
+    },
+    {
+      "path": ".qboot/log/calls/20261108T151424-reviewer-01M6XVK5B0GR143EEYB1HMD96D.json",
+      "sha256": "122bd6c43d1f1669a74f8a95223ee6db79cd04d6967446769092b4dd4ab0eecd",
+      "bytes": 38000,
+      "mode": 420
+    },
+    {
+      "path": ".qboot/log/calls/20261108T151632-reviewer-01M6XVQ2R0RNX3XG4KEJ3K2838.json",
+      "sha256": "35b3f67d6b6bb3429cf81b6e6d77cba3ab2785c310b81c58513e8a4056de4e50",
+      "bytes": 39301,
+      "mode": 420
+    },
+    {
+      "path": ".qboot/log/calls/20261108T151856-reviewer-01M6XVVESM4GY65CYEX7PBVYVB.json",
+      "sha256": "047538337021109f7f46e39310f46d852288b877928db4e5501c9c82a6119be6",
+      "bytes": 35146,
+      "mode": 420
+    },
+    {
+      "path": ".qboot/log/calls/20261108T152047-reviewer-01M6XVYW2RK6EBG8XMAWTD5WKP.json",
+      "sha256": "0d8a86849fb7d974dfcc63b55a71ac7de081f4cb936075f1b64237ad362222d3",
+      "bytes": 39921,
+      "mode": 420
+    },
+    {
+      "path": ".qboot/log/calls/20261108T152309-reviewer-01M6XW36N7DQJR530MNGTRFSBJ.json",
+      "sha256": "13dc38f427d66079533dd35de297277550a79ef26a3a4f524599fe62e03341e8",
+      "bytes": 35310,
+      "mode": 420
+    },
+    {
+      "path": ".qboot/log/calls/20261108T152432-repairer-01M6XW5QGRWF559DVPVZVAWAJ6.json",
+      "sha256": "78f06f5e2357736146ac6677bb2d1ed190a8267a7a71fc42708c75734814bf22",
+      "bytes": 40086,
+      "mode": 420
+    },
+    {
+      "path": ".qboot/log/calls/20261108T152606-reviewer-01M6XW8K0HSH1ECX2VT2F2Q23G.json",
+      "sha256": "27dad641a7581f836b7754b7101ae90e3d3ded0ad60be23e21ed0f3be802f35c",
+      "bytes": 35281,
+      "mode": 420
+    },
+    {
+      "path": ".qboot/log/calls/20261108T152732-reviewer-01M6XWB6N56C9F4QBQ38EYSFSC.json",
+      "sha256": "ce600e7468178f4bfa0aeee93d4f7a4a01a9f3454c4092786bd7369a9c8ccc46",
+      "bytes": 37118,
+      "mode": 420
+    },
+    {
+      "path": ".qboot/log/calls/20261108T152925-reviewer-01M6XWENB0PFM4SM945HPZFTRW.json",
+      "sha256": "11aeca0b4b0c33a97222bc0ebdbb938642c332021c4b9d9db1323d1446036802",
+      "bytes": 35111,
+      "mode": 420
+    },
+    {
+      "path": ".qboot/log/calls/20261108T153108-reviewer-01M6XWHSRWW3H8CKG862K6A0E5.json",
+      "sha256": "97156dc990b7b83eb958c1d204839632771dcb862069bb2cf0a88132ac4b41a4",
+      "bytes": 29121,
+      "mode": 420
+    },
+    {
+      "path": ".qboot/state.toml",
+      "sha256": "6e755f4a5ebd81c54d2d4c86d58baa67820b0ce99d63dd8030608109386fc592",
+      "bytes": 2884,
+      "mode": 420
+    },
+    {
+      "path": "CONVENTIONS.md",
+      "sha256": "9c2f9fdcd03594c3c480e741c7b0311d8d172f46e92523fc91de53fdc6611c65",
+      "bytes": 62,
+      "mode": 420
+    },
+    {
+      "path": "Cargo.toml",
+      "sha256": "31acb3342bbd2f4dd0afab85f83c3302fc0216db0038273a09cd0ac33889e3b2",
+      "bytes": 67,
+      "mode": 420
+    },
+    {
+      "path": "backlog/backlog.toml",
+      "sha256": "3bfcc561283e15597635efbb8b64ccaef80f0fba959fad115a7c7533a90a6e7f",
+      "bytes": 136,
+      "mode": 420
+    },
+    {
+      "path": "backlog/stories/STORY-001.md",
+      "sha256": "f83ef827f2738667286e8433cf1b5abede11478e1425361422894bd55b6a2bbd",
+      "bytes": 224,
+      "mode": 420
+    },
+    {
+      "path": "docs/architecture.md",
+      "sha256": "b99ec513bf32cd690e002be995ce4c0993fb49568790736703369071349004c8",
+      "bytes": 130,
+      "mode": 420
+    },
+    {
+      "path": "docs/assumptions.md",
+      "sha256": "cbca7f4e2eb9a01d0b0f05bcc49082ee9ff8191c6dd9fb28cd646b7f810dd941",
+      "bytes": 86,
+      "mode": 420
+    },
+    {
+      "path": "docs/assumptions.toml",
+      "sha256": "fd91808252ed549ca43966106a64f58162ce2a43a74f94362950d4bd9a16282b",
+      "bytes": 16,
+      "mode": 420
+    },
+    {
+      "path": "docs/contracts/arithmetic.md",
+      "sha256": "baf4e67848dab54eae4a1e788c8b9438b581eadec970bf5fc3f442ad4c27fdcb",
+      "bytes": 432,
+      "mode": 420
+    },
+    {
+      "path": "docs/intake.md",
+      "sha256": "5d7c72476483cc2c49c1b2aa24d5ccb23bd27243ec9fa3930bf358fcd2c0cb73",
+      "bytes": 80,
+      "mode": 420
+    },
+    {
+      "path": "docs/questions.md",
+      "sha256": "f98fa85462b0b39a9a84e556ced8ad38550ca04d740e5914ce98e138334f7426",
+      "bytes": 82,
+      "mode": 420
+    },
+    {
+      "path": "docs/questions.toml",
+      "sha256": "504128c5f3980b1a73d72c9cd9956c2775ccd044052f51dd966f5d1b832f51a4",
+      "bytes": 14,
+      "mode": 420
+    },
+    {
+      "path": "docs/requirements.md",
+      "sha256": "5e22e7f9369df0707482e4cc33f646923f5f69bd578dffd256404e8549736adb",
+      "bytes": 270,
+      "mode": 420
+    },
+    {
+      "path": "docs/requirements.toml",
+      "sha256": "960cef97b420233af66d65c3262b844351242e7c49146b3e1b473a03b791b25e",
+      "bytes": 254,
+      "mode": 420
+    },
+    {
+      "path": "qboot.toml",
+      "sha256": "48d8ec42f5545736feebbd79e34033b1ca4d0aeb190a8589dabaad710096fd0d",
+      "bytes": 70,
+      "mode": 420
+    },
+    {
+      "path": "scripts/check.sh",
+      "sha256": "c34927a1ef2fe87b446aba740916715a11db2444b799d30f84ecef7d91b6b117",
+      "bytes": 29,
+      "mode": 420
+    },
+    {
+      "path": "src/lib.rs",
+      "sha256": "a33db20869249b28af01c8e0cde00b70a603f5aa4bb715aae2044b84dbdd9c8e",
+      "bytes": 44,
+      "mode": 420
+    }
+  ],
+  "verified_all_file_bytes_and_modes": true,
+  "original_project_retained": true
+}

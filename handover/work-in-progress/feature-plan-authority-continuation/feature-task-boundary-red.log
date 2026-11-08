@@ -1,0 +1,64 @@
+   Compiling qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+error[E0432]: unresolved import `qboot_core::feature_design::FeatureTaskProposal`
+ --> crates/qboot-core/tests/feature_task_proposals.rs:4:86
+  |
+4 | use qboot_core::{engine::{Command, Engine, Outcome}, feature_design::{ApprovedStory, FeatureTaskProposal}, project::Project};
+  |                                                                                      ^^^^^^^^^^^^^^^^^^^ no `FeatureTaskProposal` in `feature_design`
+  |
+help: a similar name exists in the module
+  |
+4 - use qboot_core::{engine::{Command, Engine, Outcome}, feature_design::{ApprovedStory, FeatureTaskProposal}, project::Project};
+4 + use qboot_core::{engine::{Command, Engine, Outcome}, feature_design::{ApprovedStory, FeatureProposal}, project::Project};
+  |
+
+error[E0599]: no variant named `ProposeFeatureTasks` found for enum `qboot_core::engine::Command`
+  --> crates/qboot-core/tests/feature_task_proposals.rs:32:95
+   |
+32 |  let Outcome::FeatureTasksProposed{path,hash:saved_hash,reviewed:true,..}=engine.run(Command::ProposeFeatureTasks{story:"STORY-001"....
+   |                                                                                               ^^^^^^^^^^^^^^^^^^^
+   |
+help: there is a variant with a similar name
+   |
+32 -  let Outcome::FeatureTasksProposed{path,hash:saved_hash,reviewed:true,..}=engine.run(Command::ProposeFeatureTasks{story:"STORY-001".into(),design_run_id:run.clone(),design_hash:hash.clone()}).await.unwrap() else {panic!("reviewed private tasks")};
+32 +  let Outcome::FeatureTasksProposed{path,hash:saved_hash,reviewed:true,..}=engine.run(Command::ProposeFeatureDesign{story:"STORY-001".into(),design_run_id:run.clone(),design_hash:hash.clone()}).await.unwrap() else {panic!("reviewed private tasks")};
+   |
+
+error[E0599]: no variant named `FeatureTasksProposed` found for enum `Outcome`
+  --> crates/qboot-core/tests/feature_task_proposals.rs:32:15
+   |
+32 |  let Outcome::FeatureTasksProposed{path,hash:saved_hash,reviewed:true,..}=engine.run(Command::ProposeFeatureTasks{story:"STORY-001"....
+   |               ^^^^^^^^^^^^^^^^^^^^
+   |
+help: there is a variant with a similar name
+   |
+32 -  let Outcome::FeatureTasksProposed{path,hash:saved_hash,reviewed:true,..}=engine.run(Command::ProposeFeatureTasks{story:"STORY-001".into(),design_run_id:run.clone(),design_hash:hash.clone()}).await.unwrap() else {panic!("reviewed private tasks")};
+32 +  let Outcome::FeatureDesignProposed{path,hash:saved_hash,reviewed:true,..}=engine.run(Command::ProposeFeatureTasks{story:"STORY-001".into(),design_run_id:run.clone(),design_hash:hash.clone()}).await.unwrap() else {panic!("reviewed private tasks")};
+   |
+
+error[E0599]: no method named `check_tasks` found for struct `RetainedDraft<'packet, 'story, 'project>` in the current scope
+  --> crates/qboot-core/tests/feature_task_proposals.rs:43:244
+   |
+43 | ...let valid=cards();assert!(retained.check_tasks(&valid).is_empty(),"{:?}",retained.check_tasks(&valid));
+   |                                       ^^^^^^^^^^^ method not found in `RetainedDraft<'_, '_, '_>`
+
+error[E0599]: no method named `check_tasks` found for struct `RetainedDraft<'packet, 'story, 'project>` in the current scope
+  --> crates/qboot-core/tests/feature_task_proposals.rs:43:291
+   |
+43 | ...&valid).is_empty(),"{:?}",retained.check_tasks(&valid));
+   |                                       ^^^^^^^^^^^ method not found in `RetainedDraft<'_, '_, '_>`
+
+error[E0599]: no method named `check_tasks` found for struct `RetainedDraft<'packet, 'story, 'project>` in the current scope
+  --> crates/qboot-core/tests/feature_task_proposals.rs:59:20
+   |
+59 |  assert!(!retained.check_tasks(&v).is_empty(),"{fault}"); }
+   |                    ^^^^^^^^^^^ method not found in `RetainedDraft<'_, '_, '_>`
+
+error[E0599]: no method named `task_review_spec` found for struct `RetainedDraft<'packet, 'story, 'project>` in the current scope
+  --> crates/qboot-core/tests/feature_task_proposals.rs:61:90
+   |
+61 | ...ent").unwrap();assert!(retained.task_review_spec(&Client::new(ModelConfig::default(),Capabilities::for_profile(ServerProfile::Lla...
+   |                                    ^^^^^^^^^^^^^^^^ method not found in `RetainedDraft<'_, '_, '_>`
+
+Some errors have detailed explanations: E0432, E0599.
+For more information about an error, try `rustc --explain E0432`.
+error: could not compile `qboot-core` (test "feature_task_proposals") due to 7 previous errors

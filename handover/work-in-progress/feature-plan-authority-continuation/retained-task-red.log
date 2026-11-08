@@ -1,0 +1,15 @@
+   Compiling qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+error[E0599]: no method named `retained_tasks` found for struct `RetainedDraft<'packet, 'story, 'project>` in the current scope
+   --> crates/qboot-core/tests/feature_task_proposals.rs:135:24
+    |
+135 |     let tasks=retained.retained_tasks(&proposal.ledger.run_id,&saved_hash).unwrap();
+    |                        ^^^^^^^^^^^^^^ method not found in `RetainedDraft<'_, '_, '_>`
+
+error[E0599]: no method named `retained_tasks` found for struct `RetainedDraft<'packet, 'story, 'project>` in the current scope
+   --> crates/qboot-core/tests/feature_task_proposals.rs:161:26
+    |
+161 | ...   assert!(retained.retained_tasks(&proposal.ledger.run_id,&qboot_core::hash::sha256_hex(&changed)).is_err(),"rehashed record: {...
+    |                        ^^^^^^^^^^^^^^ method not found in `RetainedDraft<'_, '_, '_>`
+
+For more information about this error, try `rustc --explain E0599`.
+error: could not compile `qboot-core` (test "feature_task_proposals") due to 2 previous errors
