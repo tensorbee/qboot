@@ -182,49 +182,7 @@ impl Engine {
         let layer = layer_of(&scope)?;
         let from = project.layer_state(layer);
         let created = now_rfc3339();
-        let mut review_questions = Vec::new();
-        if reason.is_none()
-            && let Some(attempt) = ledger.attempts.last()
-        {
-            for finding in attempt.findings.iter().filter(|f| f.asks()) {
-                let prompt = finding
-                    .question_prompt
-                    .as_ref()
-                    .ok_or_else(|| refused("document finding needs complete question framing"))?;
-                if !crate::operator_question::check(
-                    &serde_json::to_value(prompt).map_err(|e| refused(e.to_string()))?,
-                    "",
-                )
-                .is_empty()
-                {
-                    return Err(refused("document finding question framing is incomplete"));
-                }
-                let mut extra = crate::formats::stores::Extra::new();
-                extra.insert(
-                    "review_finding".into(),
-                    super::question_framing::finding_key(
-                        &ledger.artifact,
-                        &ledger.run_id,
-                        &attempt.artifact_hash,
-                        finding,
-                    )?
-                    .into(),
-                );
-                extra.insert("review_source_run".into(), ledger.run_id.clone().into());
-                review_questions.push((
-                    crate::playback::DiagramNewQuestion {
-                        key: format!("tmp:{}", review_questions.len() + 1),
-                        category: finding.lens.clone(),
-                        question: prompt.question.clone(),
-                        why: prompt.why.clone(),
-                        recommendation_reason: prompt.recommendation_reason.clone(),
-                        proposed_default: prompt.proposed_default.clone(),
-                        options: prompt.options.clone(),
-                    },
-                    extra,
-                ));
-            }
-        }
+        let review_questions = reviewed_questions(&ledger, reason.as_deref())?;
         let before_ids = crate::fsio::read_project_text(self.root(), crate::project::IDS)?
             .ok_or_else(|| refused("document allocator is missing"))?;
         let (mut changes, documents, questions) = crate::drafting::apply_with_review_questions(
@@ -283,6 +241,98 @@ impl Engine {
         })
     }
 
+    pub(super) fn publish_reviewed_wireframes(
+        &self,
+        value: Value,
+        ledger: Ledger,
+        reason: Option<String>,
+    ) -> Result<Outcome, CoreError> {
+        self.writable()?;
+        let project = Project::load(self.root())?;
+        if let Some(outcome) = crate::knowledge::store::generations::committed_question_outcome(
+            &project, &ledger, &value,
+        )? {
+            return Ok(outcome);
+        }
+        crate::execution::require_current(&ledger, self.root())?;
+        let scope = ledger.scope.clone();
+        let story = crate::planning::scope_story(&scope)
+            .ok_or_else(|| refused("wireframe publication needs its actual story scope"))?;
+        let set: crate::playback::DiagramSet =
+            serde_json::from_value(value.clone()).map_err(|e| refused(e.to_string()))?;
+        let created = now_rfc3339();
+        let review_questions = reviewed_questions(&ledger, reason.as_deref())?;
+        let before_ids = crate::fsio::read_project_text(self.root(), crate::project::IDS)?
+            .ok_or_else(|| refused("wireframe allocator is missing"))?;
+        let (mut changes, questions) = crate::playback::apply_scoped_with_review_questions(
+            &project,
+            &scope,
+            &crate::planning::wireframe_dir(story),
+            &set,
+            &ledger.run_id,
+            &created,
+            &review_questions,
+        );
+        // Match the planning outcome's author-owned list. Critic-only question
+        // buffers are in the transaction, but were never author outcome entries.
+        let documents: Vec<_> = changes
+            .files
+            .iter()
+            .filter(|(path, _)| {
+                (path.ends_with(".md") || path.ends_with(".json"))
+                    && (!set.new_questions.is_empty()
+                        || (path != "docs/questions.md" && path != &interview::adhoc_path(&scope)))
+            })
+            .map(|(path, _)| path.clone())
+            .collect();
+        for path in [crate::project::QUESTIONS, crate::project::IDS] {
+            if !changes.files.iter().any(|(p, _)| p == path) {
+                changes.files.push((
+                    path.into(),
+                    crate::fsio::read_project_text(self.root(), path)?
+                        .ok_or_else(|| refused("wireframe canonical snapshot is missing"))?,
+                ));
+            }
+        }
+        let pending = review::pending_path(&ledger.run_id);
+        let candidate = crate::fsio::read_project_text(self.root(), &pending)?
+            .filter(|s| serde_json::from_str::<Value>(s).ok().as_ref() == Some(&value))
+            .map(Ok)
+            .unwrap_or_else(|| serde_json::to_string_pretty(&value).map(|s| s + "\n"))
+            .map_err(|e| refused(e.to_string()))?;
+        changes.files.push((pending, candidate));
+        let document = crate::execution::publication::round::DraftPublication {
+            documents: documents.clone(),
+            questions: questions.clone(),
+            before_ids,
+        };
+        let from = project.layer_state(Layer::Backlog);
+        let intent =
+            Intent::prepare_document(&project, value, ledger, changes, created, reason, document)?;
+        let result = intent.apply(self.root(), |point| {
+            if let Some((path, content)) = intent.write_at_checkpoint(point) {
+                self.inner
+                    .tags
+                    .record(&self.root().join(path), content.as_bytes());
+            }
+            self.publication_checkpoint(&scope, point)
+        });
+        self.question_publication_changed(&intent);
+        result?;
+        let to = self.project().layer_state(Layer::Backlog);
+        if from != to {
+            self.emit(Event::StateChanged {
+                layer: Layer::Backlog,
+                from,
+                to,
+            });
+        }
+        Ok(Outcome::Drafted {
+            documents,
+            questions,
+        })
+    }
+
     pub(super) fn question_publication_changed(&self, intent: &Intent) {
         if let Ok(project) = Project::load(self.root()) {
             *self
@@ -312,6 +362,62 @@ impl Engine {
             }
         }
     }
+}
+
+fn reviewed_questions(
+    ledger: &Ledger,
+    reason: Option<&str>,
+) -> Result<
+    Vec<(
+        crate::playback::DiagramNewQuestion,
+        crate::formats::stores::Extra,
+    )>,
+    CoreError,
+> {
+    let mut review_questions = Vec::new();
+    if reason.is_none()
+        && let Some(attempt) = ledger.attempts.last()
+    {
+        for finding in attempt.findings.iter().filter(|f| f.asks()) {
+            let prompt = finding
+                .question_prompt
+                .as_ref()
+                .ok_or_else(|| refused("document finding needs complete question framing"))?;
+            if !crate::operator_question::check(
+                &serde_json::to_value(prompt).map_err(|e| refused(e.to_string()))?,
+                "",
+            )
+            .is_empty()
+            {
+                return Err(refused("document finding question framing is incomplete"));
+            }
+            let mut extra = crate::formats::stores::Extra::new();
+            extra.insert(
+                "review_finding".into(),
+                super::question_framing::finding_key(
+                    &ledger.artifact,
+                    &ledger.run_id,
+                    &attempt.artifact_hash,
+                    finding,
+                )?
+                .into(),
+            );
+            extra.insert("review_source_run".into(), ledger.run_id.clone().into());
+            review_questions.push((
+                crate::playback::DiagramNewQuestion {
+                    key: format!("tmp:{}", review_questions.len() + 1),
+                    category: finding.lens.clone(),
+                    question: prompt.question.clone(),
+                    why: prompt.why.clone(),
+                    recommendation_reason: prompt.recommendation_reason.clone(),
+                    proposed_default: prompt.proposed_default.clone(),
+                    options: prompt.options.clone(),
+                },
+                extra,
+            ));
+        }
+    }
+    Ok(review_questions)
 }
 
 #[cfg(test)]
@@ -3415,5 +3521,688 @@ mod tests {
             assert!(server.failures().is_empty(), "{:?}", server.failures());
             drop(recovered);
         }
+    }
+
+    fn wireframe_value() -> serde_json::Value {
+        json!({"diagrams":[{"name":"story-001-invite","kind":"wireframe","title":"Invite pilot","wireframe":{"screen":"Invite pilot","lines":["Invite pilot","Email [____________]","[ Send invitation ]"],"annotations":[{"id":"send","line":2,"label":"queues a sign-in link","tags":["AC1","?tmp:1"]}]}}],"new_questions":playback_value()["new_questions"].clone(),"not_drawn":[]})
+    }
+
+    async fn ready_wireframes(
+        value: serde_json::Value,
+        more: Vec<ScriptedCall>,
+    ) -> (tempfile::TempDir, Engine, MockServer) {
+        ready_wireframes_inner(value, more, false).await
+    }
+
+    async fn ready_wireframes_inner(
+        value: serde_json::Value,
+        more: Vec<ScriptedCall>,
+        planned_tests: bool,
+    ) -> (tempfile::TempDir, Engine, MockServer) {
+        ready_wireframes_for_backlog(value, more, planned_tests, false).await
+    }
+
+    async fn ready_wireframes_for_backlog(
+        value: serde_json::Value,
+        more: Vec<ScriptedCall>,
+        planned_tests: bool,
+        additional_story: bool,
+    ) -> (tempfile::TempDir, Engine, MockServer) {
+        let mut analysis = analysis_value();
+        analysis["contradictions"] = json!([]);
+        let mut stories = json!({"epics":[{"key":"tmp:1","title":"Onboarding","traces":["R-VIS-001"]}],"stories":[{"key":"tmp:2","epic":"tmp:1","title":"Invite a pilot","role":"Coordinator","capability":"invite a pilot","outcome":"the pilot can sign in","acceptance":[{"given":"a coordinator","when":"an invitation is sent","then":"the pilot gets a sign-in link","traces":["R-VIS-001"]}],"depends_on":[],"priority":1,"screens":["invite"],"walking_skeleton":true,"traces":["R-VIS-001"]}],"new_questions":[]});
+        if additional_story {
+            let mut story = stories["stories"][0].clone();
+            story["key"] = json!("tmp:3");
+            story["title"] = json!("Confirm a pilot invitation");
+            story["screens"] = json!(["confirm"]);
+            story["walking_skeleton"] = json!(false);
+            story["priority"] = json!(2);
+            stories["stories"].as_array_mut().unwrap().push(story);
+        }
+        let epics = json!({"diagrams":[{"name":"epics","kind":"graph","title":"Pilot onboarding","graph":{"direction":"LR","nodes":[{"id":"onboarding","kind":"system","label":"Pilot onboarding","tags":["R-VIS-001"]}],"edges":[]}}],"new_questions":[],"not_drawn":[]});
+        let mut calls = vec![
+            ScriptedCall::new("interviewer", &batch().to_string()),
+            ScriptedCall::new("answer-analyst", &analysis.to_string()),
+            ScriptedCall::new("story-splitter", &stories.to_string()),
+            ScriptedCall::new("playback", &epics.to_string()),
+            ScriptedCall::new("wireframer", &value.to_string()),
+        ];
+        if planned_tests {
+            calls.insert(4, ScriptedCall::new("test-lister", &json!({"story":"STORY-001","tests":[{"name":"invite_sends_link","given":"a coordinator","when":"an invitation is sent","then":"a sign-in link is queued","covers":["AC1"]}]}).to_string()));
+        }
+        calls.extend(more);
+        let (temp, engine, server) = setup(calls, "generation-fixture").await;
+        let root = temp.path().join("project");
+        let config = fs::read_to_string(root.join("qboot.toml")).unwrap()
+            + "\nanalysis=[]\ndiagrams=[]\nstory_set=[]\ntest_list=[]\n";
+        engine.write("qboot.toml", config.as_bytes()).unwrap();
+        engine.run(Command::Reload).await.unwrap();
+        engine
+            .run(Command::RunRound {
+                scope: "vision".into(),
+            })
+            .await
+            .unwrap();
+        engine
+            .run(Command::SetAnswer {
+                scope: "vision".into(),
+                qid: "Q-VIS-001".into(),
+                answer: "1".into(),
+            })
+            .await
+            .unwrap();
+        engine
+            .run(Command::IngestAnswers {
+                scope: "vision".into(),
+            })
+            .await
+            .unwrap();
+        // Isolate the story producer without minting any upstream approval. This
+        // fixture enters backlog interviewing; all story/diagram bytes and their
+        // review authority are produced through the actual Engine operations.
+        engine
+            .save_state(|s| s.get_mut(Layer::Backlog).state = crate::LayerState::Interviewing)
+            .unwrap();
+        engine
+            .run(Command::CloseInterview {
+                layer: Layer::Backlog,
+                reason: Some("The owner has settled the story scope.".into()),
+            })
+            .await
+            .unwrap();
+        engine
+            .run(Command::Playback {
+                layer: Layer::Backlog,
+            })
+            .await
+            .unwrap();
+        engine
+            .run(Command::Draft {
+                layer: Layer::Backlog,
+            })
+            .await
+            .unwrap();
+        engine
+            .run(Command::Refine {
+                story: "STORY-001".into(),
+                step: crate::planning::RefineStep::Interview,
+            })
+            .await
+            .unwrap();
+        engine
+            .run(Command::CloseStoryInterview {
+                story: "STORY-001".into(),
+                reason: Some("No remaining interview decisions.".into()),
+            })
+            .await
+            .unwrap();
+        if planned_tests {
+            engine
+                .run(Command::Refine {
+                    story: "STORY-001".into(),
+                    step: crate::planning::RefineStep::Tests,
+                })
+                .await
+                .unwrap();
+            assert_eq!(
+                engine.project().layer_state(Layer::Backlog),
+                crate::LayerState::Drafting,
+                "the missing wireframe still blocks readiness"
+            );
+        }
+        (temp, engine, server)
+    }
+
+    #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+    async fn story_wireframe_questions_record_their_actual_generation_and_draft_outcome() {
+        let (temp, engine, server) = ready_wireframes(wireframe_value(), vec![]).await;
+        let outcome = engine
+            .run(Command::Refine {
+                story: "STORY-001".into(),
+                step: crate::planning::RefineStep::Wireframes,
+            })
+            .await
+            .unwrap();
+        let crate::engine::Outcome::Drafted {
+            documents,
+            questions,
+        } = outcome
+        else {
+            panic!("wireframes keep their actual planning outcome")
+        };
+        assert_eq!(questions, vec!["Q-STY-001"]);
+        assert!(
+            documents
+                .iter()
+                .any(|p| p == "docs/diagrams/story/STORY-001/story-001-invite.json")
+        );
+        let root = temp.path().join("project");
+        let project = Project::load(&root).unwrap();
+        let q = project
+            .questions
+            .items
+            .iter()
+            .find(|q| q.id == "Q-STY-001")
+            .unwrap();
+        assert!(
+            q.extra.contains_key("generation_operation"),
+            "story wireframes must commit their actual reviewed generation"
+        );
+        let store = crate::knowledge::store::Store::open_read(&root).unwrap();
+        let pair = store
+            .generated_question_pair(&q.id, "story:STORY-001")
+            .unwrap();
+        assert_eq!(pair.question().text, "Who can cancel an invitation?");
+        assert!(store.generated_question_pair(&q.id, "backlog").is_err());
+        assert_eq!(server.requests().len(), 5);
+        assert!(server.failures().is_empty(), "{:?}", server.failures());
+    }
+
+    fn wireframe_without_questions() -> serde_json::Value {
+        let mut value = wireframe_value();
+        value["new_questions"] = json!([]);
+        value["diagrams"][0]["wireframe"]["annotations"][0]["tags"] = json!(["AC1"]);
+        value
+    }
+
+    fn refine_wireframes() -> Command {
+        Command::Refine {
+            story: "STORY-001".into(),
+            step: crate::planning::RefineStep::Wireframes,
+        }
+    }
+
+    #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+    async fn story_wireframe_publication_recovers_every_output_and_actual_backlog_transition() {
+        for has_questions in [true, false] {
+            let last = if has_questions { 14 } else { 12 };
+            for point in 0..=last {
+                let value = if has_questions {
+                    wireframe_value()
+                } else {
+                    wireframe_without_questions()
+                };
+                let (temp, engine, server) = ready_wireframes_inner(value, vec![], true).await;
+                let root = temp.path().join("project");
+                let store = crate::knowledge::store::Store::open_read(&root).unwrap();
+                let old = store
+                    .generated_question_pair("Q-VIS-001", "vision")
+                    .unwrap();
+                drop(store);
+                *engine.inner.publication_fault.lock().unwrap() =
+                    Some(("story:STORY-001".into(), point));
+                assert!(
+                    engine.run(refine_wireframes()).await.is_err(),
+                    "questions={has_questions} point={point}"
+                );
+                let path = root.join(".qboot/execution/publication.json");
+                let pending = fs::read(&path).unwrap();
+                let frozen: serde_json::Value = serde_json::from_slice(&pending).unwrap();
+                let outputs = frozen["body"]["writes"].as_array().unwrap();
+                assert_eq!(outputs.len(), last - 1);
+                let readonly = Engine::open(&root, true).unwrap();
+                assert_eq!(fs::read(&path).unwrap(), pending);
+                drop(readonly);
+                drop(engine);
+                let recovered = Engine::open(&root, false).unwrap();
+                assert!(!crate::execution::publication::pending(&root));
+                for output in outputs {
+                    assert_eq!(
+                        fs::read(root.join(output["path"].as_str().unwrap())).unwrap(),
+                        output["content"].as_str().unwrap().as_bytes()
+                    );
+                }
+                assert_eq!(
+                    recovered.project().layer_state(Layer::Backlog),
+                    if has_questions {
+                        crate::LayerState::Drafting
+                    } else {
+                        crate::LayerState::Review
+                    }
+                );
+                assert_eq!(
+                    crate::planning::gates::backlog_ready(&recovered.project()).passed,
+                    !has_questions
+                );
+                let project = Project::load(&root).unwrap();
+                let artifact = crate::planning::wireframe_dir("STORY-001");
+                let record = &project.state.review[&artifact];
+                assert_eq!(record.status, crate::review::ReviewStatus::Accepted);
+                for document in frozen["body"]["document"]["documents"].as_array().unwrap() {
+                    assert_eq!(
+                        project.state.review[document.as_str().unwrap()].run_id,
+                        record.run_id
+                    );
+                }
+                let ledger: crate::review::Ledger = toml::from_str(
+                    &fs::read_to_string(root.join(crate::review::ledger_path(&record.run_id)))
+                        .unwrap(),
+                )
+                .unwrap();
+                assert_eq!(ledger.kind, "diagram_set");
+                assert_eq!(ledger.scope, "story:STORY-001");
+                let value = serde_json::from_str(
+                    &fs::read_to_string(root.join(crate::review::pending_path(&record.run_id)))
+                        .unwrap(),
+                )
+                .unwrap();
+                assert!(matches!(
+                    recovered
+                        .publish_reviewed_wireframes(value, ledger, None)
+                        .unwrap(),
+                    crate::engine::Outcome::Drafted { .. }
+                ));
+                let store = crate::knowledge::store::Store::open_read(&root).unwrap();
+                assert_eq!(
+                    store
+                        .generated_question_pair("Q-VIS-001", "vision")
+                        .unwrap(),
+                    old
+                );
+                if has_questions {
+                    assert!(
+                        store
+                            .generated_question_pair("Q-STY-001", "story:STORY-001")
+                            .is_ok()
+                    );
+                }
+                let journal =
+                    fs::read_to_string(root.join(crate::knowledge::store::generations::JOURNAL))
+                        .unwrap();
+                let body: serde_json::Value =
+                    serde_json::from_str(journal.lines().last().unwrap()).unwrap();
+                assert_eq!(
+                    body["body"]["pairs"].as_object().unwrap().len(),
+                    usize::from(has_questions)
+                );
+                assert_eq!(server.requests().len(), 6);
+                assert!(server.failures().is_empty(), "{:?}", server.failures());
+            }
+        }
+    }
+
+    #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+    async fn a_historical_story_wireframe_retry_preserves_later_answers_and_its_outcome() {
+        let value = wireframe_value();
+        let (temp, engine, server) = ready_wireframes(value.clone(), vec![]).await;
+        let outcome = engine.run(refine_wireframes()).await.unwrap();
+        let root = temp.path().join("project");
+        let project = Project::load(&root).unwrap();
+        let record = &project.state.review[&crate::planning::wireframe_dir("STORY-001")];
+        let ledger: crate::review::Ledger = toml::from_str(
+            &fs::read_to_string(root.join(crate::review::ledger_path(&record.run_id))).unwrap(),
+        )
+        .unwrap();
+        // Reopening the story allows an actual answer to its new adhoc question.
+        engine
+            .run(Command::Refine {
+                story: "STORY-001".into(),
+                step: crate::planning::RefineStep::Interview,
+            })
+            .await
+            .unwrap();
+        engine
+            .run(Command::SetAnswer {
+                scope: "story:STORY-001".into(),
+                qid: "Q-STY-001".into(),
+                answer: "Pilot user".into(),
+            })
+            .await
+            .unwrap();
+        let paths = [
+            QUESTIONS,
+            crate::project::IDS,
+            crate::project::STATE,
+            "docs/interview/story/STORY-001/adhoc.md",
+            crate::knowledge::store::generations::JOURNAL,
+            crate::knowledge::store::generations::CHECKPOINT,
+        ];
+        let before: Vec<_> = paths
+            .iter()
+            .map(|p| fs::read(root.join(p)).unwrap())
+            .collect();
+        let retry = engine
+            .publish_reviewed_wireframes(value, ledger, None)
+            .unwrap();
+        assert_eq!(
+            serde_json::to_value(retry).unwrap(),
+            serde_json::to_value(outcome).unwrap()
+        );
+        for (path, bytes) in paths.iter().zip(before) {
+            assert_eq!(fs::read(root.join(path)).unwrap(), bytes);
+        }
+        assert_eq!(server.requests().len(), 5);
+    }
+
+    #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+    async fn authored_and_verified_critic_story_questions_share_their_real_parent() {
+        let critique=json!({"lens":"faithfulness","findings":[{"severity":"blocking","claim":"Invitation cancellation needs an explicit decision.","evidence":{"kind":"contradiction","excerpt":"queues a sign-in link","against":"AC1"},"question_for_user":framed_value()}]}).to_string();
+        for authored in [true, false] {
+            let value = if authored {
+                wireframe_value()
+            } else {
+                wireframe_without_questions()
+            };
+            let (temp, engine, server) =
+                ready_wireframes_inner(value, vec![ScriptedCall::new("reviewer", &critique)], true)
+                    .await;
+            let root = temp.path().join("project");
+            let config = fs::read_to_string(root.join("qboot.toml"))
+                .unwrap()
+                .replace("diagrams=[]", "diagrams=[\"faithfulness\"]");
+            engine.write("qboot.toml", config.as_bytes()).unwrap();
+            engine.run(Command::Reload).await.unwrap();
+            let outcome = engine.run(refine_wireframes()).await.unwrap();
+            let crate::engine::Outcome::Drafted { questions, .. } = outcome else {
+                panic!("actual planning outcome")
+            };
+            assert_eq!(questions.len(), usize::from(authored));
+            let project = Project::load(&root).unwrap();
+            assert_eq!(
+                project.layer_state(Layer::Backlog),
+                crate::LayerState::Drafting,
+                "critic decisions must block the readiness postlude"
+            );
+            let rows: Vec<_> = project
+                .questions
+                .items
+                .iter()
+                .filter(|q| q.story == "STORY-001")
+                .collect();
+            assert_eq!(rows.len(), usize::from(authored) + 1);
+            let critic = rows.last().unwrap();
+            assert_eq!(critic.origin, "review");
+            assert!(critic.extra.contains_key("review_finding"));
+            let store = crate::knowledge::store::Store::open_read(&root).unwrap();
+            for q in &rows {
+                assert!(
+                    store
+                        .generated_question_pair(&q.id, "story:STORY-001")
+                        .is_ok()
+                );
+            }
+            if authored {
+                assert_eq!(
+                    rows[0].extra["generation_operation"],
+                    critic.extra["generation_operation"]
+                );
+                let text = fs::read_to_string(
+                    root.join("docs/diagrams/story/STORY-001/story-001-invite.json"),
+                )
+                .unwrap();
+                assert!(text.contains("?Q-STY-001"));
+                assert!(!text.contains("?Q-STY-002"));
+            }
+            assert_eq!(server.requests().len(), 7);
+            assert!(server.failures().is_empty(), "{:?}", server.failures());
+        }
+    }
+
+    #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+    async fn changed_story_readiness_evidence_blocks_all_remaining_wireframe_writes() {
+        for target in [
+            "backlog/stories/STORY-001.md",
+            "qboot.toml",
+            "docs/diagrams/story/STORY-001/story-001-invite.json",
+        ] {
+            let (temp, engine, server) = ready_wireframes(wireframe_value(), vec![]).await;
+            let root = temp.path().join("project");
+            *engine.inner.publication_fault.lock().unwrap() = Some(("story:STORY-001".into(), 0));
+            assert!(engine.run(refine_wireframes()).await.is_err());
+            let path = root.join(".qboot/execution/publication.json");
+            let pending = fs::read(&path).unwrap();
+            let frozen: serde_json::Value = serde_json::from_slice(&pending).unwrap();
+            let outputs = frozen["body"]["writes"].as_array().unwrap();
+            let foreign =
+                fs::read_to_string(root.join(target)).unwrap_or_default() + "\nOutside edit\n";
+            fs::write(root.join(target), &foreign).unwrap();
+            let before: Vec<_> = outputs
+                .iter()
+                .map(|o| fs::read(root.join(o["path"].as_str().unwrap())).ok())
+                .collect();
+            let intent = crate::execution::publication::round::Intent::load(&root)
+                .unwrap()
+                .unwrap();
+            assert!(intent.apply(&root, |_| Ok(())).is_err());
+            for (output, bytes) in outputs.iter().zip(before) {
+                assert_eq!(
+                    fs::read(root.join(output["path"].as_str().unwrap())).ok(),
+                    bytes
+                );
+            }
+            assert_eq!(fs::read(&path).unwrap(), pending);
+            assert_eq!(fs::read_to_string(root.join(target)).unwrap(), foreign);
+            assert_eq!(server.requests().len(), 5);
+        }
+    }
+
+    #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+    async fn story_wireframe_redraw_and_removal_recover_every_scoped_history_boundary() {
+        let mut first = wireframe_without_questions();
+        let mut variant = first["diagrams"][0].clone();
+        variant["name"] = json!("story-001-invite-empty");
+        variant["title"] = json!("No invitations yet");
+        variant["wireframe"]["lines"][0] = json!("No invitations yet");
+        first["diagrams"].as_array_mut().unwrap().push(variant);
+        let mut next = wireframe_without_questions();
+        next["diagrams"][0]["title"] = json!("Invite a pilot user");
+        for point in 0..=16 {
+            let (temp, engine, server) = ready_wireframes_inner(
+                first.clone(),
+                vec![ScriptedCall::new("wireframer", &next.to_string())],
+                true,
+            )
+            .await;
+            engine.run(refine_wireframes()).await.unwrap();
+            let root = temp.path().join("project");
+            let directory = crate::planning::wireframe_dir("STORY-001");
+            let originals: Vec<_> = ["story-001-invite", "story-001-invite-empty"]
+                .iter()
+                .map(|name| fs::read(root.join(format!("{directory}/{name}.json"))).unwrap())
+                .collect();
+            *engine.inner.publication_fault.lock().unwrap() =
+                Some(("story:STORY-001".into(), point));
+            assert!(
+                engine.run(refine_wireframes()).await.is_err(),
+                "point={point}"
+            );
+            let pending = fs::read(root.join(".qboot/execution/publication.json")).unwrap();
+            let frozen: serde_json::Value = serde_json::from_slice(&pending).unwrap();
+            let outputs = frozen["body"]["writes"].as_array().unwrap();
+            assert_eq!(outputs.len(), 13);
+            assert_eq!(frozen["body"]["removals"].as_array().unwrap().len(), 2);
+            drop(engine);
+            let recovered = Engine::open(&root, false).unwrap();
+            for output in outputs {
+                assert_eq!(
+                    fs::read(root.join(output["path"].as_str().unwrap())).unwrap(),
+                    output["content"].as_str().unwrap().as_bytes()
+                );
+            }
+            for (name, bytes) in ["story-001-invite", "story-001-invite-empty"]
+                .iter()
+                .zip(originals)
+            {
+                assert_eq!(
+                    fs::read(root.join(crate::playback::scoped_history_path(
+                        "story:STORY-001",
+                        name,
+                        1
+                    )))
+                    .unwrap(),
+                    bytes
+                );
+                assert!(
+                    !root
+                        .join(crate::playback::history_path(Layer::Backlog, name, 1))
+                        .exists(),
+                    "a story cannot borrow layer history"
+                );
+            }
+            assert!(
+                !root
+                    .join(format!("{directory}/story-001-invite-empty.json"))
+                    .exists()
+            );
+            assert!(
+                !root
+                    .join(format!("{directory}/story-001-invite-empty.txt"))
+                    .exists()
+            );
+            assert_eq!(
+                recovered.project().layer_state(Layer::Backlog),
+                crate::LayerState::Review
+            );
+            assert_eq!(
+                recovered.story("STORY-001").unwrap().wireframes[0].version,
+                2
+            );
+            assert_eq!(server.requests().len(), 7);
+            assert!(server.failures().is_empty(), "{:?}", server.failures());
+        }
+    }
+
+    #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+    async fn foreign_story_wireframe_history_is_preserved_before_another_model_call() {
+        let value = wireframe_without_questions();
+        let (temp, engine, server) = ready_wireframes(
+            value.clone(),
+            vec![ScriptedCall::new("wireframer", &value.to_string())],
+        )
+        .await;
+        engine.run(refine_wireframes()).await.unwrap();
+        let root = temp.path().join("project");
+        let path = root.join(crate::playback::scoped_history_path(
+            "story:STORY-001",
+            "story-001-invite",
+            1,
+        ));
+        fs::create_dir_all(path.parent().unwrap()).unwrap();
+        let foreign = b"Outside history must not become a predecessor";
+        fs::write(&path, foreign).unwrap();
+        let error = engine.run(refine_wireframes()).await.unwrap_err();
+        assert!(
+            error
+                .to_string()
+                .contains("history destination already exists"),
+            "{error}"
+        );
+        assert_eq!(fs::read(path).unwrap(), foreign);
+        assert_eq!(server.requests().len(), 5);
+        assert_eq!(server.remaining(), 1);
+    }
+
+    #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+    async fn wireframe_readiness_freezes_other_required_stories_and_refuses_missing_subjects() {
+        for missing in [false, true] {
+            let (temp, engine, server) =
+                ready_wireframes_for_backlog(wireframe_without_questions(), vec![], true, true)
+                    .await;
+            let root = temp.path().join("project");
+            *engine.inner.publication_fault.lock().unwrap() = Some(("story:STORY-001".into(), 0));
+            assert!(engine.run(refine_wireframes()).await.is_err());
+            let path = root.join(".qboot/execution/publication.json");
+            let pending = fs::read(&path).unwrap();
+            let mut frozen: serde_json::Value = serde_json::from_slice(&pending).unwrap();
+            let other = "backlog/stories/STORY-002.md";
+            assert!(frozen["body"]["readiness"]["files"].get(other).is_some());
+            assert!(
+                frozen["body"]["readiness"]["files"]
+                    .get("docs/diagrams/story/STORY-002/story-002-confirm.json")
+                    .unwrap()
+                    .is_null()
+            );
+            let outputs = frozen["body"]["writes"].as_array().unwrap().clone();
+            let before: Vec<_> = outputs
+                .iter()
+                .map(|o| fs::read(root.join(o["path"].as_str().unwrap())).ok())
+                .collect();
+            if missing {
+                frozen["body"]["readiness"]["files"]
+                    .as_object_mut()
+                    .unwrap()
+                    .remove(other);
+                let body: crate::execution::publication::round::Intent =
+                    serde_json::from_value(frozen["body"].clone()).unwrap();
+                frozen["sha256"] =
+                    json!(crate::hash::sha256_hex(&serde_json::to_vec(&body).unwrap()));
+                fs::write(&path, serde_json::to_vec(&frozen).unwrap()).unwrap();
+                let result = crate::execution::publication::round::Intent::load(&root);
+                assert!(
+                    matches!(result,Err(ref e) if e.to_string().contains("input population differs")),
+                    "a self-consistent envelope checksum cannot hide a missing gate subject"
+                );
+            } else {
+                let foreign =
+                    fs::read_to_string(root.join(other)).unwrap() + "\nOperator refinement\n";
+                fs::write(root.join(other), &foreign).unwrap();
+                let intent = crate::execution::publication::round::Intent::load(&root)
+                    .unwrap()
+                    .unwrap();
+                assert!(intent.apply(&root, |_| Ok(())).is_err());
+                assert_eq!(fs::read_to_string(root.join(other)).unwrap(), foreign);
+                assert_eq!(fs::read(&path).unwrap(), pending);
+            }
+            for (output, bytes) in outputs.iter().zip(before) {
+                assert_eq!(
+                    fs::read(root.join(output["path"].as_str().unwrap())).ok(),
+                    bytes
+                );
+            }
+            assert_eq!(server.requests().len(), 6);
+            assert!(server.failures().is_empty(), "{:?}", server.failures());
+        }
+    }
+
+    #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+    async fn an_explicit_story_wireframe_override_preserves_the_real_review_and_reason() {
+        let value = wireframe_value();
+        let mut repaired = value.clone();
+        repaired["diagrams"][0]["title"] = json!("Pilot invitation form");
+        let critique=json!({"lens":"faithfulness","findings":[{"severity":"blocking","claim":"The invitation action label needs owner review.","evidence":{"kind":"contradiction","excerpt":"[ Send invitation ]","against":"AC1"},"fix":"Use the owner's agreed invitation action label."}]}).to_string();
+        let (temp, engine, server) = ready_wireframes(
+            value,
+            vec![
+                ScriptedCall::new("reviewer", &critique),
+                ScriptedCall::new("repairer", &repaired.to_string()),
+                ScriptedCall::new("reviewer", &critique),
+            ],
+        )
+        .await;
+        let root = temp.path().join("project");
+        let config = fs::read_to_string(root.join("qboot.toml"))
+            .unwrap()
+            .replace("diagrams=[]", "diagrams=[\"faithfulness\"]");
+        engine.write("qboot.toml", config.as_bytes()).unwrap();
+        engine.run(Command::Reload).await.unwrap();
+        let outcome = engine.run(refine_wireframes()).await.unwrap();
+        let crate::engine::Outcome::Escalated { run_id, .. } = outcome else {
+            panic!("expected the genuine critique-only escalation")
+        };
+        let reason = "The pilot owner confirms this invitation label.";
+        let outcome = engine
+            .run(Command::ResolveEscalation {
+                run_id: run_id.clone(),
+                action: crate::conduct::EscalationAction::AcceptOverride {
+                    reason: reason.into(),
+                },
+            })
+            .await
+            .unwrap();
+        assert!(matches!(outcome, crate::engine::Outcome::Drafted { .. }));
+        let project = Project::load(&root).unwrap();
+        let record = &project.state.review[&crate::planning::wireframe_dir("STORY-001")];
+        assert_eq!(record.status, crate::review::ReviewStatus::Overridden);
+        assert_eq!(record.reason.as_deref(), Some(reason));
+        assert_eq!(record.run_id, run_id);
+        assert!(
+            crate::knowledge::store::Store::open_read(&root)
+                .unwrap()
+                .generated_question_pair("Q-STY-001", "story:STORY-001")
+                .is_ok()
+        );
+        assert_eq!(server.requests().len(), 8);
+        assert!(server.failures().is_empty(), "{:?}", server.failures());
     }
 }

@@ -1,0 +1,13 @@
+   Compiling qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+   Compiling qboot-testkit v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-testkit)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 9.62s
+     Running unittests src/lib.rs (target/debug/deps/qboot_core-42371714ff1a0ef5)
+
+running 3 tests
+test conduct::question_publication::tests::story_wireframe_questions_record_their_actual_generation_and_draft_outcome ... ok
+test conduct::question_publication::tests::a_historical_story_wireframe_retry_preserves_later_answers_and_its_outcome ... ok
+test conduct::question_publication::tests::story_wireframe_publication_recovers_every_output_and_actual_backlog_transition has been running for over 60 seconds
+test conduct::question_publication::tests::story_wireframe_publication_recovers_every_output_and_actual_backlog_transition ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 442 filtered out; finished in 60.52s
+

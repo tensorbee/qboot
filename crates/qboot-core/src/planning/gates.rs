@@ -71,8 +71,20 @@ pub fn g8(project: &Project) -> GateReport {
 }
 
 pub fn ready_issues(project: &Project, story: &Story) -> Vec<GateItem> {
+    ready_issues_with(project, story, &mut |path| {
+        crate::fsio::read_project_text(&project.root, path)
+            .ok()
+            .flatten()
+    })
+}
+
+fn ready_issues_with(
+    project: &Project,
+    story: &Story,
+    read: &mut impl FnMut(&str) -> Option<String>,
+) -> Vec<GateItem> {
     let path = story_path(&story.id);
-    let Some(doc) = StoryDoc::read(project, &story.id) else {
+    let Some(doc) = read(&path).and_then(|text| StoryDoc::parse(&story.id, &text)) else {
         return vec![issue(&path, "story does not parse or is missing")];
     };
     let mut items = Vec::new();
@@ -106,8 +118,7 @@ pub fn ready_issues(project: &Project, story: &Story) -> Vec<GateItem> {
     for screen in &story.screens {
         let expected = format!("{}-{}", story.id.to_lowercase(), screen);
         let wireframe = format!("{}/{expected}.json", wireframe_dir(&story.id));
-        let valid = fs::read_to_string(project.root.join(&wireframe))
-            .ok()
+        let valid = read(&wireframe)
             .and_then(|t| serde_json::from_str::<qboot_diagram::ir::Envelope>(&t).ok())
             .is_some_and(|e| {
                 e.diagram.kind == qboot_diagram::Kind::Wireframe && e.diagram.wireframe.is_some()
@@ -168,7 +179,22 @@ pub fn g9(project: &Project, story: &Story) -> GateReport {
 
 /// Backlog approval only requires the configured priority and walking skeleton Ready.
 pub fn backlog_ready(project: &Project) -> GateReport {
-    let threshold = project.config_u32("planning", "ready_priority", 2);
+    backlog_ready_with(
+        project,
+        project.config_u32("planning", "ready_priority", 2),
+        &mut |path| {
+            crate::fsio::read_project_text(&project.root, path)
+                .ok()
+                .flatten()
+        },
+    )
+}
+
+pub(crate) fn backlog_ready_with(
+    project: &Project,
+    threshold: u32,
+    read: &mut impl FnMut(&str) -> Option<String>,
+) -> GateReport {
     let mut items = Vec::new();
     if project.backlog.stories.is_empty() {
         items.push(issue(super::STORE, "the backlog has no stories"));
@@ -179,7 +205,7 @@ pub fn backlog_ready(project: &Project) -> GateReport {
         .iter()
         .filter(|s| s.priority <= threshold || s.walking_skeleton)
     {
-        items.extend(ready_issues(project, story));
+        items.extend(ready_issues_with(project, story, read));
     }
     report(
         "G9",

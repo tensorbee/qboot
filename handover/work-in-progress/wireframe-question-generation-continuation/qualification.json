@@ -1,0 +1,20 @@
+{
+  "source_inputs": 754,
+  "source_manifest_sha256": "3a1dce3803d8867f762dfbb12c4d702d510112d16e52df434303378bda4629ce",
+  "mismatches": [],
+  "ci_seconds": 974.0,
+  "rust_test_threads": 4,
+  "core_unit_tests": 449,
+  "core_pass_seconds": [
+    231.93,
+    209.3
+  ],
+  "ui_unit_tests": 61,
+  "browser_and_performance_tests": 232,
+  "keypress_p95_ms": 5,
+  "scroll_fps": 60.0,
+  "maximum_dom_rows": 38,
+  "native": "native-validation.json",
+  "production_generation_activation": false,
+  "M11_complete": false
+}

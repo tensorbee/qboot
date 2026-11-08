@@ -93,6 +93,8 @@ impl DesignInputs {
             ("question_interview", include_str!("interview.rs")),
             ("question_playback", include_str!("playback.rs")),
             ("question_drafting", include_str!("drafting.rs")),
+            ("backlog_readiness", include_str!("planning/readiness.rs")),
+            ("backlog_readiness_gates", include_str!("planning/gates.rs")),
             ("workflow", include_str!("workflow.rs")),
             (
                 "question_framing",

@@ -28,7 +28,9 @@ fn is_round_review(kind: &str) -> bool {
 /// Accepted document revisions can share a real review run. Their publication
 /// identity binds the actual accepted attempt rather than relabelling that run.
 pub(crate) fn operation_id(ledger: &Ledger) -> Result<String, CoreError> {
-    if ledger.kind != "spec_draft" {
+    if ledger.kind != "spec_draft"
+        && !(ledger.kind == "diagram_set" && crate::planning::scope_story(&ledger.scope).is_some())
+    {
         return Ok(ledger.run_id.clone());
     }
     let attempt = ledger
@@ -36,7 +38,12 @@ pub(crate) fn operation_id(ledger: &Ledger) -> Result<String, CoreError> {
         .last()
         .ok_or_else(|| error("document publication has no reviewed attempt"))?;
     Ok(format!(
-        "document-{}",
+        "{}-{}",
+        if ledger.kind == "spec_draft" {
+            "document"
+        } else {
+            "wireframe"
+        },
         json_hash(&(
             &ledger.run_id,
             &ledger.scope,
@@ -172,8 +179,11 @@ impl Receipt {
             )
             || (b.review_kind == "answer_analysis") != b.summary.is_some()
             || (b.review_kind == "diagram_set") != b.diagrams.is_some()
-            || (b.review_kind == "spec_draft") != b.document.is_some()
-            || (b.review_kind == "spec_draft") != b.source_run.is_some()
+            || (b.review_kind == "spec_draft"
+                || (b.review_kind == "diagram_set"
+                    && crate::planning::scope_story(&b.scope).is_some()))
+                != b.document.is_some()
+            || b.document.is_some() != b.source_run.is_some()
             || b.source_run.as_ref().is_some_and(|r| {
                 r.is_empty()
                     || r.len() > 128
@@ -512,7 +522,7 @@ impl Prepared {
             sequence: self.before.receipts.len() + 1,
             previous: self.before.receipts.last().map(|r| r.id.clone()),
             run: operation_id(ledger)?,
-            source_run: (ledger.kind == "spec_draft").then(|| ledger.run_id.clone()),
+            source_run: document.is_some().then(|| ledger.run_id.clone()),
             scope: ledger.scope.clone(),
             artifact: ledger.artifact.clone(),
             candidate: ledger

@@ -45,7 +45,14 @@ pub fn not_drawn_path(layer: Layer) -> String {
 }
 
 pub fn history_path(layer: Layer, name: &str, version: u32) -> String {
-    format!("{HISTORY}/{}/{name}.v{version}.json", layer_key(layer))
+    scoped_history_path(layer_key(layer), name, version)
+}
+
+pub(crate) fn scoped_history_path(scope: &str, name: &str, version: u32) -> String {
+    format!(
+        "{HISTORY}/{}/{name}.v{version}.json",
+        scope.replace(':', "/")
+    )
 }
 
 // ── the drafter's output (spec/05 diagram_set) ───────────────────────────
@@ -454,29 +461,34 @@ pub fn apply_scoped(
     call_id: &str,
     created: &str,
 ) -> (Changes, Vec<String>) {
+    apply_scoped_with_review_questions(project, scope, directory, set, call_id, created, &[])
+}
+
+pub(crate) fn apply_scoped_with_review_questions(
+    project: &Project,
+    scope: &str,
+    directory: &str,
+    set: &DiagramSet,
+    call_id: &str,
+    created: &str,
+    review_questions: &[(DiagramNewQuestion, Extra)],
+) -> (Changes, Vec<String>) {
     let ir_path = |name: &str| format!("{directory}/{name}.json");
     let text_path = |name: &str| format!("{directory}/{name}.txt");
     let notes_path = |name: &str| format!("{directory}/{name}.notes.toml");
-    let history_path = |name: &str, version: u32| {
-        format!(
-            "{HISTORY}/{}/{name}.v{version}.json",
-            scope.replace(':', "/")
-        )
-    };
+    let history_path = |name: &str, version: u32| scoped_history_path(scope, name, version);
     let old = diagrams_in(project, directory);
     let mut p = project.clone();
     let mut ids = p.ids.clone();
     let mut c = Changes::default();
     // ?tmp:N → ?Q-…
-    let (keys, made) = add_questions(
-        &mut p,
-        &mut ids,
-        scope,
-        &set.new_questions,
-        "playback",
-        created,
-        &mut c,
-    );
+    let mut builder = QuestionBuilder::new(&mut p, &mut ids, scope);
+    let (keys, made) = builder.add(&set.new_questions, "playback", |_| Extra::new());
+    let prompts: Vec<_> = review_questions.iter().map(|(q, _)| q.clone()).collect();
+    builder.add(&prompts, "review", |index| {
+        review_questions[index].1.clone()
+    });
+    builder.finish(created, &mut c);
     let mut opts = layout_opts(&p);
     if let Some(id) = crate::planning::scope_story(scope)
         && let Some(doc) = crate::planning::StoryDoc::read(&p, id)

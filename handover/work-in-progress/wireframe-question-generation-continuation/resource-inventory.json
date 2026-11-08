@@ -1,0 +1,13 @@
+{
+  "date": "2026-11-08",
+  "worktrees": 1,
+  "active_worktree_preserved": true,
+  "docker_containers": 4,
+  "docker_containers_active": 4,
+  "docker_ownership": "All four containers and their named volumes belong to the active lx-s3476-codex-recovery-proof AML cleanroom project. Anonymous volumes and generic images have no proved disposable qboot ownership.",
+  "docker_images": 5,
+  "docker_volumes": 28,
+  "removed": [],
+  "reason": "No confirmed obsolete qboot resource. Active, unknown and stopped-pilot data preserved.",
+  "filesystem_available_reported": "992 GiB; no reclamation claim"
+}

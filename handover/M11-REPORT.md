@@ -1,5 +1,20 @@
 # M11 progress — Sprint 0, code loop and release
 
+Latest verified checkpoint: story wireframe/question publication passes full CI
+in 974.0s against 754 matching source/configuration inputs (449 core unit, 61 UI,
+232 browser/performance checks; keypress p95 5 ms, scroll 60 fps). The 26.17 MiB
+macOS app passes strict local signature and actual embedded PDF/DOCX checks.
+The complete parent freezes questions, wireframes/history/removals, candidate,
+review records and backlog readiness. Recovery and normal saving evaluate the
+same gate, including other required stories; missing subjects and outside edits
+fail closed. Actual explicit overrides and historical retries are covered.
+See the [wireframe qualification](work-in-progress/wireframe-question-generation-continuation/qualification.json).
+Production activation stays off; M11 remains open. The
+[producer census](research/generation-producer-census-and-selected-finding-20261108.md)
+records remaining StorySet/TestList/TaskCards questions, direct selected findings
+and the legacy AnswerCategory input path before lifecycle/transport and typed intake.
+No new real-Qwen whole-feature qualification is claimed.
+
 Latest verified checkpoint: complete document/question publication passes full CI
 in 794.8s against 753 matching source/configuration inputs (440 core unit, 61 UI,
 232 browser/performance checks; keypress p95 5 ms, scroll 60 fps). The 26.08 MiB

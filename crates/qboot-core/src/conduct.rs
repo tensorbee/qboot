@@ -1406,7 +1406,10 @@ impl Engine {
                     if kind == Kind::QuestionBatch
                         || (matches!(
                             kind,
-                            Kind::AnswerAnalysis | Kind::DiagramSet | Kind::SpecDraft
+                            Kind::AnswerAnalysis
+                                | Kind::DiagramSet
+                                | Kind::SpecDraft
+                                | Kind::Wireframes
                         ) && crate::knowledge::store::generations::enabled(&current)?)
                     {
                         // The escalated ledger is an output of the earlier
@@ -1688,6 +1691,7 @@ impl Engine {
                         | Kind::QuestionFraming
                         | Kind::DiagramSet
                         | Kind::SpecDraft
+                        | Kind::Wireframes
                 ) && crate::knowledge::store::generations::enabled(project)?))
         {
             context::merge_inputs(
@@ -2140,6 +2144,21 @@ impl Engine {
             Kind::QuestionFraming => self.publish_framed_question(&project, &value, &mut ledger)?,
 
             Kind::Sprint0 => self.publish_plan_proposal(&project, value, ledger, reason)?,
+            #[cfg(unix)]
+            Kind::Wireframes
+                if project.catalogue.is_some()
+                    && crate::knowledge::store::generations::enabled(&project)? =>
+            {
+                let publication = self
+                    .inner
+                    .publication
+                    .lock()
+                    .unwrap_or_else(|e| e.into_inner());
+                let outcome = self.publish_reviewed_wireframes(value, ledger, reason)?;
+                drop(publication);
+                self.reload();
+                return Ok(outcome);
+            }
             Kind::StorySet | Kind::Wireframes | Kind::TestList | Kind::TaskCards => {
                 self.accept_planning(kind, &scope, &value, &ledger, reason.as_deref())?
             }

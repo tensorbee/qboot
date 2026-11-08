@@ -1,0 +1,22 @@
+{
+  "scope": "Complete story wireframe/question publication and frozen backlog readiness; M11 remains open",
+  "source_inputs": 754,
+  "source_manifest_sha256": "3a1dce3803d8867f762dfbb12c4d702d510112d16e52df434303378bda4629ce",
+  "bundle_mib": 26.17,
+  "application_bytes": 27219184,
+  "application_sha256": "5d47b39e51800a936ad8877911ffa888c8de5927699ee4559093ab080dca8213",
+  "signature": "Local ad-hoc; strict verification passed",
+  "worker_sha256": "3da171bdfa4282ced9cfa719a7d05954a2e2cf8a6bcebd3f97a1703be52ca332",
+  "real_jobs": [
+    "PDF: two units",
+    "DOCX: three units"
+  ],
+  "excluded_claims": [
+    "GUI interaction",
+    "notarization",
+    "distribution signing",
+    "Windows/Linux desktop qualification",
+    "production generation activation",
+    "whole-feature Qwen qualification"
+  ]
+}
