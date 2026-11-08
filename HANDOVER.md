@@ -1,5 +1,19 @@
 # M10 approved — M11 in progress
 
+Latest verified checkpoint: complete test-list/task-card question publication
+passes full CI in 1255.6s against 756 matching source/configuration inputs
+(474 core unit, 61 UI, 232 browser/performance checks; keypress p95
+4 ms, scroll 60.00 fps). The 26.38 MiB macOS app passes strict local
+signature verification and real embedded PDF/DOCX jobs. The save retains actual
+review parents, candidate, task/question allocation, removed originals and backlog
+readiness. Independent ownership mutation and real boundary reds cover cross-story
+removal, dangling dependencies and exhausted task IDs. See the
+[refinement qualification](handover/work-in-progress/refinement-question-generation-continuation/qualification.json).
+Production generation/typed activation stays off; M11 remains open. Next are
+explicit selected-finding origins, the legacy volunteered-category route,
+lifecycle/transport, typed intake, cited synthesis and guarded feature execution.
+No new real-Qwen whole-feature qualification is claimed.
+
 **Later continuation:** `m11-feature-design-proposals` now contains the recovered
 resolver, bounded packets and a private reviewed feature-LLD Engine operation.
 Read [the current record](handover/work-in-progress/feature-design-continuation/README.md)

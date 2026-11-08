@@ -1,0 +1,47 @@
+--- a/crates/qboot-core/src/conduct/question_publication.rs
++++ b/crates/qboot-core/src/conduct/question_publication.rs
+@@ -5999,4 +5999,44 @@
+             );
+         }
+     }
++
++    #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
++    async fn a_complete_selected_finding_records_its_framework_origin_without_a_framing_call() {
++        let critique = json!({"lens":"contradiction","findings":[{"severity":"major","claim":"Invitation behaviour needs clarification.","evidence":{"kind":"contradiction","excerpt":"The coordinator sends invitations","against":"Which deployment should the pilot use?"},"question_for_user":framed_value()}]}).to_string();
++        let (temp, engine, server) = setup(vec![
++            ScriptedCall::new("interviewer", &batch().to_string()),
++            ScriptedCall::new("answer-analyst", &analysis_value().to_string()),
++            ScriptedCall::new("reviewer", &critique),
++        ], "generation-fixture").await;
++        let root = temp.path().join("project");
++        let config = fs::read_to_string(root.join("qboot.toml")).unwrap() + "\nanalysis=[\"contradiction\"]\n";
++        engine.write("qboot.toml", config.as_bytes()).unwrap();
++        engine.run(Command::Reload).await.unwrap();
++        engine.run(Command::RunRound { scope: "vision".into() }).await.unwrap();
++        engine.run(Command::SetAnswer { scope: "vision".into(), qid: "Q-VIS-001".into(), answer: "1".into() }).await.unwrap();
++        engine.run(Command::IngestAnswers { scope: "vision".into() }).await.unwrap();
++        let artifact = "docs/interview/vision/round-01.md#analysis";
++        let project = Project::load(&root).unwrap();
++        let panel = crate::review::panel(&project, artifact).unwrap();
++        assert_eq!(panel.findings.len(), 1);
++        assert!(panel.findings[0].verified());
++        let ledger_path = crate::review::ledger_path(&panel.run_id);
++        let source_bytes = fs::read(root.join(&ledger_path)).unwrap();
++        let source_record = project.state.review[artifact].clone();
++        engine.run(Command::AskFinding {
++            layer: Layer::Vision, finding: 0, artifact: Some(artifact.into()),
++            expected_run_id: panel.run_id,
++            expected_finding: Box::new(panel.findings[0].clone()),
++        }).await.unwrap();
++        let project = Project::load(&root).unwrap();
++        let question = project.questions.items.iter().find(|q| q.origin == "review").unwrap();
++        assert!(question.extra.contains_key("generation_operation"), "copying a complete prompt needs explicit selected-finding generation provenance");
++        let pair = crate::knowledge::store::Store::open_read(&root).unwrap()
++            .generated_question_pair(&question.id, "vision").unwrap();
++        assert_eq!(pair.question().text, framed_value()["question"].as_str().unwrap());
++        assert_eq!(fs::read(root.join(ledger_path)).unwrap(), source_bytes);
++        assert_eq!(project.state.review[artifact], source_record);
++        assert_eq!(server.requests().len(), 3, "selecting a complete reviewer prompt makes no framing call");
++        assert!(server.failures().is_empty(), "{:?}", server.failures());
++    }
+ }

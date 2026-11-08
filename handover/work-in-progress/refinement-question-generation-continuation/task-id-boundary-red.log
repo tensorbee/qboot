@@ -1,0 +1,25 @@
+   Compiling qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+   Compiling qboot-testkit v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-testkit)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 5.83s
+     Running unittests src/lib.rs (target/debug/deps/qboot_core-42371714ff1a0ef5)
+
+running 2 tests
+
+thread 'conduct::question_publication::tests::task_id_exhaustion_refuses_before_the_model_or_any_card_write' (4697430) panicked at crates/qboot-core/src/conduct/question_publication.rs:5657:9:
+exhausted IDs cannot become malformed canonical card names: Ok(Drafted { documents: ["backlog/tasks/TASK-1000.md", "backlog/stories/STORY-001.md"], questions: [] })
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+test conduct::question_publication::tests::task_id_exhaustion_refuses_before_the_model_or_any_card_write ... FAILED
+
+thread 'conduct::question_publication::tests::task_id_headroom_is_checked_against_the_whole_candidate_before_repair_and_save' (4697431) panicked at crates/qboot-core/src/conduct/question_publication.rs:5707:9:
+candidate allocation must not escape the canonical three-digit ID format
+test conduct::question_publication::tests::task_id_headroom_is_checked_against_the_whole_candidate_before_repair_and_save ... FAILED
+
+failures:
+
+failures:
+    conduct::question_publication::tests::task_id_exhaustion_refuses_before_the_model_or_any_card_write
+    conduct::question_publication::tests::task_id_headroom_is_checked_against_the_whole_candidate_before_repair_and_save
+
+test result: FAILED. 0 passed; 2 failed; 0 ignored; 0 measured; 467 filtered out; finished in 3.96s
+
+error: test failed, to rerun pass `-p qboot-core --lib`

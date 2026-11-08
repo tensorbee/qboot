@@ -95,6 +95,10 @@ impl DesignInputs {
             ("question_drafting", include_str!("drafting.rs")),
             ("backlog_readiness", include_str!("planning/readiness.rs")),
             (
+                "backlog_refinement_inputs",
+                include_str!("planning/refinement_inputs.rs"),
+            ),
+            (
                 "backlog_split_inputs",
                 include_str!("planning/split_inputs.rs"),
             ),

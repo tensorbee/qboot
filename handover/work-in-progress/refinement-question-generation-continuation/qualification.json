@@ -1,0 +1,21 @@
+{
+  "source_inputs": 756,
+  "source_manifest_sha256": "2846730da1b1cae200bbdf42dc24cc8a22aa59107aa15aac102de49a4cdfabeb",
+  "mismatches": [],
+  "ci_seconds": 1255.6,
+  "rust_test_threads": 4,
+  "core_unit_tests": 474,
+  "core_pass_seconds": [
+    370.13,
+    359.53
+  ],
+  "ui_unit_tests": 61,
+  "browser_and_performance_tests": 232,
+  "keypress_p95_ms": 4.0,
+  "scroll_fps": 60.0,
+  "maximum_dom_rows": 38,
+  "native": "native-validation.json",
+  "independent_ownership_mutation": "card-owner-mutation.json",
+  "production_generation_activation": false,
+  "M11_complete": false
+}

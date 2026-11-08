@@ -1411,6 +1411,8 @@ impl Engine {
                                 | Kind::SpecDraft
                                 | Kind::Wireframes
                                 | Kind::StorySet
+                                | Kind::TestList
+                                | Kind::TaskCards
                         ) && crate::knowledge::store::generations::enabled(&current)?)
                     {
                         // The escalated ledger is an output of the earlier
@@ -1694,6 +1696,8 @@ impl Engine {
                         | Kind::SpecDraft
                         | Kind::Wireframes
                         | Kind::StorySet
+                        | Kind::TestList
+                        | Kind::TaskCards
                 ) && crate::knowledge::store::generations::enabled(project)?))
         {
             context::merge_inputs(
@@ -2172,6 +2176,21 @@ impl Engine {
                     .lock()
                     .unwrap_or_else(|e| e.into_inner());
                 let outcome = self.publish_reviewed_stories(value, ledger, reason)?;
+                drop(publication);
+                self.reload();
+                return Ok(outcome);
+            }
+            #[cfg(unix)]
+            Kind::TestList | Kind::TaskCards
+                if project.catalogue.is_some()
+                    && crate::knowledge::store::generations::enabled(&project)? =>
+            {
+                let publication = self
+                    .inner
+                    .publication
+                    .lock()
+                    .unwrap_or_else(|e| e.into_inner());
+                let outcome = self.publish_reviewed_refinement(value, ledger, reason)?;
                 drop(publication);
                 self.reload();
                 return Ok(outcome);

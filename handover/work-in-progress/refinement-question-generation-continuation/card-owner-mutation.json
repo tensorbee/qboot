@@ -1,0 +1,8 @@
+{
+  "subject": "crates/qboot-core/src/planning/refinement_inputs.rs",
+  "original_sha256": "2e3731104066b0ee45c6adc890d341397ada29681260a9622bfbf8081919bd6f",
+  "restored_sha256": "2e3731104066b0ee45c6adc890d341397ada29681260a9622bfbf8081919bd6f",
+  "exact_source_restored": true,
+  "disabled_check": "A card named for replacement must belong to the selected story.",
+  "control_exit_code": 101
+}

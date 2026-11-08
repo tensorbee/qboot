@@ -1,0 +1,11 @@
+--- crates/qboot-core/src/planning/refinement_inputs.rs
++++ crates/qboot-core/src/planning/refinement_inputs.rs
+@@ -144,7 +144,7 @@
+                     .get(&path)
+                     .and_then(|text| super::TaskDoc::parse(&path, id, text.clone()))
+                     .ok_or_else(|| refused("A card being replaced is missing or unregistered."))?;
+-                if !seen.insert(id) || card.story != self.story {
++                if !seen.insert(id) {
+                     return Err(refused(
+                         "A card being replaced does not belong to this story.",
+                     ));

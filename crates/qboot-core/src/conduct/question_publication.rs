@@ -421,6 +421,100 @@ impl Engine {
         })
     }
 
+    pub(super) fn publish_reviewed_refinement(
+        &self,
+        value: Value,
+        ledger: Ledger,
+        reason: Option<String>,
+    ) -> Result<Outcome, CoreError> {
+        self.writable()?;
+        let project = Project::load(self.root())?;
+        if let Some(outcome) = crate::knowledge::store::generations::committed_question_outcome(
+            &project, &ledger, &value,
+        )? {
+            return Ok(outcome);
+        }
+        crate::execution::require_current(&ledger, self.root())?;
+        let scope = ledger.scope.clone();
+        let created = now_rfc3339();
+        let before_ids = crate::fsio::read_project_text(self.root(), crate::project::IDS)?
+            .ok_or_else(|| refused("The task and question allocator is missing."))?;
+        let (inputs, _) = crate::planning::refinement_inputs::RefinementInputs::capture(
+            &project,
+            &scope,
+            &ledger.kind,
+            &mut crate::execution::publication::batch::ReadBudget::new(128 * 1024 * 1024),
+        )?;
+        let mut ids = project.ids.clone();
+        let mut changes = inputs.documents(&value, &mut ids)?;
+        let documents: Vec<_> = changes
+            .files
+            .iter()
+            .filter(|(path, _)| path.ends_with(".md") || path.ends_with(".json"))
+            .map(|(path, _)| path.clone())
+            .collect();
+        changes
+            .files
+            .retain(|(path, _)| path != crate::project::IDS);
+        let review_questions = reviewed_questions(&ledger, reason.as_deref())?;
+        let prompts: Vec<_> = review_questions.iter().map(|(q, _)| q.clone()).collect();
+        let mut p = project.clone();
+        let mut builder = crate::playback::QuestionBuilder::new(&mut p, &mut ids, &scope);
+        builder.add(&prompts, "review", |index| {
+            review_questions[index].1.clone()
+        });
+        builder.finish(&created, &mut changes);
+        for path in [crate::project::QUESTIONS, crate::project::IDS] {
+            if !changes.files.iter().any(|(p, _)| p == path) {
+                let content = if path == crate::project::IDS && ids != project.ids {
+                    ids.write()
+                } else {
+                    crate::fsio::read_project_text(self.root(), path)?.ok_or_else(|| {
+                        refused("A canonical question or allocator snapshot is missing.")
+                    })?
+                };
+                changes.files.push((path.into(), content));
+            }
+        }
+        let pending = review::pending_path(&ledger.run_id);
+        let candidate = crate::fsio::read_project_text(self.root(), &pending)?
+            .filter(|s| serde_json::from_str::<Value>(s).ok().as_ref() == Some(&value))
+            .map(Ok)
+            .unwrap_or_else(|| serde_json::to_string_pretty(&value).map(|s| s + "\n"))
+            .map_err(|e| refused(e.to_string()))?;
+        changes.files.push((pending, candidate));
+        let document = crate::execution::publication::round::DraftPublication {
+            documents: documents.clone(),
+            questions: Vec::new(),
+            before_ids,
+        };
+        let from = project.layer_state(Layer::Backlog);
+        let intent =
+            Intent::prepare_document(&project, value, ledger, changes, created, reason, document)?;
+        let result = intent.apply(self.root(), |point| {
+            if let Some((path, content)) = intent.write_at_checkpoint(point) {
+                self.inner
+                    .tags
+                    .record(&self.root().join(path), content.as_bytes());
+            }
+            self.publication_checkpoint(&scope, point)
+        });
+        self.question_publication_changed(&intent);
+        result?;
+        let to = self.project().layer_state(Layer::Backlog);
+        if from != to {
+            self.emit(Event::StateChanged {
+                layer: Layer::Backlog,
+                from,
+                to,
+            });
+        }
+        Ok(Outcome::Drafted {
+            documents,
+            questions: Vec::new(),
+        })
+    }
+
     pub(super) fn question_publication_changed(&self, intent: &Intent) {
         if let Ok(project) = Project::load(self.root()) {
             *self
@@ -4963,5 +5057,946 @@ mod tests {
             "the reference must actually have been read and witnessed in the model call"
         );
         assert!(server.failures().is_empty(), "{:?}", server.failures());
+    }
+
+    fn refinement_test_list() -> serde_json::Value {
+        json!({"story":"STORY-001","tests":[{"name":"invite_sends_link","given":"a coordinator","when":"an invitation is sent","then":"a sign-in link is queued","covers":["AC1"]}]})
+    }
+
+    fn refinement_task_cards() -> serde_json::Value {
+        json!({"tasks":[{"key":"tmp:1","title":"Queue invitation","story":"STORY-001","files":["new:src/invite.rs"],"contract":{"language":"rust","code":"fn invite() -> Result<(), Error>;"},"behaviour":[{"text":"Queue the sign-in link","traces":["AC1"]}],"tests":[{"name":"invite_sends_link","covers":["AC1"]}],"edge_cases":[],"depends_on":[],"est_lines":80,"context_files":["CONVENTIONS.md"]}]})
+    }
+
+    async fn ready_refinement(
+        kind: &str,
+        value: serde_json::Value,
+        more: Vec<ScriptedCall>,
+    ) -> (tempfile::TempDir, Engine, MockServer) {
+        let mut calls = vec![ScriptedCall::new(
+            if kind == "test_list" {
+                "test-lister"
+            } else {
+                "task-carder"
+            },
+            &value.to_string(),
+        )];
+        calls.extend(more);
+        let fixture =
+            ready_wireframes_inner(wireframe_without_questions(), calls, kind == "task_cards")
+                .await;
+        fixture.1.run(refine_wireframes()).await.unwrap();
+        fixture
+    }
+
+    fn refine_artifact(kind: &str) -> Command {
+        Command::Refine {
+            story: "STORY-001".into(),
+            step: if kind == "test_list" {
+                crate::planning::RefineStep::Tests
+            } else {
+                crate::planning::RefineStep::Tasks
+            },
+        }
+    }
+
+    async fn check_refinement_review_parent(kind: &str) {
+        let (lens, doc, excerpt, value) = if kind == "test_list" {
+            (
+                "edge_cases",
+                "backlog/stories/STORY-001.md",
+                "invite_sends_link",
+                refinement_test_list(),
+            )
+        } else {
+            (
+                "completeness",
+                "backlog/tasks/TASK-001.md",
+                "Queue invitation",
+                refinement_task_cards(),
+            )
+        };
+        let critique=json!({"lens":lens,"findings":[{"severity":"blocking","claim":"Invitation cancellation needs an explicit decision.","evidence":{"kind":"excerpt","doc":doc,"excerpt":excerpt},"question_for_user":framed_value()}]}).to_string();
+        let (temp, engine, server) =
+            ready_refinement(kind, value, vec![ScriptedCall::new("reviewer", &critique)]).await;
+        let root = temp.path().join("project");
+        let config = fs::read_to_string(root.join("qboot.toml")).unwrap();
+        let config = if kind == "test_list" {
+            config.replace("test_list=[]", "test_list=[\"edge_cases\"]")
+        } else {
+            config + "\ntask_cards=[\"completeness\"]\n"
+        };
+        engine.write("qboot.toml", config.as_bytes()).unwrap();
+        engine.run(Command::Reload).await.unwrap();
+        let outcome = engine.run(refine_artifact(kind)).await.unwrap();
+        assert!(
+            matches!(outcome,crate::engine::Outcome::Drafted{questions,..} if questions.is_empty()),
+            "critic questions do not change the author-owned outcome"
+        );
+        let project = Project::load(&root).unwrap();
+        let row = project
+            .questions
+            .items
+            .iter()
+            .find(|q| q.id == "Q-STY-001")
+            .unwrap();
+        assert!(
+            row.extra.contains_key("generation_operation"),
+            "{kind} decisions need their actual complete planning parent"
+        );
+        assert!(
+            crate::knowledge::store::Store::open_read(&root)
+                .unwrap()
+                .generated_question_pair(&row.id, "story:STORY-001")
+                .is_ok()
+        );
+        let key = if kind == "test_list" {
+            crate::planning::tests_key("STORY-001")
+        } else {
+            crate::planning::tasks_key("STORY-001")
+        };
+        let run = &project.state.review[&key].run_id;
+        let ledger: crate::review::Ledger = toml::from_str(
+            &fs::read_to_string(root.join(crate::review::ledger_path(run))).unwrap(),
+        )
+        .unwrap();
+        assert_eq!(ledger.kind, kind);
+        assert_eq!(row.extra["review_source_run"].as_str(), Some(run.as_str()));
+        assert_eq!(
+            server.requests().len(),
+            if kind == "test_list" { 7 } else { 8 }
+        );
+        assert!(server.failures().is_empty(), "{:?}", server.failures());
+    }
+
+    #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+    async fn test_list_review_questions_record_the_actual_parent() {
+        check_refinement_review_parent("test_list").await;
+    }
+
+    #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+    async fn task_card_review_questions_record_the_actual_parent() {
+        check_refinement_review_parent("task_cards").await;
+    }
+
+    async fn configure_refinement_lens(
+        engine: &Engine,
+        root: &std::path::Path,
+        kind: &str,
+        enabled: bool,
+    ) {
+        let config = fs::read_to_string(root.join("qboot.toml")).unwrap();
+        let config = if kind == "test_list" {
+            config.replace(
+                "test_list=[]",
+                if enabled {
+                    "test_list=[\"edge_cases\"]"
+                } else {
+                    "test_list=[]"
+                },
+            )
+        } else {
+            config
+                + if enabled {
+                    "\ntask_cards=[\"completeness\"]\n"
+                } else {
+                    "\ntask_cards=[]\n"
+                }
+        };
+        engine.write("qboot.toml", config.as_bytes()).unwrap();
+        engine.run(Command::Reload).await.unwrap();
+    }
+
+    fn refinement_critique(kind: &str) -> String {
+        let (lens, doc, excerpt) = if kind == "test_list" {
+            (
+                "edge_cases",
+                "backlog/stories/STORY-001.md",
+                "invite_sends_link",
+            )
+        } else {
+            (
+                "completeness",
+                "backlog/tasks/TASK-001.md",
+                "Queue invitation",
+            )
+        };
+        json!({"lens":lens,"findings":[{"severity":"blocking","claim":"Invitation cancellation needs an explicit decision.","evidence":{"kind":"excerpt","doc":doc,"excerpt":excerpt},"question_for_user":framed_value()}]}).to_string()
+    }
+
+    #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+    async fn refinement_publication_recovers_every_candidate_question_id_and_readiness_boundary() {
+        for kind in ["test_list", "task_cards"] {
+            for questions in [false, true] {
+                let writes = match (kind, questions) {
+                    ("test_list", false) => 9,
+                    ("test_list", true) => 11,
+                    ("task_cards", false) => 10,
+                    _ => 12,
+                };
+                for point in 0..=writes + 1 {
+                    let value = if kind == "test_list" {
+                        refinement_test_list()
+                    } else {
+                        refinement_task_cards()
+                    };
+                    let more = if questions {
+                        vec![ScriptedCall::new("reviewer", &refinement_critique(kind))]
+                    } else {
+                        vec![]
+                    };
+                    let (temp, engine, server) = ready_refinement(kind, value.clone(), more).await;
+                    let root = temp.path().join("project");
+                    configure_refinement_lens(&engine, &root, kind, questions).await;
+                    let store = crate::knowledge::store::Store::open_read(&root).unwrap();
+                    let old = store
+                        .generated_question_pair("Q-VIS-001", "vision")
+                        .unwrap();
+                    drop(store);
+                    *engine.inner.publication_fault.lock().unwrap() =
+                        Some(("story:STORY-001".into(), point));
+                    assert!(
+                        engine.run(refine_artifact(kind)).await.is_err(),
+                        "{kind} questions={questions} point={point}"
+                    );
+                    let path = root.join(".qboot/execution/publication.json");
+                    let pending = fs::read(&path).unwrap();
+                    let frozen: serde_json::Value = serde_json::from_slice(&pending).unwrap();
+                    let outputs = frozen["body"]["writes"].as_array().unwrap();
+                    assert_eq!(outputs.len(), writes);
+                    let readonly = Engine::open(&root, true).unwrap();
+                    assert_eq!(fs::read(&path).unwrap(), pending);
+                    drop(readonly);
+                    drop(engine);
+                    let recovered = Engine::open(&root, false).unwrap();
+                    assert!(!crate::execution::publication::pending(&root));
+                    for output in outputs {
+                        assert_eq!(
+                            fs::read(root.join(output["path"].as_str().unwrap())).unwrap(),
+                            output["content"].as_str().unwrap().as_bytes()
+                        );
+                    }
+                    let project = Project::load(&root).unwrap();
+                    let expected = if kind == "test_list" && questions {
+                        crate::LayerState::Drafting
+                    } else {
+                        crate::LayerState::Review
+                    };
+                    assert_eq!(project.layer_state(Layer::Backlog), expected);
+                    let key = if kind == "test_list" {
+                        crate::planning::tests_key("STORY-001")
+                    } else {
+                        crate::planning::tasks_key("STORY-001")
+                    };
+                    let record = &project.state.review[&key];
+                    let ledger: crate::review::Ledger = toml::from_str(
+                        &fs::read_to_string(root.join(crate::review::ledger_path(&record.run_id)))
+                            .unwrap(),
+                    )
+                    .unwrap();
+                    assert_eq!(ledger.kind, kind);
+                    assert_eq!(ledger.scope, "story:STORY-001");
+                    for document in frozen["body"]["document"]["documents"].as_array().unwrap() {
+                        assert_eq!(
+                            project.state.review[document.as_str().unwrap()].run_id,
+                            record.run_id
+                        );
+                    }
+                    assert!(matches!(
+                        recovered
+                            .publish_reviewed_refinement(value, ledger, None)
+                            .unwrap(),
+                        crate::engine::Outcome::Drafted { .. }
+                    ));
+                    let store = crate::knowledge::store::Store::open_read(&root).unwrap();
+                    assert_eq!(
+                        store
+                            .generated_question_pair("Q-VIS-001", "vision")
+                            .unwrap(),
+                        old
+                    );
+                    if questions {
+                        assert!(
+                            store
+                                .generated_question_pair("Q-STY-001", "story:STORY-001")
+                                .is_ok()
+                        );
+                    }
+                    if kind == "task_cards" {
+                        assert!(root.join("backlog/tasks/TASK-001.md").is_file());
+                        let task = crate::planning::TaskDoc::read(&project, "TASK-001").unwrap();
+                        assert_eq!(task.story, "STORY-001");
+                    }
+                    let journal = fs::read_to_string(
+                        root.join(crate::knowledge::store::generations::JOURNAL),
+                    )
+                    .unwrap();
+                    let receipt: serde_json::Value =
+                        serde_json::from_str(journal.lines().last().unwrap()).unwrap();
+                    assert_eq!(
+                        receipt["body"]["pairs"].as_object().unwrap().len(),
+                        usize::from(questions)
+                    );
+                    assert_eq!(
+                        server.requests().len(),
+                        if kind == "test_list" { 6 } else { 7 } + usize::from(questions)
+                    );
+                    assert!(server.failures().is_empty(), "{:?}", server.failures());
+                }
+            }
+        }
+    }
+
+    #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+    async fn refinement_historical_retry_preserves_later_answers_and_reopened_story_state() {
+        for kind in ["test_list", "task_cards"] {
+            let value = if kind == "test_list" {
+                refinement_test_list()
+            } else {
+                refinement_task_cards()
+            };
+            let (temp, engine, server) = ready_refinement(
+                kind,
+                value.clone(),
+                vec![ScriptedCall::new("reviewer", &refinement_critique(kind))],
+            )
+            .await;
+            let root = temp.path().join("project");
+            configure_refinement_lens(&engine, &root, kind, true).await;
+            let outcome = engine.run(refine_artifact(kind)).await.unwrap();
+            let project = Project::load(&root).unwrap();
+            let key = if kind == "test_list" {
+                crate::planning::tests_key("STORY-001")
+            } else {
+                crate::planning::tasks_key("STORY-001")
+            };
+            let run = &project.state.review[&key].run_id;
+            let ledger: crate::review::Ledger = toml::from_str(
+                &fs::read_to_string(root.join(crate::review::ledger_path(run))).unwrap(),
+            )
+            .unwrap();
+            engine
+                .run(Command::Refine {
+                    story: "STORY-001".into(),
+                    step: crate::planning::RefineStep::Interview,
+                })
+                .await
+                .unwrap();
+            engine
+                .run(Command::SetAnswer {
+                    scope: "story:STORY-001".into(),
+                    qid: "Q-STY-001".into(),
+                    answer: "Pilot user".into(),
+                })
+                .await
+                .unwrap();
+            let paths = [
+                QUESTIONS,
+                crate::project::IDS,
+                crate::project::STATE,
+                "docs/interview/story/STORY-001/adhoc.md",
+                "backlog/stories/STORY-001.md",
+                crate::planning::STORE,
+                crate::knowledge::store::generations::JOURNAL,
+                crate::knowledge::store::generations::CHECKPOINT,
+            ];
+            let before: Vec<_> = paths
+                .iter()
+                .map(|p| fs::read(root.join(p)).unwrap())
+                .collect();
+            let retry = engine
+                .publish_reviewed_refinement(value, ledger, None)
+                .unwrap();
+            assert_eq!(
+                serde_json::to_value(retry).unwrap(),
+                serde_json::to_value(outcome).unwrap()
+            );
+            for (path, bytes) in paths.iter().zip(before) {
+                assert_eq!(fs::read(root.join(path)).unwrap(), bytes);
+            }
+            assert_eq!(
+                server.requests().len(),
+                if kind == "test_list" { 7 } else { 8 }
+            );
+        }
+    }
+
+    #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+    async fn replacing_task_cards_recovers_every_owned_removal_and_retains_originals() {
+        let value = refinement_task_cards();
+        let mut next = value.clone();
+        next["tasks"][0]["title"] = json!("Queue a pilot invitation");
+        for point in 0..=12 {
+            let (temp, engine, server) = ready_refinement(
+                "task_cards",
+                value.clone(),
+                vec![ScriptedCall::new("task-carder", &next.to_string())],
+            )
+            .await;
+            let root = temp.path().join("project");
+            configure_refinement_lens(&engine, &root, "task_cards", false).await;
+            engine.run(refine_artifact("task_cards")).await.unwrap();
+            let original = fs::read(root.join("backlog/tasks/TASK-001.md")).unwrap();
+            let story = fs::read_to_string(root.join("backlog/stories/STORY-001.md")).unwrap();
+            let story = crate::planning::replace_section(
+                &story,
+                "Out of scope",
+                "Keep existing pilot accounts.",
+            );
+            fs::write(root.join("backlog/stories/STORY-001.md"), story).unwrap();
+            engine.run(Command::Reload).await.unwrap();
+            *engine.inner.publication_fault.lock().unwrap() =
+                Some(("story:STORY-001".into(), point));
+            assert!(
+                engine.run(refine_artifact("task_cards")).await.is_err(),
+                "point={point}"
+            );
+            let frozen: serde_json::Value = serde_json::from_slice(
+                &fs::read(root.join(".qboot/execution/publication.json")).unwrap(),
+            )
+            .unwrap();
+            let outputs = frozen["body"]["writes"].as_array().unwrap();
+            assert_eq!(outputs.len(), 10);
+            assert_eq!(frozen["body"]["removals"].as_array().unwrap().len(), 1);
+            drop(engine);
+            let recovered = Engine::open(&root, false).unwrap();
+            for output in outputs {
+                assert_eq!(
+                    fs::read(root.join(output["path"].as_str().unwrap())).unwrap(),
+                    output["content"].as_str().unwrap().as_bytes()
+                );
+            }
+            assert!(!root.join("backlog/tasks/TASK-001.md").exists());
+            let project = Project::load(&root).unwrap();
+            let story = crate::planning::StoryDoc::read(&project, "STORY-001").unwrap();
+            assert_eq!(story.tasks, vec!["TASK-002"]);
+            assert!(story.text.contains("Keep existing pilot accounts."));
+            let task = crate::planning::TaskDoc::read(&project, "TASK-002").unwrap();
+            assert_eq!(task.story, "STORY-001");
+            assert_eq!(
+                fs::read(root.join(format!(
+                    ".qboot/knowledge/objects/{}",
+                    crate::hash::sha256_hex(&original)
+                )))
+                .unwrap(),
+                original
+            );
+            assert!(
+                project
+                    .state
+                    .project
+                    .artifact_removals
+                    .contains("backlog/tasks/TASK-001.md")
+            );
+            assert_eq!(
+                recovered.project().layer_state(Layer::Backlog),
+                crate::LayerState::Review
+            );
+            assert_eq!(server.requests().len(), 8);
+            assert!(server.failures().is_empty(), "{:?}", server.failures());
+        }
+    }
+
+    async fn ready_owned_cards_for_two_stories() -> (tempfile::TempDir, Engine, MockServer) {
+        let first = refinement_task_cards();
+        let mut second_tests = refinement_test_list();
+        second_tests["story"] = json!("STORY-002");
+        let mut second_frame = wireframe_without_questions();
+        second_frame["diagrams"][0]["name"] = json!("story-002-confirm");
+        let mut second_cards = first.clone();
+        second_cards["tasks"][0]["story"] = json!("STORY-002");
+        second_cards["tasks"][0]["files"] = json!(["new:src/confirm.rs"]);
+        let calls = vec![
+            ScriptedCall::new("task-carder", &first.to_string()),
+            ScriptedCall::new("test-lister", &second_tests.to_string()),
+            ScriptedCall::new("wireframer", &second_frame.to_string()),
+            ScriptedCall::new("task-carder", &second_cards.to_string()),
+            ScriptedCall::new("task-carder", &first.to_string()),
+        ];
+        let fixture =
+            ready_wireframes_for_backlog(wireframe_without_questions(), calls, true, true).await;
+        let root = fixture.0.path().join("project");
+        configure_refinement_lens(&fixture.1, &root, "task_cards", false).await;
+        fixture.1.run(refine_wireframes()).await.unwrap();
+        fixture.1.run(refine_artifact("task_cards")).await.unwrap();
+        fixture
+            .1
+            .run(Command::Refine {
+                story: "STORY-002".into(),
+                step: crate::planning::RefineStep::Interview,
+            })
+            .await
+            .unwrap();
+        fixture
+            .1
+            .run(Command::CloseStoryInterview {
+                story: "STORY-002".into(),
+                reason: Some("The owner has settled this story's scope.".into()),
+            })
+            .await
+            .unwrap();
+        for step in [
+            crate::planning::RefineStep::Tests,
+            crate::planning::RefineStep::Wireframes,
+            crate::planning::RefineStep::Tasks,
+        ] {
+            fixture
+                .1
+                .run(Command::Refine {
+                    story: "STORY-002".into(),
+                    step,
+                })
+                .await
+                .unwrap();
+        }
+        let project = Project::load(&root).unwrap();
+        assert_eq!(
+            crate::planning::TaskDoc::read(&project, "TASK-001")
+                .unwrap()
+                .story,
+            "STORY-001"
+        );
+        assert_eq!(
+            crate::planning::TaskDoc::read(&project, "TASK-002")
+                .unwrap()
+                .story,
+            "STORY-002"
+        );
+        fixture
+    }
+
+    #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+    async fn a_story_link_cannot_authorize_removal_of_another_storys_real_reviewed_card() {
+        let (temp, engine, server) = ready_owned_cards_for_two_stories().await;
+        let root = temp.path().join("project");
+        let path = root.join("backlog/stories/STORY-001.md");
+        let text = fs::read_to_string(&path).unwrap();
+        let text = crate::planning::replace_section(&text, "Tasks", "- TASK-002");
+        fs::write(&path, text).unwrap();
+        engine.run(Command::Reload).await.unwrap();
+        let first = fs::read(root.join("backlog/tasks/TASK-001.md")).unwrap();
+        let second = fs::read(root.join("backlog/tasks/TASK-002.md")).unwrap();
+        let result = engine.run(refine_artifact("task_cards")).await;
+        assert!(
+            matches!(result,Err(ref e) if e.to_string().contains("does not belong")),
+            "a Tasks link cannot grant removal ownership: {result:?}"
+        );
+        assert_eq!(
+            fs::read(root.join("backlog/tasks/TASK-001.md")).unwrap(),
+            first
+        );
+        assert_eq!(
+            fs::read(root.join("backlog/tasks/TASK-002.md")).unwrap(),
+            second
+        );
+        assert!(!root.join("backlog/tasks/TASK-003.md").exists());
+        assert_eq!(server.requests().len(), 10);
+        assert_eq!(server.remaining(), 1);
+        assert!(server.failures().is_empty(), "{:?}", server.failures());
+    }
+
+    #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+    async fn replacing_cards_cannot_leave_another_storys_retained_dependency_dangling() {
+        let (temp, engine, server) = ready_owned_cards_for_two_stories().await;
+        let root = temp.path().join("project");
+        let path = root.join("backlog/tasks/TASK-002.md");
+        let text = fs::read_to_string(&path).unwrap();
+        let text = text.replacen("depends=\"\"", "depends=\"TASK-001\"", 1);
+        fs::write(&path, &text).unwrap();
+        engine.run(Command::Reload).await.unwrap();
+        let project = engine.project().clone();
+        assert_eq!(
+            crate::planning::TaskDoc::read(&project, "TASK-002")
+                .unwrap()
+                .depends_on,
+            vec!["TASK-001"]
+        );
+        let old = fs::read(root.join("backlog/tasks/TASK-001.md")).unwrap();
+        let result = engine.run(refine_artifact("task_cards")).await;
+        assert!(
+            matches!(result, Err(ref e) if e.to_string().contains("retained task")),
+            "replacement must preserve retained dependencies: {result:?}"
+        );
+        assert_eq!(
+            fs::read(root.join("backlog/tasks/TASK-001.md")).unwrap(),
+            old
+        );
+        assert_eq!(fs::read_to_string(path).unwrap(), text);
+        assert!(!root.join("backlog/tasks/TASK-003.md").exists());
+        assert_eq!(server.requests().len(), 10);
+        assert_eq!(server.remaining(), 1);
+    }
+
+    #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+    async fn a_new_card_dependency_on_a_card_being_replaced_is_repaired_before_publication() {
+        let first = refinement_task_cards();
+        let mut invalid = first.clone();
+        invalid["tasks"][0]["depends_on"] = json!(["TASK-001"]);
+        let (temp, engine, server) = ready_refinement(
+            "task_cards",
+            first.clone(),
+            vec![
+                ScriptedCall::new("task-carder", &invalid.to_string()),
+                ScriptedCall::new("task-carder", &first.to_string()),
+            ],
+        )
+        .await;
+        let root = temp.path().join("project");
+        configure_refinement_lens(&engine, &root, "task_cards", false).await;
+        engine.run(refine_artifact("task_cards")).await.unwrap();
+        let outcome = engine.run(refine_artifact("task_cards")).await.unwrap();
+        assert!(matches!(outcome, crate::engine::Outcome::Drafted { .. }));
+        let project = Project::load(&root).unwrap();
+        let task = crate::planning::TaskDoc::read(&project, "TASK-002").unwrap();
+        assert!(
+            task.depends_on.is_empty(),
+            "a replacement must not leave a dependency on the card it deleted"
+        );
+        let run = &project.state.review[&crate::planning::tasks_key("STORY-001")].run_id;
+        let ledger: crate::review::Ledger = toml::from_str(
+            &fs::read_to_string(root.join(crate::review::ledger_path(run))).unwrap(),
+        )
+        .unwrap();
+        assert_eq!(ledger.attempts.len(), 2);
+        assert_eq!(
+            ledger.attempts[1].role, "task-carder",
+            "retain the existing specialized one-revision carder role"
+        );
+        assert!(ledger.attempts[0].failing_checks > 0);
+        assert!(
+            ledger.attempts[0]
+                .digest
+                .iter()
+                .any(|d| d.contains("retired_dependency"))
+        );
+        assert_eq!(server.requests().len(), 9);
+        assert!(server.failures().is_empty(), "{:?}", server.failures());
+    }
+
+    #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+    async fn task_id_exhaustion_refuses_before_the_model_or_any_card_write() {
+        let (temp, engine, server) =
+            ready_refinement("task_cards", refinement_task_cards(), vec![]).await;
+        let root = temp.path().join("project");
+        configure_refinement_lens(&engine, &root, "task_cards", false).await;
+        let mut ids = engine.project().ids.clone();
+        ids.observe(["TASK-999"]);
+        engine
+            .write(crate::project::IDS, ids.write().as_bytes())
+            .unwrap();
+        engine.run(Command::Reload).await.unwrap();
+        let before = fs::read(root.join(crate::project::IDS)).unwrap();
+        let result = engine.run(refine_artifact("task_cards")).await;
+        assert!(
+            matches!(result,Err(ref e) if e.to_string().contains("Task IDs")),
+            "exhausted IDs cannot become malformed canonical card names: {result:?}"
+        );
+        assert_eq!(fs::read(root.join(crate::project::IDS)).unwrap(), before);
+        assert!(!root.join("backlog/tasks/TASK-1000.md").exists());
+        assert_eq!(server.requests().len(), 6);
+        assert_eq!(server.remaining(), 1);
+    }
+
+    #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+    async fn task_id_headroom_is_checked_against_the_whole_candidate_before_repair_and_save() {
+        let mut tests = refinement_test_list();
+        let mut extra = tests["tests"][0].clone();
+        extra["name"] = json!("invite_reports_failure");
+        extra["then"] = json!("an invitation failure is reported");
+        tests["tests"].as_array_mut().unwrap().push(extra);
+        let mut invalid = refinement_task_cards();
+        let mut extra = invalid["tasks"][0].clone();
+        extra["key"] = json!("tmp:2");
+        extra["title"] = json!("Report invitation failure");
+        extra["files"] = json!(["new:src/invite_error.rs"]);
+        extra["tests"][0]["name"] = json!("invite_reports_failure");
+        invalid["tasks"].as_array_mut().unwrap().push(extra);
+        let mut repaired = refinement_task_cards();
+        let mut extra = repaired["tasks"][0]["tests"][0].clone();
+        extra["name"] = json!("invite_reports_failure");
+        repaired["tasks"][0]["tests"]
+            .as_array_mut()
+            .unwrap()
+            .push(extra);
+        let calls = vec![
+            ScriptedCall::new("test-lister", &tests.to_string()),
+            ScriptedCall::new("task-carder", &invalid.to_string()),
+            ScriptedCall::new("task-carder", &repaired.to_string()),
+        ];
+        let (temp, engine, server) =
+            ready_wireframes_inner(wireframe_without_questions(), calls, true).await;
+        let root = temp.path().join("project");
+        configure_refinement_lens(&engine, &root, "task_cards", false).await;
+        engine.run(refine_wireframes()).await.unwrap();
+        engine.run(refine_artifact("test_list")).await.unwrap();
+        let mut ids = engine.project().ids.clone();
+        ids.observe(["TASK-998"]);
+        engine
+            .write(crate::project::IDS, ids.write().as_bytes())
+            .unwrap();
+        engine.run(Command::Reload).await.unwrap();
+        let outcome = engine.run(refine_artifact("task_cards")).await.unwrap();
+        assert!(matches!(outcome, crate::engine::Outcome::Drafted { .. }));
+        assert!(
+            !root.join("backlog/tasks/TASK-1000.md").exists(),
+            "candidate allocation must not escape the canonical three-digit ID format"
+        );
+        let project = Project::load(&root).unwrap();
+        let task = crate::planning::TaskDoc::read(&project, "TASK-999").unwrap();
+        assert_eq!(task.tests.len(), 2);
+        let run = &project.state.review[&crate::planning::tasks_key("STORY-001")].run_id;
+        let ledger: crate::review::Ledger = toml::from_str(
+            &fs::read_to_string(root.join(crate::review::ledger_path(run))).unwrap(),
+        )
+        .unwrap();
+        assert_eq!(ledger.attempts.len(), 2);
+        assert!(
+            ledger.attempts[0]
+                .digest
+                .iter()
+                .any(|d| d.contains("ids_exhausted"))
+        );
+        assert_eq!(server.requests().len(), 9);
+        assert!(server.failures().is_empty(), "{:?}", server.failures());
+    }
+
+    #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+    async fn refinement_replay_refuses_exhausted_or_imported_task_counters_without_allocating() {
+        let (temp, engine, _) =
+            ready_refinement("task_cards", refinement_task_cards(), vec![]).await;
+        let _keep_fixture = temp;
+        let (inputs, _) = crate::planning::refinement_inputs::RefinementInputs::capture(
+            &engine.project(),
+            "story:STORY-001",
+            "task_cards",
+            &mut crate::execution::publication::batch::ReadBudget::new(128 * 1024 * 1024),
+        )
+        .unwrap();
+        for mark in [999, 1000, u32::MAX] {
+            let mut ids = engine.project().ids.clone();
+            ids.high_water.insert("TASK".into(), mark);
+            let before = ids.clone();
+            assert!(
+                inputs
+                    .documents(&refinement_task_cards(), &mut ids)
+                    .is_err()
+            );
+            assert_eq!(ids, before);
+        }
+    }
+
+    #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+    async fn foreign_refinement_edits_or_missing_evidence_block_every_remaining_write() {
+        for kind in ["test_list", "task_cards"] {
+            let damages: &[&str] = if kind == "task_cards" {
+                &["story", "removed_card", "original", "payload"]
+            } else {
+                &["story", "payload"]
+            };
+            for damage in damages {
+                let value = if kind == "test_list" {
+                    refinement_test_list()
+                } else {
+                    refinement_task_cards()
+                };
+                let more = if kind == "task_cards" {
+                    vec![ScriptedCall::new("task-carder", &value.to_string())]
+                } else {
+                    vec![]
+                };
+                let (temp, engine, server) = ready_refinement(kind, value, more).await;
+                let root = temp.path().join("project");
+                configure_refinement_lens(&engine, &root, kind, false).await;
+                if kind == "task_cards" {
+                    engine.run(refine_artifact(kind)).await.unwrap();
+                }
+                *engine.inner.publication_fault.lock().unwrap() =
+                    Some(("story:STORY-001".into(), 0));
+                assert!(engine.run(refine_artifact(kind)).await.is_err());
+                let path = root.join(".qboot/execution/publication.json");
+                let pending = fs::read(&path).unwrap();
+                let frozen: serde_json::Value = serde_json::from_slice(&pending).unwrap();
+                let outputs = frozen["body"]["writes"].as_array().unwrap();
+                match *damage {
+                    "story" | "removed_card" => {
+                        let target = if *damage == "story" {
+                            "backlog/stories/STORY-001.md"
+                        } else {
+                            "backlog/tasks/TASK-001.md"
+                        };
+                        let text = fs::read_to_string(root.join(target)).unwrap()
+                            + "\nLater operator edits\n";
+                        fs::write(root.join(target), text).unwrap();
+                    }
+                    "original" => {
+                        let hash = frozen["body"]["removals"][0]["before"]["sha256"]
+                            .as_str()
+                            .unwrap();
+                        fs::remove_file(root.join(format!(".qboot/knowledge/objects/{hash}")))
+                            .unwrap();
+                    }
+                    _ => fs::remove_file(
+                        root.join(outputs.last().unwrap()["payload"].as_str().unwrap()),
+                    )
+                    .unwrap(),
+                }
+                let before: Vec<_> = outputs
+                    .iter()
+                    .map(|o| fs::read(root.join(o["path"].as_str().unwrap())).ok())
+                    .collect();
+                let card = fs::read(root.join("backlog/tasks/TASK-001.md")).ok();
+                let intent = crate::execution::publication::round::Intent::load(&root)
+                    .unwrap()
+                    .unwrap();
+                assert!(intent.apply(&root, |_| Ok(())).is_err(), "{kind} {damage}");
+                for (output, bytes) in outputs.iter().zip(before) {
+                    assert_eq!(
+                        fs::read(root.join(output["path"].as_str().unwrap())).ok(),
+                        bytes,
+                        "{kind} {damage}"
+                    );
+                }
+                assert_eq!(fs::read(root.join("backlog/tasks/TASK-001.md")).ok(), card);
+                assert_eq!(fs::read(path).unwrap(), pending);
+                assert_eq!(
+                    server.requests().len(),
+                    if kind == "test_list" { 6 } else { 8 }
+                );
+                assert!(server.failures().is_empty(), "{:?}", server.failures());
+            }
+        }
+    }
+
+    #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+    async fn explicit_refinement_overrides_preserve_real_reviews_and_reasons() {
+        for kind in ["test_list", "task_cards"] {
+            let value = if kind == "test_list" {
+                refinement_test_list()
+            } else {
+                refinement_task_cards()
+            };
+            let mut critique: serde_json::Value =
+                serde_json::from_str(&refinement_critique(kind)).unwrap();
+            critique["findings"][0]
+                .as_object_mut()
+                .unwrap()
+                .remove("question_for_user");
+            critique["findings"][0]["fix"] =
+                json!("Confirm the invitation wording with the owner.");
+            let critique = critique.to_string();
+            let more = vec![
+                ScriptedCall::new("reviewer", &critique),
+                ScriptedCall::new(
+                    if kind == "task_cards" {
+                        "task-carder"
+                    } else {
+                        "repairer"
+                    },
+                    &value.to_string(),
+                ),
+                ScriptedCall::new("reviewer", &critique),
+            ];
+            let (temp, engine, server) = ready_refinement(kind, value, more).await;
+            let root = temp.path().join("project");
+            configure_refinement_lens(&engine, &root, kind, true).await;
+            let outcome = engine.run(refine_artifact(kind)).await.unwrap();
+            let crate::engine::Outcome::Escalated { run_id, .. } = outcome else {
+                panic!("expected a genuine {kind} critique-only escalation: {outcome:?}")
+            };
+            let reason = "The pilot owner confirms the invitation wording.";
+            let outcome = engine
+                .run(Command::ResolveEscalation {
+                    run_id: run_id.clone(),
+                    action: crate::conduct::EscalationAction::AcceptOverride {
+                        reason: reason.into(),
+                    },
+                })
+                .await
+                .unwrap();
+            assert!(matches!(outcome, crate::engine::Outcome::Drafted { .. }));
+            let project = Project::load(&root).unwrap();
+            let key = if kind == "test_list" {
+                crate::planning::tests_key("STORY-001")
+            } else {
+                crate::planning::tasks_key("STORY-001")
+            };
+            let record = &project.state.review[&key];
+            assert_eq!(record.status, crate::review::ReviewStatus::Overridden);
+            assert_eq!(record.reason.as_deref(), Some(reason));
+            assert_eq!(record.run_id, run_id);
+            assert_eq!(
+                server.requests().len(),
+                if kind == "test_list" { 9 } else { 10 }
+            );
+            assert!(server.failures().is_empty(), "{:?}", server.failures());
+        }
+    }
+
+    #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+    async fn refinement_requires_every_original_subject_even_with_a_recomputed_checksum() {
+        for kind in ["test_list", "task_cards"] {
+            let value = if kind == "test_list" {
+                refinement_test_list()
+            } else {
+                refinement_task_cards()
+            };
+            let more = if kind == "task_cards" {
+                vec![ScriptedCall::new("task-carder", &value.to_string())]
+            } else {
+                vec![]
+            };
+            let (temp, engine, server) = ready_refinement(kind, value, more).await;
+            let root = temp.path().join("project");
+            configure_refinement_lens(&engine, &root, kind, false).await;
+            if kind == "task_cards" {
+                engine.run(refine_artifact(kind)).await.unwrap();
+            }
+            *engine.inner.publication_fault.lock().unwrap() = Some(("story:STORY-001".into(), 0));
+            assert!(engine.run(refine_artifact(kind)).await.is_err());
+            let path = root.join(".qboot/execution/publication.json");
+            let original: serde_json::Value =
+                serde_json::from_slice(&fs::read(&path).unwrap()).unwrap();
+            let outputs = original["body"]["writes"].as_array().unwrap();
+            let before: Vec<_> = outputs
+                .iter()
+                .map(|o| fs::read(root.join(o["path"].as_str().unwrap())).ok())
+                .collect();
+            let subjects: &[&str] = if kind == "task_cards" {
+                &["backlog/stories/STORY-001.md", "backlog/tasks/TASK-001.md"]
+            } else {
+                &["backlog/stories/STORY-001.md"]
+            };
+            for subject in subjects {
+                let mut frozen = original.clone();
+                assert!(
+                    frozen["body"]["refinement"]["files"]
+                        .as_object_mut()
+                        .unwrap()
+                        .remove(*subject)
+                        .is_some()
+                );
+                let body: crate::execution::publication::round::Intent =
+                    serde_json::from_value(frozen["body"].clone()).unwrap();
+                frozen["sha256"] =
+                    json!(crate::hash::sha256_hex(&serde_json::to_vec(&body).unwrap()));
+                fs::write(&path, serde_json::to_vec(&frozen).unwrap()).unwrap();
+                let result = crate::execution::publication::round::Intent::load(&root);
+                assert!(
+                    matches!(result,Err(ref e) if e.to_string().contains("exact story and required task inputs")),
+                    "{kind} {subject}: a checksum cannot grant missing source authority"
+                );
+                for (output, bytes) in outputs.iter().zip(&before) {
+                    assert_eq!(
+                        fs::read(root.join(output["path"].as_str().unwrap()))
+                            .ok()
+                            .as_ref(),
+                        bytes.as_ref()
+                    );
+                }
+            }
+            assert_eq!(
+                server.requests().len(),
+                if kind == "test_list" { 6 } else { 8 }
+            );
+        }
     }
 }

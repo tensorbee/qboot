@@ -1,0 +1,24 @@
+{
+  "scope": "Complete TestList/TaskCards question publication and task-removal/ID guards; M11 remains open",
+  "source_inputs": 756,
+  "source_manifest_sha256": "2846730da1b1cae200bbdf42dc24cc8a22aa59107aa15aac102de49a4cdfabeb",
+  "bundle_mib": 26.38,
+  "bundle_size_basis": "Tauri bundle report before local signing",
+  "bundle_logical_file_bytes": 27517918,
+  "application_bytes": 27432688,
+  "application_sha256": "be1fffc5380e31b89eacd4cc86117303eed77f2c5d208da4afedb0cf9056fa60",
+  "signature": "Local ad-hoc; strict verification passed",
+  "worker_sha256": "3da171bdfa4282ced9cfa719a7d05954a2e2cf8a6bcebd3f97a1703be52ca332",
+  "real_jobs": [
+    "PDF: two units",
+    "DOCX: three units"
+  ],
+  "excluded_claims": [
+    "GUI interaction",
+    "notarization",
+    "distribution signing",
+    "Windows/Linux desktop qualification",
+    "production generation activation",
+    "whole-feature Qwen qualification"
+  ]
+}

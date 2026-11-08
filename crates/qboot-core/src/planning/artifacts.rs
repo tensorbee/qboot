@@ -482,10 +482,14 @@ pub fn tests_markdown(tests: &[PlannedTest]) -> String {
 pub fn apply_tests(project: &Project, list: &TestList) -> Changes {
     let path = super::story_path(&list.story);
     let text = fs::read_to_string(project.root.join(&path)).unwrap_or_default();
+    test_documents(&text, list)
+}
+
+pub(crate) fn test_documents(text: &str, list: &TestList) -> Changes {
     Changes {
         files: vec![(
-            path,
-            super::replace_section(&text, "Test list", &tests_markdown(&list.tests)),
+            super::story_path(&list.story),
+            super::replace_section(text, "Test list", &tests_markdown(&list.tests)),
         )],
         remove: Vec::new(),
     }
@@ -552,11 +556,35 @@ pub fn candidate_task(task: &TaskDraft) -> TaskDoc {
     }
 }
 
+/// Dependencies must survive replacement of the selected story's old cards.
+pub(crate) fn replaced_card_dependencies(story: &StoryDoc, cards: &TaskCards) -> BTreeSet<String> {
+    cards
+        .tasks
+        .iter()
+        .flat_map(|t| t.depends_on.iter())
+        .filter(|d| story.tasks.contains(d))
+        .cloned()
+        .collect()
+}
+
+/// Canonical task filenames have exactly three digits. Check before allocation,
+/// including imported counters that exceed the supported range.
+pub(crate) fn task_ids_fit(ids: &crate::ids::Ids, count: usize) -> bool {
+    let mark = ids.high_water.get("TASK").copied().unwrap_or(0);
+    mark <= 999 && count <= (999 - mark) as usize
+}
+
 pub fn check_tasks(project: &Project, story: &str, value: &Value) -> Vec<SemanticIssue> {
     let mut issues = schema("task_cards", value);
     let Ok(cards) = serde_json::from_value::<TaskCards>(value.clone()) else {
         return issues;
     };
+    if !task_ids_fit(&project.ids, cards.tasks.len()) {
+        issues.push(issue(
+            "task_cards.ids_exhausted",
+            "Task IDs cannot fit this batch within the canonical three-digit range. Reduce the batch without dropping required tests.",
+        ));
+    }
     let Some(doc) = StoryDoc::read(project, story) else {
         issues.push(issue("task_cards.story", "story is missing"));
         return issues;
@@ -566,6 +594,9 @@ pub fn check_tasks(project: &Project, story: &str, value: &Value) -> Vec<Semanti
         "task key",
         &mut issues,
     );
+    for dependency in replaced_card_dependencies(&doc, &cards) {
+        issues.push(issue("task_cards.retired_dependency", format!("Dependency {dependency} is being replaced; use a new card in this batch or a retained card instead.")));
+    }
     let mut active = project.active_ids();
     active.extend(doc.acceptance.iter().map(|a| a.id.clone()));
     let keys: BTreeSet<_> = cards.tasks.iter().map(|t| t.key.as_str()).collect();
@@ -636,6 +667,16 @@ pub fn check_tasks(project: &Project, story: &str, value: &Value) -> Vec<Semanti
 
 pub fn apply_tasks(project: &Project, story: &str, cards: &TaskCards) -> Changes {
     let mut ids = project.ids.clone();
+    let text = fs::read_to_string(project.root.join(super::story_path(story))).unwrap_or_default();
+    task_documents(story, &text, cards, &mut ids)
+}
+
+pub(crate) fn task_documents(
+    story: &str,
+    text: &str,
+    cards: &TaskCards,
+    ids: &mut crate::ids::Ids,
+) -> Changes {
     let keys: BTreeMap<_, _> = cards
         .tasks
         .iter()
@@ -654,7 +695,6 @@ pub fn apply_tasks(project: &Project, story: &str, cards: &TaskCards) -> Changes
         ));
     }
     let path = super::story_path(story);
-    let text = fs::read_to_string(project.root.join(&path)).unwrap_or_default();
     let links = cards
         .tasks
         .iter()
@@ -663,11 +703,11 @@ pub fn apply_tasks(project: &Project, story: &str, cards: &TaskCards) -> Changes
         .join("\n");
     changes
         .files
-        .push((path, super::replace_section(&text, "Tasks", &links)));
+        .push((path, super::replace_section(text, "Tasks", &links)));
     changes
         .files
         .push((crate::project::IDS.into(), ids.write()));
-    if let Some(old) = StoryDoc::read(project, story) {
+    if let Some(old) = StoryDoc::parse(story, text) {
         changes
             .remove
             .extend(old.tasks.iter().map(|id| super::task_path(id)));

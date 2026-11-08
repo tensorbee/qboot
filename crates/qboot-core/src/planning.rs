@@ -14,6 +14,7 @@ use crate::state::Override;
 pub mod artifacts;
 pub mod gates;
 pub(crate) mod readiness;
+pub(crate) mod refinement_inputs;
 pub(crate) mod split_inputs;
 
 pub const STORE: &str = "backlog/backlog.toml";

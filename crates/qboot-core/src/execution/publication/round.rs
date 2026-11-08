@@ -56,6 +56,8 @@ pub(crate) struct Intent {
     readiness: Option<crate::planning::readiness::Readiness>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     split: Option<crate::planning::split_inputs::SplitInputs>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    refinement: Option<crate::planning::refinement_inputs::RefinementInputs>,
     before_state: String,
     review: Ledger,
     value: Value,
@@ -159,6 +161,19 @@ pub(crate) fn inputs(
             paths.push(path);
         }
     }
+    if matches!(kind, "test_list" | "task_cards") {
+        let (_, refinement_metadata) =
+            crate::planning::refinement_inputs::RefinementInputs::capture(
+                project,
+                scope,
+                kind,
+                &mut budget,
+            )?;
+        paths.extend(refinement_metadata.into_keys());
+        let (_, readiness_metadata) =
+            crate::planning::readiness::Readiness::capture(project, &mut budget)?;
+        paths.extend(readiness_metadata.into_keys());
+    }
     if kind == "story_set" {
         let (_, split_metadata) =
             crate::planning::split_inputs::SplitInputs::capture(project, &mut budget)?;
@@ -244,7 +259,10 @@ fn payloads(
         .iter()
         .filter(|f| {
             f.path.starts_with("docs/")
-                || (ledger.kind == "story_set" && f.path.starts_with("backlog/"))
+                || (matches!(
+                    ledger.kind.as_str(),
+                    "story_set" | "test_list" | "task_cards"
+                ) && f.path.starts_with("backlog/"))
         })
         .map(|f| (f.path.clone(), sha256_hex(f.content.as_bytes())))
         .collect();
@@ -319,7 +337,10 @@ fn payloads(
     });
     for file in &files {
         if file.path.starts_with("docs/")
-            || (ledger.kind == "story_set" && file.path.starts_with("backlog/"))
+            || (matches!(
+                ledger.kind.as_str(),
+                "story_set" | "test_list" | "task_cards"
+            ) && file.path.starts_with("backlog/"))
         {
             state.project.artifact_removals.remove(&file.path);
             state
@@ -396,8 +417,10 @@ impl Intent {
     ) -> Result<Self, CoreError> {
         if super::pending(&project.root)
             || project.catalogue.is_none()
-            || (!matches!(ledger.kind.as_str(), "diagram_set" | "story_set")
-                && !changes.remove.is_empty())
+            || (!matches!(
+                ledger.kind.as_str(),
+                "diagram_set" | "story_set" | "task_cards"
+            ) && !changes.remove.is_empty())
         {
             return Err(refused(
                 "reviewed question publication needs current catalogue authority and no pending write",
@@ -461,8 +484,9 @@ impl Intent {
                 content: String::from_utf8(actual.bytes).map_err(|e| refused(e.to_string()))?,
             });
         }
-        let readiness = if ledger.kind == "diagram_set"
-            && crate::planning::scope_story(&ledger.scope).is_some()
+        let readiness = if (ledger.kind == "diagram_set"
+            && crate::planning::scope_story(&ledger.scope).is_some())
+            || matches!(ledger.kind.as_str(), "test_list" | "task_cards")
         {
             let (readiness, _) =
                 crate::planning::readiness::Readiness::capture(project, &mut budget)?;
@@ -476,6 +500,18 @@ impl Intent {
                 crate::planning::split_inputs::SplitInputs::capture(project, &mut budget)?;
             split.validate(&metadata)?;
             Some(split)
+        } else {
+            None
+        };
+        let refinement = if matches!(ledger.kind.as_str(), "test_list" | "task_cards") {
+            let (inputs, _) = crate::planning::refinement_inputs::RefinementInputs::capture(
+                project,
+                &ledger.scope,
+                &ledger.kind,
+                &mut budget,
+            )?;
+            inputs.validate(&metadata, &state, &ledger.scope, &ledger.kind)?;
+            Some(inputs)
         } else {
             None
         };
@@ -566,7 +602,10 @@ impl Intent {
             .iter()
             .filter(|f| {
                 f.path.starts_with("docs/")
-                    || (ledger.kind == "story_set" && f.path.starts_with("backlog/"))
+                    || (matches!(
+                        ledger.kind.as_str(),
+                        "story_set" | "test_list" | "task_cards"
+                    ) && f.path.starts_with("backlog/"))
             })
             .map(|f| f.path.clone())
             .collect();
@@ -596,6 +635,7 @@ impl Intent {
             document,
             readiness,
             split,
+            refinement,
             before_state,
             review: ledger,
             value,
@@ -638,9 +678,18 @@ impl Intent {
         let diagram = self.review.kind == "diagram_set";
         let document = self.review.kind == "spec_draft";
         let split = self.review.kind == "story_set";
+        let refinement = matches!(self.review.kind.as_str(), "test_list" | "task_cards");
         let wireframe = diagram && crate::planning::scope_story(&self.scope).is_some();
         let artifact = interview::round_path(&self.scope, self.round);
-        let artifact = if split {
+        let artifact = if refinement {
+            let story = crate::planning::scope_story(&self.scope)
+                .ok_or_else(|| refused("Select a real story for this refinement."))?;
+            if self.review.kind == "test_list" {
+                crate::planning::tests_key(story)
+            } else {
+                crate::planning::tasks_key(story)
+            }
+        } else if split {
             if self.scope != "backlog" {
                 return Err(refused(
                     "Story splitting needs the backlog interview scope.",
@@ -680,7 +729,13 @@ impl Intent {
                 .run
                 .bytes()
                 .all(|b| b.is_ascii_alphanumeric() || matches!(b, b'-' | b'_'))
-            || (self.round == 0 && !analysis && !framing && !diagram && !document && !split)
+            || (self.round == 0
+                && !analysis
+                && !framing
+                && !diagram
+                && !document
+                && !split
+                && !refinement)
             || self.round > 10000
             || self.metadata.len() > 4096
             || self.population.len() > 4096
@@ -692,6 +747,8 @@ impl Intent {
                     | "diagram_set"
                     | "spec_draft"
                     | "story_set"
+                    | "test_list"
+                    | "task_cards"
             )
             || (framing
                 && (self.round != 0
@@ -703,9 +760,10 @@ impl Intent {
                         .attempts
                         .last()
                         .is_none_or(|a| a.findings.iter().any(|f| f.asks() || f.blocks()))))
-            || (document || wireframe || split) != self.document.is_some()
+            || (document || wireframe || split || refinement) != self.document.is_some()
             || split != self.split.is_some()
-            || wireframe != self.readiness.is_some()
+            || refinement != self.refinement.is_some()
+            || (wireframe || refinement) != self.readiness.is_some()
             || analysis != self.summary.is_some()
             || self.summary.as_ref().is_some_and(|s| s.round != self.round)
             || self.review.scope != self.scope
@@ -730,14 +788,14 @@ impl Intent {
         if let Some(readiness) = &self.readiness {
             readiness.validate(&self.metadata)?;
         }
-        if wireframe
+        if (wireframe || refinement)
             && !matches!(
                 before.get(Layer::Backlog).state,
                 crate::LayerState::Drafting | crate::LayerState::Review
             )
         {
             return Err(refused(
-                "wireframes have no current backlog refinement authority",
+                "Start backlog refinement before saving story diagrams, tests or task cards.",
             ));
         }
         if let Some(inputs) = &self.split {
@@ -751,6 +809,9 @@ impl Intent {
                 ));
             }
         }
+        if let Some(inputs) = &self.refinement {
+            inputs.validate(&self.metadata, &before, &self.scope, &self.review.kind)?;
+        }
         let writes: BTreeSet<_> = self.writes.iter().map(|w| w.path.as_str()).collect();
         let mut removed = BTreeSet::new();
         if self.writes.len() + self.removals.len() > 256 {
@@ -760,7 +821,7 @@ impl Intent {
         }
         for removal in &self.removals {
             confined::validate_relative_path(&removal.path)?;
-            if (!diagram && !split)
+            if (!diagram && !split && self.review.kind != "task_cards")
                 || !removed.insert(&removal.path)
                 || writes.contains(removal.path.as_str())
                 || removal.before.mode > 0o777
@@ -794,7 +855,9 @@ impl Intent {
                 "reviewed question batch no longer matches its schema",
             ));
         }
-        let mut allowed = if split {
+        let mut allowed = if refinement {
+            self.refinement_paths()?
+        } else if split {
             self.story_paths()?
         } else if document {
             self.document_paths()?
@@ -832,7 +895,7 @@ impl Intent {
             ));
         }
         for source in &sources {
-            if (framing || document || wireframe || split)
+            if (framing || document || wireframe || split || refinement)
                 && source.path == review::pending_path(&self.review.run_id)
                 && serde_json::from_str::<Value>(&source.content).ok().as_ref() != Some(&self.value)
             {
@@ -1100,6 +1163,83 @@ impl Intent {
             }
         }
         Ok((ids, !authored.is_empty() || !findings.is_empty()))
+    }
+    fn refinement_paths(&self) -> Result<BTreeSet<String>, CoreError> {
+        let record = self
+            .document
+            .as_ref()
+            .ok_or_else(|| refused("The refinement has no saved outcome."))?;
+        let inputs = self
+            .refinement
+            .as_ref()
+            .ok_or_else(|| refused("The refinement has no original inputs."))?;
+        let mut ids = crate::ids::Ids::parse(IDS, &record.before_ids)?;
+        let expected = inputs.documents(&self.value, &mut ids)?;
+        let (ids, has_questions) = self.question_groups_after_ids(
+            &[],
+            "review",
+            None,
+            &record.before_ids,
+            &record.questions,
+            Some(ids),
+        )?;
+        let mut paths: BTreeSet<String> = [
+            QUESTIONS.into(),
+            IDS.into(),
+            review::pending_path(&self.review.run_id),
+        ]
+        .into();
+        let mut documents = Vec::new();
+        for (path, text) in expected.files {
+            if path == IDS {
+                continue;
+            }
+            if self
+                .writes
+                .iter()
+                .find(|w| w.path == path)
+                .is_none_or(|w| w.content != text)
+            {
+                return Err(refused(
+                    "The saved refinement differs from its reviewed candidate and original story.",
+                ));
+            }
+            documents.push(path.clone());
+            paths.insert(path);
+        }
+        if documents != record.documents {
+            return Err(refused(
+                "The refinement outcome differs from its actual authored files.",
+            ));
+        }
+        let removed: BTreeSet<_> = self.removals.iter().map(|r| r.path.clone()).collect();
+        if removed != expected.remove.into_iter().collect()
+            || self
+                .removals
+                .iter()
+                .any(|r| inputs.original(&r.path) != Some(r.content.as_str()))
+        {
+            return Err(refused(
+                "The task removals differ from this story's original owned cards.",
+            ));
+        }
+        if has_questions {
+            paths.extend([
+                "docs/questions.md".into(),
+                interview::adhoc_path(&self.scope),
+            ]);
+        }
+        let final_ids = self
+            .writes
+            .iter()
+            .find(|w| w.path == IDS)
+            .ok_or_else(|| refused("The refinement has no saved allocator."))?;
+        if crate::ids::Ids::parse(IDS, &final_ids.content)? != ids {
+            return Err(refused(
+                "The saved allocator omits a task or review question.",
+            ));
+        }
+        Ok(paths)
     }
     fn story_paths(&self) -> Result<BTreeSet<String>, CoreError> {
         let record = self

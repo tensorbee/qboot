@@ -1,0 +1,1 @@
+A source-edit script assertion failed before writing. The following shell command still ran a nonmatching test filter (zero tests). This is tooling setup evidence, not a passing or negative producer control. The subsequent independent test methods use the corrected filter.

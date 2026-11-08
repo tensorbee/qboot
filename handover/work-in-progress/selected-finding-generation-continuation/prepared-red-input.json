@@ -1,0 +1,5 @@
+{
+  "source": "crates/qboot-core/src/conduct/question_publication.rs",
+  "sha256": "f891b84f86ef1feebd7b8eb6163ffcf3e5e2469dd1e11b89f7d34f6b0a86665f",
+  "status": "Prepared only. Application sources remain frozen under refinement qualification; do not count this unexecuted test as evidence."
+}

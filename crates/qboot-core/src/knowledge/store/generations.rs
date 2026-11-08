@@ -28,9 +28,10 @@ fn is_round_review(kind: &str) -> bool {
 /// Accepted document revisions can share a real review run. Their publication
 /// identity binds the actual accepted attempt rather than relabelling that run.
 pub(crate) fn operation_id(ledger: &Ledger) -> Result<String, CoreError> {
-    if ledger.kind != "spec_draft"
-        && ledger.kind != "story_set"
-        && !(ledger.kind == "diagram_set" && crate::planning::scope_story(&ledger.scope).is_some())
+    if !matches!(
+        ledger.kind.as_str(),
+        "spec_draft" | "story_set" | "test_list" | "task_cards"
+    ) && !(ledger.kind == "diagram_set" && crate::planning::scope_story(&ledger.scope).is_some())
     {
         return Ok(ledger.run_id.clone());
     }
@@ -44,6 +45,10 @@ pub(crate) fn operation_id(ledger: &Ledger) -> Result<String, CoreError> {
             "document"
         } else if ledger.kind == "story_set" {
             "stories"
+        } else if ledger.kind == "test_list" {
+            "tests"
+        } else if ledger.kind == "task_cards" {
+            "cards"
         } else {
             "wireframe"
         },
@@ -180,12 +185,16 @@ impl Receipt {
                     | "diagram_set"
                     | "spec_draft"
                     | "story_set"
+                    | "test_list"
+                    | "task_cards"
             )
             || (b.review_kind == "answer_analysis") != b.summary.is_some()
             || (b.review_kind == "diagram_set") != b.diagrams.is_some()
-            || (matches!(b.review_kind.as_str(), "spec_draft" | "story_set")
-                || (b.review_kind == "diagram_set"
-                    && crate::planning::scope_story(&b.scope).is_some()))
+            || (matches!(
+                b.review_kind.as_str(),
+                "spec_draft" | "story_set" | "test_list" | "task_cards"
+            ) || (b.review_kind == "diagram_set"
+                && crate::planning::scope_story(&b.scope).is_some()))
                 != b.document.is_some()
             || b.document.is_some() != b.source_run.is_some()
             || b.source_run.as_ref().is_some_and(|r| {
@@ -225,7 +234,10 @@ impl Receipt {
             || b.outputs.len() + b.removed_outputs.len() > 256
             || b.removed_outputs.keys().any(|p| b.outputs.contains_key(p))
             || (!b.removed_outputs.is_empty()
-                && !matches!(b.review_kind.as_str(), "diagram_set" | "story_set"))
+                && !matches!(
+                    b.review_kind.as_str(),
+                    "diagram_set" | "story_set" | "task_cards"
+                ))
             || !b.outputs.contains_key(QUESTIONS)
             || b.outputs
                 .values()

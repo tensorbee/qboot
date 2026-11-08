@@ -1,0 +1,10 @@
+    Blocking waiting for file lock on build directory
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 17.54s
+     Running unittests src/lib.rs (target/debug/deps/qboot_core-42371714ff1a0ef5)
+
+running 1 test
+test conduct::question_publication::tests::replacing_task_cards_recovers_every_owned_removal_and_retains_originals has been running for over 60 seconds
+test conduct::question_publication::tests::replacing_task_cards_recovers_every_owned_removal_and_retains_originals ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 471 filtered out; finished in 111.07s
+

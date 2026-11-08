@@ -1,0 +1,25 @@
+   Compiling qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+   Compiling qboot-testkit v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-testkit)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 5.71s
+     Running unittests src/lib.rs (target/debug/deps/qboot_core-42371714ff1a0ef5)
+
+running 2 tests
+
+thread 'conduct::question_publication::tests::test_list_review_questions_record_the_actual_parent' (4629143) panicked at crates/qboot-core/src/conduct/question_publication.rs:5048:9:
+test_list decisions need their actual complete planning parent
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+test conduct::question_publication::tests::test_list_review_questions_record_the_actual_parent ... FAILED
+
+thread 'conduct::question_publication::tests::task_card_review_questions_record_the_actual_parent' (4629142) panicked at crates/qboot-core/src/conduct/question_publication.rs:5048:9:
+task_cards decisions need their actual complete planning parent
+test conduct::question_publication::tests::task_card_review_questions_record_the_actual_parent ... FAILED
+
+failures:
+
+failures:
+    conduct::question_publication::tests::task_card_review_questions_record_the_actual_parent
+    conduct::question_publication::tests::test_list_review_questions_record_the_actual_parent
+
+test result: FAILED. 0 passed; 2 failed; 0 ignored; 0 measured; 460 filtered out; finished in 3.03s
+
+error: test failed, to rerun pass `-p qboot-core --lib`

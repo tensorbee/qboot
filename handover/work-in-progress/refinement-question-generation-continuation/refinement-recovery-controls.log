@@ -1,0 +1,12 @@
+   Compiling qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+   Compiling qboot-testkit v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-testkit)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 8.77s
+     Running unittests src/lib.rs (target/debug/deps/qboot_core-42371714ff1a0ef5)
+
+running 2 tests
+test conduct::question_publication::tests::refinement_historical_retry_preserves_later_answers_and_reopened_story_state ... ok
+test conduct::question_publication::tests::refinement_publication_recovers_every_candidate_question_id_and_readiness_boundary has been running for over 60 seconds
+test conduct::question_publication::tests::refinement_publication_recovers_every_candidate_question_id_and_readiness_boundary ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 463 filtered out; finished in 271.79s
+
