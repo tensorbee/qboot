@@ -243,6 +243,7 @@ impl FeaturePacket<'_, '_> {
             },
             budget,
             repair_budget: client.config().prompt_budget(repairer.max_tokens),
+            input_limit: None,
             repair_temperature: repairer.temperature,
             repairer,
             inputs,

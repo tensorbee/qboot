@@ -1,0 +1,1 @@
+{"mutation": "Include unreferenced hash-named objects in actual repair population", "oracle": "Real Git-copy preview must leave an unreferenced valid object untouched", "mutantExit": 101, "sourceRestoredExactly": true, "sourceSha256": "6196ec7b0720a0b0fc55823992bd8320e2483245bb1c7bdf841449445882c17c"}

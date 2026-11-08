@@ -1,11 +1,19 @@
-import { ArrowRight, FolderOpen, FlaskConical, FolderPlus, Stethoscope } from "lucide-react";
+import {
+  ArrowRight,
+  FolderOpen,
+  FlaskConical,
+  FolderPlus,
+  Stethoscope,
+  FolderSync,
+} from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
 import { Dialog } from "../components/Dialog";
 
 import { Logo } from "../brand/Logo";
 import { Kbd, StatusIcon } from "../components/primitives";
-import type { ProjectPeek } from "../ipc/bindings.gen";
+import type { ProjectPeek, RestorationSelection } from "../ipc/bindings.gen";
+import { Restoration } from "./Restoration";
 import { errorMessage, inTauri, ipc, onRecentChanged } from "../ipc/client";
 import { LAYER_NAMES, stateLabel } from "../layout/project";
 import { useUi } from "../store/ui";
@@ -112,9 +120,16 @@ export function Welcome() {
   const open = useUi((s) => s.open);
   const pushToast = useUi((s) => s.pushToast);
   const [recent, setRecent] = useState<ProjectPeek[]>([]);
+  const [restoration, setRestoration] = useState<RestorationSelection | null>(null);
+  const [checkingRestore, setCheckingRestore] = useState(false);
+  const [canRestore, setCanRestore] = useState(false);
 
   useEffect(() => {
     let live = true;
+    ipc
+      .restorationSupported()
+      .then((supported) => live && setCanRestore(supported))
+      .catch(() => {});
     ipc
       .recentProjects()
       .then((r) => live && setRecent(r))
@@ -159,6 +174,30 @@ export function Welcome() {
           </span>
           <Kbd shortcut="mod+O" />
         </button>
+        {canRestore && (
+          <button
+            className="welcome-action"
+            disabled={checkingRestore}
+            onClick={async () => {
+              setCheckingRestore(true);
+              try {
+                setRestoration(await ipc.chooseRestoration());
+              } catch (e) {
+                pushToast("critical", errorMessage(e));
+              } finally {
+                setCheckingRestore(false);
+              }
+            }}
+          >
+            <FolderSync size={18} aria-hidden />
+            <span className="welcome-action-text">
+              <span>{checkingRestore ? "Checking project…" : "Restore copied project"}</span>
+              <span className="muted small">
+                Preview repairs to a copy's permissions and empty folders
+              </span>
+            </span>
+          </button>
+        )}
         <button className="welcome-action" onClick={() => open("doctor")}>
           <Stethoscope size={18} aria-hidden />
           <span className="welcome-action-text">
@@ -194,6 +233,7 @@ export function Welcome() {
       <p className="welcome-hints muted">
         <Kbd shortcut="mod+K" /> commands <span aria-hidden>·</span> <Kbd shortcut="?" /> help
       </p>
+      {restoration && <Restoration selection={restoration} onClose={() => setRestoration(null)} />}
     </div>
   );
 }

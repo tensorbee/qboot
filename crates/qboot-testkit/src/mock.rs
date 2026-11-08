@@ -46,6 +46,8 @@ pub enum Fault {
     ReasoningSeparate,
     /// Omit `usage` from the final chunk.
     NoUsage,
+    /// Report a chosen input usage to exercise caller admission, including overflow.
+    UsagePromptTokens(u64),
     /// Spend the whole output allowance on separate reasoning: no content,
     /// `finish_reason = "length"` (a thinking model that never answers).
     ReasoningExhausted,
@@ -668,7 +670,19 @@ fn sse_events(call: &ScriptedCall, body: &Value, content: &str, model: &str) -> 
         let text: String = piece.iter().collect();
         events.push(chunk(json!({"content": text}), Value::Null, None));
     }
-    let final_usage = (!call.faults.contains(&Fault::NoUsage)).then(|| usage(body, content));
+    let final_usage = (!call.faults.contains(&Fault::NoUsage)).then(|| {
+        let mut value = usage(body, content);
+        if let Some(tokens) = call.faults.iter().find_map(|f| {
+            if let Fault::UsagePromptTokens(n) = f {
+                Some(*n)
+            } else {
+                None
+            }
+        }) {
+            value["prompt_tokens"] = json!(tokens);
+        }
+        value
+    });
     events.push(chunk(json!({}), json!("stop"), final_usage));
     events.push("data: [DONE]\n\n".to_string());
     events

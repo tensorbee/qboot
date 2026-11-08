@@ -22,9 +22,18 @@ export async function openWelcome(page: Page, query = "") {
 export async function expectAccessible(page: Page) {
   const results = await new AxeBuilder({ page }).analyze();
   const bad = results.violations.filter((v) => v.impact === "serious" || v.impact === "critical");
-  expect(bad.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(" ")).join(", ")}`)).toEqual(
-    [],
-  );
+  expect(
+    bad.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(" ")).join(", ")}`),
+    JSON.stringify(
+      bad.map((v) => ({
+        id: v.id,
+        nodes: v.nodes.map((n) => ({
+          target: n.target,
+          checks: n.any.map((c) => ({ id: c.id, data: c.data })),
+        })),
+      })),
+    ),
+  ).toEqual([]);
 }
 
 /** Nothing scrolls horizontally and nothing is cut off at the window edges. */

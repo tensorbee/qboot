@@ -1,0 +1,73 @@
+   Compiling qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+warning: constant `FILE_BYTES` is never used
+ --> crates/qboot-core/src/fsio/confined/transport.rs:7:7
+  |
+7 | const FILE_BYTES: usize=32*1024*1024;
+  |       ^^^^^^^^^^
+  |
+  = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: constant `TREE_BYTES` is never used
+ --> crates/qboot-core/src/fsio/confined/transport.rs:8:7
+  |
+8 | const TREE_BYTES: usize=256*1024*1024;
+  |       ^^^^^^^^^^
+
+warning: constant `NODES` is never used
+ --> crates/qboot-core/src/fsio/confined/transport.rs:9:7
+  |
+9 | const NODES:usize=20_000;
+  |       ^^^^^
+
+warning: struct `Version` is never constructed
+  --> crates/qboot-core/src/fsio/confined/transport.rs:12:19
+   |
+12 | pub(crate) struct Version {
+   |                   ^^^^^^^
+
+warning: struct `Snapshot` is never constructed
+  --> crates/qboot-core/src/fsio/confined/transport.rs:20:19
+   |
+20 | pub(crate) struct Snapshot {
+   |                   ^^^^^^^^
+
+warning: associated items `capture` and `fingerprint` are never used
+  --> crates/qboot-core/src/fsio/confined/transport.rs:27:12
+   |
+26 | impl Snapshot {
+   | ------------- associated items in this implementation
+27 |     pub fn capture(root:&Path)->Result<Self,CoreError> {
+   |            ^^^^^^^
+...
+36 |     pub fn fingerprint(&self)->Result<String,CoreError> {
+   |            ^^^^^^^^^^^
+
+warning: struct `Quota` is never constructed
+  --> crates/qboot-core/src/fsio/confined/transport.rs:42:8
+   |
+42 | struct Quota {nodes:usize,bytes:usize}
+   |        ^^^^^
+
+warning: function `ignored` is never used
+  --> crates/qboot-core/src/fsio/confined/transport.rs:44:4
+   |
+44 | fn ignored(base:&str,name:&str)->bool {
+   |    ^^^^^^^
+
+warning: function `walk` is never used
+  --> crates/qboot-core/src/fsio/confined/transport.rs:51:4
+   |
+51 | fn walk(fd:&OwnedFd,base:&str,depth:usize,quota:&mut Quota,out:&mut Snapshot)->Result<(),CoreError> {
+   |    ^^^^
+
+   Compiling qboot-testkit v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-testkit)
+warning: `qboot-core` (lib) generated 9 warnings
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 14.09s
+     Running unittests src/lib.rs (target/debug/deps/qboot_core-42371714ff1a0ef5)
+
+running 2 tests
+test fsio::confined::transport::tests::snapshots_refuse_outside_links_hard_links_and_overlarge_files ... ok
+test fsio::confined::transport::tests::read_only_snapshot_keeps_original_bytes_modes_and_empty_directories ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 510 filtered out; finished in 0.01s
+

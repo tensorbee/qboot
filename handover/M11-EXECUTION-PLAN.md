@@ -1,6 +1,52 @@
 # Expanded M11 implementation sequence
 
-Latest verified checkpoint: task-owned exact edits and code-target guards
+Latest verified checkpoint: scoped model inputs and explicit copied-project restoration
+passes full CI in 1695.7s against 775 matching source/configuration inputs.
+Both 516-unit core passes succeed (457.87s / 512.13s), with
+61 UI and 242 browser/performance checks. Keypress p95 is 5 ms;
+scroll is 59.94 fps with at most 38 DOM rows. The 27.31 MiB macOS app passes
+strict local ad-hoc signature verification and real embedded PDF/DOCX jobs.
+
+Explicit edit-scope code/test tasks now retain complete author, repair, review and
+dispute inputs. The model client estimates the entire serialized request, including
+native schema and corrective retries, against the 6,000-token ceiling before every
+send. It requires valid measured input usage before accepting the response.
+Missing/invalid usage or over-budget input stops acceptance; a critic that cannot
+fit leaves its candidate unreviewed and cannot freeze tests. Legacy calls remain
+readable. Automatic feature-task generation and selection of these scopes are still
+absent; this checkpoint does not demonstrate Qwen-generated task boundaries.
+
+The operator's restore choice is settled and implemented: Welcome offers an explicit
+Restore copied project action on supported platforms, with a read-only verified
+preview and separate apply/open steps. Existing canonical validators run in a
+disposable copy before metadata repairs can be proposed. Apply binds the physical
+copy and full observed population, holds both writer leases and retains a separate
+recoverable intent/audit. It preserves document/code bytes and the original pending
+publication; normal opening performs that publication's existing recovery afterward.
+Read-only opening never repairs, and ordinary writable opening refuses an unfinished
+restoration. Actual Git/archive tests cover all recorded metadata savepoints,
+another copy, committed/pending projects, outside replacements, altered originals
+and missing nonempty source history. A real guard mutation proves unreferenced
+hash-named objects cannot acquire repair authority.
+
+All 45 generated fixture exports differ only in SHA text/key ordering. Fifteen
+existing screenshots were inspected as exact RGB differences: eleven source-hash
+updates and four Welcome layouts; two new restoration previews were also inspected.
+Accessibility exposed and fixed an incomplete button name and a real startup
+black-on-black heading; checks and pixel tolerances were not weakened.
+See the [qualification](work-in-progress/task-budget-restoration-qualification/qualification.json) and [implementation evidence](work-in-progress/project-restoration-implementation/).
+
+M11 remains open. Production generation/typed activation stays off, the original
+SMTP pilot stays stopped, and the accepted Qwen helper count stays six. There is no
+new real-Qwen helper or whole-feature qualification. Next are the approved feature
+vertical slice's canonical LLD/plan authority, automatically precise task/context
+selection, evolving skills/guards, serial execution and sprint review/close; complete
+typed intake/lifecycle and cited synthesis remain required too. The
+[next-unit assessment](work-in-progress/task-budget-restoration-qualification/next-feature-slice.json) records actual API boundaries and proposed negative
+controls, not delivered functionality. Git push/merge/tag and a refreshed transfer
+bundle are not part of this checkpoint.
+
+Earlier verified checkpoint: task-owned exact edits and code-target guards
 pass full CI in 1352.9s against 767 matching source/configuration inputs.
 Both 510-unit core passes succeed (395.24s / 396.04s), alongside
 61 UI and 232 browser/performance checks. Keypress p95 is 6 ms;
@@ -29,8 +75,8 @@ routes, raw calls, immutable oracles and build/source-witness limitations.
 Production generation/typed activation and whole-feature Qwen qualification stay
 off. M11 remains open: automatic feature-plan/scope selection and execution, the
 6,000-token microtask policy, lifecycle/typed intake and cited synthesis still
-need implementation. The copied-project restore-flow choice is pending, and the
-original stopped SMTP pilot remains unchanged.
+need implementation. The copied-project restore-flow choice was pending at that checkpoint; its
+later implementation is recorded above. The stopped SMTP pilot is unchanged.
 
 Earlier verified checkpoint: complete ID-allocation guards and local transport controls
 pass full CI in 1438.1s against 760 matching source/configuration inputs
@@ -48,7 +94,7 @@ checks as new publication, with genuine historical-review refusal controls.
 No product restore/export action is implemented.
 See the [allocation and transport qualification](work-in-progress/id-allocation-legacy-continuation/qualification.json).
 Production generation/typed activation stays off; M11 remains open. The copied
-project restoration flow choice remains pending. Next are lifecycle successors,
+project restoration flow choice was pending then; the explicit action is implemented above. Next are lifecycle successors,
 typed intake/event-aware analysis, cited synthesis and guarded feature execution.
 No new real-Qwen helper or whole-feature qualification is claimed.
 

@@ -1,0 +1,18 @@
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.12s
+     Running unittests src/lib.rs (target/debug/deps/qboot_core-42371714ff1a0ef5)
+
+running 1 test
+
+thread 'conduct::question_publication::tests::explicit_transport_preview_verifies_a_real_git_copy_without_changing_it' (6846328) panicked at crates/qboot-core/src/conduct/question_publication.rs:6632:60:
+called `Result::unwrap()` on an `Err` value: Parse(ParseError { code: "knowledge.store.integrity", path: ".qboot/knowledge", line: 1, message: "No such file or directory (os error 2)" })
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+test conduct::question_publication::tests::explicit_transport_preview_verifies_a_real_git_copy_without_changing_it ... FAILED
+
+failures:
+
+failures:
+    conduct::question_publication::tests::explicit_transport_preview_verifies_a_real_git_copy_without_changing_it
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 512 filtered out; finished in 1.43s
+
+error: test failed, to rerun pass `-p qboot-core --lib`

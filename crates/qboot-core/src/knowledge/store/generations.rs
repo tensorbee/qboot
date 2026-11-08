@@ -379,6 +379,67 @@ pub(crate) fn require_current(project: &Project) -> Result<(), CoreError> {
     )?
     .require_state(&project.state)
 }
+
+/// Verify every retained operation through the existing verifier, not only the
+/// currently displayed questions. Returns only referenced immutable objects.
+pub(crate) fn transport_objects(project: &Project) -> Result<BTreeSet<String>, CoreError> {
+    if !enabled(project)? {
+        return Ok(BTreeSet::new());
+    }
+    let init = receipt::load(&project.root)?
+        .ok_or_else(|| error("generation initialization is missing"))?;
+    let snapshot = Snapshot::decode(
+        &init,
+        &read_text(&project.root, CHECKPOINT, 16 * 1024)?,
+        &read_text(&project.root, JOURNAL, LIMIT)?,
+    )?;
+    snapshot.require_state(&project.state)?;
+    let mut objects = BTreeSet::new();
+    let mut remaining = 256 * 1024 * 1024usize;
+    let mut prefix = String::new();
+    for (index, operation) in snapshot.receipts.iter().enumerate() {
+        let checkpoint = encode(&Checkpoint {
+            version: 1,
+            sequence: index,
+            head: operation.body.previous.clone(),
+            journal_sha256: sha256_hex(prefix.as_bytes()),
+        })?;
+        let transition = Transition {
+            init: init.clone(),
+            before_journal: prefix.clone(),
+            before_checkpoint: checkpoint,
+            receipt: operation.clone(),
+        };
+        transition.verify_retained(|path| {
+            if remaining == 0 {
+                return Err(error("restoration provenance read budget is exhausted"));
+            }
+            let bytes = crate::fsio::read_project(&project.root, path, remaining.min(LIMIT))?
+                .ok_or_else(|| error(format!("missing restoration provenance {path}")))?;
+            remaining = remaining
+                .checked_sub(bytes.len())
+                .ok_or_else(|| error("restoration provenance exceeds its read budget"))?;
+            if path.starts_with(".qboot/knowledge/objects/") {
+                objects.insert(path.to_string());
+            }
+            Ok(bytes)
+        })?;
+        prefix.push_str(&encode(operation)?);
+        prefix.push('\n');
+    }
+    let store = Store::open_read(&project.root)?;
+    for question in &project.questions.items {
+        let scope = if question.story.is_empty() {
+            question.layer.clone()
+        } else {
+            crate::planning::story_scope(&question.story)
+        };
+        let pair = store.generated_question_pair_bounded(&question.id, &scope, &mut remaining)?;
+        objects.insert(format!(".qboot/knowledge/objects/{}", pair.id()));
+        objects.insert(format!(".qboot/knowledge/objects/{}", pair.block_sha256()));
+    }
+    Ok(objects)
+}
 fn read_text(root: &Path, path: &str, limit: usize) -> Result<String, CoreError> {
     let bytes = crate::fsio::read_project(root, path, limit)?
         .ok_or_else(|| error(format!("generation authority {path} is missing")))?;
@@ -960,11 +1021,19 @@ impl Store {
         scope: &str,
     ) -> Result<QuestionPairEvidence, CoreError> {
         let mut remaining = 64 * 1024 * 1024;
-        if read_held(self, ".qboot/execution/publication.json", &mut remaining)?.is_some() {
+        self.generated_question_pair_bounded(qid, scope, &mut remaining)
+    }
+    fn generated_question_pair_bounded(
+        &self,
+        qid: &str,
+        scope: &str,
+        remaining: &mut usize,
+    ) -> Result<QuestionPairEvidence, CoreError> {
+        if read_held(self, ".qboot/execution/publication.json", remaining)?.is_some() {
             return Err(error("question publication needs writable recovery"));
         }
         let mut read = |path: &str| {
-            read_held(self, path, &mut remaining)?
+            read_held(self, path, remaining)?
                 .ok_or_else(|| error(format!("generation input {path} is missing")))
         };
         let init_bytes = read(receipt::PATH)?;

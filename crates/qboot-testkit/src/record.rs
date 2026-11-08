@@ -94,6 +94,17 @@ pub fn record(calls_dir: &Path, out_dir: &Path, opts: &RecordOptions) -> Result<
             }
         }
         if !log.attempts.is_empty() {
+            if log.attempts.iter().any(|attempt| {
+                matches!(
+                    attempt.error_code.as_deref(),
+                    Some("model.input_budget" | "model.input_usage_unavailable")
+                )
+            }) {
+                bail!(
+                    "{} stopped at input admission; keep its original call log for diagnostics. No model-response scenario was written.",
+                    path.display()
+                );
+            }
             kept.push(log);
         }
     }

@@ -317,6 +317,34 @@ export function installMockIpc(): void {
   const sourceService = sourceMock(params);
   const g12Mode = params.get("g12");
   const callMode = params.get("call");
+  let restoreRevision = 1;
+  let restoreApplied = false;
+  const restorePreview = (): import("./bindings.gen").RestorationSelection => ({
+    path: "/projects/copied-onboarding",
+    preview: {
+      id: String(restoreRevision).repeat(64),
+      resuming: !restoreApplied && params.get("restore") === "resume",
+      actions:
+        params.get("restore") === "clean" || restoreApplied
+          ? []
+          : [
+              {
+                path: ".qboot/knowledge/objects/" + "a".repeat(64),
+                directory: false,
+                fromMode: 0o644,
+                toMode: 0o600,
+                reason: "Keep the verified saved question record private",
+              },
+              {
+                path: ".qboot/knowledge/receipts",
+                directory: true,
+                fromMode: null,
+                toMode: 0o700,
+                reason: "Saved history confirms this required folder has no missing records",
+              },
+            ],
+    },
+  });
   const base =
     variant === "sources"
       ? sourcesBoot
@@ -734,6 +762,31 @@ export function installMockIpc(): void {
           if (command.type === "start_layer" && interviewStartBoot.project)
             return push(interviewStartBoot.project).then(() => ({ type: "done" }));
           return { type: "done" };
+        }
+        case "restoration_supported":
+          return params.get("restore") !== "unsupported";
+        case "choose_restoration":
+          if (params.get("restore") === "cancel") return null;
+          if (params.get("restore") === "invalid")
+            throw {
+              message:
+                "A retained project original is missing or changed. This copy cannot be restored.",
+            };
+          return restorePreview();
+        case "refresh_restoration":
+          restoreRevision++;
+          return restorePreview();
+        case "apply_restoration": {
+          const { path, previewId } = args as { path: string; previewId: string };
+          if (
+            path !== "/projects/copied-onboarding" ||
+            previewId !== String(restoreRevision).repeat(64)
+          )
+            throw { message: "This restoration preview is out of date." };
+          if (params.get("restore") === "stale" && restoreRevision === 1)
+            throw { message: "The project changed after this preview." };
+          restoreApplied = true;
+          return null;
         }
         case "recent_projects":
           return recent;

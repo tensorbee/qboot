@@ -41,6 +41,7 @@ import type {
   ProjectView,
   SettingValue,
   SettingsView,
+  RestorationSelection,
 } from "./bindings.gen";
 
 export const inTauri = (): boolean => isTauri();
@@ -85,6 +86,12 @@ export const ipc = {
   reveal: (path?: string) => invoke<null>("project_reveal", { path: path ?? null }),
   openProject: (path: string) => invoke<null>("open_project_path", { path }),
   openFolder: () => invoke<null>("open_folder"),
+  chooseRestoration: () => invoke<RestorationSelection | null>("choose_restoration"),
+  restorationSupported: () => invoke<boolean>("restoration_supported"),
+  refreshRestoration: (path: string) =>
+    invoke<RestorationSelection>("refresh_restoration", { path }),
+  applyRestoration: (path: string, previewId: string) =>
+    invoke<null>("apply_restoration", { path, previewId }),
   recentProjects: () => invoke<ProjectPeek[]>("recent_projects"),
   removeRecent: (path: string) => invoke<ProjectPeek[]>("remove_recent", { path }),
   contextMenu: (target: ContextTarget, path: string) =>

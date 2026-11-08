@@ -1,0 +1,13 @@
+{
+  "inspection": "Docker ownership and current use before any deletion",
+  "active_containers": 6,
+  "active_images": 6,
+  "active_volumes": 31,
+  "application_image_reclaimable_bytes": 0,
+  "build_cache_bytes": 80250000,
+  "build_cache_owner": "Not established as qboot; preserved",
+  "foreign_active_stacks": "cleanroom recovery/retention; preserved",
+  "git_worktrees": 1,
+  "unused_qboot_worktrees": 0,
+  "deleted_docker_resources": []
+}

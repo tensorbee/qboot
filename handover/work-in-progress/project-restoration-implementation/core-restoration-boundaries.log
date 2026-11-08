@@ -1,0 +1,15 @@
+   Compiling qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+   Compiling qboot-testkit v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-testkit)
+error[E0433]: cannot find type `CoreError` in this scope
+    --> crates/qboot-core/src/conduct/question_publication.rs:6685:102
+     |
+6685 | ...rupted,&preview.id,|at|if at==point {Err(CoreError::Refused("restore interruption".into()))} else {Ok(())});
+     |                                             ^^^^^^^^^ use of undeclared type `CoreError`
+     |
+help: consider importing this enum
+     |
+ 608 +     use crate::error::CoreError;
+     |
+
+For more information about this error, try `rustc --explain E0433`.
+error: could not compile `qboot-core` (lib test) due to 1 previous error

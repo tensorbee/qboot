@@ -1,0 +1,100 @@
+   Compiling qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+error[E0308]: mismatched types
+   --> crates/qboot-core/src/fsio/confined/transport.rs:91:55
+    |
+ 91 |         rustix::fs::fchmod(&child,Mode::from_raw_mode(mode)).map_err(|e|io(path,e))?;
+    |                                   ------------------- ^^^^ expected `u16`, found `u32`
+    |                                   |
+    |                                   arguments to this function are incorrect
+    |
+note: associated function defined here
+   --> /Users/atulsharma/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/rustix-1.1.5/src/backend/libc/fs/types.rs:197:18
+    |
+197 |     pub const fn from_raw_mode(st_mode: RawMode) -> Self {
+    |                  ^^^^^^^^^^^^^
+help: you can convert a `u32` to a `u16` and panic if the converted value doesn't fit
+    |
+ 91 |         rustix::fs::fchmod(&child,Mode::from_raw_mode(mode.try_into().unwrap())).map_err(|e|io(path,e))?;
+    |                                                           ++++++++++++++++++++
+
+error[E0308]: mismatched types
+   --> crates/qboot-core/src/fsio/confined/transport.rs:104:55
+    |
+104 |         rustix::fs::fchmod(&child,Mode::from_raw_mode(mode)).map_err(|e|io(path,e))?;
+    |                                   ------------------- ^^^^ expected `u16`, found `u32`
+    |                                   |
+    |                                   arguments to this function are incorrect
+    |
+note: associated function defined here
+   --> /Users/atulsharma/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/rustix-1.1.5/src/backend/libc/fs/types.rs:197:18
+    |
+197 |     pub const fn from_raw_mode(st_mode: RawMode) -> Self {
+    |                  ^^^^^^^^^^^^^
+help: you can convert a `u32` to a `u16` and panic if the converted value doesn't fit
+    |
+104 |         rustix::fs::fchmod(&child,Mode::from_raw_mode(mode.try_into().unwrap())).map_err(|e|io(path,e))?;
+    |                                                           ++++++++++++++++++++
+
+error[E0061]: this function takes 6 arguments but 5 arguments were supplied
+   --> crates/qboot-core/src/restoration/records.rs:90:9
+    |
+ 90 |         confined::write_mode(root,PENDING,&self.encoded()?,0o600,None)
+    |         ^^^^^^^^^^^^^^^^^^^^------------------------------------------ argument #6 of type `std::option::Option<u32>` is missing
+    |
+note: expected `Option<&WriteTags>`, found integer
+   --> crates/qboot-core/src/restoration/records.rs:90:60
+    |
+ 90 |         confined::write_mode(root,PENDING,&self.encoded()?,0o600,None)
+    |                                                            ^^^^^
+    = note: expected enum `std::option::Option<&WriteTags>`
+               found type `{integer}`
+note: function defined here
+   --> crates/qboot-core/src/fsio/confined.rs:229:8
+    |
+229 | pub fn write_mode(
+    |        ^^^^^^^^^^
+...
+233 |     tags: Option<&WriteTags>,
+    |     ------------------------
+234 |     creation_mode: Option<u32>,
+235 |     exact_mode: Option<u32>,
+    |     -----------------------
+help: provide the argument
+    |
+ 90 -         confined::write_mode(root,PENDING,&self.encoded()?,0o600,None)
+ 90 +         confined::write_mode(root, PENDING, &self.encoded()?, /* Option<&WriteTags> */, None, /* Option<u32> */)
+    |
+
+error[E0061]: this function takes 6 arguments but 5 arguments were supplied
+   --> crates/qboot-core/src/restoration/records.rs:102:19
+    |
+102 |             None=>confined::write_mode(root,&audit,&self.encoded()?,0o600,None)?,
+    |                   ^^^^^^^^^^^^^^^^^^^^----------------------------------------- argument #6 of type `std::option::Option<u32>` is missing
+    |
+note: expected `Option<&WriteTags>`, found integer
+   --> crates/qboot-core/src/restoration/records.rs:102:69
+    |
+102 |             None=>confined::write_mode(root,&audit,&self.encoded()?,0o600,None)?,
+    |                                                                     ^^^^^
+    = note: expected enum `std::option::Option<&WriteTags>`
+               found type `{integer}`
+note: function defined here
+   --> crates/qboot-core/src/fsio/confined.rs:229:8
+    |
+229 | pub fn write_mode(
+    |        ^^^^^^^^^^
+...
+233 |     tags: Option<&WriteTags>,
+    |     ------------------------
+234 |     creation_mode: Option<u32>,
+235 |     exact_mode: Option<u32>,
+    |     -----------------------
+help: provide the argument
+    |
+102 -             None=>confined::write_mode(root,&audit,&self.encoded()?,0o600,None)?,
+102 +             None=>confined::write_mode(root, &audit, &self.encoded()?, /* Option<&WriteTags> */, None, /* Option<u32> */)?,
+    |
+
+Some errors have detailed explanations: E0061, E0308.
+For more information about an error, try `rustc --explain E0061`.
+error: could not compile `qboot-core` (lib) due to 4 previous errors

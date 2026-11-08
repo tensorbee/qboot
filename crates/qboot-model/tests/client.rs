@@ -75,6 +75,179 @@ async fn run(
         .await
 }
 
+#[tokio::test]
+async fn bounded_calls_refuse_complete_schema_and_retry_context_before_sending() {
+    use qboot_model::CallLimits;
+    let server = mock(vec![ScriptedCall::new("interviewer", QUESTIONS)]).await;
+    let logs = tempfile::tempdir().unwrap();
+    let client = client_for(&server, native(), Some(logs.path()));
+    let result = client
+        .chat_json_with_limits::<Value>(
+            request(),
+            &NoValidation,
+            &EventSink::none(),
+            CancellationToken::new(),
+            CallLimits {
+                scope: Some("bounded-unit"),
+                input_tokens: Some(50),
+            },
+        )
+        .await;
+    assert!(
+        matches!(result, Err(ModelError::InputBudget { budget: 50, .. })),
+        "{result:?}"
+    );
+    assert!(
+        server.requests().is_empty(),
+        "the native schema itself must be charged"
+    );
+    let path = std::fs::read_dir(logs.path())
+        .unwrap()
+        .next()
+        .unwrap()
+        .unwrap()
+        .path();
+    let log: CallLog = serde_json::from_slice(&std::fs::read(path).unwrap()).unwrap();
+    assert_eq!(log.input_limit_tokens, Some(50));
+    assert_eq!(log.error_code.as_deref(), Some("model.input_budget"));
+    assert!(log.parsed.is_none());
+}
+
+#[tokio::test]
+async fn bounded_call_cannot_accept_missing_usage_but_legacy_calls_keep_estimates() {
+    use qboot_model::CallLimits;
+    let mut missing = ScriptedCall::new("interviewer", QUESTIONS);
+    missing.faults.push(Fault::NoUsage);
+    let server = mock(vec![missing.clone(), missing]).await;
+    let client = client_for(&server, native(), None);
+    let result = client
+        .chat_json_with_limits::<Value>(
+            request(),
+            &NoValidation,
+            &EventSink::none(),
+            CancellationToken::new(),
+            CallLimits {
+                scope: Some("bounded-unit"),
+                input_tokens: Some(6000),
+            },
+        )
+        .await;
+    assert!(
+        matches!(result, Err(ModelError::InputUsageUnavailable)),
+        "{result:?}"
+    );
+    assert_eq!(
+        server.requests().len(),
+        1,
+        "missing usage cannot trigger an output repair"
+    );
+    let legacy = run(&client, &NoValidation).await.unwrap();
+    assert!(legacy.usage.estimated);
+    assert_eq!(server.requests().len(), 2);
+}
+
+#[tokio::test]
+async fn bounded_calls_recheck_corrective_retry_messages() {
+    use qboot_model::CallLimits;
+    let invalid = format!("{{\"unrecognised\":\"{}\"}}", "x".repeat(10000));
+    let server = mock(vec![ScriptedCall::new("interviewer", &invalid)]).await;
+    let client = client_for(&server, native(), None);
+    let result = client
+        .chat_json_with_limits::<Value>(
+            request(),
+            &NoValidation,
+            &EventSink::none(),
+            CancellationToken::new(),
+            CallLimits {
+                scope: None,
+                input_tokens: Some(2500),
+            },
+        )
+        .await;
+    assert!(
+        matches!(result, Err(ModelError::InputBudget { budget: 2500, .. })),
+        "{result:?}"
+    );
+    assert_eq!(
+        server.requests().len(),
+        1,
+        "the enlarged corrective retry must not be sent"
+    );
+}
+
+#[tokio::test]
+async fn bounded_calls_reject_reported_overflow_or_over_budget_usage_without_retry() {
+    use qboot_model::CallLimits;
+    for (reported, code) in [
+        (6001, "model.input_budget"),
+        (u64::from(u32::MAX) + 1, "model.input_usage_unavailable"),
+        (0, "model.input_usage_unavailable"),
+    ] {
+        let mut call = ScriptedCall::new("interviewer", QUESTIONS);
+        call.faults.push(Fault::UsagePromptTokens(reported));
+        let server = mock(vec![call]).await;
+        let logs = tempfile::tempdir().unwrap();
+        let client = client_for(&server, native(), Some(logs.path()));
+        let result = client
+            .chat_json_with_limits::<Value>(
+                request(),
+                &NoValidation,
+                &EventSink::none(),
+                CancellationToken::new(),
+                CallLimits {
+                    scope: Some("bounded-usage"),
+                    input_tokens: Some(6000),
+                },
+            )
+            .await;
+        let error = result.unwrap_err();
+        assert_eq!(error.code(), code);
+        assert!(!error.is_output_error());
+        assert_eq!(server.requests().len(), 1);
+        let path = std::fs::read_dir(logs.path())
+            .unwrap()
+            .next()
+            .unwrap()
+            .unwrap()
+            .path();
+        let log: CallLog = serde_json::from_slice(&std::fs::read(path).unwrap()).unwrap();
+        assert_eq!(log.status, CallStatus::Failed);
+        assert_eq!(log.error_code.as_deref(), Some(code));
+        assert_eq!(log.attempts.len(), 1);
+        assert_eq!(log.attempts[0].raw, QUESTIONS);
+        assert!(log.parsed.is_none());
+    }
+}
+
+#[tokio::test]
+async fn bounded_calls_preserve_valid_measured_results_and_their_limits() {
+    use qboot_model::CallLimits;
+    let server = mock(vec![ScriptedCall::new("interviewer", QUESTIONS)]).await;
+    let logs = tempfile::tempdir().unwrap();
+    let client = client_for(&server, native(), Some(logs.path()));
+    let result = client
+        .chat_json_with_limits::<Value>(
+            request(),
+            &NoValidation,
+            &EventSink::none(),
+            CancellationToken::new(),
+            CallLimits {
+                scope: Some("bounded-positive"),
+                input_tokens: Some(6000),
+            },
+        )
+        .await
+        .unwrap();
+    assert!(!result.usage.estimated);
+    assert!(result.usage.prompt_tokens > 0 && result.usage.prompt_tokens <= 6000);
+    let log: CallLog =
+        serde_json::from_slice(&std::fs::read(result.log_path.unwrap()).unwrap()).unwrap();
+    assert_eq!(log.input_limit_tokens, Some(6000));
+    assert_eq!(log.status, CallStatus::Ok);
+    assert!(log.parsed.is_some());
+    assert_eq!(server.requests().len(), 1);
+}
+
 async fn mock(calls: Vec<ScriptedCall>) -> MockServer {
     MockServer::start(Scenario::new(calls)).await.expect("mock")
 }

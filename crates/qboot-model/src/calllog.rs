@@ -41,6 +41,8 @@ pub struct CallLog {
     pub call_id: String,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub scope: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub input_limit_tokens: Option<u32>,
     pub role: String,
     pub schema: Option<String>,
     pub model: String,
@@ -87,6 +89,7 @@ mod tests {
         let log = CallLog {
             call_id: "01JB0000000000000000000000".into(),
             scope: None,
+            input_limit_tokens: None,
             role: "interviewer".into(),
             schema: Some("question_batch".into()),
             model: "qwen".into(),

@@ -1,0 +1,119 @@
+$ playwright test restoration.spec.ts --project=webkit --workers=2 --grep 'starts with an explicit' --repeat-each=3
+[WebServer] (node:20111) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] $ vite build --mode e2e --outDir dist-e2e
+[WebServer] (node:20133) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] [plugin builtin:vite-reporter] 
+[WebServer] (!) Some chunks are larger than 500 kB after minification. Consider:
+[WebServer] - Using dynamic import() to code-split the application
+[WebServer] - Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+[WebServer] - Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+[WebServer] (node:20142) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] $ vite preview --mode e2e --outDir dist-e2e --port 4317 --strictPort
+[WebServer] (node:20165) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 3 tests using 2 workers
+
+(node:20172) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:20171) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘  2 [webkit] › e2e/restoration.spec.ts:5:1 › copied project restoration starts with an explicit preview action (629ms)
+  ✘  1 [webkit] › e2e/restoration.spec.ts:5:1 › copied project restoration starts with an explicit preview action (630ms)
+(node:20201) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘  3 [webkit] › e2e/restoration.spec.ts:5:1 › copied project restoration starts with an explicit preview action (546ms)
+
+
+  1) [webkit] › e2e/restoration.spec.ts:5:1 › copied project restoration starts with an explicit preview action 
+
+    Error: [{"id":"color-contrast","nodes":[{"target":["h1"],"checks":[{"id":"color-contrast","data":{"fgColor":"#000000","bgColor":"#0a0a0a","contrastRatio":1.06,"fontSize":"33.0pt (44px)","fontWeight":"bold","messageKey":null,"expectedContrastRatio":"3:1"}}]}]}]
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "color-contrast: h1",
+    + ]
+
+       at helpers.ts:36
+
+      34 |       })),
+      35 |     ),
+    > 36 |   ).toEqual([]);
+         |     ^
+      37 | }
+      38 |
+      39 | /** Nothing scrolls horizontally and nothing is cut off at the window edges. */
+        at expectAccessible (/Users/atulsharma/Documents/projects/tensorbee/qboot/app/e2e/helpers.ts:36:5)
+        at /Users/atulsharma/Documents/projects/tensorbee/qboot/app/e2e/restoration.spec.ts:8:3
+
+    Error Context: test-results/restoration-copied-project-4a33e--an-explicit-preview-action-webkit/error-context.md
+
+  2) [webkit] › e2e/restoration.spec.ts:5:1 › copied project restoration starts with an explicit preview action 
+
+    Error: [{"id":"color-contrast","nodes":[{"target":["h1"],"checks":[{"id":"color-contrast","data":{"fgColor":"#000000","bgColor":"#0a0a0a","contrastRatio":1.06,"fontSize":"33.0pt (44px)","fontWeight":"bold","messageKey":null,"expectedContrastRatio":"3:1"}}]}]}]
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "color-contrast: h1",
+    + ]
+
+       at helpers.ts:36
+
+      34 |       })),
+      35 |     ),
+    > 36 |   ).toEqual([]);
+         |     ^
+      37 | }
+      38 |
+      39 | /** Nothing scrolls horizontally and nothing is cut off at the window edges. */
+        at expectAccessible (/Users/atulsharma/Documents/projects/tensorbee/qboot/app/e2e/helpers.ts:36:5)
+        at /Users/atulsharma/Documents/projects/tensorbee/qboot/app/e2e/restoration.spec.ts:8:3
+
+    Error Context: test-results/restoration-copied-project-4a33e--an-explicit-preview-action-webkit-repeat1/error-context.md
+
+  3) [webkit] › e2e/restoration.spec.ts:5:1 › copied project restoration starts with an explicit preview action 
+
+    Error: [{"id":"color-contrast","nodes":[{"target":["h1"],"checks":[{"id":"color-contrast","data":{"fgColor":"#000000","bgColor":"#0a0a0a","contrastRatio":1.06,"fontSize":"33.0pt (44px)","fontWeight":"bold","messageKey":null,"expectedContrastRatio":"3:1"}}]}]}]
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "color-contrast: h1",
+    + ]
+
+       at helpers.ts:36
+
+      34 |       })),
+      35 |     ),
+    > 36 |   ).toEqual([]);
+         |     ^
+      37 | }
+      38 |
+      39 | /** Nothing scrolls horizontally and nothing is cut off at the window edges. */
+        at expectAccessible (/Users/atulsharma/Documents/projects/tensorbee/qboot/app/e2e/helpers.ts:36:5)
+        at /Users/atulsharma/Documents/projects/tensorbee/qboot/app/e2e/restoration.spec.ts:8:3
+
+    Error Context: test-results/restoration-copied-project-4a33e--an-explicit-preview-action-webkit-repeat2/error-context.md
+
+  3 failed
+    [webkit] › e2e/restoration.spec.ts:5:1 › copied project restoration starts with an explicit preview action 
+    [webkit] › e2e/restoration.spec.ts:5:1 › copied project restoration starts with an explicit preview action 
+    [webkit] › e2e/restoration.spec.ts:5:1 › copied project restoration starts with an explicit preview action 
+[ELIFECYCLE] Command failed with exit code 1.

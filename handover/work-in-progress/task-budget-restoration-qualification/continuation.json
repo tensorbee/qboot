@@ -1,0 +1,32 @@
+{
+  "state": "Full CI and native validation passed; frozen population unchanged",
+  "baseCommit": "b6372fc5dd09bc4c2e6ce4fd54196bf51c726297",
+  "sourceInputs": 775,
+  "sourceManifestSha256": "560b5dd28436111d0e8e6c1a85194026361c7f464ade7c106ec7ff2d2cf0df32",
+  "fullCILog": "full-ci.log",
+  "nativeBuildPassed": true,
+  "bundleMiBBeforeSigning": 27.31,
+  "nativeStrictLocalSignaturePassed": true,
+  "realEmbeddedJobs": [
+    "PDF: 2 pages",
+    "DOCX: 3 paragraphs"
+  ],
+  "currentChanges": [
+    "Scoped complete model inputs limited to 6000 tokens including schema/retries, with measured usage required",
+    "Explicit copied-project restoration preview/apply/recovery; no automatic repair on ordinary/read-only open",
+    "Welcome accessible-name and startup heading contrast fixes"
+  ],
+  "implementationEvidence": "../project-restoration-implementation/",
+  "modelBudgetEvidence": "../microtask-input-limits-continuation/",
+  "QwenAcceptedHelpers": 6,
+  "QwenWholeFeatureQualified": false,
+  "automaticFeaturePlanningImplemented": false,
+  "productionGenerationAndTypedActivation": false,
+  "M11Complete": false,
+  "originalSmtpPilot": "Stopped; unchanged",
+  "next": "Finish required CI, verify frozen population, update handovers and commit exact reviewed changes; continue approved M11 vertical slice. No push/merge/tag.",
+  "fullCIPassed": true,
+  "ciSeconds": 1695.7,
+  "curatedHandoversUpdated": true,
+  "writeTiming": "Before the authorized local commit; consult Git HEAD for the final commit identity."
+}

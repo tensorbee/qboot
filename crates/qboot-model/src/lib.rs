@@ -19,7 +19,9 @@ pub mod tokens;
 pub mod validate;
 
 pub use capabilities::{Capabilities, ReasoningMode, StructuredOutput};
-pub use client::{CallId, ChatRequest, ChatResult, Client, RetryPolicy, TextChat, Usage};
+pub use client::{
+    CallId, CallLimits, ChatRequest, ChatResult, Client, RetryPolicy, TextChat, Usage,
+};
 pub use config::{ModelConfig, ServerProfile};
 pub use error::ModelError;
 pub use events::{EventSink, ModelEvent};

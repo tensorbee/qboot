@@ -1,0 +1,14 @@
+$ eslint . && stylelint "src/**/*.css"
+
+src/styles/app.css
+  1205:1  ✖  Expected empty line before rule  rule-empty-line-before
+  1208:1  ✖  Expected empty line before rule  rule-empty-line-before
+  1216:1  ✖  Expected empty line before rule  rule-empty-line-before
+  1221:1  ✖  Expected empty line before rule  rule-empty-line-before
+  1226:1  ✖  Expected empty line before rule  rule-empty-line-before
+  1229:1  ✖  Expected empty line before rule  rule-empty-line-before
+
+✖ 6 problems (6 errors, 0 warnings)
+  6 errors potentially fixable with the "--fix" option.
+
+[ELIFECYCLE] Command failed with exit code 2.

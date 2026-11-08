@@ -15,6 +15,7 @@ use std::{
 
 mod append;
 pub(crate) mod inventory;
+pub(crate) mod transport;
 pub(crate) use append::{append_baseline, append_checked};
 
 /// Inspect a destination without following any path-component links.

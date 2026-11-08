@@ -88,6 +88,12 @@ drafting: DraftingView | null, };
 
 export type ProjectView = { project: ProjectSnapshot, currentLayer: Layer | null, nextStep: NextStep | null, };
 
+export type RestorationAction = { path: string, directory: boolean, fromMode: number | null, toMode: number, reason: string, };
+
+export type RestorationPreview = { id: string, actions: Array<RestorationAction>, resuming: boolean, };
+
+export type RestorationSelection = { path: string, preview: RestorationPreview, };
+
 export type WindowKind = "welcome" | "project";
 
 export type Platform = "macos" | "linux" | "other";

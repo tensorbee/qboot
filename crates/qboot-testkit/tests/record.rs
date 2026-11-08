@@ -103,6 +103,7 @@ fn call(
     CallLog {
         call_id: id.into(),
         scope: None,
+        input_limit_tokens: None,
         role: role.into(),
         schema: Some("question_batch".into()),
         model: "qwen".into(),
@@ -122,6 +123,32 @@ fn write_log(dir: &Path, log: &CallLog) {
 
 fn opts() -> RecordOptions {
     RecordOptions::default()
+}
+
+#[test]
+fn input_admission_failures_are_not_exported_as_fake_http_model_responses() {
+    for code in ["model.input_budget", "model.input_usage_unavailable"] {
+        let calls = tempfile::tempdir().unwrap();
+        let output = tempfile::tempdir().unwrap();
+        let out = output.path().join("scenario");
+        let mut log = call(
+            "01BUDGET0000000000000000000",
+            "implementer",
+            "2026-11-08T00:00:00Z",
+            CallStatus::Failed,
+            vec![attempt(1, json!({"messages":[]}), Some(code), "")],
+            None,
+            Some(code),
+        );
+        log.input_limit_tokens = Some(6000);
+        write_log(calls.path(), &log);
+        let result = record(calls.path(), &out, &opts());
+        assert!(result.is_err(), "{code}: {result:?}");
+        assert!(
+            !out.exists(),
+            "refusal must happen before any scenario files are created"
+        );
+    }
 }
 
 fn record_scenario_bin() -> PathBuf {

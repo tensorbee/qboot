@@ -1,0 +1,89 @@
+{
+  "status": "Read-only implementation assessment while 775 frozen inputs are under CI; no new feature authority is implemented by this record",
+  "priority": "Complete the intent/interview/reviewed-LLD/automatically precise task/Qwen-only implementation vertical slice before broad wiki/adapters/screens, as already recorded in M11-EXECUTION-PLAN.md",
+  "observations": [
+    {
+      "fact": "Feature design publication is a private immutable proposal and always records missing plan/assurance authority as a blocker",
+      "source": "crates/qboot-core/src/feature_design/proposal.rs"
+    },
+    {
+      "fact": "AcceptedPlan currently has only a sprint0 resolver; History and plan_record still select Sprint 0 authority",
+      "sources": [
+        "crates/qboot-core/src/execution/plan.rs",
+        "crates/qboot-core/src/execution.rs"
+      ]
+    },
+    {
+      "fact": "Complete serialized-request admission and measured-usage refusal currently apply when callers explicitly select CallLimits; code calls select 6000 for edit-scoped tasks",
+      "sources": [
+        "crates/qboot-model/src/client.rs",
+        "crates/qboot-core/src/conduct/code.rs"
+      ]
+    },
+    {
+      "fact": "Canonical runtime records and LLD for later plans belong under sprints/sprint-N; compatibility exports confer no authority",
+      "source": "spec/16-sprint-execution.md"
+    }
+  ],
+  "next_coherent_units": [
+    "Resolve a retained feature proposal with exact candidate, packet, complete review/question assessments and original witnesses; a JSON file or Accepted label alone cannot grant authority",
+    "Promote reviewed LLD and propose literal task boundaries with applicable skill/guard duties through the existing canonical publication owner; unresolved questions/upstream changes remain blockers",
+    "Obtain exact source spans through qboot-generated bounded observations, not developer-written helper cards or filename-only guesses",
+    "Approve an exact versioned feature plan and carry predecessor history and all frozen tests/checkers into its serial execution",
+    "Apply complete input and changed-line limits to every generated microtask kind, including new-file tasks without edit_scope; the model must not evade limits by omitting a scope",
+    "Complete event-aware typed intake and cited synthesis without fabricating question identities; production activation remains off until lifecycle and recovery controls pass"
+  ],
+  "planned_negative_controls": [
+    "Changed packet/candidate/private proposal after preview cannot be adopted as a new baseline",
+    "Missing mandatory review unit, invalid source quote, unknown applicability, zero subjects, skipped checker or changed checker blocks approval/completion",
+    "Plan replacement cannot reset known history, drop inherited frozen tests or treat old execution as belonging to a new plan",
+    "Oversized complete request, native schema or corrective retry must split/escalate rather than truncate normative context",
+    "A request in a lower configured model budget should be checked against that effective per-role budget as well as the 6000 ceiling; investigate before claiming all microtask budget cases complete"
+  ],
+  "budget_followup_status": "The last lower-model-budget control is a proposed additional oracle from code inspection, not a demonstrated failure or new qualified fix",
+  "source_versions": [
+    {
+      "path": "spec/16-sprint-execution.md",
+      "sha256": "e311f64bff021203eeb2a24d0fa88e67ebd1551c8952b19ebdbea7ffcefd787a"
+    },
+    {
+      "path": "spec/17-project-knowledge.md",
+      "sha256": "6a8e04e8c441ca5d62784be7f4db4b5368c857e8ae5b9ab7d1964010627832d6"
+    },
+    {
+      "path": "crates/qboot-core/src/feature_design.rs",
+      "sha256": "1f01790785628a9bacd2800d486bcc7f94a1151074c767ffd5ea2ad71d7ed757"
+    },
+    {
+      "path": "crates/qboot-core/src/feature_design/packet.rs",
+      "sha256": "62b25e18641289e275b4f493c79f697a3660bb9c8cf085f0ab1bced96637e9d7"
+    },
+    {
+      "path": "crates/qboot-core/src/feature_design/proposal.rs",
+      "sha256": "1a632623d2b923fa95574e98c86cd77271a9a302288c89eadb6abb6d2a64f106"
+    },
+    {
+      "path": "crates/qboot-core/src/execution/plan.rs",
+      "sha256": "520f5584e6edf720e3f3ad28091e20b7566005ffe675c65047c7abf7410ebc48"
+    },
+    {
+      "path": "crates/qboot-core/src/execution.rs",
+      "sha256": "85fd641e9be16c9d6f625032ff0e7ceb590383fb6f154330a8d0f87db30e0f80"
+    },
+    {
+      "path": "crates/qboot-core/src/conduct/code.rs",
+      "sha256": "9a6a4b84f2949a44d6cb5baff97d0bab53117465d4349946537bd53ceb30db90"
+    },
+    {
+      "path": "crates/qboot-model/src/client.rs",
+      "sha256": "896066f63544a457d3d7cadabfb367be0d4accdeab6117f10dc12b3914647050"
+    },
+    {
+      "path": "crates/qboot-model/src/config.rs",
+      "sha256": "5390dc968d902fecbc6443985e35adad864c8e8f2489eff868fb3532234fefe5"
+    }
+  ],
+  "M11Complete": false,
+  "QwenWholeFeatureQualified": false,
+  "productionGenerationAndTypedActivation": false
+}

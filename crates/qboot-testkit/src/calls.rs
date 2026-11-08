@@ -25,6 +25,7 @@ pub fn write(root: &Path) -> std::io::Result<()> {
     CallLog {
         call_id: "01M60000000000000000000000".into(),
         scope: None,
+        input_limit_tokens: None,
         role: "interviewer".into(),
         schema: Some("question_batch".into()),
         model: "qwen".into(),

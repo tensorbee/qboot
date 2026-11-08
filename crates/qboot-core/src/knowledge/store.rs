@@ -379,10 +379,27 @@ pub struct Store {
 }
 
 impl Store {
+    /// Referenced retained bytes, after the ordinary journal verifier succeeded.
+    /// This reports closure only; it grants no write or restoration authority.
+    pub(crate) fn transport_references(&self) -> BTreeSet<String> {
+        let mut paths = BTreeSet::new();
+        for receipt in &self.history {
+            paths.insert(format!(".qboot/knowledge/receipts/{}", receipt.name()));
+            paths.insert(format!(
+                ".qboot/knowledge/objects/{}",
+                receipt.body.original_sha256
+            ));
+            if let Some(text) = &receipt.body.text {
+                paths.insert(format!(".qboot/knowledge/objects/{}", text.object_sha256));
+            }
+        }
+        paths
+    }
     pub fn open_read(root: &Path) -> Result<Self, CoreError> {
         Self::open(root, false)
     }
     pub fn open_write(root: &Path) -> Result<Self, CoreError> {
+        crate::restoration::ensure_clear(root)?;
         Self::open(root, true)
     }
     fn open(root: &Path, write: bool) -> Result<Self, CoreError> {

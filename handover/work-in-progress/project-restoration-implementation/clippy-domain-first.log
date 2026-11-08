@@ -1,0 +1,68 @@
+    Checking qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+error: this `if` statement can be collapsed
+   --> crates/qboot-core/src/restoration/records.rs:143:24
+    |
+143 |                   } else if let Some(before) = expected.get_mut(&action.path) {
+    |  ________________________^
+144 | |                     if current.mode == action.to_mode {
+145 | |                         before.mode = action.to_mode;
+146 | |                     }
+147 | |                 }
+    | |_________________^
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#collapsible_if
+    = note: `-D clippy::collapsible-if` implied by `-D warnings`
+    = help: to override `-D warnings` add `#[allow(clippy::collapsible_if)]`
+help: collapse nested if block
+    |
+143 ~                 } else if let Some(before) = expected.get_mut(&action.path)
+144 ~                     && current.mode == action.to_mode {
+145 |                         before.mode = action.to_mode;
+146 ~                     }
+    |
+
+error: this `if` statement can be collapsed
+  --> crates/qboot-core/src/restoration/verification.rs:40:9
+   |
+40 | /         if let Some((old_mask, old_bits, _)) = self.0.get(path) {
+41 | |             if (old_bits ^ bits) & old_mask & mask != 0 {
+42 | |                 return Err(refused(format!(
+43 | |                     "Conflicting recorded permissions for {path}."
+...  |
+46 | |         }
+   | |_________^
+   |
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#collapsible_if
+help: collapse nested if block
+   |
+40 ~         if let Some((old_mask, old_bits, _)) = self.0.get(path)
+41 ~             && (old_bits ^ bits) & old_mask & mask != 0 {
+42 |                 return Err(refused(format!(
+43 |                     "Conflicting recorded permissions for {path}."
+44 |                 )));
+45 ~             }
+   |
+
+error: this `if` statement can be collapsed
+  --> crates/qboot-core/src/restoration/verification.rs:73:5
+   |
+73 | /     if let Some((hash, mode)) = value.as_str().and_then(|s| s.rsplit_once(':')) {
+74 | |         if let Ok(mode) = u32::from_str_radix(mode, 8) {
+75 | |             modes.add(
+76 | |                 snapshot,
+...  |
+84 | |     }
+   | |_____^
+   |
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#collapsible_if
+help: collapse nested if block
+   |
+73 ~     if let Some((hash, mode)) = value.as_str().and_then(|s| s.rsplit_once(':'))
+74 ~         && let Ok(mode) = u32::from_str_radix(mode, 8) {
+75 |             modes.add(
+...
+82 |             )?;
+83 ~         }
+   |
+
+error: could not compile `qboot-core` (lib) due to 3 previous errors

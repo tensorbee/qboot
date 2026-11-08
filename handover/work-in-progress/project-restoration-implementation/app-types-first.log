@@ -1,0 +1,7 @@
+$ tsc --noEmit
+src/ipc/client.ts(44,3): error TS2305: Module '"./bindings.gen"' has no exported member 'RestorationSelection'.
+src/ipc/mock.ts(322,55): error TS2694: Namespace '"/Users/atulsharma/Documents/projects/tensorbee/qboot/app/src/ipc/bindings.gen"' has no exported member 'RestorationSelection'.
+src/screens/Restoration.tsx(4,15): error TS2305: Module '"../ipc/bindings.gen"' has no exported member 'RestorationSelection'.
+src/screens/Restoration.tsx(95,39): error TS7006: Parameter 'action' implicitly has an 'any' type.
+src/screens/Welcome.tsx(15,28): error TS2305: Module '"../ipc/bindings.gen"' has no exported member 'RestorationSelection'.
+[ELIFECYCLE] Command failed with exit code 2.

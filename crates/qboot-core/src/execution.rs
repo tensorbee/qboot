@@ -53,6 +53,15 @@ impl DesignInputs {
         let mut policy = BTreeMap::new();
         for (name, source) in [
             ("execution", include_str!("execution.rs")),
+            ("restoration", include_str!("restoration.rs")),
+            (
+                "restoration_verification",
+                include_str!("restoration/verification.rs"),
+            ),
+            (
+                "restoration_records",
+                include_str!("restoration/records.rs"),
+            ),
             ("plan_authority", include_str!("execution/plan.rs")),
             ("review", include_str!("review.rs")),
             ("feature_design_sources", include_str!("feature_design.rs")),
@@ -84,6 +93,18 @@ impl DesignInputs {
             (
                 "model_client",
                 include_str!("../../qboot-model/src/client.rs"),
+            ),
+            (
+                "model_errors",
+                include_str!("../../qboot-model/src/error.rs"),
+            ),
+            (
+                "model_call_log",
+                include_str!("../../qboot-model/src/calllog.rs"),
+            ),
+            (
+                "model_tokens",
+                include_str!("../../qboot-model/src/tokens.rs"),
             ),
             (
                 "model_configuration",
@@ -272,6 +293,10 @@ impl DesignInputs {
             ("confined_io", include_str!("fsio/confined.rs")),
             ("confined_append", include_str!("fsio/confined/append.rs")),
             ("code_inventory", include_str!("fsio/confined/inventory.rs")),
+            (
+                "restoration_snapshot",
+                include_str!("fsio/confined/transport.rs"),
+            ),
             ("init", include_str!("init.rs")),
             ("init_plan", include_str!("init/plan.rs")),
             ("init_receipt", include_str!("init/receipt.rs")),

@@ -6617,6 +6617,379 @@ mod tests {
         assert_eq!(server.requests().len(), 3);
     }
 
+    #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+    async fn explicit_transport_preview_verifies_a_real_git_copy_without_changing_it() {
+        let (temp, engine, server, command) = ready_selected_finding().await;
+        let root = temp.path().join("project");
+        engine.run(command).await.unwrap();
+        drop(engine);
+        transport_git(&root, &["init", "-q"]);
+        transport_git(&root, &["add", "-f", "."]);
+        transport_git(&root, &["commit", "-q", "-m", "Restore preview fixture"]);
+        let cloned = temp.path().join("copy");
+        transport_git(
+            temp.path(),
+            &[
+                "clone",
+                "--no-local",
+                &root.to_string_lossy(),
+                &cloned.to_string_lossy(),
+            ],
+        );
+        let unreferenced = format!(
+            ".qboot/knowledge/objects/{}",
+            crate::hash::sha256_hex(b"Unreferenced retained bytes")
+        );
+        fs::write(cloned.join(&unreferenced), b"Unreferenced retained bytes").unwrap();
+        {
+            use std::os::unix::fs::PermissionsExt;
+            fs::set_permissions(
+                cloned.join(&unreferenced),
+                fs::Permissions::from_mode(0o644),
+            )
+            .unwrap();
+        }
+        let before = transport_tree(&cloned);
+        let preview = crate::restoration::preview(&cloned).unwrap();
+        assert!(
+            !preview.actions.is_empty(),
+            "real Git metadata loss needs an explicit plan"
+        );
+        assert_eq!(preview.id.len(), 64);
+        assert!(
+            preview
+                .actions
+                .iter()
+                .any(|a| a.path == ".qboot/knowledge/receipts")
+        );
+        assert!(
+            preview
+                .actions
+                .iter()
+                .any(|a| a.path.starts_with(".qboot/knowledge/objects/"))
+        );
+        assert!(
+            !preview.actions.iter().any(|a| a.path == unreferenced),
+            "a valid object filename is not authority for a real repair"
+        );
+        assert_eq!(
+            transport_tree(&cloned),
+            before,
+            "preview never changes the selected project"
+        );
+        let evidence = preview
+            .actions
+            .iter()
+            .find(|a| a.path.starts_with(".qboot/knowledge/objects/"))
+            .unwrap();
+        let retained = fs::read(cloned.join(&evidence.path)).unwrap();
+        fs::write(cloned.join(&evidence.path), b"Altered retained original").unwrap();
+        let altered = transport_tree(&cloned);
+        assert!(
+            crate::restoration::preview(&cloned).is_err(),
+            "a hash-shaped filename cannot authorize changed bytes"
+        );
+        assert_eq!(transport_tree(&cloned), altered);
+        fs::write(cloned.join(&evidence.path), retained).unwrap();
+        fs::write(cloned.join("outside-edit.txt"), "Keep this new file").unwrap();
+        let changed = transport_tree(&cloned);
+        assert!(
+            crate::restoration::apply(&cloned, &preview.id).is_err(),
+            "a stale population cannot use an old preview"
+        );
+        assert_eq!(transport_tree(&cloned), changed);
+        fs::remove_file(cloned.join("outside-edit.txt")).unwrap();
+        let preview = crate::restoration::preview(&cloned).unwrap();
+        assert!(crate::restoration::apply(&cloned, &"0".repeat(64)).is_err());
+        assert_eq!(
+            transport_tree(&cloned),
+            before,
+            "wrong preview cannot create an intent or acquire a lock"
+        );
+        crate::restoration::apply(&cloned, &preview.id).unwrap();
+        let restored = crate::knowledge::store::Store::open_read(&cloned).unwrap();
+        for question in &crate::project::Project::load(&cloned)
+            .unwrap()
+            .questions
+            .items
+        {
+            restored
+                .generated_question_pair(&question.id, "vision")
+                .unwrap();
+        }
+        for (path, (bytes, _)) in &before {
+            if !path.ends_with('/')
+                && !matches!(path.as_str(), ".qboot/lock" | ".qboot/knowledge/lock")
+            {
+                assert_eq!(
+                    &fs::read(cloned.join(path)).unwrap(),
+                    bytes,
+                    "restore preserves every input byte: {path}"
+                );
+            }
+        }
+        assert!(
+            crate::restoration::preview(&cloned)
+                .unwrap()
+                .actions
+                .is_empty()
+        );
+        {
+            use std::os::unix::fs::PermissionsExt;
+            assert_eq!(
+                fs::metadata(cloned.join(&unreferenced))
+                    .unwrap()
+                    .permissions()
+                    .mode()
+                    & 0o777,
+                0o644
+            );
+        }
+        assert_eq!(
+            server.requests().len(),
+            3,
+            "restoration never asks the model to recreate evidence"
+        );
+    }
+
+    #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+    async fn explicit_transport_restoration_resumes_at_boundaries_and_after_another_copy() {
+        let (temp, engine, server, command) = ready_selected_finding().await;
+        let root = temp.path().join("project");
+        engine.run(command).await.unwrap();
+        drop(engine);
+        transport_git(&root, &["init", "-q"]);
+        transport_git(&root, &["add", "-f", "."]);
+        transport_git(&root, &["commit", "-q", "-m", "Restore recovery fixture"]);
+        let copied = temp.path().join("copy");
+        transport_git(
+            temp.path(),
+            &[
+                "clone",
+                "--no-local",
+                &root.to_string_lossy(),
+                &copied.to_string_lossy(),
+            ],
+        );
+        let count = crate::restoration::preview(&copied).unwrap().actions.len();
+        assert!(count > 3);
+        for point in 0..=count + 1 {
+            let archive = temp.path().join(format!("boundary-{point}.tar"));
+            let interrupted = temp.path().join(format!("boundary-{point}"));
+            transport_archive(&copied, &archive, &interrupted);
+            let preview = crate::restoration::preview(&interrupted).unwrap();
+            let result = crate::restoration::apply_with(&interrupted, &preview.id, |at| {
+                if at == point {
+                    Err(crate::error::CoreError::Refused(
+                        "restore interruption".into(),
+                    ))
+                } else {
+                    Ok(())
+                }
+            });
+            assert!(
+                matches!(result,Err(ref e) if e.to_string().contains("restore interruption")),
+                "{point}: {result:?}"
+            );
+            let before = transport_tree(&interrupted);
+            assert!(
+                Engine::open(&interrupted, false).is_err(),
+                "ordinary opening cannot steal the metadata intent"
+            );
+            let _ = Engine::open(&interrupted, true);
+            assert_eq!(
+                transport_tree(&interrupted),
+                before,
+                "read-only opening cannot resume metadata repairs"
+            );
+            let restored = temp.path().join(format!("second-copy-{point}"));
+            transport_archive(
+                &interrupted,
+                &temp.path().join(format!("second-{point}.tar")),
+                &restored,
+            );
+            let next = crate::restoration::preview(&restored).unwrap();
+            assert!(next.resuming);
+            assert_ne!(
+                next.id, preview.id,
+                "preview binds the selected physical copy"
+            );
+            if point == 1 {
+                fs::write(restored.join("outside-edit.txt"), "Keep outside changes").unwrap();
+                let changed = transport_tree(&restored);
+                assert!(crate::restoration::preview(&restored).is_err());
+                assert_eq!(transport_tree(&restored), changed);
+                fs::remove_file(restored.join("outside-edit.txt")).unwrap();
+                let next = crate::restoration::preview(&restored).unwrap();
+                let before_identity_change = transport_tree(&restored);
+                let same_bytes = fs::read(restored.join(crate::project::STATE)).unwrap();
+                let result = crate::restoration::apply_with(&restored, &next.id, |at| {
+                    if at == 0 {
+                        let swap = restored.join(".qboot/state-swap");
+                        fs::write(&swap, &same_bytes).unwrap();
+                        {
+                            use std::os::unix::fs::PermissionsExt;
+                            let mode = fs::metadata(restored.join(crate::project::STATE))
+                                .unwrap()
+                                .permissions()
+                                .mode();
+                            fs::set_permissions(&swap, fs::Permissions::from_mode(mode)).unwrap();
+                        }
+                        fs::rename(swap, restored.join(crate::project::STATE)).unwrap();
+                    }
+                    Ok(())
+                });
+                assert!(
+                    matches!(result,Err(ref e) if e.to_string().contains("changed after recording")),
+                    "same bytes at a substituted inode must still stop active repairs: {result:?}"
+                );
+                assert_eq!(
+                    transport_tree(&restored),
+                    before_identity_change,
+                    "no further permission repair after outside replacement"
+                );
+            }
+            let next = crate::restoration::preview(&restored).unwrap();
+            crate::restoration::apply(&restored, &next.id).unwrap();
+            assert!(!crate::restoration::preview(&restored).unwrap().resuming);
+            assert!(Engine::open(&restored, false).is_ok());
+        }
+        assert_eq!(server.requests().len(), 3);
+    }
+
+    #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+    async fn explicit_transport_restoration_preserves_a_genuine_pending_publication() {
+        for point in [0, 3] {
+            let (temp, engine, server, command) = ready_selected_finding().await;
+            let root = temp.path().join("project");
+            *engine.inner.publication_fault.lock().unwrap() = Some(("vision".into(), point));
+            assert!(engine.run(command).await.is_err());
+            let pending = fs::read(root.join(crate::execution::publication::INTENT)).unwrap();
+            let value: serde_json::Value = serde_json::from_slice(&pending).unwrap();
+            drop(engine);
+            transport_git(&root, &["init", "-q"]);
+            transport_git(&root, &["add", "-f", "."]);
+            transport_git(&root, &["commit", "-q", "-m", "Pending restore fixture"]);
+            let copied = temp.path().join("copy");
+            transport_git(
+                temp.path(),
+                &[
+                    "clone",
+                    "--no-local",
+                    &root.to_string_lossy(),
+                    &copied.to_string_lossy(),
+                ],
+            );
+            let before = transport_tree(&copied);
+            let preview = crate::restoration::preview(&copied).unwrap();
+            assert_eq!(transport_tree(&copied), before);
+            crate::restoration::apply(&copied, &preview.id).unwrap();
+            assert_eq!(
+                fs::read(copied.join(crate::execution::publication::INTENT)).unwrap(),
+                pending,
+                "metadata restoration never rewrites canonical pending tokens"
+            );
+            for (path, (bytes, _)) in &before {
+                if !path.ends_with('/')
+                    && !matches!(path.as_str(), ".qboot/lock" | ".qboot/knowledge/lock")
+                {
+                    assert_eq!(&fs::read(copied.join(path)).unwrap(), bytes, "{path}");
+                }
+            }
+            let reopened = Engine::open(&copied, false).unwrap();
+            assert!(!crate::execution::publication::pending(&copied));
+            for output in value["body"]["writes"].as_array().unwrap() {
+                assert_eq!(
+                    fs::read(copied.join(output["path"].as_str().unwrap())).unwrap(),
+                    output["content"].as_str().unwrap().as_bytes()
+                );
+            }
+            assert!(!reopened.read_only());
+            assert_eq!(server.requests().len(), 3);
+        }
+    }
+
+    #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+    async fn explicit_transport_restoration_cannot_replace_missing_source_history_with_empty_history()
+     {
+        let (temp, engine, server, command) = ready_selected_finding().await;
+        let root = temp.path().join("project");
+        engine.run(command).await.unwrap();
+        fs::create_dir_all(root.join("docs/uploads")).unwrap();
+        fs::write(
+            root.join("docs/uploads/original.txt"),
+            "Original café statement.\r\n",
+        )
+        .unwrap();
+        let project = Project::load(&root).unwrap();
+        let catalogue = project.catalogue.as_ref().unwrap();
+        let owned = catalogue
+            .managed_hashes()
+            .into_iter()
+            .filter(|(path, _)| path.starts_with("docs/"))
+            .collect();
+        let mut store = crate::knowledge::store::Store::open_write(&root).unwrap();
+        let inventory = store
+            .refresh_tracked_documents(
+                &owned,
+                &crate::knowledge::store::WatchEpoch::default(),
+                &crate::knowledge::scan::Limits::default(),
+                "2026-11-08T12:00:00Z",
+                || catalogue.require_current(&root, &project.state),
+            )
+            .unwrap();
+        assert!(
+            inventory
+                .documents
+                .contains_key("docs/uploads/original.txt")
+        );
+        drop(store);
+        drop(engine);
+        transport_git(&root, &["init", "-q"]);
+        transport_git(&root, &["add", "-f", "."]);
+        transport_git(
+            &root,
+            &["commit", "-q", "-m", "Nonempty retained source history"],
+        );
+        let copied = temp.path().join("copy");
+        transport_git(
+            temp.path(),
+            &[
+                "clone",
+                "--no-local",
+                &root.to_string_lossy(),
+                &copied.to_string_lossy(),
+            ],
+        );
+        let receipts = copied.join(".qboot/knowledge/receipts");
+        let saved = temp.path().join("saved-receipts");
+        fs::rename(&receipts, &saved).unwrap();
+        let before = transport_tree(&copied);
+        assert!(
+            crate::restoration::preview(&copied).is_err(),
+            "known nonempty capture history cannot be recreated as an empty folder"
+        );
+        assert_eq!(transport_tree(&copied), before);
+        fs::rename(saved, receipts).unwrap();
+        let preview = crate::restoration::preview(&copied).unwrap();
+        assert!(
+            !preview
+                .actions
+                .iter()
+                .any(|a| a.path == ".qboot/knowledge/receipts" && a.directory)
+        );
+        crate::restoration::apply(&copied, &preview.id).unwrap();
+        let actual = crate::knowledge::store::Store::open_read(&copied).unwrap();
+        assert_eq!(actual.tracked_inventory().unwrap(), inventory);
+        assert_eq!(
+            actual
+                .load_original(&inventory.documents["docs/uploads/original.txt"].sha256)
+                .unwrap(),
+            "Original café statement.\r\n".as_bytes()
+        );
+        assert_eq!(server.requests().len(), 3);
+    }
+
     fn transport_command(command: &mut std::process::Command) {
         let result = command.output().unwrap();
         assert!(

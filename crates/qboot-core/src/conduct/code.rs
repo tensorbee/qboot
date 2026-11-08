@@ -257,6 +257,7 @@ impl Engine {
         crate::execution::TaskInputs::capture(project, &task.id)?;
         code_loop::exact::validate_scope(project, task).map_err(refused)?;
         let schema = code_loop::exact::schema(task, tests).map_err(refused)?;
+        let scoped = code_loop::exact::scope(task).map_err(refused)?.is_some();
         if let Some((ledger, _)) = &mut resume
             && !tests
             && let Some(witness) = &mut ledger.frozen_inputs
@@ -293,6 +294,9 @@ impl Engine {
             self.root(),
             if tests { "test-writer" } else { "implementer" },
         )?;
+        if scoped {
+            configuration::require_complete(&mut author);
+        }
         if schema == "code_change_exact" {
             author.system.push_str("\nThe engine selected the approved exact-edit protocol for this task. This overrides the default whole-file-only output instruction for scoped existing files: use edits with path, source_sha256 and exact old/new replacements. Full-file outputs remain available for declared new files. Follow the pinned literal scope and schema; never return a scoped file in files.");
         }
@@ -317,7 +321,8 @@ impl Engine {
         }
         let literal_inputs = (!literal_inputs.is_empty()).then(|| literal_inputs.join("\n\n"));
         let parameters = params(project, task);
-        let budget = client.config().prompt_budget(author.max_tokens);
+        let budget =
+            configuration::budget(client.config().prompt_budget(author.max_tokens), scoped);
         let assembled = configuration::assemble_author(
             project,
             &author,
@@ -333,6 +338,9 @@ impl Engine {
         context::merge_inputs(&mut metadata_inputs, input_versions)?;
         let mut repairer = Prompt::load(self.root(), "repairer")?;
         configuration::require_inputs(&mut repairer);
+        if scoped {
+            configuration::require_complete(&mut repairer);
+        }
         let rewrite_name = rewrite
             .and_then(|note| serde_json::from_str::<Value>(note).ok())
             .and_then(|v| v["test_name"].as_str().map(str::to_string));
@@ -344,12 +352,15 @@ impl Engine {
         constraints.frozen_hashes = global;
         let mut reviewer = Prompt::load(self.root(), "reviewer")?;
         configuration::require_inputs(&mut reviewer);
+        if scoped {
+            configuration::require_complete(&mut reviewer);
+        }
         let engine = self.clone();
         let verify_cancel = cancel.clone();
         let evidence_cancel = cancel.clone();
         let critique=Some(review::Critique {
             question_review:false,
-            budget:client.config().prompt_budget(reviewer.max_tokens),temperature:project.config_f32("review","critic_temperature",reviewer.temperature),
+            budget:configuration::budget(client.config().prompt_budget(reviewer.max_tokens),scoped),temperature:project.config_f32("review","critic_temperature",reviewer.temperature),
             artifact_kind:if tests {"Generated tests: compare each assertion and expected result with the approved contract and task. Cite an exact test excerpt and its conflicting contract ID. Do not infer expected behaviour from an implementation; none is provided."} else {"Sprint 0 implementation; findings must include a runnable counterexample with covers naming an active contract/requirement"}.into(),
             evidence_kinds:if tests {&["contradiction","excerpt","missing_id"]} else {&["counterexample","check"]},lenses:project.lenses(if tests {"test_code"} else {"code"}),reviewer,
             render:Box::new(move |value|code_loop::exact::review_docs(project,task,value)),
@@ -397,7 +408,11 @@ impl Engine {
                 max_tokens: author.max_tokens,
             },
             budget,
-            repair_budget: client.config().prompt_budget(repairer.max_tokens),
+            repair_budget: configuration::budget(
+                client.config().prompt_budget(repairer.max_tokens),
+                scoped,
+            ),
+            input_limit: scoped.then_some(configuration::MICROTASK_INPUT_TOKENS),
             repair_temperature: project.config_f32(
                 "review",
                 "repair_temperature",
@@ -591,7 +606,12 @@ impl Engine {
         parameters
             .values
             .push(("test_name", dispute.test_name.clone()));
-        let budget = client.config().prompt_budget(author.max_tokens);
+        let scoped = code_loop::exact::scope(task).map_err(refused)?.is_some();
+        if scoped {
+            configuration::require_complete(&mut author);
+        }
+        let budget =
+            configuration::budget(client.config().prompt_budget(author.max_tokens), scoped);
         let assembled = context::assemble(project, &author, &parameters, Some(&slots), budget)?;
         let mut repairer = Prompt::load(self.root(), "repairer")?;
         repairer.slots = [
@@ -610,6 +630,9 @@ impl Engine {
         .collect();
         configuration::require_inputs(&mut repairer);
         let expected = dispute.clone();
+        if scoped {
+            configuration::require_complete(&mut repairer);
+        }
         let spec_text = specification.clone();
         let run_id = resume.as_ref().map_or_else(
             || review::new_run_id("test-audit"),
@@ -690,7 +713,11 @@ impl Engine {
                 max_tokens: author.max_tokens,
             },
             budget,
-            repair_budget: client.config().prompt_budget(repairer.max_tokens),
+            repair_budget: configuration::budget(
+                client.config().prompt_budget(repairer.max_tokens),
+                scoped,
+            ),
+            input_limit: scoped.then_some(configuration::MICROTASK_INPUT_TOKENS),
             repair_temperature: repairer.temperature,
             repairer,
             inputs: input,

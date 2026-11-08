@@ -25,6 +25,161 @@ fn plan() -> serde_json::Value {
     json!({"tasks":[{"key":"tmp:1","title":"Connect addition path","story":"sprint0","files":["src/lib.rs","new:tests/add.rs"],"contract":{"language":"rust","code":"pub fn add(a: i32, b: i32) -> i32;"},"behaviour":[{"text":"Expose the approved addition function","traces":["R-CON-001"]}],"tests":[{"name":"adds_values","covers":["R-CON-001"]}],"edge_cases":[],"depends_on":[],"est_lines":30,"context_files":["CONVENTIONS.md"]}]})
 }
 
+#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+async fn scoped_task_refuses_oversized_required_author_context_before_calling_the_model() {
+    use qboot_core::{engine::Command, error::CoreError};
+    let original = "pub fn add(a: i32, b: i32) -> i32 { a + b }\n";
+    let mut task_plan = plan();
+    task_plan["tasks"][0]["edit_scope"] = json!({"version":1,"files":[{"path":"src/lib.rs","source_sha256":qboot_core::hash::sha256_hex(original.as_bytes()),"spans":[{"start":0,"text":original}]}]});
+    let (dir,engine,server,_)=engine_setup_with_plan(
+        vec![response("test-writer",json!({"files":[{"path":"tests/add.rs","content":"bad"}]}))],
+        false,
+        |root| {
+            let path=root.join(".qboot/prompts/test-writer.md");
+            fs::create_dir_all(path.parent().unwrap()).unwrap();
+            fs::write(path,format!("+++\nrole='test-writer'\nschema='code_change'\nmax_tokens=8000\n+++\n{}\n=== TASK ===\nWrite TASK-001 tests.\n","Required contract detail. ".repeat(950))).unwrap();
+        },
+        task_plan,false,
+    ).await;
+    let result = engine
+        .run(Command::RunCodeTask {
+            task_id: "TASK-001".into(),
+        })
+        .await;
+    assert!(
+        matches!(result, Err(CoreError::OverBudget { budget: 6000, .. })),
+        "{result:?}"
+    );
+    assert_eq!(
+        server.requests().len(),
+        2,
+        "only the already-completed plan author/reviewer may run"
+    );
+    assert_eq!(
+        fs::read_to_string(dir.path().join("src/lib.rs")).unwrap(),
+        original
+    );
+    assert!(!dir.path().join("tests/add.rs").exists());
+}
+
+fn scoped_plan(source: &str) -> serde_json::Value {
+    let mut value = plan();
+    value["tasks"][0]["edit_scope"] = json!({"version":1,"files":[{"path":"src/lib.rs","source_sha256":qboot_core::hash::sha256_hex(source.as_bytes()),"spans":[{"start":0,"text":source}]}]});
+    value
+}
+
+#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+async fn scoped_execution_records_the_input_limit_for_every_author_and_review() {
+    use qboot_core::engine::{Command, Outcome};
+    let source = "pub fn add(a: i32, b: i32) -> i32 { a - b }\n";
+    let implementation = json!({"edits":[{"path":"src/lib.rs","source_sha256":qboot_core::hash::sha256_hex(source.as_bytes()),"replacements":[{"old":"a - b","new":"a + b"}]}]});
+    let (dir, engine, server, _) = engine_setup_with_plan(
+        vec![
+            response("test-writer", test_change(3)),
+            response("implementer", implementation),
+            no_findings("spec_conformance"),
+            no_findings("edge_cases"),
+        ],
+        false,
+        |root| {
+            fs::write(root.join("src/lib.rs"), source).unwrap();
+        },
+        scoped_plan(source),
+        true,
+    )
+    .await;
+    assert!(matches!(
+        engine
+            .run(Command::RunCodeTask {
+                task_id: "TASK-001".into()
+            })
+            .await
+            .unwrap(),
+        Outcome::Done
+    ));
+    let mut bounded = 0;
+    for path in fs::read_dir(dir.path().join(".qboot/log/calls")).unwrap() {
+        let log: qboot_model::calllog::CallLog =
+            serde_json::from_slice(&fs::read(path.unwrap().path()).unwrap()).unwrap();
+        if log
+            .scope
+            .as_deref()
+            .is_some_and(|s| s.starts_with("code:TASK-001:"))
+        {
+            assert_eq!(log.input_limit_tokens, Some(6000));
+            assert_eq!(log.status, qboot_model::calllog::CallStatus::Ok);
+            assert!(
+                log.attempts
+                    .iter()
+                    .all(|a| a.usage.is_some_and(|u| !u.estimated
+                        && u.prompt_tokens > 0
+                        && u.prompt_tokens <= 6000))
+            );
+            bounded += 1;
+        }
+    }
+    assert_eq!(bounded, 5);
+    assert_eq!(server.requests().len(), 7);
+    assert!(code_loop::accepted(
+        &Project::load(dir.path()).unwrap(),
+        &code_loop::load(&Project::load(dir.path()).unwrap(), "TASK-001")
+    ));
+}
+
+#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+async fn scoped_review_overflow_retains_the_candidate_as_unreviewed_without_freezing_tests() {
+    use qboot_core::{
+        engine::{Command, Outcome},
+        review::StopReason,
+    };
+    let source = "pub fn add(a: i32, b: i32) -> i32 { a - b }\n";
+    let (dir, engine, server, _) = engine_setup_with_plan(
+        vec![response("test-writer", test_change(3))],
+        false,
+        |root| {
+            fs::write(root.join("src/lib.rs"), source).unwrap();
+            let path = root.join(".qboot/prompts/reviewer.md");
+            fs::create_dir_all(path.parent().unwrap()).unwrap();
+            let prompt = include_str!("../../../assets/prompts/reviewer.md").replacen(
+                "=== TASK ===",
+                &format!("{}\n=== TASK ===", "Required review context. ".repeat(950)),
+                1,
+            );
+            fs::write(path, prompt).unwrap();
+        },
+        scoped_plan(source),
+        false,
+    )
+    .await;
+    let outcome = engine
+        .run(Command::RunCodeTask {
+            task_id: "TASK-001".into(),
+        })
+        .await
+        .unwrap();
+    let Outcome::Escalated { run_id, .. } = outcome else {
+        panic!("{outcome:?}")
+    };
+    let ledger = qboot_core::review::load_ledger(dir.path(), &run_id).unwrap();
+    assert_eq!(ledger.stop, Some(StopReason::TooLarge));
+    assert!(
+        !ledger.attempts.last().unwrap().passed,
+        "a missing review cannot be a passing attempt"
+    );
+    assert!(ledger.attempts.last().unwrap().lenses.is_empty());
+    assert_eq!(server.requests().len(), 3);
+    assert!(!dir.path().join("tests/add.rs").exists());
+    assert_eq!(
+        fs::read_to_string(dir.path().join("src/lib.rs")).unwrap(),
+        source
+    );
+    let candidate: serde_json::Value = serde_json::from_slice(
+        &fs::read(dir.path().join(qboot_core::review::pending_path(&run_id))).unwrap(),
+    )
+    .unwrap();
+    assert_eq!(candidate, test_change(3));
+}
+
 async fn engine_setup(
     calls: Vec<qboot_testkit::mock::ScriptedCall>,
 ) -> (

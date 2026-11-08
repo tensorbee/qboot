@@ -708,6 +708,8 @@ pub struct Spec<'a> {
     /// The author's prompt budget (for the activity panel).
     pub budget: u32,
     pub repair_budget: u32,
+    /// Complete transport request and reported input usage, including retries.
+    pub input_limit: Option<u32>,
     pub inputs: String,
     /// Precheck: the semantic validator.
     pub precheck: Check<'a>,
@@ -1010,12 +1012,15 @@ async fn critique_lens(
         }),
     );
     let r = client
-        .chat_json_scoped::<serde_json::Value>(
+        .chat_json_with_limits::<serde_json::Value>(
             req,
             validation.as_ref(),
             events,
             cancel,
-            Some(&spec.scope),
+            qboot_model::CallLimits {
+                scope: Some(&spec.scope),
+                input_tokens: spec.input_limit,
+            },
         )
         .await
         .map_err(|e| CoreError::Model(e.to_string(), e.code()))?;
@@ -1317,12 +1322,15 @@ pub async fn run(
             }
             report(ReviewState::Author, 1, 0);
             let r = client
-                .chat_json_scoped::<serde_json::Value>(
+                .chat_json_with_limits::<serde_json::Value>(
                     spec.author.clone(),
                     &NoValidation,
                     events,
                     cancel.clone(),
-                    Some(&spec.scope),
+                    qboot_model::CallLimits {
+                        scope: Some(&spec.scope),
+                        input_tokens: spec.input_limit,
+                    },
                 )
                 .await
                 .map_err(|e| CoreError::Model(e.to_string(), e.code()))?;
@@ -1514,14 +1522,18 @@ pub async fn run(
                             Err(CoreError::Model(message, code)) => {
                                 report(ReviewState::Escalate, n + 1, 0);
                                 rec.lenses = c.lenses.clone();
-                                if spec.kind == "feature_design" {
+                                if spec.kind == "feature_design" || spec.input_limit.is_some() {
                                     rec.lenses = completed_lenses;
                                     rec.passed = false;
                                 }
                                 rec.findings = found;
                                 rec.question_assessments = assessments;
                                 ledger.attempts.push(rec);
-                                ledger.stop = Some(StopReason::ModelFailure);
+                                ledger.stop = Some(if code == "model.input_budget" {
+                                    StopReason::TooLarge
+                                } else {
+                                    StopReason::ModelFailure
+                                });
                                 ledger.notes.push(format!(
                                     "model error ({lens} review): {message} ({code})"
                                 ));
@@ -1534,7 +1546,7 @@ pub async fn run(
                             Err(e @ CoreError::OverBudget { .. }) => {
                                 report(ReviewState::Escalate, n + 1, 0);
                                 rec.lenses = c.lenses.clone();
-                                if spec.kind == "feature_design" {
+                                if spec.kind == "feature_design" || spec.input_limit.is_some() {
                                     rec.lenses = completed_lenses;
                                     rec.passed = false;
                                 }
@@ -1751,12 +1763,15 @@ pub async fn run(
             max_tokens: spec.repairer.max_tokens,
         };
         match client
-            .chat_json_scoped::<serde_json::Value>(
+            .chat_json_with_limits::<serde_json::Value>(
                 req,
                 &NoValidation,
                 events,
                 cancel.clone(),
-                Some(&spec.scope),
+                qboot_model::CallLimits {
+                    scope: Some(&spec.scope),
+                    input_tokens: spec.input_limit,
+                },
             )
             .await
         {

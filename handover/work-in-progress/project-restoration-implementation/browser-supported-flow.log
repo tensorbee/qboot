@@ -1,0 +1,35 @@
+$ playwright test restoration.spec.ts --project=webkit --workers=2
+[WebServer] (node:14766) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] $ vite build --mode e2e --outDir dist-e2e
+[WebServer] (node:14788) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] [plugin builtin:vite-reporter] 
+[WebServer] (!) Some chunks are larger than 500 kB after minification. Consider:
+[WebServer] - Using dynamic import() to code-split the application
+[WebServer] - Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+[WebServer] - Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+[WebServer] (node:14816) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] $ vite preview --mode e2e --outDir dist-e2e --port 4317 --strictPort
+[WebServer] (node:14857) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 10 tests using 2 workers
+
+(node:14864) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:14863) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 [webkit] › e2e/restoration.spec.ts:5:1 › copied project restoration starts with an explicit preview action (484ms)
+  ✓   2 [webkit] › e2e/restoration.spec.ts:12:1 › unsupported platforms do not offer an unavailable restore action (484ms)
+  ✓   4 [webkit] › e2e/restoration.spec.ts:36:1 › apply uses the displayed preview; opening is a separate action (366ms)
+  ✓   3 [webkit] › e2e/restoration.spec.ts:19:1 › preview and cancellation never apply repairs (611ms)
+  ✓   5 [webkit] › e2e/restoration.spec.ts:68:1 › stale evidence requires a new preview before retry (380ms)
+  ✓   6 [webkit] › e2e/restoration.spec.ts:89:1 › incomplete restoration is named explicitly (282ms)
+  ✓   7 [webkit] › e2e/restoration.spec.ts:97:1 › unchanged archive needs no repair (257ms)
+  ✓   8 [webkit] › e2e/restoration.spec.ts:106:1 › cancelled folder selection and invalid evidence cannot apply (346ms)
+  ✓   9 [webkit] › e2e/restoration.spec.ts:126:3 › restoration preview large (622ms)
+  ✓  10 [webkit] › e2e/restoration.spec.ts:126:3 › restoration preview small (615ms)
+
+  10 passed (3.7s)

@@ -6,6 +6,14 @@ use crate::validate::Issue;
 
 #[derive(Debug, thiserror::Error)]
 pub enum ModelError {
+    #[error(
+        "the complete request needs {tokens} input tokens but this task allows {budget}; split the task or its review unit"
+    )]
+    InputBudget { tokens: u32, budget: u32 },
+    #[error(
+        "the server did not report a valid input-token count; this bounded task cannot be accepted without measured usage"
+    )]
+    InputUsageUnavailable,
     #[error("model server unreachable at {url}: {detail}")]
     Unreachable { url: String, detail: String },
     #[error("model server returned HTTP {status}: {body}")]
@@ -50,6 +58,8 @@ impl ModelError {
     /// Stable code for logs, IPC and the UI.
     pub fn code(&self) -> &'static str {
         match self {
+            ModelError::InputBudget { .. } => "model.input_budget",
+            ModelError::InputUsageUnavailable => "model.input_usage_unavailable",
             ModelError::Unreachable { .. } => "model.unreachable",
             ModelError::Http { .. } => "model.http",
             ModelError::FirstTokenTimeout(_) => "model.timeout_first_token",

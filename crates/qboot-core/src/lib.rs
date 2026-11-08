@@ -33,6 +33,7 @@ pub mod planning;
 pub mod playback;
 pub mod project;
 pub mod prompts;
+pub mod restoration;
 pub mod review;
 pub mod runner;
 pub mod snapshot;

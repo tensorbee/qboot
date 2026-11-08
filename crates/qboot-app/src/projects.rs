@@ -666,6 +666,69 @@ pub fn open_project_path(app: AppHandle, path: String) -> Result<(), IpcError> {
     open_project(&app, Path::new(&path), false)
 }
 
+#[derive(Debug, Clone, Serialize, Deserialize, TS)]
+#[serde(rename_all = "camelCase")]
+pub struct RestorationSelection {
+    pub path: String,
+    pub preview: qboot_core::restoration::Preview,
+}
+
+#[tauri::command]
+pub fn restoration_supported() -> bool {
+    qboot_core::restoration::supported()
+}
+
+#[tauri::command]
+pub async fn choose_restoration(app: AppHandle) -> Result<Option<RestorationSelection>, IpcError> {
+    let (tx, rx) = tokio::sync::oneshot::channel();
+    app.dialog()
+        .file()
+        .set_title("Restore a copied qboot project")
+        .pick_folder(move |folder| {
+            let _ = tx.send(folder.and_then(|f| f.into_path().ok()));
+        });
+    let Some(path) = rx.await.map_err(|e| IpcError::new("app.dialog", e))? else {
+        return Ok(None);
+    };
+    tokio::task::spawn_blocking(move || {
+        let path = path
+            .canonicalize()
+            .map_err(|e| IpcError::new("app.path", e))?;
+        let preview = Engine::preview_restoration(&path).map_err(err)?;
+        Ok(Some(RestorationSelection {
+            path: path.to_string_lossy().into_owned(),
+            preview,
+        }))
+    })
+    .await
+    .map_err(|e| IpcError::new("app.restoration", e))?
+}
+
+#[tauri::command]
+pub async fn refresh_restoration(path: String) -> Result<RestorationSelection, IpcError> {
+    tokio::task::spawn_blocking(move || {
+        let path = PathBuf::from(path)
+            .canonicalize()
+            .map_err(|e| IpcError::new("app.path", e))?;
+        let preview = Engine::preview_restoration(&path).map_err(err)?;
+        Ok(RestorationSelection {
+            path: path.to_string_lossy().into_owned(),
+            preview,
+        })
+    })
+    .await
+    .map_err(|e| IpcError::new("app.restoration", e))?
+}
+
+#[tauri::command]
+pub async fn apply_restoration(path: String, preview_id: String) -> Result<(), IpcError> {
+    tokio::task::spawn_blocking(move || {
+        Engine::apply_restoration(Path::new(&path), &preview_id).map_err(err)
+    })
+    .await
+    .map_err(|e| IpcError::new("app.restoration", e))?
+}
+
 /// File › Open Folder… (⌘O): native folder picker, then open.
 #[tauri::command]
 pub fn open_folder(app: AppHandle) {

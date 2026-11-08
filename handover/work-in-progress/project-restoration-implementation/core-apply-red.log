@@ -1,0 +1,54 @@
+   Compiling qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+   Compiling qboot-testkit v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-testkit)
+error[E0425]: cannot find function `apply` in module `crate::restoration`
+    --> crates/qboot-core/src/conduct/question_publication.rs:6638:37
+     |
+6638 |         assert!(crate::restoration::apply(&cloned, &"0".repeat(64)).is_err());
+     |                                     ^^^^^ not found in `crate::restoration`
+     |
+note: function `crate::config::apply` exists but is inaccessible
+    --> crates/qboot-core/src/config.rs:730:1
+     |
+ 730 | fn apply(settings: &mut Settings, d: &Descriptor, value: &SettingValue) -> Result<(), String> {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ not accessible
+help: consider importing one of these functions
+     |
+ 608 +     use crate::drafting::apply;
+     |
+ 608 +     use crate::playback::apply;
+     |
+ 608 +     use crate::sprint0::apply;
+     |
+help: if you import `apply`, refer to it directly
+     |
+6638 -         assert!(crate::restoration::apply(&cloned, &"0".repeat(64)).is_err());
+6638 +         assert!(apply(&cloned, &"0".repeat(64)).is_err());
+     |
+
+error[E0425]: cannot find function `apply` in module `crate::restoration`
+    --> crates/qboot-core/src/conduct/question_publication.rs:6640:29
+     |
+6640 |         crate::restoration::apply(&cloned, &preview.id).unwrap();
+     |                             ^^^^^ not found in `crate::restoration`
+     |
+note: function `crate::config::apply` exists but is inaccessible
+    --> crates/qboot-core/src/config.rs:730:1
+     |
+ 730 | fn apply(settings: &mut Settings, d: &Descriptor, value: &SettingValue) -> Result<(), String> {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ not accessible
+help: consider importing one of these functions
+     |
+ 608 +     use crate::drafting::apply;
+     |
+ 608 +     use crate::playback::apply;
+     |
+ 608 +     use crate::sprint0::apply;
+     |
+help: if you import `apply`, refer to it directly
+     |
+6640 -         crate::restoration::apply(&cloned, &preview.id).unwrap();
+6640 +         apply(&cloned, &preview.id).unwrap();
+     |
+
+For more information about this error, try `rustc --explain E0425`.
+error: could not compile `qboot-core` (lib test) due to 2 previous errors

@@ -190,6 +190,12 @@ impl Store {
         self.require_capture_prefix()?;
         self.checkpoint_inventory()
     }
+    /// Existing exact checkpoint recovery, used only in an isolated restore
+    /// verification copy. No fresh scan or source adoption is performed.
+    pub(crate) fn recover_transport_checkpoint(&self) -> Result<Inventory, CoreError> {
+        self.require_capture_prefix()?;
+        self.recover_checkpoint()
+    }
     fn checkpoint_inventory(&self) -> Result<Inventory, CoreError> {
         if self.checkpoint_intent()?.is_some() {
             return Err(error("document checkpoint needs writable recovery"));

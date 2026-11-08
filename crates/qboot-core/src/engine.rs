@@ -364,6 +364,10 @@ impl Engine {
     /// engine is read-only. `force_read_only` opens without locking (demo).
     pub fn open(root: &Path, force_read_only: bool) -> Result<Engine, CoreError> {
         let root = root.canonicalize().map_err(|e| CoreError::io(root, &e))?;
+        #[cfg(unix)]
+        if !force_read_only {
+            crate::restoration::ensure_clear(&root)?;
+        }
         let project = Project::load(&root)?;
         let lock = if force_read_only {
             None
@@ -456,6 +460,8 @@ impl Engine {
     }
 
     pub(crate) fn write(&self, rel: &str, bytes: &[u8]) -> Result<(), CoreError> {
+        #[cfg(unix)]
+        crate::restoration::ensure_clear(self.root())?;
         if self.inner.read_only {
             return Err(CoreError::ReadOnly);
         }

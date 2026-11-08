@@ -1,0 +1,61 @@
+{
+  "comparison": "Exact RGB against HEAD, all raw bytes retained; new explicit action and resulting vertical layout",
+  "images": [
+    {
+      "path": "app/e2e/__screenshots__/visual.spec.ts/welcome-large.png",
+      "size": [
+        1440,
+        900
+      ],
+      "changedBox": [
+        475,
+        10,
+        1437,
+        887
+      ],
+      "actualSha256": "1462cde2ed491283986f6aa8325b1b913d0e523540c6315423b385bd87190aca"
+    },
+    {
+      "path": "app/e2e/__screenshots__/visual.spec.ts/welcome-small.png",
+      "size": [
+        1024,
+        700
+      ],
+      "changedBox": [
+        267,
+        10,
+        1021,
+        700
+      ],
+      "actualSha256": "7a7238195afd43ff1debeaad2c5677f8fc887bbc2257c8145f1f10554696e460"
+    },
+    {
+      "path": "app/e2e/__screenshots__/visual.spec.ts/welcome-tensorbee-light.png",
+      "size": [
+        1440,
+        900
+      ],
+      "changedBox": [
+        475,
+        10,
+        1437,
+        887
+      ],
+      "actualSha256": "aa67e938c54eb460a1c42dd5901ea6dfb7d9959a8ca600ab83b363e4554a4aec"
+    },
+    {
+      "path": "app/e2e/__screenshots__/visual.spec.ts/welcome-high-contrast.png",
+      "size": [
+        1440,
+        900
+      ],
+      "changedBox": [
+        475,
+        10,
+        1437,
+        887
+      ],
+      "actualSha256": "5ba50c7262acced7e579bee4b955bcae8823def97968ce3b11d79a781b0cb71e"
+    }
+  ]
+}

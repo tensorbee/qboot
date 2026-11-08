@@ -525,6 +525,8 @@ impl Engine {
     }
 
     pub(crate) fn writable(&self) -> Result<(), CoreError> {
+        #[cfg(unix)]
+        crate::restoration::ensure_clear(self.root())?;
         if self.read_only() {
             Err(CoreError::ReadOnly)
         } else {
@@ -2089,6 +2091,7 @@ impl Engine {
             },
             budget,
             repair_budget: client.config().prompt_budget(repairer.max_tokens),
+            input_limit: None,
             repair_temperature: project.config_f32(
                 "review",
                 "repair_temperature",

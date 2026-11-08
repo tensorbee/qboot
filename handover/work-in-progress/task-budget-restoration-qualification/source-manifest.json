@@ -1,0 +1,3881 @@
+{
+  "baseline_commit": "b6372fc5dd09bc4c2e6ce4fd54196bf51c726297",
+  "scope": "Complete scoped 6000-token model calls and explicit verified copied-project metadata restoration; M11 open; production generation and typed activation off",
+  "files": [
+    {
+      "path": ".cargo/config.toml",
+      "sha256": "716b49c90c25aeeebc4b0359b111a62927d166a1d7f02c4fe83b89d55fb74887",
+      "bytes": 49
+    },
+    {
+      "path": "Cargo.lock",
+      "sha256": "e1d6433b300abb44b3b26631779921a4db2a17de0fa203a9bcbcc52964bef96a",
+      "bytes": 178411
+    },
+    {
+      "path": "Cargo.toml",
+      "sha256": "f7868f7ddd63fc989643dd23e3f2a3d4b994ed398da6d7dcba20f5acdfe65c39",
+      "bytes": 2521
+    },
+    {
+      "path": "app/.gitignore",
+      "sha256": "8f38c20388a53b63a77a4aeaeef8deb57105796958b7751ad476da7a5ec4aa05",
+      "bytes": 58
+    },
+    {
+      "path": "app/.prettierignore",
+      "sha256": "b1ca3b6b7e6dc678498a2b5ff3db501cab6463f0adf81baba3aa5837f3da3ea9",
+      "bytes": 98
+    },
+    {
+      "path": "app/.prettierrc.json",
+      "sha256": "4e49d3cc4e4f9e9f86d35f84dd8919f2c08d41d6bbcc257bb7efa87c211453b1",
+      "bytes": 22
+    },
+    {
+      "path": "app/.stylelintrc.json",
+      "sha256": "57ef24cfa1f8dbb44f57ebbaa0f888e852c17013a0d7111a8bd31967af54836f",
+      "bytes": 345
+    },
+    {
+      "path": "app/e2e/__screenshots__/backlog.spec.ts/backlog-board-large.png",
+      "sha256": "59a75295e56a301238dfcfb208133b189425d4cd0596e63ea2c090839dc9abba",
+      "bytes": 115274
+    },
+    {
+      "path": "app/e2e/__screenshots__/backlog.spec.ts/backlog-board-small.png",
+      "sha256": "b45b92323064a307e7d66053a88616aa276a1f43df8fe7fda7882848b2bdc966",
+      "bytes": 61610
+    },
+    {
+      "path": "app/e2e/__screenshots__/backlog.spec.ts/backlog-drag-large.png",
+      "sha256": "4c5ead541be2fe4759d506711d4ba694b5c420176c37e38d4be6c176d533e1df",
+      "bytes": 115755
+    },
+    {
+      "path": "app/e2e/__screenshots__/backlog.spec.ts/backlog-drag-small.png",
+      "sha256": "a565a8b3050c91b3f0c396f85e5acdbfc9cd48da67338190c48a526f309c660b",
+      "bytes": 61819
+    },
+    {
+      "path": "app/e2e/__screenshots__/backlog.spec.ts/backlog-list-large.png",
+      "sha256": "5a2a2c6677370e602cdac0e1797a97634a1de3fd18a5ec09b2cf75601e23a4ce",
+      "bytes": 128144
+    },
+    {
+      "path": "app/e2e/__screenshots__/backlog.spec.ts/backlog-list-small.png",
+      "sha256": "cea5588c247a58d0b1ef215c426a12b5cb0928bc8ec35b9367838ca6b403967b",
+      "bytes": 73866
+    },
+    {
+      "path": "app/e2e/__screenshots__/backlog.spec.ts/refine-questions-large.png",
+      "sha256": "e65c1d9f08a7956a03766b8192746013b255f9a12e616f6f7de08cefaba36082",
+      "bytes": 119078
+    },
+    {
+      "path": "app/e2e/__screenshots__/backlog.spec.ts/refine-questions-small.png",
+      "sha256": "ffff71e079ffedc0a57b09e4b999a15d491ea065d02e8a858d7ea970275cc1f0",
+      "bytes": 51928
+    },
+    {
+      "path": "app/e2e/__screenshots__/backlog.spec.ts/refine-story-large.png",
+      "sha256": "dae93a4535eef5537b482e484fffb3f2e9831f88dcba1d7adc516f7f4c1345f3",
+      "bytes": 157349
+    },
+    {
+      "path": "app/e2e/__screenshots__/backlog.spec.ts/refine-story-small.png",
+      "sha256": "521268342e0d4a0f9fefb751814a6dc6e82ee70768782ed805c195dafc6c907f",
+      "bytes": 86734
+    },
+    {
+      "path": "app/e2e/__screenshots__/backlog.spec.ts/refine-tasks-large.png",
+      "sha256": "cc3bbb39d2168f9df483f2161c237b5eaa7852a3c2edefbf0a3080377654dffe",
+      "bytes": 151009
+    },
+    {
+      "path": "app/e2e/__screenshots__/backlog.spec.ts/refine-tasks-small.png",
+      "sha256": "81741b91f26925ce99a9766a6e4c8d53e68fdd6ed025c00d45b71b15da466584",
+      "bytes": 71230
+    },
+    {
+      "path": "app/e2e/__screenshots__/backlog.spec.ts/refine-tests-large.png",
+      "sha256": "90eb1229aac14bfda4dae5bd839167e57c9583791942d7e40c7b2f32c748f2f4",
+      "bytes": 124396
+    },
+    {
+      "path": "app/e2e/__screenshots__/backlog.spec.ts/refine-tests-small.png",
+      "sha256": "f34198069d8812bae30a373630a29a0affd2b188ec50e5411a634475d2624f00",
+      "bytes": 57307
+    },
+    {
+      "path": "app/e2e/__screenshots__/backlog.spec.ts/refine-wireframes-large.png",
+      "sha256": "c732cd0978d8d0523e86953d94304a76bb8553a05febb531ff788940b866d4ad",
+      "bytes": 125969
+    },
+    {
+      "path": "app/e2e/__screenshots__/backlog.spec.ts/refine-wireframes-small.png",
+      "sha256": "b87bfd2878bfbc7e1ee14eafeaed8894027d5992b9e956fce1f3ea6e6ad86ff9",
+      "bytes": 59260
+    },
+    {
+      "path": "app/e2e/__screenshots__/calls.spec.ts/calls-detail-large.png",
+      "sha256": "0e1958954354de0eff47df3aa32f965660cfbf9065a07454bbf8cf7b576ec8a4",
+      "bytes": 98542
+    },
+    {
+      "path": "app/e2e/__screenshots__/calls.spec.ts/calls-detail-small.png",
+      "sha256": "267a73cccc9fc04329b9701d2cde7796a95cdd75a892562cf91c4f0b6f10a93b",
+      "bytes": 53048
+    },
+    {
+      "path": "app/e2e/__screenshots__/calls.spec.ts/calls-list-large.png",
+      "sha256": "23da7fe972a98e10afb29bd4ccbf5f87b4d968c4469c66ea785b8421b418988a",
+      "bytes": 91971
+    },
+    {
+      "path": "app/e2e/__screenshots__/calls.spec.ts/calls-list-small.png",
+      "sha256": "66a83714c5d1b746db3a70bd25d58040c694b5910be4cccd26284eb20a03dce3",
+      "bytes": 46683
+    },
+    {
+      "path": "app/e2e/__screenshots__/diagrams.spec.ts/er-max-tensorbee-dark.png",
+      "sha256": "1a2a610e5e2678d0e5e925121c505300579f201f92039d3b6a18511c0aed57fc",
+      "bytes": 364867
+    },
+    {
+      "path": "app/e2e/__screenshots__/diagrams.spec.ts/er-max-tensorbee-light.png",
+      "sha256": "8cd7800daab441e64c60df605d6ecbd893500df1cce510b976060c85f8851118",
+      "bytes": 366777
+    },
+    {
+      "path": "app/e2e/__screenshots__/diagrams.spec.ts/er-overflow-tensorbee-dark.png",
+      "sha256": "c64d6b55fe0efae72ac799ecb5ef085b1403f4ebf917c6f79fde35778709f1ac",
+      "bytes": 65185
+    },
+    {
+      "path": "app/e2e/__screenshots__/diagrams.spec.ts/er-overflow-tensorbee-light.png",
+      "sha256": "65b6e9eb5bbff4115ebe8d3760e7483b1e4d87e41c956f07d8754514b268f6f6",
+      "bytes": 65844
+    },
+    {
+      "path": "app/e2e/__screenshots__/diagrams.spec.ts/er-small-tensorbee-dark.png",
+      "sha256": "9d5f26ade77d918f88ee333df10bda2eca9de798ec229cc232d4822fdd715da5",
+      "bytes": 20675
+    },
+    {
+      "path": "app/e2e/__screenshots__/diagrams.spec.ts/er-small-tensorbee-light.png",
+      "sha256": "c7f0e72d14d8d60904804bf8e23651aeef29b9db53e9ae56049766e6cccc8449",
+      "bytes": 20827
+    },
+    {
+      "path": "app/e2e/__screenshots__/diagrams.spec.ts/graph-actor-tags-tensorbee-dark.png",
+      "sha256": "994879c41d81cbcff1c2faf53c1217562f94cdb2ebff11dcaae9bad4a8a1ecc7",
+      "bytes": 50392
+    },
+    {
+      "path": "app/e2e/__screenshots__/diagrams.spec.ts/graph-actor-tags-tensorbee-light.png",
+      "sha256": "6d980964f5cc498db07bc8c0d029ee08dbfb65f8269412b56e7d442d6afac674",
+      "bytes": 51569
+    },
+    {
+      "path": "app/e2e/__screenshots__/diagrams.spec.ts/graph-max-tensorbee-dark.png",
+      "sha256": "6f38f3b127ae037b2fc06ad7f15967be096ffb9f6733b91b16ca74c1080efa79",
+      "bytes": 131775
+    },
+    {
+      "path": "app/e2e/__screenshots__/diagrams.spec.ts/graph-max-tensorbee-light.png",
+      "sha256": "8489324c0c247cc63bea1700a13a27ec0646b7a13f0e0d561fb6749f42ed417d",
+      "bytes": 132613
+    },
+    {
+      "path": "app/e2e/__screenshots__/diagrams.spec.ts/graph-overflow-tensorbee-dark.png",
+      "sha256": "7557905d93d7cee7c46a513b0f965266923a0d621d383214d8e4410546f3c99c",
+      "bytes": 141207
+    },
+    {
+      "path": "app/e2e/__screenshots__/diagrams.spec.ts/graph-overflow-tensorbee-light.png",
+      "sha256": "0aa5a723c8a30179884f6ba9f05053cdd8049b46121c8f37c40c20affff2ec97",
+      "bytes": 141685
+    },
+    {
+      "path": "app/e2e/__screenshots__/diagrams.spec.ts/graph-small-tensorbee-dark.png",
+      "sha256": "0da5f3442123120de8f481d530c7b9da7e2d53d2f55fa7f5a8fd3e5e69becdad",
+      "bytes": 29016
+    },
+    {
+      "path": "app/e2e/__screenshots__/diagrams.spec.ts/graph-small-tensorbee-light.png",
+      "sha256": "1fd615759e4fbdb278ab41187d7f3e04e89a959f569fe8133677e09ee34b2045",
+      "bytes": 29220
+    },
+    {
+      "path": "app/e2e/__screenshots__/diagrams.spec.ts/sequence-max-tensorbee-dark.png",
+      "sha256": "cbe6d753b8f789629cc2167c13ed1ab6f4f02b102c505ca7843c069a9ee3725c",
+      "bytes": 79531
+    },
+    {
+      "path": "app/e2e/__screenshots__/diagrams.spec.ts/sequence-max-tensorbee-light.png",
+      "sha256": "36b4444879d78c924b93f75e036a921c91478dc03bf7eb6bab8fac5f75e64530",
+      "bytes": 80036
+    },
+    {
+      "path": "app/e2e/__screenshots__/diagrams.spec.ts/sequence-overflow-tensorbee-dark.png",
+      "sha256": "0b6d27e17058ee8cbd76d96112eb48c0f6ccb7b564f8fad16586ccca6a436367",
+      "bytes": 43304
+    },
+    {
+      "path": "app/e2e/__screenshots__/diagrams.spec.ts/sequence-overflow-tensorbee-light.png",
+      "sha256": "97175d7020820b47e0d4ea47923dcdf090aa712724e78b63e09006213c1448c4",
+      "bytes": 43405
+    },
+    {
+      "path": "app/e2e/__screenshots__/diagrams.spec.ts/sequence-small-tensorbee-dark.png",
+      "sha256": "62516d7f741f808a88683c6fe459982f3acf0c7ac6221d8bb10b58d09aaf37ac",
+      "bytes": 33077
+    },
+    {
+      "path": "app/e2e/__screenshots__/diagrams.spec.ts/sequence-small-tensorbee-light.png",
+      "sha256": "6aeb8f9ca99c9a2956fac044d254f4266b3dfb5ffe039de9ff91f3cc0419bfc5",
+      "bytes": 33370
+    },
+    {
+      "path": "app/e2e/__screenshots__/diagrams.spec.ts/state-max-tensorbee-dark.png",
+      "sha256": "536c9fe32f538b6b0cb1c26ab1ffeb5fc80c18eee8b2591be96b895d0401eec0",
+      "bytes": 140382
+    },
+    {
+      "path": "app/e2e/__screenshots__/diagrams.spec.ts/state-max-tensorbee-light.png",
+      "sha256": "a03ff09b4a53baffd1531c640b6ff1d664a3dc1392239bb7f52f0282944ee28f",
+      "bytes": 142065
+    },
+    {
+      "path": "app/e2e/__screenshots__/diagrams.spec.ts/state-overflow-tensorbee-dark.png",
+      "sha256": "59e62f1af2cd5034b21e6b0375d8e49cb096209d769db22e3eaa7398690cdfc0",
+      "bytes": 86180
+    },
+    {
+      "path": "app/e2e/__screenshots__/diagrams.spec.ts/state-overflow-tensorbee-light.png",
+      "sha256": "89d26a29182431eec2311e4e4c80075b05e71877459a579650038bae2570d518",
+      "bytes": 87392
+    },
+    {
+      "path": "app/e2e/__screenshots__/diagrams.spec.ts/state-small-tensorbee-dark.png",
+      "sha256": "ff60fa0b8c76841d92564b2177df602febc6d70166e8db27800ed1eacc98900d",
+      "bytes": 31232
+    },
+    {
+      "path": "app/e2e/__screenshots__/diagrams.spec.ts/state-small-tensorbee-light.png",
+      "sha256": "63a0645e9e900ffee8a476c2431b9b6f4571783c67cffbb270ed8c543956d37c",
+      "bytes": 31634
+    },
+    {
+      "path": "app/e2e/__screenshots__/diagrams.spec.ts/wireframe-max-tensorbee-dark.png",
+      "sha256": "031530b12d39e4a195fc0aa4a0c422ea188c7f2b31a16bc3b0d5412e252226ec",
+      "bytes": 175778
+    },
+    {
+      "path": "app/e2e/__screenshots__/diagrams.spec.ts/wireframe-max-tensorbee-light.png",
+      "sha256": "ff091bcfcf765dadbb8c7d1bde7cf8fd294b17870e0468ae572cc8619d912e36",
+      "bytes": 176734
+    },
+    {
+      "path": "app/e2e/__screenshots__/diagrams.spec.ts/wireframe-overflow-tensorbee-dark.png",
+      "sha256": "4871124bb112569e2344f9ffc0e979871f007f1ae65eb820bd4442d35ec82614",
+      "bytes": 43183
+    },
+    {
+      "path": "app/e2e/__screenshots__/diagrams.spec.ts/wireframe-overflow-tensorbee-light.png",
+      "sha256": "7ac8943c7c6c40d3b1efdecb04d59ff2cb9cf1b17b0536d9b6f7062bf5580875",
+      "bytes": 43552
+    },
+    {
+      "path": "app/e2e/__screenshots__/diagrams.spec.ts/wireframe-small-tensorbee-dark.png",
+      "sha256": "6c0b0f76172e1744644c7494bd2fb8f015424dc87f3b3fc9c92d56392304a184",
+      "bytes": 29667
+    },
+    {
+      "path": "app/e2e/__screenshots__/diagrams.spec.ts/wireframe-small-tensorbee-light.png",
+      "sha256": "b5e719786793e72b088ebbfa585b8f03790cdb5b962450878b8c71a034555ec4",
+      "bytes": 29864
+    },
+    {
+      "path": "app/e2e/__screenshots__/drafting.spec.ts/approve-fail-large.png",
+      "sha256": "fbd495d01b30c2b8172742c43e695c4811dcf9eb8eda042bcc0e12cd0b87a334",
+      "bytes": 189103
+    },
+    {
+      "path": "app/e2e/__screenshots__/drafting.spec.ts/approve-fail-small.png",
+      "sha256": "3e6340c0e2d82189b194e3d9f1b82ace368561b1b3aaf56b3c9f5ce33315dd79",
+      "bytes": 87041
+    },
+    {
+      "path": "app/e2e/__screenshots__/drafting.spec.ts/approve-pass-large.png",
+      "sha256": "ed612c4659ceb0a4b93c162fe3e9b19fe285c15b3924e37c0c2161e2927ad7b3",
+      "bytes": 185308
+    },
+    {
+      "path": "app/e2e/__screenshots__/drafting.spec.ts/approve-pass-small.png",
+      "sha256": "11f0b977c16c3786e08605079acbb16465ad394ed68dd8a68e0ba2876b2ebb4c",
+      "bytes": 86187
+    },
+    {
+      "path": "app/e2e/__screenshots__/drafting.spec.ts/approved-large.png",
+      "sha256": "d5e338c0eb8eb89322ee32cdd36567aa9dd5ef816151cc97ae94fffd9fc7df4c",
+      "bytes": 151826
+    },
+    {
+      "path": "app/e2e/__screenshots__/drafting.spec.ts/approved-small.png",
+      "sha256": "dadd4568294954bfcbc88594ab2c79573ea62c4025a18a539d60fe085f178a8b",
+      "bytes": 73261
+    },
+    {
+      "path": "app/e2e/__screenshots__/drafting.spec.ts/document-finding-large.png",
+      "sha256": "ee1895878bdb66b4793c3223238716d704980096109390182fb6366b48a4f833",
+      "bytes": 190801
+    },
+    {
+      "path": "app/e2e/__screenshots__/drafting.spec.ts/document-finding-small.png",
+      "sha256": "723ed2821fcb10206c44799c86a072266cb88601ef1ddcc7c74c3b28e67d795e",
+      "bytes": 108940
+    },
+    {
+      "path": "app/e2e/__screenshots__/drafting.spec.ts/document-review-large.png",
+      "sha256": "7eb3f5a6a875b9e310b430abd58841ff7d673e44f47d38e262c17c5260ac214e",
+      "bytes": 191537
+    },
+    {
+      "path": "app/e2e/__screenshots__/drafting.spec.ts/document-review-small.png",
+      "sha256": "3629ea0e1be53d059c430a0882580d71fb281604a0e042855d100f05944897a0",
+      "bytes": 80234
+    },
+    {
+      "path": "app/e2e/__screenshots__/init.spec.ts/wizard-choice-large.png",
+      "sha256": "abbdb8fe29ec9bf40b4dc9c2b5f383a56e3b720ec20845b644e6228d1c844c9b",
+      "bytes": 77696
+    },
+    {
+      "path": "app/e2e/__screenshots__/init.spec.ts/wizard-choice-small.png",
+      "sha256": "6747a79d28be06220da000a2e0231603c908d578efa47933d404631e37b9b8bb",
+      "bytes": 65007
+    },
+    {
+      "path": "app/e2e/__screenshots__/init.spec.ts/wizard-commands-large.png",
+      "sha256": "dd291165a38617a11a14f2c5cbe3e0c1dd19dc66b3304ef58597ea335915bcaa",
+      "bytes": 83621
+    },
+    {
+      "path": "app/e2e/__screenshots__/init.spec.ts/wizard-commands-small.png",
+      "sha256": "9c4e51576ac015fd2eba62a9d92d072db119527f5080766e3288dbb56fadfcc9",
+      "bytes": 70402
+    },
+    {
+      "path": "app/e2e/__screenshots__/init.spec.ts/wizard-endpoint-large.png",
+      "sha256": "a2858920e08462a588fe374b64ec37fedcefd6104ae72d71c7f454b4ed4a6e1f",
+      "bytes": 77937
+    },
+    {
+      "path": "app/e2e/__screenshots__/init.spec.ts/wizard-endpoint-small.png",
+      "sha256": "9083ddac5530f1b62ef0818c653de84673b96c718a77952e491a0954fd2a6712",
+      "bytes": 65576
+    },
+    {
+      "path": "app/e2e/__screenshots__/init.spec.ts/wizard-g12-fail-large.png",
+      "sha256": "54e24cff015161068aaaf42f473dca384f1a031170cb48c444842c5d9787d329",
+      "bytes": 108415
+    },
+    {
+      "path": "app/e2e/__screenshots__/init.spec.ts/wizard-g12-fail-small.png",
+      "sha256": "32a6cea3b8d41d0e35ccab8da44aadac4c957734b73a1e86a6c11814382ca79e",
+      "bytes": 93809
+    },
+    {
+      "path": "app/e2e/__screenshots__/init.spec.ts/wizard-g12-pass-large.png",
+      "sha256": "1a53c9beada73bf4020c68d924c3e36c788ae5f6f6b4c11a3d0f129f6a55d0c4",
+      "bytes": 91388
+    },
+    {
+      "path": "app/e2e/__screenshots__/init.spec.ts/wizard-g12-pass-small.png",
+      "sha256": "b58c873dab1fc5785f74d09571b7cb3757d029e186cb694211a884ff9140a32c",
+      "bytes": 78520
+    },
+    {
+      "path": "app/e2e/__screenshots__/init.spec.ts/wizard-g12-running-large.png",
+      "sha256": "c0c274d8b34dcc7b175f9c1292f8f6900ffc161a9cff13442ee05bf0bd598e61",
+      "bytes": 80874
+    },
+    {
+      "path": "app/e2e/__screenshots__/init.spec.ts/wizard-g12-running-small.png",
+      "sha256": "163dbc99c1bc3ce8fd32f913080947487bbe70ef1d31368ec144296794853c50",
+      "bytes": 68479
+    },
+    {
+      "path": "app/e2e/__screenshots__/init.spec.ts/wizard-list-large.png",
+      "sha256": "fb6c5eecacacccaeb22461668413d187b350ebfb7582a6f0cd2cd1b40591c97d",
+      "bytes": 75967
+    },
+    {
+      "path": "app/e2e/__screenshots__/init.spec.ts/wizard-list-small.png",
+      "sha256": "7511ace8230fef934663f32a51e5626b142e83f831db6e53c632fa3447a08894",
+      "bytes": 63559
+    },
+    {
+      "path": "app/e2e/__screenshots__/init.spec.ts/wizard-multi-text-large.png",
+      "sha256": "ab118a31b074f1bb9b697e84270e047f2b817d63397a135732ef05dd0dfb34fe",
+      "bytes": 76086
+    },
+    {
+      "path": "app/e2e/__screenshots__/init.spec.ts/wizard-multi-text-small.png",
+      "sha256": "e03a4d6ea33caa62dfe97466a83742f3ef52f6fa9ed465fbb67933ef48509679",
+      "bytes": 63797
+    },
+    {
+      "path": "app/e2e/__screenshots__/init.spec.ts/wizard-number-large.png",
+      "sha256": "634332959ff107810d09f4087eb0a0b8019ff3d290d3af7c6f1f8ffb936dd3b3",
+      "bytes": 76966
+    },
+    {
+      "path": "app/e2e/__screenshots__/init.spec.ts/wizard-number-small.png",
+      "sha256": "8a7a215c2be8e004ce684b9177540fe148c0cbf1d194d1f82bc1f6dc93ed282e",
+      "bytes": 65949
+    },
+    {
+      "path": "app/e2e/__screenshots__/init.spec.ts/wizard-summary-large.png",
+      "sha256": "49de9b607106fdc36495ef791a6e0ea1752f964d608aa9f9254e6390aa26e7fd",
+      "bytes": 124840
+    },
+    {
+      "path": "app/e2e/__screenshots__/init.spec.ts/wizard-summary-small.png",
+      "sha256": "dcf4071de57b09db04b305958c95fed072dd71733f3fcdad0f9880eb06058511",
+      "bytes": 98935
+    },
+    {
+      "path": "app/e2e/__screenshots__/init.spec.ts/wizard-text-large.png",
+      "sha256": "129070965a9d648f95121e686683acf96d9e1d45d5d656c61bf4e1efcfdd0751",
+      "bytes": 71998
+    },
+    {
+      "path": "app/e2e/__screenshots__/init.spec.ts/wizard-text-small.png",
+      "sha256": "d545462311a6b7d1881dce65e0a90dbf17174e6c1990f8bc6143d62cbc930119",
+      "bytes": 59880
+    },
+    {
+      "path": "app/e2e/__screenshots__/interview.spec.ts/coverage-inspector-large.png",
+      "sha256": "7a6e7e8c7f080fef03c9fb5b9744c9aad15c1c71d3765d9154af25ace89a5490",
+      "bytes": 140244
+    },
+    {
+      "path": "app/e2e/__screenshots__/interview.spec.ts/coverage-inspector-small.png",
+      "sha256": "c99696ab36ecd03dc3f2b9b1770511eb5ca89e75837735fe7a8deb3dbd0bc4d0",
+      "bytes": 82578
+    },
+    {
+      "path": "app/e2e/__screenshots__/interview.spec.ts/escalation-large.png",
+      "sha256": "8abd63a1a5b5463c491e4ce8d7357cdea88666d70572e41a309cd517eaa16fa5",
+      "bytes": 140214
+    },
+    {
+      "path": "app/e2e/__screenshots__/interview.spec.ts/escalation-small.png",
+      "sha256": "35696fef8eac666ce8bcc74d186e6187c2c10ec452e15dcdca5ab76ee29f02ad",
+      "bytes": 78305
+    },
+    {
+      "path": "app/e2e/__screenshots__/interview.spec.ts/interview-answered-large.png",
+      "sha256": "b9c1f2b882cd349939c27b8c216d64390eacce944c658be2c6528e3ea66b2bae",
+      "bytes": 143923
+    },
+    {
+      "path": "app/e2e/__screenshots__/interview.spec.ts/interview-answered-small.png",
+      "sha256": "34eaec6f0817015f7b6fb752fff72902e0156fa6c19d47f47c6c3205c988bdaa",
+      "bytes": 73324
+    },
+    {
+      "path": "app/e2e/__screenshots__/interview.spec.ts/interview-mixed-large.png",
+      "sha256": "ef246b38e673ed81650f06d47929e33a4b8218b64a53089566ec540e515a4eb0",
+      "bytes": 150174
+    },
+    {
+      "path": "app/e2e/__screenshots__/interview.spec.ts/interview-mixed-small.png",
+      "sha256": "dbfd400304e411cf25f14d1415d8e7130a7783f2bee9b44b65f13f72fdaea829",
+      "bytes": 78575
+    },
+    {
+      "path": "app/e2e/__screenshots__/interview.spec.ts/interview-start-large.png",
+      "sha256": "b5c08119806a5c82bbbe549f2ef003279798c7ae4775d710712a6e0f8e49a6ae",
+      "bytes": 102447
+    },
+    {
+      "path": "app/e2e/__screenshots__/interview.spec.ts/interview-start-small.png",
+      "sha256": "21eb2c9a2f17b6aba51e4d8ace157859537ac2983d33738809808c66c32e1288",
+      "bytes": 42713
+    },
+    {
+      "path": "app/e2e/__screenshots__/interview.spec.ts/model-retry-large.png",
+      "sha256": "d6aa1dad75981de15de28971db4ee5519107bbb432946761ce3f2728d530b604",
+      "bytes": 163919
+    },
+    {
+      "path": "app/e2e/__screenshots__/interview.spec.ts/model-retry-small.png",
+      "sha256": "cda185f1ab11d93de4b4510be5174bf80f8e6e6adba9f08e4da52d594f987395",
+      "bytes": 73692
+    },
+    {
+      "path": "app/e2e/__screenshots__/interview.spec.ts/model-streaming-large.png",
+      "sha256": "768e97608e0acc131729be3828f884ca32a132fd7a3d30d9d149e065be63da58",
+      "bytes": 158250
+    },
+    {
+      "path": "app/e2e/__screenshots__/interview.spec.ts/model-streaming-small.png",
+      "sha256": "1a31b83d40f7384c335f77932a68ef5f07d54c47ef26423a0f48e60bb7413a3f",
+      "bytes": 77219
+    },
+    {
+      "path": "app/e2e/__screenshots__/interview.spec.ts/round-summary-large.png",
+      "sha256": "00770776393eacb8c9ac639c23b85946f2484758a4eb873390ad5944a29f5f2a",
+      "bytes": 182098
+    },
+    {
+      "path": "app/e2e/__screenshots__/interview.spec.ts/round-summary-small.png",
+      "sha256": "e269e7f4775ccca7b42052b929c491100cd39658f0843fc5d53963475089c370",
+      "bytes": 86704
+    },
+    {
+      "path": "app/e2e/__screenshots__/layout.spec.ts/breakpoint-1100.png",
+      "sha256": "b8b7b87731228cd1232807a5606d6495b609dfd5ce89b831131bd1fed30dcf7d",
+      "bytes": 94302
+    },
+    {
+      "path": "app/e2e/__screenshots__/layout.spec.ts/breakpoint-1360.png",
+      "sha256": "0deed4bf51349fbf50a97d7297eb694aad837d7ea7bf97d026712f2082b34a2f",
+      "bytes": 137324
+    },
+    {
+      "path": "app/e2e/__screenshots__/layout.spec.ts/breakpoint-1920.png",
+      "sha256": "be90ca3c40145ae8c0b6496c54a3b438aa6f5a8a23ed0477921e655f7c8c503e",
+      "bytes": 165821
+    },
+    {
+      "path": "app/e2e/__screenshots__/layout.spec.ts/breakpoint-2560.png",
+      "sha256": "da3672cb5c8547d7ad1ba71e3c0e824e7bedec2bc9d64ff193090076797114bb",
+      "bytes": 199835
+    },
+    {
+      "path": "app/e2e/__screenshots__/layout.spec.ts/breakpoint-960.png",
+      "sha256": "def00cbfaa19a08526bb3e6caf029443a613dbbd4f0cbb5da1f1f633e5288e2a",
+      "bytes": 78420
+    },
+    {
+      "path": "app/e2e/__screenshots__/layout.spec.ts/narrow-inspector.png",
+      "sha256": "62583ebd457a8d0b65cb1ad1139f7c7ee309aab6074807062d21bacda212d0b6",
+      "bytes": 88158
+    },
+    {
+      "path": "app/e2e/__screenshots__/layout.spec.ts/rail-expanded.png",
+      "sha256": "9d6b2f1d8fcb48b81914ae2bf373d881b40d4d6feff1454cd3eb02f6052fd80c",
+      "bytes": 108286
+    },
+    {
+      "path": "app/e2e/__screenshots__/model.spec.ts/doctor-fail-large.png",
+      "sha256": "82a823269b8c80108b426ae76001b957f2f007c76aad0673bfe56c680bb402aa",
+      "bytes": 148833
+    },
+    {
+      "path": "app/e2e/__screenshots__/model.spec.ts/doctor-fail-small.png",
+      "sha256": "f3b3d52e55baf2482b1ac7972521b65f028d280c86966e40d81785331b0cdff2",
+      "bytes": 99406
+    },
+    {
+      "path": "app/e2e/__screenshots__/model.spec.ts/doctor-pass-large.png",
+      "sha256": "a78bb6ad895f1cba4ec4a4c586cbc742c34bd754eced76df677c7095c6ce2c77",
+      "bytes": 146610
+    },
+    {
+      "path": "app/e2e/__screenshots__/model.spec.ts/doctor-pass-small.png",
+      "sha256": "a5e5e9298acbdb4ee01bdc8635ac29fb18941213848b9122d70d3a19a73fcafc",
+      "bytes": 93815
+    },
+    {
+      "path": "app/e2e/__screenshots__/model.spec.ts/doctor-running-large.png",
+      "sha256": "de078aa489c204c46b97f0bc017a4ab11a7a40ac695fa6615a2ed40f03b5536f",
+      "bytes": 127839
+    },
+    {
+      "path": "app/e2e/__screenshots__/model.spec.ts/doctor-running-small.png",
+      "sha256": "ea270adf485c1ba00d7218a6405f23dc5f3eef7a3a907172a1c0e92024ae8c5c",
+      "bytes": 75837
+    },
+    {
+      "path": "app/e2e/__screenshots__/model.spec.ts/settings-error-large.png",
+      "sha256": "3a8093d2d8ac033ddac7a9cc01bd052340303c080854106836b58b25e6d4540d",
+      "bytes": 148854
+    },
+    {
+      "path": "app/e2e/__screenshots__/model.spec.ts/settings-error-small.png",
+      "sha256": "70703b8678919e63c979fd475a416c15934cbcec95e5b0f0243ce5c80418e322",
+      "bytes": 91085
+    },
+    {
+      "path": "app/e2e/__screenshots__/playback.spec.ts/playback-diff-large.png",
+      "sha256": "185be414e5a838963e0d8fd7c77412a992cfec97ac3e390819f0eafb5ed28798",
+      "bytes": 197225
+    },
+    {
+      "path": "app/e2e/__screenshots__/playback.spec.ts/playback-diff-small.png",
+      "sha256": "7846f2298166190e8d5b88e258149d4c1d8c36b3b424fa545b4024d3c326c9aa",
+      "bytes": 89595
+    },
+    {
+      "path": "app/e2e/__screenshots__/playback.spec.ts/playback-empty-large.png",
+      "sha256": "d25220705d7f4711137f2c7f1ba80bb2c878e4a4ed5a20e5137ab49ea066f007",
+      "bytes": 107588
+    },
+    {
+      "path": "app/e2e/__screenshots__/playback.spec.ts/playback-empty-small.png",
+      "sha256": "f3065c62df63bb2b864c1b291724441fc03fe0c2e37af4eac56904bab97852e2",
+      "bytes": 44548
+    },
+    {
+      "path": "app/e2e/__screenshots__/playback.spec.ts/playback-large.png",
+      "sha256": "cdc3182b2b02e2066a38aea3c4b1e331aaff4bc2dbcc3f25d4aba0187c490aad",
+      "bytes": 181251
+    },
+    {
+      "path": "app/e2e/__screenshots__/playback.spec.ts/playback-selection-large.png",
+      "sha256": "6f21b441b4e0c75c9750f7c2bd1c2b81ccf80d2cbbf3eb10187fa08d961484d1",
+      "bytes": 177152
+    },
+    {
+      "path": "app/e2e/__screenshots__/playback.spec.ts/playback-selection-small.png",
+      "sha256": "e8eb9ae1e2ba0db1c3293e4bb04dcd4d5a94794fcb251d16d4daa52bc0c3ba12",
+      "bytes": 100237
+    },
+    {
+      "path": "app/e2e/__screenshots__/playback.spec.ts/playback-small.png",
+      "sha256": "bbcb6dd67abe1a3a81605d6a7b0718e5f5cede5c4f623b2b0272c7453d841902",
+      "bytes": 77099
+    },
+    {
+      "path": "app/e2e/__screenshots__/playback.spec.ts/playback-text-large.png",
+      "sha256": "9ad74e7fe298bd1f1346e805a60ee80705b7d5c18a924fb389575b7ed0bd8920",
+      "bytes": 185033
+    },
+    {
+      "path": "app/e2e/__screenshots__/playback.spec.ts/playback-text-small.png",
+      "sha256": "6287dd5e065a4d7c8c9be1fa29a8b48278aef2e38f89db3ea8e801add99e7968",
+      "bytes": 74833
+    },
+    {
+      "path": "app/e2e/__screenshots__/playback.spec.ts/viewer-er.png",
+      "sha256": "47cd88f97b8bfdefb3d21935dffb420027bc55b696eb7265a9fdb6c56d6bdf58",
+      "bytes": 171921
+    },
+    {
+      "path": "app/e2e/__screenshots__/playback.spec.ts/viewer-graph.png",
+      "sha256": "b0cdac8044d3b117dbbda2c0317ad2d00a2a327d91dd16fad7e7d649e6641090",
+      "bytes": 181786
+    },
+    {
+      "path": "app/e2e/__screenshots__/playback.spec.ts/viewer-sequence.png",
+      "sha256": "a905c0e1e5c55ee1d9ec70617f8bfc0bcba226d48749320d2fd7ae4e6da28cda",
+      "bytes": 188343
+    },
+    {
+      "path": "app/e2e/__screenshots__/playback.spec.ts/viewer-state.png",
+      "sha256": "28c2289fb13236d25886d6e8f50042e7d9d9ba6e6cdc64cc4100f4f03164c469",
+      "bytes": 179617
+    },
+    {
+      "path": "app/e2e/__screenshots__/playback.spec.ts/viewer-wireframe.png",
+      "sha256": "b879f6e72ced421d839e4a3c676bf8fc74d75b9b43c68f2c2e7622530690f45c",
+      "bytes": 180575
+    },
+    {
+      "path": "app/e2e/__screenshots__/project.spec.ts/error-view-large.png",
+      "sha256": "ba3e064e2a0ebd1e7eafccf8ab19cd4e05c2e749706fd5324f4a9b4753781d87",
+      "bytes": 194558
+    },
+    {
+      "path": "app/e2e/__screenshots__/project.spec.ts/error-view-small.png",
+      "sha256": "ef788af5c8246528963c5e5c738307809e01d660571b9438130c633cf396a322",
+      "bytes": 108159
+    },
+    {
+      "path": "app/e2e/__screenshots__/project.spec.ts/gates-large.png",
+      "sha256": "f5915737d3ed528b5ee077454ee5db45661741a6fd96e3ab584885c1c210f006",
+      "bytes": 150966
+    },
+    {
+      "path": "app/e2e/__screenshots__/project.spec.ts/gates-small.png",
+      "sha256": "5e24f5030d38d4d162c8ed5049ae20be9d0926de8109d95cc7a719c6a2af94e3",
+      "bytes": 97816
+    },
+    {
+      "path": "app/e2e/__screenshots__/project.spec.ts/merge-dialog.png",
+      "sha256": "c9a32a13af9aec6ea5ddc8f8bbbcd025d3ec006114629a4999122f3bdd629da4",
+      "bytes": 129816
+    },
+    {
+      "path": "app/e2e/__screenshots__/project.spec.ts/read-only-large.png",
+      "sha256": "0359fe802bcfc48c66d40512c272bd77fa40ef1ce996edbc0224e8e8c33bb858",
+      "bytes": 167431
+    },
+    {
+      "path": "app/e2e/__screenshots__/project.spec.ts/read-only-small.png",
+      "sha256": "e57117dd448c5205c5b5d43fa460e8fd1a7decfc4e5f4789b22633961e85323f",
+      "bytes": 97689
+    },
+    {
+      "path": "app/e2e/__screenshots__/project.spec.ts/stale-large.png",
+      "sha256": "111d1f1aa82c943d4712f66fb372a76370e076f716940376cf41b45f0dce5ece",
+      "bytes": 183868
+    },
+    {
+      "path": "app/e2e/__screenshots__/project.spec.ts/stale-small.png",
+      "sha256": "492aa41be3cae4d34e17ae9aa9c73d619f7fc6096213a560e304095637207a47",
+      "bytes": 108243
+    },
+    {
+      "path": "app/e2e/__screenshots__/project.spec.ts/viewer-markdown-large.png",
+      "sha256": "09c6c09c69ac1c25459e7a01e29ddab8be7da7a4e13c5f15e640c853c1733631",
+      "bytes": 155641
+    },
+    {
+      "path": "app/e2e/__screenshots__/project.spec.ts/viewer-markdown-small.png",
+      "sha256": "efc82d35a149244eebdb94419460ec31085c8bb6103d0557357afc6a5ef482b0",
+      "bytes": 87346
+    },
+    {
+      "path": "app/e2e/__screenshots__/project.spec.ts/viewer-toml-large.png",
+      "sha256": "352521bbfea85af7543631dc494d16e4827b6419f3a54bf8309be1e413ea901b",
+      "bytes": 163684
+    },
+    {
+      "path": "app/e2e/__screenshots__/project.spec.ts/viewer-toml-small.png",
+      "sha256": "11123f6b2ca9fd6044e310d470f22db748e195a2399bb9fe7e24c652014fdeae",
+      "bytes": 91483
+    },
+    {
+      "path": "app/e2e/__screenshots__/restoration.spec.ts/restoration-preview-large.png",
+      "sha256": "e21016fd0c1b34879d5a03108ef93c212bca287535db2fdb0ed2d2c96e67f381",
+      "bytes": 97336
+    },
+    {
+      "path": "app/e2e/__screenshots__/restoration.spec.ts/restoration-preview-small.png",
+      "sha256": "c2a9a09ca50b387ab52b65277c892231a42bc9ad38c7e4458b6421116dea10ad",
+      "bytes": 72317
+    },
+    {
+      "path": "app/e2e/__screenshots__/sources.spec.ts/binary-metadata-large.png",
+      "sha256": "6263635b425c363efa23e14627c6069d9f43eaaaca3813ea065d858b2f18460e",
+      "bytes": 100925
+    },
+    {
+      "path": "app/e2e/__screenshots__/sources.spec.ts/binary-metadata-small.png",
+      "sha256": "a0260c0d49f707a9705b34f54a9072405a0b1050deaf00d8827eeeeb0aa476fd",
+      "bytes": 45204
+    },
+    {
+      "path": "app/e2e/__screenshots__/sources.spec.ts/source-cancel-large.png",
+      "sha256": "fbd32ebc83c8612bd9c1b9c93c3a518903f2449da7d4b29f572864dd736b7eeb",
+      "bytes": 125150
+    },
+    {
+      "path": "app/e2e/__screenshots__/sources.spec.ts/source-cancel-small.png",
+      "sha256": "4a0aca98727733a735fce6a0dfed7366dc66759ff21f142b0606bf43d8300f48",
+      "bytes": 79373
+    },
+    {
+      "path": "app/e2e/__screenshots__/sources.spec.ts/source-docx-large.png",
+      "sha256": "bec4521f4969b2f1a591c3748429ddafe62a7bca9340346b30034558858ebc04",
+      "bytes": 133828
+    },
+    {
+      "path": "app/e2e/__screenshots__/sources.spec.ts/source-docx-small.png",
+      "sha256": "0c28deb92b9e3c3889d3733c42967982b6ec48516c305a43d945816f8f56ef38",
+      "bytes": 82155
+    },
+    {
+      "path": "app/e2e/__screenshots__/sources.spec.ts/source-list-large.png",
+      "sha256": "94aa39ec395da7421eb41b62e00c20f40b7d50bedde0d7f0c30a51d1416d7969",
+      "bytes": 121677
+    },
+    {
+      "path": "app/e2e/__screenshots__/sources.spec.ts/source-list-small.png",
+      "sha256": "b40383d2483e9afbe3b5213d01bc5aa33b59ab9f74b2b6b31e32f16dbd3b6258",
+      "bytes": 72652
+    },
+    {
+      "path": "app/e2e/__screenshots__/sources.spec.ts/source-managed-history-large.png",
+      "sha256": "a8be7429aa452f7845955d20cdebef31c0bb9928ba105ab09c1e76dfbaa4972e",
+      "bytes": 125230
+    },
+    {
+      "path": "app/e2e/__screenshots__/sources.spec.ts/source-managed-history-small.png",
+      "sha256": "f04a01dd92651f3b92bca3c8f6042854f4e7719085d9c4ff16dea81382f4be98",
+      "bytes": 78763
+    },
+    {
+      "path": "app/e2e/__screenshots__/sources.spec.ts/source-partial-large.png",
+      "sha256": "4018c5ae8c98cc0a2bfd1d611972b693ad01edc89d2a717ed28bd19c886cbdaf",
+      "bytes": 129004
+    },
+    {
+      "path": "app/e2e/__screenshots__/sources.spec.ts/source-partial-small.png",
+      "sha256": "9971f8e46fbaf8bec8d38f80a11c715a8a0be6e5326c2089665dcf4d0ea8cf73",
+      "bytes": 81599
+    },
+    {
+      "path": "app/e2e/__screenshots__/sources.spec.ts/source-pdf-large.png",
+      "sha256": "be9c3925c899cdd0df95a85e02e627bf1ac8fd2c55bed2c3d8be07fdc9191751",
+      "bytes": 140713
+    },
+    {
+      "path": "app/e2e/__screenshots__/sources.spec.ts/source-pdf-small.png",
+      "sha256": "b33040c7f48b7febc88f4e74fbdfa41b6e2381bbded19675e6e17e188bae667d",
+      "bytes": 83734
+    },
+    {
+      "path": "app/e2e/__screenshots__/sources.spec.ts/source-readonly-large.png",
+      "sha256": "e9263d4d1cae158cef9d9c269063ce7dd46831e89e31bc81345ca1cf119c5217",
+      "bytes": 147150
+    },
+    {
+      "path": "app/e2e/__screenshots__/sources.spec.ts/source-readonly-small.png",
+      "sha256": "69325be354411a59be2c2467d0f6723337551abc861f59f5517771fa70c63ef1",
+      "bytes": 88086
+    },
+    {
+      "path": "app/e2e/__screenshots__/sources.spec.ts/source-removed-history-large.png",
+      "sha256": "36cd5ea2fbd12773d089043cc9a1788654b70a87cca34381f2c1e94e413e4a9b",
+      "bytes": 127824
+    },
+    {
+      "path": "app/e2e/__screenshots__/sources.spec.ts/source-removed-history-small.png",
+      "sha256": "6e3543f2bef83c18851f92c84fa64b1adebf74ced419a8720f5a72eb0a3b3771",
+      "bytes": 75162
+    },
+    {
+      "path": "app/e2e/__screenshots__/sources.spec.ts/source-scan-large.png",
+      "sha256": "2da0c8e92b8c7311bd4e05b358758dcced9c0c53e5a83d3c95a755fd7bdbe78f",
+      "bytes": 127761
+    },
+    {
+      "path": "app/e2e/__screenshots__/sources.spec.ts/source-scan-small.png",
+      "sha256": "008e4e5c3e202ddf9fc334ad56c61fe7395837e0123bf30014563a7657778c3d",
+      "bytes": 81213
+    },
+    {
+      "path": "app/e2e/__screenshots__/sources.spec.ts/source-transcript-large.png",
+      "sha256": "bcb8b7e71ff2810bd199846134c901cd1b73c9e1b2ea46adaf9d297d0b4f0af7",
+      "bytes": 123539
+    },
+    {
+      "path": "app/e2e/__screenshots__/sources.spec.ts/source-transcript-small.png",
+      "sha256": "d40028d60c3abf24b2c15546633caee453d6858499ee7cc4d4e8a2a0fe6a1ded",
+      "bytes": 72731
+    },
+    {
+      "path": "app/e2e/__screenshots__/sources.spec.ts/source-worker-missing-large.png",
+      "sha256": "fc62b3412f56b0e96532811d341a840e9d033803350720430e649a86c391c5fd",
+      "bytes": 123340
+    },
+    {
+      "path": "app/e2e/__screenshots__/sources.spec.ts/source-worker-missing-small.png",
+      "sha256": "705b17c09d32704bc9cbe820f32805660827ba7cdd98d2661511d8d778221c9e",
+      "bytes": 77295
+    },
+    {
+      "path": "app/e2e/__screenshots__/sprint0.spec.ts/sprint0-proposal-large.png",
+      "sha256": "4473e1f51301c4551c2a87e464ecc8b5142f3da6fe7908c778531433bf71a2cc",
+      "bytes": 173778
+    },
+    {
+      "path": "app/e2e/__screenshots__/sprint0.spec.ts/sprint0-proposal-small.png",
+      "sha256": "1f123c1bd22453ba71074fdff8fc0826c5c31d0ff275a229609757d2bd8860b3",
+      "bytes": 86254
+    },
+    {
+      "path": "app/e2e/__screenshots__/sprint0.spec.ts/sprint0-ready-large.png",
+      "sha256": "6ae243c98631bbf24656b30d8c9675b52a9182c45d9e16ec3611b830dc6f710e",
+      "bytes": 140910
+    },
+    {
+      "path": "app/e2e/__screenshots__/sprint0.spec.ts/sprint0-ready-small.png",
+      "sha256": "7ecb467d9279625a406eb1793f04517761e6b42458669774027265538c0e97cc",
+      "bytes": 69991
+    },
+    {
+      "path": "app/e2e/__screenshots__/sprint0.spec.ts/sprint0-task-large.png",
+      "sha256": "590d4de39c254cd9928824c05873e5cc9d91118e2469b79f0f88e8a7e4326059",
+      "bytes": 162264
+    },
+    {
+      "path": "app/e2e/__screenshots__/sprint0.spec.ts/sprint0-task-small.png",
+      "sha256": "0748b21d97fe6503fb898f86b27502a31737422a3c3a6bbbbd8d4e44d0befd65",
+      "bytes": 102566
+    },
+    {
+      "path": "app/e2e/__screenshots__/theme.spec.ts/theme-high-contrast-large.png",
+      "sha256": "c8661e9a71fc3ed6248665856c35940601afdda558aa18ba2006ced1241f881f",
+      "bytes": 149422
+    },
+    {
+      "path": "app/e2e/__screenshots__/theme.spec.ts/theme-high-contrast-small.png",
+      "sha256": "b0f88aa1758721b2f039432d874711bba28071e2c4842d7b4a0bab8b800898d2",
+      "bytes": 92627
+    },
+    {
+      "path": "app/e2e/__screenshots__/theme.spec.ts/theme-light-large.png",
+      "sha256": "402afa0ebf30cb5340fdaf511e8440fb0a476a342d973749b9a985d39e52039a",
+      "bytes": 146292
+    },
+    {
+      "path": "app/e2e/__screenshots__/theme.spec.ts/theme-light-small.png",
+      "sha256": "cd4844e56e06eec8cc4c5a19f245e72dc312ee5f2f884667c7a02b361d03f9a9",
+      "bytes": 91379
+    },
+    {
+      "path": "app/e2e/__screenshots__/theme.spec.ts/theme-tensorbee-dark-large.png",
+      "sha256": "6b273154d23d375a91f9d4fb0239d33f48adea01722aff7d0349c03fbb558369",
+      "bytes": 144781
+    },
+    {
+      "path": "app/e2e/__screenshots__/theme.spec.ts/theme-tensorbee-dark-small.png",
+      "sha256": "a32a9667b49ca971d0fa4f5b1612fd99f275960625585134bb9bfe5cefe47274",
+      "bytes": 90727
+    },
+    {
+      "path": "app/e2e/__screenshots__/theme.spec.ts/theme-tensorbee-light-large.png",
+      "sha256": "973fb2e675ec946623ccd1bfc5b67b3f6f873e5d3177533c3db3fb89addd47c4",
+      "bytes": 146327
+    },
+    {
+      "path": "app/e2e/__screenshots__/theme.spec.ts/theme-tensorbee-light-small.png",
+      "sha256": "a2384a25336e3334157e15c275e643b97a13c15a52f608e45af540b001c30c8c",
+      "bytes": 91447
+    },
+    {
+      "path": "app/e2e/__screenshots__/visual.spec.ts/composer-completion-large.png",
+      "sha256": "e9a0fa8760a2e94676a4f6513e579d12ff764006ba94f387786aa6fdfaec94c4",
+      "bytes": 159705
+    },
+    {
+      "path": "app/e2e/__screenshots__/visual.spec.ts/composer-completion-small.png",
+      "sha256": "7d48fd134d9c6be1820bca1f987f3ea5e4421b60934b8caba86a5fb706637628",
+      "bytes": 98051
+    },
+    {
+      "path": "app/e2e/__screenshots__/visual.spec.ts/dialog-large.png",
+      "sha256": "e260c2a11658eafa61b62b9e9c7ba814ced92123711743775874f4ef448616d5",
+      "bytes": 128798
+    },
+    {
+      "path": "app/e2e/__screenshots__/visual.spec.ts/dialog-small.png",
+      "sha256": "b7e8aeb661d038e2935ba9c1cf37d903793737e467924afb4a248d880a3333ed",
+      "bytes": 76793
+    },
+    {
+      "path": "app/e2e/__screenshots__/visual.spec.ts/error-large.png",
+      "sha256": "7a917a1e1cfe9fbd281d696202f9a6aa70e989c47a3f1f874ee563967ad84e34",
+      "bytes": 105341
+    },
+    {
+      "path": "app/e2e/__screenshots__/visual.spec.ts/error-small.png",
+      "sha256": "5ff76eabf1b27697c146fdb951710b6fa7b3c7669aa0cab97d17f55f9793210d",
+      "bytes": 50018
+    },
+    {
+      "path": "app/e2e/__screenshots__/visual.spec.ts/help-large.png",
+      "sha256": "11207a966946b36e518d791794db35f739d4984f2a5f2fbb8f6b13382a283ab8",
+      "bytes": 149638
+    },
+    {
+      "path": "app/e2e/__screenshots__/visual.spec.ts/help-small.png",
+      "sha256": "8fbae938dc530c7ea0c7eeb79c76584460032af5c0c3167824c80a3215930921",
+      "bytes": 89119
+    },
+    {
+      "path": "app/e2e/__screenshots__/visual.spec.ts/home-high-contrast.png",
+      "sha256": "ddb9bae5e25f8656b223c8a4e74576e6ab111f54e82aead5fb8fcf3a8e238c95",
+      "bytes": 149464
+    },
+    {
+      "path": "app/e2e/__screenshots__/visual.spec.ts/home-large.png",
+      "sha256": "5c109e733f57f7037abf8daa3ad2956c5c3fd716ffdcb9a50c2d2e81ef72b73e",
+      "bytes": 144732
+    },
+    {
+      "path": "app/e2e/__screenshots__/visual.spec.ts/home-small.png",
+      "sha256": "2243486de031036fe7a69585b60a4e2a9b1249e19766e6bccd59cce88f7d4158",
+      "bytes": 90680
+    },
+    {
+      "path": "app/e2e/__screenshots__/visual.spec.ts/home-tensorbee-light.png",
+      "sha256": "402afa0ebf30cb5340fdaf511e8440fb0a476a342d973749b9a985d39e52039a",
+      "bytes": 146292
+    },
+    {
+      "path": "app/e2e/__screenshots__/visual.spec.ts/inspector-architecture-large.png",
+      "sha256": "5ef8b8798316826fd4ad78ddf799d733bf4124da9cb3c9b812c656a9b1ebba07",
+      "bytes": 143051
+    },
+    {
+      "path": "app/e2e/__screenshots__/visual.spec.ts/inspector-architecture-small.png",
+      "sha256": "089058d0d17ac6cac9230fd764a78ff878d5621b4f4abf4040c915e9b4e5b215",
+      "bytes": 96817
+    },
+    {
+      "path": "app/e2e/__screenshots__/visual.spec.ts/launch-large.png",
+      "sha256": "4a936d7778c177eb068d1e836176d342352f72fd499af7898bf2aafb8fbf372c",
+      "bytes": 36263
+    },
+    {
+      "path": "app/e2e/__screenshots__/visual.spec.ts/launch-small.png",
+      "sha256": "05a16c5c85e5d3d8f52843f7e1357e666d3ee54c1eafa5efb1d7dad3f2112316",
+      "bytes": 25595
+    },
+    {
+      "path": "app/e2e/__screenshots__/visual.spec.ts/palette-filtered-large.png",
+      "sha256": "02dd5d5b8efb3fbb94b4e56c8b603cb83fb19c746a9b549e815777a3e9ef3a47",
+      "bytes": 130604
+    },
+    {
+      "path": "app/e2e/__screenshots__/visual.spec.ts/palette-filtered-small.png",
+      "sha256": "95b4a6f0de5e0ad505f1573b6a47c6dc5807e7e58d9539b13c3e682b1d46d266",
+      "bytes": 81624
+    },
+    {
+      "path": "app/e2e/__screenshots__/visual.spec.ts/palette-large.png",
+      "sha256": "cac313361409cc62bc0a8b86ca601fbd23c9c1c285ce986b6bf7fa460d768d8e",
+      "bytes": 138974
+    },
+    {
+      "path": "app/e2e/__screenshots__/visual.spec.ts/palette-small.png",
+      "sha256": "ced2b05a35f881060ec12942b8a6f98f5935c477725c6e2a368ac429c81a7680",
+      "bytes": 94732
+    },
+    {
+      "path": "app/e2e/__screenshots__/visual.spec.ts/toast-large.png",
+      "sha256": "60f941987aed7bb0870754c931478b1ea08cdd1e8a89f35454620d6e27119e01",
+      "bytes": 148981
+    },
+    {
+      "path": "app/e2e/__screenshots__/visual.spec.ts/toast-small.png",
+      "sha256": "86e537d5771c126e3e5afb485d5bd625436e1b6b6c718c548c05737c53ede3b5",
+      "bytes": 93877
+    },
+    {
+      "path": "app/e2e/__screenshots__/visual.spec.ts/welcome-high-contrast.png",
+      "sha256": "5ba50c7262acced7e579bee4b955bcae8823def97968ce3b11d79a781b0cb71e",
+      "bytes": 97121
+    },
+    {
+      "path": "app/e2e/__screenshots__/visual.spec.ts/welcome-large.png",
+      "sha256": "1462cde2ed491283986f6aa8325b1b913d0e523540c6315423b385bd87190aca",
+      "bytes": 94071
+    },
+    {
+      "path": "app/e2e/__screenshots__/visual.spec.ts/welcome-small.png",
+      "sha256": "7a7238195afd43ff1debeaad2c5677f8fc887bbc2257c8145f1f10554696e460",
+      "bytes": 67877
+    },
+    {
+      "path": "app/e2e/__screenshots__/visual.spec.ts/welcome-tensorbee-light.png",
+      "sha256": "aa67e938c54eb460a1c42dd5901ea6dfb7d9959a8ca600ab83b363e4554a4aec",
+      "bytes": 94432
+    },
+    {
+      "path": "app/e2e/backlog.spec.ts",
+      "sha256": "dddd6f08aabaad7879dcb32f6c5f3f316e5848f422f69b27233838085781165f",
+      "bytes": 3464
+    },
+    {
+      "path": "app/e2e/calls.spec.ts",
+      "sha256": "4edc9a4518ee998e1e18b6d92ddad9a9ed3cf88e9bde1fb1f89c81975189d7f7",
+      "bytes": 2497
+    },
+    {
+      "path": "app/e2e/diagrams.spec.ts",
+      "sha256": "62f3a1ac7d4c0266e1b9ac8fe4e4aeda773b056f6c6b7b59895d60693981d491",
+      "bytes": 1758
+    },
+    {
+      "path": "app/e2e/drafting.spec.ts",
+      "sha256": "f9a4169f188d56580ee786c1c4a2d3a909e0ce6f74bea2528bcd847a9411f54d",
+      "bytes": 7755
+    },
+    {
+      "path": "app/e2e/helpers.ts",
+      "sha256": "4416a04749d7b8fa183eb82dfae96108ce0adb4ff35b66da33aa153873c9dbcc",
+      "bytes": 1914
+    },
+    {
+      "path": "app/e2e/init.spec.ts",
+      "sha256": "6dbd2c5417612934d66050495a4082ee87a2623d1d1b9cc974ec594cebe1f5bc",
+      "bytes": 8003
+    },
+    {
+      "path": "app/e2e/interaction.spec.ts",
+      "sha256": "42c85ffd7e82cc3819b974e7399c148001fbfbb3220ea05f4103baa53e92e8c5",
+      "bytes": 3817
+    },
+    {
+      "path": "app/e2e/interview.spec.ts",
+      "sha256": "e698c998e7a41f93898f51de976c0d59307c77e8c27d2ec3cb52946454997b2f",
+      "bytes": 8023
+    },
+    {
+      "path": "app/e2e/layout.spec.ts",
+      "sha256": "3d4de2047e14f580b5c455223565ccc6fcd7c1a9ae92f94e04cb0dfcbb01d6a7",
+      "bytes": 2427
+    },
+    {
+      "path": "app/e2e/model.spec.ts",
+      "sha256": "c2d79b906fee259ab5a5950ea7e2de36ce4ecaeb4472208d3d9bce69366be5b7",
+      "bytes": 6214
+    },
+    {
+      "path": "app/e2e/perf.spec.ts",
+      "sha256": "0d42b90d8385e8495e8db2b5bfc994a306769a08613355c120f9438c079d3d83",
+      "bytes": 3863
+    },
+    {
+      "path": "app/e2e/playback.spec.ts",
+      "sha256": "1142799db6759e2438ade1a170d7a6de0d01947c97327e9918173fc6b636cf2a",
+      "bytes": 7522
+    },
+    {
+      "path": "app/e2e/project.spec.ts",
+      "sha256": "877ba9c3ce1d0f1455115ebf3b0914a6871c7eee59fafd031d916d6fd17f3aee",
+      "bytes": 9378
+    },
+    {
+      "path": "app/e2e/restoration.spec.ts",
+      "sha256": "4ffa50dd2033ef82cf7dbf575574afb150baf2de37f8cb831fbc5b05c3c0bf93",
+      "bytes": 6144
+    },
+    {
+      "path": "app/e2e/sources.spec.ts",
+      "sha256": "e9e19358c62ee2989447da7d591058a03c73b3c1dc3359a5c7f55563e113dcc1",
+      "bytes": 12401
+    },
+    {
+      "path": "app/e2e/sprint0.spec.ts",
+      "sha256": "5857dcb3327d6a4b67956ebad97bb7d65756187da2cf034b3085cf0ab6dad407",
+      "bytes": 6401
+    },
+    {
+      "path": "app/e2e/theme.spec.ts",
+      "sha256": "25ce15eb35532394892e21aa54664bbfd36fb7c176cdd9ac174eaed42694a0bd",
+      "bytes": 3049
+    },
+    {
+      "path": "app/e2e/visual.spec.ts",
+      "sha256": "d7f4f07751226f19cb7f24b9e1aa86ee41879e2fdaed6dcdb26924a8814bb09e",
+      "bytes": 4045
+    },
+    {
+      "path": "app/eslint.config.js",
+      "sha256": "9461aa6f735301285f4763715c82ceea6058052031bc03dac3037bc5380990c7",
+      "bytes": 1379
+    },
+    {
+      "path": "app/index.html",
+      "sha256": "fdcb4ddbf930b473c6fd9196b1555771dc7f54f8059eb72c96641d68b1850a1d",
+      "bytes": 292
+    },
+    {
+      "path": "app/package.json",
+      "sha256": "5d9e7b2390c9a90af58fe578a7cfad0569faa8cf4d80cbdce4d22b5ab9202e80",
+      "bytes": 1653
+    },
+    {
+      "path": "app/playwright.config.ts",
+      "sha256": "22cc38fb3944279bd6f66c85f9bffe6ef312f5e39aefdde07deb31ed72e4419f",
+      "bytes": 1295
+    },
+    {
+      "path": "app/src/App.tsx",
+      "sha256": "e1bbeb9795b00b2a6ad83c493ed8b796aa73a3a33fe3ecde67a089d4ec4a5e9e",
+      "bytes": 5502
+    },
+    {
+      "path": "app/src/brand/Logo.tsx",
+      "sha256": "004b4d0bbcad4a5d120547fc357cbd37a7e1f374cccdf7197de2cb43de610f39",
+      "bytes": 640
+    },
+    {
+      "path": "app/src/brand/logo.svg",
+      "sha256": "a80bcdcf394096b9080d50b588ea4d54119a070131ef70b9a005ae4318307b00",
+      "bytes": 15270
+    },
+    {
+      "path": "app/src/brand/mark.svg",
+      "sha256": "eb3ae456458d34643f9ac5306abec7d9113e715b8d350f22ddefb66a502161d3",
+      "bytes": 2832
+    },
+    {
+      "path": "app/src/components/Dialog.tsx",
+      "sha256": "40fda5fa42cd55b955f7280686be72ad15ad07bddf876cb6fc9b8a7cf4da3814",
+      "bytes": 2156
+    },
+    {
+      "path": "app/src/components/Divider.tsx",
+      "sha256": "57d0162e70eb2e8e742418ea6d67debc61dd5582f1a4b818000c68f1457c6c17",
+      "bytes": 1172
+    },
+    {
+      "path": "app/src/components/ErrorBoundary.tsx",
+      "sha256": "09dc29bec86380f335a4431d524eee7375fa268cfdad1f02ab6450d2c6240d66",
+      "bytes": 1513
+    },
+    {
+      "path": "app/src/components/QuestionCard.tsx",
+      "sha256": "89af4e87873eeffc6209c44e90461bf4c661eb6a295c18281f58e6f69fc8b5e8",
+      "bytes": 4269
+    },
+    {
+      "path": "app/src/components/ReviewPanel.tsx",
+      "sha256": "32bb69f29f11e5f2692d0dd758bac00ee7ebb553439733b730112be2462c2fce",
+      "bytes": 7567
+    },
+    {
+      "path": "app/src/components/ThemeSwitcher.tsx",
+      "sha256": "a40cbf0d54c59861fa73449216c15174f12e084caa8d7e077646fdcfd28346c4",
+      "bytes": 939
+    },
+    {
+      "path": "app/src/components/Toasts.tsx",
+      "sha256": "492de3c848e9b51aedc324b94166fff2d4b9e3e0e2ad838de2ec53839548ac71",
+      "bytes": 2026
+    },
+    {
+      "path": "app/src/components/Tooltip.tsx",
+      "sha256": "91773aa2057226d09480451592aa897e774f78a8a0b0a663965eb87411f98cfc",
+      "bytes": 866
+    },
+    {
+      "path": "app/src/components/primitives.tsx",
+      "sha256": "22f0ec2c738af97f12b819890ecef05e445188a0a9691cec6388d596e4d52c00",
+      "bytes": 5950
+    },
+    {
+      "path": "app/src/dev/DiagramGallery.tsx",
+      "sha256": "b970d6e262e99adecccef07e777bb81ca114ebe0f2ba070e808070e10f663428",
+      "bytes": 4341
+    },
+    {
+      "path": "app/src/diagram/DiagramScene.tsx",
+      "sha256": "832e604ad5640c58c90dae2194e76162ada78d6ace49562415236a12c5c5b200",
+      "bytes": 12422
+    },
+    {
+      "path": "app/src/diagram/order.ts",
+      "sha256": "6a9d74ec86c233be6a5106c6dfcc67e7303755e7bb01b674a7f4eb5c1676d894",
+      "bytes": 1300
+    },
+    {
+      "path": "app/src/ipc/bindings.gen.ts",
+      "sha256": "833aa5aa361963a7f8d1f852c65425dcf089b3be786ff76069f715b4ab25d441",
+      "bytes": 33397
+    },
+    {
+      "path": "app/src/ipc/client.ts",
+      "sha256": "c704f7536d7f740e32682d6106a06c79ffbbc8d8da90cb6cb6f345d9062c4d6b",
+      "bytes": 8522
+    },
+    {
+      "path": "app/src/ipc/fixtures.gen.ts",
+      "sha256": "4f273d62d70bcbf0bfa05fe5bb95209e3945bfe3422f929b39b524c8db9d2989",
+      "bytes": 1808053
+    },
+    {
+      "path": "app/src/ipc/mock.ts",
+      "sha256": "ecd2b467a97a3f90cc45faadbe79a070f286d5524b15debfb870b2cec45cc475",
+      "bytes": 31393
+    },
+    {
+      "path": "app/src/ipc/sourceMock.ts",
+      "sha256": "ce4129e5b28d9eee4c5a7c548a9276775c45c823a32b0ae179c7ee0ab02b9479",
+      "bytes": 7741
+    },
+    {
+      "path": "app/src/layout/Composer.tsx",
+      "sha256": "976e8126d014b24bdeb4b747d4a1ae6bced869d356c3719646873ef0638d03fb",
+      "bytes": 9179
+    },
+    {
+      "path": "app/src/layout/FileTree.tsx",
+      "sha256": "48bcf8b135a5a216a2dc4e1fb5bb7fefde3d35b64299738bedd3e8c9bac3c007",
+      "bytes": 7956
+    },
+    {
+      "path": "app/src/layout/Frame.tsx",
+      "sha256": "394adba39d45c74f18ead929e53be782e981fafdb989214d6e69e624cbe7adb2",
+      "bytes": 9618
+    },
+    {
+      "path": "app/src/layout/Header.tsx",
+      "sha256": "01ccff3e89f609bc6b7e0d62edd997d0156a1fba9b22af1c829937b7ac847929",
+      "bytes": 5475
+    },
+    {
+      "path": "app/src/layout/Inspector.tsx",
+      "sha256": "de940c4bda646e5b463480414585888b3ccd1b84fd3797bd759dbc5f1b3f03d1",
+      "bytes": 21866
+    },
+    {
+      "path": "app/src/layout/Sidebar.tsx",
+      "sha256": "5c595cc17df324c016a6aea57cfd16af8c42c3ca4eeed5cb59659afe1c7c6dde",
+      "bytes": 5335
+    },
+    {
+      "path": "app/src/layout/StatusBar.tsx",
+      "sha256": "42d50c63f807b2573d9836995aac82c819e4402c538114153c0f8202c9e8f72e",
+      "bytes": 1862
+    },
+    {
+      "path": "app/src/layout/project.ts",
+      "sha256": "5e0119ab3a015875c9e1d0a2eee3e84c4e51211481ea0007690ad6f6184368e9",
+      "bytes": 2425
+    },
+    {
+      "path": "app/src/layout/shortcuts.ts",
+      "sha256": "1807e50b2894b0ab4616ce8ea6a1747eac4d0e48b918fe06bbf33f2a19614679",
+      "bytes": 9176
+    },
+    {
+      "path": "app/src/lib/commands.tsx",
+      "sha256": "cdfe0a57050dafe163ebcc684f0ee839488d7f1421b6a6a0bb705611131175f6",
+      "bytes": 13351
+    },
+    {
+      "path": "app/src/lib/drafting.ts",
+      "sha256": "6d2d5fe9d71d18092c5df7dea9187eab8fce317db233ecf976952484c1bf70d5",
+      "bytes": 2947
+    },
+    {
+      "path": "app/src/lib/format.ts",
+      "sha256": "564f0ed7bf47f5e00c3b54080c8336c727b15eff3c395a3f62bac3d7edf6da64",
+      "bytes": 1314
+    },
+    {
+      "path": "app/src/lib/fuzzy.ts",
+      "sha256": "409a84c3c9bbdd028f2c930884d8c1ffdad8f810a927eb12597680b56ed62b0b",
+      "bytes": 1100
+    },
+    {
+      "path": "app/src/lib/interview.ts",
+      "sha256": "29f06a23bd9dc1db0eacbae5c5e663d3cb1ee4fdef702e59fe62526f42017f6f",
+      "bytes": 6561
+    },
+    {
+      "path": "app/src/lib/keys.ts",
+      "sha256": "ce0f4a1aec7bd93789c98d69a3c32de7bd76f4f16d1deb0fb99994ca0b2717a9",
+      "bytes": 1723
+    },
+    {
+      "path": "app/src/lib/layout.ts",
+      "sha256": "09cb1f011dfb18c72f3057568571d4074c5b73f414cb801ffece90850dd79e25",
+      "bytes": 420
+    },
+    {
+      "path": "app/src/lib/playback.ts",
+      "sha256": "ec8676584765d8d0a77880aeba688c97c1ebe6e1731b7952c4743e23e6d0d817",
+      "bytes": 1988
+    },
+    {
+      "path": "app/src/lib/syntax.ts",
+      "sha256": "6ab56cafdfefc89991f4b5eb1e98c781a4bcac2b6b329a3607a6210b857c427f",
+      "bytes": 2596
+    },
+    {
+      "path": "app/src/main.tsx",
+      "sha256": "9272b03734af87dbb43f1f4d05bad892ab7158451819a5a5463b8d5d2ab74fe6",
+      "bytes": 1804
+    },
+    {
+      "path": "app/src/screens/Approve.tsx",
+      "sha256": "680bf95b6bdcb5e168cc0b347b2fe906529e98563805b8b7a3ed7ab2b5840c22",
+      "bytes": 6260
+    },
+    {
+      "path": "app/src/screens/Backlog.tsx",
+      "sha256": "33e3fc8ecac7681e9637abeaa4d7c053cbe8c958e46e6b96b98ab4e86d23c3bc",
+      "bytes": 10259
+    },
+    {
+      "path": "app/src/screens/Calls.tsx",
+      "sha256": "06de34aee73a0714e3d4e853d1455c030703781a75e2bddd76d8df65a0eebc84",
+      "bytes": 10731
+    },
+    {
+      "path": "app/src/screens/Doctor.tsx",
+      "sha256": "d7dc0b1e004c2696b958fbe936ad6da6b5819b6aea16d069515259250147592e",
+      "bytes": 8196
+    },
+    {
+      "path": "app/src/screens/Document.tsx",
+      "sha256": "fd143e9b45de7161a74471b1f5208264d4af9151cab06761878d1586821d5d12",
+      "bytes": 12747
+    },
+    {
+      "path": "app/src/screens/FileViewer.tsx",
+      "sha256": "3584add1f3bcac4b3389bca7242bb85ef2e0e9973ee4d77be2617c871d3ec28d",
+      "bytes": 10476
+    },
+    {
+      "path": "app/src/screens/Gates.tsx",
+      "sha256": "5379b0d524f728c689de5e74d2d71cb4859891aab1a24e7bb39093d9898c8285",
+      "bytes": 3263
+    },
+    {
+      "path": "app/src/screens/Home.tsx",
+      "sha256": "1f9c67e915df6dc2269e44911cfa8c278f20e15c4cb6fa7420f85440c395cb58",
+      "bytes": 8652
+    },
+    {
+      "path": "app/src/screens/InitWizard.tsx",
+      "sha256": "29741c91107d71f546bde73318c811801e160ceb946c10257bea7313cfe192ac",
+      "bytes": 33312
+    },
+    {
+      "path": "app/src/screens/Interview.tsx",
+      "sha256": "606ca5218c697b4c331c2562db7de3f18e0051455d8386238cd1b30faa51d73d",
+      "bytes": 25222
+    },
+    {
+      "path": "app/src/screens/LaunchScreen.tsx",
+      "sha256": "430bf3e3813b80e7237a8833da8d2a9838b801aed985abe6e318462702cca08e",
+      "bytes": 643
+    },
+    {
+      "path": "app/src/screens/ModelPanel.tsx",
+      "sha256": "1af23790ecb3e9bb4692d737bd00d936028254a4163e6ef1ac04fd3f6715241b",
+      "bytes": 4670
+    },
+    {
+      "path": "app/src/screens/Overlays.tsx",
+      "sha256": "c35bca23902f3cc70d9052996e41cb97b10ac29f97efb0fbbae7b6b2c8549a6c",
+      "bytes": 9989
+    },
+    {
+      "path": "app/src/screens/Playback.tsx",
+      "sha256": "0e9de31819c3b0226d41753eb03053a9b012ad1d28433d67885e98b65b150a1e",
+      "bytes": 15515
+    },
+    {
+      "path": "app/src/screens/Restoration.tsx",
+      "sha256": "cc3e11fbbfd796a72e83754fbe991cc21cdad99ff9e21afe4b1ebbccbd589678",
+      "bytes": 4805
+    },
+    {
+      "path": "app/src/screens/Settings.tsx",
+      "sha256": "49284aef17ab8bd2c0793638946031f46f02c34615a0031a317a47f937831ed6",
+      "bytes": 14137
+    },
+    {
+      "path": "app/src/screens/Sources.tsx",
+      "sha256": "9c8911dd8fe670ff7a088b5bd3cd779cb40ad0cafb79e6b98dda48a03c3f7028",
+      "bytes": 17508
+    },
+    {
+      "path": "app/src/screens/Sprint0.tsx",
+      "sha256": "314815b4bd8e98cd827a2d525e14ab2765bad27858cb8c1fb49aac711f66a0f5",
+      "bytes": 12113
+    },
+    {
+      "path": "app/src/screens/StoryRefine.tsx",
+      "sha256": "a6819df170a2fd7cc934f64323aea327f60ab820f50702870f5eb30afe220f36",
+      "bytes": 15763
+    },
+    {
+      "path": "app/src/screens/Welcome.tsx",
+      "sha256": "6efab5124d1baf5439f03f613cbdf80226891e82c9d3e175b5c162bdd3815135",
+      "bytes": 8328
+    },
+    {
+      "path": "app/src/store/ui.ts",
+      "sha256": "036b9603777cec1d1205ca60b0ef72b5af4b1e6c75be69c24960a3788bcb093f",
+      "bytes": 21506
+    },
+    {
+      "path": "app/src/styles/app.css",
+      "sha256": "3e0eae0fe5b1f18c9b0cd0c22d40bc12288a3db033a19b0ab04c5c21dc223b46",
+      "bytes": 83071
+    },
+    {
+      "path": "app/src/theme/global.css",
+      "sha256": "f1bd87ca28b3736e360d69528f8611e4202d6f773b1477c4a543cbfae285316f",
+      "bytes": 2325
+    },
+    {
+      "path": "app/src/theme/theme.ts",
+      "sha256": "a93adf351424095bf15ee1c79efd2b1a5fef37788c9f660617bae9c7e6eb3d78",
+      "bytes": 2698
+    },
+    {
+      "path": "app/src/theme/tokens.ts",
+      "sha256": "a14d879876b9c74b168ccde21691e88131fb43b4b0a734769c34fd5575957f3b",
+      "bytes": 5081
+    },
+    {
+      "path": "app/tests/components.test.tsx",
+      "sha256": "a6b04a7edb11aadb908cd8c7f3ac6ea0fd884608e861c21ffbec0e5fb3099714",
+      "bytes": 2801
+    },
+    {
+      "path": "app/tests/interview.test.ts",
+      "sha256": "ca53fd0bb7ced438417ff86ca1d5d4dee04f98cdf0f8ce3424eb5cc16aee5f79",
+      "bytes": 2468
+    },
+    {
+      "path": "app/tests/lib.test.ts",
+      "sha256": "4f0c81d8ff32a088b41e85f48648b6f688b08084afd03dbe7c5344fce940e93e",
+      "bytes": 8389
+    },
+    {
+      "path": "app/tests/operator-questions.test.tsx",
+      "sha256": "e49d56f710619d14792b344d2e5e6c7b3b2265ba81906dfbdf84d4948bd956a9",
+      "bytes": 9536
+    },
+    {
+      "path": "app/tests/setup.ts",
+      "sha256": "1e282a43afb99800e8ce05480e73a35036067b9d743ab7fd9e91fa019dcde523",
+      "bytes": 577
+    },
+    {
+      "path": "app/tests/sources.test.tsx",
+      "sha256": "b6a623715d63d8f5a34db2dfd39c912d7ec5807f2026f848612d79ec3c1d6c1e",
+      "bytes": 7520
+    },
+    {
+      "path": "app/tests/store.test.ts",
+      "sha256": "1ddac9084bdcf4da95e5578b0fe6c4ffcfa8eed470f7507ced8f02336479a31d",
+      "bytes": 5112
+    },
+    {
+      "path": "app/tests/theme-switcher.test.tsx",
+      "sha256": "f0bc17c23cefc3f6dbdb8562f60a30eec34ddb187f2432460438d5bf7f4769f7",
+      "bytes": 1892
+    },
+    {
+      "path": "app/tests/theme.test.ts",
+      "sha256": "65167c0b444c4976af5825ceda68075c78409b28a3c92fbecd2359132660fdc4",
+      "bytes": 2020
+    },
+    {
+      "path": "app/tsconfig.json",
+      "sha256": "00da66e61c4e64ab83d05111255a83254d997f0e65b5d254ccfa3fbfb9dc26fb",
+      "bytes": 606
+    },
+    {
+      "path": "app/vite.config.ts",
+      "sha256": "f5af772c6a2f35ae7d0c6c75b6dae20675a0761aa8655f8008845b7aff42afc8",
+      "bytes": 496
+    },
+    {
+      "path": "assets/brand/README.md",
+      "sha256": "9470ae8e532f8526683b6af3781b79d513b7cc45ce67c1788410a4aa7b75eeaf",
+      "bytes": 403
+    },
+    {
+      "path": "assets/brand/tensorbee-logo.svg",
+      "sha256": "a04ce5646909b8ef94699b9eb87c4273678981f132c77f463fdf24f7985e1e97",
+      "bytes": 3634
+    },
+    {
+      "path": "assets/brand/tensorbee-mark.svg",
+      "sha256": "5bc66b5338ea46d57a5b699205cc21ffe6a4d0fe409040ef9f0ec4e2adcabea1",
+      "bytes": 2965
+    },
+    {
+      "path": "assets/prompts/answer-analyst.md",
+      "sha256": "f67b055074a5797755a33b60dedda6e06ab840b07ab47242f9163e6ea3737d44",
+      "bytes": 2795
+    },
+    {
+      "path": "assets/prompts/feature-designer.md",
+      "sha256": "c2d51da5638ae77ba6912a3d99b2e44fea69ad3f5c8328e53f8e3bf83b8e6cf9",
+      "bytes": 3097
+    },
+    {
+      "path": "assets/prompts/implementer.md",
+      "sha256": "a908d5cb52532fc4a05a7ae250a413e89c90526dac98e7b595ba93748f6ed778",
+      "bytes": 1305
+    },
+    {
+      "path": "assets/prompts/interviewer.md",
+      "sha256": "1b06960c0a7d8dea9deca8ac6e2874ea37389da86b67ea7753c5c4c9313634dd",
+      "bytes": 4625
+    },
+    {
+      "path": "assets/prompts/playback.md",
+      "sha256": "5d098088d91ce6962c81a03f37a87bf9026ce0259e0f3453a98b920bc1c4bdfe",
+      "bytes": 2783
+    },
+    {
+      "path": "assets/prompts/question-framer.md",
+      "sha256": "567a76b29cc9819ed581e42e9c71defd7bd4039f64471909cbb936a25ff1b134",
+      "bytes": 1250
+    },
+    {
+      "path": "assets/prompts/repairer.md",
+      "sha256": "147b592433a509c6ad7538c487206aed417dde794c23ca91710d94919d443dee",
+      "bytes": 2571
+    },
+    {
+      "path": "assets/prompts/reviewer.md",
+      "sha256": "271a2c0ae75060caa93450c8ff62810615dc25c43579d8859eacef2feae21db3",
+      "bytes": 3967
+    },
+    {
+      "path": "assets/prompts/spec-writer.md",
+      "sha256": "150887947bd75a96cdc8500de4e05b6673dea93b8a29d8be8ab7ada2696c759c",
+      "bytes": 2068
+    },
+    {
+      "path": "assets/prompts/story-splitter.md",
+      "sha256": "133715a39aac01c02f5420c1d2d483a2a416d7947b14b782907be65b8dcb664c",
+      "bytes": 1925
+    },
+    {
+      "path": "assets/prompts/task-carder.md",
+      "sha256": "7db3d878ac788c1a7dc2973101c7ac851a586ef4642390df562bf8051e4e120b",
+      "bytes": 2339
+    },
+    {
+      "path": "assets/prompts/test-auditor.md",
+      "sha256": "f32430ca07559fda695dd4e9a7151d61d75196ab18ff47f6e54924f4cd56710a",
+      "bytes": 1163
+    },
+    {
+      "path": "assets/prompts/test-lister.md",
+      "sha256": "facd1e263052db020e9b4f5927cd23565b7274169806b4eedaa64769c9af52c8",
+      "bytes": 1023
+    },
+    {
+      "path": "assets/prompts/test-writer.md",
+      "sha256": "147bf09acb244a660cb9705b9aadd1c0b2c0be0c4daa6a993949164c281a0bb6",
+      "bytes": 1721
+    },
+    {
+      "path": "assets/prompts/wireframer.md",
+      "sha256": "977162ef64d50607b32288ced2e04a5fcefcaffae53dd35c5ff7822dba87a9ae",
+      "bytes": 1860
+    },
+    {
+      "path": "assets/schemas/answer_analysis.schema.json",
+      "sha256": "fc8232bc3389a1f9579a528da94995bfb114b7e8094864b113f8fb3fff65f7fa",
+      "bytes": 2948
+    },
+    {
+      "path": "assets/schemas/code_change.schema.json",
+      "sha256": "8ea6c7fb77d86086eba23d144159a69eacf666bfffbb27fdf8d343df01d46ab2",
+      "bytes": 1645
+    },
+    {
+      "path": "assets/schemas/code_change_exact.schema.json",
+      "sha256": "ff325284821dd6af02f73b08d6857c98bb05523778d440ef39ab74b5277cc238",
+      "bytes": 3246
+    },
+    {
+      "path": "assets/schemas/common.schema.json",
+      "sha256": "592d0333fe4b625d984fb6a633bd2c5d5213f7adfa95306462de3eb039d185ff",
+      "bytes": 4417
+    },
+    {
+      "path": "assets/schemas/diagram_set.schema.json",
+      "sha256": "037f1bbe4781b78b5d9a97a5d2825eb215dfae257161fbb11d53d991a5c808cc",
+      "bytes": 14476
+    },
+    {
+      "path": "assets/schemas/feature_design.schema.json",
+      "sha256": "23161da442fd14caf6f08bd7fcb2ea3856010ff36f583aae90fdaa0c656166c0",
+      "bytes": 4647
+    },
+    {
+      "path": "assets/schemas/question_assessment.schema.json",
+      "sha256": "7157dee415fc95bbf80e3961cde8e79681e97d99359916d5d0bd9f76f1a1e01c",
+      "bytes": 3271
+    },
+    {
+      "path": "assets/schemas/question_batch.schema.json",
+      "sha256": "007d51bf5ce0b955b9e19fd6cdf613b05d5e22e37f2e643f54eadf1151e7bcb9",
+      "bytes": 3781
+    },
+    {
+      "path": "assets/schemas/question_framing.schema.json",
+      "sha256": "d2c96cc87b1cc751886a1aebc9163da3baed7f7553f01059edae4c4ebae90826",
+      "bytes": 213
+    },
+    {
+      "path": "assets/schemas/review_findings.schema.json",
+      "sha256": "7e23bfd1e59ce550c60529c1335346f7c4a9c6cf1e668bb5575caaaf34fd98fd",
+      "bytes": 4815
+    },
+    {
+      "path": "assets/schemas/spec_draft.schema.json",
+      "sha256": "e05616ed11df5649cf41ee97a5206b0c9d845316e925cc69874ac23b82e0767a",
+      "bytes": 3435
+    },
+    {
+      "path": "assets/schemas/story_set.schema.json",
+      "sha256": "be002daa63a15791daea38a84e06f46d3a20289360f2ad147c6a9fcf3fc4a451",
+      "bytes": 2446
+    },
+    {
+      "path": "assets/schemas/task_cards.schema.json",
+      "sha256": "aa14c385bb087e7f1f8e8cfbede0c30deb951ef3dd9c2d4fb313f468e11826b2",
+      "bytes": 6081
+    },
+    {
+      "path": "assets/schemas/test_audit.schema.json",
+      "sha256": "9438c86a9445c1798a4e56f2ed58977fd4bc7e879970732b7734670258d9f4db",
+      "bytes": 881
+    },
+    {
+      "path": "assets/schemas/test_dispute.schema.json",
+      "sha256": "af378f16af8a50e67e39d01defb15003b6cebf6830300cb4f238842f33335bf2",
+      "bytes": 784
+    },
+    {
+      "path": "assets/schemas/test_list.schema.json",
+      "sha256": "8c89de779083d347beb9346957065e0bf359bd8dfc6dfbb96f2334ea72bd49c1",
+      "bytes": 1397
+    },
+    {
+      "path": "assets/templates/README.md",
+      "sha256": "4d94e8a4738536f5c8a8347826a27f1b5a2a0687d23f3af0b39c7d1723301f37",
+      "bytes": 2884
+    },
+    {
+      "path": "assets/templates/common/docs/diagrams/conventions.md",
+      "sha256": "d26cd768dc4d7b18ffb9b7091a0eb07c6fb5d50120e82df1a1dc7cb15679d946",
+      "bytes": 3096
+    },
+    {
+      "path": "assets/templates/common/gitignore",
+      "sha256": "4fe8086891ea821e20614bd7285fdf3ebf06ed55ca4c8dde308694eb93759e3f",
+      "bytes": 44
+    },
+    {
+      "path": "assets/templates/common/lessons.md",
+      "sha256": "341ef5385de703fb04f4eaae676424388e67abe95cc6fad5bd9649a97b1faff1",
+      "bytes": 104
+    },
+    {
+      "path": "assets/templates/common/scripts/check.sh",
+      "sha256": "a7519ffff7c7c09c1b42cf694cda2bf556a473a8dc0774fc0d093ecac76733af",
+      "bytes": 375
+    },
+    {
+      "path": "assets/templates/generic/CONVENTIONS.md",
+      "sha256": "1c32a059388afefb22e67c67b826dfe6f11c79874e7ed2585f0dbd8ec295adfd",
+      "bytes": 589
+    },
+    {
+      "path": "assets/templates/generic/README.md",
+      "sha256": "ba7781beadd7dbc67130d0496073c215c480c6037acfb804daa44996649b724b",
+      "bytes": 206
+    },
+    {
+      "path": "assets/templates/python/CONVENTIONS.md",
+      "sha256": "2147445b7d91edcd50af8fa05fd9667012de29595974b62c26b72729a105ab4b",
+      "bytes": 975
+    },
+    {
+      "path": "assets/templates/python/pyproject.toml",
+      "sha256": "4c5d4605e47901ad69d1abcc651f428deb7207f559d1ab7ea667df1afae23630",
+      "bytes": 256
+    },
+    {
+      "path": "assets/templates/python/src/{{crate}}/__init__.py",
+      "sha256": "2c94d8e8faead4d9b0ea71d8f0775063d0ff9f57cd222b0503c9000746152591",
+      "bytes": 114
+    },
+    {
+      "path": "assets/templates/python/tests/test_smoke.py",
+      "sha256": "be0890360d2b13e8e897056b8bb39df5bc9a9e2e33c0eca49a4139883ee64d43",
+      "bytes": 159
+    },
+    {
+      "path": "assets/templates/rust/CONVENTIONS.md",
+      "sha256": "03501da5142e5e787e8f7db775d60b4fadbc708f3540f00a4cc5282dcc18da23",
+      "bytes": 1497
+    },
+    {
+      "path": "assets/templates/rust/Cargo.toml",
+      "sha256": "e794af4b117f0f011d8f720eacd5731398a91f065c269028e4d923d2607e376b",
+      "bytes": 88
+    },
+    {
+      "path": "assets/templates/rust/crates/{{name}}-core/Cargo.toml",
+      "sha256": "fa825bece206b9616868960473f5fef922a135308176fc3c3694de0cddab314a",
+      "bytes": 107
+    },
+    {
+      "path": "assets/templates/rust/crates/{{name}}-core/src/lib.rs",
+      "sha256": "f84b4f55f44a4d0a6cbd394b79600fa4c25e183ba7ec374b4beb18339f8cecf5",
+      "bytes": 252
+    },
+    {
+      "path": "assets/templates/rust/crates/{{name}}/Cargo.toml",
+      "sha256": "55c8af11ed8678b5b0f70af89ffc70af3877f5332cb51d5c411b1c7bd4b07ac0",
+      "bytes": 133
+    },
+    {
+      "path": "assets/templates/rust/crates/{{name}}/src/main.rs",
+      "sha256": "50441588d2e7769269dffd1be44cdfcf4623de4ee365ae989738610fbfc48c1a",
+      "bytes": 85
+    },
+    {
+      "path": "assets/templates/typescript/CONVENTIONS.md",
+      "sha256": "5219765c34e855f4b1bf8c7e9eced1269a49990ed8da757fd00de3e6f6a938d9",
+      "bytes": 1039
+    },
+    {
+      "path": "assets/templates/typescript/package.json",
+      "sha256": "09cea4649ecafbf1f526ec079183794f5772233e65cc8d621f6c9569fc76ff5f",
+      "bytes": 237
+    },
+    {
+      "path": "assets/templates/typescript/src/index.test.ts",
+      "sha256": "f5b8b8404c227e5364303a9d160705b9e4c719cd48ea9b5caf987253dafb850e",
+      "bytes": 178
+    },
+    {
+      "path": "assets/templates/typescript/src/index.ts",
+      "sha256": "14a502c86a912e60da06b4113261fb59930b398aba59565bb3cfb51f4337e4e2",
+      "bytes": 96
+    },
+    {
+      "path": "assets/templates/typescript/tsconfig.json",
+      "sha256": "d93a671e75471f5a0ebcfc85407328b6f696c6504329952221e09119fd597ebe",
+      "bytes": 230
+    },
+    {
+      "path": "clippy.toml",
+      "sha256": "741d8b6cbd57d7b01ff8918083bbf313e281cce0dbdcb1ed669dc8cb84f44578",
+      "bytes": 58
+    },
+    {
+      "path": "crates/qboot-app/Cargo.toml",
+      "sha256": "3b9a589038814a8f4fac216a56225f6d88f8534b5278f5d43ebd5be94963af98",
+      "bytes": 1150
+    },
+    {
+      "path": "crates/qboot-app/build.rs",
+      "sha256": "56d82142c004f95868815b44bd61810c44ea2c7b8527d3eaf4edf3f7d4a47b12",
+      "bytes": 2011
+    },
+    {
+      "path": "crates/qboot-app/capabilities/default.json",
+      "sha256": "14a96426f0dfda9bd0f4abf729056984cacb77068f7eb237d47f506b77aa1c96",
+      "bytes": 444
+    },
+    {
+      "path": "crates/qboot-app/gen/schemas/acl-manifests.json",
+      "sha256": "070174711156cd68128fc8a557d9916f735bda3edfaf4d4bccd7fddd02869579",
+      "bytes": 79735
+    },
+    {
+      "path": "crates/qboot-app/gen/schemas/capabilities.json",
+      "sha256": "6c5d9f1b89ffd0f958333e65e157ef08a9d60694a07bb643a08e72e4bd7df8c2",
+      "bytes": 371
+    },
+    {
+      "path": "crates/qboot-app/gen/schemas/desktop-schema.json",
+      "sha256": "d018bef52fe352f1e7eef287d73ead9402b157fa2ac8e1a414ceb9ffd9decc51",
+      "bytes": 146053
+    },
+    {
+      "path": "crates/qboot-app/gen/schemas/macOS-schema.json",
+      "sha256": "d018bef52fe352f1e7eef287d73ead9402b157fa2ac8e1a414ceb9ffd9decc51",
+      "bytes": 146053
+    },
+    {
+      "path": "crates/qboot-app/icons/128x128.png",
+      "sha256": "e984339476c52e31f28dbb6991337d8a6fdd469e34f989bce6bcdcdebd3b475d",
+      "bytes": 4253
+    },
+    {
+      "path": "crates/qboot-app/icons/128x128@2x.png",
+      "sha256": "4d558fb8ebd0466d92ae5545dbf1117b623b1e075a8b4065e01fa28ee92e10f9",
+      "bytes": 8750
+    },
+    {
+      "path": "crates/qboot-app/icons/32x32.png",
+      "sha256": "f1a7a743b91a87327df86de05e92c8123ec33416025488f15d93d9b1fca604b3",
+      "bytes": 1074
+    },
+    {
+      "path": "crates/qboot-app/icons/64x64.png",
+      "sha256": "d1b1f690febc8c6bdc97b165c463b38ac00199d011ca80cf06ef9574bf9b8dc3",
+      "bytes": 2017
+    },
+    {
+      "path": "crates/qboot-app/icons/icon.icns",
+      "sha256": "1e2d7eb8782d650599b393bdb715b8b0a2ef02163d680d3ecfb827c637c4dd7f",
+      "bytes": 81740
+    },
+    {
+      "path": "crates/qboot-app/icons/icon.ico",
+      "sha256": "47ecdab0186fbe27752652c962d62215ea8e43e1e2dbd53f884aee35cdeb6f50",
+      "bytes": 16038
+    },
+    {
+      "path": "crates/qboot-app/icons/icon.png",
+      "sha256": "068c2bbed8caaaddeeda5eaf874bb30cabece04e680d8c5abd8ae9b2b7b3b3fd",
+      "bytes": 17650
+    },
+    {
+      "path": "crates/qboot-app/src/extractor.rs",
+      "sha256": "b374cccc6709337dba8892d94e26efca1dd1ebf506a5edb23312eabac57b85b3",
+      "bytes": 1765
+    },
+    {
+      "path": "crates/qboot-app/src/init.rs",
+      "sha256": "da72af6808c138d9ddaef74f7e3138916a0b97d4958c0e441c66d9649c25f006",
+      "bytes": 9084
+    },
+    {
+      "path": "crates/qboot-app/src/ipc.rs",
+      "sha256": "a0075b5f85f9121a348d16a622bbd4633d64bb4e459799a9d159471a6d58f7cb",
+      "bytes": 15062
+    },
+    {
+      "path": "crates/qboot-app/src/lib.rs",
+      "sha256": "b501e773b4d754401ebb76217daccefc6ac57cf0a3abd5db569431b9c04d15ee",
+      "bytes": 10409
+    },
+    {
+      "path": "crates/qboot-app/src/main.rs",
+      "sha256": "561812f61cc9bf9ee2e205434db99f927f76f50b0132897ebe97c067f8a18fb9",
+      "bytes": 176
+    },
+    {
+      "path": "crates/qboot-app/src/menu.rs",
+      "sha256": "8846da2f1ea77b9396f1fdf789aca5385fb8adb442e278f27ce4ed314073e8ac",
+      "bytes": 10273
+    },
+    {
+      "path": "crates/qboot-app/src/model.rs",
+      "sha256": "fbbeb38fd7e77f4bd83590dbc929d15c51de1f754f401b7176050c44e6375aa7",
+      "bytes": 11426
+    },
+    {
+      "path": "crates/qboot-app/src/notifications.rs",
+      "sha256": "e4ee44ddbe25e9c87b3178e73ae90b3271c06fcdaebf48e6558b1f4160f045dd",
+      "bytes": 3525
+    },
+    {
+      "path": "crates/qboot-app/src/prefs.rs",
+      "sha256": "5ed2cf4a41bfc6a0f904f5fbb53e895ca5fbc18e6594e15d79c14313dde7ecad",
+      "bytes": 5296
+    },
+    {
+      "path": "crates/qboot-app/src/projects.rs",
+      "sha256": "59a1e1401e740361055e6430529e3656fff7246ebffa87cc3db7136fc2466450",
+      "bytes": 29633
+    },
+    {
+      "path": "crates/qboot-app/src/windows.rs",
+      "sha256": "bc96bec20ad037aaf653c8d3f45e71c64db37a0262e7ba1be3e4cf9db65eb3d2",
+      "bytes": 4637
+    },
+    {
+      "path": "crates/qboot-app/tauri.conf.json",
+      "sha256": "7b9ea54c8c3d520caa0368d4ce74e0c93ddb195dea8b4ee54c26b9c268ef92a3",
+      "bytes": 1381
+    },
+    {
+      "path": "crates/qboot-app/tests/bindings.rs",
+      "sha256": "4b06110f0593d3aa513296d76e4ca54fbf0b514f055ebe0be660645d726c78cb",
+      "bytes": 57943
+    },
+    {
+      "path": "crates/qboot-core/Cargo.toml",
+      "sha256": "c4f8109b707d2728135aec1dd458a2d74dcfff2f18534eabeb6bef678a8f2ec8",
+      "bytes": 1290
+    },
+    {
+      "path": "crates/qboot-core/examples/doctor.rs",
+      "sha256": "4ba11c01cdc67ce42b18f6788551008038dde6186763fd90d3f74b9050df376b",
+      "bytes": 2159
+    },
+    {
+      "path": "crates/qboot-core/examples/draft_try.rs",
+      "sha256": "3b1a0d474655fec5da0afda0be908cb9446c817d2c2edb9a95f6f81818eaff20",
+      "bytes": 14041
+    },
+    {
+      "path": "crates/qboot-core/examples/feature_design_review_trial.rs",
+      "sha256": "7562065ed7ad473429d83ae7882520d47eb2417b2caa598a75d6f869216fcf46",
+      "bytes": 6715
+    },
+    {
+      "path": "crates/qboot-core/examples/feature_design_trial.rs",
+      "sha256": "90127003d309cbf8067ed84ac9016992fd902b4c6e405eea9308c083fcf37a98",
+      "bytes": 6790
+    },
+    {
+      "path": "crates/qboot-core/examples/init_try.rs",
+      "sha256": "47bed60ed2ee82048970a0cac6b44b889e1e1fd9575a30145184072a03d796f3",
+      "bytes": 1622
+    },
+    {
+      "path": "crates/qboot-core/examples/interview_try.rs",
+      "sha256": "8a70c58d74e5a8842b3c7f9b23a984a02c1e41d247f25cf3c85647fda84fab9e",
+      "bytes": 9599
+    },
+    {
+      "path": "crates/qboot-core/examples/packet_trial.rs",
+      "sha256": "672c8d137dcce9ccc0bfd4d3a605baed4382b73a58e59d4d58698e42555ea483",
+      "bytes": 9494
+    },
+    {
+      "path": "crates/qboot-core/examples/perf_snapshot.rs",
+      "sha256": "fd81efe28e70a0405e6a93aa138c3e85611a80a0d97d6a1cda770638cbd7946c",
+      "bytes": 3315
+    },
+    {
+      "path": "crates/qboot-core/examples/planning_try.rs",
+      "sha256": "f3b5f291018dcbb42488febf5889ab64ce057f2e95832b6b74a2cfffaab1f5a4",
+      "bytes": 2191
+    },
+    {
+      "path": "crates/qboot-core/examples/playback_try.rs",
+      "sha256": "0a3b2ca637e08baabcc547cf8af08b6d9a82e2d6e63013ea94061f375855510a",
+      "bytes": 7102
+    },
+    {
+      "path": "crates/qboot-core/examples/question_assessment_trial.rs",
+      "sha256": "92fad1eac3abd68ffcbff2ba95a58f71ba63677a0f4db5113315ce5bf1b25dc3",
+      "bytes": 13806
+    },
+    {
+      "path": "crates/qboot-core/examples/question_review_trial.rs",
+      "sha256": "7cfd23b591f4b2ab108a6834e94c8b9d21ff3dde67375e62b6452281d0a359d3",
+      "bytes": 10344
+    },
+    {
+      "path": "crates/qboot-core/src/assets.rs",
+      "sha256": "897e82045672fd0bce3cbb84f8ec887564d92710669479c80b3606f367e43378",
+      "bytes": 7165
+    },
+    {
+      "path": "crates/qboot-core/src/blocks.rs",
+      "sha256": "302593f1a7f13f6a871b5d2d8b4ea7c00a5afb267b418a4189b5a6abe9462376",
+      "bytes": 13460
+    },
+    {
+      "path": "crates/qboot-core/src/calls.rs",
+      "sha256": "5524064d87500e68798a54da468f2f696565d0c17316a1e686d7edd6c93230c7",
+      "bytes": 11279
+    },
+    {
+      "path": "crates/qboot-core/src/capabilities.rs",
+      "sha256": "b409ee868238666c66476172f00c7b84b473e6e1ddfe32f1ec2cf356515351dc",
+      "bytes": 3134
+    },
+    {
+      "path": "crates/qboot-core/src/code_loop.rs",
+      "sha256": "cd13d13c157b99c75311f2e03da0fa1f1c6d4564d6b6605e966e4e6d6718f3a9",
+      "bytes": 39810
+    },
+    {
+      "path": "crates/qboot-core/src/code_loop/exact.rs",
+      "sha256": "e02631459d9bf7e0cb348462c091fb780fa96e644948cc763853bd5b8ebced7c",
+      "bytes": 15974
+    },
+    {
+      "path": "crates/qboot-core/src/code_loop/exact/reconstruct.rs",
+      "sha256": "1c827b32bb1ecba4e3b9d33183b2b4a350832d712b4bd950a2a8aa5b638c3ea9",
+      "bytes": 2309
+    },
+    {
+      "path": "crates/qboot-core/src/conduct.rs",
+      "sha256": "d14f218b9b5c31bb445bcdcc0578a95265aa9ea6a95e81c79d421711ff1ebf28",
+      "bytes": 137384
+    },
+    {
+      "path": "crates/qboot-core/src/conduct/code.rs",
+      "sha256": "9a6a4b84f2949a44d6cb5baff97d0bab53117465d4349946537bd53ceb30db90",
+      "bytes": 50730
+    },
+    {
+      "path": "crates/qboot-core/src/conduct/code/audit.rs",
+      "sha256": "522c5d4ad9ce3505b2e0cbd7637e98da572b28c91ca9312a2ca062cc88de126d",
+      "bytes": 3222
+    },
+    {
+      "path": "crates/qboot-core/src/conduct/code/configuration.rs",
+      "sha256": "6d4d5d210fd9da89fd3a4c8e642171d94d872f66dbfb9adf0c70ea1f3d6a2f2b",
+      "bytes": 20575
+    },
+    {
+      "path": "crates/qboot-core/src/conduct/decision_packet.rs",
+      "sha256": "468a84ff13edeeb76a2a8184b4077924cd815080096b2530040046cbb1445f07",
+      "bytes": 25991
+    },
+    {
+      "path": "crates/qboot-core/src/conduct/feature.rs",
+      "sha256": "c40a19d3b3ed4d2b556d3bd7a7fe595c6b0be415f7b4e4a32cb0be61e4a155b9",
+      "bytes": 2302
+    },
+    {
+      "path": "crates/qboot-core/src/conduct/id_capacity.rs",
+      "sha256": "d27c8308e9b8bc7d4c5974172373146f3fa575f0fc9b45da3be7bb2ab698ddd4",
+      "bytes": 5560
+    },
+    {
+      "path": "crates/qboot-core/src/conduct/publication.rs",
+      "sha256": "3bb2705ce5151b7d98636d896692d9b6ce5e20fe57db9566467d82746a124da0",
+      "bytes": 35785
+    },
+    {
+      "path": "crates/qboot-core/src/conduct/question_framing.rs",
+      "sha256": "97f9cfcb551a81c4f6cc053c651b697754565a29cccfe24b8da25b4f86641ca4",
+      "bytes": 18227
+    },
+    {
+      "path": "crates/qboot-core/src/conduct/question_publication.rs",
+      "sha256": "e2ec6e20cdd415bd8f311f2151cd47e874a0b98b31531dc51dec6cede6219cf5",
+      "bytes": 341391
+    },
+    {
+      "path": "crates/qboot-core/src/conduct/sprint.rs",
+      "sha256": "bdbb46a6f0d9c23d458bddc19cb1ef605b9c4aca1cd20f1fbd7e26a1f052497a",
+      "bytes": 29224
+    },
+    {
+      "path": "crates/qboot-core/src/config.rs",
+      "sha256": "c843c806a49b134f1eae2c41f56999e2f804cbfe2a372f5c3ae9a3d52b2e1135",
+      "bytes": 39436
+    },
+    {
+      "path": "crates/qboot-core/src/context.rs",
+      "sha256": "c49795ded35d7bbf07e9ef97a424fc425750ff6683dafc5852603543f97fe604",
+      "bytes": 30030
+    },
+    {
+      "path": "crates/qboot-core/src/context/observation.rs",
+      "sha256": "b5f4bbea3aa6ea3bad9a54bb07e57adf1c2720d163d951efe0e98bab7bb74427",
+      "bytes": 5480
+    },
+    {
+      "path": "crates/qboot-core/src/contracts_check.rs",
+      "sha256": "94f5d3c21c66e15e82679bb0c5c8862bff215e1510bd9887064b05f56019f78f",
+      "bytes": 57360
+    },
+    {
+      "path": "crates/qboot-core/src/docs.rs",
+      "sha256": "9dffb6387627f0f1bb772bbc5644507b25168449cac36bbbbd07a6c1d9871736",
+      "bytes": 43637
+    },
+    {
+      "path": "crates/qboot-core/src/doctor.rs",
+      "sha256": "98535678e4188337e648cd326742d3dfd9522b5f4928e7564b913a56489f26ed",
+      "bytes": 13186
+    },
+    {
+      "path": "crates/qboot-core/src/drafting.rs",
+      "sha256": "d6238d0d25278e8ac1e77e5004ff7d9444100e1f734043675b2cb139eb7fb4e8",
+      "bytes": 24681
+    },
+    {
+      "path": "crates/qboot-core/src/engine.rs",
+      "sha256": "06b1e0f151f179c131211bb1bcda6a0f369c6a105022ab36efbab50b16716ad8",
+      "bytes": 32224
+    },
+    {
+      "path": "crates/qboot-core/src/engine/documents.rs",
+      "sha256": "0b2463d7b329e005fb84f81fce26dff990f181e21d4b560aff896cfa015e13e9",
+      "bytes": 17328
+    },
+    {
+      "path": "crates/qboot-core/src/engine/source_views.rs",
+      "sha256": "bacd9814d48c7a167f718c0b9c68e93d8b2720abb9037947bd0d3679a1a3a2f9",
+      "bytes": 26432
+    },
+    {
+      "path": "crates/qboot-core/src/engine/watch.rs",
+      "sha256": "487a898bf94660c865583e1bf1a5e7e141abe5d7c67de01762886d8e98299709",
+      "bytes": 26582
+    },
+    {
+      "path": "crates/qboot-core/src/engine/watch/census.rs",
+      "sha256": "90c13547998c5db531bda95fff7ca73fe70e925670b75eee17c81b95f6687560",
+      "bytes": 11737
+    },
+    {
+      "path": "crates/qboot-core/src/error.rs",
+      "sha256": "36c62bfcef1a34bd527aa87ae7039020c7bd505f737701756deb7c1e74d36dbf",
+      "bytes": 3184
+    },
+    {
+      "path": "crates/qboot-core/src/evidence.rs",
+      "sha256": "8467e927ade8b6617e1c9dc414cabf515b726f0559ea59df9a232830e4a06d2c",
+      "bytes": 21332
+    },
+    {
+      "path": "crates/qboot-core/src/execution.rs",
+      "sha256": "85fd641e9be16c9d6f625032ff0e7ceb590383fb6f154330a8d0f87db30e0f80",
+      "bytes": 40522
+    },
+    {
+      "path": "crates/qboot-core/src/execution/plan.rs",
+      "sha256": "520f5584e6edf720e3f3ad28091e20b7566005ffe675c65047c7abf7410ebc48",
+      "bytes": 17318
+    },
+    {
+      "path": "crates/qboot-core/src/execution/publication.rs",
+      "sha256": "9109d6c5b92c79e8de8292b96b168d016d2abd5efa658aac721a2d33da965268",
+      "bytes": 21795
+    },
+    {
+      "path": "crates/qboot-core/src/execution/publication/batch.rs",
+      "sha256": "6bfc55f49857c4c00ecd8d92cf2042881676617b3797e241a3cc3f019be1432e",
+      "bytes": 22866
+    },
+    {
+      "path": "crates/qboot-core/src/execution/publication/round.rs",
+      "sha256": "d8d13b054519c5d9077a6bc6bc5ec4ebcb2943937d1bc9477b3ba07d6b3162b9",
+      "bytes": 79196
+    },
+    {
+      "path": "crates/qboot-core/src/execution/publication/selected.rs",
+      "sha256": "61c914edf294d2e7db7fcd13d63aa374114497a8e8348f53f0a350cfcd6a03c2",
+      "bytes": 27247
+    },
+    {
+      "path": "crates/qboot-core/src/export.rs",
+      "sha256": "476b38aaf7c401d9a404d144a7ae8d7afd79666778624fa4340c06fbe5dbd61c",
+      "bytes": 4557
+    },
+    {
+      "path": "crates/qboot-core/src/feature_design.rs",
+      "sha256": "1f01790785628a9bacd2800d486bcc7f94a1151074c767ffd5ea2ad71d7ed757",
+      "bytes": 10571
+    },
+    {
+      "path": "crates/qboot-core/src/feature_design/packet.rs",
+      "sha256": "62b25e18641289e275b4f493c79f697a3660bb9c8cf085f0ab1bced96637e9d7",
+      "bytes": 17014
+    },
+    {
+      "path": "crates/qboot-core/src/feature_design/proposal.rs",
+      "sha256": "1a632623d2b923fa95574e98c86cd77271a9a302288c89eadb6abb6d2a64f106",
+      "bytes": 20667
+    },
+    {
+      "path": "crates/qboot-core/src/formats/doc.rs",
+      "sha256": "62212c8f2a50bb16e7a8d2872e8ecea35870879164be478bde1dc5daa0f571c5",
+      "bytes": 4361
+    },
+    {
+      "path": "crates/qboot-core/src/formats/markers.rs",
+      "sha256": "68609c522e845afee1ed8c8fbbeb3419c1c782916e056980e82eda72822dc471",
+      "bytes": 15595
+    },
+    {
+      "path": "crates/qboot-core/src/formats/mod.rs",
+      "sha256": "0a1e04ee4420ae53bc8595f4e1b7ce558614665973160d965e247f2e487013c8",
+      "bytes": 157
+    },
+    {
+      "path": "crates/qboot-core/src/formats/round.rs",
+      "sha256": "98e88ed607300786b95fcc49441074cb6059d450e9e28897a39d53b3efcced33",
+      "bytes": 16263
+    },
+    {
+      "path": "crates/qboot-core/src/formats/snapshots/qboot_core__formats__views__tests__views_snapshot.snap",
+      "sha256": "d753a180ade6b5974408fbdb6d50a032369a2f390f4883a64805ef1c2382f9a2",
+      "bytes": 879
+    },
+    {
+      "path": "crates/qboot-core/src/formats/stores.rs",
+      "sha256": "6e79f0965d3642fa1b4fda2a88bd0c3981f6cd5a937982e14dea4cd76519337a",
+      "bytes": 13822
+    },
+    {
+      "path": "crates/qboot-core/src/formats/trace.rs",
+      "sha256": "02e2843380e3a6972e734d9faac03470f91d2f06c4d7390d7861f983f4be2c9d",
+      "bytes": 4238
+    },
+    {
+      "path": "crates/qboot-core/src/formats/views.rs",
+      "sha256": "abcb8ea88b33772fc3b812e19b5de09dc58e9be83550c538b27720626edd644b",
+      "bytes": 5859
+    },
+    {
+      "path": "crates/qboot-core/src/fsio.rs",
+      "sha256": "92dca1aa7b75b7b6a2b64d90540611b4970d6fb1bb581b81693100dd5e68508f",
+      "bytes": 9644
+    },
+    {
+      "path": "crates/qboot-core/src/fsio/confined.rs",
+      "sha256": "a48ecb747c1af434077ab95f60122865da769ec9fdefbf56d03ec9d4ed2590af",
+      "bytes": 17352
+    },
+    {
+      "path": "crates/qboot-core/src/fsio/confined/append.rs",
+      "sha256": "597b5b28fd77dada6b53c9529c66bf2081270b01e227db799136c770ee0befda",
+      "bytes": 5646
+    },
+    {
+      "path": "crates/qboot-core/src/fsio/confined/inventory.rs",
+      "sha256": "6c56c6941ad3ac6f5538e899bfa30ef4394836b0b5717bc3a0778defff28199e",
+      "bytes": 5467
+    },
+    {
+      "path": "crates/qboot-core/src/fsio/confined/transport.rs",
+      "sha256": "e2bd92fea9d717634e81b09dfe0e998478bce774e16dda26404e8df6a484e4ed",
+      "bytes": 15496
+    },
+    {
+      "path": "crates/qboot-core/src/gates.rs",
+      "sha256": "e793f3eb558f37f22c41d01496c850f08f4604b231101f456bec7eaf1a57046e",
+      "bytes": 25723
+    },
+    {
+      "path": "crates/qboot-core/src/hash.rs",
+      "sha256": "b7384ba992b4ef0e568a6513573f43d7998da32e93653c2b7c5375ff9dd52ca8",
+      "bytes": 9610
+    },
+    {
+      "path": "crates/qboot-core/src/ids.rs",
+      "sha256": "18cadc2a3927494454743020682fa75d47d9c76dbb9aedc67ae3bfa4695f0185",
+      "bytes": 6035
+    },
+    {
+      "path": "crates/qboot-core/src/init.rs",
+      "sha256": "a4088b20201d1822a78b7477a488d17b9eba724f51be41964c58fa209338d367",
+      "bytes": 10443
+    },
+    {
+      "path": "crates/qboot-core/src/init/plan.rs",
+      "sha256": "8158f5591dd9e57711b7088d8181d9363fb9b3db1b50937dbac8d075187907ac",
+      "bytes": 12323
+    },
+    {
+      "path": "crates/qboot-core/src/init/receipt.rs",
+      "sha256": "f49d44c00969f513008dbe501040368f2dca0118e1c61ea16f9a0ee500cabdd2",
+      "bytes": 4868
+    },
+    {
+      "path": "crates/qboot-core/src/intake.rs",
+      "sha256": "9c00cd117a44587c925eb4b988f805ec8e849f777bd5c4e84c6f78924ab2c868",
+      "bytes": 26389
+    },
+    {
+      "path": "crates/qboot-core/src/interview.rs",
+      "sha256": "a6bb1d3c0a3a3f5e3b969f0473dc0847099ac3b5ced1c7e936570c5cbf796ab6",
+      "bytes": 38673
+    },
+    {
+      "path": "crates/qboot-core/src/knowledge.rs",
+      "sha256": "7ee55fcdf5c616a12c4b361869349628b892a90227ff452a2acc4516377af2c4",
+      "bytes": 12767
+    },
+    {
+      "path": "crates/qboot-core/src/knowledge/catalogue.rs",
+      "sha256": "cc510aa1add99413f6bdca572d8bef8bc3f9bee884bc6cb98362179f9c2ac5c9",
+      "bytes": 16943
+    },
+    {
+      "path": "crates/qboot-core/src/knowledge/catalogue/hashes.rs",
+      "sha256": "1108b90db73e54b499a1a46d6f823e73b40707c7f9bfed441e147a3a66f877f0",
+      "bytes": 1490
+    },
+    {
+      "path": "crates/qboot-core/src/knowledge/catalogue/paths.rs",
+      "sha256": "c39a99b7a1b38357aa4bebb0f21a9b66c032926745c3cb2f17985b6920b673cb",
+      "bytes": 2264
+    },
+    {
+      "path": "crates/qboot-core/src/knowledge/extracted.rs",
+      "sha256": "f9dc2b47eef4f0ae12426710f45df63d919def1443a9aaa0b031703f757f27dc",
+      "bytes": 14485
+    },
+    {
+      "path": "crates/qboot-core/src/knowledge/extractor.rs",
+      "sha256": "268086229b5f5bb963804fb4f5dde650064efb14660125cb00b4c60384da71dc",
+      "bytes": 11705
+    },
+    {
+      "path": "crates/qboot-core/src/knowledge/extractor/process.rs",
+      "sha256": "de55e7a9ef427568693df75635f5d6b1d55d20a783901e479d50272c498de562",
+      "bytes": 15257
+    },
+    {
+      "path": "crates/qboot-core/src/knowledge/extractor/vm.rs",
+      "sha256": "5b5b88019a423dbdba2a777940c6dde6815c797312c7069c970c39317864b8d5",
+      "bytes": 3177
+    },
+    {
+      "path": "crates/qboot-core/src/knowledge/generation.rs",
+      "sha256": "9ff1fec51836ea73c7ed94fb191c7c156debd3625dc3316ccdd8a805e3e53d83",
+      "bytes": 13459
+    },
+    {
+      "path": "crates/qboot-core/src/knowledge/generation/fragment.rs",
+      "sha256": "8b95b69967abf190f27f0e583380b6b8ce2b3ba51e13356fa645abcfc3279560",
+      "bytes": 9528
+    },
+    {
+      "path": "crates/qboot-core/src/knowledge/information_id.rs",
+      "sha256": "f634f2de536c2f6be31e50e198c36c060c9ccce72ef9349b7a15f802c831fcd7",
+      "bytes": 2227
+    },
+    {
+      "path": "crates/qboot-core/src/knowledge/input.rs",
+      "sha256": "3e3fb3f0f142a4235092a5b200bd7f8bc873f528d5f30b083af4e79cef22e2bf",
+      "bytes": 10370
+    },
+    {
+      "path": "crates/qboot-core/src/knowledge/input/evidence.rs",
+      "sha256": "e3cdfe45479158d7fa4844e56e24fab37c3bc6f525142a4bf9d7464711ab290f",
+      "bytes": 4311
+    },
+    {
+      "path": "crates/qboot-core/src/knowledge/input/row.rs",
+      "sha256": "c22b5ec824e366afbb2dec89f018f05c1913d534fe9783741868b716dd6af548",
+      "bytes": 6457
+    },
+    {
+      "path": "crates/qboot-core/src/knowledge/preview.rs",
+      "sha256": "f0328d9372e2b7d07f8909c72eaad161472fddd8e32ba9bace5241da0456b6db",
+      "bytes": 4684
+    },
+    {
+      "path": "crates/qboot-core/src/knowledge/scan.rs",
+      "sha256": "0dba756aba1169a4b94ec1dfe97184c70084cb0158877963b9b3878af4f6aed3",
+      "bytes": 14966
+    },
+    {
+      "path": "crates/qboot-core/src/knowledge/selection.rs",
+      "sha256": "2a34bc5b488d2810f3f5e0fdd47ff693e1c3c59f429538bacb59473b6d7c26de",
+      "bytes": 10744
+    },
+    {
+      "path": "crates/qboot-core/src/knowledge/store.rs",
+      "sha256": "960831fb644b50766280d6a366b241810496eb1f9632a841e742c562dad65357",
+      "bytes": 32620
+    },
+    {
+      "path": "crates/qboot-core/src/knowledge/store/checkpoint.rs",
+      "sha256": "a58c54ac53f9b85090222a5678269611cf965e6df28607f8cc9a34bbb0d0daec",
+      "bytes": 19887
+    },
+    {
+      "path": "crates/qboot-core/src/knowledge/store/documents.rs",
+      "sha256": "f616e333e6d5f3bb37e7b1df60b07768453f43d071ef7903261bac923c55d8cd",
+      "bytes": 7679
+    },
+    {
+      "path": "crates/qboot-core/src/knowledge/store/extraction.rs",
+      "sha256": "c07e7dac62dbf42905cdea903cc8de55616648dcd6e9e6daeaec53b253c7859a",
+      "bytes": 11500
+    },
+    {
+      "path": "crates/qboot-core/src/knowledge/store/generations.rs",
+      "sha256": "49d5a7a0102221799bc1daf77c9b58860d8c79692eb4371e0b77b5cc126301d8",
+      "bytes": 55485
+    },
+    {
+      "path": "crates/qboot-core/src/knowledge/store/inputs.rs",
+      "sha256": "d8f0db6db6bad0c0ddf0d7927fee46c86d5e90671466dd025c4477379f23ec0f",
+      "bytes": 43354
+    },
+    {
+      "path": "crates/qboot-core/src/knowledge/store/presence.rs",
+      "sha256": "8da0294f9b21ff53b5465a26a9f74e26a67dc2d3751af0f83ceb60e70723dbdd",
+      "bytes": 50144
+    },
+    {
+      "path": "crates/qboot-core/src/knowledge/store/question_pairs.rs",
+      "sha256": "e4a9a984adbdebe399346d92b5e2ef9a406b8342791316aef78a7c6aa9689ca5",
+      "bytes": 8259
+    },
+    {
+      "path": "crates/qboot-core/src/knowledge/transcript.rs",
+      "sha256": "3a132267a90916e0c2277ebe8b68ad55f2f4162da9847a096a199bf2a01f8ac0",
+      "bytes": 4644
+    },
+    {
+      "path": "crates/qboot-core/src/lib.rs",
+      "sha256": "045d028fd34884f90917489bff4e16573c1839c01707d0f38513df288016af25",
+      "bytes": 941
+    },
+    {
+      "path": "crates/qboot-core/src/operator_question.rs",
+      "sha256": "cb6bfe47214b7601e25bf0241aee9ab0b59f16b8e382e9528c0b0d069363c485",
+      "bytes": 7957
+    },
+    {
+      "path": "crates/qboot-core/src/planning.rs",
+      "sha256": "7fc16bd3066fc26b5e98909158978e5ad610f7e96b2d9c52a6e8f832da452723",
+      "bytes": 23527
+    },
+    {
+      "path": "crates/qboot-core/src/planning/artifacts.rs",
+      "sha256": "d707fc5ed7327df815e2728b055de2cce3442279950b51c67adef09c91def963",
+      "bytes": 24838
+    },
+    {
+      "path": "crates/qboot-core/src/planning/gates.rs",
+      "sha256": "35b4d8394c1eee5943a3ff7fcea50b4f5880814c48337e975c3ea085cbfba6ec",
+      "bytes": 15032
+    },
+    {
+      "path": "crates/qboot-core/src/planning/readiness.rs",
+      "sha256": "8ab27243220e4af80db73f9446e73c1277da9c904fbe33e561e76d4bed6f0e24",
+      "bytes": 5587
+    },
+    {
+      "path": "crates/qboot-core/src/planning/refinement_inputs.rs",
+      "sha256": "0b07336f80fdf9a4bb3a91d77ded1dd2660e3c9c5ce0cba4ec56413d8ec5fa03",
+      "bytes": 8242
+    },
+    {
+      "path": "crates/qboot-core/src/planning/split_inputs.rs",
+      "sha256": "6ef7ce0a60bc55889d816f5e033e41dedf640c00c2df28014dc3901946358021",
+      "bytes": 6557
+    },
+    {
+      "path": "crates/qboot-core/src/playback.rs",
+      "sha256": "923b1ce530c35da72d2b594fb1f60297af26dfe442e5aa204a92559377c2fb85",
+      "bytes": 29932
+    },
+    {
+      "path": "crates/qboot-core/src/project.rs",
+      "sha256": "a1180c6e50f03df6a8e1112a4cf84485523bee68d12c90a86907cab9816ec809",
+      "bytes": 46897
+    },
+    {
+      "path": "crates/qboot-core/src/prompts.rs",
+      "sha256": "c49b7e1b58cb49722e1a97949ffa68ee1bb8bb98ac17e3789f9f651c6c6148c9",
+      "bytes": 16813
+    },
+    {
+      "path": "crates/qboot-core/src/restoration.rs",
+      "sha256": "a2a77b54ecd0bc5dca04afb1356d8d5098a4d6dfc60bfa9964e4187d555200af",
+      "bytes": 9015
+    },
+    {
+      "path": "crates/qboot-core/src/restoration/records.rs",
+      "sha256": "9e429b521c54dbf75d4db4b38a56ff46a5e24b2fb12a83475c2283d09a63db99",
+      "bytes": 9569
+    },
+    {
+      "path": "crates/qboot-core/src/restoration/verification.rs",
+      "sha256": "6196ec7b0720a0b0fc55823992bd8320e2483245bb1c7bdf841449445882c17c",
+      "bytes": 9380
+    },
+    {
+      "path": "crates/qboot-core/src/review.rs",
+      "sha256": "590b37d5da62e450bb3de61ad7c9ae59d011a103e65dfbd1cc4db891d3baed28",
+      "bytes": 74902
+    },
+    {
+      "path": "crates/qboot-core/src/review/feature_admission.rs",
+      "sha256": "5e8d6667c1eb3e0953219d35e12059eac8ad69c125abb7578f827d894c6496a2",
+      "bytes": 7996
+    },
+    {
+      "path": "crates/qboot-core/src/review/question_assessment.rs",
+      "sha256": "d3ed6f4c09ae160accc81847f5cbb81f63dd2d8bd0819fefe33699a760af622d",
+      "bytes": 23118
+    },
+    {
+      "path": "crates/qboot-core/src/runner/digest.rs",
+      "sha256": "c875ff0d80ca75c2aeb216546c8ce614542019912fdb2b281cb8ada770967f4c",
+      "bytes": 34012
+    },
+    {
+      "path": "crates/qboot-core/src/runner/mod.rs",
+      "sha256": "7dce34c2ca85610a669f638094f7810d177d116cfd488c7c3f8d280a9a37ec2b",
+      "bytes": 153
+    },
+    {
+      "path": "crates/qboot-core/src/runner/process.rs",
+      "sha256": "ec09f7b674281bf149714fea956ed03fbe8aab747ea78f894d2bd3566a4b4395",
+      "bytes": 18074
+    },
+    {
+      "path": "crates/qboot-core/src/runner/workspace.rs",
+      "sha256": "c86d8248690c719c5f4e42ab148c2e4c0131ed8c1756ee0846369aadd7a8fe60",
+      "bytes": 8093
+    },
+    {
+      "path": "crates/qboot-core/src/snapshot.rs",
+      "sha256": "dde9e5c4ecc2c8ecb4e2c8c4744495e9d5636ad40ce0e8640870ce50a8fb24d4",
+      "bytes": 12150
+    },
+    {
+      "path": "crates/qboot-core/src/snapshots/qboot_core__blocks__tests__document_blocks_snapshot.snap",
+      "sha256": "602b3b834267cbeb6cf7032d1497a9ff255336da5377cf296a800ccb2291b2d8",
+      "bytes": 2559
+    },
+    {
+      "path": "crates/qboot-core/src/sprint0.rs",
+      "sha256": "181c9b060a15414e3235037f732c69d4fd26e66474d20ebfbae99af59f0f8ea1",
+      "bytes": 18974
+    },
+    {
+      "path": "crates/qboot-core/src/sprint0/proposal.rs",
+      "sha256": "99309e81bccd7c238a31d4845704464d62302d5d9912bfc69c9189a89b914d8b",
+      "bytes": 28699
+    },
+    {
+      "path": "crates/qboot-core/src/state.rs",
+      "sha256": "29ea6c11ae2ce805813f5ac6dfb844e2edcddea524121b8f0023eebc7a5d9535",
+      "bytes": 8633
+    },
+    {
+      "path": "crates/qboot-core/src/validators.rs",
+      "sha256": "60f6ae4dee7c8c8d95980d7246dabe25812ea38c246c3a3311bae57135bebfbe",
+      "bytes": 132306
+    },
+    {
+      "path": "crates/qboot-core/src/workflow.rs",
+      "sha256": "26bba93aefdf1d829a90a0a1cc76b320c46de0668a270abb55ffa105cf87685d",
+      "bytes": 7086
+    },
+    {
+      "path": "crates/qboot-core/tests/binary_view.rs",
+      "sha256": "930dc857d7e4a0b6897e01837b6b6cd76ccbcc4b0efdfe4d39d7d5312f1a38ad",
+      "bytes": 2912
+    },
+    {
+      "path": "crates/qboot-core/tests/catalogue.rs",
+      "sha256": "6900a74caaa5f94e21fb6bd53e17a41e0e0035682ed9c703d29fa1144485b74f",
+      "bytes": 8738
+    },
+    {
+      "path": "crates/qboot-core/tests/code_loop.rs",
+      "sha256": "3bf3c962dbd96003392a5f92d7eb232d9535d41bf4436a0c42bedb6a52e54127",
+      "bytes": 67022
+    },
+    {
+      "path": "crates/qboot-core/tests/context.rs",
+      "sha256": "414b64349d2e09ffaf7178ec5f40f0031bdfc2e8387d99ec09daf0595b4a0935",
+      "bytes": 8938
+    },
+    {
+      "path": "crates/qboot-core/tests/decision_packets.rs",
+      "sha256": "9addfde0042ccfbe6c90621dca4c8c7a57076cfcce74a9c626a50443b231ca70",
+      "bytes": 29434
+    },
+    {
+      "path": "crates/qboot-core/tests/engine.rs",
+      "sha256": "fb6c3f4f58550c83d39e7f36d4c42455bb44139aa516785a2ee95695a82c9052",
+      "bytes": 9836
+    },
+    {
+      "path": "crates/qboot-core/tests/exact_reconstruction.rs",
+      "sha256": "48ab79213a50d3604d3e3c9d2947e9416bd604b83b38191ef2bd8720c3800d7e",
+      "bytes": 3400
+    },
+    {
+      "path": "crates/qboot-core/tests/execution.rs",
+      "sha256": "e02591d1a819dd8e92939257b59a026d83d695049a2dc9acf3cbfdf1631eb7ab",
+      "bytes": 5651
+    },
+    {
+      "path": "crates/qboot-core/tests/extracted.rs",
+      "sha256": "e168317a505e7a4cf17a75b65803c3ac3ddfc0f7ad1a5a17e2479f7a0afcb1db",
+      "bytes": 16208
+    },
+    {
+      "path": "crates/qboot-core/tests/feature_design_sources.rs",
+      "sha256": "881b2e5331c3e78a9f2c624f331a2be34e36c3c3fe25a1df8d3503e2be1f51f9",
+      "bytes": 10844
+    },
+    {
+      "path": "crates/qboot-core/tests/feature_packets.rs",
+      "sha256": "665011d4aed0170ecaa6cd0a6591b514b7210987024c6c54b408e8732e5e16dd",
+      "bytes": 7545
+    },
+    {
+      "path": "crates/qboot-core/tests/feature_proposals.rs",
+      "sha256": "61abe9e1bb1ba0280e0b9c9f306cf092a3d71d39ab59c926160adbc7f1e86df3",
+      "bytes": 28106
+    },
+    {
+      "path": "crates/qboot-core/tests/init.rs",
+      "sha256": "df0d7f231b50e09050a0b96089742cb8a67a5de04700adf02697403489fd3ff5",
+      "bytes": 14935
+    },
+    {
+      "path": "crates/qboot-core/tests/interview.rs",
+      "sha256": "8f8ed4ca7d476a7b71f4ee48acd9f730b088aee81fd6a5cd49431da3a48940c6",
+      "bytes": 108982
+    },
+    {
+      "path": "crates/qboot-core/tests/knowledge.rs",
+      "sha256": "7f28d46b95d3c9a241f3498d73fccd37088224bc095b261fd5d598ba38a33a55",
+      "bytes": 6198
+    },
+    {
+      "path": "crates/qboot-core/tests/knowledge_checkpoint.rs",
+      "sha256": "3772f72932235696e7758ec47747b6362da03c609eb99f7fbf5d986b15069a9b",
+      "bytes": 3066
+    },
+    {
+      "path": "crates/qboot-core/tests/knowledge_presence.rs",
+      "sha256": "93248590888eb1b3b2b3ba8d65bccb1302ee86770086bac4734257f7ddccf63d",
+      "bytes": 8114
+    },
+    {
+      "path": "crates/qboot-core/tests/knowledge_scan.rs",
+      "sha256": "f153c60598bf38485e547675fb16756d0264c940bf0b4e1dfeb9b9e5d4d0389d",
+      "bytes": 6696
+    },
+    {
+      "path": "crates/qboot-core/tests/knowledge_store.rs",
+      "sha256": "09151b675e11e9de9b69e969a25ab884b50363573ff057e8433a366d3224f34f",
+      "bytes": 9247
+    },
+    {
+      "path": "crates/qboot-core/tests/operator_questions.rs",
+      "sha256": "106d2fcea2981287a73dd7b42fc3615c2d10e36ed07644c951a5f778bcb97180",
+      "bytes": 15483
+    },
+    {
+      "path": "crates/qboot-core/tests/planning.rs",
+      "sha256": "6792b0c05b176763a5bb5bbe24c7f846f1aa2d43c29bd26b9d6d2c87628cddcd",
+      "bytes": 37520
+    },
+    {
+      "path": "crates/qboot-core/tests/replanning.rs",
+      "sha256": "d38dd38674c52f328cbe0a00ba63c9b2914ecd5b28c92beb94447f3bd91e5e51",
+      "bytes": 24965
+    },
+    {
+      "path": "crates/qboot-core/tests/snapshots/interview__vision_three_rounds.snap",
+      "sha256": "a32b623fa63a06e588c995642ceb174722fac8f9d7de6f772af8f09b0ac97cc8",
+      "bytes": 9644
+    },
+    {
+      "path": "crates/qboot-core/tests/transcript.rs",
+      "sha256": "0486fe745a8955789d0156a8e2a6d53f349c6d180aec223106a1b2121a9c9153",
+      "bytes": 3059
+    },
+    {
+      "path": "crates/qboot-diagram/Cargo.toml",
+      "sha256": "9101a04dfc3e63f9cf526a26a3883574200f99cf0bc9695e7b1f406f75b9ea73",
+      "bytes": 665
+    },
+    {
+      "path": "crates/qboot-diagram/benches/layout.rs",
+      "sha256": "21834b6eab80dc34494e825e4ac02b34c5523fc0f074eded86272494b40f4b27",
+      "bytes": 1232
+    },
+    {
+      "path": "crates/qboot-diagram/examples/render.rs",
+      "sha256": "e97999c9f88a0059b627125cd58d6732be74017309666dd0550d37c3af592d6d",
+      "bytes": 2223
+    },
+    {
+      "path": "crates/qboot-diagram/fixtures/er-max.json",
+      "sha256": "6575b4347f39e5ba16e62fd91de561ca09dbf56f2bc95d0c0302e0bcd441cc54",
+      "bytes": 11958
+    },
+    {
+      "path": "crates/qboot-diagram/fixtures/er-overflow.json",
+      "sha256": "389c3d6609fb0e686d0a5849dcd8f131ad7b0dfbef3e88704e84afd8d43e9511",
+      "bytes": 1866
+    },
+    {
+      "path": "crates/qboot-diagram/fixtures/er-small.json",
+      "sha256": "fc0148121cdc65837e3088fd272fe1f01131bd5ba02415e4550d6351068c0d76",
+      "bytes": 956
+    },
+    {
+      "path": "crates/qboot-diagram/fixtures/graph-actor-tags.json",
+      "sha256": "1ff8db326c9538fd81bc7b39bc3191576636ba18290595514c77e5becb645009",
+      "bytes": 2139
+    },
+    {
+      "path": "crates/qboot-diagram/fixtures/graph-max.json",
+      "sha256": "e2b528db8eb296f9fe6004c1c8d56d7215d078a775cdae93522fcde7ebf5b1f7",
+      "bytes": 5477
+    },
+    {
+      "path": "crates/qboot-diagram/fixtures/graph-overflow.json",
+      "sha256": "a41100254480a5aba6d27df1e678c6910f5ede7f982c637a4c69a0712cbc4889",
+      "bytes": 4181
+    },
+    {
+      "path": "crates/qboot-diagram/fixtures/graph-small.json",
+      "sha256": "7647aa63c6ba867764470473118a436486c9032a189bc7e608a221b5914ff23b",
+      "bytes": 585
+    },
+    {
+      "path": "crates/qboot-diagram/fixtures/sequence-max.json",
+      "sha256": "9396a882d92849dbabc3f3e03c5443f8f740b3cdfb97d15767c20a1e448f0839",
+      "bytes": 3217
+    },
+    {
+      "path": "crates/qboot-diagram/fixtures/sequence-overflow.json",
+      "sha256": "139d5bce6dfa6f43fae0a7ed54ccc7c203a1536c11db0af20d3fb13c8f33331b",
+      "bytes": 1596
+    },
+    {
+      "path": "crates/qboot-diagram/fixtures/sequence-small.json",
+      "sha256": "80495944725dab534914e45b6f8b4d2738799ca1c860b243e053fb708168e0ec",
+      "bytes": 1175
+    },
+    {
+      "path": "crates/qboot-diagram/fixtures/state-max.json",
+      "sha256": "a70c94113431989d26885f8490159acbcc843f286da26c6a94d9770ec1103119",
+      "bytes": 4558
+    },
+    {
+      "path": "crates/qboot-diagram/fixtures/state-overflow.json",
+      "sha256": "2b922dc4f85499215a31217603e8febbf651513cc29ef7245bb56e80532081fb",
+      "bytes": 2197
+    },
+    {
+      "path": "crates/qboot-diagram/fixtures/state-small.json",
+      "sha256": "695fa6759f437c005118ccb086b9bcd669a6483bf82271d04ac907465b037692",
+      "bytes": 900
+    },
+    {
+      "path": "crates/qboot-diagram/fixtures/tags.json",
+      "sha256": "c175c35f90f3c442936f1098b0caa8a741627e5477570055f59faff8ae2daf01",
+      "bytes": 1210
+    },
+    {
+      "path": "crates/qboot-diagram/fixtures/wireframe-max.json",
+      "sha256": "28fe58fa7470e0181f52ad964a82a381519c3392e305dae40a67d6ac7fdfb75a",
+      "bytes": 3563
+    },
+    {
+      "path": "crates/qboot-diagram/fixtures/wireframe-overflow.json",
+      "sha256": "ae8cdbf229262df11cb14454ef4f753512676110098746fd4be159f10f8f8fca",
+      "bytes": 901
+    },
+    {
+      "path": "crates/qboot-diagram/fixtures/wireframe-small.json",
+      "sha256": "b468297456a06c67b004b79a0465f5a01398a5b081d96d10ec1739ad3dd8f6f9",
+      "bytes": 714
+    },
+    {
+      "path": "crates/qboot-diagram/src/diff.rs",
+      "sha256": "3cd605ba469e8ebe5b90819fe26173e00b571b68f05a3eb5cc3cd06d4345f742",
+      "bytes": 53041
+    },
+    {
+      "path": "crates/qboot-diagram/src/export.rs",
+      "sha256": "21cc31c173b21a668e4ab0b79be60e8d45a1552afb09a97e6b67d0e30fb5e6f7",
+      "bytes": 25839
+    },
+    {
+      "path": "crates/qboot-diagram/src/geom.rs",
+      "sha256": "e7d6e730bfad3225d0d95bb5d61e2f2e73e8e160029bf22530d68f64d32100d8",
+      "bytes": 6333
+    },
+    {
+      "path": "crates/qboot-diagram/src/graph.rs",
+      "sha256": "bb764eb27800610b0b630e86936469ece020b485b7614e2d22fd60cf5880fa46",
+      "bytes": 38726
+    },
+    {
+      "path": "crates/qboot-diagram/src/ir.rs",
+      "sha256": "b1be599e186dac18303b9bfe834dce489b6c4c67cedb79a06c9f42679ee1a57d",
+      "bytes": 8192
+    },
+    {
+      "path": "crates/qboot-diagram/src/layout.rs",
+      "sha256": "839cfd2e473f44511b9926c64e85f02cbf1073da1019220abdf34a92bb1eed52",
+      "bytes": 16615
+    },
+    {
+      "path": "crates/qboot-diagram/src/legend.rs",
+      "sha256": "352e0f72b0527ff7c26bb4c912d49555ea858ff2d961a280e1c962ecc58f4965",
+      "bytes": 2171
+    },
+    {
+      "path": "crates/qboot-diagram/src/lib.rs",
+      "sha256": "d968d3a6f9d3da44710c00c62c7717e4e0fc6e0f49ddad4a370564076eb070dd",
+      "bytes": 1802
+    },
+    {
+      "path": "crates/qboot-diagram/src/sequence.rs",
+      "sha256": "5e0603e1f848d29fa813e6dfa15c5d5b7cfced45855c07a1a31db6f87fa249e6",
+      "bytes": 23579
+    },
+    {
+      "path": "crates/qboot-diagram/src/text.rs",
+      "sha256": "6a2640caba2de1768153ec911df9ce22034094adfdf52f46a449e4fc7474ee33",
+      "bytes": 13726
+    },
+    {
+      "path": "crates/qboot-diagram/src/validate.rs",
+      "sha256": "d3f681d5aa6ca21f0da2217da348b47b089e774938d9be5d0aefca668cc21e3c",
+      "bytes": 5917
+    },
+    {
+      "path": "crates/qboot-diagram/src/widgets.rs",
+      "sha256": "421731d57d0fa9751d3f810f4dbeff3e33d60c9aab85f2313e85fcc25fcf07d8",
+      "bytes": 11668
+    },
+    {
+      "path": "crates/qboot-diagram/src/wireframe.rs",
+      "sha256": "aaaa8f6b49eb2059ed6c22e1941455ff971b85e647a9106217b10b76ae1d7dfa",
+      "bytes": 25350
+    },
+    {
+      "path": "crates/qboot-diagram/tests/fixtures.rs",
+      "sha256": "7694fa3a4c7af7810f0dd1303f01cafb65febe095e4344becdb1c627a9e89a5a",
+      "bytes": 3884
+    },
+    {
+      "path": "crates/qboot-diagram/tests/properties.rs",
+      "sha256": "43f9ef5abecaee9f695ec1c44c7409d507cd0740e39a406530c35ce4fb9d67db",
+      "bytes": 11106
+    },
+    {
+      "path": "crates/qboot-diagram/tests/snapshots/fixtures__ascii-er-small.snap",
+      "sha256": "97803a22264a2c943869684155743ce5501ecff6c44b77e252b760dc360788e8",
+      "bytes": 755
+    },
+    {
+      "path": "crates/qboot-diagram/tests/snapshots/fixtures__ascii-graph-small.snap",
+      "sha256": "154a102f9b02cba10faf5c26d277edd4ebedf4cf244db381d325f4c5fc41f765",
+      "bytes": 729
+    },
+    {
+      "path": "crates/qboot-diagram/tests/snapshots/fixtures__ascii-sequence-small.snap",
+      "sha256": "8f9548059f7d28c79b98561369228c46b6279422cba26e03392dc6b195da6b2a",
+      "bytes": 1063
+    },
+    {
+      "path": "crates/qboot-diagram/tests/snapshots/fixtures__ascii-state-small.snap",
+      "sha256": "e25b1a8e5ee4c6b3262736c1e9f242833654468a9841f603b19d06aab3dcd11f",
+      "bytes": 818
+    },
+    {
+      "path": "crates/qboot-diagram/tests/snapshots/fixtures__ascii-wireframe-small.snap",
+      "sha256": "77191702dc841c9056efeed11294125a3a2d4be79ebfc3d67b94763cf7d7b58e",
+      "bytes": 723
+    },
+    {
+      "path": "crates/qboot-diagram/tests/snapshots/fixtures__scene-er-max.snap",
+      "sha256": "8ae807297dc666bd40462141c07963c0e7645069bef706840386dd6c2c27967e",
+      "bytes": 34911
+    },
+    {
+      "path": "crates/qboot-diagram/tests/snapshots/fixtures__scene-er-overflow.snap",
+      "sha256": "5df9754c6189ed26c3d88ef811d7e13a697d51b66c6548b98db324a32b111407",
+      "bytes": 5320
+    },
+    {
+      "path": "crates/qboot-diagram/tests/snapshots/fixtures__scene-er-small.snap",
+      "sha256": "02fa8aac93e68cd97174b9013ad024e16bffe186a17a7a25cad743344b13fdad",
+      "bytes": 2869
+    },
+    {
+      "path": "crates/qboot-diagram/tests/snapshots/fixtures__scene-graph-actor-tags.snap",
+      "sha256": "d0f40568d47f9b906ab7472432cbea1dada8cea163267f47a219587820494a44",
+      "bytes": 7985
+    },
+    {
+      "path": "crates/qboot-diagram/tests/snapshots/fixtures__scene-graph-max.snap",
+      "sha256": "94e0d78c6c80169492385eb4c939aa9498c7a2a775ca441335fa35db59ee16be",
+      "bytes": 12329
+    },
+    {
+      "path": "crates/qboot-diagram/tests/snapshots/fixtures__scene-graph-overflow.snap",
+      "sha256": "be666536a2634c3ab98a7f5a43c69bbd6112d21fa4fae7773229644c72a2e413",
+      "bytes": 25971
+    },
+    {
+      "path": "crates/qboot-diagram/tests/snapshots/fixtures__scene-graph-small.snap",
+      "sha256": "a0a48cd3989d33f738c602d51cb2e53cf74fb726680a629bad83812f04ab8a2e",
+      "bytes": 3013
+    },
+    {
+      "path": "crates/qboot-diagram/tests/snapshots/fixtures__scene-sequence-max.snap",
+      "sha256": "b0dec56c4b1a69edca86cd216f9be8fa4ef1c8dd6f416a4dcb1d8ab00568836c",
+      "bytes": 6343
+    },
+    {
+      "path": "crates/qboot-diagram/tests/snapshots/fixtures__scene-sequence-overflow.snap",
+      "sha256": "e1284b2d411668be21fed29e055464130095bf1e454c94cf437b7002ab238929",
+      "bytes": 3959
+    },
+    {
+      "path": "crates/qboot-diagram/tests/snapshots/fixtures__scene-sequence-small.snap",
+      "sha256": "18203b3135e75c55b8f41e6237149cc724f62e084e8233f2c096779e2e9bca79",
+      "bytes": 4840
+    },
+    {
+      "path": "crates/qboot-diagram/tests/snapshots/fixtures__scene-state-max.snap",
+      "sha256": "912239d424b9820aaf18420bf081962480ccee2c7b2aad6df3122e53732ce9b6",
+      "bytes": 22011
+    },
+    {
+      "path": "crates/qboot-diagram/tests/snapshots/fixtures__scene-state-overflow.snap",
+      "sha256": "9b0d14da15006a32e64ed35926d850fb40d70e35f2ec8034c32602366f64dbfa",
+      "bytes": 8277
+    },
+    {
+      "path": "crates/qboot-diagram/tests/snapshots/fixtures__scene-state-small.snap",
+      "sha256": "168f6e0b852d936e27191892517d92b5db63ca44de3aad34bafd26e6520b45d9",
+      "bytes": 4001
+    },
+    {
+      "path": "crates/qboot-diagram/tests/snapshots/fixtures__scene-wireframe-max.snap",
+      "sha256": "0ed0a17c4d81ebbaf0fcf9d531ded6b4a5d4ac5a7572a3216357b1278b61d426",
+      "bytes": 32835
+    },
+    {
+      "path": "crates/qboot-diagram/tests/snapshots/fixtures__scene-wireframe-overflow.snap",
+      "sha256": "eec2e9befcd0c2eb16dd99a9935d710383920738b4f2ff707b0f6fbc5e4ae16e",
+      "bytes": 6623
+    },
+    {
+      "path": "crates/qboot-diagram/tests/snapshots/fixtures__scene-wireframe-small.snap",
+      "sha256": "257e0fae0eaca1cf6fd9da22b25af72070e87f397cf2e58f5bbb2e7825129dec",
+      "bytes": 3667
+    },
+    {
+      "path": "crates/qboot-diagram/tests/snapshots/fixtures__text-er-max.snap",
+      "sha256": "fa502401dc063b9104c5a457d81e8888ffa7a33ecb10b0c432b406c440b42be8",
+      "bytes": 5074
+    },
+    {
+      "path": "crates/qboot-diagram/tests/snapshots/fixtures__text-er-overflow.snap",
+      "sha256": "a5b6b93d3634fb010b0a89e7d7e4927efcf48d711c8f205344a05ef3e236e5a2",
+      "bytes": 1144
+    },
+    {
+      "path": "crates/qboot-diagram/tests/snapshots/fixtures__text-er-small.snap",
+      "sha256": "a3e99b84460de608c0dccb11d6a4db1ed692922e69d5526c345745390a3d8724",
+      "bytes": 1123
+    },
+    {
+      "path": "crates/qboot-diagram/tests/snapshots/fixtures__text-graph-actor-tags.snap",
+      "sha256": "2e240405f220eff56803557d41ec9977af68f852b2fcd191a96e600ae2861e3d",
+      "bytes": 2027
+    },
+    {
+      "path": "crates/qboot-diagram/tests/snapshots/fixtures__text-graph-max.snap",
+      "sha256": "edece15114b2ea55a45781e375ef8561fdd5d64c45271d9e8acbd3a8e675e426",
+      "bytes": 3023
+    },
+    {
+      "path": "crates/qboot-diagram/tests/snapshots/fixtures__text-graph-overflow.snap",
+      "sha256": "83ae326f32464d1f4a7612e63cd2abaf4315e20563438a9d73ca5190296f4750",
+      "bytes": 16840
+    },
+    {
+      "path": "crates/qboot-diagram/tests/snapshots/fixtures__text-graph-small.snap",
+      "sha256": "0566378cc084c0532272cf1fd56281aa10bbde97cd0ee42a13acbb99fd7859df",
+      "bytes": 959
+    },
+    {
+      "path": "crates/qboot-diagram/tests/snapshots/fixtures__text-sequence-max.snap",
+      "sha256": "e9a7982f415abae13786ff5842a0f80772ce0039eeee8e43e0b4f78cba904be2",
+      "bytes": 1759
+    },
+    {
+      "path": "crates/qboot-diagram/tests/snapshots/fixtures__text-sequence-overflow.snap",
+      "sha256": "3c3a8b74373fc963892f506311191065b5b4e713f04f7eb9fe044a0ad3b26282",
+      "bytes": 981
+    },
+    {
+      "path": "crates/qboot-diagram/tests/snapshots/fixtures__text-sequence-small.snap",
+      "sha256": "6a567545c869c9dd187745d3374a3de1b72091ee699c261fdb8efccff3dac2a8",
+      "bytes": 1469
+    },
+    {
+      "path": "crates/qboot-diagram/tests/snapshots/fixtures__text-state-max.snap",
+      "sha256": "fe0ddd64b311b7cd401629f634cbdce18f2d3ef8c872ad0c4a48cf12ceaab6cf",
+      "bytes": 8322
+    },
+    {
+      "path": "crates/qboot-diagram/tests/snapshots/fixtures__text-state-overflow.snap",
+      "sha256": "920a59e61011030f55fdeaa226e8f26fc7e2f872933ccda2c79b7b567dadbab7",
+      "bytes": 3493
+    },
+    {
+      "path": "crates/qboot-diagram/tests/snapshots/fixtures__text-state-small.snap",
+      "sha256": "8e3f65b086ee8e7f80cfcf0821bf26609369b60181d077987a1319b02eb7f14b",
+      "bytes": 1032
+    },
+    {
+      "path": "crates/qboot-diagram/tests/snapshots/fixtures__text-wireframe-max.snap",
+      "sha256": "88e9391ceabcc96f9c054c77da94f34ff8a6ad65a8c3586ab1b010982187847d",
+      "bytes": 4214
+    },
+    {
+      "path": "crates/qboot-diagram/tests/snapshots/fixtures__text-wireframe-overflow.snap",
+      "sha256": "1f889621b98ae2f155e38abddb497fa50349f370cdcb472c3240851e938d2b70",
+      "bytes": 1402
+    },
+    {
+      "path": "crates/qboot-diagram/tests/snapshots/fixtures__text-wireframe-small.snap",
+      "sha256": "d9506e96769e59095945c6267fa0d76a9f098d8182e91bf2c9e68d2b63b5ee95",
+      "bytes": 879
+    },
+    {
+      "path": "crates/qboot-extract-worker/Cargo.toml",
+      "sha256": "1da14cf1c5db01068a3710866f315c1210e260663a672007d5bc6c6e09712cfe",
+      "bytes": 741
+    },
+    {
+      "path": "crates/qboot-extract-worker/src/docx.rs",
+      "sha256": "15af5a26c0737e99719aac22608fda4576575f6db8fc948a53c014c5b3f86118",
+      "bytes": 17962
+    },
+    {
+      "path": "crates/qboot-extract-worker/src/lib.rs",
+      "sha256": "1ec93387c32329235303d0ce28e8e8b2ab249f2159b0277c32a2aa9c1fc8d81e",
+      "bytes": 140
+    },
+    {
+      "path": "crates/qboot-extract-worker/src/limits.rs",
+      "sha256": "a47b0b705b67ca6189d3838f17f20bee0f955b45fa3f0e3c7ca21ec7cc337949",
+      "bytes": 1022
+    },
+    {
+      "path": "crates/qboot-extract-worker/src/main.rs",
+      "sha256": "c7ea88da81e07ded108a2a9cab208388656f4a78e36e1c93aa8ba3c87e0fd4e4",
+      "bytes": 4386
+    },
+    {
+      "path": "crates/qboot-extract-worker/src/pdf.rs",
+      "sha256": "708c09a8890e28bc08983e919adff5b8a14a4d9965bbdc17419f3bde130a4066",
+      "bytes": 9122
+    },
+    {
+      "path": "crates/qboot-extract-worker/src/xml.rs",
+      "sha256": "506b538d45f953b5bcf0369af6fa02e0529b601efa88b5198b867718164af6c6",
+      "bytes": 22443
+    },
+    {
+      "path": "crates/qboot-extract-worker/tests/engine.rs",
+      "sha256": "9bc2ac955f3fb2b7f33a3c11308e0eead4821dc9785036d1ab06b661fe51b89b",
+      "bytes": 18555
+    },
+    {
+      "path": "crates/qboot-extract-worker/tests/fixtures/docx-manifest.json",
+      "sha256": "736113758357452b05da8e0e76c865dd21762c0c0417f4e6f12dc95e0ef0cb6a",
+      "bytes": 862
+    },
+    {
+      "path": "crates/qboot-extract-worker/tests/fixtures/generate_docx.py",
+      "sha256": "cdce15fcfcd4c502f87a1399651c66cbc826496abd8df309e306ea18244f9166",
+      "bytes": 4538
+    },
+    {
+      "path": "crates/qboot-extract-worker/tests/fixtures/generate_inline_pdf.py",
+      "sha256": "f9c2681ad196408c794526ce53b4e468b0e705420e6d0c649ed6410fa6db8d12",
+      "bytes": 1217
+    },
+    {
+      "path": "crates/qboot-extract-worker/tests/fixtures/image-only.pdf",
+      "sha256": "e720b691970fa9a715e359024470234ecd6fc3ee795bd3732aef976b8666a02b",
+      "bytes": 26453
+    },
+    {
+      "path": "crates/qboot-extract-worker/tests/fixtures/missing-header.docx",
+      "sha256": "3db218f8be879ee7bfe484bdc4d311634e64abf35471275bbf6764853533eea3",
+      "bytes": 1705
+    },
+    {
+      "path": "crates/qboot-extract-worker/tests/fixtures/missing-note.docx",
+      "sha256": "4bb65f155dba3d994f0f036f5f3475ec9666e35f9afbfd55708906af57db2af9",
+      "bytes": 1704
+    },
+    {
+      "path": "crates/qboot-extract-worker/tests/fixtures/mixed-text-image.pdf",
+      "sha256": "f82b391907a599c0e5a5ed0feadf8ef3814f8032e656284510096ea43da025fc",
+      "bytes": 59096
+    },
+    {
+      "path": "crates/qboot-extract-worker/tests/fixtures/pdf-manifest.json",
+      "sha256": "9146322db65fe81639814cdc3b60424ece865ba85f0324cc04600fd1537b3b35",
+      "bytes": 1185
+    },
+    {
+      "path": "crates/qboot-extract-worker/tests/fixtures/revision.docx",
+      "sha256": "bb36664ae29f5f3a6665ce92bad2d9de6d1699006891ae184aeecdab2dcab9e7",
+      "bytes": 1741
+    },
+    {
+      "path": "crates/qboot-extract-worker/tests/fixtures/simple.docx",
+      "sha256": "ec5d6a16c466d670b325c1cf2a39c19b9dc2ed98b433f4ab513fa7aa666c99c3",
+      "bytes": 1703
+    },
+    {
+      "path": "crates/qboot-extract-worker/tests/fixtures/table.docx",
+      "sha256": "4e91572cd02d083f60cc52aa015a7d1167e03bd7114b4d44c250994c3e5747a0",
+      "bytes": 1740
+    },
+    {
+      "path": "crates/qboot-extract-worker/tests/fixtures/text-inline-image.pdf",
+      "sha256": "cbb6d526f150326b6549e5ff09d25cf6c9759176758b729e1a1fa2fef423975c",
+      "bytes": 4797
+    },
+    {
+      "path": "crates/qboot-extract-worker/tests/fixtures/traversal.docx",
+      "sha256": "355c06abe807c58b82c95d40c5a839ecaa3f81b5ec98229ee8657a54d86a5773",
+      "bytes": 1820
+    },
+    {
+      "path": "crates/qboot-extract-worker/tests/fixtures/two-page-unicode.pdf",
+      "sha256": "21e13f272aa411e23c6f657028c2db3430c348984ebfa28c8e153256da4f7fec",
+      "bytes": 34397
+    },
+    {
+      "path": "crates/qboot-extract-worker/tests/fixtures/wrong-main-root.docx",
+      "sha256": "10709179a7fe1622d698c7cce2d8012d5cc23086c040b84039e91a6e8b58d5a9",
+      "bytes": 1702
+    },
+    {
+      "path": "crates/qboot-extract-worker/tests/fixtures/wrong-main-type.docx",
+      "sha256": "a1a2f9a4bac402c77b8ecee8ec34610c61a2c2c4d5924b9290dc122e73c6dff6",
+      "bytes": 1706
+    },
+    {
+      "path": "crates/qboot-extract-worker/tests/limits.rs",
+      "sha256": "19cedb72c8f2c1ce78af2719d8b11adafbe56226b8caf11cf92f358ca066f6a9",
+      "bytes": 3062
+    },
+    {
+      "path": "crates/qboot-extract-worker/tests/process.rs",
+      "sha256": "46f1e5e59ec1963a1105afc9fbda78586e2d3330dd4c12cbb88c6f62a26ac00c",
+      "bytes": 7622
+    },
+    {
+      "path": "crates/qboot-model/Cargo.toml",
+      "sha256": "0045008d4324d5662adee1b6a916364c9269eaf816b8f7eff61ba3125cc8ee59",
+      "bytes": 901
+    },
+    {
+      "path": "crates/qboot-model/examples/smoke.rs",
+      "sha256": "9fa7373a5750cf88726648cd9d52c2e368151f2d62af2aef104c3fa07ecf0416",
+      "bytes": 4403
+    },
+    {
+      "path": "crates/qboot-model/src/calllog.rs",
+      "sha256": "03d9408dee62d5af1537d7f67b941f60f3a0b5fa5069bed580177efe1699f42a",
+      "bytes": 3519
+    },
+    {
+      "path": "crates/qboot-model/src/capabilities.rs",
+      "sha256": "51c595ae9987453fa3517012db9b10e1bb4c6cb08e95d1cbb6cbb20b74448aba",
+      "bytes": 3010
+    },
+    {
+      "path": "crates/qboot-model/src/client.rs",
+      "sha256": "896066f63544a457d3d7cadabfb367be0d4accdeab6117f10dc12b3914647050",
+      "bytes": 35108
+    },
+    {
+      "path": "crates/qboot-model/src/config.rs",
+      "sha256": "5390dc968d902fecbc6443985e35adad864c8e8f2489eff868fb3532234fefe5",
+      "bytes": 4082
+    },
+    {
+      "path": "crates/qboot-model/src/error.rs",
+      "sha256": "57a49f9c6c7fbe82f8df927ad72a4d52cc19c0ea3d3909c885d52330222c0cfe",
+      "bytes": 4436
+    },
+    {
+      "path": "crates/qboot-model/src/events.rs",
+      "sha256": "1d88b966649fcd74b6b327dc781febaa56e14d3c7fd2e3b3b8097530db4f9851",
+      "bytes": 1221
+    },
+    {
+      "path": "crates/qboot-model/src/extract.rs",
+      "sha256": "e4d8fe822cb32c2fb8c8dd65ea12ea6bb256e1ef180cf67a6f41751aa93bc281",
+      "bytes": 2596
+    },
+    {
+      "path": "crates/qboot-model/src/lib.rs",
+      "sha256": "2d07889e0f8a73baa5f6e9ef7d450193459acf04ab0e124ce7b3646baebd89f9",
+      "bytes": 937
+    },
+    {
+      "path": "crates/qboot-model/src/probe.rs",
+      "sha256": "0a45dae753a66d405ca55315509ff73c21b1bf2db726e99ec79e8af5ef9c9516",
+      "bytes": 22024
+    },
+    {
+      "path": "crates/qboot-model/src/schema.rs",
+      "sha256": "5ba988242466c61fffe68ef915fb140ab2ec4ddb9f71a21d4c35d469f548e5ce",
+      "bytes": 21070
+    },
+    {
+      "path": "crates/qboot-model/src/sse.rs",
+      "sha256": "a6134ba09d197dcc53e0e338b956907daef1dc265ab8d3db6cd56c10d514a151",
+      "bytes": 2478
+    },
+    {
+      "path": "crates/qboot-model/src/think.rs",
+      "sha256": "b2468c997c64e385199c8acd7911c5776b584fb23de25cf1424f6c5273f94011",
+      "bytes": 4994
+    },
+    {
+      "path": "crates/qboot-model/src/tokens.rs",
+      "sha256": "f619bab28af23018b0e4aee193814dbd488d141eeed5b7c98c71c0561ad16d5c",
+      "bytes": 1741
+    },
+    {
+      "path": "crates/qboot-model/src/validate.rs",
+      "sha256": "178ff8f3802da0270d681d1df05ed0b10b70f02109c158355718ce470094975c",
+      "bytes": 1211
+    },
+    {
+      "path": "crates/qboot-model/tests/client.rs",
+      "sha256": "c196f184208658c20581be7219816735678844e585a42bc08a46ab3a667dd3e7",
+      "bytes": 26322
+    },
+    {
+      "path": "crates/qboot-model/tests/probe.rs",
+      "sha256": "36a5df3cad077b69a139fe622a6dd60c462164b3da26eaae478930e5b96ed813",
+      "bytes": 8239
+    },
+    {
+      "path": "crates/qboot-model/tests/schemas.rs",
+      "sha256": "4cbd6d9427f1de079b2376fa43e544a5b03a65736e82c8b6cfdeff7eacfa43c2",
+      "bytes": 4771
+    },
+    {
+      "path": "crates/qboot-testkit/Cargo.toml",
+      "sha256": "6d6d02432e8b7cfcd991e8ee3b045bbc5f445f608d6023f22e82b329eb06cd16",
+      "bytes": 735
+    },
+    {
+      "path": "crates/qboot-testkit/examples/fixture.rs",
+      "sha256": "7707f34db1e8e679e5ca3ac4a1a6a867c672c2c082e112f2e77ce325b5612d23",
+      "bytes": 1649
+    },
+    {
+      "path": "crates/qboot-testkit/fixtures/digest/cargo-build.jsonl",
+      "sha256": "26b9817c397583182682d48405275d3ecc590df918535381a590dc52895b8095",
+      "bytes": 6796
+    },
+    {
+      "path": "crates/qboot-testkit/fixtures/digest/cargo-test.txt",
+      "sha256": "50ba7e85b1830421dc71c6ada6a102db9c87d7748ecc57140926f3725e325ec2",
+      "bytes": 1147
+    },
+    {
+      "path": "crates/qboot-testkit/fixtures/digest/junit.xml",
+      "sha256": "655204f3e0d102b85a5e2207c07a4b950def81734b3c3835d602de070ba1ae93",
+      "bytes": 1017
+    },
+    {
+      "path": "crates/qboot-testkit/fixtures/digest/raw.txt",
+      "sha256": "a701ca138429324ca2c85b520ef83c379cda25ba50869e3137215527c7bb94ef",
+      "bytes": 8952
+    },
+    {
+      "path": "crates/qboot-testkit/fixtures/digest/tsc.txt",
+      "sha256": "8a22b55177645651f5bd851355d66ecaa3eda20573c20d0401b090c60f98425e",
+      "bytes": 715
+    },
+    {
+      "path": "crates/qboot-testkit/fixtures/digest/vitest.json",
+      "sha256": "b1b82cfefdcbc0b2ad1b1ac72c9c09eece5e8819b479d657859cfddd04c5d32d",
+      "bytes": 2181
+    },
+    {
+      "path": "crates/qboot-testkit/fixtures/scenarios/smoke/002-interviewer.json",
+      "sha256": "3f6f83bf492f36203bf873ca5d4a4a3034c5e8154dd42dab336abea73e61dd24",
+      "bytes": 1271
+    },
+    {
+      "path": "crates/qboot-testkit/fixtures/scenarios/smoke/scenario.toml",
+      "sha256": "d60a8633f7bc819b7f224e62b2fe9ca154fe015ad32138cc7ba965a079e80153",
+      "bytes": 451
+    },
+    {
+      "path": "crates/qboot-testkit/fixtures/schemas/answer_analysis/round-architecture.json",
+      "sha256": "720f3f2e2c9c99fa338ee583f10293c5f1953b149aaefedb92404843ec04b7f9",
+      "bytes": 694
+    },
+    {
+      "path": "crates/qboot-testkit/fixtures/schemas/code_change/dispute.json",
+      "sha256": "dc603bb6a3851d06e7a11bdd310d8664820deae1e3d18ff182f08736ff61d96a",
+      "bytes": 284
+    },
+    {
+      "path": "crates/qboot-testkit/fixtures/schemas/code_change/implement.json",
+      "sha256": "9ff8f8ef0bea1c8f1c2bb147b0b1816d896144c72d871c2cc6dce512b3007cb0",
+      "bytes": 197
+    },
+    {
+      "path": "crates/qboot-testkit/fixtures/schemas/code_change_exact/exact.json",
+      "sha256": "10014bfe10aad73c299047e4c5294f0443d0d28b85785d150ed177d4910da112",
+      "bytes": 308
+    },
+    {
+      "path": "crates/qboot-testkit/fixtures/schemas/diagram_set/vision-context.json",
+      "sha256": "e9f919b1ea083f2faa8d3891e4e91317bb8d08cc3e5b5a6f2808f162f05961f0",
+      "bytes": 2713
+    },
+    {
+      "path": "crates/qboot-testkit/fixtures/schemas/feature_design/library.json",
+      "sha256": "5ae941b6a2b3d02cdc259fe5e595e33376098783583e7a9c680d062b1b52e79a",
+      "bytes": 1237
+    },
+    {
+      "path": "crates/qboot-testkit/fixtures/schemas/question_assessment/empty.json",
+      "sha256": "99cca422fc8a46365b6e96958aadd35347872854ab7a313515de5696157862d9",
+      "bytes": 65
+    },
+    {
+      "path": "crates/qboot-testkit/fixtures/schemas/question_batch/round-architecture.json",
+      "sha256": "a0eb798c5d65c95cb91ac92e2b27f92ece46debe04a89cf352eb74e95779ea1b",
+      "bytes": 2060
+    },
+    {
+      "path": "crates/qboot-testkit/fixtures/schemas/question_framing/offline-invitations.json",
+      "sha256": "7358295650c779a45d94fd376af93844a57846feba484ec3205efbccb9162ea6",
+      "bytes": 343
+    },
+    {
+      "path": "crates/qboot-testkit/fixtures/schemas/review_findings/code-counterexample.json",
+      "sha256": "efea7a7c16eefb223ca420f23758bb64d381e5a483632001073b24c81e169353",
+      "bytes": 443
+    },
+    {
+      "path": "crates/qboot-testkit/fixtures/schemas/review_findings/documents-contradiction.json",
+      "sha256": "ad3633272e167477bba2cdb7d69d3d6faa00889e3893361770024eb70eb07571",
+      "bytes": 1299
+    },
+    {
+      "path": "crates/qboot-testkit/fixtures/schemas/spec_draft/vision.json",
+      "sha256": "d14725fbd1a01a8247afca03251d927bacb55cd9ae67993013b127ab449b12af",
+      "bytes": 700
+    },
+    {
+      "path": "crates/qboot-testkit/fixtures/schemas/story_set/backlog.json",
+      "sha256": "3d41d45ffbd8f9a038720afb9a4e766c2f209b99178fa6d217864e4f5ba36713",
+      "bytes": 719
+    },
+    {
+      "path": "crates/qboot-testkit/fixtures/schemas/task_cards/story-012.json",
+      "sha256": "d7b23096001772fb41b60e3ec333de999a1e227272cd47b422174280dfb7fb28",
+      "bytes": 744
+    },
+    {
+      "path": "crates/qboot-testkit/fixtures/schemas/test_audit/ruling.json",
+      "sha256": "f2985b1515d8052bfa959bc7e0f963c9f4538bcda9f347d390c4fa9a76b65124",
+      "bytes": 210
+    },
+    {
+      "path": "crates/qboot-testkit/fixtures/schemas/test_dispute/ruling.json",
+      "sha256": "f2985b1515d8052bfa959bc7e0f963c9f4538bcda9f347d390c4fa9a76b65124",
+      "bytes": 210
+    },
+    {
+      "path": "crates/qboot-testkit/fixtures/schemas/test_list/story-012.json",
+      "sha256": "d9d344d9ce679d6acfbf5a694e1e54129dcb32b84546a3438c67d30ca9b26ddc",
+      "bytes": 288
+    },
+    {
+      "path": "crates/qboot-testkit/src/bin/mock-model.rs",
+      "sha256": "6c203ddbaa9e73bb8f02944fc9a156d9d1acece49f27019f09a3c4bb597aec69",
+      "bytes": 1464
+    },
+    {
+      "path": "crates/qboot-testkit/src/bin/record-scenario.rs",
+      "sha256": "cf5278271565ebd15ae8e4952746710e96fa3d1434b71089a58765e81cfbac72",
+      "bytes": 1426
+    },
+    {
+      "path": "crates/qboot-testkit/src/builder.rs",
+      "sha256": "ba4221c1e797a90d6b4c6eb76dc4c5ff28fa318d3c6fdad940dbc5c4211191ac",
+      "bytes": 10464
+    },
+    {
+      "path": "crates/qboot-testkit/src/calls.rs",
+      "sha256": "7242317960961d17c0b0ef1a0df8f4549ca03d21a49013d9f57e0c7d69e1404c",
+      "bytes": 1700
+    },
+    {
+      "path": "crates/qboot-testkit/src/demo.rs",
+      "sha256": "c596c7fce61fc8e7b6329fbb96d18567cb2c500d06724bc276bc4ca1158d9b0a",
+      "bytes": 9780
+    },
+    {
+      "path": "crates/qboot-testkit/src/lib.rs",
+      "sha256": "f0a9feace7287b5286ec6a536616eb2aa9b30147e111fdcd81499a321e210f32",
+      "bytes": 180
+    },
+    {
+      "path": "crates/qboot-testkit/src/mock.rs",
+      "sha256": "3556f7ce727551cc61751faae45e13363b1f00b76c79f1e5f0d0afb3b023d71e",
+      "bytes": 22646
+    },
+    {
+      "path": "crates/qboot-testkit/src/record.rs",
+      "sha256": "5f7c5c0a0e367edb4280a3810c82ca9c61fdc3c6a6799ebed7a6e858f3f74004",
+      "bytes": 8081
+    },
+    {
+      "path": "crates/qboot-testkit/src/source_views.rs",
+      "sha256": "cf6804a9ab9c4278e693004d0cca74ab9d261e2c2854eef4360d133d9a889edc",
+      "bytes": 10505
+    },
+    {
+      "path": "crates/qboot-testkit/src/sprint0.rs",
+      "sha256": "96d01f11ed90893b0aa9fd903a6a5ac9c65ed2f867ec307c0e160440132ab3c8",
+      "bytes": 5485
+    },
+    {
+      "path": "crates/qboot-testkit/tests/record.rs",
+      "sha256": "dd650affdd9260b50431dbe1630545644d3aec39fa223d96f3de2698c5af4806",
+      "bytes": 16418
+    },
+    {
+      "path": "crates/qboot-testkit/tests/scenarios.rs",
+      "sha256": "b816a89c0b2efb454e7a925557f65aa6bf5ef4dd8a4c374b1a5a52ad79b41561",
+      "bytes": 1065
+    },
+    {
+      "path": "handover/work-in-progress/id-allocation-guard-continuation/legacy-sprint-wide-id-review.json",
+      "sha256": "cdbcb07a761058df8867b077f9de1cc833507475adbd36b862d237ff42ae1354",
+      "bytes": 11746
+    },
+    {
+      "path": "handover/work-in-progress/question-publication-budget-continuation/portable-legacy-over-budget-round.tar.gz",
+      "sha256": "41bd5e0e9924d993aee8b3cc67b6117ef0cecbc15cc5f013af923545a8d2d071",
+      "bytes": 79369
+    },
+    {
+      "path": "package.json",
+      "sha256": "cbcbd4420ad4c4a8c89ca23ab197f9ddd2a18f2a0a6c50c7896d07ef7aa0f345",
+      "bytes": 187
+    },
+    {
+      "path": "pnpm-lock.yaml",
+      "sha256": "2ed2e57a3109e418aa9963dd1fe4df249e8c0c5d892e07f26046d27da35b04f3",
+      "bytes": 177204
+    },
+    {
+      "path": "pnpm-workspace.yaml",
+      "sha256": "1d334e418a91fe71355d9d9acadb5dde1d7e12f663efa9cf674a42b2566cbfd9",
+      "bytes": 612
+    },
+    {
+      "path": "rustfmt.toml",
+      "sha256": "f32d2f03b3f4b1e295c79ed49d543f1205c7dac7c3dc74f05a5a27af4fea0584",
+      "bytes": 17
+    },
+    {
+      "path": "spec/00-overview.md",
+      "sha256": "c09a9ecfc0fe55c0503f2cd7556278f4fdc436e8092d87ad4bd3da35074bb407",
+      "bytes": 5576
+    },
+    {
+      "path": "spec/01-architecture.md",
+      "sha256": "2abe127795a7e91ccaee100e22d2566274a2e678d3edbcc833f573ab3ddc9343",
+      "bytes": 11484
+    },
+    {
+      "path": "spec/02-model-client.md",
+      "sha256": "a67bd6bb0bba41c91ce17e13e0dc57624e4fa5ef261c1b54160565baf0b33fa8",
+      "bytes": 9088
+    },
+    {
+      "path": "spec/03-workflow-and-state.md",
+      "sha256": "30262e67528d7af7406c9d24f38db915033258b5f04412e39430820ab3412673",
+      "bytes": 12624
+    },
+    {
+      "path": "spec/04-file-formats.md",
+      "sha256": "a43dfc9efc32b5ff43d83d3f23e2f8818ad9fd1fa8e829696094dab5ce5a556d",
+      "bytes": 10236
+    },
+    {
+      "path": "spec/05-schemas/README.md",
+      "sha256": "8a71cf023fd4efcf50c45f37668054d5f8f8e1d829bc8ebbfbcdae1efa8d1a31",
+      "bytes": 6089
+    },
+    {
+      "path": "spec/05-schemas/answer_analysis.schema.json",
+      "sha256": "fc8232bc3389a1f9579a528da94995bfb114b7e8094864b113f8fb3fff65f7fa",
+      "bytes": 2948
+    },
+    {
+      "path": "spec/05-schemas/code_change.schema.json",
+      "sha256": "8ea6c7fb77d86086eba23d144159a69eacf666bfffbb27fdf8d343df01d46ab2",
+      "bytes": 1645
+    },
+    {
+      "path": "spec/05-schemas/code_change_exact.schema.json",
+      "sha256": "ff325284821dd6af02f73b08d6857c98bb05523778d440ef39ab74b5277cc238",
+      "bytes": 3246
+    },
+    {
+      "path": "spec/05-schemas/common.schema.json",
+      "sha256": "592d0333fe4b625d984fb6a633bd2c5d5213f7adfa95306462de3eb039d185ff",
+      "bytes": 4417
+    },
+    {
+      "path": "spec/05-schemas/diagram_set.schema.json",
+      "sha256": "037f1bbe4781b78b5d9a97a5d2825eb215dfae257161fbb11d53d991a5c808cc",
+      "bytes": 14476
+    },
+    {
+      "path": "spec/05-schemas/feature_design.schema.json",
+      "sha256": "23161da442fd14caf6f08bd7fcb2ea3856010ff36f583aae90fdaa0c656166c0",
+      "bytes": 4647
+    },
+    {
+      "path": "spec/05-schemas/question_assessment.schema.json",
+      "sha256": "7157dee415fc95bbf80e3961cde8e79681e97d99359916d5d0bd9f76f1a1e01c",
+      "bytes": 3271
+    },
+    {
+      "path": "spec/05-schemas/question_batch.schema.json",
+      "sha256": "007d51bf5ce0b955b9e19fd6cdf613b05d5e22e37f2e643f54eadf1151e7bcb9",
+      "bytes": 3781
+    },
+    {
+      "path": "spec/05-schemas/question_framing.schema.json",
+      "sha256": "d2c96cc87b1cc751886a1aebc9163da3baed7f7553f01059edae4c4ebae90826",
+      "bytes": 213
+    },
+    {
+      "path": "spec/05-schemas/review_findings.schema.json",
+      "sha256": "7e23bfd1e59ce550c60529c1335346f7c4a9c6cf1e668bb5575caaaf34fd98fd",
+      "bytes": 4815
+    },
+    {
+      "path": "spec/05-schemas/spec_draft.schema.json",
+      "sha256": "e05616ed11df5649cf41ee97a5206b0c9d845316e925cc69874ac23b82e0767a",
+      "bytes": 3435
+    },
+    {
+      "path": "spec/05-schemas/story_set.schema.json",
+      "sha256": "be002daa63a15791daea38a84e06f46d3a20289360f2ad147c6a9fcf3fc4a451",
+      "bytes": 2446
+    },
+    {
+      "path": "spec/05-schemas/task_cards.schema.json",
+      "sha256": "aa14c385bb087e7f1f8e8cfbede0c30deb951ef3dd9c2d4fb313f468e11826b2",
+      "bytes": 6081
+    },
+    {
+      "path": "spec/05-schemas/test_audit.schema.json",
+      "sha256": "9438c86a9445c1798a4e56f2ed58977fd4bc7e879970732b7734670258d9f4db",
+      "bytes": 881
+    },
+    {
+      "path": "spec/05-schemas/test_dispute.schema.json",
+      "sha256": "af378f16af8a50e67e39d01defb15003b6cebf6830300cb4f238842f33335bf2",
+      "bytes": 784
+    },
+    {
+      "path": "spec/05-schemas/test_list.schema.json",
+      "sha256": "8c89de779083d347beb9346957065e0bf359bd8dfc6dfbb96f2334ea72bd49c1",
+      "bytes": 1397
+    },
+    {
+      "path": "spec/06-gates.md",
+      "sha256": "47806c67cbefb6b4c42232216396a483734f0887a511688b186303707441475b",
+      "bytes": 8252
+    },
+    {
+      "path": "spec/07-diagrams.md",
+      "sha256": "1d6bcb20f604ad67217793d688ff5fc04278f68cc5afb9beffd0187d2a8b02b8",
+      "bytes": 8633
+    },
+    {
+      "path": "spec/08-prompts/README.md",
+      "sha256": "62bcda13f41135675549819c07b9657b71cd9dbeb91a764dbda6e851fd57504b",
+      "bytes": 8583
+    },
+    {
+      "path": "spec/08-prompts/answer-analyst.md",
+      "sha256": "f67b055074a5797755a33b60dedda6e06ab840b07ab47242f9163e6ea3737d44",
+      "bytes": 2795
+    },
+    {
+      "path": "spec/08-prompts/feature-designer.md",
+      "sha256": "c2d51da5638ae77ba6912a3d99b2e44fea69ad3f5c8328e53f8e3bf83b8e6cf9",
+      "bytes": 3097
+    },
+    {
+      "path": "spec/08-prompts/implementer.md",
+      "sha256": "a908d5cb52532fc4a05a7ae250a413e89c90526dac98e7b595ba93748f6ed778",
+      "bytes": 1305
+    },
+    {
+      "path": "spec/08-prompts/interviewer.md",
+      "sha256": "1b06960c0a7d8dea9deca8ac6e2874ea37389da86b67ea7753c5c4c9313634dd",
+      "bytes": 4625
+    },
+    {
+      "path": "spec/08-prompts/playback.md",
+      "sha256": "5d098088d91ce6962c81a03f37a87bf9026ce0259e0f3453a98b920bc1c4bdfe",
+      "bytes": 2783
+    },
+    {
+      "path": "spec/08-prompts/question-framer.md",
+      "sha256": "567a76b29cc9819ed581e42e9c71defd7bd4039f64471909cbb936a25ff1b134",
+      "bytes": 1250
+    },
+    {
+      "path": "spec/08-prompts/repairer.md",
+      "sha256": "147b592433a509c6ad7538c487206aed417dde794c23ca91710d94919d443dee",
+      "bytes": 2571
+    },
+    {
+      "path": "spec/08-prompts/reviewer.md",
+      "sha256": "271a2c0ae75060caa93450c8ff62810615dc25c43579d8859eacef2feae21db3",
+      "bytes": 3967
+    },
+    {
+      "path": "spec/08-prompts/spec-writer.md",
+      "sha256": "150887947bd75a96cdc8500de4e05b6673dea93b8a29d8be8ab7ada2696c759c",
+      "bytes": 2068
+    },
+    {
+      "path": "spec/08-prompts/story-splitter.md",
+      "sha256": "133715a39aac01c02f5420c1d2d483a2a416d7947b14b782907be65b8dcb664c",
+      "bytes": 1925
+    },
+    {
+      "path": "spec/08-prompts/task-carder.md",
+      "sha256": "7db3d878ac788c1a7dc2973101c7ac851a586ef4642390df562bf8051e4e120b",
+      "bytes": 2339
+    },
+    {
+      "path": "spec/08-prompts/test-auditor.md",
+      "sha256": "f32430ca07559fda695dd4e9a7151d61d75196ab18ff47f6e54924f4cd56710a",
+      "bytes": 1163
+    },
+    {
+      "path": "spec/08-prompts/test-lister.md",
+      "sha256": "facd1e263052db020e9b4f5927cd23565b7274169806b4eedaa64769c9af52c8",
+      "bytes": 1023
+    },
+    {
+      "path": "spec/08-prompts/test-writer.md",
+      "sha256": "147bf09acb244a660cb9705b9aadd1c0b2c0be0c4daa6a993949164c281a0bb6",
+      "bytes": 1721
+    },
+    {
+      "path": "spec/08-prompts/wireframer.md",
+      "sha256": "977162ef64d50607b32288ced2e04a5fcefcaffae53dd35c5ff7822dba87a9ae",
+      "bytes": 1860
+    },
+    {
+      "path": "spec/09-ui-design.md",
+      "sha256": "2ecff51d84e8fd7a4f1a66c798ae5c6daa20c62dc6b90a4cc92fbc6f54d68450",
+      "bytes": 37573
+    },
+    {
+      "path": "spec/10-app-shell.md",
+      "sha256": "b9a4f11c1e450895109e8e996b53ced8095764d28312067b4e4bfb1365aba245",
+      "bytes": 5681
+    },
+    {
+      "path": "spec/11-config.md",
+      "sha256": "311261369484fb8f9ebe834a9735c209d375b85c9e8b02ead98134b5a66d5375",
+      "bytes": 6898
+    },
+    {
+      "path": "spec/12-milestones.md",
+      "sha256": "8bea12d830e0e1f54f505fa62965394dfaf5deb68a4c1651f33906d24266482c",
+      "bytes": 18732
+    },
+    {
+      "path": "spec/13-testing.md",
+      "sha256": "209ffbcd29968e54f43d5b8e08b1a57cd5ecb36215d08555f30970a99b37663a",
+      "bytes": 5562
+    },
+    {
+      "path": "spec/14-open-decisions.md",
+      "sha256": "52dd6564f4413b8b5ffdc9c5d5fbb48136276d113dc0298cbea88fbea265cd22",
+      "bytes": 2024
+    },
+    {
+      "path": "spec/15-review-system.md",
+      "sha256": "cfcb66b865faff033da5f163c68493a3940e925c5b094fb5c8db26cf39daa2ea",
+      "bytes": 23461
+    },
+    {
+      "path": "spec/16-sprint-execution.md",
+      "sha256": "e311f64bff021203eeb2a24d0fa88e67ebd1551c8952b19ebdbea7ffcefd787a",
+      "bytes": 10549
+    },
+    {
+      "path": "spec/17-project-knowledge.md",
+      "sha256": "6a8e04e8c441ca5d62784be7f4db4b5368c857e8ae5b9ab7d1964010627832d6",
+      "bytes": 10869
+    },
+    {
+      "path": "spec/README.md",
+      "sha256": "1d12c7a5c5de3b696f65f241b77585f96d7382772cb178ef946c4aa1794a938d",
+      "bytes": 1354
+    },
+    {
+      "path": "tools/extractor_bundle.rs",
+      "sha256": "f23c40452daec28237e74a940e782d8f7e631ec8993b8e663588a772074b4bba",
+      "bytes": 7475
+    },
+    {
+      "path": "tools/package-macos.sh",
+      "sha256": "1b5e249e76d65578d71d87b76af9dfcc1cff5a539b65d8312c2a0dd049ab4326",
+      "bytes": 1027
+    },
+    {
+      "path": "tools/release-linux.Dockerfile",
+      "sha256": "ac5dacfec409fcf312080bf7276d17caa4874484b1f47f053a372211d6f2abba",
+      "bytes": 3134
+    },
+    {
+      "path": "tools/smoke-ubuntu24.Dockerfile",
+      "sha256": "2e3248857138102ab5893ef0cc8132ca584c1630b262bea1d1cf33c8c055c4d3",
+      "bytes": 867
+    },
+    {
+      "path": "tools/smoke_embedded_extractor.py",
+      "sha256": "2161ed962b7dde849be43ed966e183d885a60539cf16c1a66223d8bd6dffaaa1",
+      "bytes": 7986
+    },
+    {
+      "path": "xtask/Cargo.toml",
+      "sha256": "14e858ff48096c25c63dd4d371474ee924d0edb43612236748b72e2a0100315f",
+      "bytes": 431
+    },
+    {
+      "path": "xtask/src/brand.rs",
+      "sha256": "c21d0d16376a73d0c892a9fa6863c00ebf32369297494b4f6acb2ba7bd9b656b",
+      "bytes": 10578
+    },
+    {
+      "path": "xtask/src/ci.rs",
+      "sha256": "f85f84bca7bf47d4105171e5e08143d79d956d60f07b94fde74358ca924a0b43",
+      "bytes": 2887
+    },
+    {
+      "path": "xtask/src/extractor.rs",
+      "sha256": "32c1ba444d603855bec0d30dd42edea2b8802ab1a4c5f60eb0afc9964b1b8d13",
+      "bytes": 3138
+    },
+    {
+      "path": "xtask/src/main.rs",
+      "sha256": "c6857aa6feaec4427c2efbb3a6c7c0aef2dc091314847c1291d26a315a102ae5",
+      "bytes": 2284
+    },
+    {
+      "path": "xtask/src/schemas.rs",
+      "sha256": "f2024b95aef925cc52a697a77392d9e207cdf94b384756916a6bad6a107d8955",
+      "bytes": 2843
+    }
+  ]
+}

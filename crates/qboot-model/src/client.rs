@@ -58,6 +58,13 @@ pub struct Usage {
     pub estimated: bool,
 }
 
+/// Explicit per-call limits; ordinary calls preserve their existing behaviour.
+#[derive(Debug, Clone, Copy, Default)]
+pub struct CallLimits<'a> {
+    pub scope: Option<&'a str>,
+    pub input_tokens: Option<u32>,
+}
+
 #[derive(Debug, Clone, PartialEq)]
 pub struct ChatRequest {
     pub role: String,
@@ -217,6 +224,27 @@ impl Client {
         cancel: CancellationToken,
         scope: Option<&str>,
     ) -> Result<ChatResult<T>, ModelError> {
+        self.chat_json_with_limits(
+            req,
+            validator,
+            events,
+            cancel,
+            CallLimits {
+                scope,
+                input_tokens: None,
+            },
+        )
+        .await
+    }
+
+    pub async fn chat_json_with_limits<T: DeserializeOwned>(
+        &self,
+        req: ChatRequest,
+        validator: &dyn SemanticValidator<T>,
+        events: &EventSink,
+        cancel: CancellationToken,
+        limits: CallLimits<'_>,
+    ) -> Result<ChatResult<T>, ModelError> {
         if let Some(name) = &req.schema
             && self.schemas.bundled(name).is_none()
         {
@@ -226,7 +254,8 @@ impl Client {
         let started = Instant::now();
         let mut log = CallLog {
             call_id: call_id.0.clone(),
-            scope: scope.map(str::to_string),
+            scope: limits.scope.map(str::to_string),
+            input_limit_tokens: limits.input_tokens,
             role: req.role.clone(),
             schema: req.schema.clone(),
             model: self.cfg.name.clone(),
@@ -258,6 +287,22 @@ impl Client {
             let body = self.body(&req, &messages);
             let attempt_started = Instant::now();
             let attempt_no = log.attempts.len() as u8 + 1;
+            if let Some(budget) = limits.input_tokens {
+                // Include native schema, all messages and corrective retry
+                // messages. No context is silently dropped to make it fit.
+                let tokens = estimate(&body.to_string()).tokens;
+                if tokens > budget {
+                    let error = ModelError::InputBudget { tokens, budget };
+                    log.attempts.push(attempt_log(
+                        attempt_no,
+                        body,
+                        None,
+                        Some(&error),
+                        attempt_started,
+                    ));
+                    return Err(self.fail(log, started, error));
+                }
+            }
             let result = self
                 .stream_once(&body, &req.role, &call_id, events, &cancel, started)
                 .await;
@@ -290,6 +335,27 @@ impl Client {
                 }
             };
             output_attempt += 1;
+
+            if let Some(budget) = limits.input_tokens {
+                let error = match out.usage {
+                    Some(usage) if usage.prompt_tokens > budget => Some(ModelError::InputBudget {
+                        tokens: usage.prompt_tokens,
+                        budget,
+                    }),
+                    Some(usage) if usage.prompt_tokens > 0 && !usage.estimated => None,
+                    _ => Some(ModelError::InputUsageUnavailable),
+                };
+                if let Some(error) = error {
+                    log.attempts.push(attempt_log(
+                        attempt_no,
+                        body,
+                        Some((&out, out.usage)),
+                        Some(&error),
+                        attempt_started,
+                    ));
+                    return Err(self.fail(log, started, error));
+                }
+            }
 
             let checked = self
                 .check::<T>(&req, &out.content, validator)
@@ -555,11 +621,7 @@ impl Client {
                     return Err(ModelError::Stream(err.to_string()));
                 }
                 if let Some(u) = chunk.get("usage").filter(|u| !u.is_null()) {
-                    out.usage = Some(Usage {
-                        prompt_tokens: u["prompt_tokens"].as_u64().unwrap_or(0) as u32,
-                        completion_tokens: u["completion_tokens"].as_u64().unwrap_or(0) as u32,
-                        estimated: false,
-                    });
+                    out.usage = reported_usage(u);
                 }
                 let choice = &chunk["choices"][0];
                 let delta = &choice["delta"];
@@ -800,6 +862,14 @@ impl Client {
             None => estimate(text),
         }
     }
+}
+
+fn reported_usage(value: &Value) -> Option<Usage> {
+    Some(Usage {
+        prompt_tokens: u32::try_from(value["prompt_tokens"].as_u64()?).ok()?,
+        completion_tokens: u32::try_from(value["completion_tokens"].as_u64()?).ok()?,
+        estimated: false,
+    })
 }
 
 /// Emits token events at most every 33 ms per mode.

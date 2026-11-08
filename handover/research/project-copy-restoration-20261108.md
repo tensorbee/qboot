@@ -1,8 +1,11 @@
 # Restoring copied projects without weakening provenance guards
 
-Concrete M11 workflow proposal, 8 November 2026. Awaiting the operator's choice
-about the user-facing restore flow. No restore action or automatic permission
-repair has been implemented. Baseline 317d72c remains the latest qualified build.
+Concrete M11 workflow proposal, 8 November 2026. The operator selected the explicit
+**Restore copied project** action with a verified preview before pausing. Ordinary
+and read-only opening remain strict. This choice is settled; do not ask again.
+The explicit action now passes the [source-bound CI and native qualification](../work-in-progress/task-budget-restoration-qualification/qualification.json).
+Automatic permission repair during ordinary opening remains absent; that opening
+keeps its existing strict checks. The earlier b6372fc checkpoint did not ship restoration.
 
 ## Actual evidence
 
@@ -79,10 +82,10 @@ outside edits and retry after partial restoration. Independently disable one gua
 and demonstrate the oracle fails. Preserve current strict mode assertions; changing
 them to accept Git-normalized files is not an implementation of restoration.
 
-## Why a choice is requested
+## Original choice boundary, now settled
 
 CLAUDE.md §3 says: “If the ambiguity changes user-visible behaviour, ask before
 implementing.” The specification requires provenance-complete recovery/export but
 does not choose explicit restoration versus automatic metadata repair on opening.
-The recommendation keeps ordinary and read-only checks strict. Independent archive
-and other M11 work can continue while this choice is pending.
+The selected explicit action keeps ordinary and read-only checks strict. The
+operator's decision is recorded above and must not be asked again.

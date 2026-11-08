@@ -1,0 +1,28 @@
+   Compiling qboot-testkit v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-testkit)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 2.55s
+     Running tests/record.rs (target/debug/deps/record-853580dd8c979513)
+
+running 6 tests
+test input_admission_failures_are_not_exported_as_fake_http_model_responses ... ok
+test maps_other_error_codes_and_keeps_raw_on_failure ... ok
+test records_attempts_slots_and_parsed_responses ... FAILED
+test refuses_to_overwrite_unless_asked ... ok
+test filters_by_since_and_role ... ok
+test cli_prints_count_and_honours_flags ... ok
+
+failures:
+
+---- records_attempts_slots_and_parsed_responses stdout ----
+record-scenario: skipping /var/folders/n9/76v1nks11xnf4m09p5hsnrsm0000gn/T/.tmpW8ofam/000-garbage.json: key must be a string at line 1 column 2
+
+thread 'records_attempts_slots_and_parsed_responses' (6772549) panicked at crates/qboot-testkit/tests/record.rs:287:10:
+mock accepts scenario: Operation not permitted (os error 1)
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    records_attempts_slots_and_parsed_responses
+
+test result: FAILED. 5 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.36s
+
+error: test failed, to rerun pass `-p qboot-testkit --test record`

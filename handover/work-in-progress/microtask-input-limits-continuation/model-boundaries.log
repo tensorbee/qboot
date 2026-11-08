@@ -1,0 +1,13 @@
+   Compiling qboot-model v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-model)
+   Compiling qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+   Compiling qboot-testkit v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-testkit)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 10.97s
+     Running tests/client.rs (target/debug/deps/client-464c4adf77e5b26e)
+
+running 3 tests
+test bounded_calls_refuse_complete_schema_and_retry_context_before_sending ... ok
+test bounded_call_cannot_accept_missing_usage_but_legacy_calls_keep_estimates ... ok
+test bounded_calls_recheck_corrective_retry_messages ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 22 filtered out; finished in 0.05s
+

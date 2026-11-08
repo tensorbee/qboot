@@ -1,0 +1,23 @@
+   Compiling qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+   Compiling qboot-testkit v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-testkit)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 6.13s
+     Running tests/code_loop.rs (target/debug/deps/code_loop-32db8d222e8ee08a)
+
+running 1 test
+test scoped_task_refuses_oversized_required_author_context_before_calling_the_model ... FAILED
+
+failures:
+
+---- scoped_task_refuses_oversized_required_author_context_before_calling_the_model stdout ----
+
+thread 'scoped_task_refuses_oversized_required_author_context_before_calling_the_model' (6701603) panicked at crates/qboot-core/tests/code_loop.rs:45:5:
+Ok(Escalated { run_id: "20261108113322-test-code-86ce", artifact: "sprints/sprint-0/tasks/TASK-001.md/tests" })
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    scoped_task_refuses_oversized_required_author_context_before_calling_the_model
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 25 filtered out; finished in 6.34s
+
+error: test failed, to rerun pass `-p qboot-core --test code_loop`

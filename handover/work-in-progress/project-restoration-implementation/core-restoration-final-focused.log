@@ -1,0 +1,12 @@
+   Compiling qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+   Compiling qboot-testkit v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-testkit)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 13.95s
+     Running unittests src/lib.rs (target/debug/deps/qboot_core-42371714ff1a0ef5)
+
+running 3 tests
+test conduct::question_publication::tests::explicit_transport_preview_verifies_a_real_git_copy_without_changing_it ... ok
+test conduct::question_publication::tests::explicit_transport_restoration_preserves_a_genuine_pending_publication ... ok
+test conduct::question_publication::tests::explicit_transport_restoration_resumes_at_boundaries_and_after_another_copy ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 512 filtered out; finished in 13.81s
+

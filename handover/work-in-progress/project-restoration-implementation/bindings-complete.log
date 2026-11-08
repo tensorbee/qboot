@@ -1,0 +1,23 @@
+Prepared debug extractor for aarch64-apple-darwin: 12446336 bytes, 3542d62e318f1251ad5c75c05a7f73860f3f5ed2a43f5506721ec3068e615e50
+error: failed to run custom build command for `qboot-app v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-app)`
+
+Caused by:
+  process didn't exit successfully: `/Users/atulsharma/Documents/projects/tensorbee/qboot/target/debug/build/qboot-app-dc1383e90b6304c1/build-script-build` (exit status: 1)
+  --- stdout
+  cargo:rerun-if-changed=/Users/atulsharma/Documents/projects/tensorbee/qboot/Cargo.toml
+  cargo:rerun-if-changed=/Users/atulsharma/Documents/projects/tensorbee/qboot/Cargo.lock
+  cargo:rerun-if-changed=/Users/atulsharma/Documents/projects/tensorbee/qboot/tools/extractor_bundle.rs
+  cargo:rerun-if-changed=/Users/atulsharma/Documents/projects/tensorbee/qboot/assets
+  cargo:rerun-if-changed=/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core/src
+  cargo:rerun-if-changed=/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core/Cargo.toml
+  cargo:rerun-if-changed=/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-model/src
+  cargo:rerun-if-changed=/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-model/Cargo.toml
+  cargo:rerun-if-changed=/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-diagram/src
+  cargo:rerun-if-changed=/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-diagram/Cargo.toml
+  cargo:rerun-if-changed=/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-extract-worker/src
+  cargo:rerun-if-changed=/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-extract-worker/Cargo.toml
+  cargo:rerun-if-changed=/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-app/.extract-worker/aarch64-apple-darwin/debug
+
+  --- stderr
+  Error: Custom { kind: Other, error: "extractor payload is stale or inconsistent; run cargo xtask extractor" }
+Error: bindings failed

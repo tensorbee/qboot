@@ -264,6 +264,7 @@ mod tests {
         let log = CallLog {
             call_id: "call-1".into(),
             scope: None,
+            input_limit_tokens: None,
             role: "reviewer".into(),
             schema: None,
             model: "qwen".into(),

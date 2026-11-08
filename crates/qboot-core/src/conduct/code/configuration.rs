@@ -7,6 +7,23 @@ const FILE_LIMIT: usize = 64 * 1024;
 const READ_LIMIT: usize = 256 * 1024;
 const RESULT_LIMIT: usize = 8 * 1024;
 
+pub(super) const MICROTASK_INPUT_TOKENS: u32 = 6000;
+
+pub(super) fn budget(model_budget: u32, scoped: bool) -> u32 {
+    if scoped {
+        model_budget.min(MICROTASK_INPUT_TOKENS)
+    } else {
+        model_budget
+    }
+}
+
+pub(super) fn require_complete(prompt: &mut crate::prompts::Prompt) {
+    for slot in &mut prompt.slots {
+        slot.priority = 1;
+        slot.truncate = None;
+    }
+}
+
 fn refused(message: impl Into<String>) -> CoreError {
     CoreError::Refused(format!("Rust configuration context: {}", message.into()))
 }
