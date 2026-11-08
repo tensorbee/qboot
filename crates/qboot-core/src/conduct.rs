@@ -1404,8 +1404,10 @@ impl Engine {
                     crate::execution::publication::require_metadata(self.root(), &inputs)?;
                     #[cfg(unix)]
                     if kind == Kind::QuestionBatch
-                        || (kind == Kind::AnswerAnalysis
-                            && crate::knowledge::store::generations::enabled(&current)?)
+                        || (matches!(
+                            kind,
+                            Kind::AnswerAnalysis | Kind::DiagramSet | Kind::SpecDraft
+                        ) && crate::knowledge::store::generations::enabled(&current)?)
                     {
                         // The escalated ledger is an output of the earlier
                         // attempt. Pin its current bytes at this explicit
@@ -1682,7 +1684,10 @@ impl Engine {
             && (kind == Kind::QuestionBatch
                 || (matches!(
                     kind,
-                    Kind::AnswerAnalysis | Kind::QuestionFraming | Kind::DiagramSet
+                    Kind::AnswerAnalysis
+                        | Kind::QuestionFraming
+                        | Kind::DiagramSet
+                        | Kind::SpecDraft
                 ) && crate::knowledge::store::generations::enabled(project)?))
         {
             context::merge_inputs(
@@ -2139,6 +2144,15 @@ impl Engine {
                 self.accept_planning(kind, &scope, &value, &ledger, reason.as_deref())?
             }
             Kind::SpecDraft => {
+                #[cfg(unix)]
+                if project.catalogue.is_some()
+                    && crate::knowledge::store::generations::enabled(&project)?
+                {
+                    let outcome = self.publish_reviewed_documents(value, ledger, reason)?;
+                    drop(publication);
+                    self.reload();
+                    return Ok(outcome);
+                }
                 let draft: crate::docs::SpecDraft = serde_json::from_value(value.clone())
                     .map_err(|e| refused(format!("accepted documents: {e}")))?;
                 let layer = layer_of(&scope)?;

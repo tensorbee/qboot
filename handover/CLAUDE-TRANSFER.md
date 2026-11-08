@@ -1,5 +1,18 @@
 # Continue qboot on another machine with Claude
 
+Latest verified checkpoint: complete document/question publication passes full CI
+in 794.8s against 753 matching source/configuration inputs (440 core unit, 61 UI,
+232 browser/performance checks; keypress p95 5 ms, scroll 60 fps). The 26.08 MiB
+macOS app passes strict local signature verification and real embedded PDF/DOCX
+jobs. It freezes author/critic questions, documents, actual review records,
+candidate, allocator and layer transition together; same-run revisions retain
+distinct save identities. Invalid writer origin and lost ADR counter are fixed.
+See [`document qualification`](work-in-progress/document-question-generation-continuation/qualification.json).
+Production generation and typed activation stay off; M11 remains open. Next are
+story wireframe publication and direct finding origins, followed by lifecycle and
+transport checks before typed intake. No new real-Qwen qualification is claimed.
+
+
 Latest verified playback checkpoint: real layer playback, retained redraws and
 guarded diagram removals pass full CI in 727.2s against 753 matching source/config
 inputs (427 core unit, 61 UI, 232 browser/performance checks; p95 4 ms). The

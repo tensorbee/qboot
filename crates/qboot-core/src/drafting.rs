@@ -49,7 +49,7 @@ fn bare_title(title: &str) -> &str {
     }
 }
 
-fn slug(title: &str) -> String {
+pub(crate) fn slug(title: &str) -> String {
     let s: String = bare_title(title)
         .to_lowercase()
         .chars()
@@ -131,19 +131,34 @@ pub fn apply(
     draft: &SpecDraft,
     created: &str,
 ) -> (Changes, Vec<String>, Vec<String>) {
+    apply_with_review_questions(project, layer, draft, &[], created)
+}
+
+pub(crate) fn apply_with_review_questions(
+    project: &Project,
+    layer: Layer,
+    draft: &SpecDraft,
+    review_questions: &[(
+        crate::playback::DiagramNewQuestion,
+        crate::formats::stores::Extra,
+    )],
+    created: &str,
+) -> (Changes, Vec<String>, Vec<String>) {
     let scope = layer_key(layer);
     let mut p = project.clone();
     let mut ids = p.ids.clone();
     let mut c = Changes::default();
-    let (mut keys, questions) = crate::playback::add_questions(
-        &mut p,
-        &mut ids,
-        scope,
-        &draft.new_questions,
-        "spec-writer",
-        created,
-        &mut c,
-    );
+    let mut builder = crate::playback::QuestionBuilder::new(&mut p, &mut ids, scope);
+    let (mut keys, questions) = builder.add(&draft.new_questions, "review", |_| {
+        let mut extra = crate::formats::stores::Extra::new();
+        extra.insert("producer".into(), "spec-writer".into());
+        extra
+    });
+    let review_prompts: Vec<_> = review_questions.iter().map(|(q, _)| q.clone()).collect();
+    builder.add(&review_prompts, "review", |index| {
+        review_questions[index].1.clone()
+    });
+    builder.finish(created, &mut c);
     let mut written = Vec::new();
     let mut adrs = false;
     // ADR numbers: an ADR redrafted under the same title keeps its number
@@ -188,7 +203,8 @@ pub fn apply(
             .push((path.clone(), docs::render(scope, &d, version)));
         written.push(path);
     }
-    if adrs && questions.is_empty() {
+    if adrs {
+        c.files.retain(|(path, _)| path != crate::project::IDS);
         c.files.push((crate::project::IDS.into(), ids.write()));
     }
     (c, written, questions)

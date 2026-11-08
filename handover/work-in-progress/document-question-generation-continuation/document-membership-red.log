@@ -1,0 +1,20 @@
+   Compiling qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+   Compiling qboot-testkit v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-testkit)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 6.41s
+     Running unittests src/lib.rs (target/debug/deps/qboot_core-42371714ff1a0ef5)
+
+running 1 test
+
+thread 'conduct::question_publication::tests::a_document_question_records_its_actual_reviewed_generation' (3824776) panicked at crates/qboot-core/src/conduct/question_publication.rs:2540:149:
+called `Result::unwrap()` on an `Err` value: ParseError { code: "store.parse.value", path: "docs/questions.toml", line: 37, message: "Q-VIS-002: origin = \"spec-writer\" is not one of interview, contradiction, playback, review, refine" }
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+test conduct::question_publication::tests::a_document_question_records_its_actual_reviewed_generation ... FAILED
+
+failures:
+
+failures:
+    conduct::question_publication::tests::a_document_question_records_its_actual_reviewed_generation
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 427 filtered out; finished in 1.35s
+
+error: test failed, to rerun pass `-p qboot-core --lib`

@@ -44,3 +44,9 @@ override, outside canonical/history edits and lost retained originals. Verify
 whole-project Git/archive modes before production activation. Direct selected
 finding questions still need an explicit framework origin, not a fabricated
 accepted model ledger. Story wireframes need their own complete planning parent.
+
+Implementation finding: the historical spec-writer origin is rejected by the
+approved store format. The implementation uses its existing review value and
+retains producer=spec-writer metadata; it does not extend the origin enum. The
+actual shared question/ADR allocator defect is also fixed. See the document
+continuation for separate actual red/green evidence and current validation state.

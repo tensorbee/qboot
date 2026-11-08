@@ -1,0 +1,22 @@
+{
+  "scope": "Complete document/question publication; M11 remains open",
+  "source_inputs": 753,
+  "source_manifest_sha256": "b5531359acb2467dd4f3a1bb8a83587b50fb40f627d65faacc96ee4eff6de0f9",
+  "bundle_mib": 26.08,
+  "application_bytes": 27120640,
+  "application_sha256": "88f90dd3ce497b7ec1d5b9d37acb11fef46c1ee26671695f51a09a443bf7f559",
+  "signature": "Local ad-hoc; strict verification passed",
+  "worker_sha256": "3da171bdfa4282ced9cfa719a7d05954a2e2cf8a6bcebd3f97a1703be52ca332",
+  "real_jobs": [
+    "PDF: two units",
+    "DOCX: three units"
+  ],
+  "excluded_claims": [
+    "GUI interaction",
+    "notarization",
+    "distribution signing",
+    "Windows/Linux desktop qualification",
+    "production generation activation",
+    "whole-feature Qwen qualification"
+  ]
+}

@@ -32,6 +32,14 @@ const LIMIT: usize = 16 * 1024 * 1024;
 const IO_BUDGET: usize = 128 * 1024 * 1024;
 const TAG: &str = "reviewed_question_round_v1";
 
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub(crate) struct DraftPublication {
+    pub(crate) documents: Vec<String>,
+    pub(crate) questions: Vec<String>,
+    pub(crate) before_ids: String,
+}
+
 #[derive(Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
 pub(crate) struct Intent {
@@ -42,6 +50,8 @@ pub(crate) struct Intent {
     reason: Option<String>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     summary: Option<interview::RoundSummary>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    document: Option<DraftPublication>,
     before_state: String,
     review: Ledger,
     value: Value,
@@ -137,6 +147,23 @@ pub(crate) fn inputs(
             paths.push(path);
         }
     }
+    if kind == "spec_draft" {
+        for path in crate::gates::layer_documents(project, layer(scope)?) {
+            let Some(file) = budget.inspect(&project.root, &path)? else {
+                continue;
+            };
+            let text = std::str::from_utf8(&file.bytes).map_err(|e| refused(e.to_string()))?;
+            let version = crate::drafting::version_of(text)
+                .ok_or_else(|| refused("existing document has no supported version"))?;
+            let history = crate::drafting::history_path(&path, version);
+            if budget.inspect(&project.root, &history)?.is_some() {
+                return Err(refused(
+                    "document history destination already exists; outside history is preserved",
+                ));
+            }
+            paths.push(history);
+        }
+    }
     paths
         .into_iter()
         .map(|path| {
@@ -150,6 +177,7 @@ pub(crate) fn inputs(
         .collect()
 }
 
+#[allow(clippy::too_many_arguments)]
 fn payloads(
     before: &StateFile,
     ledger: &Ledger,
@@ -158,9 +186,11 @@ fn payloads(
     created: &str,
     reason: Option<&str>,
     removals: &[Removal],
+    operation: &str,
+    document: Option<&DraftPublication>,
 ) -> Result<Vec<CodeFile>, CoreError> {
     let mut ledger = ledger.clone();
-    if ledger.kind == "question_framing" {
+    if matches!(ledger.kind.as_str(), "question_framing" | "spec_draft") {
         let path = review::pending_path(&ledger.run_id);
         let candidate = sources
             .iter()
@@ -195,7 +225,7 @@ fn payloads(
         .collect();
     ledger.removed_outputs = removals.iter().map(|r| r.path.clone()).collect();
     let mut state = before.clone();
-    generations::advance_state(&mut state, &ledger.run_id)?;
+    generations::advance_state(&mut state, operation)?;
     let record = ReviewRecord {
         status: ledger.status,
         run_id: ledger.run_id.clone(),
@@ -209,7 +239,22 @@ fn payloads(
     {
         *previous = record.clone();
     }
-    state.review.insert(ledger.artifact.clone(), record);
+    state.review.insert(ledger.artifact.clone(), record.clone());
+    if let Some(document) = document {
+        for path in &document.documents {
+            state.review.insert(path.clone(), record.clone());
+        }
+        let layer = layer(&ledger.scope)?;
+        if state.get(layer).state == crate::snapshot::LayerState::Drafting {
+            state.get_mut(layer).state = crate::workflow::transition(
+                layer,
+                crate::snapshot::LayerState::Drafting,
+                crate::workflow::Trigger::ReviewAccepted,
+                crate::workflow::Guards::default(),
+            )
+            .map_err(|e| refused(e.reason))?;
+        }
+    }
     let rec = state.get_mut(layer(&ledger.scope)?);
     if ledger.kind == "question_batch" {
         rec.rounds = round;
@@ -258,11 +303,50 @@ impl Intent {
         project: &Project,
         value: Value,
         ledger: Ledger,
+        changes: Changes,
+        round: u32,
+        created: String,
+        reason: Option<String>,
+        summary: Option<interview::RoundSummary>,
+    ) -> Result<Self, CoreError> {
+        Self::prepare_with_document(
+            project, value, ledger, changes, round, created, reason, summary, None,
+        )
+    }
+
+    pub(crate) fn prepare_document(
+        project: &Project,
+        value: Value,
+        ledger: Ledger,
+        changes: Changes,
+        created: String,
+        reason: Option<String>,
+        document: DraftPublication,
+    ) -> Result<Self, CoreError> {
+        Self::prepare_with_document(
+            project,
+            value,
+            ledger,
+            changes,
+            0,
+            created,
+            reason,
+            None,
+            Some(document),
+        )
+    }
+
+    #[allow(clippy::too_many_arguments)]
+    fn prepare_with_document(
+        project: &Project,
+        value: Value,
+        ledger: Ledger,
         mut changes: Changes,
         round: u32,
         created: String,
         reason: Option<String>,
         summary: Option<interview::RoundSummary>,
+        document: Option<DraftPublication>,
     ) -> Result<Self, CoreError> {
         if super::pending(&project.root)
             || project.catalogue.is_none()
@@ -287,6 +371,19 @@ impl Intent {
         }
         let before_state = String::from_utf8(before.bytes).map_err(|e| refused(e.to_string()))?;
         let state = StateFile::parse(STATE, &before_state)?;
+        if let Some(document) = &document {
+            let observed = budget
+                .inspect(&project.root, IDS)?
+                .ok_or_else(|| refused("document allocator baseline is missing"))?;
+            if observed.bytes != document.before_ids.as_bytes()
+                || metadata.get(IDS) != Some(&metadata_token(&observed))
+                || crate::ids::Ids::parse(IDS, &document.before_ids)? != project.ids
+            {
+                return Err(refused(
+                    "document allocation does not match its exact observed allocator",
+                ));
+            }
+        }
         if state != project.state {
             return Err(refused(
                 "loaded question-publication state differs from its bytes",
@@ -317,7 +414,8 @@ impl Intent {
                 content: String::from_utf8(actual.bytes).map_err(|e| refused(e.to_string()))?,
             });
         }
-        let generation = Prepared::capture(project, &ledger.scope, &ledger.run_id, &mut changes)?;
+        let operation = generations::operation_id(&ledger)?;
+        let generation = Prepared::capture(project, &ledger.scope, &operation, &mut changes)?;
         let sources: Vec<_> = changes
             .files
             .into_iter()
@@ -331,6 +429,8 @@ impl Intent {
             &created,
             reason.as_deref(),
             &removals,
+            &operation,
+            document.as_ref(),
         )?;
         let drawings = if ledger.kind == "diagram_set" {
             let set: crate::playback::DiagramSet =
@@ -347,6 +447,7 @@ impl Intent {
                     &files,
                     summary.as_ref(),
                     drawings.as_deref(),
+                    document.as_ref(),
                     &removals
                         .iter()
                         .map(|r| (r.path.clone(), r.content.clone()))
@@ -401,19 +502,20 @@ impl Intent {
         };
         let writes = batch::stage(
             &project.root,
-            &ledger.run_id,
+            &operation,
             files,
             &public,
             &metadata,
             &mut budget,
         )?;
         let intent = Self {
-            run: ledger.run_id.clone(),
+            run: operation,
             scope: ledger.scope.clone(),
             round,
             created,
             reason,
             summary,
+            document,
             before_state,
             review: ledger,
             value,
@@ -454,8 +556,16 @@ impl Intent {
         let analysis = self.review.kind == "answer_analysis";
         let framing = self.review.kind == "question_framing";
         let diagram = self.review.kind == "diagram_set";
+        let document = self.review.kind == "spec_draft";
         let artifact = interview::round_path(&self.scope, self.round);
-        let artifact = if diagram {
+        let artifact = if document {
+            if crate::planning::scope_story(&self.scope).is_some() {
+                return Err(refused("document publication needs a real layer scope"));
+            }
+            crate::gates::draft_key(layer(&self.scope)?)
+                .ok_or_else(|| refused("this layer has no document artifact"))?
+                .into()
+        } else if diagram {
             if crate::planning::scope_story(&self.scope).is_some() {
                 return Err(refused(
                     "layer playback publication cannot adopt story wireframe authority",
@@ -482,13 +592,17 @@ impl Intent {
                 .run
                 .bytes()
                 .all(|b| b.is_ascii_alphanumeric() || matches!(b, b'-' | b'_'))
-            || (self.round == 0 && !analysis && !framing && !diagram)
+            || (self.round == 0 && !analysis && !framing && !diagram && !document)
             || self.round > 10000
             || self.metadata.len() > 4096
             || self.population.len() > 4096
             || !matches!(
                 self.review.kind.as_str(),
-                "question_batch" | "answer_analysis" | "question_framing" | "diagram_set"
+                "question_batch"
+                    | "answer_analysis"
+                    | "question_framing"
+                    | "diagram_set"
+                    | "spec_draft"
             )
             || (framing
                 && (self.round != 0
@@ -500,10 +614,11 @@ impl Intent {
                         .attempts
                         .last()
                         .is_none_or(|a| a.findings.iter().any(|f| f.asks() || f.blocks()))))
+            || document != self.document.is_some()
             || analysis != self.summary.is_some()
             || self.summary.as_ref().is_some_and(|s| s.round != self.round)
             || self.review.scope != self.scope
-            || self.review.run_id != self.run
+            || generations::operation_id(&self.review)? != self.run
             || self.review.artifact != artifact
             || !matches!(
                 self.review.status,
@@ -564,7 +679,9 @@ impl Intent {
                 "reviewed question batch no longer matches its schema",
             ));
         }
-        let mut allowed = if diagram {
+        let mut allowed = if document {
+            self.document_paths()?
+        } else if diagram {
             self.diagram_paths()?
         } else {
             source_paths(&self.scope, self.round, &self.review.kind, &self.run)
@@ -598,8 +715,8 @@ impl Intent {
             ));
         }
         for source in &sources {
-            if framing
-                && source.path == review::pending_path(&self.run)
+            if (framing || document)
+                && source.path == review::pending_path(&self.review.run_id)
                 && serde_json::from_str::<Value>(&source.content).ok().as_ref() != Some(&self.value)
             {
                 return Err(refused(
@@ -631,6 +748,8 @@ impl Intent {
             &self.created,
             self.reason.as_deref(),
             &self.removals,
+            &self.run,
+            self.document.as_ref(),
         )?;
         if let Some(generation) = &self.generation {
             let removed: BTreeMap<_, _> = self
@@ -638,6 +757,11 @@ impl Intent {
                 .iter()
                 .map(|r| (r.path.clone(), r.before.sha256.clone()))
                 .collect();
+            if generation.document() != self.document.as_ref() {
+                return Err(refused(
+                    "generation document outcome differs from its frozen parent transition",
+                ));
+            }
             if generation.removed_outputs() != &removed {
                 return Err(refused(
                     "generation removed originals differ from the frozen transition",
@@ -708,6 +832,246 @@ impl Intent {
             ));
         }
         Ok(())
+    }
+
+    fn document_paths(&self) -> Result<BTreeSet<String>, CoreError> {
+        let record = self
+            .document
+            .as_ref()
+            .ok_or_else(|| refused("document publication has no frozen outcome"))?;
+        let draft: crate::docs::SpecDraft =
+            serde_json::from_value(self.value.clone()).map_err(|e| refused(e.to_string()))?;
+        let selected = layer(&self.scope)?;
+        let before = StateFile::parse(STATE, &self.before_state)?;
+        if self.metadata.get(IDS).and_then(|s| s.split(':').next())
+            != Some(sha256_hex(record.before_ids.as_bytes()).as_str())
+        {
+            return Err(refused(
+                "document allocator baseline differs from its source witness",
+            ));
+        }
+        let mut ids = crate::ids::Ids::parse(IDS, &record.before_ids)?;
+        let findings: Vec<_> = self
+            .review
+            .attempts
+            .last()
+            .filter(|_| self.reason.is_none())
+            .into_iter()
+            .flat_map(|a| a.findings.iter().filter(|f| f.asks()))
+            .collect();
+        let mut authored = Vec::new();
+        for _ in &draft.new_questions {
+            authored.push(ids.next(&format!("Q-{}", interview::code(&self.scope))));
+        }
+        let mut reviewed = Vec::new();
+        for finding in &findings {
+            let prompt = finding
+                .question_prompt
+                .as_ref()
+                .ok_or_else(|| refused("document finding has no complete operator question"))?;
+            if !crate::operator_question::check(
+                &serde_json::to_value(prompt).map_err(|e| refused(e.to_string()))?,
+                "",
+            )
+            .is_empty()
+            {
+                return Err(refused("document finding question is not fully framed"));
+            }
+            reviewed.push(ids.next(&format!("Q-{}", interview::code(&self.scope))));
+        }
+        if authored != record.questions {
+            return Err(refused(
+                "document outcome questions differ from the actual allocator",
+            ));
+        }
+        let question_file = self
+            .writes
+            .iter()
+            .find(|w| w.path == QUESTIONS)
+            .ok_or_else(|| refused("document canonical question snapshot is missing"))?;
+        let questions: stores::Questions = stores::parse(QUESTIONS, &question_file.content)?;
+        for (id, prompt) in authored.iter().zip(&draft.new_questions) {
+            let row = questions
+                .items
+                .iter()
+                .find(|q| &q.id == id)
+                .ok_or_else(|| refused("authored document question is missing"))?;
+            if row.origin != "review"
+                || row.extra.get("producer").and_then(toml::Value::as_str) != Some("spec-writer")
+                || row.text != prompt.question
+                || row.options != prompt.options
+                || row.proposed_default != prompt.proposed_default
+                || row.why
+                    != crate::operator_question::canonical_why(
+                        &prompt.why,
+                        &prompt.recommendation_reason,
+                    )
+            {
+                return Err(refused(
+                    "authored document question differs from its real producer",
+                ));
+            }
+        }
+        let attempt = self
+            .review
+            .attempts
+            .last()
+            .ok_or_else(|| refused("document has no actual review attempt"))?;
+        for (id, finding) in reviewed.iter().zip(&findings) {
+            let row = questions
+                .items
+                .iter()
+                .find(|q| &q.id == id)
+                .ok_or_else(|| refused("review decision question is missing"))?;
+            let prompt = finding
+                .question_prompt
+                .as_ref()
+                .ok_or_else(|| refused("review decision prompt is missing"))?;
+            let selection = sha256_hex(
+                &serde_json::to_vec(&(
+                    &self.review.artifact,
+                    &self.review.run_id,
+                    &attempt.artifact_hash,
+                    finding,
+                ))
+                .map_err(|e| refused(e.to_string()))?,
+            );
+            if row.origin != "review"
+                || row
+                    .extra
+                    .get("review_finding")
+                    .and_then(toml::Value::as_str)
+                    != Some(selection.as_str())
+                || row
+                    .extra
+                    .get("review_source_run")
+                    .and_then(toml::Value::as_str)
+                    != Some(self.review.run_id.as_str())
+                || row.text != prompt.question
+                || row.options != prompt.options
+                || row.proposed_default != prompt.proposed_default
+                || row.why
+                    != crate::operator_question::canonical_why(
+                        &prompt.why,
+                        &prompt.recommendation_reason,
+                    )
+            {
+                return Err(refused(
+                    "document decision question lost its actual verified finding",
+                ));
+            }
+        }
+        let mut paths: BTreeSet<String> = [
+            QUESTIONS.into(),
+            IDS.into(),
+            review::pending_path(&self.review.run_id),
+        ]
+        .into();
+        if !authored.is_empty() || !findings.is_empty() {
+            paths.extend([
+                "docs/questions.md".into(),
+                interview::adhoc_path(&self.scope),
+            ]);
+        }
+        let mut adr_ids = BTreeMap::new();
+        for doc in draft.documents.iter().filter(|d| d.doc == "adr") {
+            let slug = crate::drafting::slug(&doc.title);
+            let old = self
+                .metadata
+                .iter()
+                .filter(|(_, token)| token.as_str() != "absent")
+                .find_map(|(path, token)| {
+                    let name = path.strip_prefix("docs/adr/")?.strip_suffix(".md")?;
+                    if name.get(9..) != Some(slug.as_str())
+                        || before.project.artifact_writes.get(path).map(String::as_str)
+                            != token.split(':').next()
+                    {
+                        return None;
+                    }
+                    let id = name.get(..8)?;
+                    (crate::formats::trace::is_id(id) && id.starts_with("ADR-"))
+                        .then(|| id.to_string())
+                });
+            adr_ids.insert(doc.title.clone(), old.unwrap_or_else(|| ids.next("ADR")));
+        }
+        let mut documents = Vec::new();
+        for doc in &draft.documents {
+            let allowed = match selected {
+                Layer::Vision => doc.doc == "vision",
+                Layer::Architecture => matches!(doc.doc.as_str(), "architecture" | "adr"),
+                Layer::Contracts => doc.doc == "glossary" || doc.doc.starts_with("contract:"),
+                _ => false,
+            };
+            if !allowed {
+                return Err(refused(
+                    "document kind does not belong to this reviewed layer",
+                ));
+            }
+            let path = crate::drafting::doc_path(doc, adr_ids.get(&doc.title).map(String::as_str));
+            confined::validate_relative_path(&path)?;
+            let current = self
+                .writes
+                .iter()
+                .find(|w| w.path == path)
+                .ok_or_else(|| refused("document output is missing"))?;
+            let parsed = crate::formats::doc::DocFile::parse(
+                &path,
+                &current.content,
+                crate::formats::doc::DocKind::Layer,
+            )?;
+            if parsed.attr("layer") != Some(self.scope.as_str()) {
+                return Err(refused("document marker differs from the accepted scope"));
+            }
+            let version = crate::drafting::version_of(&current.content)
+                .filter(|v| *v > 0)
+                .ok_or_else(|| refused("document version is missing"))?;
+            if self.metadata.get(&path).is_some_and(|t| t == "absent") {
+                if version != 1 {
+                    return Err(refused("new document starts with a noninitial version"));
+                }
+            } else {
+                let previous = version
+                    .checked_sub(1)
+                    .filter(|v| *v > 0)
+                    .ok_or_else(|| refused("existing document has no predecessor version"))?;
+                let history = crate::drafting::history_path(&path, previous);
+                let original = self
+                    .writes
+                    .iter()
+                    .find(|w| w.path == history)
+                    .ok_or_else(|| refused("document omitted its retained predecessor"))?;
+                if self.metadata.get(&history).is_none_or(|t| t != "absent")
+                    || self.metadata.get(&path).and_then(|t| t.split(':').next())
+                        != Some(sha256_hex(original.content.as_bytes()).as_str())
+                    || crate::drafting::version_of(&original.content) != Some(previous)
+                {
+                    return Err(refused(
+                        "document predecessor differs from its witnessed original",
+                    ));
+                }
+                paths.insert(history);
+            }
+            if !paths.insert(path.clone()) {
+                return Err(refused("document producer repeats a canonical destination"));
+            }
+            documents.push(path);
+        }
+        if documents != record.documents {
+            return Err(refused(
+                "document outcome differs from the actual allocated document paths",
+            ));
+        }
+        let final_ids = self
+            .writes
+            .iter()
+            .find(|w| w.path == IDS)
+            .ok_or_else(|| refused("document publication omitted its final allocator"))?;
+        if crate::ids::Ids::parse(IDS, &final_ids.content)? != ids {
+            return Err(refused(
+                "document final allocator does not include all questions and ADRs",
+            ));
+        }
+        Ok(paths)
     }
     fn diagram_paths(&self) -> Result<BTreeSet<String>, CoreError> {
         let set: crate::playback::DiagramSet =

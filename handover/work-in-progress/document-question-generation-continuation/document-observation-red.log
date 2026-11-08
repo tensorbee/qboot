@@ -1,0 +1,20 @@
+   Compiling qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+   Compiling qboot-testkit v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-testkit)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 5.93s
+     Running unittests src/lib.rs (target/debug/deps/qboot_core-42371714ff1a0ef5)
+
+running 1 test
+
+thread 'conduct::question_publication::tests::a_document_question_records_its_actual_reviewed_generation' (3821096) panicked at crates/qboot-core/src/conduct/question_publication.rs:2545:32:
+draft outcome=Drafted { documents: ["docs/vision.md"], questions: ["Q-VIS-002"] }; canonical=Questions { items: [], extra: {} }; file=Ok("[[question]]\nid = \"Q-VIS-001\"\nlayer = \"vision\"\nround = 1\ncategory = \"actors\"\npriority = 1\ntext = \"Who sends invitations?\"\nwhy = \"\"\"\nThis determines responsibility.\n\nWhy this is recommended: Coordinators manage invitations.\"\"\"\nproposed_default = \"Coordinator\"\noptions = [\"Coordinator\", \"Pilot user\"]\nblocks = []\nmandatory = false\norigin = \"interview\"\nstatus = \"answered\"\nanswer_ref = \"docs/interview/vision/round-01.md#Q-VIS-001\"\ngeneration_operation = \"20261107231108-question_batch-4bd7\"\ngeneration_pair = \"c416095f78f091c91275acf2f3e04a68c9fdb6e13ee160eae742638884c6d2bb\"\n\n[[question]]\nid = \"Q-VIS-002\"\nlayer = \"vision\"\nround = 1\ncategory = \"actors\"\npriority = 1\ntext = \"Who can cancel an invitation?\"\nwhy = \"\"\"\nCancellation requires a clear owner.\n\nWhy this is recommended: The coordinator already manages invitations.\"\"\"\nproposed_default = \"Coordinator\"\noptions = [\"Coordinator\", \"Pilot user\"]\nblocks = []\nmandatory = false\norigin = \"spec-writer\"\nstatus = \"open\"\nanswer_ref = \"docs/interview/vision/adhoc.md#Q-VIS-002\"\n")
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+test conduct::question_publication::tests::a_document_question_records_its_actual_reviewed_generation ... FAILED
+
+failures:
+
+failures:
+    conduct::question_publication::tests::a_document_question_records_its_actual_reviewed_generation
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 427 filtered out; finished in 1.46s
+
+error: test failed, to rerun pass `-p qboot-core --lib`

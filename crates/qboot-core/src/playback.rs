@@ -328,61 +328,105 @@ pub fn add_questions(
     created: &str,
     c: &mut Changes,
 ) -> (BTreeMap<String, String>, Vec<String>) {
-    let mut keys: BTreeMap<String, String> = BTreeMap::new();
-    let round = interview::last_round(p, scope).map_or(0, |(n, _)| n);
-    let mut new = Vec::new();
-    for q in questions {
-        let id = ids.next(&format!("Q-{}", interview::code(scope)));
-        keys.insert(format!("?{}", q.key), format!("?{id}"));
-        new.push(NewQuestion {
-            id: id.clone(),
-            category: q.category.trim().to_lowercase(),
-            priority: 1,
-            text: q.question.clone(),
-            why: crate::operator_question::canonical_why(&q.why, &q.recommendation_reason),
-            default: q.proposed_default.clone(),
-            options: q.options.clone(),
-            blocks: Vec::new(),
-            answer: String::new(),
-        });
-        p.questions.items.push(Question {
-            id: id.clone(),
-            layer: crate::planning::scope_parts(scope).0.into(),
-            story: crate::planning::scope_parts(scope).1.into(),
+    let mut builder = QuestionBuilder::new(p, ids, scope);
+    let result = builder.add(questions, origin, |_| Extra::new());
+    builder.finish(created, c);
+    result
+}
+
+/// Collect distinct producer groups before rendering their shared canonical buffers.
+/// This builder carries data, not review or publication authority.
+pub(crate) struct QuestionBuilder<'a> {
+    project: &'a mut Project,
+    ids: &'a mut crate::ids::Ids,
+    scope: &'a str,
+    round: u32,
+    new: Vec<NewQuestion>,
+}
+impl<'a> QuestionBuilder<'a> {
+    pub(crate) fn new(
+        project: &'a mut Project,
+        ids: &'a mut crate::ids::Ids,
+        scope: &'a str,
+    ) -> Self {
+        let round = interview::last_round(project, scope).map_or(0, |(n, _)| n);
+        Self {
+            project,
+            ids,
+            scope,
             round,
-            category: q.category.trim().to_lowercase(),
-            priority: 1,
-            text: q.question.clone(),
-            why: crate::operator_question::canonical_why(&q.why, &q.recommendation_reason),
-            proposed_default: q.proposed_default.clone(),
-            options: q.options.clone(),
-            blocks: Vec::new(),
-            mandatory: false,
-            origin: origin.into(),
-            status: "open".into(),
-            answer_ref: format!("{}#{id}", interview::adhoc_path(scope)),
-            extra: Extra::new(),
-        });
+            new: Vec::new(),
+        }
     }
-    let made: Vec<String> = new.iter().map(|q| q.id.clone()).collect();
-    if !new.is_empty() {
-        let text = match interview::adhoc(p, scope) {
-            Some(mut r) => {
-                let _ = r.append(&new);
-                r.write()
-            }
-            None => render(&interview::title(scope), scope, 0, created, &new),
-        };
-        c.files.push((interview::adhoc_path(scope), text));
-        c.files
-            .push((QUESTIONS.into(), stores::write(&p.questions)));
-        c.files.push((
-            "docs/questions.md".into(),
-            crate::formats::views::questions(&p.questions),
-        ));
-        c.files.push((crate::project::IDS.into(), ids.write()));
+    pub(crate) fn add(
+        &mut self,
+        questions: &[DiagramNewQuestion],
+        origin: &str,
+        extra: impl Fn(usize) -> Extra,
+    ) -> (BTreeMap<String, String>, Vec<String>) {
+        let mut keys: BTreeMap<String, String> = BTreeMap::new();
+        let mut made = Vec::new();
+        for (index, q) in questions.iter().enumerate() {
+            let id = self.ids.next(&format!("Q-{}", interview::code(self.scope)));
+            made.push(id.clone());
+            keys.insert(format!("?{}", q.key), format!("?{id}"));
+            self.new.push(NewQuestion {
+                id: id.clone(),
+                category: q.category.trim().to_lowercase(),
+                priority: 1,
+                text: q.question.clone(),
+                why: crate::operator_question::canonical_why(&q.why, &q.recommendation_reason),
+                default: q.proposed_default.clone(),
+                options: q.options.clone(),
+                blocks: Vec::new(),
+                answer: String::new(),
+            });
+            self.project.questions.items.push(Question {
+                id: id.clone(),
+                layer: crate::planning::scope_parts(self.scope).0.into(),
+                story: crate::planning::scope_parts(self.scope).1.into(),
+                round: self.round,
+                category: q.category.trim().to_lowercase(),
+                priority: 1,
+                text: q.question.clone(),
+                why: crate::operator_question::canonical_why(&q.why, &q.recommendation_reason),
+                proposed_default: q.proposed_default.clone(),
+                options: q.options.clone(),
+                blocks: Vec::new(),
+                mandatory: false,
+                origin: origin.into(),
+                status: "open".into(),
+                answer_ref: format!("{}#{id}", interview::adhoc_path(self.scope)),
+                extra: extra(index),
+            });
+        }
+        (keys, made)
     }
-    (keys, made)
+    pub(crate) fn finish(self, created: &str, c: &mut Changes) {
+        if !self.new.is_empty() {
+            let text = match interview::adhoc(self.project, self.scope) {
+                Some(mut r) => {
+                    let _ = r.append(&self.new);
+                    r.write()
+                }
+                None => render(
+                    &interview::title(self.scope),
+                    self.scope,
+                    0,
+                    created,
+                    &self.new,
+                ),
+            };
+            c.files.push((interview::adhoc_path(self.scope), text));
+            c.files
+                .push((QUESTIONS.into(), stores::write(&self.project.questions)));
+            c.files.push((
+                "docs/questions.md".into(),
+                crate::formats::views::questions(&self.project.questions),
+            ));
+            c.files.push((crate::project::IDS.into(), self.ids.write()));
+        }
+    }
 }
 
 pub fn apply(

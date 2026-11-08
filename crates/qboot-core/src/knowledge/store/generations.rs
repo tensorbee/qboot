@@ -25,6 +25,27 @@ fn round_review() -> String {
 fn is_round_review(kind: &str) -> bool {
     kind == "question_batch"
 }
+/// Accepted document revisions can share a real review run. Their publication
+/// identity binds the actual accepted attempt rather than relabelling that run.
+pub(crate) fn operation_id(ledger: &Ledger) -> Result<String, CoreError> {
+    if ledger.kind != "spec_draft" {
+        return Ok(ledger.run_id.clone());
+    }
+    let attempt = ledger
+        .attempts
+        .last()
+        .ok_or_else(|| error("document publication has no reviewed attempt"))?;
+    Ok(format!(
+        "document-{}",
+        json_hash(&(
+            &ledger.run_id,
+            &ledger.scope,
+            &ledger.artifact,
+            ledger.attempts.len(),
+            &attempt.artifact_hash
+        ))?
+    ))
+}
 fn lifecycle_only(before: &stores::Question, after: &stores::Question) -> bool {
     let mut allowed = before.clone();
     allowed.status = after.status.clone();
@@ -47,6 +68,8 @@ struct Body {
     sequence: usize,
     previous: Option<String>,
     run: String,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    source_run: Option<String>,
     scope: String,
     artifact: String,
     candidate: String,
@@ -56,6 +79,8 @@ struct Body {
     summary: Option<crate::interview::RoundSummary>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     diagrams: Option<Vec<String>>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    document: Option<crate::execution::publication::round::DraftPublication>,
     before_questions: String,
     pairs: BTreeMap<String, String>,
     outputs: BTreeMap<String, String>,
@@ -139,10 +164,32 @@ impl Receipt {
             || !digest(&b.before_questions)
             || !matches!(
                 b.review_kind.as_str(),
-                "question_batch" | "answer_analysis" | "question_framing" | "diagram_set"
+                "question_batch"
+                    | "answer_analysis"
+                    | "question_framing"
+                    | "diagram_set"
+                    | "spec_draft"
             )
             || (b.review_kind == "answer_analysis") != b.summary.is_some()
             || (b.review_kind == "diagram_set") != b.diagrams.is_some()
+            || (b.review_kind == "spec_draft") != b.document.is_some()
+            || (b.review_kind == "spec_draft") != b.source_run.is_some()
+            || b.source_run.as_ref().is_some_and(|r| {
+                r.is_empty()
+                    || r.len() > 128
+                    || !r
+                        .bytes()
+                        .all(|c| c.is_ascii_alphanumeric() || matches!(c, b'-' | b'_'))
+            })
+            || b.document.as_ref().is_some_and(|d| {
+                d.documents.is_empty()
+                    || d.documents.len() > 128
+                    || d.documents.iter().collect::<BTreeSet<_>>().len() != d.documents.len()
+                    || d.documents.iter().any(|p| !b.outputs.contains_key(p))
+                    || d.questions.iter().collect::<BTreeSet<_>>().len() != d.questions.len()
+                    || d.questions.iter().any(|q| !b.pairs.contains_key(q))
+                    || crate::ids::Ids::parse(crate::project::IDS, &d.before_ids).is_err()
+            })
             || b.diagrams.as_ref().is_some_and(|names| {
                 names.len() > 128
                     || names.iter().collect::<BTreeSet<_>>().len() != names.len()
@@ -441,6 +488,7 @@ impl Prepared {
             pairs,
         }))
     }
+    #[allow(clippy::too_many_arguments)]
     pub(crate) fn finish(
         self,
         root: &Path,
@@ -448,6 +496,7 @@ impl Prepared {
         files: &[CodeFile],
         summary: Option<&crate::interview::RoundSummary>,
         diagrams: Option<&[String]>,
+        document: Option<&crate::execution::publication::round::DraftPublication>,
         removed: &BTreeMap<String, String>,
     ) -> Result<Transition, CoreError> {
         let outputs: BTreeMap<_, _> = files
@@ -462,7 +511,8 @@ impl Prepared {
             initialization: self.init.id.clone(),
             sequence: self.before.receipts.len() + 1,
             previous: self.before.receipts.last().map(|r| r.id.clone()),
-            run: ledger.run_id.clone(),
+            run: operation_id(ledger)?,
+            source_run: (ledger.kind == "spec_draft").then(|| ledger.run_id.clone()),
             scope: ledger.scope.clone(),
             artifact: ledger.artifact.clone(),
             candidate: ledger
@@ -474,6 +524,7 @@ impl Prepared {
             review_kind: ledger.kind.clone(),
             summary: summary.cloned(),
             diagrams: diagrams.map(<[String]>::to_vec),
+            document: document.cloned(),
             before_questions: self.before_questions,
             pairs: self.pairs,
             outputs,
@@ -592,7 +643,8 @@ impl Transition {
     }
     pub(crate) fn matches_review(&self, ledger: &Ledger) -> bool {
         let b = &self.receipt.body;
-        b.run == ledger.run_id
+        b.source_run.as_deref().unwrap_or(&b.run) == ledger.run_id
+            && operation_id(ledger).is_ok_and(|id| id == b.run)
             && b.review_kind == ledger.kind
             && b.scope == ledger.scope
             && b.artifact == ledger.artifact
@@ -603,6 +655,11 @@ impl Transition {
     }
     pub(crate) fn removed_outputs(&self) -> &BTreeMap<String, String> {
         &self.receipt.body.removed_outputs
+    }
+    pub(crate) fn document(
+        &self,
+    ) -> Option<&crate::execution::publication::round::DraftPublication> {
+        self.receipt.body.document.as_ref()
     }
     pub(crate) fn diagrams(&self) -> Option<&[String]> {
         self.receipt.body.diagrams.as_deref()
@@ -642,6 +699,24 @@ impl Transition {
         let mut originals = BTreeMap::new();
         for (path, id) in &b.outputs {
             originals.insert(path, object(&mut read, id)?);
+        }
+        if let Some(run) = &b.source_run {
+            let path = crate::review::ledger_path(run);
+            let bytes = originals
+                .get(&path)
+                .ok_or_else(|| error("document generation omitted its real review original"))?;
+            let ledger: Ledger =
+                toml::from_str(std::str::from_utf8(bytes).map_err(io)?).map_err(io)?;
+            if !self.matches_review(&ledger)
+                || !matches!(
+                    ledger.status,
+                    crate::review::ReviewStatus::Accepted | crate::review::ReviewStatus::Overridden
+                )
+            {
+                return Err(error(
+                    "retained document review differs from its actual accepted revision",
+                ));
+            }
         }
         let final_bytes = originals
             .get(&QUESTIONS.to_string())
@@ -912,6 +987,7 @@ fn committed_review_outcome_for(
     if !enabled(project)? {
         return Ok(None);
     }
+    let operation_run = operation_id(ledger)?;
     // Fresh initialized projects need not have an object directory yet. Inspect
     // the anchored journal without opening/creating a capture Store first.
     let initial = receipt::load(&project.root)?
@@ -925,7 +1001,7 @@ fn committed_review_outcome_for(
     if !observed
         .receipts
         .iter()
-        .any(|r| r.body.run == ledger.run_id)
+        .any(|r| r.body.run == operation_run)
     {
         return Ok(None);
     }
@@ -959,7 +1035,7 @@ fn committed_review_outcome_for(
     let Some(index) = snapshot
         .receipts
         .iter()
-        .position(|r| r.body.run == ledger.run_id)
+        .position(|r| r.body.run == operation_run)
     else {
         return Ok(None);
     };
@@ -996,6 +1072,12 @@ fn committed_review_outcome_for(
     }
     if operation.body.review_kind == "question_framing" {
         return Ok(Some(crate::engine::Outcome::Done));
+    }
+    if let Some(document) = &operation.body.document {
+        return Ok(Some(crate::engine::Outcome::Drafted {
+            documents: document.documents.clone(),
+            questions: document.questions.clone(),
+        }));
     }
     if let Some(names) = &operation.body.diagrams {
         let bytes = read(&format!(

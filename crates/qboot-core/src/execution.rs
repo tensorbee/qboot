@@ -92,6 +92,8 @@ impl DesignInputs {
             ("operator_question", include_str!("operator_question.rs")),
             ("question_interview", include_str!("interview.rs")),
             ("question_playback", include_str!("playback.rs")),
+            ("question_drafting", include_str!("drafting.rs")),
+            ("workflow", include_str!("workflow.rs")),
             (
                 "question_framing",
                 include_str!("conduct/question_framing.rs"),

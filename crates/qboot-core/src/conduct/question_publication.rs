@@ -162,6 +162,127 @@ impl Engine {
         })
     }
 
+    pub(super) fn publish_reviewed_documents(
+        &self,
+        value: Value,
+        ledger: Ledger,
+        reason: Option<String>,
+    ) -> Result<Outcome, CoreError> {
+        self.writable()?;
+        let project = Project::load(self.root())?;
+        if let Some(outcome) = crate::knowledge::store::generations::committed_question_outcome(
+            &project, &ledger, &value,
+        )? {
+            return Ok(outcome);
+        }
+        crate::execution::require_current(&ledger, self.root())?;
+        let draft: crate::docs::SpecDraft =
+            serde_json::from_value(value.clone()).map_err(|e| refused(e.to_string()))?;
+        let scope = ledger.scope.clone();
+        let layer = layer_of(&scope)?;
+        let from = project.layer_state(layer);
+        let created = now_rfc3339();
+        let mut review_questions = Vec::new();
+        if reason.is_none()
+            && let Some(attempt) = ledger.attempts.last()
+        {
+            for finding in attempt.findings.iter().filter(|f| f.asks()) {
+                let prompt = finding
+                    .question_prompt
+                    .as_ref()
+                    .ok_or_else(|| refused("document finding needs complete question framing"))?;
+                if !crate::operator_question::check(
+                    &serde_json::to_value(prompt).map_err(|e| refused(e.to_string()))?,
+                    "",
+                )
+                .is_empty()
+                {
+                    return Err(refused("document finding question framing is incomplete"));
+                }
+                let mut extra = crate::formats::stores::Extra::new();
+                extra.insert(
+                    "review_finding".into(),
+                    super::question_framing::finding_key(
+                        &ledger.artifact,
+                        &ledger.run_id,
+                        &attempt.artifact_hash,
+                        finding,
+                    )?
+                    .into(),
+                );
+                extra.insert("review_source_run".into(), ledger.run_id.clone().into());
+                review_questions.push((
+                    crate::playback::DiagramNewQuestion {
+                        key: format!("tmp:{}", review_questions.len() + 1),
+                        category: finding.lens.clone(),
+                        question: prompt.question.clone(),
+                        why: prompt.why.clone(),
+                        recommendation_reason: prompt.recommendation_reason.clone(),
+                        proposed_default: prompt.proposed_default.clone(),
+                        options: prompt.options.clone(),
+                    },
+                    extra,
+                ));
+            }
+        }
+        let before_ids = crate::fsio::read_project_text(self.root(), crate::project::IDS)?
+            .ok_or_else(|| refused("document allocator is missing"))?;
+        let (mut changes, documents, questions) = crate::drafting::apply_with_review_questions(
+            &project,
+            layer,
+            &draft,
+            &review_questions,
+            &created,
+        );
+        for path in [crate::project::QUESTIONS, crate::project::IDS] {
+            if !changes.files.iter().any(|(p, _)| p == path) {
+                changes.files.push((
+                    path.into(),
+                    crate::fsio::read_project_text(self.root(), path)?.ok_or_else(|| {
+                        refused("document publication lost a required canonical snapshot")
+                    })?,
+                ));
+            }
+        }
+        let pending = review::pending_path(&ledger.run_id);
+        let existing = crate::fsio::read_project_text(self.root(), &pending)?;
+        let candidate = existing
+            .filter(|s| serde_json::from_str::<Value>(s).ok().as_ref() == Some(&value))
+            .map(Ok)
+            .unwrap_or_else(|| serde_json::to_string_pretty(&value).map(|s| s + "\n"))
+            .map_err(|e| refused(e.to_string()))?;
+        changes.files.push((pending, candidate));
+        let document = crate::execution::publication::round::DraftPublication {
+            documents: documents.clone(),
+            questions: questions.clone(),
+            before_ids,
+        };
+        let intent =
+            Intent::prepare_document(&project, value, ledger, changes, created, reason, document)?;
+        let result = intent.apply(self.root(), |point| {
+            if let Some((path, content)) = intent.write_at_checkpoint(point) {
+                self.inner
+                    .tags
+                    .record(&self.root().join(path), content.as_bytes());
+            }
+            self.publication_checkpoint(&scope, point)
+        });
+        self.question_publication_changed(&intent);
+        result?;
+        let to = self.project().layer_state(layer);
+        if from != to {
+            self.emit(Event::StateChanged { layer, from, to });
+        }
+        self.push_activity(format!(
+            "{layer} documents drafted: {}",
+            documents.join(", ")
+        ));
+        Ok(Outcome::Drafted {
+            documents,
+            questions,
+        })
+    }
+
     pub(super) fn question_publication_changed(&self, intent: &Intent) {
         if let Ok(project) = Project::load(self.root()) {
             *self
@@ -2489,5 +2610,810 @@ mod tests {
         assert!(root.join("docs/diagrams/vision/invitation.txt").exists());
         assert_eq!(fs::read(path).unwrap(), pending);
         assert_eq!(server.requests().len(), 4);
+    }
+
+    fn document_value() -> serde_json::Value {
+        let sections:Vec<_>=crate::docs::template("vision",None).unwrap().required.iter().map(|heading|json!({"heading":heading,"blocks":[{"type":"text","text":"The coordinator sends invitations.","traces":["R-VIS-001"]}]})).collect();
+        let question = playback_value()["new_questions"][0].clone();
+        let mut value = json!({"documents":[{"doc":"vision","title":"Pilot vision","sections":sections}],"new_questions":[question]});
+        value["documents"][0]["sections"][0]["blocks"][0]["traces"] =
+            json!(["R-VIS-001", "?tmp:1"]);
+        value
+    }
+
+    async fn ready_draft(
+        value: serde_json::Value,
+        more: Vec<ScriptedCall>,
+    ) -> (tempfile::TempDir, Engine, MockServer) {
+        let mut playback = playback_value();
+        playback["new_questions"] = json!([]);
+        playback["diagrams"][0]["graph"]["nodes"][1]["tags"] = json!(["R-VIS-001"]);
+        let mut calls = vec![ScriptedCall::new("spec-writer", &value.to_string())];
+        calls.extend(more);
+        let (temp, engine, server) = ready_playback(playback, calls).await;
+        let root = temp.path().join("project");
+        let config = fs::read_to_string(root.join("qboot.toml")).unwrap() + "\ndocuments=[]\n";
+        engine.write("qboot.toml", config.as_bytes()).unwrap();
+        engine.run(Command::Reload).await.unwrap();
+        engine
+            .run(Command::Playback {
+                layer: Layer::Vision,
+            })
+            .await
+            .unwrap();
+        (temp, engine, server)
+    }
+
+    #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+    async fn a_document_question_records_its_actual_reviewed_generation() {
+        let (temp, engine, server) = ready_draft(document_value(), vec![]).await;
+        let outcome = engine
+            .run(Command::Draft {
+                layer: Layer::Vision,
+            })
+            .await
+            .unwrap();
+        assert!(matches!(outcome, crate::engine::Outcome::Drafted { .. }));
+        assert_eq!(server.requests().len(), 4);
+        assert!(server.failures().is_empty(), "{:?}", server.failures());
+        let root = temp.path().join("project");
+        let project = Project::load(&root).unwrap();
+        let saved: crate::formats::stores::Questions = crate::formats::stores::parse(
+            QUESTIONS,
+            &fs::read_to_string(root.join(QUESTIONS)).unwrap(),
+        )
+        .unwrap();
+        let q = saved
+            .items
+            .iter()
+            .find(|q| q.extra.get("producer").and_then(toml::Value::as_str) == Some("spec-writer"))
+            .unwrap();
+        assert!(
+            q.extra.contains_key("generation_operation"),
+            "a genuine document question must bind its actual spec_draft operation"
+        );
+        assert_eq!(
+            project.questions, saved,
+            "the loaded canonical store must admit the exact committed questions"
+        );
+        let pair = crate::knowledge::store::Store::open_read(&root)
+            .unwrap()
+            .generated_question_pair(&q.id, "vision")
+            .unwrap();
+        assert_eq!(pair.question().text, q.text);
+        assert_eq!(
+            project.layer_state(Layer::Vision),
+            crate::snapshot::LayerState::Review
+        );
+        let line =
+            fs::read_to_string(root.join(crate::knowledge::store::generations::JOURNAL)).unwrap();
+        let receipt: serde_json::Value =
+            serde_json::from_str(line.lines().last().unwrap()).unwrap();
+        assert_eq!(
+            receipt["body"]["source_run"],
+            project.state.review["docs/vision.md"].run_id
+        );
+        assert_eq!(
+            receipt["body"]["run"].as_str(),
+            q.extra["generation_operation"].as_str()
+        );
+        assert_eq!(receipt["body"]["review_kind"], "spec_draft");
+    }
+
+    #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+    async fn document_questions_cannot_lose_the_same_drafts_adr_allocation() {
+        let (temp, _engine, _server) = ready_draft(document_value(), vec![]).await;
+        let project = Project::load(&temp.path().join("project")).unwrap();
+        let mut value = document_value();
+        value["documents"][0]["doc"] = json!("adr");
+        value["documents"][0]["title"] = json!("Use local storage");
+        value["documents"][0]["adr_key"] = json!("tmp:adr:1");
+        let draft: crate::docs::SpecDraft = serde_json::from_value(value).unwrap();
+        let (changes, paths, questions) = crate::drafting::apply(
+            &project,
+            Layer::Architecture,
+            &draft,
+            "2026-11-07T00:00:00Z",
+        );
+        assert_eq!(questions.len(), 1);
+        assert!(paths[0].contains("ADR-0001"));
+        let text = &changes
+            .files
+            .iter()
+            .find(|(p, _)| p == crate::project::IDS)
+            .unwrap()
+            .1;
+        let ids = crate::ids::Ids::parse(crate::project::IDS, text).unwrap();
+        assert_eq!(
+            ids.high_water.get("ADR"),
+            Some(&1),
+            "questions and ADRs from one draft must persist the same final allocator state"
+        );
+    }
+
+    #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+    async fn document_publication_recovers_every_output_candidate_review_and_layer_transition() {
+        for point in 0..=12 {
+            let (temp, engine, server) = ready_draft(document_value(), vec![]).await;
+            let root = temp.path().join("project");
+            let store = crate::knowledge::store::Store::open_read(&root).unwrap();
+            let old = store
+                .generated_question_pair("Q-VIS-001", "vision")
+                .unwrap();
+            *engine.inner.publication_fault.lock().unwrap() = Some(("vision".into(), point));
+            assert!(
+                engine
+                    .run(Command::Draft {
+                        layer: Layer::Vision
+                    })
+                    .await
+                    .is_err(),
+                "point {point}"
+            );
+            let bytes = fs::read(root.join(".qboot/execution/publication.json")).unwrap();
+            let pending: serde_json::Value = serde_json::from_slice(&bytes).unwrap();
+            let outputs = pending["body"]["writes"].as_array().unwrap();
+            assert_eq!(outputs.len(), 11);
+            assert_eq!(pending["body"]["review"]["kind"], "spec_draft");
+            assert_ne!(pending["body"]["run"], pending["body"]["review"]["run_id"]);
+            let readonly = Engine::open(&root, true).unwrap();
+            assert_eq!(
+                fs::read(root.join(".qboot/execution/publication.json")).unwrap(),
+                bytes
+            );
+            drop(readonly);
+            drop(engine);
+            let recovered = Engine::open(&root, false).unwrap();
+            for output in outputs {
+                assert_eq!(
+                    fs::read(root.join(output["path"].as_str().unwrap())).unwrap(),
+                    output["content"].as_str().unwrap().as_bytes(),
+                    "point {point}"
+                );
+            }
+            assert_eq!(
+                store
+                    .generated_question_pair("Q-VIS-001", "vision")
+                    .unwrap(),
+                old
+            );
+            assert!(store.generated_question_pair("Q-VIS-002", "vision").is_ok());
+            let project = Project::load(&root).unwrap();
+            assert_eq!(
+                project.layer_state(Layer::Vision),
+                crate::snapshot::LayerState::Review
+            );
+            let run = &project.state.review["docs/vision.md"].run_id;
+            let ledger: crate::review::Ledger = toml::from_str(
+                &fs::read_to_string(root.join(crate::review::ledger_path(run))).unwrap(),
+            )
+            .unwrap();
+            let candidate = crate::review::pending_path(run);
+            let file = crate::fsio::confined::inspect(&root, &candidate, 1024 * 1024)
+                .unwrap()
+                .unwrap();
+            assert_eq!(
+                ledger.metadata_inputs[&candidate],
+                crate::execution::publication::metadata_token(&file)
+            );
+            assert_eq!(
+                serde_json::from_slice::<serde_json::Value>(&file.bytes).unwrap(),
+                document_value()
+            );
+            assert_eq!(server.requests().len(), 4);
+            assert!(server.failures().is_empty(), "{:?}", server.failures());
+            drop(recovered);
+        }
+    }
+
+    #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+    async fn a_historical_document_retry_preserves_later_answers_and_reopened_state() {
+        let value = document_value();
+        let (temp, engine, server) = ready_draft(value.clone(), vec![]).await;
+        engine
+            .run(Command::Draft {
+                layer: Layer::Vision,
+            })
+            .await
+            .unwrap();
+        let root = temp.path().join("project");
+        let project = Project::load(&root).unwrap();
+        let run = &project.state.review["docs/vision.md"].run_id;
+        let ledger: crate::review::Ledger = toml::from_str(
+            &fs::read_to_string(root.join(crate::review::ledger_path(run))).unwrap(),
+        )
+        .unwrap();
+        engine
+            .run(Command::Reopen {
+                layer: Layer::Vision,
+            })
+            .await
+            .unwrap();
+        engine
+            .run(Command::SetAnswer {
+                scope: "vision".into(),
+                qid: "Q-VIS-002".into(),
+                answer: "2".into(),
+            })
+            .await
+            .unwrap();
+        let paths = [
+            QUESTIONS.to_string(),
+            crate::project::IDS.to_string(),
+            crate::project::STATE.to_string(),
+            crate::interview::adhoc_path("vision"),
+            "docs/vision.md".into(),
+            crate::review::pending_path(run),
+            crate::review::ledger_path(run),
+            crate::knowledge::store::generations::JOURNAL.into(),
+        ];
+        let before: Vec<_> = paths
+            .iter()
+            .map(|p| fs::read(root.join(p)).unwrap())
+            .collect();
+        let outcome = engine
+            .accepted(
+                crate::conduct::Kind::SpecDraft,
+                "vision",
+                value,
+                ledger,
+                None,
+            )
+            .unwrap();
+        assert!(
+            matches!(outcome,crate::engine::Outcome::Drafted{documents,questions} if documents==vec!["docs/vision.md"] && questions==vec!["Q-VIS-002"])
+        );
+        for (path, original) in paths.iter().zip(before) {
+            assert_eq!(fs::read(root.join(path)).unwrap(), original);
+        }
+        assert_eq!(
+            Project::load(&root).unwrap().layer_state(Layer::Vision),
+            crate::snapshot::LayerState::Interviewing
+        );
+        assert_eq!(server.requests().len(), 4);
+    }
+
+    #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+    async fn a_document_with_no_new_questions_commits_no_placeholder_pairs() {
+        let mut value = document_value();
+        value["new_questions"] = json!([]);
+        value["documents"][0]["sections"][0]["blocks"][0]["traces"] = json!(["R-VIS-001"]);
+        let (temp, engine, server) = ready_draft(value, vec![]).await;
+        let outcome = engine
+            .run(Command::Draft {
+                layer: Layer::Vision,
+            })
+            .await
+            .unwrap();
+        assert!(
+            matches!(outcome,crate::engine::Outcome::Drafted{questions,..} if questions.is_empty())
+        );
+        let root = temp.path().join("project");
+        assert_eq!(Project::load(&root).unwrap().questions.items.len(), 1);
+        assert!(
+            crate::knowledge::store::Store::open_read(&root)
+                .unwrap()
+                .generated_question_pair("Q-VIS-001", "vision")
+                .is_ok()
+        );
+        assert_eq!(server.requests().len(), 4);
+    }
+
+    #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+    async fn author_and_verified_critic_document_questions_share_one_frozen_transition() {
+        let critique=json!({"lens":"contradiction","findings":[{"severity":"blocking","claim":"Invitation cancellation needs an explicit decision.","evidence":{"kind":"contradiction","excerpt":"The coordinator sends invitations.","against":"Who can cancel an invitation?"},"question_for_user":framed_value()}]}).to_string();
+        let (temp, engine, server) = ready_draft(
+            document_value(),
+            vec![ScriptedCall::new("reviewer", &critique)],
+        )
+        .await;
+        let root = temp.path().join("project");
+        let config = fs::read_to_string(root.join("qboot.toml"))
+            .unwrap()
+            .replace("documents=[]", "documents=[\"contradiction\"]");
+        engine.write("qboot.toml", config.as_bytes()).unwrap();
+        engine.run(Command::Reload).await.unwrap();
+        let outcome = engine
+            .run(Command::Draft {
+                layer: Layer::Vision,
+            })
+            .await
+            .unwrap();
+        assert!(
+            matches!(outcome,crate::engine::Outcome::Drafted{questions,..} if questions==vec!["Q-VIS-002"])
+        );
+        let project = Project::load(&root).unwrap();
+        assert_eq!(project.questions.items.len(), 3);
+        let author = &project.questions.items[1];
+        let critic = &project.questions.items[2];
+        assert_eq!(author.extra["producer"].as_str(), Some("spec-writer"));
+        assert!(critic.extra.contains_key("review_finding"));
+        assert_eq!(
+            author.extra["generation_operation"],
+            critic.extra["generation_operation"]
+        );
+        let store = crate::knowledge::store::Store::open_read(&root).unwrap();
+        assert!(store.generated_question_pair(&author.id, "vision").is_ok());
+        assert!(store.generated_question_pair(&critic.id, "vision").is_ok());
+        let text = fs::read_to_string(root.join("docs/vision.md")).unwrap();
+        assert!(text.contains("?Q-VIS-002"));
+        assert!(!text.contains("?Q-VIS-003"));
+        assert_eq!(server.requests().len(), 5);
+        assert!(server.failures().is_empty(), "{:?}", server.failures());
+    }
+
+    #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+    async fn a_redraft_keeps_its_real_review_run_but_commits_a_new_revision_operation() {
+        let mut repaired = document_value();
+        repaired["new_questions"] = json!([]);
+        repaired["documents"][0]["sections"][0]["blocks"][0]["traces"] = json!(["R-VIS-001"]);
+        repaired["documents"][0]["sections"][0]["blocks"][0]["text"] =
+            json!("The coordinator sends invitations for the pilot.");
+        let (temp, engine, server) = ready_draft(
+            document_value(),
+            vec![ScriptedCall::new("repairer", &repaired.to_string())],
+        )
+        .await;
+        engine
+            .run(Command::Draft {
+                layer: Layer::Vision,
+            })
+            .await
+            .unwrap();
+        let root = temp.path().join("project");
+        let first = Project::load(&root).unwrap();
+        let run = first.state.review["docs/vision.md"].run_id.clone();
+        let original = fs::read(root.join("docs/vision.md")).unwrap();
+        let pair = crate::knowledge::store::Store::open_read(&root)
+            .unwrap()
+            .generated_question_pair("Q-VIS-002", "vision")
+            .unwrap();
+        let outcome = engine
+            .run(Command::Redraft {
+                layer: Layer::Vision,
+                note: Some("Clarify that this is the pilot coordinator.".into()),
+                finding: None,
+            })
+            .await
+            .unwrap();
+        assert!(
+            matches!(outcome,crate::engine::Outcome::Drafted{questions,..} if questions.is_empty())
+        );
+        let project = Project::load(&root).unwrap();
+        assert_eq!(project.state.review["docs/vision.md"].run_id, run);
+        assert_eq!(
+            fs::read(root.join(".qboot/docs/vision.v1.md")).unwrap(),
+            original
+        );
+        assert_eq!(
+            crate::drafting::version_of(&fs::read_to_string(root.join("docs/vision.md")).unwrap()),
+            Some(2)
+        );
+        assert_eq!(
+            crate::knowledge::store::Store::open_read(&root)
+                .unwrap()
+                .generated_question_pair("Q-VIS-002", "vision")
+                .unwrap(),
+            pair
+        );
+        let journal =
+            fs::read_to_string(root.join(crate::knowledge::store::generations::JOURNAL)).unwrap();
+        let docs: Vec<serde_json::Value> = journal
+            .lines()
+            .map(|line| serde_json::from_str(line).unwrap())
+            .filter(|r: &serde_json::Value| r["body"]["review_kind"] == "spec_draft")
+            .collect();
+        assert_eq!(docs.len(), 2);
+        assert_ne!(docs[0]["body"]["run"], docs[1]["body"]["run"]);
+        assert_eq!(docs[0]["body"]["source_run"], docs[1]["body"]["source_run"]);
+        assert_eq!(server.requests().len(), 5);
+        assert!(server.failures().is_empty(), "{:?}", server.failures());
+    }
+
+    #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+    async fn a_foreign_document_edit_blocks_every_remaining_publication_output() {
+        let (temp, engine, server) = ready_draft(document_value(), vec![]).await;
+        let root = temp.path().join("project");
+        *engine.inner.publication_fault.lock().unwrap() = Some(("vision".into(), 0));
+        assert!(
+            engine
+                .run(Command::Draft {
+                    layer: Layer::Vision
+                })
+                .await
+                .is_err()
+        );
+        let pending_path = root.join(".qboot/execution/publication.json");
+        let pending = fs::read(&pending_path).unwrap();
+        let frozen: serde_json::Value = serde_json::from_slice(&pending).unwrap();
+        let outputs = frozen["body"]["writes"].as_array().unwrap();
+        let before: Vec<_> = outputs
+            .iter()
+            .map(|w| fs::read(root.join(w["path"].as_str().unwrap())).ok())
+            .collect();
+        let path = root.join("docs/vision.md");
+        let outside = b"Preserve the operator's unreviewed document edit.\n";
+        fs::write(&path, outside).unwrap();
+        let intent = crate::execution::publication::round::Intent::load(&root)
+            .unwrap()
+            .unwrap();
+        assert!(intent.apply(&root, |_| Ok(())).is_err());
+        for (output, original) in outputs.iter().zip(before) {
+            if output["path"] != "docs/vision.md" {
+                assert_eq!(
+                    fs::read(root.join(output["path"].as_str().unwrap())).ok(),
+                    original
+                );
+            }
+        }
+        assert_eq!(fs::read(path).unwrap(), outside);
+        assert_eq!(fs::read(pending_path).unwrap(), pending);
+        assert_eq!(server.requests().len(), 4);
+    }
+
+    #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+    async fn a_document_history_collision_refuses_before_another_model_call() {
+        let mut next = document_value();
+        next["new_questions"] = json!([]);
+        next["documents"][0]["sections"][0]["blocks"][0]["traces"] = json!(["R-VIS-001"]);
+        let (temp, engine, server) = ready_draft(
+            document_value(),
+            vec![ScriptedCall::new("repairer", &next.to_string())],
+        )
+        .await;
+        engine
+            .run(Command::Draft {
+                layer: Layer::Vision,
+            })
+            .await
+            .unwrap();
+        let root = temp.path().join("project");
+        let original = fs::read(root.join("docs/vision.md")).unwrap();
+        let path = root.join(".qboot/docs/vision.v1.md");
+        fs::create_dir_all(path.parent().unwrap()).unwrap();
+        let foreign = b"Operator history belongs to the operator.\n";
+        fs::write(&path, foreign).unwrap();
+        let error = engine
+            .run(Command::Redraft {
+                layer: Layer::Vision,
+                note: Some("Keep the existing history.".into()),
+                finding: None,
+            })
+            .await
+            .unwrap_err();
+        assert!(
+            error
+                .to_string()
+                .contains("history destination already exists"),
+            "{error}"
+        );
+        assert_eq!(server.requests().len(), 4);
+        assert_eq!(server.remaining(), 1);
+        assert_eq!(fs::read(path).unwrap(), foreign);
+        assert_eq!(fs::read(root.join("docs/vision.md")).unwrap(), original);
+    }
+
+    #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+    async fn an_explicit_document_override_retains_the_real_status_and_reason() {
+        let value = document_value();
+        let mut repaired = value.clone();
+        repaired["documents"][0]["sections"][1]["blocks"][0]["text"] =
+            json!("The coordinator sends invitations for the pilot.");
+        let critique=json!({"lens":"contradiction","findings":[{"severity":"blocking","claim":"The invitation statement needs another wording review.","evidence":{"kind":"contradiction","excerpt":"The coordinator sends invitations.","against":"Who can cancel an invitation?"},"fix":"Clarify invitation responsibility."}]}).to_string();
+        let (temp, engine, server) = ready_draft(
+            value,
+            vec![
+                ScriptedCall::new("reviewer", &critique),
+                ScriptedCall::new("repairer", &repaired.to_string()),
+                ScriptedCall::new("reviewer", &critique),
+            ],
+        )
+        .await;
+        let root = temp.path().join("project");
+        let config = fs::read_to_string(root.join("qboot.toml"))
+            .unwrap()
+            .replace("documents=[]", "documents=[\"contradiction\"]");
+        engine.write("qboot.toml", config.as_bytes()).unwrap();
+        engine.run(Command::Reload).await.unwrap();
+        let outcome = engine
+            .run(Command::Draft {
+                layer: Layer::Vision,
+            })
+            .await
+            .unwrap();
+        let crate::engine::Outcome::Escalated { run_id, .. } = outcome else {
+            panic!("expected real escalation: {outcome:?}")
+        };
+        let reason = "This wording is sufficient for the pilot.";
+        let outcome = engine
+            .run(Command::ResolveEscalation {
+                run_id: run_id.clone(),
+                action: crate::conduct::EscalationAction::AcceptOverride {
+                    reason: reason.into(),
+                },
+            })
+            .await
+            .unwrap();
+        assert!(matches!(outcome, crate::engine::Outcome::Drafted { .. }));
+        let project = Project::load(&root).unwrap();
+        let record = &project.state.review["docs/vision.md"];
+        assert_eq!(record.status, crate::review::ReviewStatus::Overridden);
+        assert_eq!(record.reason.as_deref(), Some(reason));
+        assert_eq!(record.run_id, run_id);
+        assert!(
+            crate::knowledge::store::Store::open_read(&root)
+                .unwrap()
+                .generated_question_pair("Q-VIS-002", "vision")
+                .is_ok()
+        );
+        assert_eq!(server.requests().len(), 7);
+        assert!(server.failures().is_empty(), "{:?}", server.failures());
+    }
+
+    async fn ready_architecture_draft() -> (tempfile::TempDir, Engine, MockServer) {
+        let mut vision = document_value();
+        vision["new_questions"] = json!([]);
+        vision["documents"][0]["sections"][0]["blocks"][0]["traces"] = json!(["R-VIS-001"]);
+        let mut questions = batch();
+        questions["questions"][0]["category"] = json!("containers");
+        questions["questions"][0]["question"] =
+            json!("Where should application progress be stored?");
+        let analysis = json!({"new_requirements":[{"key":"tmp:1","text":"The application stores progress locally.","sources":["Q-ARC-001"]}],"superseded":[],"assumptions":[],"retired":[],"category_updates":[{"category":"containers","status":"confirmed","evidence":["tmp:1"]}],"contradictions":[]});
+        let graph = |name: &str| json!({"name":name,"kind":"graph","title":"Local application boundary","graph":{"direction":"LR","nodes":[{"id":"application","label":"Application","kind":"container","tags":["R-ARC-001"]},{"id":"store","label":"Local store","kind":"store","tags":["R-ARC-001"]}],"edges":[{"id":"writes","from":"application","to":"store","label":"stores progress","tags":["R-ARC-001"]}]}});
+        let diagrams = json!({"diagrams":[graph("containers"),graph("deployment"),{"name":"progress","kind":"sequence","title":"Store progress","sequence":{"participants":[{"id":"application","label":"Application","tags":["R-ARC-001"]},{"id":"store","label":"Local store","tags":["R-ARC-001"]}],"messages":[{"id":"writes","from":"application","to":"store","label":"store progress","kind":"call","tags":["R-ARC-001"]}]}}],"new_questions":[],"not_drawn":[]});
+        let sections = |kind: &str| {
+            crate::docs::template(kind,None).unwrap().required.iter().map(|heading|json!({"heading":heading,"blocks":[{"type":"text","text":"The application stores progress locally.","traces":["R-ARC-001"]}]})).collect::<Vec<_>>()
+        };
+        let mut draft = json!({"documents":[{"doc":"architecture","title":"Pilot architecture","sections":sections("architecture")},{"doc":"adr","adr_key":"tmp:2","title":"Use local storage","sections":sections("adr")}],"new_questions":document_value()["new_questions"].clone()});
+        draft["documents"][0]["sections"][0]["blocks"][0]["traces"] =
+            json!(["R-ARC-001", "?tmp:1"]);
+        let (temp, engine, server) = ready_draft(
+            vision,
+            vec![
+                ScriptedCall::new("interviewer", &questions.to_string()),
+                ScriptedCall::new("answer-analyst", &analysis.to_string()),
+                ScriptedCall::new("playback", &diagrams.to_string()),
+                ScriptedCall::new("spec-writer", &draft.to_string()),
+            ],
+        )
+        .await;
+        engine
+            .run(Command::Draft {
+                layer: Layer::Vision,
+            })
+            .await
+            .unwrap();
+        engine
+            .run(Command::Approve {
+                layer: Layer::Vision,
+            })
+            .await
+            .unwrap();
+        engine
+            .run(Command::StartLayer {
+                layer: Layer::Architecture,
+            })
+            .await
+            .unwrap();
+        engine
+            .run(Command::RunRound {
+                scope: "architecture".into(),
+            })
+            .await
+            .unwrap();
+        engine
+            .run(Command::SetAnswer {
+                scope: "architecture".into(),
+                qid: "Q-ARC-001".into(),
+                answer: "1".into(),
+            })
+            .await
+            .unwrap();
+        engine
+            .run(Command::IngestAnswers {
+                scope: "architecture".into(),
+            })
+            .await
+            .unwrap();
+        engine
+            .run(Command::CloseInterview {
+                layer: Layer::Architecture,
+                reason: Some("Contracts will refine remaining architecture details.".into()),
+            })
+            .await
+            .unwrap();
+        engine
+            .run(Command::Playback {
+                layer: Layer::Architecture,
+            })
+            .await
+            .unwrap();
+        (temp, engine, server)
+    }
+
+    #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+    async fn architecture_documents_publish_real_adr_ids_and_complete_review_records() {
+        let (temp, engine, server) = ready_architecture_draft().await;
+        let outcome = engine
+            .run(Command::Draft {
+                layer: Layer::Architecture,
+            })
+            .await
+            .unwrap();
+        let crate::engine::Outcome::Drafted {
+            documents,
+            questions,
+        } = outcome
+        else {
+            panic!("expected drafted architecture")
+        };
+        assert_eq!(questions, vec!["Q-ARC-002"]);
+        assert_eq!(
+            documents,
+            vec![
+                "docs/architecture.md",
+                "docs/adr/ADR-0001-use-local-storage.md"
+            ]
+        );
+        let root = temp.path().join("project");
+        let project = Project::load(&root).unwrap();
+        assert_eq!(project.ids.high_water.get("ADR"), Some(&1));
+        assert_eq!(
+            crate::ids::Ids::parse(
+                crate::project::IDS,
+                &fs::read_to_string(root.join(crate::project::IDS)).unwrap()
+            )
+            .unwrap(),
+            project.ids
+        );
+        assert_eq!(
+            project.layer_state(Layer::Architecture),
+            crate::snapshot::LayerState::Review
+        );
+        assert_eq!(
+            project.layer_state(Layer::Vision),
+            crate::snapshot::LayerState::Approved
+        );
+        assert_eq!(
+            project.state.review[&documents[0]].run_id,
+            project.state.review[&documents[1]].run_id
+        );
+        assert!(
+            crate::knowledge::store::Store::open_read(&root)
+                .unwrap()
+                .generated_question_pair("Q-ARC-002", "architecture")
+                .is_ok()
+        );
+        assert_eq!(server.requests().len(), 8);
+        assert!(server.failures().is_empty(), "{:?}", server.failures());
+    }
+
+    #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+    async fn architecture_document_recovery_preserves_adr_allocation_at_every_output() {
+        for point in 0..=13 {
+            let (temp, engine, server) = ready_architecture_draft().await;
+            let root = temp.path().join("project");
+            *engine.inner.publication_fault.lock().unwrap() = Some(("architecture".into(), point));
+            assert!(
+                engine
+                    .run(Command::Draft {
+                        layer: Layer::Architecture
+                    })
+                    .await
+                    .is_err()
+            );
+            let bytes = fs::read(root.join(".qboot/execution/publication.json")).unwrap();
+            let pending: serde_json::Value = serde_json::from_slice(&bytes).unwrap();
+            let outputs = pending["body"]["writes"].as_array().unwrap();
+            assert_eq!(outputs.len(), 12);
+            let readonly = Engine::open(&root, true).unwrap();
+            assert_eq!(
+                fs::read(root.join(".qboot/execution/publication.json")).unwrap(),
+                bytes
+            );
+            drop(readonly);
+            drop(engine);
+            let recovered = Engine::open(&root, false).unwrap();
+            for output in outputs {
+                assert_eq!(
+                    fs::read(root.join(output["path"].as_str().unwrap())).unwrap(),
+                    output["content"].as_str().unwrap().as_bytes()
+                );
+            }
+            let project = Project::load(&root).unwrap();
+            assert_eq!(project.ids.high_water.get("ADR"), Some(&1));
+            assert_eq!(
+                project.state.review["docs/architecture.md"].run_id,
+                project.state.review["docs/adr/ADR-0001-use-local-storage.md"].run_id
+            );
+            assert_eq!(
+                project.layer_state(Layer::Vision),
+                crate::snapshot::LayerState::Approved
+            );
+            assert_eq!(
+                project.layer_state(Layer::Architecture),
+                crate::snapshot::LayerState::Review
+            );
+            assert!(
+                crate::knowledge::store::Store::open_read(&root)
+                    .unwrap()
+                    .generated_question_pair("Q-ARC-002", "architecture")
+                    .is_ok()
+            );
+            assert_eq!(server.requests().len(), 8);
+            assert!(server.failures().is_empty(), "{:?}", server.failures());
+            drop(recovered);
+        }
+    }
+
+    #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+    async fn same_run_redraft_recovers_its_own_candidate_history_and_final_state() {
+        for point in [0, 6, 9, 10, 11] {
+            let mut next = document_value();
+            next["new_questions"] = json!([]);
+            next["documents"][0]["sections"][0]["blocks"][0]["traces"] = json!(["R-VIS-001"]);
+            next["documents"][0]["sections"][0]["blocks"][0]["text"] =
+                json!("The coordinator sends invitations for the pilot.");
+            let (temp, engine, server) = ready_draft(
+                document_value(),
+                vec![ScriptedCall::new("repairer", &next.to_string())],
+            )
+            .await;
+            engine
+                .run(Command::Draft {
+                    layer: Layer::Vision,
+                })
+                .await
+                .unwrap();
+            let root = temp.path().join("project");
+            let original = fs::read(root.join("docs/vision.md")).unwrap();
+            let source = Project::load(&root).unwrap().state.review["docs/vision.md"]
+                .run_id
+                .clone();
+            *engine.inner.publication_fault.lock().unwrap() = Some(("vision".into(), point));
+            assert!(
+                engine
+                    .run(Command::Redraft {
+                        layer: Layer::Vision,
+                        note: Some("Clarify the pilot scope.".into()),
+                        finding: None
+                    })
+                    .await
+                    .is_err()
+            );
+            let pending: serde_json::Value = serde_json::from_slice(
+                &fs::read(root.join(".qboot/execution/publication.json")).unwrap(),
+            )
+            .unwrap();
+            let outputs = pending["body"]["writes"].as_array().unwrap();
+            assert_eq!(outputs.len(), 10);
+            drop(engine);
+            let recovered = Engine::open(&root, false).unwrap();
+            for output in outputs {
+                assert_eq!(
+                    fs::read(root.join(output["path"].as_str().unwrap())).unwrap(),
+                    output["content"].as_str().unwrap().as_bytes()
+                );
+            }
+            assert_eq!(
+                fs::read(root.join(".qboot/docs/vision.v1.md")).unwrap(),
+                original
+            );
+            let project = Project::load(&root).unwrap();
+            assert_eq!(project.state.review["docs/vision.md"].run_id, source);
+            assert_eq!(
+                project.layer_state(Layer::Vision),
+                crate::snapshot::LayerState::Review
+            );
+            assert!(
+                crate::knowledge::store::Store::open_read(&root)
+                    .unwrap()
+                    .generated_question_pair("Q-VIS-002", "vision")
+                    .is_ok()
+            );
+            assert_eq!(server.requests().len(), 5);
+            assert!(server.failures().is_empty(), "{:?}", server.failures());
+            drop(recovered);
+        }
     }
 }

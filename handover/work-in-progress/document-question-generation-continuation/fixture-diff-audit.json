@@ -1,0 +1,6 @@
+{
+  "baseline": "6bbc994",
+  "exports": 45,
+  "differences": "Only SHA256 text and hash-keyed ordering; all other recursive values including snapshot versions match.",
+  "fixture_sha256": "1fd7fe65d0d077c125935493420e839a3eacfc0f504dda36c1272db85f53ea8c"
+}
