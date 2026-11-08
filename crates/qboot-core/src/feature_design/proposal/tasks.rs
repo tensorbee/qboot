@@ -3,7 +3,7 @@
 use super::*;
 use crate::planning::artifacts::TaskCards;
 mod retained;
-pub use retained::RetainedTasks;
+pub use retained::{AssuranceInputs, RetainedTasks};
 
 const GUIDANCE: &str = "\nPlan code microtasks from the retained feature design and all supplied approved sources. The retained design is reviewed draft input, not operator approval. Assign the union of the approved story tests and the design test_intentions exactly once, retaining each name and covers array. Do not replace approved tests with newly invented names. One observable behaviour per task; at most 150 changed lines or the lower project limit. Use only earlier temporary task keys for dependencies within this proposal. No inherited TASK IDs establish completion. Declare both implementation files and the test destinations needed for red-first execution. List each existing write target in context_files; give source-bound literal edit_scope spans when a whole existing file would exceed the input budget. Never invent excerpts, source hashes, context files, approved signatures or guard passes. Security/workflow duties, skills and guard classification still need the separate plan-assurance gate. Unresolved decisions must be reported through a fully framed reviewer question; this draft cannot decide new policy. Use complete, plain-English sentences and preserve meaning and citations.";
 

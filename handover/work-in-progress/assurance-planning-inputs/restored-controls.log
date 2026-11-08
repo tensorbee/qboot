@@ -1,0 +1,36 @@
+   Compiling qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+   Compiling qboot-testkit v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-testkit)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 4.83s
+     Running tests/assurance_registries.rs (target/debug/deps/assurance_registries-0dc2f61665d770f5)
+
+running 5 tests
+test missing_registries_stay_unknown_and_new_registrations_are_discovered ... ok
+test checker_and_skill_links_permission_changes_and_stale_requirements_are_refused ... ok
+test observed_registries_bind_actual_clauses_checker_files_and_derived_subjects ... ok
+test skill_declarations_require_real_bounded_text_and_canonical_source_versions ... ok
+test incomplete_or_unbound_guard_declarations_cannot_be_observed_as_complete ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.09s
+
+     Running tests/feature_task_proposals.rs (target/debug/deps/feature_task_proposals-6304509e6d6f7263)
+
+running 7 tests
+test an_outside_edit_during_task_authoring_cannot_be_adopted_as_a_new_baseline ... ok
+test exhausted_task_critic_evidence_is_retained_as_unreviewed ... ok
+test pending_upstream_changes_stop_task_generation_before_any_new_call ... ok
+test task_boundaries_refuse_limits_invalid_traces_graphs_and_invented_context ... ok
+test task_critic_questions_stop_without_changing_their_recorded_severity ... ok
+test assurance_inputs_preserve_missing_registries_and_refuse_oversized_complete_skill_text ... ok
+test framework_generates_reviewed_private_tasks_from_the_exact_retained_design ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 11.63s
+
+     Running tests/guard_protocol.rs (target/debug/deps/guard_protocol-764dccd64a6f0a87)
+
+running 3 tests
+test duplicate_rows_cannot_replace_another_required_subject ... ok
+test a_response_is_bound_to_the_original_nonempty_manifest_and_derived_verdict ... ok
+test actual_script_responses_use_literal_argv_raw_capture_and_the_exact_manifest ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.10s
+

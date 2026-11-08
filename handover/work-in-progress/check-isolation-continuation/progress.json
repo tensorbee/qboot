@@ -105,5 +105,7 @@
   "aborted_qualification": "../assurance-isolation-qualification/qualification-stop-for-proof-fix.json",
   "final_source_manifest_sha256": "b796f4b986d2c2c2238f9b503e72011086d4ed2010fe57e28a7de3f4c6583054",
   "qualification_manifest": "../assurance-isolation-qualification-3/qualification.json",
-  "commit": "Resolve the checkpoint commit from Git history; no self-referential commit hash is stored here."
+  "commit": "Resolve the checkpoint commit from Git history; no self-referential commit hash is stored here.",
+  "record_status": "Historical checkpoint353dcda evidence. Exact per-subject expectations and bounded assurance-planning inputs are covered by the later complete qualification.",
+  "superseded_by": "../assurance-isolation-qualification-4/qualification.json"
 }

@@ -1,0 +1,22 @@
+   Compiling qboot-check-launcher v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-check-launcher)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 3.19s
+     Running tests/guard_proofs.rs (target/debug/deps/guard_proofs-550c8d8c89699c10)
+
+running 1 test
+test a_detected_negative_cannot_hide_a_second_undetected_negative ... FAILED
+
+failures:
+
+---- a_detected_negative_cannot_hide_a_second_undetected_negative stdout ----
+
+thread 'a_detected_negative_cannot_hide_a_second_undetected_negative' (9103633) panicked at crates/qboot-check-launcher/tests/guard_proofs.rs:702:5:
+one detected negative must not count as detecting both negative fixtures
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    a_detected_negative_cannot_hide_a_second_undetected_negative
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 11 filtered out; finished in 9.54s
+
+error: test failed, to rerun pass `-p qboot-check-launcher --test guard_proofs`

@@ -99,13 +99,19 @@ embed/activate the check launcher or expose an approved runtime/service setup.
 
 ## Fixture review must establish more than an aggregate failure
 
-The current trial checks the proposed case's overall classification and requires
+The `353dcda` trial checks the proposed case's overall classification and requires
 every registered negative fixture to appear. Those observations do not prove that
 each negative fixture caused a rejection: a case with two different negative
 fixtures can fail because only one was detected. Likewise, a checker can attribute
 the failure to the wrong subject. The raw per-subject responses are retained, but
 there is no promotion or independently reviewed per-subject expectation gate yet.
 Do not reinterpret finite trial success as that stronger guarantee.
+
+The subsequent working-tree follow-up compares exact admitted per-subject results
+with every mapped proposed fixture role. Real regressions and a comparison mutation
+cover missed negatives and wrong attribution; see
+[focused evidence](../work-in-progress/guard-subject-expectations/progress.json).
+Those proposed roles are still not independently reviewed semantic expectations.
 
 Before promotion, bind independently reviewed expectations to each relevant
 subject/rule and require its actual classification, or isolate each negative

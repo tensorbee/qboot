@@ -1,0 +1,1 @@
+{"mutation": "Disable only the actual per-subject zero-check refusal", "oracle": "a_response_is_bound_to_the_original_nonempty_manifest_and_derived_verdict", "mutantExit": 101, "sourceRestoredExactly": true, "sourceSha256": "4576588ca7b7b613a97ca1c630c03fec426007c087b1e5543205be1f0194e7b6"}

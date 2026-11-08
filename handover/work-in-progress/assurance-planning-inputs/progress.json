@@ -1,0 +1,55 @@
+{
+  "baseline_commit": "353dcda",
+  "status": "Implemented with focused restored controls; not renewed full-CI/native qualification",
+  "scope": "Read-only assurance-planning inputs from exact retained reviewed feature design/tasks plus observed canonical registries. No applicability, skill selection, guard proof/review, promotion or plan approval.",
+  "bounds": {
+    "packet_tokens": 6000,
+    "aggregate_serialized_bytes": 262144,
+    "truncation": false,
+    "complete_model_requests": "Not implemented here; still require their own role/schema/retry accounting"
+  },
+  "tests": {
+    "initial_api_absence": "Compilation refusal for missing assurance_inputs; not an executable semantic red",
+    "restored_feature_task_tests": 7,
+    "protocol_tests": 3,
+    "registry_tests": 5,
+    "source_mutations": [
+      {
+        "label": "token-bound",
+        "source": "crates/qboot-core/src/feature_design/proposal/tasks/retained/assurance.rs",
+        "source_sha256": "bed562fe6bc2da34ae3292a29fe1e5ae862d787f640ce8013f9a573c1c4e9f3e",
+        "oracle": "framework_generates_reviewed_private_tasks_from_the_exact_retained_design",
+        "mutant_exit": 101,
+        "source_restored_exactly": true
+      },
+      {
+        "label": "source-witness",
+        "source": "crates/qboot-core/src/feature_design/proposal/tasks/retained/assurance.rs",
+        "source_sha256": "bed562fe6bc2da34ae3292a29fe1e5ae862d787f640ce8013f9a573c1c4e9f3e",
+        "oracle": "framework_generates_reviewed_private_tasks_from_the_exact_retained_design",
+        "mutant_exit": 101,
+        "source_restored_exactly": true
+      },
+      {
+        "label": "byte-population",
+        "source": "crates/qboot-core/src/feature_design/proposal/tasks/retained/assurance.rs",
+        "source_sha256": "bed562fe6bc2da34ae3292a29fe1e5ae862d787f640ce8013f9a573c1c4e9f3e",
+        "oracle": "assurance_inputs_preserve_missing_registries_and_refuse_oversized_complete_skill_text",
+        "mutant_exit": 101,
+        "source_restored_exactly": true
+      }
+    ],
+    "strict_all_target_clippy": "Passed; see clippy.log"
+  },
+  "source_sha256": {
+    "crates/qboot-core/src/feature_design/proposal/tasks/retained/assurance.rs": "bed562fe6bc2da34ae3292a29fe1e5ae862d787f640ce8013f9a573c1c4e9f3e",
+    "crates/qboot-core/tests/feature_task_proposals.rs": "25c12512ca3203116ecf09ebbb8abd7317d44a3502b15b76b3d3be704fe497fb"
+  },
+  "M11_complete": false,
+  "Qwen_accepted_helpers": 6,
+  "Qwen_whole_feature_qualified": false,
+  "production_generation_and_typed_activation": false,
+  "original_SMTP_pilot": "Stopped, unchanged",
+  "record_status": "The focused evidence below is retained; complete full-CI/native qualification now covers these exact source versions.",
+  "complete_qualification": "../assurance-isolation-qualification-4/qualification.json"
+}

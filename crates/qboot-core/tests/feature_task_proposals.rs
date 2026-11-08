@@ -75,6 +75,19 @@ async fn source(engine: &Engine) -> (String, String) {
 async fn framework_generates_reviewed_private_tasks_from_the_exact_retained_design() {
     let dir = tempfile::tempdir().unwrap();
     qboot_testkit::sprint0::write_project(dir.path()).unwrap();
+    let skill = "Use the approved arithmetic contract.\nKeep the public signature unchanged.\n";
+    fs::create_dir_all(dir.path().join(".qboot/skills")).unwrap();
+    fs::create_dir_all(dir.path().join(".qboot/guards")).unwrap();
+    fs::write(dir.path().join(".qboot/skills/rust.md"), skill).unwrap();
+    fs::write(
+        dir.path().join(".qboot/skills/registry.toml"),
+        toml::to_string(&json!({"version":1,"skills":[{"id":"rust-arithmetic","path":".qboot/skills/rust.md","sha256":qboot_core::hash::sha256_hex(skill.as_bytes()),"technology":"rust","traces":["R-CON-001"]}]})).unwrap(),
+    ).unwrap();
+    fs::write(
+        dir.path().join(".qboot/guards/registry.toml"),
+        "version=1\nguards=[]\n",
+    )
+    .unwrap();
     let expected = cards();
     let mut calls = vec![call("feature-designer", &design(dir.path()))];
     calls.extend(critics());
@@ -139,6 +152,64 @@ async fn framework_generates_reviewed_private_tasks_from_the_exact_retained_desi
     assert_eq!(tasks.hash(), saved_hash);
     assert_eq!(tasks.proposal().design_hash, hash);
     tasks.require_current().unwrap();
+    let assurance = tasks.assurance_inputs(6000).unwrap();
+    assert_eq!(assurance.body()["task_source"]["path"], path);
+    assert_eq!(assurance.body()["task_source"]["sha256"], saved_hash);
+    assert_eq!(
+        assurance.body()["tasks"],
+        *proposal.candidate.as_ref().unwrap()
+    );
+    assert_eq!(assurance.body()["skills"][0]["text"], skill);
+    assert_eq!(
+        assurance.body()["skills"][0]["classification"],
+        "unclassified"
+    );
+    assert_eq!(assurance.body()["guards"], json!([]));
+    assert_eq!(assurance.body()["missing_registries"], json!([]));
+    assert_eq!(assurance.body()["feature_sources"], *packet.body());
+    assert_eq!(
+        assurance.body()["planned_surfaces"],
+        json!([
+            {"task_key":"tmp:1","path":"src/lib.rs","kind":"planned_write","new_file":false,"classification":"unclassified"},
+            {"task_key":"tmp:1","path":"tests/library.rs","kind":"planned_write","new_file":true,"classification":"unclassified"}
+        ])
+    );
+    assert!(!assurance.body().to_string().contains("featureCritics"));
+    for budget in [0, assurance.tokens() - 1] {
+        assert!(matches!(
+            tasks.assurance_inputs(budget),
+            Err(qboot_core::error::CoreError::OverBudget { .. })
+        ));
+    }
+    assert_eq!(
+        tasks.assurance_inputs(assurance.tokens()).unwrap().body(),
+        assurance.body()
+    );
+    let registry_path = dir.path().join(".qboot/skills/registry.toml");
+    let registry_before = fs::read(&registry_path).unwrap();
+    fs::write(
+        &registry_path,
+        [registry_before.as_slice(), b"\n# outside registry edit\n"].concat(),
+    )
+    .unwrap();
+    assert!(assurance.require_current().is_err());
+    assert!(
+        tasks.assurance_inputs(6000).is_err(),
+        "fresh observation cannot rebase the retained tasks"
+    );
+    fs::write(registry_path, registry_before).unwrap();
+    assurance.require_current().unwrap();
+    let skill_path = dir.path().join(".qboot/skills/rust.md");
+    fs::write(&skill_path, "A changed skill clause.\n").unwrap();
+    assert!(assurance.require_current().is_err());
+    assert!(tasks.assurance_inputs(6000).is_err());
+    fs::write(skill_path, skill).unwrap();
+    assurance.require_current().unwrap();
+    assert_eq!(
+        fs::read(dir.path().join(".qboot/state.toml")).unwrap(),
+        state
+    );
+    assert_eq!(fs::read(dir.path().join(".qboot/ids.toml")).unwrap(), ids);
     let original: Value = serde_json::from_slice(&bytes).unwrap();
     for fault in [
         "parent",
@@ -206,6 +277,106 @@ async fn framework_generates_reviewed_private_tasks_from_the_exact_retained_desi
         !request.contains("featureCritics"),
         "prior verdicts must not be normative input"
     );
+}
+
+#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+async fn assurance_inputs_preserve_missing_registries_and_refuse_oversized_complete_skill_text() {
+    for skill_count in [0, 1, 20] {
+        let dir = tempfile::tempdir().unwrap();
+        qboot_testkit::sprint0::write_project(dir.path()).unwrap();
+        if skill_count > 0 {
+            let skill = "Keep the exact source-bound clause. ".repeat(400)
+                + "The final clause must never be silently removed.\n";
+            assert!(skill.len() < 16 * 1024);
+            fs::create_dir_all(dir.path().join(".qboot/skills")).unwrap();
+            let skills: Vec<_> = (0..skill_count).map(|n| {
+                let path = format!(".qboot/skills/rust-{n}.md");
+                fs::write(dir.path().join(&path), &skill).unwrap();
+                json!({"id":format!("rust-arithmetic-{n}"),"path":path,"sha256":qboot_core::hash::sha256_hex(skill.as_bytes()),"technology":"rust","traces":["R-CON-001"]})
+            }).collect();
+            fs::write(
+                dir.path().join(".qboot/skills/registry.toml"),
+                toml::to_string(&json!({"version":1,"skills":skills})).unwrap(),
+            )
+            .unwrap();
+        }
+        let mut calls = vec![call("feature-designer", &design(dir.path()))];
+        calls.extend(critics());
+        calls.push(call("task-carder", &cards()));
+        calls.extend(critics());
+        let server = MockServer::start(Scenario::new(calls)).await.unwrap();
+        let engine = Engine::open(dir.path(), false).unwrap();
+        attach(&engine, &server, dir.path());
+        let (run, hash) = source(&engine).await;
+        let Outcome::FeatureTasksProposed {
+            run_id: tasks_run,
+            hash: tasks_hash,
+            reviewed: true,
+            ..
+        } = engine
+            .run(Command::ProposeFeatureTasks {
+                story: "STORY-001".into(),
+                design_run_id: run.clone(),
+                design_hash: hash.clone(),
+            })
+            .await
+            .unwrap()
+        else {
+            panic!("reviewed tasks")
+        };
+        let project = Project::load(dir.path()).unwrap();
+        let owner = ApprovedStory::resolve(&project, "STORY-001").unwrap();
+        let packet = owner.packet(12000).unwrap();
+        let retained = packet.retained_draft(&run, &hash).unwrap();
+        let tasks = retained.retained_tasks(&tasks_run, &tasks_hash).unwrap();
+        let state = fs::read(dir.path().join(".qboot/state.toml")).unwrap();
+        let ids = fs::read(dir.path().join(".qboot/ids.toml")).unwrap();
+        if skill_count == 20 {
+            let Err(qboot_core::error::CoreError::Refused(message)) = tasks.assurance_inputs(12000)
+            else {
+                panic!("the complete repeated source population needs its own byte bound")
+            };
+            assert!(message.contains("256 KiB"), "{message}");
+        } else if skill_count == 1 {
+            let Err(qboot_core::error::CoreError::OverBudget {
+                tokens,
+                budget,
+                slots,
+            }) = tasks.assurance_inputs(12000)
+            else {
+                panic!("the entire skill text must be counted against the 6000-token cap")
+            };
+            assert_eq!(budget, 6000);
+            assert!(tokens > budget);
+            assert_eq!(slots.len(), 1);
+            assert!(!slots[0].truncated);
+        } else {
+            let inputs = tasks.assurance_inputs(6000).unwrap();
+            assert_eq!(
+                inputs.body()["missing_registries"],
+                json!([".qboot/skills/registry.toml", ".qboot/guards/registry.toml"])
+            );
+            assert_eq!(inputs.body()["skills"], json!([]));
+            assert_eq!(inputs.body()["guards"], json!([]));
+            assert!(
+                inputs.body()["planned_surfaces"]
+                    .as_array()
+                    .unwrap()
+                    .iter()
+                    .all(|s| s["classification"] == "unclassified")
+            );
+            inputs.require_current().unwrap();
+        }
+        assert_eq!(
+            fs::read(dir.path().join(".qboot/state.toml")).unwrap(),
+            state
+        );
+        assert_eq!(fs::read(dir.path().join(".qboot/ids.toml")).unwrap(), ids);
+        assert!(!dir.path().join("sprints/sprint-1").exists());
+        assert_eq!(server.requests().len(), 12);
+        assert_eq!(server.remaining(), 0);
+        assert!(server.failures().is_empty());
+    }
 }
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
 async fn task_boundaries_refuse_limits_invalid_traces_graphs_and_invented_context() {

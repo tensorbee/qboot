@@ -1,0 +1,36 @@
+{
+  "baseline_commit": "353dcda",
+  "phase": "Complete source-bound qualification passed: full CI 1702.1s, native27.64MiB app/signature/actual embedded PDF2-DOCX3 jobs; all797 inputs match. Ready for authorized local commit; M11 remains open.",
+  "exec_session": null,
+  "source_manifest_sha256": "6012c862415754055847290b3f4a542b4028700cecb5dfe90c3155be8af1e3a0",
+  "expected_core_tests_per_pass": 523,
+  "expected_native_controls_per_pass": 23,
+  "expected_native_groups": {
+    "bootstrap": 2,
+    "guard_proofs": 14,
+    "isolation": 7
+  },
+  "expected_UI_tests": 61,
+  "expected_browser_performance_tests": 242,
+  "guard_mutation_count": 12,
+  "reviewed_fixture_exports": 45,
+  "reviewed_changed_screenshots": 10,
+  "changed_rgb_row_bands": 20,
+  "new_debug_worker_sha256": "35b178bad0af94716ca8125833c994277a0acdfcf088d7cf64a7235c36e50ad4",
+  "native_release_validation": "Pending; do not use the 353dcda app/worker hashes as current follow-up evidence",
+  "M11_complete": false,
+  "production_generation_and_typed_activation": false,
+  "Qwen_accepted_helpers": 6,
+  "Qwen_whole_feature_qualified": false,
+  "original_SMTP_pilot": "Stopped, unchanged",
+  "pending_operator_decision": null,
+  "first_core_pass_seconds": 461.12,
+  "core_pass_seconds": [
+    461.12,
+    431.87
+  ],
+  "ci_seconds": 1702.1,
+  "native_build_exec_session": null,
+  "qualification": "qualification.json",
+  "native": "native-validation.json"
+}

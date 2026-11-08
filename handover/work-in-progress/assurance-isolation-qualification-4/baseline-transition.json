@@ -1,0 +1,18 @@
+{
+  "initial_manifest_sha256": "10ba21d453868537dba5dfbebe21c5153ee9b821405405c07ad2c952f6f2c38e",
+  "final_manifest_sha256": "6012c862415754055847290b3f4a542b4028700cecb5dfe90c3155be8af1e3a0",
+  "production_and_test_source_bytes_unchanged": true,
+  "only_changes": [
+    "app/e2e/__screenshots__/sources.spec.ts/source-docx-large.png",
+    "app/e2e/__screenshots__/sources.spec.ts/source-docx-small.png",
+    "app/e2e/__screenshots__/sources.spec.ts/source-managed-history-small.png",
+    "app/e2e/__screenshots__/sources.spec.ts/source-partial-small.png",
+    "app/e2e/__screenshots__/sources.spec.ts/source-pdf-large.png",
+    "app/e2e/__screenshots__/sources.spec.ts/source-pdf-small.png",
+    "app/e2e/__screenshots__/sources.spec.ts/source-readonly-large.png",
+    "app/e2e/__screenshots__/sources.spec.ts/source-readonly-small.png",
+    "app/e2e/__screenshots__/sources.spec.ts/source-scan-large.png",
+    "app/e2e/__screenshots__/sources.spec.ts/source-scan-small.png"
+  ],
+  "review": "Ten exact RGB hash-text screenshot deltas; no assertion/mask/tolerance change"
+}

@@ -98,6 +98,10 @@ impl DesignInputs {
                 include_str!("feature_design/proposal/tasks/retained.rs"),
             ),
             (
+                "assurance_planning_inputs",
+                include_str!("feature_design/proposal/tasks/retained/assurance.rs"),
+            ),
+            (
                 "feature_design_packet",
                 include_str!("feature_design/packet.rs"),
             ),

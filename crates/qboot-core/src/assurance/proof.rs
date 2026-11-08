@@ -25,6 +25,21 @@ pub struct GuardProofTrial<'observation, 'project> {
     scans: Vec<Result<ExecutedScan<'observation, 'project>, ScanInvocationFailure>>,
     stopped: Option<String>,
 }
+fn matches_case(guard: &ObservedGuard, case: &GuardProofCase, scan: &ExecutedScan<'_, '_>) -> bool {
+    let actual = scan.admitted();
+    actual.outcome == case.expected
+        && actual.subject_outcomes().len() == case.subjects.len()
+        && case.subjects.iter().all(|(subject, fixture)| {
+            let expected = if guard.positive_inputs.contains_key(fixture) {
+                GuardVerdict::Pass
+            } else if guard.negative_inputs.contains_key(fixture) {
+                GuardVerdict::Fail
+            } else {
+                return false;
+            };
+            actual.subject_outcomes().get(subject) == Some(&expected)
+        })
+}
 impl GuardProofTrial<'_, '_> {
     pub fn guard_id(&self) -> &str {
         &self.guard_id
@@ -45,6 +60,12 @@ impl GuardProofTrial<'_, '_> {
     /// establish applicability, fixture correctness or authority to promote.
     pub fn proofs_satisfied(&self) -> Result<bool, CoreError> {
         self.observation.require_current()?;
+        let guard = self
+            .observation
+            .guards
+            .iter()
+            .find(|g| g.definition.id == self.guard_id)
+            .ok_or_else(|| refused("the trial's original guard registration disappeared"))?;
         if let Ok(result) = &self.self_test {
             result.evidence.require_runtime_current()?;
         }
@@ -58,7 +79,7 @@ impl GuardProofTrial<'_, '_> {
                 .scans
                 .iter()
                 .zip(&self.cases)
-                .all(|(r, c)| r.as_ref().is_ok_and(|r| r.admitted().outcome == c.expected)))
+                .all(|(r, c)| r.as_ref().is_ok_and(|r| matches_case(guard, c, r))))
     }
 }
 /// The trusted application's runtime/launcher/service setup, supplied separately
@@ -213,13 +234,11 @@ impl<'project> ObservedAssurance<'project> {
                 remaining,
                 cancel,
             );
-            let matched = result
-                .as_ref()
-                .is_ok_and(|r| r.admitted().outcome == case.expected);
+            let matched = result.as_ref().is_ok_and(|r| matches_case(guard, case, r));
             trial.scans.push(result);
             if !matched {
                 trial.stopped = Some(format!(
-                    "case {} failed its required classification; remaining cases were not run",
+                    "case {} failed its required subject classifications; remaining cases were not run",
                     case.id
                 ));
                 break;

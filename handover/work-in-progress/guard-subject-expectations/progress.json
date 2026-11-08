@@ -1,0 +1,49 @@
+{
+  "baseline_commit": "353dcda",
+  "status": "Implemented and focused-verified; not a full-CI/native checkpoint",
+  "implemented": "Retain exact admitted per-subject outcomes and compare every fixture mapping in both trial execution and later satisfaction checks. Aggregate totals cannot substitute for matching subjects.",
+  "genuine_red_results": [
+    {
+      "log": "negative-detection-red.log",
+      "exit": 101
+    },
+    {
+      "log": "subject-attribution-red.log",
+      "exit": 101
+    }
+  ],
+  "focused_controls": {
+    "guard_proof_audit_tests": 14,
+    "restored_guard_pass_seconds": 29.51,
+    "protocol_tests": 3,
+    "registry_tests": 5,
+    "strict_all_target_clippy_seconds": 33.07
+  },
+  "mutation": {
+    "source": "crates/qboot-core/src/assurance/proof.rs",
+    "source_sha256": "06bcddee829e316cc4d06cd37e57eca10ebbdda843bf0b163203cdeb894d22d5",
+    "mutation": "Bypass only each subject classification comparison; retain population and aggregate verdict checks",
+    "oracles": [
+      "a_detected_negative_cannot_hide_a_second_undetected_negative",
+      "a_guard_must_reject_the_expected_subject_instead_of_another_one"
+    ],
+    "passing_control": "complete_subject_expectations_accept_two_actually_detected_negative_fixtures",
+    "mutant_exit": 101,
+    "source_restored_exactly": true
+  },
+  "source_sha256": {
+    "crates/qboot-core/src/assurance/proof.rs": "06bcddee829e316cc4d06cd37e57eca10ebbdda843bf0b163203cdeb894d22d5",
+    "crates/qboot-core/src/assurance/protocol.rs": "4576588ca7b7b613a97ca1c630c03fec426007c087b1e5543205be1f0194e7b6",
+    "crates/qboot-check-launcher/tests/guard_proofs.rs": "78f5d0b8d7b31180c83c2979d316b28c30d781cb392dc7c53dcd88e72eac971a"
+  },
+  "limitations": [
+    "No new complete CI/native qualification; 353dcda remains latest fully verified checkpoint",
+    "Fixture roles are proposed data; independent semantic/applicability review and guard promotion remain unimplemented",
+    "No approved feature plan or production feature execution",
+    "No new real-Qwen or whole-feature success"
+  ],
+  "M11_complete": false,
+  "original_SMTP_pilot": "Stopped, unchanged",
+  "record_status": "The focused evidence below is retained; complete full-CI/native qualification now covers these exact source versions.",
+  "complete_qualification": "../assurance-isolation-qualification-4/qualification.json"
+}

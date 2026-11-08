@@ -645,3 +645,163 @@ fn an_unavailable_self_test_does_not_invent_raw_process_output() {
     assert!(view.record().scans.is_empty());
     assert_eq!(view.record().not_run_cases, vec!["positive", "negative"]);
 }
+
+// Pending regression to append to guard_proofs.rs AFTER qualification-3 ends.
+// Not compiled or run. Uses that integration suite's existing helpers.
+#[test]
+fn a_detected_negative_cannot_hide_a_second_undetected_negative() {
+    let root = tempfile::tempdir().expect("project");
+    let _initial = project(root.path(), CHECKER);
+    fs::write(
+        root.path().join("src/extra.rs"),
+        "pub fn add(a:i64,b:i64)->i64 { a+b }\n",
+    )
+    .expect("second production subject");
+    fs::write(
+        root.path().join("proof/undetected-negative.rs"),
+        "pub fn add(a:i64,b:i64)->i64 { a+b } // declared negative not detected\n",
+    )
+    .expect("second declared negative");
+    let path = root.path().join(".qboot/guards/registry.toml");
+    let mut registry: toml::Value =
+        toml::from_str(&fs::read_to_string(&path).expect("registry")).expect("parse");
+    registry["guards"][0]["negative_inputs"]
+        .as_array_mut()
+        .expect("negative selectors")
+        .push(toml::Value::String("proof/undetected-negative.rs".into()));
+    fs::write(path, toml::to_string(&registry).expect("registry")).expect("registry");
+    let project = Project::load(root.path()).expect("reload");
+    let observed = ObservedAssurance::inspect(&project).expect("observation");
+    let runtime = runtime();
+    let launcher = launcher();
+    let mut inputs = cases();
+    inputs[0]
+        .subjects
+        .insert("src/extra.rs".into(), "proof/positive.rs".into());
+    inputs[1]
+        .subjects
+        .insert("src/extra.rs".into(), "proof/undetected-negative.rs".into());
+    let trial = observed
+        .trial_python_guard(
+            "arithmetic",
+            inputs,
+            GuardTrialRuntime {
+                python: &runtime,
+                launcher: &launcher,
+                services: &[],
+            },
+            Duration::from_secs(30),
+            &CancellationToken::new(),
+        )
+        .expect("retain the actual failed fixture expectations");
+    let scan = trial.scans()[1].as_ref().expect("protocol-admitted scan");
+    assert_eq!(scan.admitted().outcome, GuardVerdict::Fail);
+    assert_eq!(scan.admitted().failed_subjects, 1);
+    assert_eq!(scan.admitted().passed_subjects, 1);
+    assert!(
+        !trial.proofs_satisfied().expect("current observations"),
+        "one detected negative must not count as detecting both negative fixtures"
+    );
+}
+
+#[test]
+fn a_guard_must_reject_the_expected_subject_instead_of_another_one() {
+    let checker = CHECKER.replace(
+        "outcome='pass' if all(row['outcome']=='pass' for row in rows) else 'fail'",
+        "if any(row['outcome']=='fail' for row in rows):\n rows[0]['outcome'],rows[1]['outcome']=rows[1]['outcome'],rows[0]['outcome']\noutcome='pass' if all(row['outcome']=='pass' for row in rows) else 'fail'",
+    );
+    let root = tempfile::tempdir().expect("project");
+    let _initial = project(root.path(), &checker);
+    fs::write(root.path().join("src/extra.rs"), "// second subject\n").expect("second subject");
+    let project = Project::load(root.path()).expect("reload");
+    let observed = ObservedAssurance::inspect(&project).expect("observe");
+    let runtime = runtime();
+    let launcher = launcher();
+    let mut inputs = cases();
+    for case in &mut inputs {
+        case.subjects
+            .insert("src/extra.rs".into(), "proof/positive.rs".into());
+    }
+    let trial = observed
+        .trial_python_guard(
+            "arithmetic",
+            inputs,
+            GuardTrialRuntime {
+                python: &runtime,
+                launcher: &launcher,
+                services: &[],
+            },
+            Duration::from_secs(30),
+            &CancellationToken::new(),
+        )
+        .expect("retain actual results");
+    let scan = trial.scans()[1].as_ref().expect("protocol-admitted scan");
+    assert_eq!(scan.admitted().outcome, GuardVerdict::Fail);
+    assert_eq!(scan.admitted().failed_subjects, 1);
+    assert_eq!(scan.admitted().passed_subjects, 1);
+    let raw: serde_json::Value = serde_json::from_slice(&scan.raw().stdout).expect("response");
+    let rows = raw["subjects"].as_array().expect("rows");
+    assert!(
+        rows.iter()
+            .any(|r| r["path"] == "src/lib.rs" && r["outcome"] == "pass")
+    );
+    assert!(
+        rows.iter()
+            .any(|r| r["path"] == "src/extra.rs" && r["outcome"] == "fail")
+    );
+    assert!(
+        !trial.proofs_satisfied().expect("current observations"),
+        "the same totals with the wrong subject rejected cannot satisfy fixture expectations"
+    );
+}
+
+#[test]
+fn complete_subject_expectations_accept_two_actually_detected_negative_fixtures() {
+    let root = tempfile::tempdir().expect("project");
+    let _initial = project(root.path(), CHECKER);
+    fs::write(root.path().join("src/extra.rs"), "// second subject\n").expect("second subject");
+    fs::write(
+        root.path().join("proof/second-negative.rs"),
+        "// a different rejected fixture\n",
+    )
+    .expect("second negative");
+    let path = root.path().join(".qboot/guards/registry.toml");
+    let mut registry: toml::Value =
+        toml::from_str(&fs::read_to_string(&path).expect("registry")).expect("parse");
+    registry["guards"][0]["negative_inputs"]
+        .as_array_mut()
+        .expect("negative selectors")
+        .push(toml::Value::String("proof/second-negative.rs".into()));
+    fs::write(path, toml::to_string(&registry).expect("registry")).expect("registry");
+    let project = Project::load(root.path()).expect("reload");
+    let observed = ObservedAssurance::inspect(&project).expect("observe");
+    let runtime = runtime();
+    let launcher = launcher();
+    let mut inputs = cases();
+    inputs[0]
+        .subjects
+        .insert("src/extra.rs".into(), "proof/positive.rs".into());
+    inputs[1]
+        .subjects
+        .insert("src/extra.rs".into(), "proof/second-negative.rs".into());
+    let trial = observed
+        .trial_python_guard(
+            "arithmetic",
+            inputs,
+            GuardTrialRuntime {
+                python: &runtime,
+                launcher: &launcher,
+                services: &[],
+            },
+            Duration::from_secs(30),
+            &CancellationToken::new(),
+        )
+        .expect("trial");
+    assert!(trial.proofs_satisfied().expect("current observations"));
+    assert!(trial.stopped_reason().is_none());
+    assert_eq!(trial.scans().len(), 2);
+    let scan = trial.scans()[1].as_ref().expect("protocol-admitted scan");
+    assert_eq!(scan.admitted().outcome, GuardVerdict::Fail);
+    assert_eq!(scan.admitted().failed_subjects, 2);
+    assert_eq!(scan.admitted().passed_subjects, 0);
+}

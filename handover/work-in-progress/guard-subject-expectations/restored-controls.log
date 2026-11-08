@@ -1,0 +1,24 @@
+   Compiling qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+   Compiling qboot-testkit v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-testkit)
+   Compiling qboot-check-launcher v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-check-launcher)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 4.49s
+     Running tests/guard_proofs.rs (target/debug/deps/guard_proofs-550c8d8c89699c10)
+
+running 14 tests
+test a_positive_fixture_used_only_in_a_failing_case_is_not_positive_proof ... ok
+test a_checker_cannot_rewrite_its_subjects_and_claim_the_original_hashes ... ok
+test an_unavailable_self_test_does_not_invent_raw_process_output ... ok
+test a_guard_must_reject_the_expected_subject_instead_of_another_one ... ok
+test a_detected_negative_cannot_hide_a_second_undetected_negative ... ok
+test audit_archives_keep_complete_attempt_bytes_and_remain_readable_after_source_edits ... ok
+test audit_writes_refuse_redirected_directories_and_retry_without_repeating_checks ... ok
+test changed_archive_bytes_permissions_identities_and_rehashed_flags_are_refused ... ok
+test an_always_passing_or_crashing_checker_cannot_satisfy_negative_proof ... ok
+test failed_or_unrun_guard_work_is_archived_without_inventing_completed_cases ... ok
+test incomplete_or_mislabelled_proof_populations_are_refused_before_execution ... ok
+test failed_self_test_retains_output_and_marks_all_fixture_scans_not_run ... ok
+test complete_subject_expectations_accept_two_actually_detected_negative_fixtures ... ok
+test fixture_trials_use_production_paths_and_commands_and_never_expose_expected_roles ... ok
+
+test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 29.51s
+

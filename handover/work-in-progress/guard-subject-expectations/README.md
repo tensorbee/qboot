@@ -1,21 +1,19 @@
-# Pending subject-expectation regression
+# Subject-expectation comparison — focused verification
 
-Prepared while qualification-3 validates its frozen source population. No
-production or integration-test file was changed, and this draft has not been
-compiled or run.
+Implemented after verified checkpoint `353dcda`. Both genuine red-first tests
+compiled and failed against the previous implementation. Exact admitted per-subject
+classifications are now retained and compared with every mapped fixture role.
+Trials stop on a missing rejection or incorrect attribution and keep actual raw
+process results. The later satisfaction check repeats the same comparison.
 
-`test-draft.rs` uses the existing guard integration suite's helpers. It proposes
-two negative inputs in one complete production-shaped case: the synthetic checker
-detects one and misses the other. Its overall result is Fail. The proposed oracle
-requires the missing rejection to keep the fixture trial unsatisfied.
+All 14 guard proof/audit tests passed, including two correctly detected negatives
+and the two new rejection cases. All eight protocol/registry tests and strict
+all-target Clippy passed. Disabling only the per-subject comparison makes precisely
+the two new oracles fail while the other 12 controls pass; exact original source
+bytes were restored and all 14 tests passed again.
 
-After the current qualification and checkpoint, integrate this test, retain its
-actual red result, then implement exact subject-expectation comparison. Keep a
-positive control in which every expected negative is detected, and a counterexample
-in which the checker attributes the rejection to the wrong subject. Require the
-actual classifications, not just counts. Keep expected roles out of checker input,
-retain rejected raw results and leave semantic review/promotion authority separate.
-
-This follow-up tightens finite fixture observations. It does not establish that a
-fixture represents approved behaviour, replace independent review or supply an
-approved feature plan. Current trial archives remain audit-only data.
+See progress.json and the immutable raw logs. test-draft.rs records the initial
+prepared test; it is now integrated in the real suite. This is focused evidence,
+not renewed full-CI/native qualification. `353dcda` remains the latest complete
+checkpoint. Fixture roles still need independent semantic review and applicability;
+no guard promotion, plan approval or feature execution authority is created.

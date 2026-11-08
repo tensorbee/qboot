@@ -1,0 +1,7 @@
+{
+  "commit": "353dcda",
+  "source": "crates/qboot-check-launcher/tests/guard_proofs.rs",
+  "source_sha256": "1ee3312dec4eb3c0f421f8b8783b769867e7b1e148950cb7e4c55d30c3c068ba",
+  "new_test": "a_detected_negative_cannot_hide_a_second_undetected_negative",
+  "status": "Integrated test only; production implementation unchanged. Actual red run pending."
+}

@@ -79,6 +79,14 @@ pub struct AdmittedScan {
     pub failed_subjects: usize,
     pub stdout_sha256: String,
     pub stderr_sha256: String,
+    subject_outcomes: BTreeMap<String, GuardVerdict>,
+}
+impl AdmittedScan {
+    /// Exact admitted classifications, keyed by the original production paths.
+    /// Totals or the overall verdict cannot substitute for these observations.
+    pub fn subject_outcomes(&self) -> &BTreeMap<String, GuardVerdict> {
+        &self.subject_outcomes
+    }
 }
 
 impl<'project> ObservedAssurance<'project> {
@@ -239,6 +247,7 @@ impl ScanManifest<'_, '_> {
         let mut seen = BTreeSet::new();
         let mut passed = 0usize;
         let mut failed = 0usize;
+        let mut subject_outcomes = BTreeMap::new();
         for row in response.subjects {
             if !seen.insert(row.path.clone())
                 || expected.get(row.path.as_str()).copied() != Some(row.sha256.as_str())
@@ -248,13 +257,20 @@ impl ScanManifest<'_, '_> {
                     "a checker omitted, repeated, changed or did not check a required subject",
                 ));
             }
-            match row.outcome {
-                Classification::Pass => passed += 1,
-                Classification::Fail => failed += 1,
+            let outcome = match row.outcome {
+                Classification::Pass => {
+                    passed += 1;
+                    GuardVerdict::Pass
+                }
+                Classification::Fail => {
+                    failed += 1;
+                    GuardVerdict::Fail
+                }
                 Classification::Unclassified => {
                     return Err(refused("the checker could not classify a required input"));
                 }
-            }
+            };
+            subject_outcomes.insert(row.path, outcome);
         }
         let outcome = if failed == 0 {
             GuardVerdict::Pass
@@ -278,6 +294,7 @@ impl ScanManifest<'_, '_> {
             failed_subjects: failed,
             stdout_sha256: sha256_hex(&result.stdout),
             stderr_sha256: sha256_hex(&result.stderr),
+            subject_outcomes,
         })
     }
 }
