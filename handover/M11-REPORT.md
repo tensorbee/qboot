@@ -1,6 +1,20 @@
 # M11 progress — Sprint 0, code loop and release
 
-Latest verified checkpoint: story wireframe/question publication passes full CI
+Latest verified checkpoint: complete story-split/question publication passes full
+CI in 1018.6s against 755 matching source/configuration inputs (460 core unit,
+61 UI, 232 browser/performance checks; keypress p95 5 ms, scroll 60.06 fps). The
+26.27 MiB macOS app passes strict local signature and real embedded PDF/DOCX jobs.
+The save preserves actual story/epic/question allocation, human sections, removed
+story originals, candidate, review records and interview-close/override reasons.
+An independent mutation proves that observing an uploaded reference cannot replace
+canonical write ownership; exact source bytes were restored before qualification.
+See the [story qualification](work-in-progress/story-question-generation-continuation/qualification.json).
+Production activation stays off; M11 remains open. Next are TestList/TaskCards
+question parents and explicit selected-finding origins, followed by the legacy
+AnswerCategory route, lifecycle/transport and typed intake. No new real-Qwen
+whole-feature qualification is claimed.
+
+Earlier verified checkpoint: story wireframe/question publication passes full CI
 in 974.0s against 754 matching source/configuration inputs (449 core unit, 61 UI,
 232 browser/performance checks; keypress p95 5 ms, scroll 60 fps). The 26.17 MiB
 macOS app passes strict local signature and actual embedded PDF/DOCX checks.
@@ -15,7 +29,7 @@ records remaining StorySet/TestList/TaskCards questions, direct selected finding
 and the legacy AnswerCategory input path before lifecycle/transport and typed intake.
 No new real-Qwen whole-feature qualification is claimed.
 
-Latest verified checkpoint: complete document/question publication passes full CI
+Earlier verified checkpoint: complete document/question publication passes full CI
 in 794.8s against 753 matching source/configuration inputs (440 core unit, 61 UI,
 232 browser/performance checks; keypress p95 5 ms, scroll 60 fps). The 26.08 MiB
 macOS app passes strict local signature verification and real embedded PDF/DOCX

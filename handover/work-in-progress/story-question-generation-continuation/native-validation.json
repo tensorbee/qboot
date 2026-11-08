@@ -1,0 +1,22 @@
+{
+  "scope": "Complete story-set/question publication and independent source-write ownership guard; M11 remains open",
+  "source_inputs": 755,
+  "source_manifest_sha256": "fd599b48d287b9be10e4b49326db3f84be419f5f9fcf589390fdad70b14e246a",
+  "bundle_mib": 26.27,
+  "application_bytes": 27317728,
+  "application_sha256": "4f1edd778690a944e2441def67d8ea210e68fede5187be54df5cfda8d5a88dca",
+  "signature": "Local ad-hoc; strict verification passed",
+  "worker_sha256": "3da171bdfa4282ced9cfa719a7d05954a2e2cf8a6bcebd3f97a1703be52ca332",
+  "real_jobs": [
+    "PDF: two units",
+    "DOCX: three units"
+  ],
+  "excluded_claims": [
+    "GUI interaction",
+    "notarization",
+    "distribution signing",
+    "Windows/Linux desktop qualification",
+    "production generation activation",
+    "whole-feature Qwen qualification"
+  ]
+}

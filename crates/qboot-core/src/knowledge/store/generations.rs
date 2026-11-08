@@ -29,6 +29,7 @@ fn is_round_review(kind: &str) -> bool {
 /// identity binds the actual accepted attempt rather than relabelling that run.
 pub(crate) fn operation_id(ledger: &Ledger) -> Result<String, CoreError> {
     if ledger.kind != "spec_draft"
+        && ledger.kind != "story_set"
         && !(ledger.kind == "diagram_set" && crate::planning::scope_story(&ledger.scope).is_some())
     {
         return Ok(ledger.run_id.clone());
@@ -41,6 +42,8 @@ pub(crate) fn operation_id(ledger: &Ledger) -> Result<String, CoreError> {
         "{}-{}",
         if ledger.kind == "spec_draft" {
             "document"
+        } else if ledger.kind == "story_set" {
+            "stories"
         } else {
             "wireframe"
         },
@@ -176,10 +179,11 @@ impl Receipt {
                     | "question_framing"
                     | "diagram_set"
                     | "spec_draft"
+                    | "story_set"
             )
             || (b.review_kind == "answer_analysis") != b.summary.is_some()
             || (b.review_kind == "diagram_set") != b.diagrams.is_some()
-            || (b.review_kind == "spec_draft"
+            || (matches!(b.review_kind.as_str(), "spec_draft" | "story_set")
                 || (b.review_kind == "diagram_set"
                     && crate::planning::scope_story(&b.scope).is_some()))
                 != b.document.is_some()
@@ -220,7 +224,8 @@ impl Receipt {
             || b.pairs.len() > 128
             || b.outputs.len() + b.removed_outputs.len() > 256
             || b.removed_outputs.keys().any(|p| b.outputs.contains_key(p))
-            || (!b.removed_outputs.is_empty() && b.review_kind != "diagram_set")
+            || (!b.removed_outputs.is_empty()
+                && !matches!(b.review_kind.as_str(), "diagram_set" | "story_set"))
             || !b.outputs.contains_key(QUESTIONS)
             || b.outputs
                 .values()

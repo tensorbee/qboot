@@ -1,0 +1,8 @@
+{
+  "subject": "crates/qboot-core/src/execution/publication/round.rs",
+  "original_sha256": "29c4e3afde993be98eda30626fa96c7ffaafb122ea60de8b6a268f9b9e347ca0",
+  "restored_sha256": "29c4e3afde993be98eda30626fa96c7ffaafb122ea60de8b6a268f9b9e347ca0",
+  "exact_source_restored": true,
+  "disabled_check": "Existing public targets require registered ownership even when their bytes were observed.",
+  "control_exit_code": 101
+}

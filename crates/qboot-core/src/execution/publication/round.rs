@@ -54,6 +54,8 @@ pub(crate) struct Intent {
     document: Option<DraftPublication>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     readiness: Option<crate::planning::readiness::Readiness>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    split: Option<crate::planning::split_inputs::SplitInputs>,
     before_state: String,
     review: Ledger,
     value: Value,
@@ -157,6 +159,11 @@ pub(crate) fn inputs(
             paths.push(path);
         }
     }
+    if kind == "story_set" {
+        let (_, split_metadata) =
+            crate::planning::split_inputs::SplitInputs::capture(project, &mut budget)?;
+        paths.extend(split_metadata.into_keys());
+    }
     if kind == "spec_draft" {
         for path in crate::gates::layer_documents(project, layer(scope)?) {
             let Some(file) = budget.inspect(&project.root, &path)? else {
@@ -201,7 +208,11 @@ fn payloads(
     readiness: Option<&crate::planning::readiness::Readiness>,
 ) -> Result<Vec<CodeFile>, CoreError> {
     let mut ledger = ledger.clone();
-    if matches!(ledger.kind.as_str(), "question_framing" | "spec_draft") || readiness.is_some() {
+    if matches!(
+        ledger.kind.as_str(),
+        "question_framing" | "spec_draft" | "story_set"
+    ) || readiness.is_some()
+    {
         let path = review::pending_path(&ledger.run_id);
         let candidate = sources
             .iter()
@@ -231,7 +242,10 @@ fn payloads(
     }
     ledger.written_outputs = sources
         .iter()
-        .filter(|f| f.path.starts_with("docs/"))
+        .filter(|f| {
+            f.path.starts_with("docs/")
+                || (ledger.kind == "story_set" && f.path.starts_with("backlog/"))
+        })
         .map(|f| (f.path.clone(), sha256_hex(f.content.as_bytes())))
         .collect();
     ledger.removed_outputs = removals.iter().map(|r| r.path.clone()).collect();
@@ -256,7 +270,17 @@ fn payloads(
             state.review.insert(path.clone(), record.clone());
         }
         let layer = layer(&ledger.scope)?;
-        if state.get(layer).state == crate::snapshot::LayerState::Drafting
+        if ledger.kind == "story_set" && state.get(layer).state == crate::LayerState::Interviewing {
+            state.get_mut(layer).state = crate::workflow::transition(
+                layer,
+                crate::LayerState::Interviewing,
+                crate::workflow::Trigger::CloseInterview { force: true },
+                crate::workflow::Guards::default(),
+            )
+            .map_err(|e| refused(e.reason))?;
+        }
+        if ledger.kind != "story_set"
+            && state.get(layer).state == crate::snapshot::LayerState::Drafting
             && readiness
                 .map(|r| r.passes(&sources))
                 .transpose()?
@@ -294,7 +318,9 @@ fn payloads(
         content: review::report_markdown(&ledger),
     });
     for file in &files {
-        if file.path.starts_with("docs/") {
+        if file.path.starts_with("docs/")
+            || (ledger.kind == "story_set" && file.path.starts_with("backlog/"))
+        {
             state.project.artifact_removals.remove(&file.path);
             state
                 .project
@@ -370,7 +396,8 @@ impl Intent {
     ) -> Result<Self, CoreError> {
         if super::pending(&project.root)
             || project.catalogue.is_none()
-            || (ledger.kind != "diagram_set" && !changes.remove.is_empty())
+            || (!matches!(ledger.kind.as_str(), "diagram_set" | "story_set")
+                && !changes.remove.is_empty())
         {
             return Err(refused(
                 "reviewed question publication needs current catalogue authority and no pending write",
@@ -444,6 +471,14 @@ impl Intent {
         } else {
             None
         };
+        let split = if ledger.kind == "story_set" {
+            let (split, _) =
+                crate::planning::split_inputs::SplitInputs::capture(project, &mut budget)?;
+            split.validate(&metadata)?;
+            Some(split)
+        } else {
+            None
+        };
         let operation = generations::operation_id(&ledger)?;
         let generation = Prepared::capture(project, &ledger.scope, &operation, &mut changes)?;
         let sources: Vec<_> = changes
@@ -491,6 +526,15 @@ impl Intent {
         }
         for file in &files {
             let actual = budget.inspect(&project.root, &file.path)?;
+            if actual.is_some()
+                && (file.path.starts_with("docs/") || file.path.starts_with("backlog/"))
+                && !project.registered_artifact(&file.path)
+            {
+                return Err(refused(format!(
+                    "{} is an uploaded source. It cannot be overwritten by this review.",
+                    file.path
+                )));
+            }
             let token = actual
                 .as_ref()
                 .map(metadata_token)
@@ -520,7 +564,10 @@ impl Intent {
         }
         let public = files
             .iter()
-            .filter(|f| f.path.starts_with("docs/"))
+            .filter(|f| {
+                f.path.starts_with("docs/")
+                    || (ledger.kind == "story_set" && f.path.starts_with("backlog/"))
+            })
             .map(|f| f.path.clone())
             .collect();
         let population = if metadata
@@ -548,6 +595,7 @@ impl Intent {
             summary,
             document,
             readiness,
+            split,
             before_state,
             review: ledger,
             value,
@@ -589,9 +637,17 @@ impl Intent {
         let framing = self.review.kind == "question_framing";
         let diagram = self.review.kind == "diagram_set";
         let document = self.review.kind == "spec_draft";
+        let split = self.review.kind == "story_set";
         let wireframe = diagram && crate::planning::scope_story(&self.scope).is_some();
         let artifact = interview::round_path(&self.scope, self.round);
-        let artifact = if document {
+        let artifact = if split {
+            if self.scope != "backlog" {
+                return Err(refused(
+                    "Story splitting needs the backlog interview scope.",
+                ));
+            }
+            crate::planning::STORE.into()
+        } else if document {
             if crate::planning::scope_story(&self.scope).is_some() {
                 return Err(refused("document publication needs a real layer scope"));
             }
@@ -624,7 +680,7 @@ impl Intent {
                 .run
                 .bytes()
                 .all(|b| b.is_ascii_alphanumeric() || matches!(b, b'-' | b'_'))
-            || (self.round == 0 && !analysis && !framing && !diagram && !document)
+            || (self.round == 0 && !analysis && !framing && !diagram && !document && !split)
             || self.round > 10000
             || self.metadata.len() > 4096
             || self.population.len() > 4096
@@ -635,6 +691,7 @@ impl Intent {
                     | "question_framing"
                     | "diagram_set"
                     | "spec_draft"
+                    | "story_set"
             )
             || (framing
                 && (self.round != 0
@@ -646,7 +703,8 @@ impl Intent {
                         .attempts
                         .last()
                         .is_none_or(|a| a.findings.iter().any(|f| f.asks() || f.blocks()))))
-            || (document || wireframe) != self.document.is_some()
+            || (document || wireframe || split) != self.document.is_some()
+            || split != self.split.is_some()
             || wireframe != self.readiness.is_some()
             || analysis != self.summary.is_some()
             || self.summary.as_ref().is_some_and(|s| s.round != self.round)
@@ -682,6 +740,17 @@ impl Intent {
                 "wireframes have no current backlog refinement authority",
             ));
         }
+        if let Some(inputs) = &self.split {
+            inputs.validate(&self.metadata)?;
+            if !matches!(
+                before.get(Layer::Backlog).state,
+                crate::LayerState::Interviewing | crate::LayerState::Playback
+            ) {
+                return Err(refused(
+                    "Story splitting requires a current backlog interview or playback.",
+                ));
+            }
+        }
         let writes: BTreeSet<_> = self.writes.iter().map(|w| w.path.as_str()).collect();
         let mut removed = BTreeSet::new();
         if self.writes.len() + self.removals.len() > 256 {
@@ -691,7 +760,7 @@ impl Intent {
         }
         for removal in &self.removals {
             confined::validate_relative_path(&removal.path)?;
-            if !diagram
+            if (!diagram && !split)
                 || !removed.insert(&removal.path)
                 || writes.contains(removal.path.as_str())
                 || removal.before.mode > 0o777
@@ -725,7 +794,9 @@ impl Intent {
                 "reviewed question batch no longer matches its schema",
             ));
         }
-        let mut allowed = if document {
+        let mut allowed = if split {
+            self.story_paths()?
+        } else if document {
             self.document_paths()?
         } else if diagram {
             self.diagram_paths()?
@@ -761,7 +832,7 @@ impl Intent {
             ));
         }
         for source in &sources {
-            if (framing || document || wireframe)
+            if (framing || document || wireframe || split)
                 && source.path == review::pending_path(&self.review.run_id)
                 && serde_json::from_str::<Value>(&source.content).ok().as_ref() != Some(&self.value)
             {
@@ -889,6 +960,25 @@ impl Intent {
         before_ids: &str,
         expected_questions: &[String],
     ) -> Result<(crate::ids::Ids, bool), CoreError> {
+        self.question_groups_after_ids(
+            prompts,
+            origin,
+            producer,
+            before_ids,
+            expected_questions,
+            None,
+        )
+    }
+    #[allow(clippy::too_many_arguments)]
+    fn question_groups_after_ids(
+        &self,
+        prompts: &[crate::playback::DiagramNewQuestion],
+        origin: &str,
+        producer: Option<&str>,
+        before_ids: &str,
+        expected_questions: &[String],
+        initial: Option<crate::ids::Ids>,
+    ) -> Result<(crate::ids::Ids, bool), CoreError> {
         if self.metadata.get(IDS).and_then(|s| s.split(':').next())
             != Some(sha256_hex(before_ids.as_bytes()).as_str())
         {
@@ -896,7 +986,7 @@ impl Intent {
                 "document allocator baseline differs from its source witness",
             ));
         }
-        let mut ids = crate::ids::Ids::parse(IDS, before_ids)?;
+        let mut ids = initial.unwrap_or(crate::ids::Ids::parse(IDS, before_ids)?);
         let findings: Vec<_> = self
             .review
             .attempts
@@ -1010,6 +1100,93 @@ impl Intent {
             }
         }
         Ok((ids, !authored.is_empty() || !findings.is_empty()))
+    }
+    fn story_paths(&self) -> Result<BTreeSet<String>, CoreError> {
+        let record = self
+            .document
+            .as_ref()
+            .ok_or_else(|| refused("The story split has no saved outcome."))?;
+        let inputs = self
+            .split
+            .as_ref()
+            .ok_or_else(|| refused("The story split has no original story files."))?;
+        let set: crate::planning::artifacts::StorySet =
+            serde_json::from_value(self.value.clone()).map_err(|e| refused(e.to_string()))?;
+        let mut ids = crate::ids::Ids::parse(IDS, &record.before_ids)?;
+        let expected = inputs.documents(&set, &mut ids)?;
+        let (ids, has_questions) = self.question_groups_after_ids(
+            &set.new_questions,
+            "review",
+            None,
+            &record.before_ids,
+            &record.questions,
+            Some(ids),
+        )?;
+        let mut paths: BTreeSet<String> = [
+            QUESTIONS.into(),
+            IDS.into(),
+            review::pending_path(&self.review.run_id),
+        ]
+        .into();
+        for (path, text) in expected.files {
+            if self
+                .writes
+                .iter()
+                .find(|w| w.path == path)
+                .is_none_or(|w| w.content != text)
+            {
+                return Err(refused(
+                    "The saved story files differ from the reviewed split and original human sections.",
+                ));
+            }
+            paths.insert(path);
+        }
+        let removed: BTreeSet<_> = self.removals.iter().map(|r| r.path.clone()).collect();
+        if removed != expected.remove.into_iter().collect()
+            || self
+                .removals
+                .iter()
+                .any(|r| inputs.original(&r.path) != Some(r.content.as_str()))
+        {
+            return Err(refused(
+                "The removed stories differ from the original backlog.",
+            ));
+        }
+        if has_questions {
+            paths.extend([
+                "docs/questions.md".into(),
+                interview::adhoc_path(&self.scope),
+            ]);
+        }
+        let actual_ids = self
+            .writes
+            .iter()
+            .find(|w| w.path == IDS)
+            .ok_or_else(|| refused("The story split has no saved allocator."))?;
+        if crate::ids::Ids::parse(IDS, &actual_ids.content)? != ids {
+            return Err(refused(
+                "The saved IDs omit an epic, story or question from this split.",
+            ));
+        }
+        let documents: Vec<_> = self
+            .writes
+            .iter()
+            .filter(|w| {
+                paths.contains(&w.path)
+                    && w.path != review::pending_path(&self.review.run_id)
+                    && (w.path.ends_with(".md") || w.path == crate::planning::STORE)
+                    && (!set.new_questions.is_empty()
+                        || (w.path != "docs/questions.md"
+                            && w.path != interview::adhoc_path(&self.scope)))
+            })
+            .map(|w| w.path.clone())
+            .collect();
+        if documents != record.documents {
+            return Err(refused(
+                "The story split outcome differs from its saved files.",
+            ));
+        }
+        Ok(paths)
     }
     fn document_paths(&self) -> Result<BTreeSet<String>, CoreError> {
         let record = self

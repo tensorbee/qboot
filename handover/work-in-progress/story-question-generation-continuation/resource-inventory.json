@@ -1,0 +1,16 @@
+{
+  "containers": 7,
+  "running_containers": 6,
+  "volumes": 55,
+  "volume_projects": {
+    "anonymous/unclassified": 6,
+    "lx-clone--3d7a533e": 25,
+    "lx-s3476-codex-recovery-proof--1fcb0dbf": 24
+  },
+  "images": 5,
+  "qboot_container_name_or_image_matches": [],
+  "worktrees": 1,
+  "removed": [],
+  "reason": "Containers/labelled volumes belong to other AML cleanroom projects; generic images, anonymous volumes and build cache lack proved disposable qboot ownership. Preserve them, the active worktree, stopped pilot and immutable evidence.",
+  "temporary_review_cache_cleanup": "image-review-cache-cleanup.json"
+}

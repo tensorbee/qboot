@@ -1,0 +1,11 @@
+--- crates/qboot-core/src/execution/publication/round.rs
++++ crates/qboot-core/src/execution/publication/round.rs
+@@ -526,7 +526,7 @@
+         }
+         for file in &files {
+             let actual = budget.inspect(&project.root, &file.path)?;
+-            if actual.is_some()
++            if false && actual.is_some()
+                 && (file.path.starts_with("docs/") || file.path.starts_with("backlog/"))
+                 && !project.registered_artifact(&file.path)
+             {

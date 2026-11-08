@@ -79,3 +79,12 @@ settled-question reuse, and real whole-project Git/archive restoration of privat
 implement answer/clear/correction CAS, idempotence, the fingerprint seen at editing
 start, durable information routing and event-aware analysis. The existing
 AnswerCategory synthesis is a legacy input path to replace, not typed evidence.
+
+## Later verified update
+
+The StorySet row above is now superseded by complete story-split/question
+publication, qualified by full CI (1018.6s, 460 core unit / 61 UI / 232 browser
+checks) and native checks against 755 matching inputs. Read
+../work-in-progress/story-question-generation-continuation/qualification.json.
+TestList/TaskCards automatic findings, selected-finding origins and the other
+activation prerequisites remain open; this does not complete M11.

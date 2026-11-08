@@ -333,6 +333,94 @@ impl Engine {
         })
     }
 
+    pub(super) fn publish_reviewed_stories(
+        &self,
+        value: Value,
+        ledger: Ledger,
+        reason: Option<String>,
+    ) -> Result<Outcome, CoreError> {
+        self.writable()?;
+        let project = Project::load(self.root())?;
+        if let Some(outcome) = crate::knowledge::store::generations::committed_question_outcome(
+            &project, &ledger, &value,
+        )? {
+            return Ok(outcome);
+        }
+        crate::execution::require_current(&ledger, self.root())?;
+        let scope = ledger.scope.clone();
+        let set: crate::planning::artifacts::StorySet =
+            serde_json::from_value(value.clone()).map_err(|e| refused(e.to_string()))?;
+        let created = now_rfc3339();
+        let review_questions = reviewed_questions(&ledger, reason.as_deref())?;
+        let before_ids = crate::fsio::read_project_text(self.root(), crate::project::IDS)?
+            .ok_or_else(|| refused("The story ID allocator is missing."))?;
+        let (mut changes, questions) =
+            crate::planning::artifacts::apply_stories_with_review_questions(
+                &project,
+                &set,
+                &created,
+                &review_questions,
+            );
+        let documents: Vec<_> = changes
+            .files
+            .iter()
+            .filter(|(path, _)| {
+                (path.ends_with(".md") || path == crate::planning::STORE)
+                    && (!set.new_questions.is_empty()
+                        || (path != "docs/questions.md" && path != &interview::adhoc_path(&scope)))
+            })
+            .map(|(path, _)| path.clone())
+            .collect();
+        if !changes
+            .files
+            .iter()
+            .any(|(path, _)| path == crate::project::QUESTIONS)
+        {
+            changes.files.push((
+                crate::project::QUESTIONS.into(),
+                crate::fsio::read_project_text(self.root(), crate::project::QUESTIONS)?
+                    .ok_or_else(|| refused("The canonical question store is missing."))?,
+            ));
+        }
+        let pending = review::pending_path(&ledger.run_id);
+        let candidate = crate::fsio::read_project_text(self.root(), &pending)?
+            .filter(|s| serde_json::from_str::<Value>(s).ok().as_ref() == Some(&value))
+            .map(Ok)
+            .unwrap_or_else(|| serde_json::to_string_pretty(&value).map(|s| s + "\n"))
+            .map_err(|e| refused(e.to_string()))?;
+        changes.files.push((pending, candidate));
+        let document = crate::execution::publication::round::DraftPublication {
+            documents: documents.clone(),
+            questions: questions.clone(),
+            before_ids,
+        };
+        let from = project.layer_state(Layer::Backlog);
+        let intent =
+            Intent::prepare_document(&project, value, ledger, changes, created, reason, document)?;
+        let result = intent.apply(self.root(), |point| {
+            if let Some((path, content)) = intent.write_at_checkpoint(point) {
+                self.inner
+                    .tags
+                    .record(&self.root().join(path), content.as_bytes());
+            }
+            self.publication_checkpoint(&scope, point)
+        });
+        self.question_publication_changed(&intent);
+        result?;
+        let to = self.project().layer_state(Layer::Backlog);
+        if from != to {
+            self.emit(Event::StateChanged {
+                layer: Layer::Backlog,
+                from,
+                to,
+            });
+        }
+        Ok(Outcome::Drafted {
+            documents,
+            questions,
+        })
+    }
+
     pub(super) fn question_publication_changed(&self, intent: &Intent) {
         if let Ok(project) = Project::load(self.root()) {
             *self
@@ -4203,6 +4291,677 @@ mod tests {
                 .is_ok()
         );
         assert_eq!(server.requests().len(), 8);
+        assert!(server.failures().is_empty(), "{:?}", server.failures());
+    }
+
+    fn story_set_value() -> serde_json::Value {
+        json!({"epics":[{"key":"tmp:1","title":"Onboarding","traces":["R-VIS-001"]}],"stories":[{"key":"tmp:2","epic":"tmp:1","title":"Invite a pilot","role":"Coordinator","capability":"invite a pilot","outcome":"the pilot can sign in","acceptance":[{"given":"a coordinator","when":"an invitation is sent","then":"the pilot gets a sign-in link","traces":["R-VIS-001"]}],"depends_on":[],"priority":1,"screens":["invite"],"walking_skeleton":true,"traces":["R-VIS-001"]}],"new_questions":playback_value()["new_questions"].clone()})
+    }
+
+    async fn ready_story_split(
+        value: serde_json::Value,
+        more: Vec<ScriptedCall>,
+    ) -> (tempfile::TempDir, Engine, MockServer) {
+        let mut analysis = analysis_value();
+        analysis["contradictions"] = json!([]);
+        let mut calls = vec![
+            ScriptedCall::new("interviewer", &batch().to_string()),
+            ScriptedCall::new("answer-analyst", &analysis.to_string()),
+            ScriptedCall::new("story-splitter", &value.to_string()),
+        ];
+        calls.extend(more);
+        let (temp, engine, server) = setup(calls, "generation-fixture").await;
+        let root = temp.path().join("project");
+        let config =
+            fs::read_to_string(root.join("qboot.toml")).unwrap() + "\nanalysis=[]\nstory_set=[]\n";
+        engine.write("qboot.toml", config.as_bytes()).unwrap();
+        engine.run(Command::Reload).await.unwrap();
+        engine
+            .run(Command::RunRound {
+                scope: "vision".into(),
+            })
+            .await
+            .unwrap();
+        engine
+            .run(Command::SetAnswer {
+                scope: "vision".into(),
+                qid: "Q-VIS-001".into(),
+                answer: "1".into(),
+            })
+            .await
+            .unwrap();
+        engine
+            .run(Command::IngestAnswers {
+                scope: "vision".into(),
+            })
+            .await
+            .unwrap();
+        // Isolate backlog production without manufacturing any Approved record.
+        engine
+            .save_state(|s| s.get_mut(Layer::Backlog).state = crate::LayerState::Interviewing)
+            .unwrap();
+        (temp, engine, server)
+    }
+
+    fn close_backlog() -> Command {
+        Command::CloseInterview {
+            layer: Layer::Backlog,
+            reason: Some("The owner has settled the story scope.".into()),
+        }
+    }
+
+    #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+    async fn a_story_split_question_records_its_actual_parent_and_allocated_identities() {
+        let (temp, engine, server) = ready_story_split(story_set_value(), vec![]).await;
+        let outcome = engine.run(close_backlog()).await.unwrap();
+        let crate::engine::Outcome::Drafted {
+            documents,
+            questions,
+        } = outcome
+        else {
+            panic!("actual story split outcome")
+        };
+        assert_eq!(questions, vec!["Q-BLG-001"]);
+        assert!(documents.contains(&"backlog/stories/STORY-001.md".into()));
+        let root = temp.path().join("project");
+        let project = Project::load(&root).unwrap();
+        assert_eq!(project.backlog.epics[0].id, "E-001");
+        assert_eq!(project.backlog.stories[0].id, "STORY-001");
+        assert_eq!(
+            project.layer_state(Layer::Backlog),
+            crate::LayerState::Playback
+        );
+        let row = project
+            .questions
+            .items
+            .iter()
+            .find(|q| q.id == "Q-BLG-001")
+            .unwrap();
+        assert!(
+            row.extra.contains_key("generation_operation"),
+            "story split questions need their actual committed planning parent"
+        );
+        assert!(
+            crate::knowledge::store::Store::open_read(&root)
+                .unwrap()
+                .generated_question_pair(&row.id, "backlog")
+                .is_ok()
+        );
+        let raw = fs::read_to_string(root.join(crate::project::IDS)).unwrap();
+        let stored = crate::ids::Ids::parse(crate::project::IDS, &raw).unwrap();
+        assert_eq!(
+            stored, project.ids,
+            "the saved allocator includes every epic, story and question"
+        );
+        assert_eq!(server.requests().len(), 3);
+        assert!(server.failures().is_empty(), "{:?}", server.failures());
+    }
+
+    fn story_set_without_questions() -> serde_json::Value {
+        let mut value = story_set_value();
+        value["new_questions"] = json!([]);
+        value
+    }
+
+    #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+    async fn story_split_publication_recovers_every_file_candidate_id_and_layer_boundary() {
+        for has_questions in [true, false] {
+            let last = if has_questions { 14 } else { 12 };
+            for point in 0..=last {
+                let value = if has_questions {
+                    story_set_value()
+                } else {
+                    story_set_without_questions()
+                };
+                let (temp, engine, server) = ready_story_split(value.clone(), vec![]).await;
+                let root = temp.path().join("project");
+                let store = crate::knowledge::store::Store::open_read(&root).unwrap();
+                let old = store
+                    .generated_question_pair("Q-VIS-001", "vision")
+                    .unwrap();
+                drop(store);
+                *engine.inner.publication_fault.lock().unwrap() = Some(("backlog".into(), point));
+                assert!(
+                    engine.run(close_backlog()).await.is_err(),
+                    "questions={has_questions} point={point}"
+                );
+                let path = root.join(".qboot/execution/publication.json");
+                let pending = fs::read(&path).unwrap();
+                let frozen: serde_json::Value = serde_json::from_slice(&pending).unwrap();
+                let outputs = frozen["body"]["writes"].as_array().unwrap();
+                assert_eq!(outputs.len(), last - 1);
+                let readonly = Engine::open(&root, true).unwrap();
+                assert_eq!(fs::read(&path).unwrap(), pending);
+                drop(readonly);
+                drop(engine);
+                let recovered = Engine::open(&root, false).unwrap();
+                assert!(!crate::execution::publication::pending(&root));
+                for output in outputs {
+                    assert_eq!(
+                        fs::read(root.join(output["path"].as_str().unwrap())).unwrap(),
+                        output["content"].as_str().unwrap().as_bytes()
+                    );
+                }
+                let project = Project::load(&root).unwrap();
+                assert_eq!(
+                    project.layer_state(Layer::Backlog),
+                    crate::LayerState::Playback
+                );
+                assert_eq!(project.backlog.stories[0].id, "STORY-001");
+                assert_eq!(project.backlog.epics[0].id, "E-001");
+                assert_eq!(
+                    project.state.get(Layer::Backlog).overrides.len(),
+                    1,
+                    "the genuine forced-close reason is retained"
+                );
+                let rec = &project.state.review[crate::planning::STORE];
+                assert_eq!(rec.status, crate::review::ReviewStatus::Accepted);
+                let ledger: crate::review::Ledger = toml::from_str(
+                    &fs::read_to_string(root.join(crate::review::ledger_path(&rec.run_id)))
+                        .unwrap(),
+                )
+                .unwrap();
+                assert_eq!(ledger.kind, "story_set");
+                assert_eq!(ledger.scope, "backlog");
+                for document in frozen["body"]["document"]["documents"].as_array().unwrap() {
+                    assert_eq!(
+                        project.state.review[document.as_str().unwrap()].run_id,
+                        rec.run_id
+                    );
+                }
+                assert!(matches!(
+                    recovered
+                        .publish_reviewed_stories(value, ledger, None)
+                        .unwrap(),
+                    crate::engine::Outcome::Drafted { .. }
+                ));
+                let store = crate::knowledge::store::Store::open_read(&root).unwrap();
+                assert_eq!(
+                    store
+                        .generated_question_pair("Q-VIS-001", "vision")
+                        .unwrap(),
+                    old
+                );
+                if has_questions {
+                    assert!(
+                        store
+                            .generated_question_pair("Q-BLG-001", "backlog")
+                            .is_ok()
+                    );
+                }
+                let journal =
+                    fs::read_to_string(root.join(crate::knowledge::store::generations::JOURNAL))
+                        .unwrap();
+                let receipt: serde_json::Value =
+                    serde_json::from_str(journal.lines().last().unwrap()).unwrap();
+                assert_eq!(
+                    receipt["body"]["pairs"].as_object().unwrap().len(),
+                    usize::from(has_questions)
+                );
+                assert_eq!(server.requests().len(), 3);
+                assert!(server.failures().is_empty(), "{:?}", server.failures());
+            }
+        }
+    }
+
+    #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+    async fn a_historical_story_split_retry_preserves_later_answers_and_reopened_state() {
+        let value = story_set_value();
+        let (temp, engine, server) = ready_story_split(value.clone(), vec![]).await;
+        let outcome = engine.run(close_backlog()).await.unwrap();
+        let root = temp.path().join("project");
+        let project = Project::load(&root).unwrap();
+        let rec = &project.state.review[crate::planning::STORE];
+        let ledger: crate::review::Ledger = toml::from_str(
+            &fs::read_to_string(root.join(crate::review::ledger_path(&rec.run_id))).unwrap(),
+        )
+        .unwrap();
+        engine
+            .run(Command::Reopen {
+                layer: Layer::Backlog,
+            })
+            .await
+            .unwrap();
+        engine
+            .run(Command::SetAnswer {
+                scope: "backlog".into(),
+                qid: "Q-BLG-001".into(),
+                answer: "Pilot user".into(),
+            })
+            .await
+            .unwrap();
+        let paths = [
+            QUESTIONS,
+            crate::project::IDS,
+            crate::project::STATE,
+            "docs/interview/backlog/adhoc.md",
+            crate::planning::STORE,
+            "backlog/stories/STORY-001.md",
+            crate::knowledge::store::generations::JOURNAL,
+            crate::knowledge::store::generations::CHECKPOINT,
+        ];
+        let before: Vec<_> = paths
+            .iter()
+            .map(|p| fs::read(root.join(p)).unwrap())
+            .collect();
+        let retry = engine
+            .publish_reviewed_stories(value, ledger, None)
+            .unwrap();
+        assert_eq!(
+            serde_json::to_value(retry).unwrap(),
+            serde_json::to_value(outcome).unwrap()
+        );
+        for (path, bytes) in paths.iter().zip(before) {
+            assert_eq!(fs::read(root.join(path)).unwrap(), bytes);
+        }
+        assert_eq!(server.requests().len(), 3);
+    }
+
+    #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+    async fn authored_and_verified_critic_split_questions_keep_their_shared_real_parent() {
+        let critique=json!({"lens":"scope","findings":[{"severity":"blocking","claim":"Invitation cancellation needs an explicit decision.","evidence":{"kind":"excerpt","doc":"backlog/stories/STORY-001.md","excerpt":"Invite a pilot"},"question_for_user":framed_value()}]}).to_string();
+        for authored in [true, false] {
+            let value = if authored {
+                story_set_value()
+            } else {
+                story_set_without_questions()
+            };
+            let (temp, engine, server) =
+                ready_story_split(value, vec![ScriptedCall::new("reviewer", &critique)]).await;
+            let root = temp.path().join("project");
+            let config = fs::read_to_string(root.join("qboot.toml"))
+                .unwrap()
+                .replace("story_set=[]", "story_set=[\"scope\"]");
+            engine.write("qboot.toml", config.as_bytes()).unwrap();
+            engine.run(Command::Reload).await.unwrap();
+            let outcome = engine.run(close_backlog()).await.unwrap();
+            let crate::engine::Outcome::Drafted { questions, .. } = outcome else {
+                panic!("actual planning outcome")
+            };
+            assert_eq!(questions.len(), usize::from(authored));
+            let project = Project::load(&root).unwrap();
+            let rows: Vec<_> = project
+                .questions
+                .items
+                .iter()
+                .filter(|q| q.layer == "backlog")
+                .collect();
+            assert_eq!(rows.len(), usize::from(authored) + 1);
+            let critic = rows.last().unwrap();
+            assert!(critic.extra.contains_key("review_finding"));
+            assert!(critic.extra.contains_key("review_source_run"));
+            let store = crate::knowledge::store::Store::open_read(&root).unwrap();
+            for row in &rows {
+                assert!(store.generated_question_pair(&row.id, "backlog").is_ok());
+            }
+            if authored {
+                assert_eq!(
+                    rows[0].extra["generation_operation"],
+                    critic.extra["generation_operation"]
+                );
+            }
+            assert_eq!(server.requests().len(), 4);
+            assert!(server.failures().is_empty(), "{:?}", server.failures());
+        }
+    }
+
+    fn split_replacement_values() -> (serde_json::Value, serde_json::Value) {
+        let mut first = story_set_value();
+        let mut other = first["stories"][0].clone();
+        other["key"] = json!("tmp:3");
+        other["title"] = json!("Confirm a pilot invitation");
+        other["walking_skeleton"] = json!(false);
+        other["screens"] = json!(["confirm"]);
+        first["stories"].as_array_mut().unwrap().push(other);
+        let mut next = story_set_without_questions();
+        let mut added = next["stories"][0].clone();
+        added["key"] = json!("tmp:3");
+        added["title"] = json!("Resend a pilot invitation");
+        added["walking_skeleton"] = json!(false);
+        added["screens"] = json!(["resend"]);
+        added["depends_on"] = json!(["tmp:2"]);
+        next["stories"].as_array_mut().unwrap().push(added);
+        (first, next)
+    }
+
+    async fn ready_story_replacement() -> (tempfile::TempDir, Engine, MockServer) {
+        let (first, next) = split_replacement_values();
+        let fixture = ready_story_split(
+            first,
+            vec![ScriptedCall::new("story-splitter", &next.to_string())],
+        )
+        .await;
+        fixture.1.run(close_backlog()).await.unwrap();
+        let root = fixture.0.path().join("project");
+        let path = crate::planning::story_path("STORY-001");
+        let text = fs::read_to_string(root.join(&path)).unwrap();
+        let text = crate::planning::replace_section(
+            &text,
+            "Out of scope",
+            "Keep existing pilot accounts.",
+        );
+        fs::write(root.join(path), text).unwrap();
+        fixture.1.run(Command::Reload).await.unwrap();
+        fixture
+    }
+
+    #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+    async fn a_story_resplit_recovers_every_removal_boundary_without_losing_human_sections_or_reusing_ids()
+     {
+        for point in 0..=14 {
+            let (temp, engine, server) = ready_story_replacement().await;
+            let root = temp.path().join("project");
+            let removed = "backlog/stories/STORY-002.md";
+            let original = fs::read(root.join(removed)).unwrap();
+            let store = crate::knowledge::store::Store::open_read(&root).unwrap();
+            let pair = store
+                .generated_question_pair("Q-BLG-001", "backlog")
+                .unwrap();
+            drop(store);
+            *engine.inner.publication_fault.lock().unwrap() = Some(("backlog".into(), point));
+            assert!(engine.run(Command::Split).await.is_err(), "point={point}");
+            let pending = fs::read(root.join(".qboot/execution/publication.json")).unwrap();
+            let frozen: serde_json::Value = serde_json::from_slice(&pending).unwrap();
+            let outputs = frozen["body"]["writes"].as_array().unwrap();
+            assert_eq!(outputs.len(), 12);
+            assert_eq!(frozen["body"]["removals"].as_array().unwrap().len(), 1);
+            drop(engine);
+            let recovered = Engine::open(&root, false).unwrap();
+            for output in outputs {
+                assert_eq!(
+                    fs::read(root.join(output["path"].as_str().unwrap())).unwrap(),
+                    output["content"].as_str().unwrap().as_bytes()
+                );
+            }
+            assert!(!root.join(removed).exists());
+            let project = Project::load(&root).unwrap();
+            assert_eq!(
+                project
+                    .backlog
+                    .stories
+                    .iter()
+                    .map(|s| s.id.as_str())
+                    .collect::<Vec<_>>(),
+                vec!["STORY-001", "STORY-003"]
+            );
+            assert_eq!(project.backlog.stories[1].depends_on, vec!["STORY-001"]);
+            assert_eq!(project.backlog.epics[0].id, "E-001");
+            let kept = crate::planning::StoryDoc::read(&project, "STORY-001").unwrap();
+            assert!(kept.text.contains("Keep existing pilot accounts."));
+            let hash = crate::hash::sha256_hex(&original);
+            assert_eq!(
+                fs::read(root.join(format!(".qboot/knowledge/objects/{hash}"))).unwrap(),
+                original
+            );
+            assert!(project.state.project.artifact_removals.contains(removed));
+            assert!(!project.state.project.artifact_writes.contains_key(removed));
+            assert_eq!(
+                crate::knowledge::store::Store::open_read(&root)
+                    .unwrap()
+                    .generated_question_pair("Q-BLG-001", "backlog")
+                    .unwrap(),
+                pair
+            );
+            assert_eq!(
+                recovered.project().layer_state(Layer::Backlog),
+                crate::LayerState::Playback
+            );
+            assert_eq!(server.requests().len(), 4);
+            assert!(server.failures().is_empty(), "{:?}", server.failures());
+        }
+    }
+
+    #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+    async fn foreign_story_edits_and_missing_originals_block_all_remaining_split_writes() {
+        for damage in [
+            "removed_story",
+            "kept_story",
+            "retained_original",
+            "payload",
+        ] {
+            let (temp, engine, server) = ready_story_replacement().await;
+            let root = temp.path().join("project");
+            *engine.inner.publication_fault.lock().unwrap() = Some(("backlog".into(), 0));
+            assert!(engine.run(Command::Split).await.is_err());
+            let path = root.join(".qboot/execution/publication.json");
+            let pending = fs::read(&path).unwrap();
+            let frozen: serde_json::Value = serde_json::from_slice(&pending).unwrap();
+            let outputs = frozen["body"]["writes"].as_array().unwrap();
+            match damage {
+                "removed_story" | "kept_story" => {
+                    let target = if damage == "removed_story" {
+                        "backlog/stories/STORY-002.md"
+                    } else {
+                        "backlog/stories/STORY-001.md"
+                    };
+                    let text =
+                        fs::read_to_string(root.join(target)).unwrap() + "\nLater operator edits\n";
+                    fs::write(root.join(target), text).unwrap();
+                }
+                "retained_original" => {
+                    let hash = frozen["body"]["removals"][0]["before"]["sha256"]
+                        .as_str()
+                        .unwrap();
+                    fs::remove_file(root.join(format!(".qboot/knowledge/objects/{hash}"))).unwrap();
+                }
+                _ => {
+                    fs::remove_file(
+                        root.join(outputs.last().unwrap()["payload"].as_str().unwrap()),
+                    )
+                    .unwrap();
+                }
+            }
+            let before: Vec<_> = outputs
+                .iter()
+                .map(|o| fs::read(root.join(o["path"].as_str().unwrap())).ok())
+                .collect();
+            let removed_before = fs::read(root.join("backlog/stories/STORY-002.md")).unwrap();
+            let intent = crate::execution::publication::round::Intent::load(&root)
+                .unwrap()
+                .unwrap();
+            assert!(intent.apply(&root, |_| Ok(())).is_err(), "{damage}");
+            for (output, bytes) in outputs.iter().zip(before) {
+                assert_eq!(
+                    fs::read(root.join(output["path"].as_str().unwrap())).ok(),
+                    bytes,
+                    "{damage}"
+                );
+            }
+            assert_eq!(
+                fs::read(root.join("backlog/stories/STORY-002.md")).unwrap(),
+                removed_before
+            );
+            assert_eq!(fs::read(path).unwrap(), pending);
+            assert_eq!(server.requests().len(), 4);
+        }
+    }
+
+    #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+    async fn a_story_split_cannot_adopt_an_uploaded_file_as_backlog_write_authority() {
+        let (temp, engine, server) = ready_story_split(story_set_without_questions(), vec![]).await;
+        let root = temp.path().join("project");
+        let path = root.join(crate::planning::STORE);
+        fs::create_dir_all(path.parent().unwrap()).unwrap();
+        let original = b"# Operator reference, not an adopted backlog\n";
+        fs::write(&path, original).unwrap();
+        engine.run(Command::Reload).await.unwrap();
+        let result = engine.run(close_backlog()).await;
+        assert!(
+            result.is_err(),
+            "An observed upload cannot grant canonical backlog write authority: {result:?}"
+        );
+        assert_eq!(fs::read(path).unwrap(), original);
+        assert_eq!(
+            server.requests().len(),
+            2,
+            "refuse before the story-splitter call"
+        );
+        assert_eq!(server.remaining(), 1);
+        assert!(!root.join("backlog/stories/STORY-001.md").exists());
+    }
+
+    #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+    async fn an_explicit_story_split_override_preserves_its_actual_review_and_close_reason() {
+        let value = story_set_value();
+        let mut repaired = value.clone();
+        repaired["stories"][0]["outcome"] = json!("the pilot can sign in to the application");
+        let critique=json!({"lens":"scope","findings":[{"severity":"blocking","claim":"The invitation wording needs owner review.","evidence":{"kind":"excerpt","doc":"backlog/stories/STORY-001.md","excerpt":"Invite a pilot"},"fix":"Confirm the pilot invitation label with the owner."}]}).to_string();
+        let (temp, engine, server) = ready_story_split(
+            value,
+            vec![
+                ScriptedCall::new("reviewer", &critique),
+                ScriptedCall::new("repairer", &repaired.to_string()),
+                ScriptedCall::new("reviewer", &critique),
+            ],
+        )
+        .await;
+        let root = temp.path().join("project");
+        let config = fs::read_to_string(root.join("qboot.toml"))
+            .unwrap()
+            .replace("story_set=[]", "story_set=[\"scope\"]");
+        engine.write("qboot.toml", config.as_bytes()).unwrap();
+        engine.run(Command::Reload).await.unwrap();
+        let outcome = engine.run(close_backlog()).await.unwrap();
+        let crate::engine::Outcome::Escalated { run_id, .. } = outcome else {
+            panic!("expected an actual critique-only escalation")
+        };
+        let reason = "The pilot owner confirms this invitation label.";
+        let outcome = engine
+            .run(Command::ResolveEscalation {
+                run_id: run_id.clone(),
+                action: crate::conduct::EscalationAction::AcceptOverride {
+                    reason: reason.into(),
+                },
+            })
+            .await
+            .unwrap();
+        assert!(matches!(outcome, crate::engine::Outcome::Drafted { .. }));
+        let project = Project::load(&root).unwrap();
+        let rec = &project.state.review[crate::planning::STORE];
+        assert_eq!(rec.status, crate::review::ReviewStatus::Overridden);
+        assert_eq!(rec.reason.as_deref(), Some(reason));
+        assert_eq!(rec.run_id, run_id);
+        assert_eq!(
+            project.layer_state(Layer::Backlog),
+            crate::LayerState::Playback
+        );
+        assert_eq!(
+            project.state.get(Layer::Backlog).overrides[0].reason,
+            "The owner has settled the story scope."
+        );
+        assert!(
+            crate::knowledge::store::Store::open_read(&root)
+                .unwrap()
+                .generated_question_pair("Q-BLG-001", "backlog")
+                .is_ok()
+        );
+        assert_eq!(server.requests().len(), 6);
+        assert!(server.failures().is_empty(), "{:?}", server.failures());
+    }
+
+    #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+    async fn a_split_with_missing_original_story_subjects_fails_even_with_a_consistent_envelope_checksum()
+     {
+        let (temp, engine, server) = ready_story_replacement().await;
+        let root = temp.path().join("project");
+        *engine.inner.publication_fault.lock().unwrap() = Some(("backlog".into(), 0));
+        assert!(engine.run(Command::Split).await.is_err());
+        let path = root.join(".qboot/execution/publication.json");
+        let mut frozen: serde_json::Value =
+            serde_json::from_slice(&fs::read(&path).unwrap()).unwrap();
+        let outputs = frozen["body"]["writes"].as_array().unwrap().clone();
+        let before: Vec<_> = outputs
+            .iter()
+            .map(|o| fs::read(root.join(o["path"].as_str().unwrap())).ok())
+            .collect();
+        frozen["body"]["split"]["files"]
+            .as_object_mut()
+            .unwrap()
+            .remove("backlog/stories/STORY-001.md");
+        let body: crate::execution::publication::round::Intent =
+            serde_json::from_value(frozen["body"].clone()).unwrap();
+        frozen["sha256"] = json!(crate::hash::sha256_hex(&serde_json::to_vec(&body).unwrap()));
+        fs::write(&path, serde_json::to_vec(&frozen).unwrap()).unwrap();
+        let result = crate::execution::publication::round::Intent::load(&root);
+        assert!(
+            matches!(result,Err(ref e) if e.to_string().contains("every original story file")),
+            "a checksum cannot confer a complete source population"
+        );
+        for (output, bytes) in outputs.iter().zip(before) {
+            assert_eq!(
+                fs::read(root.join(output["path"].as_str().unwrap())).ok(),
+                bytes
+            );
+        }
+        assert_eq!(server.requests().len(), 4);
+    }
+
+    #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+    async fn retained_story_rendering_refuses_unknown_links_without_allocating_ids_or_panicking() {
+        let (temp, engine, server) = ready_story_split(story_set_without_questions(), vec![]).await;
+        let root = temp.path().join("project");
+        let (inputs, _) = crate::planning::split_inputs::SplitInputs::capture(
+            &engine.project(),
+            &mut crate::execution::publication::batch::ReadBudget::new(128 * 1024 * 1024),
+        )
+        .unwrap();
+        for link in ["epic", "depends_on", "duplicate"] {
+            let mut value = story_set_without_questions();
+            match link {
+                "epic" => value["stories"][0]["epic"] = json!("tmp:99"),
+                "depends_on" => value["stories"][0]["depends_on"] = json!(["tmp:99"]),
+                _ => value["stories"][0]["key"] = json!("tmp:1"),
+            };
+            let set = serde_json::from_value(value).unwrap();
+            let mut ids = engine.project().ids.clone();
+            let before = ids.clone();
+            assert!(inputs.documents(&set, &mut ids).is_err(), "{link}");
+            assert_eq!(ids, before);
+            assert!(!root.join("backlog/stories/STORY-001.md").exists());
+        }
+        assert_eq!(server.requests().len(), 2);
+        assert_eq!(server.remaining(), 1);
+    }
+
+    #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+    async fn observing_an_uploaded_document_does_not_grant_publication_write_authority() {
+        let (temp, engine, server) = ready_draft(document_value(), vec![]).await;
+        let root = temp.path().join("project");
+        let mut reference = document_value();
+        reference["new_questions"] = json!([]);
+        reference["documents"][0]["sections"][0]["blocks"][0]["traces"] = json!(["R-VIS-001"]);
+        let reference: crate::docs::SpecDraft = serde_json::from_value(reference).unwrap();
+        let original = crate::docs::render("vision", &reference.documents[0], 1);
+        let path = root.join("docs/vision.md");
+        fs::write(&path, &original).unwrap();
+        let prompt = root.join(".qboot/prompts/spec-writer.md");
+        let text = fs::read_to_string(&prompt).unwrap();
+        let text=text.replacen("\n+++\n","\n[[slot]]\nname='Uploaded reference'\nsource='file:docs/vision.md'\npriority=1\n+++\n",1);
+        fs::write(prompt, text).unwrap();
+        engine.run(Command::Reload).await.unwrap();
+        assert!(!engine.project().registered_artifact("docs/vision.md"));
+        let result = engine
+            .run(Command::Draft {
+                layer: Layer::Vision,
+            })
+            .await;
+        assert!(
+            matches!(result,Err(ref e) if e.to_string().contains("uploaded source")),
+            "An observed reference cannot grant write authority: {result:?}"
+        );
+        assert_eq!(fs::read_to_string(path).unwrap(), original);
+        assert!(!crate::execution::publication::pending(&root));
+        let requests = server.requests();
+        assert_eq!(requests.len(), 4);
+        assert!(
+            requests
+                .last()
+                .unwrap()
+                .messages()
+                .iter()
+                .any(|(_, text)| text.contains("Uploaded reference") && text.contains(&original)),
+            "the reference must actually have been read and witnessed in the model call"
+        );
         assert!(server.failures().is_empty(), "{:?}", server.failures());
     }
 }

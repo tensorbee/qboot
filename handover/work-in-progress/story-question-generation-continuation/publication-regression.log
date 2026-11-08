@@ -1,0 +1,92 @@
+   Compiling qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+   Compiling qboot-testkit v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-testkit)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 5.74s
+     Running unittests src/lib.rs (target/debug/deps/qboot_core-42371714ff1a0ef5)
+
+running 70 tests
+test conduct::question_publication::tests::a_document_with_no_new_questions_commits_no_placeholder_pairs ... ok
+test conduct::question_publication::tests::a_document_history_collision_refuses_before_another_model_call ... ok
+test conduct::question_publication::tests::a_document_question_records_its_actual_reviewed_generation ... ok
+test conduct::question_publication::tests::a_foreign_diagram_edit_blocks_all_further_removal_publication ... ok
+test conduct::question_publication::tests::a_historical_analysis_retry_preserves_later_answers_and_its_original_summary ... ok
+test conduct::question_publication::tests::a_foreign_document_edit_blocks_every_remaining_publication_output ... ok
+test conduct::question_publication::tests::a_framed_finding_records_its_actual_reviewed_generation ... ok
+test conduct::question_publication::tests::a_foreign_glob_member_blocks_recovery_after_a_diagram_removal ... ok
+test conduct::question_publication::tests::a_historical_framing_retry_preserves_later_answers_and_does_not_reframe ... ok
+test conduct::question_publication::tests::a_historical_document_retry_preserves_later_answers_and_reopened_state ... ok
+test conduct::question_publication::tests::a_historical_story_split_retry_preserves_later_answers_and_reopened_state ... ok
+test conduct::question_publication::tests::a_missing_later_payload_blocks_all_further_round_writes ... ok
+test conduct::question_publication::tests::a_historical_story_wireframe_retry_preserves_later_answers_and_its_outcome ... ok
+test conduct::question_publication::tests::a_linked_removed_diagram_never_deletes_its_outside_target ... ok
+test conduct::question_publication::tests::a_missing_intent_cannot_adopt_a_previously_absent_removal_target ... ok
+test conduct::question_publication::tests::a_missing_retained_removal_original_blocks_all_further_writes ... ok
+test conduct::question_publication::tests::a_playback_question_records_its_actual_reviewed_generation ... ok
+test conduct::question_publication::tests::a_real_legacy_over_budget_intent_recovers_without_repeating_completed_writes ... ok
+test conduct::question_publication::tests::a_reviewed_round_records_the_actual_generated_pair ... ok
+test conduct::question_publication::tests::a_redraft_keeps_its_real_review_run_but_commits_a_new_revision_operation ... ok
+test conduct::question_publication::tests::a_round_cannot_adopt_an_after_target_before_installing_its_intent ... ok
+test conduct::question_publication::tests::a_reviewed_glob_recovers_after_its_own_canonical_removal ... ok
+test conduct::question_publication::tests::a_story_split_cannot_adopt_an_uploaded_file_as_backlog_write_authority ... ok
+test conduct::question_publication::tests::a_valid_replacement_pair_cannot_borrow_an_older_operation ... ok
+test conduct::question_publication::tests::a_story_split_question_records_its_actual_parent_and_allocated_identities ... ok
+test conduct::question_publication::tests::adding_a_contradiction_cannot_adopt_foreign_notes_in_an_existing_adhoc_round ... ok
+test conduct::question_publication::tests::an_analysis_contradiction_records_its_actual_reviewed_generation ... ok
+test conduct::question_publication::tests::an_analysis_with_no_new_questions_commits_no_placeholder_pairs ... ok
+test conduct::question_publication::tests::an_explicit_analysis_override_publishes_its_actual_review_and_repaired_summary ... ok
+test conduct::question_publication::tests::an_empty_generation_and_a_decorated_contradiction_preserve_actual_producer_bytes ... ok
+test conduct::question_publication::tests::an_explicit_question_review_override_keeps_its_real_authority ... ok
+test conduct::question_publication::tests::an_explicit_document_override_retains_the_real_status_and_reason ... ok
+test conduct::question_publication::tests::an_explicit_story_wireframe_override_preserves_the_real_review_and_reason ... ok
+test conduct::question_publication::tests::an_oversized_read_population_cannot_leave_a_round_permanently_pending ... ok
+test conduct::question_publication::tests::analysis_of_a_real_adhoc_question_does_not_invent_a_numbered_round ... ok
+test conduct::question_publication::tests::an_interrupted_reviewed_round_recovers_without_repeating_the_model ... ok
+test conduct::question_publication::tests::a_retained_diagram_redraw_recovers_its_history_and_notes ... ok
+test conduct::question_publication::tests::architecture_documents_publish_real_adr_ids_and_complete_review_records ... ok
+test conduct::question_publication::tests::author_and_verified_critic_document_questions_share_one_frozen_transition ... ok
+test conduct::question_publication::tests::a_story_resplit_recovers_every_removal_boundary_without_losing_human_sections_or_reusing_ids ... ok
+test conduct::question_publication::tests::authored_and_verified_critic_split_questions_keep_their_shared_real_parent ... ok
+test conduct::question_publication::tests::analysis_question_publication_recovers_every_output_with_its_real_review ... ok
+test conduct::question_publication::tests::changed_framing_source_evidence_blocks_every_remaining_publication_write ... ok
+test conduct::question_publication::tests::authored_and_verified_critic_story_questions_share_their_real_parent ... ok
+test conduct::question_publication::tests::architecture_document_recovery_preserves_adr_allocation_at_every_output has been running for over 60 seconds
+test conduct::question_publication::tests::changed_story_readiness_evidence_blocks_all_remaining_wireframe_writes ... ok
+test conduct::question_publication::tests::damaged_generation_evidence_stops_before_any_additional_output has been running for over 60 seconds
+test conduct::question_publication::tests::diagram_removals_recover_every_write_delete_and_checkpoint_boundary has been running for over 60 seconds
+test conduct::question_publication::tests::damaged_generation_evidence_stops_before_any_additional_output ... ok
+test conduct::question_publication::tests::document_publication_recovers_every_output_candidate_review_and_layer_transition has been running for over 60 seconds
+test conduct::question_publication::tests::document_questions_cannot_lose_the_same_drafts_adr_allocation ... ok
+test conduct::question_publication::tests::dropped_diagrams_commit_with_their_exact_retained_predecessors ... ok
+test conduct::question_publication::tests::existing_foreign_diagram_history_refuses_before_the_redraw_model_call ... ok
+test conduct::question_publication::tests::architecture_document_recovery_preserves_adr_allocation_at_every_output ... ok
+test conduct::question_publication::tests::foreign_story_edits_and_missing_originals_block_all_remaining_split_writes has been running for over 60 seconds
+test conduct::question_publication::tests::foreign_story_wireframe_history_is_preserved_before_another_model_call ... ok
+test conduct::question_publication::tests::foreign_story_edits_and_missing_originals_block_all_remaining_split_writes ... ok
+test conduct::question_publication::tests::generated_membership_is_required_even_for_registered_rows_and_retained_pairs ... ok
+test conduct::question_publication::tests::framed_question_publication_recovers_every_output_and_retained_candidate has been running for over 60 seconds
+test conduct::question_publication::tests::generation_and_complete_round_recover_at_every_output_boundary has been running for over 60 seconds
+test conduct::question_publication::tests::document_publication_recovers_every_output_candidate_review_and_layer_transition ... ok
+test conduct::question_publication::tests::diagram_removals_recover_every_write_delete_and_checkpoint_boundary ... ok
+test conduct::question_publication::tests::known_generation_head_is_required_and_reads_stay_on_the_held_project_root ... ok
+test conduct::question_publication::tests::ordinary_projects_are_not_activated_and_copied_pairs_do_not_create_membership has been running for over 60 seconds
+test conduct::question_publication::tests::ordinary_projects_are_not_activated_and_copied_pairs_do_not_create_membership ... ok
+test conduct::question_publication::tests::playback_generation_recovers_every_output_without_redrawing has been running for over 60 seconds
+test conduct::question_publication::tests::playback_retry_preserves_later_answers_and_its_original_outcome ... ok
+test conduct::question_publication::tests::playback_with_no_questions_commits_no_placeholder_pairs ... ok
+test conduct::question_publication::tests::resetting_a_journal_and_checkpoint_cannot_reinitialize_known_generation_history ... ok
+test conduct::question_publication::tests::retrying_a_committed_generation_acknowledges_without_restoring_old_answers ... ok
+test conduct::question_publication::tests::framed_question_publication_recovers_every_output_and_retained_candidate ... ok
+test conduct::question_publication::tests::same_run_redraft_recovers_its_own_candidate_history_and_final_state has been running for over 60 seconds
+test conduct::question_publication::tests::story_split_publication_recovers_every_file_candidate_id_and_layer_boundary has been running for over 60 seconds
+test conduct::question_publication::tests::same_run_redraft_recovers_its_own_candidate_history_and_final_state ... ok
+test conduct::question_publication::tests::generation_and_complete_round_recover_at_every_output_boundary ... ok
+test conduct::question_publication::tests::story_wireframe_publication_recovers_every_output_and_actual_backlog_transition has been running for over 60 seconds
+test conduct::question_publication::tests::playback_generation_recovers_every_output_without_redrawing ... ok
+test conduct::question_publication::tests::story_wireframe_questions_record_their_actual_generation_and_draft_outcome ... ok
+test conduct::question_publication::tests::story_wireframe_redraw_and_removal_recover_every_scoped_history_boundary has been running for over 60 seconds
+test conduct::question_publication::tests::wireframe_readiness_freezes_other_required_stories_and_refuses_missing_subjects ... ok
+test conduct::question_publication::tests::story_wireframe_redraw_and_removal_recover_every_scoped_history_boundary ... ok
+test conduct::question_publication::tests::story_split_publication_recovers_every_file_candidate_id_and_layer_boundary ... ok
+test conduct::question_publication::tests::story_wireframe_publication_recovers_every_output_and_actual_backlog_transition ... ok
+
+test result: ok. 70 passed; 0 failed; 0 ignored; 0 measured; 386 filtered out; finished in 1183.44s
+

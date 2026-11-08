@@ -260,11 +260,52 @@ fn identity(title: &str) -> String {
 }
 
 pub fn apply_stories(project: &Project, set: &StorySet, at: &str) -> (Changes, Vec<String>) {
+    apply_stories_with_review_questions(project, set, at, &[])
+}
+
+pub(crate) fn apply_stories_with_review_questions(
+    project: &Project,
+    set: &StorySet,
+    at: &str,
+    review_questions: &[(crate::playback::DiagramNewQuestion, Extra)],
+) -> (Changes, Vec<String>) {
     let mut ids = project.ids.clone();
+    let (mut changes, backlog) = story_documents(&project.backlog, set, &mut ids, |id| {
+        StoryDoc::read(project, id)
+    });
+    let mut p = project.clone();
+    let mut builder = crate::playback::QuestionBuilder::new(&mut p, &mut ids, "backlog");
+    let (_, questions) = builder.add(&set.new_questions, "review", |_| Extra::new());
+    let prompts: Vec<_> = review_questions.iter().map(|(q, _)| q.clone()).collect();
+    builder.add(&prompts, "review", |index| {
+        review_questions[index].1.clone()
+    });
+    builder.finish(at, &mut changes);
+    if let Some((_, content)) = changes
+        .files
+        .iter_mut()
+        .find(|(path, _)| path == crate::project::IDS)
+    {
+        *content = ids.write();
+    } else {
+        changes
+            .files
+            .push((crate::project::IDS.into(), ids.write()));
+    }
+    save_backlog(&mut changes, &backlog);
+    (changes, questions)
+}
+
+/// Pure document/identity producer, reused with retained originals during replay.
+pub(crate) fn story_documents(
+    before: &Backlog,
+    set: &StorySet,
+    ids: &mut crate::ids::Ids,
+    mut read: impl FnMut(&str) -> Option<StoryDoc>,
+) -> (Changes, Backlog) {
     let mut keys = BTreeMap::new();
     for epic in &set.epics {
-        let existing = project
-            .backlog
+        let existing = before
             .epics
             .iter()
             .find(|e| identity(&e.title) == identity(&epic.title));
@@ -274,8 +315,7 @@ pub fn apply_stories(project: &Project, set: &StorySet, at: &str) -> (Changes, V
         );
     }
     for story in &set.stories {
-        let existing = project
-            .backlog
+        let existing = before
             .stories
             .iter()
             .find(|s| identity(&s.title) == identity(&story.title));
@@ -285,7 +325,7 @@ pub fn apply_stories(project: &Project, set: &StorySet, at: &str) -> (Changes, V
         );
     }
     let mut backlog = Backlog {
-        extra: project.backlog.extra.clone(),
+        extra: before.extra.clone(),
         ..Backlog::default()
     };
     let mut changes = Changes::default();
@@ -294,8 +334,7 @@ pub fn apply_stories(project: &Project, set: &StorySet, at: &str) -> (Changes, V
             id: keys[&epic.key].clone(),
             title: epic.title.clone(),
             traces: epic.traces.clone(),
-            extra: project
-                .backlog
+            extra: before
                 .epics
                 .iter()
                 .find(|e| e.id == keys[&epic.key])
@@ -305,7 +344,7 @@ pub fn apply_stories(project: &Project, set: &StorySet, at: &str) -> (Changes, V
     for (rank, story) in set.stories.iter().enumerate() {
         let id = keys[&story.key].clone();
         let epic = keys[&story.epic].clone();
-        let existing = project.backlog.stories.iter().find(|s| s.id == id);
+        let existing = before.stories.iter().find(|s| s.id == id);
         let mut text = format!(
             "<!-- qboot:story id={id} epic={epic} -->\n# {id} {}\nTraces: [{}]\n\nAs a {}, I want {}, so that {}. [{}]\n\n## Acceptance criteria\n",
             story.title,
@@ -334,7 +373,7 @@ pub fn apply_stories(project: &Project, set: &StorySet, at: &str) -> (Changes, V
             ));
         }
         text.push_str("\n## Test list\n\n## Out of scope\n\n## Open questions\n\n## Tasks\n");
-        if let Some(old) = existing.and_then(|s| StoryDoc::read(project, &s.id)) {
+        if let Some(old) = existing.and_then(|s| read(&s.id)) {
             // Re-closing an interview can split the same logical story again.
             // Update its authored fields without erasing refinement or human sections.
             if let (Some(new_head), Some(old_head)) = (text.find("\n## "), old.text.find("\n## ")) {
@@ -368,29 +407,13 @@ pub fn apply_stories(project: &Project, set: &StorySet, at: &str) -> (Changes, V
     }
     // Removed stories remain historical in review artifacts; their IDs are never reassigned.
     changes.remove.extend(
-        project
-            .backlog
+        before
             .stories
             .iter()
             .filter(|s| !backlog.stories.iter().any(|next| next.id == s.id))
             .map(|s| super::story_path(&s.id)),
     );
-    let mut p = project.clone();
-    p.ids = ids.clone();
-    let (_, questions) = crate::playback::add_questions(
-        &mut p,
-        &mut ids,
-        "backlog",
-        &set.new_questions,
-        "review",
-        at,
-        &mut changes,
-    );
-    changes
-        .files
-        .push((crate::project::IDS.into(), ids.write()));
-    save_backlog(&mut changes, &backlog);
-    (changes, questions)
+    (changes, backlog)
 }
 
 pub fn save_backlog(changes: &mut Changes, backlog: &Backlog) {

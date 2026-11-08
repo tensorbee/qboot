@@ -1,0 +1,12 @@
+   Compiling qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+   Compiling qboot-testkit v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-testkit)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 10.06s
+     Running unittests src/lib.rs (target/debug/deps/qboot_core-42371714ff1a0ef5)
+
+running 3 tests
+test conduct::question_publication::tests::a_story_split_question_records_its_actual_parent_and_allocated_identities ... ok
+test conduct::question_publication::tests::a_historical_story_split_retry_preserves_later_answers_and_reopened_state ... ok
+test conduct::question_publication::tests::story_split_publication_recovers_every_file_candidate_id_and_layer_boundary ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 450 filtered out; finished in 38.51s
+
