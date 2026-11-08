@@ -1,0 +1,10 @@
+   Compiling qboot-check-launcher v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-check-launcher)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.63s
+     Running tests/bootstrap.rs (target/debug/deps/bootstrap-7b14a9a8ed6431de)
+
+running 2 tests
+test invalid_launch_never_runs_a_project_command ... ok
+test inherited_non_cloexec_file_and_socket_do_not_reach_the_command ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.25s
+

@@ -1,0 +1,9 @@
+   Compiling qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+error[E0432]: unresolved import `qboot_core::assurance`
+ --> crates/qboot-core/tests/assurance_registries.rs:4:18
+  |
+4 | use qboot_core::{assurance::ObservedAssurance, hash::sha256_hex, project::Project};
+  |                  ^^^^^^^^^ could not find `assurance` in `qboot_core`
+
+For more information about this error, try `rustc --explain E0432`.
+error: could not compile `qboot-core` (test "assurance_registries") due to 1 previous error

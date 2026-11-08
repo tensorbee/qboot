@@ -1,0 +1,35 @@
+   Compiling qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+   Compiling qboot-testkit v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-testkit)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 21.17s
+     Running unittests src/lib.rs (target/debug/deps/qboot_core-42371714ff1a0ef5)
+
+running 11 tests
+test runner::process::tests::a_missing_directory_fails_to_start ... ok
+test runner::process::tests::raw_argv_keeps_shell_text_literal_and_preserves_all_output_bytes ... FAILED
+test runner::process::tests::streams_lines_and_reports_exit_codes ... ok
+test runner::process::tests::colours_are_stripped ... ok
+test runner::process::tests::an_ordinary_large_line_within_the_stream_budget_is_preserved ... ok
+test runner::process::tests::a_long_unterminated_line_is_bounded_before_ui_delivery_and_cannot_pass ... ok
+test runner::process::tests::environment_is_cleaned_and_output_capped ... ok
+test runner::process::tests::continuous_output_still_observes_timeout_and_cancellation ... ok
+test runner::process::tests::raw_argv_missing_program_overflow_timeout_and_precancellation_never_pass ... ok
+test runner::process::tests::cancel_stops_the_command ... ok
+test runner::process::tests::a_hanging_command_and_its_children_are_killed_at_the_timeout ... ok
+
+failures:
+
+---- runner::process::tests::raw_argv_keeps_shell_text_literal_and_preserves_all_output_bytes stdout ----
+
+thread 'runner::process::tests::raw_argv_keeps_shell_text_literal_and_preserves_all_output_bytes' (7768535) panicked at crates/qboot-core/src/runner/process.rs:611:9:
+assertion `left == right` failed
+  left: []
+ right: [0, 255, 27, 91, 51, 49, 109, 114, 101, 100, 27, 91, 48, 109, 13, 10, 108, 97, 115, 116]
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    runner::process::tests::raw_argv_keeps_shell_text_literal_and_preserves_all_output_bytes
+
+test result: FAILED. 10 passed; 1 failed; 0 ignored; 0 measured; 512 filtered out; finished in 3.05s
+
+error: test failed, to rerun pass `-p qboot-core --lib`

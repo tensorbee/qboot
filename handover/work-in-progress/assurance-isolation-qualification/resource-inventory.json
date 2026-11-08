@@ -1,0 +1,80 @@
+{
+  "containers": [
+    {
+      "ID": "563557c9e26b",
+      "Image": "4402d880dd4c",
+      "Names": "s3476-fixture-image-hold-0810a4995fc2-tools",
+      "State": "running",
+      "Status": "Up 9 hours"
+    },
+    {
+      "ID": "3049d4a4253a",
+      "Image": "1dcc88d2d9e5",
+      "Names": "s3476-fixture-image-hold-0810a4995fc2-server",
+      "State": "running",
+      "Status": "Up 9 hours"
+    },
+    {
+      "ID": "7daec1d1944c",
+      "Image": "postgres:16",
+      "Names": "lx-s3476-codex-recovery-proof--1fcb0dbf-pg-1",
+      "State": "running",
+      "Status": "Up 15 hours (healthy)"
+    },
+    {
+      "ID": "83ac97f3fda5",
+      "Image": "axllent/mailpit:v1.20.7",
+      "Names": "lx-s3476-codex-recovery-proof--1fcb0dbf-mailpit-1",
+      "State": "running",
+      "Status": "Up 27 hours (healthy)"
+    },
+    {
+      "ID": "3b3812ed9cec",
+      "Image": "ghcr.io/swat-source/minio:2024.1.16",
+      "Names": "lx-s3476-codex-recovery-proof--1fcb0dbf-minio-1",
+      "State": "running",
+      "Status": "Up 27 hours (healthy)"
+    },
+    {
+      "ID": "d2d1431778e4",
+      "Image": "aml-cleanroom-lx:dev",
+      "Names": "lx-s3476-codex-recovery-proof--1fcb0dbf-dev-1",
+      "State": "running",
+      "Status": "Up 15 hours"
+    }
+  ],
+  "usage": [
+    {
+      "Active": "6",
+      "Reclaimable": "0B (0%)",
+      "Size": "9.935GB",
+      "TotalCount": "6",
+      "Type": "Images"
+    },
+    {
+      "Active": "6",
+      "Reclaimable": "0B (0%)",
+      "Size": "168.4MB",
+      "TotalCount": "6",
+      "Type": "Containers"
+    },
+    {
+      "Active": "31",
+      "Reclaimable": "0B (0%)",
+      "Size": "95.55GB",
+      "TotalCount": "31",
+      "Type": "Local Volumes"
+    },
+    {
+      "Active": "0",
+      "Reclaimable": "80.25MB",
+      "Size": "80.25MB",
+      "TotalCount": "2",
+      "Type": "Build Cache"
+    }
+  ],
+  "volume_count": 31,
+  "qboot_owned_containers": [],
+  "worktrees": "worktree /Users/atulsharma/Documents/projects/tensorbee/qboot\nHEAD 6173b4ebbc6b9c5781aa8223b829c6117c286359\nbranch refs/heads/m11-feature-design-proposals\n\n",
+  "action": "No Docker or worktree deletion: six active foreign containers/images and 31 active volumes; unowned build cache preserved. Only the active Git worktree exists."
+}

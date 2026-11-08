@@ -1,0 +1,1 @@
+{"source": "crates/qboot-core/src/assurance/audit.rs", "source_sha256": "8bcb127e6af2ee28a84db372debd3381efe11ee05e398a7b1aeeb2c99ab3eee3", "oracle": "changed_archive_bytes_permissions_identities_and_rehashed_flags_are_refused", "mutant_exit": 101, "source_restored_exactly": true}

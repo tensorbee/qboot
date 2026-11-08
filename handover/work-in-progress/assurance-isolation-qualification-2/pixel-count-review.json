@@ -1,0 +1,6 @@
+{
+  "prior_assumption": 10,
+  "actual_changed_images": 11,
+  "additional_image": "source-scan-large.png",
+  "resolution": "Reviewed all eleven exact RGB differences. The existing screenshot tolerance is unchanged; the additional large scan hash row now requires a refreshed baseline. This corrects qualification metadata, not a product assertion."
+}

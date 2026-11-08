@@ -1,0 +1,18 @@
+{
+  "changed": [
+    "app/e2e/__screenshots__/sources.spec.ts/source-docx-large.png",
+    "app/e2e/__screenshots__/sources.spec.ts/source-docx-small.png",
+    "app/e2e/__screenshots__/sources.spec.ts/source-managed-history-small.png",
+    "app/e2e/__screenshots__/sources.spec.ts/source-partial-large.png",
+    "app/e2e/__screenshots__/sources.spec.ts/source-partial-small.png",
+    "app/e2e/__screenshots__/sources.spec.ts/source-pdf-large.png",
+    "app/e2e/__screenshots__/sources.spec.ts/source-pdf-small.png",
+    "app/e2e/__screenshots__/sources.spec.ts/source-readonly-large.png",
+    "app/e2e/__screenshots__/sources.spec.ts/source-readonly-small.png",
+    "app/e2e/__screenshots__/sources.spec.ts/source-scan-small.png"
+  ],
+  "production_source_and_configuration_unchanged": true,
+  "baseline_refresh": "Completed before full CI starts",
+  "initial_manifest_sha256": "000484781e52345888b37d570b7843241d03a6c716ee31e42a4de0530220c174",
+  "final_manifest_sha256": "5634ce0c984769cfbaa09a4ad270d8c2746cb5df2be548611a1d671f5c45bafa"
+}

@@ -1,0 +1,1 @@
+{"mutation": "Route literal argv through display capture rather than exact raw bytes", "oracle": "runner::process::tests::raw_argv_keeps_shell_text_literal_and_preserves_all_output_bytes", "mutantExit": 101, "sourceRestoredExactly": true, "sourceSha256": "d7ecdad9420641f52d88a7a442dd435c40154bb56fb1fc5297a3fffadd25702e"}

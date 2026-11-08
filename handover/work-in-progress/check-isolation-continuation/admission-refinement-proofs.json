@@ -1,0 +1,18 @@
+[
+  {
+    "label": "positive-case-admission",
+    "source": "crates/qboot-core/src/assurance/proof.rs",
+    "source_sha256": "f798d4be84fd2bce225de643cd2b5d9d57572946711b71f04ff3c8431ba96ec1",
+    "oracle": "a_positive_fixture_used_only_in_a_failing_case_is_not_positive_proof",
+    "mutant_exit": 101,
+    "source_restored_exactly": true
+  },
+  {
+    "label": "readonly-guard-invocation",
+    "source": "crates/qboot-core/src/assurance/invocation.rs",
+    "source_sha256": "f1426180aef6cdf028f7bc658b95d8ee898b83c7cc53771fd31d83deb4fa5772",
+    "oracle": "a_checker_cannot_rewrite_its_subjects_and_claim_the_original_hashes",
+    "mutant_exit": 101,
+    "source_restored_exactly": true
+  }
+]

@@ -1,0 +1,13 @@
+    Checking qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+error: the `Err`-variant returned from this function is very large
+  --> crates/qboot-core/src/assurance/invocation.rs:83:10
+   |
+83 |     ) -> Result<ExecutedScan<'observation, 'project>, ScanInvocationFailure> {
+   |          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ the `Err`-variant is at least 576 bytes
+   |
+   = help: try reducing the size of `assurance::invocation::ScanInvocationFailure`, for example by boxing large elements or replacing it with `Box<assurance::invocation::ScanInvocationFailure>`
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#result_large_err
+   = note: `-D clippy::result-large-err` implied by `-D warnings`
+   = help: to override `-D warnings` add `#[allow(clippy::result_large_err)]`
+
+error: could not compile `qboot-core` (lib) due to 1 previous error

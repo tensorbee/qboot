@@ -1,0 +1,7 @@
+{
+  "mutation": "Disable only the actual empty-subject selector refusal",
+  "oracle": "incomplete_or_unbound_guard_declarations_cannot_be_observed_as_complete",
+  "mutantExit": 101,
+  "sourceRestoredExactly": true,
+  "sourceSha256": "9c431ece895268a06a910c35ebd17698b3ccdaeb7975665660c434e787fe9b03"
+}

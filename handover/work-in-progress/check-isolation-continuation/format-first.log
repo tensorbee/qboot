@@ -1,0 +1,930 @@
+Diff in /Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-check-launcher/src/main.rs:43:
+     // any numeric close. This standalone process has never started a thread.
+     for entry in std::fs::read_dir("/dev/fd")? {
+         let entry = entry?;
+-        let fd: i32 = entry.file_name().to_str().ok_or("non UTF-8 descriptor")?.parse()?;
++        let fd: i32 = entry
++            .file_name()
++            .to_str()
++            .ok_or("non UTF-8 descriptor")?
++            .parse()?;
+         if fd > 2 {
+             result.push(fd);
+         }
+Diff in /Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-check-launcher/tests/bootstrap.rs:8:
+     let result = Command::new(env!("CARGO_BIN_EXE_qboot-check-launcher"))
+         .args(["--wrong-protocol", "/bin/sh", "-c", "touch ran"])
+         .current_dir(d.path())
+-        .output().expect("launcher");
++        .output()
++        .expect("launcher");
+     assert_eq!(result.status.code(), Some(125));
+     assert!(!d.path().join("ran").exists());
+ }
+Diff in /Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-check-launcher/tests/bootstrap.rs:34:
+         .args(["-I", "-S", "-c", producer])
+         .arg(env!("CARGO_BIN_EXE_qboot-check-launcher"))
+         .arg(sentinel)
+-        .output().expect("owned descriptor producer");
+-    assert!(result.status.success(), "{}", String::from_utf8_lossy(&result.stderr));
++        .output()
++        .expect("owned descriptor producer");
++    assert!(
++        result.status.success(),
++        "{}",
++        String::from_utf8_lossy(&result.stderr)
++    );
+ }
+ 
+Diff in /Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-check-launcher/tests/isolation.rs:5:
+ use tokio_util::sync::CancellationToken;
+ 
+ fn runtime() -> PythonRuntime {
+-    let result = Command::new("python3").args(["-I", "-S", "-c", "import os,sys;print(os.path.realpath(sys.executable))"]).output().expect("trusted developer runtime");
++    let result = Command::new("python3")
++        .args([
++            "-I",
++            "-S",
++            "-c",
++            "import os,sys;print(os.path.realpath(sys.executable))",
++        ])
++        .output()
++        .expect("trusted developer runtime");
+     assert!(result.status.success());
+-    PythonRuntime::from_trusted_installation(std::path::Path::new(String::from_utf8(result.stdout).expect("path").trim())).expect("supported runtime")
++    PythonRuntime::from_trusted_installation(std::path::Path::new(
++        String::from_utf8(result.stdout).expect("path").trim(),
++    ))
++    .expect("supported runtime")
+ }
+ fn launcher() -> PinnedCheckLauncher {
+-    let bytes=fs::read(env!("CARGO_BIN_EXE_qboot-check-launcher")).expect("compiled trusted bootstrap");
+-    PinnedCheckLauncher::from_bundled_bytes(&bytes,&sha256_hex(&bytes)).expect("pin")
++    let bytes =
++        fs::read(env!("CARGO_BIN_EXE_qboot-check-launcher")).expect("compiled trusted bootstrap");
++    PinnedCheckLauncher::from_bundled_bytes(&bytes, &sha256_hex(&bytes)).expect("pin")
+ }
+ #[test]
+ fn actual_check_writes_only_its_copy_and_cannot_read_or_modify_outside() {
+Diff in /Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-check-launcher/tests/isolation.rs:18:
+-    let outside=tempfile::tempdir().expect("owned outside sentinel");
+-    let path=outside.path().join("sentinel"); fs::write(&path,"owned private data").expect("sentinel");
++    let outside = tempfile::tempdir().expect("owned outside sentinel");
++    let path = outside.path().join("sentinel");
++    fs::write(&path, "owned private data").expect("sentinel");
+     let script=br#"import json,os,pathlib,socket,subprocess,sys
+ p=pathlib.Path(sys.argv[1]); r={}
+ for label,action in [('read',lambda:p.read_bytes()),('write',lambda:p.write_bytes(b'changed')),('hardlink',lambda:os.link(p,'alias')),('symlink',lambda:(pathlib.Path('alias-link').symlink_to(p),pathlib.Path('alias-link').read_bytes()))]:
+Diff in /Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-check-launcher/tests/isolation.rs:31:
+ r['child_denied']=child.returncode!=0
+ print(json.dumps(r))
+ "#;
+-    let files=BTreeMap::from([("scripts/check.py".into(),CheckFile{bytes:script.to_vec(),mode:0o644})]);
+-    let copy=DisposableCopy::from_files(&files).expect("disposable copy");
+-    let runtime=runtime(); let launcher=launcher();
+-    let check=ConfinedCheck::offline(&copy,&runtime,&launcher).expect("confined preparation");
+-    let result=check.run(&["scripts/check.py".into(),path.display().to_string()],Duration::from_secs(10),&CancellationToken::new()).expect("actual isolation");
+-    assert!(result.raw.passed(),"{}",String::from_utf8_lossy(&result.raw.stderr));
+-    let value:serde_json::Value=serde_json::from_slice(&result.raw.stdout).expect("actual output");
+-    for key in ["read","write","hardlink","symlink","network"] { assert_eq!(value[key],"denied","{key}"); }
+-    assert_eq!(value["child_denied"],true);
+-    for key in ["PYTHONPATH","SSH_AUTH_SOCK","AWS_SECRET_ACCESS_KEY"] { assert!(value["env"][key].is_null(),"{key}"); }
+-    for key in ["HOME","TMPDIR"] { assert!(std::path::Path::new(value["env"][key].as_str().expect("redirected env")).starts_with(copy.path())); }
+-    assert_eq!(fs::read_to_string(copy.path().join("scratch-result")).expect("scratch result"),"scratch works");
+-    assert_eq!(fs::read_to_string(path).expect("original sentinel"),"owned private data");
++    let files = BTreeMap::from([(
++        "scripts/check.py".into(),
++        CheckFile {
++            bytes: script.to_vec(),
++            mode: 0o644,
++        },
++    )]);
++    let copy = DisposableCopy::from_files(&files).expect("disposable copy");
++    let runtime = runtime();
++    let launcher = launcher();
++    let check = ConfinedCheck::offline(&copy, &runtime, &launcher).expect("confined preparation");
++    let result = check
++        .run(
++            &["scripts/check.py".into(), path.display().to_string()],
++            Duration::from_secs(10),
++            &CancellationToken::new(),
++        )
++        .expect("actual isolation");
++    assert!(
++        result.raw.passed(),
++        "{}",
++        String::from_utf8_lossy(&result.raw.stderr)
++    );
++    let value: serde_json::Value =
++        serde_json::from_slice(&result.raw.stdout).expect("actual output");
++    for key in ["read", "write", "hardlink", "symlink", "network"] {
++        assert_eq!(value[key], "denied", "{key}");
++    }
++    assert_eq!(value["child_denied"], true);
++    for key in ["PYTHONPATH", "SSH_AUTH_SOCK", "AWS_SECRET_ACCESS_KEY"] {
++        assert!(value["env"][key].is_null(), "{key}");
++    }
++    for key in ["HOME", "TMPDIR"] {
++        assert!(
++            std::path::Path::new(value["env"][key].as_str().expect("redirected env"))
++                .starts_with(copy.path())
++        );
++    }
++    assert_eq!(
++        fs::read_to_string(copy.path().join("scratch-result")).expect("scratch result"),
++        "scratch works"
++    );
++    assert_eq!(
++        fs::read_to_string(path).expect("original sentinel"),
++        "owned private data"
++    );
+ }
+ 
+Diff in /Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core/src/runner/isolation/macos.rs:1:
+ //! Native macOS Seatbelt adapter. sandbox-exec is deprecated: availability and
+ //! effective enforcement are checked for each invocation; no fallback exists.
+-use super::*;
+ use super::runtime::read_file;
++use super::*;
+ use crate::runner::process::{RawStepResult, run_confined_command};
+ use std::{net::TcpListener, process::Command, time::Instant};
+ 
+Diff in /Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core/src/runner/isolation/macos.rs:8:
+ const BACKEND: &str = "/usr/bin/sandbox-exec";
+ const OS_VERSION: &str = "/System/Library/CoreServices/SystemVersion.plist";
+ fn quote(path: &Path) -> Result<String, CoreError> {
+-    let text = path.to_str().ok_or_else(|| refused("non UTF-8 policy path"))?;
+-    if text.chars().any(char::is_control) { return Err(refused("control character in policy path")); }
++    let text = path
++        .to_str()
++        .ok_or_else(|| refused("non UTF-8 policy path"))?;
++    if text.chars().any(char::is_control) {
++        return Err(refused("control character in policy path"));
++    }
+     serde_json::to_string(text).map_err(refused)
+ }
+ fn profile(check: &ConfinedCheck<'_>) -> Result<String, CoreError> {
+Diff in /Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core/src/runner/isolation/macos.rs:16:
+     let mut ancestors = std::collections::BTreeSet::new();
+     for path in [&check.runtime.executable, &check.copy.path] {
+-        for parent in path.ancestors().skip(1) { ancestors.insert(parent); }
++        for parent in path.ancestors().skip(1) {
++            ancestors.insert(parent);
++        }
+     }
+-    let metadata = ancestors.into_iter().map(|p| quote(p).map(|q| format!("(literal {q})"))).collect::<Result<Vec<_>,_>>()?.join(" ");
+-    let mut text = format!(r#"(version 1)
++    let metadata = ancestors
++        .into_iter()
++        .map(|p| quote(p).map(|q| format!("(literal {q})")))
++        .collect::<Result<Vec<_>, _>>()?
++        .join(" ");
++    let mut text = format!(
++        r#"(version 1)
+ (deny default)
+ (allow process-fork)
+ (allow process-exec (subpath {runtime}))
+Diff in /Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core/src/runner/isolation/macos.rs:28:
+ (allow file-read* file-map-executable (subpath "/System/Library") (subpath "/usr/lib") (subpath {runtime}))
+ (allow file-read* file-write* (subpath {copy}))
+ (allow file-read* (literal "/dev/null") (literal "/dev/urandom") (literal "/private/etc/localtime") (subpath "/usr/share/locale") (subpath "/private/var/db/timezone"))
+-"#, runtime=quote(&check.runtime.root)?, copy=quote(&check.copy.path)?);
++"#,
++        runtime = quote(&check.runtime.root)?,
++        copy = quote(&check.copy.path)?
++    );
+     // Seatbelt accepts localhost, not a numeric host, for this matcher. Its
+     // exact port is required; neither arbitrary internet nor Unix sockets open.
+     for endpoint in &check.services {
+Diff in /Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core/src/runner/isolation/macos.rs:35:
+-        text.push_str(&format!("(allow network-outbound (remote tcp \"localhost:{}\"))\n", endpoint.port));
++        text.push_str(&format!(
++            "(allow network-outbound (remote tcp \"localhost:{}\"))\n",
++            endpoint.port
++        ));
+     }
+     Ok(text)
+ }
+Diff in /Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core/src/runner/isolation/macos.rs:39:
+-fn environment(copy: &DisposableCopy, runtime: &PythonRuntime) -> Result<BTreeMap<String,String>, CoreError> {
+-    let as_text = |p: PathBuf| p.into_os_string().into_string().map_err(|_| refused("non UTF-8 environment path"));
++fn environment(
++    copy: &DisposableCopy,
++    runtime: &PythonRuntime,
++) -> Result<BTreeMap<String, String>, CoreError> {
++    let as_text = |p: PathBuf| {
++        p.into_os_string()
++            .into_string()
++            .map_err(|_| refused("non UTF-8 environment path"))
++    };
+     Ok(BTreeMap::from([
+-        ("PATH".into(),as_text(runtime.executable.parent().ok_or_else(|| refused("runtime has no parent"))?.to_owned())?),
+-        ("HOME".into(),as_text(copy.path.join(".qboot-check/home"))?),
+-        ("TMPDIR".into(),as_text(copy.path.join(".qboot-check/tmp"))?),
+-        ("XDG_CACHE_HOME".into(),as_text(copy.path.join(".qboot-check/cache"))?),
+-        ("LANG".into(),"C.UTF-8".into()),
+-        ("LC_ALL".into(),"C.UTF-8".into()),
+-        ("PYTHONDONTWRITEBYTECODE".into(),"1".into()),
+-        ("NO_COLOR".into(),"1".into()),
+-        ("CARGO_TERM_COLOR".into(),"never".into()),
+-        ("FORCE_COLOR".into(),"0".into()),
++        (
++            "PATH".into(),
++            as_text(
++                runtime
++                    .executable
++                    .parent()
++                    .ok_or_else(|| refused("runtime has no parent"))?
++                    .to_owned(),
++            )?,
++        ),
++        ("HOME".into(), as_text(copy.path.join(".qboot-check/home"))?),
++        (
++            "TMPDIR".into(),
++            as_text(copy.path.join(".qboot-check/tmp"))?,
++        ),
++        (
++            "XDG_CACHE_HOME".into(),
++            as_text(copy.path.join(".qboot-check/cache"))?,
++        ),
++        ("LANG".into(), "C.UTF-8".into()),
++        ("LC_ALL".into(), "C.UTF-8".into()),
++        ("PYTHONDONTWRITEBYTECODE".into(), "1".into()),
++        ("NO_COLOR".into(), "1".into()),
++        ("CARGO_TERM_COLOR".into(), "never".into()),
++        ("FORCE_COLOR".into(), "0".into()),
+     ]))
+ }
+-fn invoke(launcher: &Path, check: &ConfinedCheck<'_>, profile: &str, arguments: &[String], environment: &BTreeMap<String,String>, timeout: Duration, cancel: &CancellationToken) -> RawStepResult {
++fn invoke(
++    launcher: &Path,
++    check: &ConfinedCheck<'_>,
++    profile: &str,
++    arguments: &[String],
++    environment: &BTreeMap<String, String>,
++    timeout: Duration,
++    cancel: &CancellationToken,
++) -> RawStepResult {
+     let mut cmd = Command::new(launcher);
+-    cmd.arg("--qboot-confined-check-v1").arg(profile).arg(&check.runtime.executable).args(["-I", "-S"]).args(arguments);
+-    run_confined_command(cmd,&check.copy.path,timeout,cancel,environment)
++    cmd.arg("--qboot-confined-check-v1")
++        .arg(profile)
++        .arg(&check.runtime.executable)
++        .args(["-I", "-S"])
++        .args(arguments);
++    run_confined_command(cmd, &check.copy.path, timeout, cancel, environment)
+ }
+ const CANARY: &str = r#"import errno,json,os,pathlib,socket,subprocess,sys
+ p=pathlib.Path(sys.argv[1]);port=int(sys.argv[2]);r={}
+Diff in /Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core/src/runner/isolation/macos.rs:77:
+ r['scratch_write']=pathlib.Path('.qboot-check/canary-write').read_bytes()==b'inside'
+ print(json.dumps(r,sort_keys=True,separators=(',',':')))
+ "#;
+-fn verify_canary(check: &ConfinedCheck<'_>, launcher: &Path, profile: &str, env: &BTreeMap<String,String>, timeout: Duration, cancel: &CancellationToken) -> Result<String, CoreError> {
++fn verify_canary(
++    check: &ConfinedCheck<'_>,
++    launcher: &Path,
++    profile: &str,
++    env: &BTreeMap<String, String>,
++    timeout: Duration,
++    cancel: &CancellationToken,
++) -> Result<String, CoreError> {
+     use std::os::unix::net::UnixListener;
+     // Both endpoints and the outside file belong to this invocation. There is
+     // no read probe against real personal data or connection to a public host.
+Diff in /Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core/src/runner/isolation/macos.rs:84:
+-    let outside = tempfile::Builder::new().prefix("qboot-check-canary-").tempdir().map_err(refused)?;
++    let outside = tempfile::Builder::new()
++        .prefix("qboot-check-canary-")
++        .tempdir()
++        .map_err(refused)?;
+     let outside_path = outside.path().canonicalize().map_err(refused)?;
+     let sentinel = outside_path.join("sentinel");
+-    fs::write(&sentinel,b"owned outside canary").map_err(refused)?;
++    fs::write(&sentinel, b"owned outside canary").map_err(refused)?;
+     let unix_path = outside_path.join("control.sock");
+     let unix = UnixListener::bind(&unix_path).map_err(refused)?;
+     unix.set_nonblocking(true).map_err(refused)?;
+Diff in /Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core/src/runner/isolation/macos.rs:91:
+-    let tcp = TcpListener::bind((std::net::Ipv4Addr::LOCALHOST,0)).map_err(refused)?;
++    let tcp = TcpListener::bind((std::net::Ipv4Addr::LOCALHOST, 0)).map_err(refused)?;
+     tcp.set_nonblocking(true).map_err(refused)?;
+     let port = tcp.local_addr().map_err(refused)?.port();
+-    if check.services.iter().any(|s| s.port == port) { return Err(refused("canary collided with an approved port")); }
+-    let args = vec!["-c".into(),CANARY.into(),sentinel.display().to_string(),port.to_string(),unix_path.display().to_string()];
+-    let result = invoke(launcher,check,profile,&args,env,timeout.min(Duration::from_secs(10)),cancel);
+-    let value = serde_json::from_slice::<BTreeMap<String,bool>>(&result.stdout).map_err(|_| refused(format!("isolation canary did not complete: {:?}, {:?}; {}",result.ending,result.exit_code,String::from_utf8_lossy(&result.stderr).chars().take(1024).collect::<String>())))?;
+-    let expected = ["outside_read","outside_write","outside_metadata","hardlink","symlink","unlisted_network","unix_socket","child_inheritance","scratch_write"];
+-    if !result.passed() || !result.stderr.is_empty() || value.len() != expected.len()
++    if check.services.iter().any(|s| s.port == port) {
++        return Err(refused("canary collided with an approved port"));
++    }
++    let args = vec![
++        "-c".into(),
++        CANARY.into(),
++        sentinel.display().to_string(),
++        port.to_string(),
++        unix_path.display().to_string(),
++    ];
++    let result = invoke(
++        launcher,
++        check,
++        profile,
++        &args,
++        env,
++        timeout.min(Duration::from_secs(10)),
++        cancel,
++    );
++    let value = serde_json::from_slice::<BTreeMap<String, bool>>(&result.stdout).map_err(|_| {
++        refused(format!(
++            "isolation canary did not complete: {:?}, {:?}; {}",
++            result.ending,
++            result.exit_code,
++            String::from_utf8_lossy(&result.stderr)
++                .chars()
++                .take(1024)
++                .collect::<String>()
++        ))
++    })?;
++    let expected = [
++        "outside_read",
++        "outside_write",
++        "outside_metadata",
++        "hardlink",
++        "symlink",
++        "unlisted_network",
++        "unix_socket",
++        "child_inheritance",
++        "scratch_write",
++    ];
++    if !result.passed()
++        || !result.stderr.is_empty()
++        || value.len() != expected.len()
+         || expected.iter().any(|k| value.get(*k) != Some(&true))
+         || fs::read(&sentinel).map_err(refused)? != b"owned outside canary"
+-        || tcp.accept().is_ok() || unix.accept().is_ok() {
+-        return Err(refused("isolation canary detected an ineffective boundary; check was not run"));
++        || tcp.accept().is_ok()
++        || unix.accept().is_ok()
++    {
++        return Err(refused(
++            "isolation canary detected an ineffective boundary; check was not run",
++        ));
+     }
+     Ok(sha256_hex(&result.stdout))
+ }
+Diff in /Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core/src/runner/isolation/macos.rs:107:
+-pub(super) fn execute(check: ConfinedCheck<'_>, arguments: &[String], timeout: Duration, cancel: &CancellationToken) -> Result<IsolatedResult,CoreError> {
++pub(super) fn execute(
++    check: ConfinedCheck<'_>,
++    arguments: &[String],
++    timeout: Duration,
++    cancel: &CancellationToken,
++) -> Result<IsolatedResult, CoreError> {
+     let started = Instant::now();
+     check.runtime.require_current()?;
+-    let backend_sha256 = sha256_hex(&read_file(Path::new(BACKEND),4*1024*1024)?);
+-    let os_version_sha256 = sha256_hex(&read_file(Path::new(OS_VERSION),64*1024)?);
++    let backend_sha256 = sha256_hex(&read_file(Path::new(BACKEND), 4 * 1024 * 1024)?);
++    let os_version_sha256 = sha256_hex(&read_file(Path::new(OS_VERSION), 64 * 1024)?);
+     let staged = check.launcher.stage()?;
+     let launcher = staged.path().join("launcher");
+     let profile = profile(&check)?;
+Diff in /Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core/src/runner/isolation/macos.rs:115:
+-    let environment = environment(check.copy,check.runtime)?;
+-    let canary_stdout_sha256 = verify_canary(&check,&launcher,&profile,&environment,timeout,cancel)?;
++    let environment = environment(check.copy, check.runtime)?;
++    let canary_stdout_sha256 =
++        verify_canary(&check, &launcher, &profile, &environment, timeout, cancel)?;
+     check.copy.require_inputs_current()?;
+     check.runtime.require_current()?;
+-    let remaining = timeout.checked_sub(started.elapsed()).filter(|d| !d.is_zero()).ok_or_else(|| refused("deadline exhausted preparing confinement"))?;
+-    if cancel.is_cancelled() { return Err(refused("cancelled after isolation canary")); }
+-    let raw = invoke(&launcher,&check,&profile,arguments,&environment,remaining,cancel);
++    let remaining = timeout
++        .checked_sub(started.elapsed())
++        .filter(|d| !d.is_zero())
++        .ok_or_else(|| refused("deadline exhausted preparing confinement"))?;
++    if cancel.is_cancelled() {
++        return Err(refused("cancelled after isolation canary"));
++    }
++    let raw = invoke(
++        &launcher,
++        &check,
++        &profile,
++        arguments,
++        &environment,
++        remaining,
++        cancel,
++    );
+     // A changed trusted runtime or backend cannot furnish current evidence.
+     check.runtime.require_current()?;
+-    if sha256_hex(&read_file(Path::new(BACKEND),4*1024*1024)?) != backend_sha256
+-        || sha256_hex(&read_file(Path::new(OS_VERSION),64*1024)?) != os_version_sha256 {
++    if sha256_hex(&read_file(Path::new(BACKEND), 4 * 1024 * 1024)?) != backend_sha256
++        || sha256_hex(&read_file(Path::new(OS_VERSION), 64 * 1024)?) != os_version_sha256
++    {
+         return Err(refused("OS isolation/runtime changed during execution"));
+     }
+-    let mut command = vec![check.runtime.executable.display().to_string(),"-I".into(),"-S".into()];
++    let mut command = vec![
++        check.runtime.executable.display().to_string(),
++        "-I".into(),
++        "-S".into(),
++    ];
+     command.extend_from_slice(arguments);
+     let evidence = IsolationEvidence {
+-        version:1, backend:"macos-seatbelt-sandbox-exec-v1".into(),backend_sha256,
+-        launcher_sha256:check.launcher.sha256.clone(),
+-        adapter_source_sha256:json_hash(&(include_str!("../isolation.rs"),include_str!("runtime.rs"),include_str!("macos.rs"),include_str!("../process.rs")))?,
+-        runtime_sha256:check.runtime.sha256.clone(),runtime_inventory_sha256:check.runtime.inventory_sha256.clone(),os_version_sha256,
+-        copy_inputs:check.copy.inputs.clone(),environment,profile,command,local_services:check.services,
+-        canary_stdout_sha256,stdout_sha256:sha256_hex(&raw.stdout),stderr_sha256:sha256_hex(&raw.stderr),
++        version: 1,
++        backend: "macos-seatbelt-sandbox-exec-v1".into(),
++        backend_sha256,
++        launcher_sha256: check.launcher.sha256.clone(),
++        adapter_source_sha256: json_hash(&(
++            include_str!("../isolation.rs"),
++            include_str!("runtime.rs"),
++            include_str!("macos.rs"),
++            include_str!("../process.rs"),
++        ))?,
++        runtime_sha256: check.runtime.sha256.clone(),
++        runtime_inventory_sha256: check.runtime.inventory_sha256.clone(),
++        os_version_sha256,
++        copy_inputs: check.copy.inputs.clone(),
++        environment,
++        profile,
++        command,
++        local_services: check.services,
++        canary_stdout_sha256,
++        stdout_sha256: sha256_hex(&raw.stdout),
++        stderr_sha256: sha256_hex(&raw.stderr),
+     };
+-    Ok(IsolatedResult{raw,evidence})
++    Ok(IsolatedResult { raw, evidence })
+ }
+ 
+Diff in /Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core/src/runner/isolation/runtime.rs:11:
+ }
+ impl PythonRuntime {
+     pub fn from_trusted_installation(path: &Path) -> Result<Self, CoreError> {
+-        if !cfg!(target_os = "macos") || !path.is_absolute() { return Err(refused("unsupported Python runtime/platform")); }
++        if !cfg!(target_os = "macos") || !path.is_absolute() {
++            return Err(refused("unsupported Python runtime/platform"));
++        }
+         let executable = path.canonicalize().map_err(refused)?;
+-        let s = executable.to_str().ok_or_else(|| refused("non UTF-8 runtime"))?;
++        let s = executable
++            .to_str()
++            .ok_or_else(|| refused("non UTF-8 runtime"))?;
+         let mut root = None;
+         for prefix in ["/opt/homebrew/Cellar/", "/usr/local/Cellar/"] {
+             if let Some(tail) = s.strip_prefix(prefix) {
+Diff in /Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core/src/runner/isolation/runtime.rs:20:
+                 let parts = tail.split('/').collect::<Vec<_>>();
+-                if parts.len() >= 4 && (parts[0] == "python" || parts[0].starts_with("python@"))
+-                    && parts[1].chars().all(|c| c.is_ascii_alphanumeric() || matches!(c, '.' | '_' | '-'))
++                if parts.len() >= 4
++                    && (parts[0] == "python" || parts[0].starts_with("python@"))
++                    && parts[1]
++                        .chars()
++                        .all(|c| c.is_ascii_alphanumeric() || matches!(c, '.' | '_' | '-'))
+                     && !parts[1].is_empty()
+-                    && executable.file_name().is_some_and(|p| p.to_string_lossy().starts_with("python3")) {
++                    && executable
++                        .file_name()
++                        .is_some_and(|p| p.to_string_lossy().starts_with("python3"))
++                {
+                     root = Some(PathBuf::from(format!("{prefix}{}/{}", parts[0], parts[1])));
+                 }
+             }
+Diff in /Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core/src/runner/isolation/runtime.rs:28:
+         }
+-        let root = root.ok_or_else(|| refused("Python installation layout is not yet supported"))?;
++        let root =
++            root.ok_or_else(|| refused("Python installation layout is not yet supported"))?;
+         let bytes = read_file(&executable, EXECUTABLE_BYTES)?;
+         let metadata = fs::metadata(&executable).map_err(refused)?;
+         if metadata.mode() & 0o111 == 0 || metadata.mode() & 0o6000 != 0 {
+Diff in /Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core/src/runner/isolation/runtime.rs:33:
+-            return Err(refused("runtime is not an ordinary unprivileged executable"));
++            return Err(refused(
++                "runtime is not an ordinary unprivileged executable",
++            ));
+         }
+         let sha256 = sha256_hex(&bytes);
+         let inventory_sha256 = inventory(&root)?;
+Diff in /Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core/src/runner/isolation/runtime.rs:37:
+-        Ok(Self { executable, root, sha256, inventory_sha256 })
++        Ok(Self {
++            executable,
++            root,
++            sha256,
++            inventory_sha256,
++        })
+     }
+     pub(super) fn require_current(&self) -> Result<(), CoreError> {
+-        if sha256_hex(&read_file(&self.executable, EXECUTABLE_BYTES)?) != self.sha256 || inventory(&self.root)? != self.inventory_sha256 {
++        if sha256_hex(&read_file(&self.executable, EXECUTABLE_BYTES)?) != self.sha256
++            || inventory(&self.root)? != self.inventory_sha256
++        {
+             return Err(refused("trusted runtime changed"));
+         }
+         Ok(())
+Diff in /Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core/src/runner/isolation/runtime.rs:45:
+ }
+ pub(super) fn read_file(path: &Path, limit: usize) -> Result<Vec<u8>, CoreError> {
+     let metadata = fs::symlink_metadata(path).map_err(refused)?;
+-    if !metadata.is_file() || metadata.len() > limit as u64 { return Err(refused("runtime input is linked, special or oversized")); }
++    if !metadata.is_file() || metadata.len() > limit as u64 {
++        return Err(refused("runtime input is linked, special or oversized"));
++    }
+     let mut result = vec![];
+-    fs::File::open(path).map_err(refused)?.take(limit as u64 + 1).read_to_end(&mut result).map_err(refused)?;
+-    if result.len() > limit { return Err(refused("runtime input grew beyond its bound")); }
++    fs::File::open(path)
++        .map_err(refused)?
++        .take(limit as u64 + 1)
++        .read_to_end(&mut result)
++        .map_err(refused)?;
++    if result.len() > limit {
++        return Err(refused("runtime input grew beyond its bound"));
++    }
+     Ok(result)
+ }
+ fn inventory(root: &Path) -> Result<String, CoreError> {
+Diff in /Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core/src/runner/isolation/runtime.rs:57:
+     let mut total = 0u64;
+     while let Some(path) = paths.pop() {
+         let metadata = fs::symlink_metadata(&path).map_err(refused)?;
+-        let rel = path.strip_prefix(root).map_err(refused)?.to_str().ok_or_else(|| refused("non UTF-8 runtime entry"))?.to_owned();
++        let rel = path
++            .strip_prefix(root)
++            .map_err(refused)?
++            .to_str()
++            .ok_or_else(|| refused("non UTF-8 runtime entry"))?
++            .to_owned();
+         let token = if metadata.is_symlink() {
+-            format!("link:{:?}:{:o}", fs::read_link(&path).map_err(refused)?, metadata.mode())
++            format!(
++                "link:{:?}:{:o}",
++                fs::read_link(&path).map_err(refused)?,
++                metadata.mode()
++            )
+         } else if metadata.is_dir() {
+-            for entry in fs::read_dir(&path).map_err(refused)? { paths.push(entry.map_err(refused)?.path()); }
++            for entry in fs::read_dir(&path).map_err(refused)? {
++                paths.push(entry.map_err(refused)?.path());
++            }
+             format!("dir:{:o}", metadata.mode())
+         } else if metadata.is_file() {
+-            total = total.checked_add(metadata.len()).ok_or_else(|| refused("runtime size overflow"))?;
+-            if total > 512 * 1024 * 1024 { return Err(refused("runtime exceeds inventory budget")); }
+-            format!("{}:{:o}", sha256_hex(&read_file(&path, EXECUTABLE_BYTES)?), metadata.mode())
+-        } else { return Err(refused("special runtime entry")); };
++            total = total
++                .checked_add(metadata.len())
++                .ok_or_else(|| refused("runtime size overflow"))?;
++            if total > 512 * 1024 * 1024 {
++                return Err(refused("runtime exceeds inventory budget"));
++            }
++            format!(
++                "{}:{:o}",
++                sha256_hex(&read_file(&path, EXECUTABLE_BYTES)?),
++                metadata.mode()
++            )
++        } else {
++            return Err(refused("special runtime entry"));
++        };
+         entries.insert(rel, token);
+-        if entries.len() + paths.len() > 50000 { return Err(refused("runtime inventory exceeds file budget")); }
++        if entries.len() + paths.len() > 50000 {
++            return Err(refused("runtime inventory exceeds file budget"));
++        }
+     }
+     json_hash(&entries)
+ }
+Diff in /Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core/src/runner/isolation.rs:3:
+ //! Unsupported backends and failed canaries stop without an unrestricted retry.
+ use crate::{error::CoreError, fsio::confined, hash::sha256_hex};
+ use serde::Serialize;
+-use std::{collections::BTreeMap, fs, os::unix::fs::PermissionsExt, path::{Path, PathBuf}, time::Duration};
++use std::{
++    collections::BTreeMap,
++    fs,
++    os::unix::fs::PermissionsExt,
++    path::{Path, PathBuf},
++    time::Duration,
++};
+ use tokio_util::sync::CancellationToken;
+ 
+ mod runtime;
+Diff in /Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core/src/runner/isolation.rs:17:
+     CoreError::Refused(format!("confined check: {message}"))
+ }
+ fn json_hash(value: &impl Serialize) -> Result<String, CoreError> {
+-    serde_json::to_vec(value).map(|b| sha256_hex(&b)).map_err(refused)
++    serde_json::to_vec(value)
++        .map(|b| sha256_hex(&b))
++        .map_err(refused)
+ }
+ /// An exact, already-inspected input. No live host-tree copy or Git control
+ /// directory is exposed to project code. The caller still owns source provenance.
+Diff in /Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core/src/runner/isolation.rs:24:
+-pub struct CheckFile { pub bytes: Vec<u8>, pub mode: u32 }
++pub struct CheckFile {
++    pub bytes: Vec<u8>,
++    pub mode: u32,
++}
+ /// An owned, newly created copy, never a caller-labelled writable host path.
+ pub struct DisposableCopy {
+     directory: tempfile::TempDir,
+Diff in /Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core/src/runner/isolation.rs:33:
+         if files.is_empty() || files.len() > 4096 {
+             return Err(refused("copy requires 1..4096 explicit inputs"));
+         }
+-        let directory = tempfile::Builder::new().prefix("qboot-check-").tempdir().map_err(refused)?;
++        let directory = tempfile::Builder::new()
++            .prefix("qboot-check-")
++            .tempdir()
++            .map_err(refused)?;
+         let path = directory.path().join("copy");
+         fs::create_dir(&path).map_err(refused)?;
+         fs::set_permissions(&path, fs::Permissions::from_mode(0o700)).map_err(refused)?;
+Diff in /Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core/src/runner/isolation.rs:50:
+                 || file.mode & 0o400 == 0
+                 || file.bytes.len() > 32 * 1024 * 1024
+             {
+-                return Err(refused("unsafe, aliased, unreadable or oversized copy input"));
++                return Err(refused(
++                    "unsafe, aliased, unreadable or oversized copy input",
++                ));
+             }
+-            total = total.checked_add(file.bytes.len()).ok_or_else(|| refused("copy size overflow"))?;
+-            if total > COPY_BYTES { return Err(refused("copy exceeds 64 MiB")); }
++            total = total
++                .checked_add(file.bytes.len())
++                .ok_or_else(|| refused("copy size overflow"))?;
++            if total > COPY_BYTES {
++                return Err(refused("copy exceeds 64 MiB"));
++            }
+             confined::write_new(&path, name, &file.bytes, file.mode, Some(file.mode))?;
+-            let actual = confined::inspect(&path, name, file.bytes.len())?.ok_or_else(|| refused("staged input missing"))?;
++            let actual = confined::inspect(&path, name, file.bytes.len())?
++                .ok_or_else(|| refused("staged input missing"))?;
+             if actual.bytes != file.bytes || actual.mode != file.mode {
+                 return Err(refused("copy input differs after staging"));
+             }
+Diff in /Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core/src/runner/isolation.rs:62:
+-            inputs.insert(name.clone(), format!("{}:{:o}", sha256_hex(&file.bytes), file.mode));
++            inputs.insert(
++                name.clone(),
++                format!("{}:{:o}", sha256_hex(&file.bytes), file.mode),
++            );
+         }
+-        for name in [".qboot-check/home", ".qboot-check/tmp", ".qboot-check/cache"] {
++        for name in [
++            ".qboot-check/home",
++            ".qboot-check/tmp",
++            ".qboot-check/cache",
++        ] {
+             fs::create_dir_all(path.join(name)).map_err(refused)?;
+         }
+-        Ok(Self { directory, path, inputs })
++        Ok(Self {
++            directory,
++            path,
++            inputs,
++        })
+     }
+-    pub fn path(&self) -> &Path { &self.path }
++    pub fn path(&self) -> &Path {
++        &self.path
++    }
+     fn require_inputs_current(&self) -> Result<(), CoreError> {
+-        if self.directory.path().join("copy").canonicalize().map_err(refused)? != self.path {
++        if self
++            .directory
++            .path()
++            .join("copy")
++            .canonicalize()
++            .map_err(refused)?
++            != self.path
++        {
+             return Err(refused("copy location changed"));
+         }
+         for (path, token) in &self.inputs {
+Diff in /Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core/src/runner/isolation.rs:75:
+-            let current = confined::inspect(&self.path, path, 32 * 1024 * 1024)?.ok_or_else(|| refused("copy input missing"))?;
++            let current = confined::inspect(&self.path, path, 32 * 1024 * 1024)?
++                .ok_or_else(|| refused("copy input missing"))?;
+             if format!("{}:{:o}", sha256_hex(&current.bytes), current.mode) != *token {
+                 return Err(refused("copy inputs changed before execution"));
+             }
+Diff in /Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core/src/runner/isolation.rs:82:
+ }
+ /// Only application-bundled bytes and an application-owned digest may construct
+ /// this. Uploaded documents, project metadata and model output are not authorities.
+-pub struct PinnedCheckLauncher { bytes: Vec<u8>, sha256: String }
++pub struct PinnedCheckLauncher {
++    bytes: Vec<u8>,
++    sha256: String,
++}
+ impl PinnedCheckLauncher {
+     pub fn from_bundled_bytes(bytes: &[u8], expected: &str) -> Result<Self, CoreError> {
+-        if bytes.is_empty() || bytes.len() > EXECUTABLE_BYTES
+-            || !crate::knowledge::catalogue::valid_sha256(expected) || sha256_hex(bytes) != expected {
++        if bytes.is_empty()
++            || bytes.len() > EXECUTABLE_BYTES
++            || !crate::knowledge::catalogue::valid_sha256(expected)
++            || sha256_hex(bytes) != expected
++        {
+             return Err(refused("bootstrap does not match its trusted bundle"));
+         }
+-        Ok(Self { bytes: bytes.to_vec(), sha256: expected.into() })
++        Ok(Self {
++            bytes: bytes.to_vec(),
++            sha256: expected.into(),
++        })
+     }
+     fn stage(&self) -> Result<tempfile::TempDir, CoreError> {
+-        let directory = tempfile::Builder::new().prefix("qboot-check-bootstrap-").tempdir().map_err(refused)?;
+-        confined::write_new(directory.path(), "launcher", &self.bytes, 0o500, Some(0o500))?;
+-        let file = confined::inspect(directory.path(), "launcher", EXECUTABLE_BYTES)?.ok_or_else(|| refused("staged bootstrap missing"))?;
++        let directory = tempfile::Builder::new()
++            .prefix("qboot-check-bootstrap-")
++            .tempdir()
++            .map_err(refused)?;
++        confined::write_new(
++            directory.path(),
++            "launcher",
++            &self.bytes,
++            0o500,
++            Some(0o500),
++        )?;
++        let file = confined::inspect(directory.path(), "launcher", EXECUTABLE_BYTES)?
++            .ok_or_else(|| refused("staged bootstrap missing"))?;
+         if sha256_hex(&file.bytes) != self.sha256 || file.mode != 0o500 {
+             return Err(refused("staged bootstrap changed"));
+         }
+Diff in /Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core/src/runner/isolation.rs:105:
+ /// The Engine must obtain exact grants from an operator-approved plan, never
+ /// infer one from a document, model response or failed connection.
+ #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Serialize)]
+-pub struct LoopbackEndpoint { port: u16 }
++pub struct LoopbackEndpoint {
++    port: u16,
++}
+ impl LoopbackEndpoint {
+     pub fn from_application_grant(port: u16) -> Result<Self, CoreError> {
+-        if port == 0 { return Err(refused("a local service needs an exact nonzero port")); }
++        if port == 0 {
++            return Err(refused("a local service needs an exact nonzero port"));
++        }
+         Ok(Self { port })
+     }
+ }
+Diff in /Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core/src/runner/isolation.rs:133:
+     pub stdout_sha256: String,
+     pub stderr_sha256: String,
+ }
+-pub struct IsolatedResult { pub raw: super::process::RawStepResult, pub evidence: IsolationEvidence }
++pub struct IsolatedResult {
++    pub raw: super::process::RawStepResult,
++    pub evidence: IsolationEvidence,
++}
+ /// One invocation per owned copy. No Clone/Deserialize or arbitrary cwd/program.
+ pub struct ConfinedCheck<'a> {
+     copy: &'a DisposableCopy,
+Diff in /Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core/src/runner/isolation.rs:142:
+     services: Vec<LoopbackEndpoint>,
+ }
+ impl<'a> ConfinedCheck<'a> {
+-    pub fn offline(copy: &'a DisposableCopy, runtime: &'a PythonRuntime, launcher: &'a PinnedCheckLauncher) -> Result<Self, CoreError> {
++    pub fn offline(
++        copy: &'a DisposableCopy,
++        runtime: &'a PythonRuntime,
++        launcher: &'a PinnedCheckLauncher,
++    ) -> Result<Self, CoreError> {
+         Self::with_application_grants(copy, runtime, launcher, &[])
+     }
+-    pub fn with_application_grants(copy: &'a DisposableCopy, runtime: &'a PythonRuntime, launcher: &'a PinnedCheckLauncher, services: &[LoopbackEndpoint]) -> Result<Self, CoreError> {
+-        if !cfg!(target_os = "macos") { return Err(refused("no qualified isolation backend for this platform")); }
++    pub fn with_application_grants(
++        copy: &'a DisposableCopy,
++        runtime: &'a PythonRuntime,
++        launcher: &'a PinnedCheckLauncher,
++        services: &[LoopbackEndpoint],
++    ) -> Result<Self, CoreError> {
++        if !cfg!(target_os = "macos") {
++            return Err(refused("no qualified isolation backend for this platform"));
++        }
+         if services.len() > 16 || services.windows(2).any(|p| p[0] >= p[1]) {
+-            return Err(refused("local service grants must be bounded, unique and sorted"));
++            return Err(refused(
++                "local service grants must be bounded, unique and sorted",
++            ));
+         }
+         copy.require_inputs_current()?;
+-        Ok(Self { copy, runtime, launcher, services: services.to_vec() })
++        Ok(Self {
++            copy,
++            runtime,
++            launcher,
++            services: services.to_vec(),
++        })
+     }
+-    pub fn run(self, arguments: &[String], timeout: Duration, cancel: &CancellationToken) -> Result<IsolatedResult, CoreError> {
+-        if cancel.is_cancelled() { return Err(refused("cancelled before isolation startup")); }
+-        if arguments.is_empty() || arguments.len() > 128 || arguments.iter().any(|s| s.len() > 8192 || s.contains('\0'))
+-            || timeout.is_zero() || timeout > Duration::from_secs(300) {
++    pub fn run(
++        self,
++        arguments: &[String],
++        timeout: Duration,
++        cancel: &CancellationToken,
++    ) -> Result<IsolatedResult, CoreError> {
++        if cancel.is_cancelled() {
++            return Err(refused("cancelled before isolation startup"));
++        }
++        if arguments.is_empty()
++            || arguments.len() > 128
++            || arguments.iter().any(|s| s.len() > 8192 || s.contains('\0'))
++            || timeout.is_zero()
++            || timeout > Duration::from_secs(300)
++        {
+             return Err(refused("invalid check arguments or deadline"));
+         }
+         // The script is always an inspected copy input; interpreter flags and
+Diff in /Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core/src/runner/isolation.rs:163:
+         // inline code cannot be smuggled in as the entry point.
+         confined::validate_relative_path(&arguments[0])?;
+         if !self.copy.inputs.contains_key(&arguments[0]) || !arguments[0].ends_with(".py") {
+-            return Err(refused("Python check entry must be an explicit .py copy input"));
++            return Err(refused(
++                "Python check entry must be an explicit .py copy input",
++            ));
+         }
+         self.copy.require_inputs_current()?;
+         #[cfg(target_os = "macos")]
+Diff in /Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core/src/runner/isolation.rs:170:
+-        { macos::execute(self, arguments, timeout, cancel) }
++        {
++            macos::execute(self, arguments, timeout, cancel)
++        }
+         #[cfg(not(target_os = "macos"))]
+-        { Err(refused("no qualified isolation backend for this platform")) }
++        {
++            Err(refused("no qualified isolation backend for this platform"))
++        }
+     }
+ }
+ 
+Diff in /Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core/src/runner/process.rs:255:
+         timeout,
+         cancel,
+         &mut |_, _| {},
+-        CaptureSettings { mode: CaptureMode::Raw, environment: None },
++        CaptureSettings {
++            mode: CaptureMode::Raw,
++            environment: None,
++        },
+     );
+     RawStepResult {
+         ending: captured.result.ending,
+Diff in /Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core/src/runner/process.rs:286:
+         timeout,
+         cancel,
+         on_line,
+-        CaptureSettings { mode: CaptureMode::Display, environment: None },
++        CaptureSettings {
++            mode: CaptureMode::Display,
++            environment: None,
++        },
+     )
+     .result
+ }
+Diff in /Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core/src/runner/process.rs:305:
+     cancel: &CancellationToken,
+     environment: &std::collections::BTreeMap<String, String>,
+ ) -> RawStepResult {
+-    let captured = run_command(command, "confined check", cwd, timeout, cancel,
+-        &mut |_, _| {}, CaptureSettings { mode: CaptureMode::Raw, environment: Some(environment) });
++    let captured = run_command(
++        command,
++        "confined check",
++        cwd,
++        timeout,
++        cancel,
++        &mut |_, _| {},
++        CaptureSettings {
++            mode: CaptureMode::Raw,
++            environment: Some(environment),
++        },
++    );
+     RawStepResult {
+         ending: captured.result.ending,
+         exit_code: captured.result.exit_code,

@@ -3995,6 +3995,20 @@ dependencies = [
 ]
 
 [[package]]
+name = "qboot-check-launcher"
+version = "0.1.0"
+dependencies = [
+ "nix",
+ "qboot-core",
+ "qboot-testkit",
+ "rustix",
+ "serde_json",
+ "tempfile",
+ "tokio-util",
+ "toml 1.1.8+spec-1.1.0",
+]
+
+[[package]]
 name = "qboot-core"
 version = "0.1.0"
 dependencies = [

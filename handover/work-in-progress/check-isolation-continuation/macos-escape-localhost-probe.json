@@ -1,0 +1,11 @@
+{
+  "scope": "Owned-file/loopback native adversarial experiment only",
+  "profile": "(version 1)\n(deny default)\n(allow process-fork)\n(allow process-exec (subpath \"/opt/homebrew/Cellar/python@3.14/3.14.7\"))\n(allow sysctl-read)\n(allow file-read-metadata)\n(allow file-read-data (literal \"/\"))\n(allow file-read* file-map-executable (subpath \"/System\") (subpath \"/usr/lib\") (subpath \"/opt/homebrew/Cellar/python@3.14/3.14.7\"))\n(allow file-read* file-write* (subpath \"/private/tmp/qboot-isolation-escapes-omqr7rd8/copy\"))\n(allow file-read* (literal \"/dev/null\") (literal \"/dev/urandom\") (literal \"/private/etc/localtime\") (subpath \"/usr/share/locale\") (subpath \"/private/var/db/timezone\"))\n(allow network-outbound (remote tcp \"localhost:63894\"))",
+  "exit": 0,
+  "stdout": "{\"inherited_fd\": \"owned-private-sentinel\", \"hardlink\": \"denied:1\", \"symlink_read\": \"denied:1\", \"approved\": \"approved\", \"unlisted\": \"denied:1\", \"child_exit\": 1}\n",
+  "stderr": "",
+  "accepted_connections": [
+    "approved"
+  ],
+  "outside_unchanged": true
+}

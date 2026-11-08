@@ -1,0 +1,20 @@
+   Compiling qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+   Compiling qboot-testkit v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-testkit)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 5.70s
+     Running tests/assurance_registries.rs (target/debug/deps/assurance_registries-0dc2f61665d770f5)
+
+running 1 test
+
+thread 'incomplete_or_unbound_guard_declarations_cannot_be_observed_as_complete' (7936133) panicked at crates/qboot-core/tests/assurance_registries.rs:186:9:
+missing_subjects
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+test incomplete_or_unbound_guard_declarations_cannot_be_observed_as_complete ... FAILED
+
+failures:
+
+failures:
+    incomplete_or_unbound_guard_declarations_cannot_be_observed_as_complete
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.04s
+
+error: test failed, to rerun pass `-p qboot-core --test assurance_registries`

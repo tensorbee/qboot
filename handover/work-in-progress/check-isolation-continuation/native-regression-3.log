@@ -1,0 +1,31 @@
+   Compiling qboot-check-launcher v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-check-launcher)
+   Compiling qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+   Compiling qboot-testkit v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-testkit)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 6.92s
+     Running unittests src/main.rs (target/debug/deps/qboot_check_launcher-a5f28848123c4428)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/bootstrap.rs (target/debug/deps/bootstrap-070b2decf74a3eb7)
+
+running 2 tests
+test invalid_launch_never_runs_a_project_command ... ok
+test inherited_non_cloexec_file_and_socket_do_not_reach_the_command ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.25s
+
+     Running tests/isolation.rs (target/debug/deps/isolation-f9ddadff573b075b)
+
+running 7 tests
+test unsafe_copy_paths_privileged_modes_and_untrusted_runtime_layouts_stop ... ok
+test changed_inputs_inline_entry_and_pre_cancel_cannot_start_a_check ... ok
+test invalid_bootstrap_fails_canary_and_never_falls_back_to_the_project_script ... ok
+test deliberately_inherited_file_and_socket_handles_cannot_bypass_the_full_runner ... ok
+test actual_check_writes_only_its_copy_and_cannot_read_or_modify_outside ... ok
+test exact_local_tcp_grant_allows_one_port_and_blocks_another ... ok
+test observed_guard_runs_in_confinement_and_requires_a_complete_current_response ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 9.96s
+

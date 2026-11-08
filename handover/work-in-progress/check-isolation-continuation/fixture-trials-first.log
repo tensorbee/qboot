@@ -1,0 +1,13 @@
+   Compiling qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+   Compiling qboot-testkit v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-testkit)
+   Compiling qboot-check-launcher v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-check-launcher)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 9.69s
+     Running tests/guard_proofs.rs (target/debug/deps/guard_proofs-550c8d8c89699c10)
+
+running 3 tests
+test incomplete_or_mislabelled_proof_populations_are_refused_before_execution ... ok
+test fixture_trials_use_production_paths_and_commands_and_never_expose_expected_roles ... ok
+test an_always_passing_or_crashing_checker_cannot_satisfy_negative_proof ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 14.47s
+

@@ -1,0 +1,11 @@
+{
+  "command": [
+    "/usr/bin/printf",
+    "%b",
+    "\\000\\0377\\033[31mred\\033[0m\\r\\nlast"
+  ],
+  "exit": 0,
+  "stdout_hex": "",
+  "stderr_hex": "",
+  "finding": "The original test producer emits no bytes on this host. Replace the producer with an exact binary fixture read by cat; retain the original exact-byte assertion and the failure log."
+}

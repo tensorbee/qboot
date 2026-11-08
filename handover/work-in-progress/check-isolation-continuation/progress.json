@@ -1,0 +1,109 @@
+{
+  "baseline_commit": "6173b4e",
+  "operator_choice": "1: restricted disposable copy, required read-only tools and separately approved local services; no unrestricted fallback",
+  "implemented": [
+    "Private owned explicit-file disposable copies with byte/mode and complete population checks",
+    "Known installed Homebrew Python runtime resolution and bounded full package inventory; no project PATH or arbitrary host read roots",
+    "Exact-byte application-pinned standalone bootstrap closes inherited non-stdio descriptors, installs and reads back fixed per-process limits",
+    "Deny-default native macOS Seatbelt profile; narrow OS/runtime and ancestor metadata reads, scratch-only writes, exact localhost TCP ports, no internet or control sockets",
+    "Only standalone Python guards: subprocess creation denied by OS policy and NPROC=0; generic toolchain/process-tree execution remains unsupported",
+    "Per-invocation owned sentinel/TCP/Unix-socket/symlink/hardlink/subprocess canary; no target script runs after failed enforcement checks",
+    "Sealed environment and exact process capture retain source/runtime/OS/adapter/profile/command/grant/input/output witnesses",
+    "Actual isolated source-bound guard protocol scans; rejected tracebacks and invalid checker responses retained for callers",
+    "Self-tests and explicit complete positive/negative mappings executed serially at production paths with identical scan commands; fixture paths and expected outcomes omitted from checker packet",
+    "All registered fixtures and both expected classifications required; failed or unrun cases cannot satisfy finite proof trials",
+    "Current source, runtime-package, OS and adapter evidence revalidation; finite example success is not semantic review, applicability or promotion",
+    "OS read-only checker/subject/trigger/fixture inputs for guard runs and self-tests; only engine-owned runtime scratch is writable, with chmod/hardlink/symlink-write canaries and post-scan byte/mode/population checks",
+    "Every declared positive fixture must occur in a Pass-expected case; appearing only in an overall failing case cannot count as positive proof",
+    "Immutable private audit-only trial archives retain exact stdout/stderr bytes (including binary), manifests, observed version hashes, boundary data, failures and unrun cases. Historical reader is unverified data only; no live proof replay/promotion/approval conversion."
+  ],
+  "independent_current_guard_proofs": {
+    "registry-current-proof.json": {
+      "mutation": "Disable only the actual empty-subject selector refusal",
+      "oracle": "incomplete_or_unbound_guard_declarations_cannot_be_observed_as_complete",
+      "mutantExit": 101,
+      "sourceRestoredExactly": true,
+      "sourceSha256": "cf4985ea1a313a4566c93e1192255078f1a9cd2e88ff800823d36867f457d9ef"
+    },
+    "protocol-current-proof.json": {
+      "mutation": "Disable only the actual per-subject zero-check refusal",
+      "oracle": "a_response_is_bound_to_the_original_nonempty_manifest_and_derived_verdict",
+      "mutantExit": 101,
+      "sourceRestoredExactly": true,
+      "sourceSha256": "5145e9150dfd03aecb2ccefbdd2d1543b0449e9f34cd6c0d958f9c8c07ca2612"
+    },
+    "raw-current-proof.json": {
+      "mutation": "Route literal argv through display capture rather than exact raw bytes",
+      "oracle": "runner::process::tests::raw_argv_keeps_shell_text_literal_and_preserves_all_output_bytes",
+      "mutantExit": 101,
+      "sourceRestoredExactly": true,
+      "sourceSha256": "d7ecdad9420641f52d88a7a442dd435c40154bb56fb1fc5297a3fffadd25702e"
+    },
+    "native-guard-readonly-proofs.json": [
+      {
+        "label": "descriptor-closure",
+        "source": "crates/qboot-check-launcher/src/main.rs",
+        "source_sha256": "1803f9b8b9f3e6773c97a8d438f1c1af59afe5edec6aba7f6c4e58fbfe6abc84",
+        "oracle": "inherited_non_cloexec_file_and_socket_do_not_reach_the_command",
+        "mutant_exit": 101,
+        "source_restored_exactly": true
+      },
+      {
+        "label": "canary-outside-read",
+        "source": "crates/qboot-core/src/runner/isolation/macos.rs",
+        "source_sha256": "f36a198687a5789feef9b73965754a1302dd7b1205f44df8b8fd1ae4fe2c1e4e",
+        "oracle": "actual_check_writes_only_its_copy_and_cannot_read_or_modify_outside",
+        "mutant_exit": 101,
+        "source_restored_exactly": true
+      }
+    ],
+    "admission-refinement-proofs.json": [
+      {
+        "label": "positive-case-admission",
+        "source": "crates/qboot-core/src/assurance/proof.rs",
+        "source_sha256": "a8b751b9468358ec35b3d7669e2a36daf9347dbab9b85f8ab6d07311cba65db0",
+        "oracle": "a_positive_fixture_used_only_in_a_failing_case_is_not_positive_proof",
+        "mutant_exit": 101,
+        "source_restored_exactly": true
+      },
+      {
+        "label": "readonly-guard-invocation",
+        "source": "crates/qboot-core/src/assurance/invocation.rs",
+        "source_sha256": "f1426180aef6cdf028f7bc658b95d8ee898b83c7cc53771fd31d83deb4fa5772",
+        "oracle": "a_checker_cannot_rewrite_its_subjects_and_claim_the_original_hashes",
+        "mutant_exit": 101,
+        "source_restored_exactly": true
+      }
+    ],
+    "audit-private-mode-proof.json": {
+      "source": "crates/qboot-core/src/assurance/audit.rs",
+      "source_sha256": "8bcb127e6af2ee28a84db372debd3381efe11ee05e398a7b1aeeb2c99ab3eee3",
+      "oracle": "changed_archive_bytes_permissions_identities_and_rehashed_flags_are_refused",
+      "mutant_exit": 101,
+      "source_restored_exactly": true
+    }
+  },
+  "validation": "Full CI: 2147.0s; 523 core tests twice (626.59s/466.30s), 20 native controls per pass, UI61, browser/performance242, keypress p95 6ms, scroll60fps. Native27.62MiB app strictly ad-hoc verified; actual embedded PDF2/DOCX3 jobs passed. Eight exact-source mutations caught, original bytes restored.",
+  "remaining": [
+    "Implement and test exact per-subject fixture expectations; an aggregate Fail cannot prove every negative was detected or correctly attributed",
+    "Application-embedded check launcher and typed approved runtime/service setup; current launcher capability is supplied by developer integration tests, not activated in the desktop app",
+    "General compiler/toolchain and process-tree backend; current native guard adapter forbids subprocesses",
+    "Independently reviewed guard/fixture proposals and applicability; persist/replay all run evidence through the project ledger; no promotion API exists",
+    "Exact feature plan approval/publication, complete per-role bounded task contexts, dependency outputs and serial execution",
+    "As-built/sprint review/close, complete typed intake/lifecycle/cited synthesis, and whole-feature real-Qwen qualification"
+  ],
+  "qualified_platform": "Native macOS standalone Python check boundary, covered by focused controls in both complete CI passes. sandbox-exec is deprecated. No generic compiler/process-tree runtime, Linux/Windows backend, hermetic VM, native GUI or distribution qualification.",
+  "M11_complete": false,
+  "feature_plan_approval_and_execution": false,
+  "guard_promotion": false,
+  "production_generation_and_typed_activation": false,
+  "Qwen_accepted_helpers": 6,
+  "Qwen_whole_feature_qualified": false,
+  "original_SMTP_pilot": "Stopped, unchanged",
+  "qualification": "../assurance-isolation-qualification-3/",
+  "phase": "Verified checkpoint: complete full CI and native package/signature/embedded-worker checks passed against the frozen inputs. M11 remains open; follow-up subject-expectation regression is an unrun draft.",
+  "aborted_qualification": "../assurance-isolation-qualification/qualification-stop-for-proof-fix.json",
+  "final_source_manifest_sha256": "b796f4b986d2c2c2238f9b503e72011086d4ed2010fe57e28a7de3f4c6583054",
+  "qualification_manifest": "../assurance-isolation-qualification-3/qualification.json",
+  "commit": "Resolve the checkpoint commit from Git history; no self-referential commit hash is stored here."
+}

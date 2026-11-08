@@ -1,0 +1,6 @@
+Prepared debug extractor for aarch64-apple-darwin: 12446272 bytes, 94c0b599e5c93b94e46fac05ba5ef3006c61f9a05d3de5bc6d6e585f665c49cd
+
+running 1 test
+.
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 23.11s
+

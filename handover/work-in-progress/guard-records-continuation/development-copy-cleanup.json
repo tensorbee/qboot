@@ -1,0 +1,15 @@
+{
+  "removed": "/private/tmp/qboot-guard-records-dev-j0gyqp7f",
+  "regular_files": 7901,
+  "regular_file_logical_bytes": 2692673375,
+  "active_processes": [],
+  "preserved_candidate_files": [
+    "crates/qboot-core/src/assurance.rs",
+    "crates/qboot-core/src/assurance/proof.rs",
+    "crates/qboot-core/src/assurance/audit.rs",
+    "crates/qboot-check-launcher/tests/guard_proofs.rs",
+    "crates/qboot-core/src/execution.rs"
+  ],
+  "retained": "Base files, copied source manifest, all native test/lint logs, final candidate source and the integrated root implementation",
+  "scope": "Owned disposable source/development target only; no Git worktree or Docker deletion"
+}

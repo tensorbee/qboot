@@ -1,0 +1,57 @@
+{
+  "baseline_commit": "6173b4e",
+  "scope": "Uncommitted canonical assurance-registry observation for the feature-plan approval prerequisite",
+  "implemented": [
+    "Strict versioned skill/guard registry shapes; no trusted status flag",
+    "Confined source/hash/permission bindings for skills, checker entry points and trigger files",
+    "Engine-derived literal-path/prefix subject and disjoint positive/negative proof populations",
+    "Read-only borrowed observation; no execution or approval authority",
+    "Shared process supervision with a literal-argv exact-byte guard runner; legacy display runner keeps its output format",
+    "Raw runner covers missing executables, capped output, timeout and cancellation; guard protocol validation remains separate",
+    "Nonce/source/definition/admission/capture-bound scan manifests and strict complete-population response admission",
+    "Actual small-script process/protocol exchange for both classified pass and fail; no guard promotion is claimed"
+  ],
+  "validation": "Passed: five registry tests, three protocol tests including real isolated-copy script invocations, eleven process-runner controls, 28 legacy code-loop tests and five execution tests (52 focused checks total). Strict core all-target Clippy passed. Three actual-source guard mutations failed their independent oracles; exact source bytes are restored. Full current CI/native qualification has not been run; committed 6173b4e is the latest fully verified checkpoint.",
+  "still_required": [
+    "Runtime executable resolution and sealed proof manifests",
+    "Actual self-test/positive/negative guard execution and retained output/environment/checker/input evidence",
+    "Independent applicability classification and assurance proposal review",
+    "Feature plan approval/publication and serial execution"
+  ],
+  "production_generation_and_typed_activation": false,
+  "M11_complete": false,
+  "pending_operator_choice": "Settled: option 1. Do not ask again. Implement restricted checks with no unrestricted fallback.",
+  "known_tools": {
+    "sandbox-exec": "/usr/bin/sandbox-exec",
+    "bubblewrap": null,
+    "unshare": null,
+    "python": "/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/bin/python3.14"
+  },
+  "independent_guard_proofs": {
+    "empty-subject-current-proof.json": {
+      "mutation": "Disable only the actual empty-subject selector refusal",
+      "oracle": "incomplete_or_unbound_guard_declarations_cannot_be_observed_as_complete",
+      "mutantExit": 101,
+      "sourceRestoredExactly": true,
+      "sourceSha256": "9c431ece895268a06a910c35ebd17698b3ccdaeb7975665660c434e787fe9b03"
+    },
+    "raw-capture-proof.json": {
+      "mutation": "Route literal argv through display capture rather than exact raw bytes",
+      "oracle": "runner::process::tests::raw_argv_keeps_shell_text_literal_and_preserves_all_output_bytes",
+      "mutantExit": 101,
+      "sourceRestoredExactly": true,
+      "sourceSha256": "27c9b37d7b77f19a4c18f0c4fa12291fd17118243c94a049749f77a58ee731b7"
+    },
+    "protocol-check-count-proof.json": {
+      "mutation": "Disable only the actual per-subject zero-check refusal",
+      "oracle": "a_response_is_bound_to_the_original_nonempty_manifest_and_derived_verdict",
+      "mutantExit": 101,
+      "sourceRestoredExactly": true,
+      "sourceSha256": "6b9cd8b0e7c3b2e48f8dffa10977b326e9e7eb2527776ad33f9af9b83ac89a80"
+    }
+  },
+  "waiting_for": "No operator decision is pending; OS/runtime enforcement is now being implemented in check-isolation-continuation.",
+  "working_tree": "Uncommitted assurance/protocol/raw-runner continuation; handover/M11-EXECUTION-PLAN.md names this continuation explicitly.",
+  "record_status": "Historical development record; the original focused results below are retained, but its uncommitted/latest-checkpoint wording is superseded by assurance-isolation-qualification-3.",
+  "superseded_by": "../assurance-isolation-qualification-3/qualification.json"
+}

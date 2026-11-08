@@ -1,0 +1,8 @@
+{
+  "removed": "/private/tmp/qboot-assurance-pixels",
+  "regular_files": 1128,
+  "regular_file_logical_bytes": 25098108,
+  "symlinks_removed": 4,
+  "retained": "All source screenshots, exact RGB differences, contact sheets and immutable evidence",
+  "scope": "Task-owned disposable image-review environment only"
+}

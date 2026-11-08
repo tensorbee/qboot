@@ -1,0 +1,16 @@
+   Compiling qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+error[E0432]: unresolved import `qboot_core::assurance::GuardVerdict`
+ --> crates/qboot-core/tests/guard_protocol.rs:4:48
+  |
+4 | use qboot_core::{assurance::{ObservedAssurance,GuardVerdict},project::Project,runner::process::{RawStepResult,Ending}};
+  |                                                ^^^^^^^^^^^^ no `GuardVerdict` in `assurance`
+
+error[E0599]: no method named `scan_manifest` found for struct `ObservedAssurance<'p>` in the current scope
+  --> crates/qboot-core/tests/guard_protocol.rs:17:152
+   |
+17 | ...ect).unwrap();let manifest=observed.scan_manifest("arithmetic").unwrap();let input:Value=serde_json::from_slice(manifest.bytes())...
+   |                                        ^^^^^^^^^^^^^ method not found in `ObservedAssurance<'_>`
+
+Some errors have detailed explanations: E0432, E0599.
+For more information about an error, try `rustc --explain E0432`.
+error: could not compile `qboot-core` (test "guard_protocol") due to 2 previous errors

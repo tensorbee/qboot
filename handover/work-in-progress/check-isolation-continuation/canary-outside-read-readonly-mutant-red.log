@@ -1,0 +1,21 @@
+   Compiling qboot-check-launcher v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-check-launcher)
+   Compiling qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+   Compiling qboot-testkit v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-testkit)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 5.28s
+     Running tests/isolation.rs (target/debug/deps/isolation-f9ddadff573b075b)
+
+running 1 test
+
+thread 'actual_check_writes_only_its_copy_and_cannot_read_or_modify_outside' (8374573) panicked at crates/qboot-check-launcher/tests/isolation.rs:76:10:
+actual isolation: Refused("confined check: isolation canary detected an ineffective boundary; check was not run")
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+test actual_check_writes_only_its_copy_and_cannot_read_or_modify_outside ... FAILED
+
+failures:
+
+failures:
+    actual_check_writes_only_its_copy_and_cannot_read_or_modify_outside
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 6 filtered out; finished in 1.64s
+
+error: test failed, to rerun pass `-p qboot-check-launcher --test isolation`

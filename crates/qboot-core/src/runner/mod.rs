@@ -4,3 +4,6 @@
 pub mod digest;
 pub mod process;
 pub mod workspace;
+
+#[cfg(unix)]
+pub mod isolation;

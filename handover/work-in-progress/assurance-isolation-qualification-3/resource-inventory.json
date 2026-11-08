@@ -1,0 +1,166 @@
+{
+  "observed_at": "2026-11-08 20:29:34 UTC",
+  "containers": [
+    {
+      "Command": "\"/bin/sleep infinity\"",
+      "CreatedAt": "2026-11-08 08:54:35 +0000 GMT",
+      "HealthStatus": "none",
+      "ID": "563557c9e26b",
+      "Image": "4402d880dd4c",
+      "Labels": "cleanroom.s3476.image-retention-owner=0810a4995fc24d2bb36540cd448ec450,cleanroom.s3476.purpose=fixture-image-retention,com.microsoft.product=Microsoft SQL Server,com.microsoft.version=16.0.4295.3,desktop.docker.io/ports.scheme=v2,org.opencontainers.image.ref.name=ubuntu,org.opencontainers.image.version=22.04,vendor=Microsoft",
+      "LocalVolumes": "0",
+      "Mounts": "",
+      "Names": "s3476-fixture-image-hold-0810a4995fc2-tools",
+      "Networks": "none",
+      "Platform": {
+        "architecture": "amd64",
+        "os": "linux"
+      },
+      "Ports": "",
+      "RunningFor": "12 hours ago",
+      "Size": "4.1kB (virtual 1.72GB)",
+      "State": "running",
+      "Status": "Up 12 hours"
+    },
+    {
+      "Command": "\"/bin/sleep infinity\"",
+      "CreatedAt": "2026-11-08 08:53:18 +0000 GMT",
+      "HealthStatus": "none",
+      "ID": "3049d4a4253a",
+      "Image": "1dcc88d2d9e5",
+      "Labels": "cleanroom.s3476.image-retention-owner=0810a4995fc24d2bb36540cd448ec450,cleanroom.s3476.purpose=fixture-image-retention,com.azure.dev.image.build.sourceversion=27968dae20b550ae4cfbd3692ee5bee8d0872ad2,com.azure.dev.image.system.teamfoundationcollectionuri=https://dev.azure.com/tigerdid/,com.microsoft.product=Microsoft SQL Server,com.microsoft.version=15.0.2000.1574,desktop.docker.io/ports.scheme=v2,org.opencontainers.image.ref.name=ubuntu,org.opencontainers.image.version=18.04,vendor=Microsoft",
+      "LocalVolumes": "3",
+      "Mounts": "054b95668219d0…,ca504fd0b81bbf…,68963f2fc8d69d…",
+      "Names": "s3476-fixture-image-hold-0810a4995fc2-server",
+      "Networks": "none",
+      "Platform": {
+        "architecture": "arm64",
+        "os": "linux",
+        "variant": "v8"
+      },
+      "Ports": "",
+      "RunningFor": "12 hours ago",
+      "Size": "4.1kB (virtual 1.86GB)",
+      "State": "running",
+      "Status": "Up 12 hours"
+    },
+    {
+      "Command": "\"docker-entrypoint.s…\"",
+      "CreatedAt": "2026-11-08 03:28:05 +0000 GMT",
+      "HealthStatus": "healthy",
+      "ID": "7daec1d1944c",
+      "Image": "postgres:16",
+      "Labels": "com.docker.compose.config-hash=5684c437521955a4d73f75b9a46ac0dd501fd54cab8224588877b688d1b69f46,com.docker.compose.container-number=1,com.docker.compose.depends_on=,com.docker.compose.image=sha256:9e2cf6287f25c3151f4c9421ccce2b17f3e60061c111a29165e0d2cdd9ff0a97,com.docker.compose.oneoff=False,com.docker.compose.project.config_files=/Users/atulsharma/f037-walk-estates/wk/s3476-codex-recovery-proof/deploy/dev/compose.linux-test.yaml,com.docker.compose.project.working_dir=/Users/atulsharma/f037-walk-estates/wk/s3476-codex-recovery-proof/deploy/dev,com.docker.compose.project=lx-s3476-codex-recovery-proof--1fcb0dbf,com.docker.compose.service=pg,com.docker.compose.version=5.3.1,desktop.docker.io/binds/1/Source=/Users/atulsharma/f037-walk-estates/wk/s3476-codex-recovery-proof/deploy/postgres-init,desktop.docker.io/binds/1/SourceKind=hostFile,desktop.docker.io/binds/1/Target=/docker-entrypoint-initdb.d,desktop.docker.io/ports.scheme=v2,io.cleanroom.lx.project=lx-s3476-codex-recovery-proof--1fcb0dbf,io.cleanroom.lx.tree=/Users/atulsharma/f037-walk-estates/wk/s3476-codex-recovery-proof",
+      "LocalVolumes": "1",
+      "Mounts": "/host_mnt/User…,lx-s3476-codex…",
+      "Names": "lx-s3476-codex-recovery-proof--1fcb0dbf-pg-1",
+      "Networks": "lx-s3476-codex-recovery-proof--1fcb0dbf_default",
+      "Platform": {
+        "architecture": "arm64",
+        "os": "linux",
+        "variant": "v8"
+      },
+      "Ports": "5432/tcp",
+      "RunningFor": "17 hours ago",
+      "Size": "24.6kB (virtual 499MB)",
+      "State": "running",
+      "Status": "Up 17 hours (healthy)"
+    },
+    {
+      "Command": "\"/mailpit\"",
+      "CreatedAt": "2026-11-07 15:13:19 +0000 GMT",
+      "HealthStatus": "healthy",
+      "ID": "83ac97f3fda5",
+      "Image": "axllent/mailpit:v1.20.7",
+      "Labels": "com.docker.compose.config-hash=5683c1c04e14306a90fb1a89de7e474bd0c9b69868056fe7cc914863d596030b,com.docker.compose.container-number=1,com.docker.compose.depends_on=,com.docker.compose.image=sha256:7eef0f38dbc85e4e264f2edf5d70fbb694826791e05cb2cae4fc9e3282f968f5,com.docker.compose.oneoff=False,com.docker.compose.project.config_files=/Users/atulsharma/f037-walk-estates/wk/s3476-codex-recovery-proof/deploy/dev/compose.linux-test.yaml,com.docker.compose.project.working_dir=/Users/atulsharma/f037-walk-estates/wk/s3476-codex-recovery-proof/deploy/dev,com.docker.compose.project=lx-s3476-codex-recovery-proof--1fcb0dbf,com.docker.compose.service=mailpit,com.docker.compose.version=5.3.1,desktop.docker.io/ports.scheme=v2,org.opencontainers.image.description=An email and SMTP testing tool with API for developers,org.opencontainers.image.documentation=https://mailpit.axllent.org/docs/,org.opencontainers.image.licenses=MIT,org.opencontainers.image.source=https://github.com/axllent/mailpit,org.opencontainers.image.title=Mailpit,org.opencontainers.image.url=https://mailpit.axllent.org",
+      "LocalVolumes": "0",
+      "Mounts": "",
+      "Names": "lx-s3476-codex-recovery-proof--1fcb0dbf-mailpit-1",
+      "Networks": "lx-s3476-codex-recovery-proof--1fcb0dbf_default",
+      "Platform": {
+        "architecture": "arm64",
+        "os": "linux"
+      },
+      "Ports": "1025/tcp, 1110/tcp, 8025/tcp",
+      "RunningFor": "29 hours ago",
+      "Size": "426kB (virtual 31.2MB)",
+      "State": "running",
+      "Status": "Up 29 hours (healthy)"
+    },
+    {
+      "Command": "\"minio server /data\"",
+      "CreatedAt": "2026-11-07 15:13:13 +0000 GMT",
+      "HealthStatus": "healthy",
+      "ID": "3b3812ed9cec",
+      "Image": "ghcr.io/swat-source/minio:2024.1.16",
+      "Labels": "com.docker.compose.config-hash=f74197ad801b3be9464b28f424148dcff1fde6b3c7732e24f97c4dcb3eca60ed,com.docker.compose.container-number=1,com.docker.compose.depends_on=,com.docker.compose.image=sha256:8277be89e8683f19d27d640e1c86254d26303122bdf4446f63b16499a9a8455e,com.docker.compose.oneoff=False,com.docker.compose.project.config_files=/Users/atulsharma/f037-walk-estates/wk/s3476-codex-recovery-proof/deploy/dev/compose.linux-test.yaml,com.docker.compose.project.working_dir=/Users/atulsharma/f037-walk-estates/wk/s3476-codex-recovery-proof/deploy/dev,com.docker.compose.project=lx-s3476-codex-recovery-proof--1fcb0dbf,com.docker.compose.service=minio,com.docker.compose.version=5.3.1,com.vmware.cp.artifact.flavor=sha256:1e1b4657a77f0d47e9220f0c37b9bf7802581b93214fff7d1bd2364c8bf22e8e,desktop.docker.io/ports.scheme=v2,org.opencontainers.image.base.name=docker.io/bitnami/minideb:bullseye,org.opencontainers.image.created=2024-01-16T19:39:59Z,org.opencontainers.image.description=Application packaged by VMware, Inc,org.opencontainers.image.licenses=Apache-2.0,org.opencontainers.image.ref.name=2024.1.16-debian-11-r0,org.opencontainers.image.title=minio,org.opencontainers.image.vendor=VMware, Inc.,org.opencontainers.image.version=2024.1.16",
+      "LocalVolumes": "3",
+      "Mounts": "58dbe9e3ee798d…,f7c202a2c6fcc3…,lx-s3476-codex…",
+      "Names": "lx-s3476-codex-recovery-proof--1fcb0dbf-minio-1",
+      "Networks": "lx-s3476-codex-recovery-proof--1fcb0dbf_default",
+      "Platform": {
+        "architecture": "arm64",
+        "os": "linux"
+      },
+      "Ports": "9000-9001/tcp",
+      "RunningFor": "29 hours ago",
+      "Size": "53.2kB (virtual 218MB)",
+      "State": "running",
+      "Status": "Up 29 hours (healthy)"
+    },
+    {
+      "Command": "\"sleep infinity\"",
+      "CreatedAt": "2026-11-07 14:55:43 +0000 GMT",
+      "HealthStatus": "none",
+      "ID": "d2d1431778e4",
+      "Image": "aml-cleanroom-lx:dev",
+      "Labels": "com.docker.compose.config-hash=19492d71e9d19283e80d57a7e084bdc1916ed9fa43759e949c3932271e033eba,com.docker.compose.container-number=1,com.docker.compose.depends_on=pg:service_healthy:false,com.docker.compose.image=sha256:c35942de1f4bc7bb97076714384edcf0cf824b6037a2a94e0401e33c41209d77,com.docker.compose.oneoff=False,com.docker.compose.project.config_files=/Users/atulsharma/f037-walk-estates/wk/s3476-codex-recovery-proof/deploy/dev/compose.linux-test.yaml,com.docker.compose.project.working_dir=/Users/atulsharma/f037-walk-estates/wk/s3476-codex-recovery-proof/deploy/dev,com.docker.compose.project=lx-s3476-codex-recovery-proof--1fcb0dbf,com.docker.compose.service=dev,com.docker.compose.version=5.3.1,desktop.docker.io/binds/10/Source=/Users/atulsharma/f037-walk-estates/wk/s3476-codex-recovery-proof,desktop.docker.io/binds/10/SourceKind=hostFile,desktop.docker.io/binds/10/Target=/work,desktop.docker.io/ports.scheme=v2,io.cleanroom.lx.project=lx-s3476-codex-recovery-proof--1fcb0dbf,io.cleanroom.lx.tree=/Users/atulsharma/f037-walk-estates/wk/s3476-codex-recovery-proof,org.opencontainers.image.source=https://github.com/rust-lang/docker-rust",
+      "LocalVolumes": "24",
+      "Mounts": "lx-s3476-codex…,lx-s3476-codex…,lx-s3476-codex…,lx-s3476-codex…,lx-s3476-codex…,lx-s3476-codex…,lx-s3476-codex…,lx-s3476-codex…,lx-s3476-codex…,lx-s3476-codex…,lx-s3476-codex…,lx-s3476-codex…,lx-s3476-codex…,lx-s3476-codex…,lx-s3476-codex…,lx-s3476-codex…,65c334447a9362…,lx-s3476-codex…,lx-s3476-codex…,lx-s3476-codex…,lx-s3476-codex…,/host_mnt/User…,lx-s3476-codex…,lx-s3476-codex…,lx-s3476-codex…",
+      "Names": "lx-s3476-codex-recovery-proof--1fcb0dbf-dev-1",
+      "Networks": "lx-s3476-codex-recovery-proof--1fcb0dbf_default",
+      "Platform": {
+        "architecture": "arm64",
+        "os": "linux"
+      },
+      "Ports": "",
+      "RunningFor": "30 hours ago",
+      "Size": "168MB (virtual 3.22GB)",
+      "State": "running",
+      "Status": "Up 17 hours"
+    }
+  ],
+  "space": [
+    {
+      "Active": "6",
+      "Reclaimable": "0B (0%)",
+      "Size": "9.935GB",
+      "TotalCount": "6",
+      "Type": "Images"
+    },
+    {
+      "Active": "6",
+      "Reclaimable": "0B (0%)",
+      "Size": "168.4MB",
+      "TotalCount": "6",
+      "Type": "Containers"
+    },
+    {
+      "Active": "31",
+      "Reclaimable": "0B (0%)",
+      "Size": "103.7GB",
+      "TotalCount": "31",
+      "Type": "Local Volumes"
+    },
+    {
+      "Active": "0",
+      "Reclaimable": "80.25MB",
+      "Size": "80.25MB",
+      "TotalCount": "2",
+      "Type": "Build Cache"
+    }
+  ],
+  "worktrees": "worktree /Users/atulsharma/Documents/projects/tensorbee/qboot\nHEAD 6173b4ebbc6b9c5781aa8223b829c6117c286359\nbranch refs/heads/m11-feature-design-proposals\n\n",
+  "actions": "No deletions: six running foreign-owned containers, all 31 volumes active, no reclaimable image/container/volume space; unknown build-cache ownership preserved. Only active qboot worktree.",
+  "previous_owned_development_cleanup": "../guard-records-continuation/development-copy-cleanup.json"
+}

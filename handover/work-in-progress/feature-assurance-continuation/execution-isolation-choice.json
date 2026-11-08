@@ -1,0 +1,55 @@
+{
+  "title": "Isolation policy for generated-project checks",
+  "status": "Settled by the operator: option 1 (confined project copy, required tools and approved local services); implementation and platform qualification are in progress",
+  "basis": {
+    "requirements": [
+      "spec/16-sprint-execution.md: mandatory security/workflow guards, isolated guard verification and fail-closed checks",
+      "spec/17-project-knowledge.md: uploaded instructions never grant tool, network or policy authority"
+    ],
+    "clarification_rule": "CLAUDE.md \u00a73 requires an explicit choice when an ambiguity changes user-visible behaviour.",
+    "actual_current_code": "runner/process.rs clears the environment, enforces output/time limits and kills child process groups. runner/workspace.rs provides a project copy or worktree. Neither implements an operating-system file/network access boundary. The new literal-argv/raw-output primitive shares that existing process supervisor and does not add such a boundary."
+  },
+  "scope": "Generated-project checks in the new feature workflow, including guard scripts. Preserve historical evidence and do not silently reinterpret old approvals or weaken tests.",
+  "recommended": {
+    "choice": "Confine checks to the disposable project copy, required system/toolchain reads and explicitly approved local test services.",
+    "blocked_by_default": [
+      "Reading unrelated personal files",
+      "Writing the original project or other host paths",
+      "Public internet access",
+      "Docker-daemon or other host-control sockets"
+    ],
+    "allowed": [
+      "The exact disposable input tree",
+      "Task-owned scratch/output storage",
+      "Required read-only runtime/toolchain files",
+      "Local test endpoints named in the approved plan"
+    ],
+    "failure": "Stop with an explicit unsupported or unresolved state when the required isolation or runtime inputs cannot be established; never fall back to unrestricted execution.",
+    "dependency_preparation": "Keep any required download/service preparation separate, explicit and reviewable. It cannot be inferred from a document, model output or a failed check."
+  },
+  "alternatives": [
+    {
+      "choice": "Use the same confinement, with additional file or network access listed and explicitly approved in the exact plan.",
+      "tradeoff": "Supports broader integration checks, but each access grant becomes part of plan approval and the evidence fingerprint."
+    },
+    {
+      "choice": "Retain the current workspace-copy runner and its normal host file/network access.",
+      "tradeoff": "Simpler compatibility with existing tools, but the copy and cleaned environment do not prevent a check from accessing the rest of the machine or network."
+    }
+  ],
+  "independent_work": [
+    "Registry/schema/source binding",
+    "Literal argument and exact-byte capture controls",
+    "Complete nonzero subject/protocol admission",
+    "Evidence formats and refusal of stale, missing or fabricated results"
+  ],
+  "dependent_work": [
+    "The execution boundary for new guard proof collection and feature checks",
+    "Runtime access fingerprints and platform refusal behaviour",
+    "Migration or renewal of prior execution approvals"
+  ],
+  "M11_complete": false,
+  "selected_option": 1,
+  "operator_answer": "1",
+  "implementation_evidence": "../check-isolation-continuation/"
+}

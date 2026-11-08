@@ -19,6 +19,7 @@ const OUTPUT_QUEUE: usize = 64;
 
 enum Output {
     Line(Stream, String),
+    Raw(Stream, Vec<u8>),
     Incomplete(Stream),
 }
 
@@ -29,7 +30,11 @@ fn read_output(
     stream: Stream,
     tx: mpsc::SyncSender<Output>,
     stop: CancellationToken,
+    mode: CaptureMode,
 ) {
+    if matches!(mode, CaptureMode::Raw) {
+        return read_raw(pipe, stream, tx, stop);
+    }
     let mut chunk = [0u8; 4096];
     let mut line = Vec::with_capacity(LINE_CAP);
     let mut consumed = 0usize;
@@ -71,6 +76,52 @@ fn read_output(
     if !incomplete && !line.is_empty() && !stop.is_cancelled() {
         let text = strip_ansi(String::from_utf8_lossy(&line).trim_end_matches('\r'));
         let _ = tx.send(Output::Line(stream, text));
+    }
+}
+
+#[derive(Clone, Copy)]
+enum CaptureMode {
+    Display,
+    Raw,
+}
+
+fn read_raw(
+    mut pipe: Box<dyn Read + Send>,
+    stream: Stream,
+    tx: mpsc::SyncSender<Output>,
+    stop: CancellationToken,
+) {
+    let mut chunk = [0u8; 4096];
+    let mut retained = 0usize;
+    let mut incomplete = false;
+    while !stop.is_cancelled() {
+        let n = match pipe.read(&mut chunk) {
+            Ok(0) => break,
+            Ok(n) => n,
+            Err(e) if e.kind() == std::io::ErrorKind::Interrupted => continue,
+            Err(_) => {
+                let _ = tx.send(Output::Incomplete(stream));
+                return;
+            }
+        };
+        if incomplete {
+            continue;
+        }
+        let keep = n.min(OUTPUT_CAP.saturating_sub(retained));
+        if keep > 0
+            && tx
+                .send(Output::Raw(stream, chunk[..keep].to_vec()))
+                .is_err()
+        {
+            return;
+        }
+        retained += keep;
+        if keep < n {
+            incomplete = true;
+            if tx.send(Output::Incomplete(stream)).is_err() {
+                return;
+            }
+        }
     }
 }
 
@@ -144,6 +195,81 @@ impl StepResult {
     }
 }
 
+/// Exact bounded bytes from a literal argv command. Consumers must validate
+/// the complete protocol and exit status; a nonzero exit is not negative proof.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct RawStepResult {
+    pub ending: Ending,
+    pub exit_code: Option<i32>,
+    pub stdout: Vec<u8>,
+    pub stderr: Vec<u8>,
+    pub truncated: bool,
+    pub elapsed: Duration,
+}
+impl RawStepResult {
+    pub fn passed(&self) -> bool {
+        self.ending == Ending::Exited && self.exit_code == Some(0) && !self.truncated
+    }
+}
+struct Captured {
+    result: StepResult,
+    raw_stdout: Vec<u8>,
+    raw_stderr: Vec<u8>,
+}
+
+/// Run a registered script argv without adding a shell. Output keeps exact
+/// bytes, including ANSI, invalid UTF-8, CRLF and an unterminated final line.
+pub fn run_argv_raw(
+    command: &[String],
+    cwd: &Path,
+    timeout: Duration,
+    cancel: &CancellationToken,
+) -> RawStepResult {
+    let started = Instant::now();
+    if cancel.is_cancelled() {
+        return RawStepResult {
+            ending: Ending::Cancelled,
+            exit_code: None,
+            stdout: vec![],
+            stderr: vec![],
+            truncated: false,
+            elapsed: started.elapsed(),
+        };
+    }
+    let Some(program) = command.first() else {
+        return RawStepResult {
+            ending: Ending::FailedToStart,
+            exit_code: None,
+            stdout: vec![],
+            stderr: b"no guard executable was specified".to_vec(),
+            truncated: false,
+            elapsed: started.elapsed(),
+        };
+    };
+    let mut cmd = Command::new(program);
+    cmd.args(&command[1..]);
+    let captured = run_command(
+        cmd,
+        &format!("{command:?}"),
+        cwd,
+        timeout,
+        cancel,
+        &mut |_, _| {},
+        CaptureSettings {
+            mode: CaptureMode::Raw,
+            environment: None,
+        },
+    );
+    RawStepResult {
+        ending: captured.result.ending,
+        exit_code: captured.result.exit_code,
+        stdout: captured.raw_stdout,
+        stderr: captured.raw_stderr,
+        truncated: captured.result.truncated,
+        elapsed: captured.result.elapsed,
+    }
+}
+
 /// Run `command` with `sh -c` in `cwd`. `on_line` sees retained output as it
 /// arrives and must return promptly. Blocks until the command ends, times out
 /// or is cancelled; call it from a blocking thread.
@@ -154,18 +280,82 @@ pub fn run(
     cancel: &CancellationToken,
     on_line: &mut dyn FnMut(Stream, &str),
 ) -> StepResult {
-    let started = Instant::now();
     let mut cmd = Command::new("sh");
-    cmd.arg("-c")
-        .arg(command)
-        .current_dir(cwd)
+    cmd.arg("-c").arg(command);
+    run_command(
+        cmd,
+        command,
+        cwd,
+        timeout,
+        cancel,
+        on_line,
+        CaptureSettings {
+            mode: CaptureMode::Display,
+            environment: None,
+        },
+    )
+    .result
+}
+struct CaptureSettings<'a> {
+    mode: CaptureMode,
+    environment: Option<&'a std::collections::BTreeMap<String, String>>,
+}
+
+/// Only the isolation adapter supplies this sealed environment. No inherited
+/// HOME, runtime hooks, project PATH entries or credential variables survive.
+#[cfg(unix)]
+pub(super) fn run_confined_command(
+    command: Command,
+    cwd: &Path,
+    timeout: Duration,
+    cancel: &CancellationToken,
+    environment: &std::collections::BTreeMap<String, String>,
+) -> RawStepResult {
+    let captured = run_command(
+        command,
+        "confined check",
+        cwd,
+        timeout,
+        cancel,
+        &mut |_, _| {},
+        CaptureSettings {
+            mode: CaptureMode::Raw,
+            environment: Some(environment),
+        },
+    );
+    RawStepResult {
+        ending: captured.result.ending,
+        exit_code: captured.result.exit_code,
+        stdout: captured.raw_stdout,
+        stderr: captured.raw_stderr,
+        truncated: captured.result.truncated,
+        elapsed: captured.result.elapsed,
+    }
+}
+
+fn run_command(
+    mut cmd: Command,
+    command: &str,
+    cwd: &Path,
+    timeout: Duration,
+    cancel: &CancellationToken,
+    on_line: &mut dyn FnMut(Stream, &str),
+    settings: CaptureSettings<'_>,
+) -> Captured {
+    let mode = settings.mode;
+    let started = Instant::now();
+    cmd.current_dir(cwd)
         .stdin(Stdio::null())
         .stdout(Stdio::piped())
         .stderr(Stdio::piped())
         .env_clear();
-    for key in KEEP_ENV {
-        if let Some(v) = std::env::var_os(key) {
-            cmd.env(key, v);
+    if let Some(environment) = settings.environment {
+        cmd.envs(environment);
+    } else {
+        for key in KEEP_ENV {
+            if let Some(v) = std::env::var_os(key) {
+                cmd.env(key, v);
+            }
         }
     }
     for (key, value) in SET_ENV {
@@ -180,13 +370,22 @@ pub fn run(
     let mut child = match cmd.spawn() {
         Ok(c) => c,
         Err(e) => {
-            return StepResult {
-                ending: Ending::FailedToStart,
-                exit_code: None,
-                stdout: String::new(),
-                stderr: format!("could not start `{command}` in {}: {e}", cwd.display()),
-                truncated: false,
-                elapsed: started.elapsed(),
+            let message = format!("could not start `{command}` in {}: {e}", cwd.display());
+            return Captured {
+                result: StepResult {
+                    ending: Ending::FailedToStart,
+                    exit_code: None,
+                    stdout: String::new(),
+                    stderr: message.clone(),
+                    truncated: false,
+                    elapsed: started.elapsed(),
+                },
+                raw_stdout: vec![],
+                raw_stderr: if matches!(mode, CaptureMode::Raw) {
+                    message.into_bytes()
+                } else {
+                    vec![]
+                },
             };
         }
     };
@@ -217,7 +416,7 @@ pub fn run(
         let stop = stop_readers.clone();
         match std::thread::Builder::new()
             .name("qboot-runner-io".into())
-            .spawn(move || read_output(pipe, stream, tx, stop))
+            .spawn(move || read_output(pipe, stream, tx, stop, mode))
         {
             Ok(thread) => Some(thread),
             Err(_) => {
@@ -285,13 +484,17 @@ pub fn run(
         }
     }
     let _ = child.wait();
-    StepResult {
-        ending: ending.unwrap_or(Ending::Exited),
-        exit_code,
-        truncated: out.truncated || err.truncated,
-        stdout: out.text,
-        stderr: err.text,
-        elapsed: started.elapsed(),
+    Captured {
+        result: StepResult {
+            ending: ending.unwrap_or(Ending::Exited),
+            exit_code,
+            truncated: out.truncated || err.truncated,
+            stdout: out.text,
+            stderr: err.text,
+            elapsed: started.elapsed(),
+        },
+        raw_stdout: out.raw,
+        raw_stderr: err.raw,
     }
 }
 
@@ -352,6 +555,7 @@ fn kill_group(child: &mut Child) {
 #[derive(Default)]
 struct Capped {
     text: String,
+    raw: Vec<u8>,
     truncated: bool,
 }
 
@@ -374,6 +578,17 @@ fn receive_output(
     on_line: &mut dyn FnMut(Stream, &str),
 ) {
     match message {
+        Output::Raw(stream, bytes) => {
+            let target = match stream {
+                Stream::Stdout => out,
+                Stream::Stderr => err,
+            };
+            let keep = bytes.len().min(OUTPUT_CAP.saturating_sub(target.raw.len()));
+            target.raw.extend_from_slice(&bytes[..keep]);
+            if keep < bytes.len() {
+                target.truncated = true;
+            }
+        }
         Output::Incomplete(Stream::Stdout) => out.truncated = true,
         Output::Incomplete(Stream::Stderr) => err.truncated = true,
         Output::Line(stream, line) => {
@@ -406,6 +621,80 @@ mod tests {
             &mut |s, l| lines.push((s, l.to_string())),
         );
         (r, lines)
+    }
+
+    fn raw(args: &[&str], timeout_ms: u64) -> RawStepResult {
+        let dir = tempfile::tempdir().expect("raw workspace");
+        run_argv_raw(
+            &args.iter().map(|a| (*a).into()).collect::<Vec<_>>(),
+            dir.path(),
+            Duration::from_millis(timeout_ms),
+            &CancellationToken::new(),
+        )
+    }
+
+    #[test]
+    fn raw_argv_keeps_shell_text_literal_and_preserves_all_output_bytes() {
+        let dir = tempfile::tempdir().expect("raw workspace");
+        let argument = "$(touch expanded); `touch also-expanded` '$HOME' ; a\r\nlast";
+        let result = run_argv_raw(
+            &["/usr/bin/printf".into(), "%s".into(), argument.into()],
+            dir.path(),
+            Duration::from_secs(5),
+            &CancellationToken::new(),
+        );
+        assert!(result.passed(), "{result:?}");
+        assert_eq!(result.stdout, argument.as_bytes());
+        assert!(!dir.path().join("expanded").exists());
+        assert!(!dir.path().join("also-expanded").exists());
+        let expected = b"\0\xff\x1b[31mred\x1b[0m\r\nlast";
+        std::fs::write(dir.path().join("raw-output"), expected).expect("binary fixture");
+        let result = run_argv_raw(
+            &["cat".into(), "raw-output".into()],
+            dir.path(),
+            Duration::from_secs(5),
+            &CancellationToken::new(),
+        );
+        assert!(result.passed(), "{result:?}");
+        assert_eq!(result.stdout, expected);
+        let stderr = run_argv_raw(
+            &["sh".into(), "-c".into(), "cat raw-output >&2".into()],
+            dir.path(),
+            Duration::from_secs(5),
+            &CancellationToken::new(),
+        );
+        assert!(stderr.passed(), "{stderr:?}");
+        assert_eq!(stderr.stderr, expected);
+    }
+
+    #[test]
+    fn raw_argv_missing_program_overflow_timeout_and_precancellation_never_pass() {
+        let missing = raw(&["qboot-missing-guard-executable-6173b4e"], 5000);
+        assert_eq!(missing.ending, Ending::FailedToStart);
+        assert!(!missing.passed());
+        assert_eq!(missing.exit_code, None);
+        let big = raw(&["sh", "-c", "head -c 3000000 /dev/zero"], 20000);
+        assert!(big.truncated);
+        assert!(!big.passed());
+        assert_eq!(big.stdout.len(), OUTPUT_CAP);
+        let timed = raw(&["sh", "-c", "sleep 30"], 200);
+        assert_eq!(timed.ending, Ending::TimedOut);
+        assert!(!timed.passed());
+        let cancel = CancellationToken::new();
+        cancel.cancel();
+        let dir = tempfile::tempdir().expect("raw workspace");
+        let cancelled = run_argv_raw(
+            &["qboot-missing-guard-executable-6173b4e".into()],
+            dir.path(),
+            Duration::from_secs(5),
+            &cancel,
+        );
+        assert_eq!(
+            cancelled.ending,
+            Ending::Cancelled,
+            "pre-cancellation must prevent even an attempted spawn"
+        );
+        assert!(!cancelled.passed());
     }
 
     #[test]

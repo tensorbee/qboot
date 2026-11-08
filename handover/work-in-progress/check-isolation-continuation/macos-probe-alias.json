@@ -1,0 +1,8 @@
+{
+  "name": "alias",
+  "base_prefix": "/opt/homebrew/opt/python@3.14/Frameworks/Python.framework/Versions/3.14",
+  "exit": -6,
+  "stdout": "",
+  "stderr": "",
+  "profile": "(version 1)\n(deny default)\n(allow process-fork)\n(allow process-exec (subpath \"/opt/homebrew/Cellar/python@3.14/3.14.7\"))\n(allow sysctl-read)\n(allow file-read-metadata)\n(allow file-read* file-map-executable (subpath \"/System\") (subpath \"/usr/lib\") (subpath \"/opt/homebrew/Cellar/python@3.14/3.14.7\"))\n(allow file-read* file-write* (subpath \"/private/tmp/qboot-isolation-probe-kmxl1u4q/copy\"))\n(allow file-read* (literal \"/dev/null\") (literal \"/dev/urandom\") (literal \"/private/etc/localtime\") (subpath \"/usr/share/locale\") (subpath \"/private/var/db/timezone\"))\n(allow file-read* file-map-executable (subpath \"/opt/homebrew/opt/python@3.14/Frameworks/Python.framework/Versions/3.14\"))"
+}

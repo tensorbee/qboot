@@ -1,6 +1,8 @@
 //! qboot domain layer (spec/01 §1). No terminal or UI dependencies.
 
 pub mod assets;
+#[cfg(unix)]
+pub mod assurance;
 pub mod blocks;
 pub mod calls;
 pub mod capabilities;

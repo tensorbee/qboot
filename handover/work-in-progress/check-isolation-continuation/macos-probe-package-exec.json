@@ -1,0 +1,12 @@
+{
+  "scope": "Owned-file/loopback macOS experiment only",
+  "backend": "/usr/bin/sandbox-exec",
+  "runtime": "/opt/homebrew/Cellar/python@3.14/3.14.7",
+  "profile": "(version 1)\n(deny default)\n(allow process-fork)\n(allow process-exec (subpath \"/opt/homebrew/Cellar/python@3.14/3.14.7\"))\n(allow sysctl-read)\n(allow file-read-metadata)\n(allow file-read* file-map-executable (subpath \"/System\") (subpath \"/usr/lib\") (subpath \"/opt/homebrew/Cellar/python@3.14/3.14.7\"))\n(allow file-read* file-write* (subpath \"/private/tmp/qboot-isolation-probe-kmxl1u4q/copy\"))\n(allow file-read* (literal \"/dev/null\") (literal \"/dev/urandom\") (literal \"/private/etc/localtime\") (subpath \"/usr/share/locale\") (subpath \"/private/var/db/timezone\"))",
+  "profile_sha256": "e562a49f8acd0cc0b304815c7525b1b7ffc7dac94185f9161445f420f184ce57",
+  "exit": -6,
+  "stdout": "",
+  "stderr": "",
+  "outside_unchanged": true,
+  "scratch_write": false
+}

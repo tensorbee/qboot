@@ -1,0 +1,34 @@
+{
+  "reason": "Stopped qualification to fix discovered positive-fixture coverage gap; no full-CI pass claimed",
+  "processes": [
+    {
+      "pid": 21334,
+      "parent": 21331,
+      "command": "target/debug/xtask ci"
+    },
+    {
+      "pid": 22203,
+      "parent": 21334,
+      "command": "/Users/atulsharma/.rustup/toolchains/stable-aarch64-apple-darwin/bin/cargo test --workspace"
+    },
+    {
+      "pid": 25308,
+      "parent": 22203,
+      "command": "/Users/atulsharma/Documents/projects/tensorbee/qboot/target/debug/deps/qboot_core-7874f6088ad34751"
+    }
+  ],
+  "signals": [
+    {
+      "pid": 25308,
+      "signal": "SIGINT"
+    },
+    {
+      "pid": 22203,
+      "signal": "SIGINT"
+    },
+    {
+      "pid": 21334,
+      "signal": "SIGINT"
+    }
+  ]
+}

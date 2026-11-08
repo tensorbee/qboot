@@ -1,0 +1,29 @@
+    Checking qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+error: unnecessary `if let` since only the `Ok` variant of the iterator element is used
+  --> crates/qboot-core/src/assurance/proof.rs:51:9
+   |
+51 | /         for scan in &self.scans {
+52 | |             if let Ok(scan) = scan {
+53 | |                 scan.require_current()?;
+54 | |             }
+55 | |         }
+   | |_________^
+   |
+help: try `.flatten()` and remove the `if let` statement in the for loop
+  --> crates/qboot-core/src/assurance/proof.rs:52:13
+   |
+52 | /             if let Ok(scan) = scan {
+53 | |                 scan.require_current()?;
+54 | |             }
+   | |_____________^
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#manual_flatten
+   = note: `-D clippy::manual-flatten` implied by `-D warnings`
+   = help: to override `-D warnings` add `#[allow(clippy::manual_flatten)]`
+help: try
+   |
+51 ~         for scan in self.scans.iter().flatten() {
+52 +             scan.require_current()?;
+53 +         }
+   |
+
+error: could not compile `qboot-core` (lib) due to 1 previous error

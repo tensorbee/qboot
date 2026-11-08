@@ -1,0 +1,17 @@
+    Checking qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+    Checking qboot-testkit v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-testkit)
+    Checking qboot-check-launcher v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-check-launcher)
+error: called `.err().expect()` on a `Result` value
+   --> crates/qboot-check-launcher/tests/isolation.rs:287:10
+    |
+287 |           .err()
+    |  __________^
+288 | |         .expect("must stop");
+    | |_______________^ help: try: `expect_err`
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#err_expect
+    = note: `-D clippy::err-expect` implied by `-D warnings`
+    = help: to override `-D warnings` add `#[allow(clippy::err_expect)]`
+
+error: could not compile `qboot-check-launcher` (test "isolation") due to 1 previous error
+warning: build failed, waiting for other jobs to finish...

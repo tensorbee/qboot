@@ -1,0 +1,32 @@
+   Compiling qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+warning: field `checks` is never read
+  --> crates/qboot-core/src/assurance/protocol.rs:51:5
+   |
+48 | struct Row {
+   |        --- field in this struct
+...
+51 |     checks: u32,
+   |     ^^^^^^
+   |
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+   Compiling qboot-testkit v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-testkit)
+warning: `qboot-core` (lib) generated 1 warning
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 5.93s
+     Running tests/guard_protocol.rs (target/debug/deps/guard_protocol-764dccd64a6f0a87)
+
+running 1 test
+
+thread 'a_response_is_bound_to_the_original_nonempty_manifest_and_derived_verdict' (7944777) panicked at crates/qboot-core/tests/guard_protocol.rs:101:9:
+zero
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+test a_response_is_bound_to_the_original_nonempty_manifest_and_derived_verdict ... FAILED
+
+failures:
+
+failures:
+    a_response_is_bound_to_the_original_nonempty_manifest_and_derived_verdict
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.03s
+
+error: test failed, to rerun pass `-p qboot-core --test guard_protocol`

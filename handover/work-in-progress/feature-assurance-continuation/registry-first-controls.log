@@ -1,0 +1,13 @@
+   Compiling qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+   Compiling qboot-testkit v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-testkit)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 11.28s
+     Running tests/assurance_registries.rs (target/debug/deps/assurance_registries-0dc2f61665d770f5)
+
+running 4 tests
+test missing_registries_stay_unknown_and_new_registrations_are_discovered ... ok
+test checker_and_skill_links_permission_changes_and_stale_requirements_are_refused ... ok
+test observed_registries_bind_actual_clauses_checker_files_and_derived_subjects ... ok
+test incomplete_or_unbound_guard_declarations_cannot_be_observed_as_complete ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.08s
+

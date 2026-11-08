@@ -1,0 +1,50 @@
+   Compiling libc v0.2.191
+   Compiling errno v0.3.14
+   Compiling signal-hook-registry v1.4.8
+   Compiling mio v1.2.4
+   Compiling socket2 v0.6.5
+   Compiling tokio v1.54.1
+   Compiling hyper v1.12.0
+   Compiling getrandom v0.3.4
+   Compiling hyper-util v0.1.21
+   Compiling ahash v0.8.12
+   Compiling parking_lot_core v0.9.12
+   Compiling getrandom v0.4.3
+   Compiling tower v0.5.3
+   Compiling core-foundation v0.10.1
+   Compiling security-framework-sys v2.17.0
+   Compiling security-framework v3.7.0
+   Compiling parking_lot v0.12.5
+   Compiling tokio-rustls v0.26.6
+   Compiling referencing v0.60.2
+   Compiling jsonschema-value v0.60.2
+   Compiling rand v0.10.3
+   Compiling hyper-rustls v0.27.10
+   Compiling tower-http v0.6.11
+   Compiling rustls-platform-verifier v0.7.1
+   Compiling rustix v1.1.5
+   Compiling tokio-util v0.7.20
+   Compiling cfg_aliases v0.2.2
+   Compiling jsonschema v0.60.2
+   Compiling nix v0.31.3
+   Compiling objc2-core-services v0.3.2
+   Compiling reqwest v0.13.5
+   Compiling ulid v3.0.0
+   Compiling cpufeatures v0.3.1
+   Compiling tempfile v3.27.0
+   Compiling sha2 v0.11.1
+   Compiling notify v8.2.1
+   Compiling qboot-model v0.1.0 (/private/tmp/qboot-guard-records-dev-j0gyqp7f/crates/qboot-model)
+   Compiling qboot-core v0.1.0 (/private/tmp/qboot-guard-records-dev-j0gyqp7f/crates/qboot-core)
+   Compiling axum v0.8.9
+   Compiling qboot-testkit v0.1.0 (/private/tmp/qboot-guard-records-dev-j0gyqp7f/crates/qboot-testkit)
+   Compiling qboot-check-launcher v0.1.0 (/private/tmp/qboot-guard-records-dev-j0gyqp7f/crates/qboot-check-launcher)
+    Finished `test` profile [unoptimized] target(s) in 1m 00s
+     Running tests/guard_proofs.rs (target/debug/deps/guard_proofs-1421070d8b109f7f)
+
+running 2 tests
+test audit_writes_refuse_redirected_directories_and_retry_without_repeating_checks ... ok
+test audit_archives_keep_complete_attempt_bytes_and_remain_readable_after_source_edits ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 8 filtered out; finished in 19.78s
+

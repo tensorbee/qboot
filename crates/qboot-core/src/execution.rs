@@ -53,6 +53,26 @@ impl DesignInputs {
         let mut policy = BTreeMap::new();
         for (name, source) in [
             ("execution", include_str!("execution.rs")),
+            (
+                "assurance_registry_observation",
+                include_str!("assurance.rs"),
+            ),
+            ("guard_scan_protocol", include_str!("assurance/protocol.rs")),
+            ("guard_fixture_trials", include_str!("assurance/proof.rs")),
+            ("guard_trial_audit", include_str!("assurance/audit.rs")),
+            (
+                "guard_isolated_invocation",
+                include_str!("assurance/invocation.rs"),
+            ),
+            ("confined_check", include_str!("runner/isolation.rs")),
+            (
+                "confined_python_runtime",
+                include_str!("runner/isolation/runtime.rs"),
+            ),
+            (
+                "confined_macos_backend",
+                include_str!("runner/isolation/macos.rs"),
+            ),
             ("restoration", include_str!("restoration.rs")),
             (
                 "restoration_verification",

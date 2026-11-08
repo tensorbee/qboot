@@ -1,0 +1,36 @@
+   Compiling qboot-check-launcher v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-check-launcher)
+   Compiling qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+warning: function `descriptors` is never used
+  --> crates/qboot-check-launcher/src/main.rs:41:4
+   |
+41 | fn descriptors() -> Result<Vec<i32>, Box<dyn std::error::Error>> {
+   |    ^^^^^^^^^^^
+   |
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: function `close_inherited` is never used
+  --> crates/qboot-check-launcher/src/main.rs:63:4
+   |
+63 | fn close_inherited() -> Result<(), Box<dyn std::error::Error>> {
+   |    ^^^^^^^^^^^^^^^
+
+warning: `qboot-check-launcher` (bin "qboot-check-launcher") generated 2 warnings
+   Compiling qboot-testkit v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-testkit)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 6.28s
+     Running tests/bootstrap.rs (target/debug/deps/bootstrap-070b2decf74a3eb7)
+
+running 1 test
+
+thread 'inherited_non_cloexec_file_and_socket_do_not_reach_the_command' (8239290) panicked at crates/qboot-check-launcher/tests/bootstrap.rs:42:5:
+
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+test inherited_non_cloexec_file_and_socket_do_not_reach_the_command ... FAILED
+
+failures:
+
+failures:
+    inherited_non_cloexec_file_and_socket_do_not_reach_the_command
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.25s
+
+error: test failed, to rerun pass `-p qboot-check-launcher --test bootstrap`

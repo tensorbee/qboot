@@ -1,0 +1,11 @@
+   Compiling qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 3.44s
+     Running tests/guard_protocol.rs (target/debug/deps/guard_protocol-764dccd64a6f0a87)
+
+running 3 tests
+test duplicate_rows_cannot_replace_another_required_subject ... ok
+test a_response_is_bound_to_the_original_nonempty_manifest_and_derived_verdict ... ok
+test actual_script_responses_use_literal_argv_raw_capture_and_the_exact_manifest ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.11s
+

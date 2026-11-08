@@ -1,0 +1,26 @@
+   Compiling nix v0.31.3
+   Compiling qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+   Compiling qboot-check-launcher v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-check-launcher)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 13.61s
+     Running tests/bootstrap.rs (target/debug/deps/bootstrap-7b14a9a8ed6431de)
+
+running 2 tests
+test invalid_launch_never_runs_a_project_command ... ok
+test inherited_non_cloexec_file_and_socket_do_not_reach_the_command ... FAILED
+
+failures:
+
+---- inherited_non_cloexec_file_and_socket_do_not_reach_the_command stdout ----
+
+thread 'inherited_non_cloexec_file_and_socket_do_not_reach_the_command' (8157338) panicked at crates/qboot-check-launcher/tests/bootstrap.rs:38:5:
+Confined launch is unavailable
+
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    inherited_non_cloexec_file_and_socket_do_not_reach_the_command
+
+test result: FAILED. 1 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.28s
+
+error: test failed, to rerun pass `-p qboot-check-launcher --test bootstrap`

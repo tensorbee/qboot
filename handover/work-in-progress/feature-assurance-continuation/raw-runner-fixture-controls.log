@@ -1,0 +1,20 @@
+   Compiling qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+   Compiling qboot-testkit v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-testkit)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 8.62s
+     Running unittests src/lib.rs (target/debug/deps/qboot_core-42371714ff1a0ef5)
+
+running 11 tests
+test runner::process::tests::a_missing_directory_fails_to_start ... ok
+test runner::process::tests::colours_are_stripped ... ok
+test runner::process::tests::an_ordinary_large_line_within_the_stream_budget_is_preserved ... ok
+test runner::process::tests::streams_lines_and_reports_exit_codes ... ok
+test runner::process::tests::raw_argv_keeps_shell_text_literal_and_preserves_all_output_bytes ... ok
+test runner::process::tests::a_long_unterminated_line_is_bounded_before_ui_delivery_and_cannot_pass ... ok
+test runner::process::tests::environment_is_cleaned_and_output_capped ... ok
+test runner::process::tests::continuous_output_still_observes_timeout_and_cancellation ... ok
+test runner::process::tests::raw_argv_missing_program_overflow_timeout_and_precancellation_never_pass ... ok
+test runner::process::tests::cancel_stops_the_command ... ok
+test runner::process::tests::a_hanging_command_and_its_children_are_killed_at_the_timeout ... ok
+
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 512 filtered out; finished in 3.06s
+

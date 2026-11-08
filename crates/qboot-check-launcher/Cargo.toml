@@ -1,0 +1,22 @@
+[package]
+name = "qboot-check-launcher"
+description = "Internal single-threaded confined-check bootstrap"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[target.'cfg(unix)'.dependencies]
+nix = { version = "0.31.3", default-features = false }
+rustix = { workspace = true, features = ["process"] }
+
+[dev-dependencies]
+tempfile.workspace = true
+qboot-core.workspace = true
+qboot-testkit.workspace = true
+toml.workspace = true
+tokio-util.workspace = true
+serde_json.workspace = true
+
+[lints]
+workspace = true

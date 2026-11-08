@@ -1,0 +1,68 @@
+[
+  {
+    "profile_name": "allow-all",
+    "command": [
+      "/usr/bin/true"
+    ],
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "profile_name": "allow-all",
+    "command": [
+      "/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/bin/python3.14",
+      "-I",
+      "-S",
+      "-c",
+      "print(\"probe\")"
+    ],
+    "exit": 0,
+    "stdout": "probe\n",
+    "stderr": ""
+  },
+  {
+    "profile_name": "process-and-read",
+    "command": [
+      "/usr/bin/true"
+    ],
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "profile_name": "process-and-read",
+    "command": [
+      "/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/bin/python3.14",
+      "-I",
+      "-S",
+      "-c",
+      "print(\"probe\")"
+    ],
+    "exit": 0,
+    "stdout": "probe\n",
+    "stderr": ""
+  },
+  {
+    "profile_name": "process-read-write",
+    "command": [
+      "/usr/bin/true"
+    ],
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "profile_name": "process-read-write",
+    "command": [
+      "/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/bin/python3.14",
+      "-I",
+      "-S",
+      "-c",
+      "print(\"probe\")"
+    ],
+    "exit": 0,
+    "stdout": "probe\n",
+    "stderr": ""
+  }
+]

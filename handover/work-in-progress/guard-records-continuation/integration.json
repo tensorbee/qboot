@@ -1,0 +1,40 @@
+{
+  "files": [
+    {
+      "path": "crates/qboot-core/src/assurance.rs",
+      "base_sha256": "fa9aa4e8570febe07051f9a59a6b047fbefb37da4120ca28a13254b2b9943796",
+      "candidate_sha256": "cf4985ea1a313a4566c93e1192255078f1a9cd2e88ff800823d36867f457d9ef",
+      "integrated_sha256": "cf4985ea1a313a4566c93e1192255078f1a9cd2e88ff800823d36867f457d9ef"
+    },
+    {
+      "path": "crates/qboot-core/src/assurance/proof.rs",
+      "base_sha256": "f798d4be84fd2bce225de643cd2b5d9d57572946711b71f04ff3c8431ba96ec1",
+      "candidate_sha256": "a8b751b9468358ec35b3d7669e2a36daf9347dbab9b85f8ab6d07311cba65db0",
+      "integrated_sha256": "a8b751b9468358ec35b3d7669e2a36daf9347dbab9b85f8ab6d07311cba65db0"
+    },
+    {
+      "path": "crates/qboot-core/src/assurance/audit.rs",
+      "base_sha256": null,
+      "candidate_sha256": "2539a4b212c123af522a869b7449ac6f1cdcd71941aba4db64d85fdce72c1152",
+      "integrated_sha256": "8bcb127e6af2ee28a84db372debd3381efe11ee05e398a7b1aeeb2c99ab3eee3"
+    },
+    {
+      "path": "crates/qboot-check-launcher/tests/guard_proofs.rs",
+      "base_sha256": "9cb73627a1472ecaea94e6066c69783bd3a2bd5c659c2d7770d4aad0d00921fd",
+      "candidate_sha256": "6b8b1804daaf1d0ec301945b016b6651de532f1f9e0b27634c7f4ed58fe54c0e",
+      "integrated_sha256": "1ee3312dec4eb3c0f421f8b8783b769867e7b1e148950cb7e4c55d30c3c068ba"
+    },
+    {
+      "path": "crates/qboot-core/src/execution.rs",
+      "base_sha256": "b53786361469f94de735afda652c53d50920e6c53d41f1442c12fd099b927ce6",
+      "candidate_sha256": "937591df91c3ef0609d8b5fe0ffcb91a0067c86c49517b85ae226fdbd68c32ed",
+      "integrated_sha256": "937591df91c3ef0609d8b5fe0ffcb91a0067c86c49517b85ae226fdbd68c32ed"
+    }
+  ],
+  "base_source_manifest": "handover/work-in-progress/assurance-isolation-qualification-2/source-manifest-final.json",
+  "base_source_manifest_sha256": "94506155c2f39bb0abfc71934e6fc9e6e90b34ce234cc12386b4f507dba4fd77",
+  "validation": "10 native guard proof/audit controls and strict core/launcher Clippy passed in the separate development copy. Added the archive source to the execution policy fingerprint while integrating; full root qualification remains required.",
+  "scope": "Audit-only storage and unverified history reader; no persistent live-proof replay, guard promotion, runtime grants or feature approval",
+  "state": "Integrated into root only after the prior qualification failed and all its processes ended; preparing full qualification-3",
+  "post_integration_refinement": "Archive labels missing self-test process data Unavailable, not NotRun, because a generic runtime error may occur after launch. Added a cancellation-before-start regression; no live proof/approval capability is created."
+}

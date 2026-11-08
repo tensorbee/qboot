@@ -1,0 +1,20 @@
+{
+  "path": "/private/tmp/qboot-guard-records-dev-j0gyqp7f",
+  "base_commit": "6173b4e",
+  "source_manifest": "handover/work-in-progress/assurance-isolation-qualification-2/source-manifest-final.json",
+  "source_manifest_sha256": "94506155c2f39bb0abfc71934e6fc9e6e90b34ce234cc12386b4f507dba4fd77",
+  "copied_source_inputs": 795,
+  "source_bytes": 30917994,
+  "additional_instruction_file": "CLAUDE.md",
+  "target_directory": "/private/tmp/qboot-guard-records-dev-j0gyqp7f/target",
+  "purpose": "Independent M11 guard-receipt development while root qualification sources remain frozen; no Git worktree, shared target or production activation",
+  "state": "Integrated into root; disposable development copy and separate build target removed after preserving final candidate and evidence",
+  "edited_paths": [
+    "crates/qboot-core/src/assurance.rs",
+    "crates/qboot-core/src/assurance/proof.rs",
+    "crates/qboot-core/src/assurance/audit.rs",
+    "crates/qboot-check-launcher/tests/guard_proofs.rs",
+    "crates/qboot-core/src/execution.rs"
+  ],
+  "validation": "Initial two audit-filtered native checks passed. Full successor proof/audit controls running; no full successor CI."
+}

@@ -1,0 +1,23 @@
+[
+  {
+    "name": "narrow-files-wide-process",
+    "profile": "(version 1)(deny default)(allow sysctl-read)(allow file-read* file-map-executable (subpath \"/System\") (subpath \"/usr/lib\") (subpath \"/opt/homebrew/Cellar/python@3.14/3.14.7\"))(allow file-read-metadata)(allow process*)",
+    "exit": -6,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "name": "wide-files-narrow-process",
+    "profile": "(version 1)(deny default)(allow sysctl-read)(allow file-read*)(allow process-fork)(allow process-exec (subpath \"/opt/homebrew/Cellar/python@3.14/3.14.7\"))",
+    "exit": 0,
+    "stdout": "probe\n",
+    "stderr": ""
+  },
+  {
+    "name": "narrow-plus-self-info",
+    "profile": "(version 1)(deny default)(allow sysctl-read)(allow file-read* file-map-executable (subpath \"/System\") (subpath \"/usr/lib\") (subpath \"/opt/homebrew/Cellar/python@3.14/3.14.7\"))(allow file-read-metadata)(allow process-fork)(allow process-exec (subpath \"/opt/homebrew/Cellar/python@3.14/3.14.7\"))(allow process-info* (target self))",
+    "exit": -6,
+    "stdout": "",
+    "stderr": ""
+  }
+]

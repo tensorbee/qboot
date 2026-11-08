@@ -1,6 +1,68 @@
 # Continue qboot on another machine with Claude
 
-Latest verified checkpoint: reviewed private feature-task proposals and retained critic evidence
+Latest verified checkpoint: canonical assurance observation, confined standalone
+guard trials and immutable audit history pass full CI in 2147.0s
+against 796 unchanged source/configuration inputs. Both
+523-test core passes succeed (626.59s /
+466.30s), with 20 native guard/audit controls per pass,
+61 UI and 242 browser/performance
+checks. Keypress p95 is 6 ms; scroll is
+60.00 fps with at most 38 DOM rows. The
+27.62 MiB macOS app passes strict local ad-hoc signature
+verification and real app-embedded PDF/DOCX extraction jobs.
+
+Canonical skill/guard registries bind actual text, scripts, requirement traces,
+permission/content versions and nonempty disjoint subject/proof populations.
+Missing or unclassified assurance stays unresolved. Exact argv capture preserves
+binary bytes and real process endings. Scan admission requires the original nonce,
+manifest, complete population, nonzero checks and matching classifications/status.
+A crash or unknown classification is not negative proof.
+
+The native macOS standalone Python boundary uses a disposable explicit-file copy,
+required read-only runtime/system files and separately granted exact localhost TCP
+ports. It closes inherited handles, clears inherited environment, installs checked
+limits and tests effective confinement before every script. Guard inputs are OS
+read-only; private runtime scratch remains writable. Subprocesses are denied.
+Unknown runtimes or failed enforcement stop with no unrestricted fallback. This
+adapter does not provide a general compiler/process-tree backend, and the desktop
+does not yet embed/activate its check launcher or approve runtime/service setup.
+
+Finite self-test/positive/negative trials preserve production paths and identical
+scan commands without revealing expected case roles. Every positive fixture needs
+an actually passing case. Guard writes to inputs, always-passing checkers,
+unclassified/crashed scans, missing cases and stale source/runtime evidence cannot
+satisfy those controls. Eight actual-source mutations fail independent oracles;
+source bytes are restored exactly. All 45 fixture exports differ only in hashes or
+hash-key ordering; eleven changed Sources screenshots were inspected as exact RGB
+hash-only deltas before CI. Assertions, masks and tolerances are unchanged.
+
+Private immutable trial archives retain exact binary stdout/stderr, manifests,
+version hashes, boundary observations, rejected/unavailable work and unrun cases.
+The historical reader returns unverified data, not a live proof, guard promotion
+or plan approval. Independent applicability and semantic/fixture review, trusted
+proof reuse and exact feature-plan authority remain separate work.
+Current finite trials match the overall case classification; an aggregate Fail
+does not establish detection or correct attribution of every negative input.
+Independent subject/rule expectations are required before guard promotion.
+
+Qualification-2 retained both passing core runs but failed two unchanged document
+worker-start barrier tests. Both exact focused reruns passed, including CI flags
+and core TS features. The cause remains unestablished; the complete passing run
+above excluded concurrent development builds/tests. Original failure output is
+retained. No extraction deadline or assertion was changed.
+
+M11 remains open. Feature plan approval/publication, complete bounded execution
+packets and dependency outputs, evolving reviewed skills/guards, qualified general
+execution, as-built evidence and sprint review/close remain required. Complete
+typed intake/lifecycle and cited synthesis are still pending. Production generation
+and typed activation stay off; the original SMTP pilot stays stopped. Accepted
+Qwen helper count stays six; there is no new real-Qwen or whole-feature success.
+This does not qualify native GUI interaction, Linux/Windows desktop or distribution
+signing. Push/merge/tag and a refreshed transfer bundle remain separate actions.
+
+See the [qualification](work-in-progress/assurance-isolation-qualification-3/qualification.json) and the source-bound handover/research notes for the next units.
+
+Previous verified checkpoint: reviewed private feature-task proposals and retained critic evidence
 passes full CI in 1927.1s against 781 matching source/configuration inputs.
 Both 521-unit core passes succeed (687.67s / 434.36s), alongside
 61 UI and 242 browser/performance checks. Keypress p95 is 5 ms;

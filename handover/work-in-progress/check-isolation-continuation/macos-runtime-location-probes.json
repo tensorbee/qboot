@@ -1,0 +1,32 @@
+[
+  {
+    "diagnostic_extra_read_root": "/opt",
+    "exit": -6,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "diagnostic_extra_read_root": "/private/var/db",
+    "exit": -6,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "diagnostic_extra_read_root": "/private/var",
+    "exit": -6,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "diagnostic_extra_read_root": "/dev",
+    "exit": -6,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "diagnostic_extra_read_root": "/Library",
+    "exit": -6,
+    "stdout": "",
+    "stderr": ""
+  }
+]
