@@ -2,6 +2,7 @@
 //! storage before intent publication. Recovery never recaptures a new baseline.
 pub(crate) mod batch;
 pub(crate) mod round;
+pub(crate) mod selected;
 use super::{History, StageInputs};
 use crate::{
     code_loop::CodeFile, error::CoreError, fsio::confined, hash::sha256_hex, project::Project,

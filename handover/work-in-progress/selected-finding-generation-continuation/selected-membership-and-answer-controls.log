@@ -1,0 +1,17 @@
+   Compiling qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+   Compiling qboot-testkit v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-testkit)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 5.53s
+     Running unittests src/lib.rs (target/debug/deps/qboot_core-42371714ff1a0ef5)
+
+running 8 tests
+test conduct::question_publication::tests::selected_finding_copied_row_extras_and_a_real_pair_do_not_confer_membership ... ok
+test conduct::question_publication::tests::selected_finding_cannot_drop_an_original_dependency_with_a_new_envelope_checksum ... ok
+test conduct::question_publication::tests::a_complete_selected_finding_records_its_framework_origin_without_a_framing_call ... ok
+test conduct::question_publication::tests::selected_finding_retains_a_genuine_escalated_source_without_accepting_its_candidate ... ok
+test conduct::question_publication::tests::selected_finding_requires_the_real_retained_candidate_when_the_source_is_escalated ... ok
+test conduct::question_publication::tests::selected_finding_retry_preserves_later_answers_and_rejects_a_different_index ... ok
+test conduct::question_publication::tests::selected_finding_source_edits_and_missing_evidence_stop_all_remaining_writes ... ok
+test conduct::question_publication::tests::selected_finding_publication_recovers_every_output_without_a_model_call ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 474 filtered out; finished in 16.36s
+

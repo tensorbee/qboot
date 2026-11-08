@@ -1,6 +1,21 @@
 # M11 progress — Sprint 0, code loop and release
 
-Latest verified checkpoint: complete test-list/task-card question publication
+Latest verified checkpoint: complete selected-finding question publication passes
+full CI in 1249.3s against 758 matching source/configuration inputs
+(485 core unit, 61 UI, 232 browser/performance checks; keypress p95
+5 ms, scroll 60.03 fps). The 26.69 MiB macOS app passes strict local
+signature verification and real embedded PDF/DOCX jobs. Complete reviewer prompts
+are copied without a new model call and retain explicit framework-selection
+provenance, their actual source status, immutable originals and stable retries.
+No accepted model review, candidate approval or layer transition is invented.
+Independent dependency-binding mutation proves the retained-origin guard. See the
+[selected-finding qualification](work-in-progress/selected-finding-generation-continuation/qualification.json).
+Production generation/typed activation stays off; M11 remains open. Next are the
+legacy volunteered-category route, lifecycle/transport, typed intake, cited
+synthesis and guarded feature execution. No new real-Qwen whole-feature
+qualification is claimed.
+
+Earlier verified checkpoint: complete test-list/task-card question publication
 passes full CI in 1255.6s against 756 matching source/configuration inputs
 (474 core unit, 61 UI, 232 browser/performance checks; keypress p95
 4 ms, scroll 60.00 fps). The 26.38 MiB macOS app passes strict local

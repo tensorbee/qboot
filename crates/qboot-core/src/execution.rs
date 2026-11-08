@@ -90,6 +90,14 @@ impl DesignInputs {
                 include_str!("../../qboot-model/src/config.rs"),
             ),
             ("operator_question", include_str!("operator_question.rs")),
+            (
+                "selected_finding_origin",
+                include_str!("knowledge/selection.rs"),
+            ),
+            (
+                "selected_finding_publication",
+                include_str!("execution/publication/selected.rs"),
+            ),
             ("question_interview", include_str!("interview.rs")),
             ("question_playback", include_str!("playback.rs")),
             ("question_drafting", include_str!("drafting.rs")),

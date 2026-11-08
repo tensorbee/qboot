@@ -5,18 +5,7 @@ use std::collections::BTreeMap;
 const PREFIX: &str = ".qboot/question-framing/";
 const MAX_INPUT: usize = 512 * 1024;
 
-#[derive(Debug, Clone, Serialize, Deserialize)]
-#[serde(deny_unknown_fields)]
-pub(super) struct Binding {
-    source_artifact: String,
-    source_run: String,
-    scope: String,
-    attempt_hash: String,
-    finding: review::FindingRecord,
-    /// Exact current outputs, or the retained exact candidate for old ledgers.
-    documents: BTreeMap<String, String>,
-    pub(super) metadata: BTreeMap<String, String>,
-}
+use crate::knowledge::selection::Binding;
 
 pub(super) fn finding_key(
     artifact: &str,
@@ -38,11 +27,22 @@ fn selection_key(b: &Binding) -> Result<String, CoreError> {
 }
 fn recorded_question(project: &Project, b: &Binding) -> Result<bool, CoreError> {
     let id = selection_key(b)?;
-    Ok(project
+    let rows: Vec<_> = project
         .questions
         .items
         .iter()
-        .any(|q| q.extra.get("review_finding").and_then(toml::Value::as_str) == Some(id.as_str())))
+        .filter(|q| {
+            q.extra.get("review_finding").and_then(toml::Value::as_str) == Some(id.as_str())
+        })
+        .collect();
+    #[cfg(unix)]
+    if !rows.is_empty() && crate::knowledge::store::generations::enabled(project)? {
+        let store = crate::knowledge::store::Store::open_read(&project.root)?;
+        for row in &rows {
+            store.generated_question_pair(&row.id, &b.scope)?;
+        }
+    }
+    Ok(!rows.is_empty())
 }
 
 fn question_changes(
@@ -51,50 +51,7 @@ fn question_changes(
     prompt: &crate::operator_question::OperatorQuestion,
     input: Option<&str>,
 ) -> Result<Changes, CoreError> {
-    let mut p = project.clone();
-    let mut ids = p.ids.clone();
-    let mut changes = Changes::default();
-    let q = crate::playback::DiagramNewQuestion {
-        key: "tmp:1".into(),
-        category: b.finding.lens.clone(),
-        question: prompt.question.clone(),
-        why: prompt.why.clone(),
-        recommendation_reason: prompt.recommendation_reason.clone(),
-        proposed_default: prompt.proposed_default.clone(),
-        options: prompt.options.clone(),
-    };
-    let (_, made) = crate::playback::add_questions(
-        &mut p,
-        &mut ids,
-        &b.scope,
-        &[q],
-        "review",
-        &now_rfc3339(),
-        &mut changes,
-    );
-    let selection = selection_key(b)?;
-    for (file, text) in &mut changes.files {
-        if file == crate::project::QUESTIONS {
-            let mut questions: crate::formats::stores::Questions =
-                toml::from_str(text).map_err(|e| refused(e.to_string()))?;
-            for row in questions.items.iter_mut().filter(|q| made.contains(&q.id)) {
-                row.extra.insert(
-                    "review_finding".into(),
-                    toml::Value::String(selection.clone()),
-                );
-                row.extra.insert(
-                    "review_source_run".into(),
-                    toml::Value::String(b.source_run.clone()),
-                );
-                if let Some(path) = input {
-                    row.extra
-                        .insert("review_binding".into(), toml::Value::String(path.into()));
-                }
-            }
-            *text = toml::to_string(&questions).map_err(|e| refused(e.to_string()))?;
-        }
-    }
-    Ok(changes)
+    crate::knowledge::selection::question_changes(project, b, prompt, input, &now_rfc3339())
 }
 
 fn key<'a>(path: &'a str, suffix: &str) -> Result<&'a str, CoreError> {
@@ -205,6 +162,17 @@ impl Engine {
         let artifact = artifact
             .or_else(|| crate::gates::draft_key(layer).map(str::to_string))
             .ok_or_else(|| refused("this layer has no review artifact"))?;
+        #[cfg(unix)]
+        if crate::knowledge::store::generations::committed_selection(
+            &project,
+            &artifact,
+            expected_run_id,
+            finding,
+            expected_finding,
+            layer,
+        )? {
+            return Ok(Outcome::Done);
+        }
         let source_run = project
             .state
             .review
@@ -350,6 +318,27 @@ impl Engine {
                 let fresh = Project::load(self.root())?;
                 current_source(&fresh, &binding)?;
                 if !recorded_question(&fresh, &binding)? {
+                    #[cfg(unix)]
+                    if crate::knowledge::store::generations::enabled(&fresh)? {
+                        let intent = crate::execution::publication::selected::Intent::prepare(
+                            &fresh,
+                            binding.clone(),
+                            now_rfc3339(),
+                        )?;
+                        let outputs: Vec<_> = intent.outputs().collect();
+                        let result = intent.apply(self.root(), |point| {
+                            if point > 0 && point <= outputs.len() {
+                                let (path, content) = outputs[point - 1];
+                                self.inner
+                                    .tags
+                                    .record(&self.root().join(path), content.as_bytes());
+                            }
+                            self.publication_checkpoint(intent.scope(), point)
+                        });
+                        self.selected_publication_changed(&intent);
+                        result?;
+                        return Ok(Outcome::Done);
+                    }
                     let changes = question_changes(&fresh, &binding, prompt, None)?;
                     self.apply_changes(&changes)?;
                 }

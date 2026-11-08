@@ -20,6 +20,8 @@ pub mod preview;
 #[cfg(unix)]
 pub mod scan;
 #[cfg(unix)]
+pub(crate) mod selection;
+#[cfg(unix)]
 pub mod store;
 pub mod transcript;
 pub use information_id::valid_information_id;

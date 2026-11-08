@@ -1,0 +1,13 @@
+--- a/crates/qboot-core/src/execution/publication/selected.rs
++++ b/crates/qboot-core/src/execution/publication/selected.rs
+@@ -375,9 +375,7 @@
+             .collect()
+     }
+     fn validate(&self) -> Result<(), CoreError> {
+-        if sha256_hex(&serde_json::to_vec(&self.binding).map_err(|e| refused(e.to_string()))?)
+-            != self.origin.binding
+-            || self.run != self.origin.operation()
++        if self.run != self.origin.operation()
+             || self.generation.selection() != Some(&self.origin)
+             || self.binding.selection_key()? != self.origin.selection
+             || self.inputs.len() > 64

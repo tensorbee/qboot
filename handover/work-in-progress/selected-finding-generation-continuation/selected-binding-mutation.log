@@ -1,0 +1,20 @@
+   Compiling qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+   Compiling qboot-testkit v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-testkit)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 6.55s
+     Running unittests src/lib.rs (target/debug/deps/qboot_core-42371714ff1a0ef5)
+
+running 1 test
+
+thread 'conduct::question_publication::tests::selected_finding_cannot_drop_an_original_dependency_with_a_new_envelope_checksum' (4994943) panicked at crates/qboot-core/src/conduct/question_publication.rs:6304:9:
+a pending envelope checksum cannot erase the retained selection's original dependencies
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+test conduct::question_publication::tests::selected_finding_cannot_drop_an_original_dependency_with_a_new_envelope_checksum ... FAILED
+
+failures:
+
+failures:
+    conduct::question_publication::tests::selected_finding_cannot_drop_an_original_dependency_with_a_new_envelope_checksum
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 478 filtered out; finished in 1.22s
+
+error: test failed, to rerun pass `-p qboot-core --lib`

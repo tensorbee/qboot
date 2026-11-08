@@ -1,0 +1,23 @@
+   Compiling qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+   Compiling qboot-testkit v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-testkit)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 7.28s
+     Running unittests src/lib.rs (target/debug/deps/qboot_core-42371714ff1a0ef5)
+
+running 4 tests
+test conduct::question_publication::tests::a_complete_selected_finding_records_its_framework_origin_without_a_framing_call ... ok
+test conduct::question_publication::tests::selected_finding_retry_preserves_later_answers_and_rejects_a_different_index ... ok
+
+thread 'conduct::question_publication::tests::selected_finding_source_edits_and_missing_evidence_stop_all_remaining_writes' (4979876) panicked at crates/qboot-core/src/conduct/question_publication.rs:6221:82:
+called `Result::unwrap()` on an `Err` value: Os { code: 2, kind: NotFound, message: "No such file or directory" }
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+test conduct::question_publication::tests::selected_finding_source_edits_and_missing_evidence_stop_all_remaining_writes ... FAILED
+test conduct::question_publication::tests::selected_finding_publication_recovers_every_output_without_a_model_call ... ok
+
+failures:
+
+failures:
+    conduct::question_publication::tests::selected_finding_source_edits_and_missing_evidence_stop_all_remaining_writes
+
+test result: FAILED. 3 passed; 1 failed; 0 ignored; 0 measured; 474 filtered out; finished in 13.32s
+
+error: test failed, to rerun pass `-p qboot-core --lib`

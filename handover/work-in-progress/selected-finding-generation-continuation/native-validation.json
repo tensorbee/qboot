@@ -1,0 +1,24 @@
+{
+  "scope": "Complete selected-finding framework provenance and recoverable publication; M11 remains open",
+  "source_inputs": 758,
+  "source_manifest_sha256": "3cc7c4aa86607eeaa6636f3dbf0c6afff541dbbcda03dce9e2906e9ae4250641",
+  "bundle_mib": 26.69,
+  "bundle_size_basis": "Tauri bundle report before local signing",
+  "bundle_logical_file_bytes": 27846606,
+  "application_bytes": 27761376,
+  "application_sha256": "9e77c884533956ee94456adf15a8da4018a65197808ad278e55e99b0d9ca3ec0",
+  "signature": "Local ad-hoc; strict verification passed",
+  "worker_sha256": "3da171bdfa4282ced9cfa719a7d05954a2e2cf8a6bcebd3f97a1703be52ca332",
+  "real_jobs": [
+    "PDF: two units",
+    "DOCX: three units"
+  ],
+  "excluded_claims": [
+    "GUI interaction",
+    "notarization",
+    "distribution signing",
+    "Windows/Linux desktop qualification",
+    "production generation activation",
+    "whole-feature Qwen qualification"
+  ]
+}

@@ -5999,4 +5999,621 @@ mod tests {
             );
         }
     }
+
+    async fn ready_selected_finding() -> (tempfile::TempDir, Engine, MockServer, Command) {
+        ready_selected_finding_inner(false).await
+    }
+    async fn ready_selected_finding_inner(
+        escalated: bool,
+    ) -> (tempfile::TempDir, Engine, MockServer, Command) {
+        let mut critique = json!({"lens":"contradiction","findings":[{"severity":"major","claim":"Invitation behaviour needs clarification.","evidence":{"kind":"contradiction","excerpt":"The coordinator sends invitations","against":"Which deployment should the pilot use?"},"question_for_user":framed_value()}]});
+        if escalated {
+            critique["findings"].as_array_mut().unwrap().push(json!({"severity":"blocking","claim":"Responsibility needs another wording review.","evidence":{"kind":"contradiction","excerpt":"The coordinator sends invitations","against":"Which deployment should the pilot use?"},"fix":"Settle the invitation wording."}));
+        }
+        let critique = critique.to_string();
+        let mut calls = vec![
+            ScriptedCall::new("interviewer", &batch().to_string()),
+            ScriptedCall::new("answer-analyst", &analysis_value().to_string()),
+            ScriptedCall::new("reviewer", &critique),
+        ];
+        if escalated {
+            let mut repaired = analysis_value();
+            repaired["new_requirements"][0]["text"] =
+                json!("The coordinator sends invitations for the pilot.");
+            calls.extend([
+                ScriptedCall::new("repairer", &repaired.to_string()),
+                ScriptedCall::new("reviewer", &critique),
+            ]);
+        }
+        let (temp, engine, server) = setup(calls, "generation-fixture").await;
+        let root = temp.path().join("project");
+        let config = fs::read_to_string(root.join("qboot.toml")).unwrap()
+            + "\nanalysis=[\"contradiction\"]\n";
+        engine.write("qboot.toml", config.as_bytes()).unwrap();
+        engine.run(Command::Reload).await.unwrap();
+        engine
+            .run(Command::RunRound {
+                scope: "vision".into(),
+            })
+            .await
+            .unwrap();
+        engine
+            .run(Command::SetAnswer {
+                scope: "vision".into(),
+                qid: "Q-VIS-001".into(),
+                answer: "1".into(),
+            })
+            .await
+            .unwrap();
+        engine
+            .run(Command::IngestAnswers {
+                scope: "vision".into(),
+            })
+            .await
+            .unwrap();
+        let artifact = "docs/interview/vision/round-01.md#analysis";
+        let project = Project::load(&root).unwrap();
+        let panel = crate::review::panel(&project, artifact).unwrap();
+        assert_eq!(panel.findings.len(), if escalated { 2 } else { 1 });
+        let selected = panel
+            .findings
+            .iter()
+            .position(|f| f.question_prompt.is_some())
+            .unwrap();
+        assert!(panel.findings[selected].verified());
+        assert_eq!(
+            project.state.review[artifact].status,
+            if escalated {
+                crate::review::ReviewStatus::NeedsHuman
+            } else {
+                crate::review::ReviewStatus::Accepted
+            }
+        );
+        let command = Command::AskFinding {
+            layer: Layer::Vision,
+            finding: selected as u32,
+            artifact: Some(artifact.into()),
+            expected_run_id: panel.run_id,
+            expected_finding: Box::new(panel.findings[selected].clone()),
+        };
+        (temp, engine, server, command)
+    }
+
+    #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+    async fn a_complete_selected_finding_records_its_framework_origin_without_a_framing_call() {
+        let (temp, engine, server, command) = ready_selected_finding().await;
+        let root = temp.path().join("project");
+        let before = Project::load(&root).unwrap();
+        let source = &before.state.review["docs/interview/vision/round-01.md#analysis"];
+        let ledger_path = crate::review::ledger_path(&source.run_id);
+        let bytes = fs::read(root.join(&ledger_path)).unwrap();
+        engine.run(command).await.unwrap();
+        let project = Project::load(&root).unwrap();
+        let q = project
+            .questions
+            .items
+            .iter()
+            .find(|q| q.origin == "review")
+            .unwrap();
+        assert!(
+            q.extra.contains_key("generation_operation"),
+            "copying a complete prompt needs explicit selected-finding generation provenance"
+        );
+        let pair = crate::knowledge::store::Store::open_read(&root)
+            .unwrap()
+            .generated_question_pair(&q.id, "vision")
+            .unwrap();
+        assert_eq!(
+            pair.question().text,
+            framed_value()["question"].as_str().unwrap()
+        );
+        assert_eq!(fs::read(root.join(ledger_path)).unwrap(), bytes);
+        assert_eq!(
+            project.state.review, before.state.review,
+            "a framework selection creates no new model review or approval"
+        );
+        assert_eq!(server.requests().len(), 3);
+        assert!(server.failures().is_empty(), "{:?}", server.failures());
+    }
+
+    #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+    async fn selected_finding_publication_recovers_every_output_without_a_model_call() {
+        for point in 0..=8 {
+            let (temp, engine, server, command) = ready_selected_finding().await;
+            let root = temp.path().join("project");
+            let before = Project::load(&root).unwrap();
+            let source_path = crate::review::ledger_path(
+                &before.state.review["docs/interview/vision/round-01.md#analysis"].run_id,
+            );
+            let source = fs::read(root.join(&source_path)).unwrap();
+            *engine.inner.publication_fault.lock().unwrap() = Some(("vision".into(), point));
+            assert!(engine.run(command.clone()).await.is_err(), "point={point}");
+            let path = root.join(".qboot/execution/publication.json");
+            let pending = fs::read(&path).unwrap();
+            let frozen: serde_json::Value = serde_json::from_slice(&pending).unwrap();
+            assert_eq!(frozen["publication_kind"], "selected_finding_question_v1");
+            let outputs = frozen["body"]["writes"].as_array().unwrap();
+            assert_eq!(outputs.len(), 7);
+            let read_only = Engine::open(&root, true).unwrap();
+            assert_eq!(fs::read(&path).unwrap(), pending);
+            drop(read_only);
+            drop(engine);
+            let recovered = Engine::open(&root, false).unwrap();
+            assert!(!crate::execution::publication::pending(&root));
+            for o in outputs {
+                assert_eq!(
+                    fs::read(root.join(o["path"].as_str().unwrap())).unwrap(),
+                    o["content"].as_str().unwrap().as_bytes()
+                );
+            }
+            let project = Project::load(&root).unwrap();
+            assert_eq!(project.state.review, before.state.review);
+            assert_eq!(fs::read(root.join(&source_path)).unwrap(), source);
+            let q = project
+                .questions
+                .items
+                .iter()
+                .find(|q| q.origin == "review")
+                .unwrap();
+            assert!(
+                crate::knowledge::store::Store::open_read(&root)
+                    .unwrap()
+                    .generated_question_pair(&q.id, "vision")
+                    .is_ok()
+            );
+            assert!(matches!(
+                recovered.run(command).await.unwrap(),
+                crate::engine::Outcome::Done
+            ));
+            assert_eq!(server.requests().len(), 3);
+            assert!(server.failures().is_empty(), "{:?}", server.failures());
+        }
+    }
+
+    #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+    async fn selected_finding_retry_preserves_later_answers_and_rejects_a_different_index() {
+        let (temp, engine, server, command) = ready_selected_finding().await;
+        let root = temp.path().join("project");
+        engine.run(command.clone()).await.unwrap();
+        let q = engine
+            .project()
+            .questions
+            .items
+            .iter()
+            .find(|q| q.origin == "review")
+            .unwrap()
+            .id
+            .clone();
+        engine
+            .run(Command::SetAnswer {
+                scope: "vision".into(),
+                qid: q.clone(),
+                answer: "Wait for a connection".into(),
+            })
+            .await
+            .unwrap();
+        let paths = [
+            QUESTIONS,
+            crate::project::IDS,
+            crate::project::STATE,
+            "docs/interview/vision/adhoc.md",
+            crate::knowledge::store::generations::CHECKPOINT,
+            crate::knowledge::store::generations::JOURNAL,
+        ];
+        let before: Vec<_> = paths
+            .iter()
+            .map(|p| fs::read(root.join(p)).unwrap())
+            .collect();
+        assert!(matches!(
+            engine.run(command.clone()).await.unwrap(),
+            crate::engine::Outcome::Done
+        ));
+        let mut wrong = command;
+        if let Command::AskFinding { finding, .. } = &mut wrong {
+            *finding = 1;
+        } else {
+            panic!("selection command");
+        }
+        assert!(engine.run(wrong).await.is_err());
+        for (path, bytes) in paths.iter().zip(before) {
+            assert_eq!(fs::read(root.join(path)).unwrap(), bytes);
+        }
+        assert!(
+            crate::knowledge::store::Store::open_read(&root)
+                .unwrap()
+                .generated_question_pair(&q, "vision")
+                .is_ok()
+        );
+        assert_eq!(server.requests().len(), 3);
+    }
+
+    #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+    async fn selected_finding_source_edits_and_missing_evidence_stop_all_remaining_writes() {
+        for damage in [
+            "ledger",
+            "candidate",
+            "dependency",
+            "origin",
+            "origin_mode",
+            "payload",
+        ] {
+            let (temp, engine, server, command) = ready_selected_finding().await;
+            let root = temp.path().join("project");
+            *engine.inner.publication_fault.lock().unwrap() = Some(("vision".into(), 0));
+            assert!(engine.run(command).await.is_err());
+            let path = root.join(".qboot/execution/publication.json");
+            let pending = fs::read(&path).unwrap();
+            let frozen: serde_json::Value = serde_json::from_slice(&pending).unwrap();
+            let outputs = frozen["body"]["writes"].as_array().unwrap();
+            let run = frozen["body"]["binding"]["source_run"].as_str().unwrap();
+            match damage {
+                "ledger" => {
+                    let p = root.join(crate::review::ledger_path(run));
+                    let text = fs::read_to_string(&p).unwrap() + "\n# Later operator edit\n";
+                    fs::write(p, text).unwrap();
+                }
+                "candidate" => {
+                    let p = root.join(crate::review::pending_path(run));
+                    assert!(
+                        !p.exists(),
+                        "accepted analysis has actual reviewed outputs, no separate pending candidate"
+                    );
+                    fs::write(p, "{}\n").unwrap();
+                }
+                "dependency" => {
+                    assert!(frozen["body"]["metadata"].get("qboot.toml").is_some());
+                    let p = root.join("qboot.toml");
+                    let text = fs::read_to_string(&p).unwrap() + "\n# Later configuration edit\n";
+                    fs::write(p, text).unwrap();
+                }
+                "origin_mode" => {
+                    use std::os::unix::fs::PermissionsExt;
+                    let id = frozen["body"]["origin"]["source_ledger"].as_str().unwrap();
+                    fs::set_permissions(
+                        root.join(format!(".qboot/knowledge/objects/{id}")),
+                        fs::Permissions::from_mode(0o644),
+                    )
+                    .unwrap();
+                }
+                "origin" => {
+                    let id = frozen["body"]["origin"]["binding"].as_str().unwrap();
+                    fs::remove_file(root.join(format!(".qboot/knowledge/objects/{id}"))).unwrap();
+                }
+                _ => {
+                    fs::remove_file(root.join(outputs.last().unwrap()["payload"].as_str().unwrap()))
+                        .unwrap()
+                }
+            }
+            let before: Vec<_> = outputs
+                .iter()
+                .map(|o| fs::read(root.join(o["path"].as_str().unwrap())).ok())
+                .collect();
+            let intent = crate::execution::publication::selected::Intent::load(&root)
+                .unwrap()
+                .unwrap();
+            assert!(intent.apply(&root, |_| Ok(())).is_err(), "{damage}");
+            for (o, bytes) in outputs.iter().zip(before) {
+                assert_eq!(
+                    fs::read(root.join(o["path"].as_str().unwrap())).ok(),
+                    bytes,
+                    "{damage}"
+                );
+            }
+            assert_eq!(fs::read(path).unwrap(), pending);
+            assert_eq!(server.requests().len(), 3);
+        }
+    }
+
+    #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+    async fn selected_finding_cannot_drop_an_original_dependency_with_a_new_envelope_checksum() {
+        let (temp, engine, server, command) = ready_selected_finding().await;
+        let root = temp.path().join("project");
+        *engine.inner.publication_fault.lock().unwrap() = Some(("vision".into(), 0));
+        assert!(engine.run(command).await.is_err());
+        let path = root.join(".qboot/execution/publication.json");
+        let mut frozen: serde_json::Value =
+            serde_json::from_slice(&fs::read(&path).unwrap()).unwrap();
+        let outputs = frozen["body"]["writes"].as_array().unwrap().clone();
+        assert!(
+            frozen["body"]["binding"]["metadata"]
+                .as_object_mut()
+                .unwrap()
+                .remove("qboot.toml")
+                .is_some()
+        );
+        assert!(
+            frozen["body"]["metadata"]
+                .as_object_mut()
+                .unwrap()
+                .remove("qboot.toml")
+                .is_some()
+        );
+        let body: crate::execution::publication::selected::Intent =
+            serde_json::from_value(frozen["body"].clone()).unwrap();
+        frozen["sha256"] = json!(crate::hash::sha256_hex(&serde_json::to_vec(&body).unwrap()));
+        fs::write(&path, serde_json::to_vec(&frozen).unwrap()).unwrap();
+        let config =
+            fs::read_to_string(root.join("qboot.toml")).unwrap() + "\n# An outside policy edit\n";
+        fs::write(root.join("qboot.toml"), config).unwrap();
+        let before: Vec<_> = outputs
+            .iter()
+            .map(|o| fs::read(root.join(o["path"].as_str().unwrap())).ok())
+            .collect();
+        let loaded = crate::execution::publication::selected::Intent::load(&root);
+        let refused = match loaded {
+            Err(_) => true,
+            Ok(Some(intent)) => intent.apply(&root, |_| Ok(())).is_err(),
+            Ok(None) => false,
+        };
+        assert!(
+            refused,
+            "a pending envelope checksum cannot erase the retained selection's original dependencies"
+        );
+        for (o, bytes) in outputs.iter().zip(before) {
+            assert_eq!(fs::read(root.join(o["path"].as_str().unwrap())).ok(), bytes);
+        }
+        assert_eq!(server.requests().len(), 3);
+    }
+
+    #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+    async fn selected_finding_retains_a_genuine_escalated_source_without_accepting_its_candidate() {
+        let (temp, engine, server, command) = ready_selected_finding_inner(true).await;
+        let root = temp.path().join("project");
+        let before = Project::load(&root).unwrap();
+        let record = &before.state.review["docs/interview/vision/round-01.md#analysis"];
+        assert_eq!(record.status, crate::review::ReviewStatus::NeedsHuman);
+        let ledger = fs::read(root.join(crate::review::ledger_path(&record.run_id))).unwrap();
+        let candidate_path = crate::review::pending_path(&record.run_id);
+        let candidate = fs::read(root.join(&candidate_path)).unwrap();
+        engine.run(command.clone()).await.unwrap();
+        let after = Project::load(&root).unwrap();
+        assert_eq!(after.state.review, before.state.review);
+        assert_eq!(after.state.layer, before.state.layer);
+        assert_eq!(
+            fs::read(root.join(crate::review::ledger_path(&record.run_id))).unwrap(),
+            ledger
+        );
+        assert_eq!(fs::read(root.join(candidate_path)).unwrap(), candidate);
+        let q = after
+            .questions
+            .items
+            .iter()
+            .find(|q| q.origin == "review")
+            .unwrap();
+        let store = crate::knowledge::store::Store::open_read(&root).unwrap();
+        assert!(store.generated_question_pair(&q.id, "vision").is_ok());
+        assert!(
+            store
+                .generated_question_pair(&q.id, "architecture")
+                .is_err()
+        );
+        let qid = q.id.clone();
+        drop(store);
+        engine
+            .run(Command::SetAnswer {
+                scope: "vision".into(),
+                qid,
+                answer: "Wait for a connection".into(),
+            })
+            .await
+            .unwrap();
+        engine.run(command).await.unwrap();
+        assert_eq!(
+            engine.project().state.review["docs/interview/vision/round-01.md#analysis"].status,
+            crate::review::ReviewStatus::NeedsHuman
+        );
+        assert_eq!(server.requests().len(), 5);
+        assert!(server.failures().is_empty(), "{:?}", server.failures());
+    }
+
+    #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+    async fn selected_finding_requires_the_real_retained_candidate_when_the_source_is_escalated() {
+        for missing in [false, true] {
+            let (temp, engine, server, command) = ready_selected_finding_inner(true).await;
+            let root = temp.path().join("project");
+            *engine.inner.publication_fault.lock().unwrap() = Some(("vision".into(), 0));
+            assert!(engine.run(command).await.is_err());
+            let path = root.join(".qboot/execution/publication.json");
+            let pending = fs::read(&path).unwrap();
+            let frozen: serde_json::Value = serde_json::from_slice(&pending).unwrap();
+            let outputs = frozen["body"]["writes"].as_array().unwrap();
+            let run = frozen["body"]["binding"]["source_run"].as_str().unwrap();
+            let candidate = root.join(crate::review::pending_path(run));
+            assert!(candidate.is_file());
+            if missing {
+                fs::remove_file(candidate).unwrap();
+            } else {
+                let text = fs::read_to_string(&candidate).unwrap() + "\n";
+                fs::write(candidate, text).unwrap();
+            }
+            let before: Vec<_> = outputs
+                .iter()
+                .map(|o| fs::read(root.join(o["path"].as_str().unwrap())).ok())
+                .collect();
+            let intent = crate::execution::publication::selected::Intent::load(&root)
+                .unwrap()
+                .unwrap();
+            assert!(intent.apply(&root, |_| Ok(())).is_err());
+            for (o, bytes) in outputs.iter().zip(before) {
+                assert_eq!(fs::read(root.join(o["path"].as_str().unwrap())).ok(), bytes);
+            }
+            assert_eq!(fs::read(path).unwrap(), pending);
+            assert_eq!(server.requests().len(), 5);
+        }
+    }
+
+    #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+    async fn selected_finding_copied_row_extras_and_a_real_pair_do_not_confer_membership() {
+        let (temp, engine, server, command) = ready_selected_finding().await;
+        let root = temp.path().join("project");
+        let project = engine.project().clone();
+        let Command::AskFinding {
+            artifact,
+            expected_run_id,
+            expected_finding,
+            ..
+        } = &command
+        else {
+            panic!("selection command");
+        };
+        let ledger: crate::review::Ledger = toml::from_str(
+            &fs::read_to_string(root.join(crate::review::ledger_path(expected_run_id))).unwrap(),
+        )
+        .unwrap();
+        let key = super::super::question_framing::finding_key(
+            artifact.as_ref().unwrap(),
+            expected_run_id,
+            &ledger.attempts.last().unwrap().artifact_hash,
+            expected_finding,
+        )
+        .unwrap();
+        let mut fake = project
+            .questions
+            .items
+            .iter()
+            .find(|q| q.id == "Q-VIS-001")
+            .unwrap()
+            .clone();
+        let mut ids = project.ids.clone();
+        fake.id = ids.next("Q-VIS");
+        fake.origin = "review".into();
+        fake.extra.insert("review_finding".into(), key.into());
+        fake.extra
+            .insert("review_source_run".into(), expected_run_id.clone().into());
+        let mut questions = project.questions.clone();
+        questions.items.push(fake);
+        // Deliberately publish copied data through the old data-only file helper;
+        // that helper cannot manufacture membership in the generation journal.
+        engine
+            .apply(&crate::interview::Changes {
+                files: vec![
+                    (QUESTIONS.into(), crate::formats::stores::write(&questions)),
+                    (crate::project::IDS.into(), ids.write()),
+                ],
+                remove: Vec::new(),
+            })
+            .unwrap();
+        engine.run(Command::Reload).await.unwrap();
+        let before = fs::read(root.join(QUESTIONS)).unwrap();
+        let result = engine.run(command).await;
+        assert!(
+            matches!(result,Err(ref e) if e.to_string().contains("not a member of its committed operation")),
+            "a real pair copied onto another canonical row cannot confer provenance: {result:?}"
+        );
+        assert_eq!(fs::read(root.join(QUESTIONS)).unwrap(), before);
+        assert_eq!(server.requests().len(), 3);
+    }
+
+    #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+    async fn selected_finding_id_exhaustion_cannot_overflow_or_publish_a_four_digit_id() {
+        for mark in [999, u32::MAX] {
+            let (temp, engine, server, command) = ready_selected_finding().await;
+            let root = temp.path().join("project");
+            let mut ids = engine.project().ids.clone();
+            ids.high_water.insert("Q-VIS".into(), mark);
+            engine
+                .write(crate::project::IDS, ids.write().as_bytes())
+                .unwrap();
+            engine.run(Command::Reload).await.unwrap();
+            let before = fs::read(root.join(crate::project::IDS)).unwrap();
+            let result = engine.run(command).await;
+            assert!(
+                matches!(result,Err(ref e) if e.to_string().contains("Question IDs are exhausted")),
+                "{result:?}"
+            );
+            assert_eq!(fs::read(root.join(crate::project::IDS)).unwrap(), before);
+            assert!(!crate::execution::publication::pending(&root));
+            assert!(
+                !engine
+                    .project()
+                    .questions
+                    .items
+                    .iter()
+                    .any(|q| q.id == "Q-VIS-1000")
+            );
+            assert_eq!(server.requests().len(), 3);
+        }
+    }
+
+    #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+    async fn selected_finding_cannot_omit_original_subjects_with_a_recomputed_checksum() {
+        let (temp, engine, server, command) = ready_selected_finding().await;
+        let root = temp.path().join("project");
+        *engine.inner.publication_fault.lock().unwrap() = Some(("vision".into(), 0));
+        assert!(engine.run(command).await.is_err());
+        let path = root.join(".qboot/execution/publication.json");
+        let original: serde_json::Value =
+            serde_json::from_slice(&fs::read(&path).unwrap()).unwrap();
+        let outputs = original["body"]["writes"].as_array().unwrap();
+        let before: Vec<_> = outputs
+            .iter()
+            .map(|o| fs::read(root.join(o["path"].as_str().unwrap())).ok())
+            .collect();
+        for subject in [
+            QUESTIONS,
+            crate::project::IDS,
+            "docs/interview/vision/round-01.md",
+        ] {
+            let mut frozen = original.clone();
+            assert!(
+                frozen["body"]["inputs"]
+                    .as_object_mut()
+                    .unwrap()
+                    .remove(subject)
+                    .is_some()
+            );
+            let body: crate::execution::publication::selected::Intent =
+                serde_json::from_value(frozen["body"].clone()).unwrap();
+            frozen["sha256"] = json!(crate::hash::sha256_hex(&serde_json::to_vec(&body).unwrap()));
+            fs::write(&path, serde_json::to_vec(&frozen).unwrap()).unwrap();
+            assert!(
+                crate::execution::publication::selected::Intent::load(&root).is_err(),
+                "{subject}"
+            );
+            for (o, bytes) in outputs.iter().zip(&before) {
+                assert_eq!(
+                    fs::read(root.join(o["path"].as_str().unwrap()))
+                        .ok()
+                        .as_ref(),
+                    bytes.as_ref()
+                );
+            }
+        }
+        assert_eq!(server.requests().len(), 3);
+    }
+
+    #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+    async fn selected_finding_complete_read_admission_refuses_before_leaving_a_pending_save() {
+        let (temp, engine, server, command) = ready_selected_finding().await;
+        let root = temp.path().join("project");
+        let mut state = engine.project().state.clone();
+        state
+            .extra
+            .insert("budget_probe".into(), "x".repeat(4_000_000).into());
+        engine
+            .write(crate::project::STATE, state.write().as_bytes())
+            .unwrap();
+        engine.run(Command::Reload).await.unwrap();
+        let paths = [
+            QUESTIONS,
+            crate::project::IDS,
+            crate::project::STATE,
+            crate::knowledge::store::generations::JOURNAL,
+            crate::knowledge::store::generations::CHECKPOINT,
+        ];
+        let before: Vec<_> = paths
+            .iter()
+            .map(|p| fs::read(root.join(p)).unwrap())
+            .collect();
+        let result = engine.run(command).await;
+        assert!(
+            matches!(result,Err(ref e) if e.to_string().contains("read limit")),
+            "an individually bounded batch must fit its complete repeated-read cost: {result:?}"
+        );
+        assert!(!crate::execution::publication::pending(&root));
+        for (p, bytes) in paths.iter().zip(before) {
+            assert_eq!(fs::read(root.join(p)).unwrap(), bytes);
+        }
+        assert_eq!(server.requests().len(), 3);
+    }
 }

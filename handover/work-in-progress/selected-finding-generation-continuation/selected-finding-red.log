@@ -1,0 +1,20 @@
+   Compiling qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+   Compiling qboot-testkit v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-testkit)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 7.46s
+     Running unittests src/lib.rs (target/debug/deps/qboot_core-42371714ff1a0ef5)
+
+running 1 test
+
+thread 'conduct::question_publication::tests::a_complete_selected_finding_records_its_framework_origin_without_a_framing_call' (4944327) panicked at crates/qboot-core/src/conduct/question_publication.rs:6065:9:
+copying a complete prompt needs explicit selected-finding generation provenance
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+test conduct::question_publication::tests::a_complete_selected_finding_records_its_framework_origin_without_a_framing_call ... FAILED
+
+failures:
+
+failures:
+    conduct::question_publication::tests::a_complete_selected_finding_records_its_framework_origin_without_a_framing_call
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 474 filtered out; finished in 1.05s
+
+error: test failed, to rerun pass `-p qboot-core --lib`

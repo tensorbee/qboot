@@ -1,0 +1,8 @@
+{
+  "subject": "crates/qboot-core/src/execution/publication/selected.rs",
+  "original_sha256": "0d938d01f7c7d8385f5f6e8d83821964eb32bafc1581b0e4315b31eb5635e039",
+  "restored_sha256": "0d938d01f7c7d8385f5f6e8d83821964eb32bafc1581b0e4315b31eb5635e039",
+  "exact_source_restored": true,
+  "disabled_check": "The pending binding must have the exact immutable selected-origin binding hash.",
+  "control_exit_code": 101
+}

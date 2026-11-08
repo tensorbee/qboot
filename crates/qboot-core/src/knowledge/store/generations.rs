@@ -85,6 +85,8 @@ struct Body {
     run: String,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     source_run: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    selection: Option<crate::knowledge::selection::Origin>,
     scope: String,
     artifact: String,
     candidate: String,
@@ -187,6 +189,7 @@ impl Receipt {
                     | "story_set"
                     | "test_list"
                     | "task_cards"
+                    | "selected_finding"
             )
             || (b.review_kind == "answer_analysis") != b.summary.is_some()
             || (b.review_kind == "diagram_set") != b.diagrams.is_some()
@@ -196,7 +199,11 @@ impl Receipt {
             ) || (b.review_kind == "diagram_set"
                 && crate::planning::scope_story(&b.scope).is_some()))
                 != b.document.is_some()
-            || b.document.is_some() != b.source_run.is_some()
+            || (b.review_kind == "selected_finding") != b.selection.is_some()
+            || b.selection
+                .as_ref()
+                .is_some_and(|o| !o.shape() || o.operation() != b.run || b.pairs.len() != 1)
+            || (b.document.is_some() || b.selection.is_some()) != b.source_run.is_some()
             || b.source_run.as_ref().is_some_and(|r| {
                 r.is_empty()
                     || r.len() > 128
@@ -540,6 +547,7 @@ impl Prepared {
             previous: self.before.receipts.last().map(|r| r.id.clone()),
             run: operation_id(ledger)?,
             source_run: document.is_some().then(|| ledger.run_id.clone()),
+            selection: None,
             scope: ledger.scope.clone(),
             artifact: ledger.artifact.clone(),
             candidate: ledger
@@ -552,14 +560,59 @@ impl Prepared {
             summary: summary.cloned(),
             diagrams: diagrams.map(<[String]>::to_vec),
             document: document.cloned(),
-            before_questions: self.before_questions,
-            pairs: self.pairs,
+            before_questions: self.before_questions.clone(),
+            pairs: self.pairs.clone(),
             outputs,
             removed_outputs: removed
                 .iter()
                 .map(|(p, t)| (p.clone(), sha256_hex(t.as_bytes())))
                 .collect(),
         };
+        self.retain(root, body, files, removed)
+    }
+    pub(crate) fn finish_selection(
+        self,
+        root: &Path,
+        origin: &crate::knowledge::selection::Origin,
+        binding: &crate::knowledge::selection::Binding,
+        files: &[CodeFile],
+    ) -> Result<Transition, CoreError> {
+        let outputs: BTreeMap<_, _> = files
+            .iter()
+            .map(|f| (f.path.clone(), sha256_hex(f.content.as_bytes())))
+            .collect();
+        if outputs.len() != files.len() {
+            return Err(error("selection has duplicate outputs"));
+        }
+        let body = Body {
+            domain: DOMAIN.into(),
+            initialization: self.init.id.clone(),
+            sequence: self.before.receipts.len() + 1,
+            previous: self.before.receipts.last().map(|r| r.id.clone()),
+            run: origin.operation(),
+            source_run: Some(binding.source_run.clone()),
+            selection: Some(origin.clone()),
+            scope: binding.scope.clone(),
+            artifact: binding.source_artifact.clone(),
+            candidate: binding.attempt_hash.clone(),
+            review_kind: "selected_finding".into(),
+            summary: None,
+            diagrams: None,
+            document: None,
+            before_questions: self.before_questions.clone(),
+            pairs: self.pairs.clone(),
+            outputs,
+            removed_outputs: BTreeMap::new(),
+        };
+        self.retain(root, body, files, &BTreeMap::new())
+    }
+    fn retain(
+        self,
+        root: &Path,
+        body: Body,
+        files: &[CodeFile],
+        removed: &BTreeMap<String, String>,
+    ) -> Result<Transition, CoreError> {
         let receipt = Receipt {
             id: json_hash(&body)?,
             body,
@@ -670,7 +723,8 @@ impl Transition {
     }
     pub(crate) fn matches_review(&self, ledger: &Ledger) -> bool {
         let b = &self.receipt.body;
-        b.source_run.as_deref().unwrap_or(&b.run) == ledger.run_id
+        b.selection.is_none()
+            && b.source_run.as_deref().unwrap_or(&b.run) == ledger.run_id
             && operation_id(ledger).is_ok_and(|id| id == b.run)
             && b.review_kind == ledger.kind
             && b.scope == ledger.scope
@@ -679,6 +733,9 @@ impl Transition {
                 .attempts
                 .last()
                 .is_some_and(|a| a.artifact_hash == b.candidate)
+    }
+    pub(crate) fn selection(&self) -> Option<&crate::knowledge::selection::Origin> {
+        self.receipt.body.selection.as_ref()
     }
     pub(crate) fn removed_outputs(&self) -> &BTreeMap<String, String> {
         &self.receipt.body.removed_outputs
@@ -727,7 +784,29 @@ impl Transition {
         for (path, id) in &b.outputs {
             originals.insert(path, object(&mut read, id)?);
         }
-        if let Some(run) = &b.source_run {
+        let selected = if let Some(origin) = &b.selection {
+            let (binding, _, state) = origin.validate(|id| object(&mut read, id))?;
+            self.require_before_state(&state)?;
+            let expected_questions = state
+                .project
+                .artifact_writes
+                .get(QUESTIONS)
+                .or_else(|| self.init.body.created.get(QUESTIONS));
+            if binding.scope != b.scope
+                || binding.source_artifact != b.artifact
+                || Some(&binding.source_run) != b.source_run.as_ref()
+                || binding.attempt_hash != b.candidate
+                || expected_questions != Some(&b.before_questions)
+            {
+                return Err(error(
+                    "selected-finding receipt differs from its actual source",
+                ));
+            }
+            Some(binding)
+        } else {
+            None
+        };
+        if let Some(run) = b.source_run.as_ref().filter(|_| b.selection.is_none()) {
             let path = crate::review::ledger_path(run);
             let bytes = originals
                 .get(&path)
@@ -789,6 +868,33 @@ impl Transition {
                 return Err(error(
                     "canonical generation references differ from the committed operation",
                 ));
+            }
+            if let Some(binding) = &selected {
+                let prompt = binding
+                    .finding
+                    .question_prompt
+                    .as_ref()
+                    .ok_or_else(|| error("selected prompt missing"))?;
+                if q.text != prompt.question
+                    || q.why
+                        != crate::operator_question::canonical_why(
+                            &prompt.why,
+                            &prompt.recommendation_reason,
+                        )
+                    || q.options != prompt.options
+                    || q.proposed_default != prompt.proposed_default
+                    || q.origin != "review"
+                    || q.extra.get("review_finding").and_then(toml::Value::as_str)
+                        != b.selection.as_ref().map(|s| s.selection.as_str())
+                    || q.extra
+                        .get("review_source_run")
+                        .and_then(toml::Value::as_str)
+                        != Some(binding.source_run.as_str())
+                {
+                    return Err(error(
+                        "selected question is not the literal verified prompt",
+                    ));
+                }
             }
             let context = question_context_from_row(q, &b.scope)
                 .ok_or_else(|| error("invalid retained question context"))?;
@@ -1153,4 +1259,122 @@ fn committed_review_outcome_for(
         round: round.number,
         questions: ids,
     }))
+}
+
+pub(crate) fn retain_selection(
+    project: &Project,
+    binding: &crate::knowledge::selection::Binding,
+    ledger: &str,
+    state: &str,
+) -> Result<crate::knowledge::selection::Origin, CoreError> {
+    let (origin, originals) =
+        crate::knowledge::selection::Origin::originals(binding, ledger, state)?;
+    let store = Store::open_write(&project.root)?;
+    store.require_capture_prefix()?;
+    for (id, bytes) in originals {
+        store.objects.publish(&id, &bytes)?;
+    }
+    Ok(origin)
+}
+
+/// A repeated selection acknowledges retained framework evidence before current
+/// source checks. It never restores the old canonical row, answer or review.
+pub(crate) fn committed_selection(
+    project: &Project,
+    artifact: &str,
+    source_run: &str,
+    index: u32,
+    finding: &crate::review::FindingRecord,
+    layer: crate::Layer,
+) -> Result<bool, CoreError> {
+    if !enabled(project)? {
+        return Ok(false);
+    }
+    let store = Store::open_read(&project.root)?;
+    let mut remaining = 64 * 1024 * 1024;
+    if read_held(
+        &store,
+        crate::execution::publication::INTENT,
+        &mut remaining,
+    )?
+    .is_some()
+    {
+        return Err(error(
+            "selected-question publication needs writable recovery",
+        ));
+    }
+    let mut read = |path: &str| {
+        read_held(&store, path, &mut remaining)?
+            .ok_or_else(|| error(format!("generation input {path} is missing")))
+    };
+    let bytes = read(receipt::PATH)?;
+    let init: receipt::Receipt = serde_json::from_slice(&bytes).map_err(io)?;
+    if init.encoded()? != bytes {
+        return Err(error("generation initialization encoding changed"));
+    }
+    let checkpoint = read(CHECKPOINT)?;
+    let journal = read(JOURNAL)?;
+    let snapshot = Snapshot::decode(
+        &init,
+        std::str::from_utf8(&checkpoint).map_err(io)?,
+        std::str::from_utf8(&journal).map_err(io)?,
+    )?;
+    snapshot.require_state(&project.state)?;
+    for (position, operation) in snapshot.receipts.iter().enumerate() {
+        let b = &operation.body;
+        let Some(origin) = b
+            .selection
+            .as_ref()
+            .filter(|_| b.artifact == artifact && b.source_run.as_deref() == Some(source_run))
+        else {
+            continue;
+        };
+        let (binding, ledger, _) = origin.validate(|id| {
+            let bytes = read(&format!(".qboot/knowledge/objects/{id}"))?;
+            if sha256_hex(&bytes) != id {
+                return Err(error("selected source original changed"));
+            }
+            Ok(bytes)
+        })?;
+        if &binding.finding != finding {
+            continue;
+        }
+        let critique = ledger
+            .attempts
+            .iter()
+            .rev()
+            .find(|a| !a.lenses.is_empty())
+            .ok_or_else(|| error("selected source has no critique"))?;
+        let mut shown = critique.findings.clone();
+        shown.sort_by_key(|f| (!f.verified(), f.severity));
+        if shown.get(index as usize) != Some(finding)
+            || crate::planning::scope_parts(&binding.scope).0 != crate::state::layer_key(layer)
+        {
+            return Err(error(
+                "the displayed selected finding index or scope changed",
+            ));
+        }
+        let before_journal = snapshot.receipts[..position]
+            .iter()
+            .map(encode)
+            .collect::<Result<Vec<_>, _>>()?
+            .into_iter()
+            .map(|s| s + "\n")
+            .collect::<String>();
+        let before_checkpoint = encode(&Checkpoint {
+            version: 1,
+            sequence: position,
+            head: b.previous.clone(),
+            journal_sha256: sha256_hex(before_journal.as_bytes()),
+        })?;
+        let transition = Transition {
+            init: init.clone(),
+            before_journal,
+            before_checkpoint,
+            receipt: operation.clone(),
+        };
+        transition.verify_retained(&mut read)?;
+        return Ok(true);
+    }
+    Ok(false)
 }
