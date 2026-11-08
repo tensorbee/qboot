@@ -1,0 +1,16 @@
+{
+  "taskOwnedOnly": true,
+  "physicalDiskReclaimMeasured": false,
+  "items": [
+    {
+      "path": "/private/tmp/qboot-exact-pixel-review-20261108",
+      "logicalFileBytesRemoved": 25103773,
+      "removed": true
+    },
+    {
+      "path": "/private/tmp/qboot-exact-edit-inventory-primitive-test",
+      "logicalFileBytesRemoved": 1176472,
+      "removed": true
+    }
+  ]
+}

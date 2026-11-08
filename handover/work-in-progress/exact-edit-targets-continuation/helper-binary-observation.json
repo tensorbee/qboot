@@ -1,0 +1,9 @@
+{
+  "binary": "target/debug/qboot-exact-edit-inventory-dev-harness",
+  "sha256": "9e14b2895cc50bc217a2454255dcbf595b43ce9729317f1ce30c4e393c6e35ec",
+  "bytes": 82562888,
+  "capturedAfterExperiment": true,
+  "qualificationScope": "Observed earlier-built binary and its retained actual fixture/calls; not bound to the later final 767-file qualification manifest. No whole-source manifest was captured at helper build time.",
+  "seedAndCalls": "inventory-fixture.tar.gz",
+  "directProbeRoute": "Raw local Ollama HTTP development probe, separate from qboot Engine plan execution."
+}

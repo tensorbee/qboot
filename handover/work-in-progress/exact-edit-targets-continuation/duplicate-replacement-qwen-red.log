@@ -1,0 +1,18 @@
+
+running 1 test
+test repeated_replacements_use_each_matched_length ... FAILED
+
+failures:
+
+---- repeated_replacements_use_each_matched_length stdout ----
+
+thread 'repeated_replacements_use_each_matched_length' (6444424) panicked at handover/work-in-progress/exact-edit-targets-continuation/primitive-size-counterexample-qwen.rs:6:91:
+called `Result::unwrap()` on an `Err` value: "reconstructed byte length 9 exceeds max_bytes 7"
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    repeated_replacements_use_each_matched_length
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

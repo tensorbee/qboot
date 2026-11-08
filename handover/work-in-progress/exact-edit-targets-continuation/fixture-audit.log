@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/Users/atulsharma/Documents/projects/tensorbee/qboot/handover/work-in-progress/exact-edit-targets-continuation/audit-fixtures.py", line 26, in <module>
+    assert norm(a)==norm(b), 'A non-SHA fixture value changed; inspect it before accepting baselines.'
+           ^^^^^^^^^^^^^^^^
+AssertionError: A non-SHA fixture value changed; inspect it before accepting baselines.

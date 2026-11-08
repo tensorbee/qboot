@@ -1,0 +1,32 @@
+
+running 9 tests
+test edits_use_original_coordinates_and_ignore_request_order ... ok
+test edit_population_is_bounded ... ok
+test intersecting_source_ranges_refuse ... ok
+test size_limits_count_utf8_bytes_for_source_and_result ... ok
+test exact_change_preserves_unrelated_bytes ... ok
+test empty_missing_unchanged_and_duplicate_edits_refuse ... ok
+test a_small_change_can_reconstruct_a_large_file ... ok
+test unicode_is_exact_and_never_normalized ... FAILED
+test ambiguous_matches_include_overlapping_occurrences ... FAILED
+
+failures:
+
+---- unicode_is_exact_and_never_normalized stdout ----
+
+thread 'unicode_is_exact_and_never_normalized' (6176836) panicked at handover/work-in-progress/exact-edit-targets-continuation/primitive-candidate-2.rs:62:35:
+start byte index 3 is not a char boundary; it is inside 'β' (bytes 2..4 of string)
+
+---- ambiguous_matches_include_overlapping_occurrences stdout ----
+
+thread 'ambiguous_matches_include_overlapping_occurrences' (6176829) panicked at handover/work-in-progress/exact-edit-targets-continuation/primitive-candidate-2.rs:62:35:
+start byte index 1 is not a char boundary; it is inside 'é' (bytes 0..2 of string)
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    ambiguous_matches_include_overlapping_occurrences
+    unicode_is_exact_and_never_normalized
+
+test result: FAILED. 7 passed; 2 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

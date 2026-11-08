@@ -1,0 +1,17 @@
+   Compiling qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+   Compiling qboot-testkit v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-testkit)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 3.70s
+     Running tests/replanning.rs (target/debug/deps/replanning-a521580c2088d508)
+
+running 8 tests
+test rehashed_preview_cannot_change_allocator_or_override_deterministic_failures ... ok
+test a_rust_plan_prototype_must_survive_the_actual_stub_transform_before_approval ... ok
+test a_code_permission_change_after_preview_refuses_approval_without_writing ... ok
+test planning_produces_a_reviewed_proposal_without_activating_or_running_it ... ok
+test superseded_unapproved_drafts_never_reuse_their_reserved_identifiers ... ok
+test a_legacy_plan_without_execution_witnesses_can_be_archived_and_replaced ... ok
+test approval_rejects_changed_inputs_without_writing_anything ... ok
+test replacement_preserves_accepted_work_and_archives_its_observed_predecessor ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 7.40s
+

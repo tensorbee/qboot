@@ -1,0 +1,2 @@
+old: if token(&files(root)?)? != expected {
+new: if false && token(&files(root)?)? != expected {

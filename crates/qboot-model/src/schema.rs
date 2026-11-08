@@ -24,6 +24,10 @@ pub const BUILTIN: &[(&str, &str)] = &[
         include_str!("../../../assets/schemas/code_change.schema.json"),
     ),
     (
+        "code_change_exact",
+        include_str!("../../../assets/schemas/code_change_exact.schema.json"),
+    ),
+    (
         "common",
         include_str!("../../../assets/schemas/common.schema.json"),
     ),

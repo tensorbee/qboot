@@ -1,0 +1,16 @@
+error[E0277]: can't compare `&str` with `str`
+  --> handover/work-in-progress/exact-edit-targets-continuation/primitive-candidate.rs:16:16
+   |
+16 |         if old == *repl {
+   |                ^^ no implementation for `&str == str`
+   |
+   = help: the trait `PartialEq<str>` is not implemented for `&str`
+   = note: required for `&&str` to implement `PartialEq<&str>`
+help: consider dereferencing here
+   |
+16 |         if *old == *repl {
+   |            +
+
+error: aborting due to 1 previous error
+
+For more information about this error, try `rustc --explain E0277`.

@@ -1,0 +1,96 @@
+== fmt ==
+== clippy ==
+    Checking qboot-model v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-model)
+   Compiling qboot-app v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-app)
+    Checking qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+    Checking qboot-testkit v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-testkit)
+    Checking qboot-extract-worker v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-extract-worker)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 1m 04s
+== test ==
+   Compiling qboot-model v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-model)
+   Compiling qboot-app v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-app)
+   Compiling qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+   Compiling qboot-testkit v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-testkit)
+   Compiling qboot-extract-worker v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-extract-worker)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 45.68s
+     Running unittests src/lib.rs (target/debug/deps/qboot_app-c525d0b26af5f78a)
+
+running 6 tests
+test notifications::tests::notices_respect_focus_and_the_users_setting ... ok
+test menu::tests::menu_ids_round_trip ... ok
+test prefs::tests::invalid_or_out_of_range_values_fall_back ... ok
+test prefs::tests::round_trip_preserves_unknown_tables ... ok
+test projects::source_job_tests::source_jobs_are_window_scoped_cancelled_on_close_and_cleared_only_by_their_owner ... ok
+test extractor::tests::prepared_application_payload_is_pinned_and_tampering_is_rejected ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.26s
+
+     Running unittests src/main.rs (target/debug/deps/qboot_app-16102d22fe6b138d)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/bindings.rs (target/debug/deps/bindings-0dac04fe3dd0dee3)
+
+running 1 test
+test bindings_are_up_to_date ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 22.56s
+
+     Running unittests src/lib.rs (target/debug/deps/qboot_core-7874f6088ad34751)
+
+running 510 tests
+test assets::tests::prompt_list_matches_assets ... ok
+test blocks::tests::lines_point_at_source ... ok
+test assets::tests::template_list_matches_assets ... ok
+test capabilities::tests::names_by_host_port_model ... ok
+test capabilities::tests::round_trips ... ok
+test code_loop::exact::tests::exact_edits_require_admitted_originals_and_preserve_the_legacy_contract ... ok
+test code_loop::exact::tests::limits_include_new_files_and_all_edit_replacements ... ok
+test code_loop::red_reports::pytest_requires_one_failed_case_and_rejects_skips_and_collection_errors ... ok
+test code_loop::red_reports::vitest_requires_the_named_failed_assertion_and_its_stub_origin ... ok
+test calls::tests::retry_export_preserves_each_response_and_never_overwrites ... ok
+test code_loop::exact::tests::scopes_refuse_stale_bytes_malformed_fences_and_overlapping_spans ... ok
+test conduct::code::configuration::tests::declarations_preserve_inheritance_without_inventing_effective_configuration ... ok
+test conduct::code::configuration::tests::custom_code_prompts_cannot_drop_mandatory_inputs_to_fit_a_budget ... ok
+test conduct::code::configuration::tests::facts_refuse_changed_removed_inserted_and_nonordinary_manifests ... ok
+test conduct::code::configuration::tests::manifest_and_task_admission_bounds_fail_closed ... ok
+test conduct::code::configuration::tests::pinned_configuration_is_literal_data_and_fully_charged_to_the_author_budget ... ok
+test blocks::tests::document_blocks_snapshot ... ok
+test conduct::code::configuration::tests::aggregate_reads_and_emitted_facts_share_bounded_admission ... ok
+test conduct::decision_packet::tests::a_packet_edit_after_freezing_cannot_become_the_call_binding ... ok
+test conduct::decision_packet::tests::resumed_packets_keep_the_original_token_after_a_late_edit ... ok
+test conduct::publication::tests::damaged_oversized_or_foreign_destination_intents_do_not_write_project_files ... ok
+test conduct::publication::tests::preparing_an_intent_cannot_adopt_metadata_changed_after_its_final_payload_was_computed ... ok
+test conduct::publication::tests::recovery_can_reconstruct_a_missing_private_payload_from_the_recorded_intent ... ok
+test conduct::publication::tests::recovery_pins_context_metadata_even_when_it_does_not_write_that_file ... ok
+test conduct::publication::tests::rehashing_an_edit_original_cannot_change_the_approved_reconstruction ... ok
+test conduct::publication::tests::watcher_resume_recovers_pending_publication_before_starting_any_review ... ok
+test conduct::question_publication::tests::a_batch_with_remaining_headroom_can_be_repaired_before_allocating_its_last_id ... ok
+test conduct::question_publication::tests::a_complete_selected_finding_records_its_framework_origin_without_a_framing_call ... ok
+test conduct::question_publication::tests::a_document_history_collision_refuses_before_another_model_call ... ok
+test conduct::question_publication::tests::a_document_question_records_its_actual_reviewed_generation ... ok
+test conduct::publication::tests::recovery_preserves_outside_source_metadata_and_payload_edits ... ok
+test conduct::publication::tests::exact_edit_publication_retains_originals_across_partial_source_writes ... ok
+test conduct::question_publication::tests::a_document_with_no_new_questions_commits_no_placeholder_pairs ... ok
+test conduct::question_publication::tests::a_foreign_diagram_edit_blocks_all_further_removal_publication ... ok
+test conduct::question_publication::tests::a_foreign_document_edit_blocks_every_remaining_publication_output ... ok
+test conduct::question_publication::tests::a_foreign_glob_member_blocks_recovery_after_a_diagram_removal ... ok
+test conduct::question_publication::tests::a_framed_finding_records_its_actual_reviewed_generation ... ok
+test conduct::question_publication::tests::a_historical_analysis_retry_preserves_later_answers_and_its_original_summary ... ok
+test conduct::question_publication::tests::a_historical_document_retry_preserves_later_answers_and_reopened_state ... ok
+test conduct::question_publication::tests::a_historical_framing_retry_preserves_later_answers_and_does_not_reframe ... ok
+test conduct::question_publication::tests::a_historical_story_split_retry_preserves_later_answers_and_reopened_state ... ok
+test conduct::question_publication::tests::a_linked_removed_diagram_never_deletes_its_outside_target ... ok
+test conduct::question_publication::tests::a_historical_story_wireframe_retry_preserves_later_answers_and_its_outcome ... ok
+test conduct::question_publication::tests::a_missing_intent_cannot_adopt_a_previously_absent_removal_target ... ok
+test conduct::question_publication::tests::a_missing_later_payload_blocks_all_further_round_writes ... ok
+test conduct::question_publication::tests::a_playback_question_records_its_actual_reviewed_generation ... ok
+test conduct::question_publication::tests::a_missing_retained_removal_original_blocks_all_further_writes ... ok
+test conduct::question_publication::tests::a_real_legacy_over_budget_intent_recovers_without_repeating_completed_writes ... ok
+test conduct::question_publication::tests::a_new_card_dependency_on_a_card_being_replaced_is_repaired_before_publication ... ok
+test conduct::question_publication::tests::a_redraft_keeps_its_real_review_run_but_commits_a_new_revision_operation ... ok
+test conduct::question_publication::tests::a_reviewed_round_records_the_actual_generated_pair ... ok
+test conduct::question_publication::tests::a_round_cannot_adopt_an_after_target_before_installing_its_intent ... ok
+test conduct::question_publication::tests::a_reviewed_glob_recovers_after_its_own_canonical_removal ... ok

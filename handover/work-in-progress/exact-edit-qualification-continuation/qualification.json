@@ -1,0 +1,26 @@
+{
+  "source_inputs": 767,
+  "source_manifest_sha256": "d9e75d99692f94695fac3489540f508a0284ef3e98026703938eb535e259e51e",
+  "mismatches": [],
+  "ci_seconds": 1352.9,
+  "rust_test_threads": 4,
+  "core_unit_tests": 510,
+  "core_pass_seconds": [
+    395.24,
+    396.04
+  ],
+  "ui_unit_tests": 61,
+  "browser_and_performance_tests": 232,
+  "keypress_p95_ms": 6.0,
+  "scroll_fps": 60.0,
+  "maximum_dom_rows": 38,
+  "native": "native-validation.json",
+  "independent_actual_guard_mutations": "../exact-edit-targets-continuation/guard-mutations.json",
+  "exact_edit_end_to_end": "../exact-edit-targets-continuation/large-file-recovery-traced-scope.log",
+  "original_tamper_refusal": "../exact-edit-targets-continuation/recovery-original-tamper.log",
+  "Qwen_helper_accepted_count": 6,
+  "Qwen_whole_feature_qualified": false,
+  "feature_microtask_6000_token_policy_implemented": false,
+  "production_generation_activation": false,
+  "M11_complete": false
+}

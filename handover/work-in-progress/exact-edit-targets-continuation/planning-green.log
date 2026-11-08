@@ -1,0 +1,26 @@
+   Compiling qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+error[E0308]: mismatched types
+   --> crates/qboot-core/src/fsio/confined.rs:34:8
+    |
+ 34 |     Ok(ordinary_stat(root, rel)?.map(|stat| stat.st_mode & 0o7777))
+    |     -- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `Option<u32>`, found `Option<u16>`
+    |     |
+    |     arguments to this enum variant are incorrect
+    |
+    = note: expected enum `Option<u32>`
+               found enum `Option<u16>`
+help: the type constructed contains `std::option::Option<u16>` due to the type of the argument passed
+   --> crates/qboot-core/src/fsio/confined.rs:34:5
+    |
+ 34 |     Ok(ordinary_stat(root, rel)?.map(|stat| stat.st_mode & 0o7777))
+    |     ^^^-----------------------------------------------------------^
+    |        |
+    |        this argument influences the type of `Ok`
+note: tuple variant defined here
+   --> /Users/atulsharma/.rustup/toolchains/stable-aarch64-apple-darwin/lib/rustlib/src/rust/library/core/src/result.rs:562:5
+    |
+562 |     Ok(#[stable(feature = "rust1", since = "1.0.0")] T),
+    |     ^^
+
+For more information about this error, try `rustc --explain E0308`.
+error: could not compile `qboot-core` (lib) due to 1 previous error

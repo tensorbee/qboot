@@ -1,0 +1,19 @@
+   Compiling qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+   Compiling qboot-testkit v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-testkit)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 4.12s
+     Running tests/exact_reconstruction.rs (target/debug/deps/exact_reconstruction-2e31ad8580a0ac79)
+
+running 10 tests
+test ambiguous_matches_include_overlapping_occurrences ... ok
+test empty_missing_unchanged_and_duplicate_edits_refuse ... ok
+test edits_use_original_coordinates_and_ignore_request_order ... ok
+test identical_replacements_keep_their_own_removed_lengths ... ok
+test exact_change_preserves_unrelated_bytes ... ok
+test edit_population_is_bounded ... ok
+test size_limits_count_utf8_bytes_for_source_and_result ... ok
+test intersecting_source_ranges_refuse ... ok
+test unicode_is_exact_and_never_normalized ... ok
+test a_small_change_can_reconstruct_a_large_file ... ok
+
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

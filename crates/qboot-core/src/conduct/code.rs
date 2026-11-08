@@ -255,6 +255,8 @@ impl Engine {
         // Declared context must belong to the witnessed source population before
         // it can enter a model request, including custom task cards.
         crate::execution::TaskInputs::capture(project, &task.id)?;
+        code_loop::exact::validate_scope(project, task).map_err(refused)?;
+        let schema = code_loop::exact::schema(task, tests).map_err(refused)?;
         if let Some((ledger, _)) = &mut resume
             && !tests
             && let Some(witness) = &mut ledger.frozen_inputs
@@ -287,10 +289,13 @@ impl Engine {
             metadata_inputs.insert(review::pending_path(&run_id), token.clone());
         }
         let client = self.client()?;
-        let author = Prompt::load(
+        let mut author = Prompt::load(
             self.root(),
             if tests { "test-writer" } else { "implementer" },
         )?;
+        if schema == "code_change_exact" {
+            author.system.push_str("\nThe engine selected the approved exact-edit protocol for this task. This overrides the default whole-file-only output instruction for scoped existing files: use edits with path, source_sha256 and exact old/new replacements. Full-file outputs remain available for declared new files. Follow the pinned literal scope and schema; never return a scoped file in files.");
+        }
         let mut literal_inputs = Vec::new();
         if !tests {
             let writable: Vec<_> = task
@@ -300,6 +305,9 @@ impl Engine {
                 .filter(|p| !code_loop::test_file(p))
                 .collect();
             literal_inputs.push(format!("Writable implementation outputs (return only these paths): {}. Frozen tests are read-only and must be omitted from files, even unchanged.",writable.join(", ")));
+            if schema == "code_change_exact" {
+                literal_inputs.push("This approved task enables exact edits. For each scoped existing file return edits:[{path,source_sha256,replacements:[{old,new}]}]. Use the provided whole-file hash and nonempty, globally unique exact old text entirely within one approved literal span. Match every edit against the original file; never approximate, normalize, overlap edits or return whole contents for a scoped file. New/small unscoped files still use files:[{path,content}]. At most 150 removed plus inserted lines across this result. A repairer may instead return a separate dispute. Literal spans are the approved context, not complete files.".into());
+            }
         }
         if let Some(note) = rewrite {
             literal_inputs.push(format!("The independent test auditor upheld this dispute. Rewrite the disputed test, preserve every other assertion, and ensure every named test still fails against the stub for the right reason:\n{note}"));
@@ -344,7 +352,7 @@ impl Engine {
             budget:client.config().prompt_budget(reviewer.max_tokens),temperature:project.config_f32("review","critic_temperature",reviewer.temperature),
             artifact_kind:if tests {"Generated tests: compare each assertion and expected result with the approved contract and task. Cite an exact test excerpt and its conflicting contract ID. Do not infer expected behaviour from an implementation; none is provided."} else {"Sprint 0 implementation; findings must include a runnable counterexample with covers naming an active contract/requirement"}.into(),
             evidence_kinds:if tests {&["contradiction","excerpt","missing_id"]} else {&["counterexample","check"]},lenses:project.lenses(if tests {"test_code"} else {"code"}),reviewer,
-            render:Box::new(|value|value.get("files").and_then(Value::as_array).into_iter().flatten().map(|f|RenderedDoc{name:f["path"].as_str().unwrap_or("").into(),head:f["content"].as_str().unwrap_or("").into(),sections:Vec::new()}).collect()),
+            render:Box::new(move |value|code_loop::exact::review_docs(project,task,value)),
             active_ids:project.active_ids(),in_scope:None,
         });
         context::merge_inputs(
@@ -384,7 +392,7 @@ impl Engine {
                 role: author.role,
                 system: assembled.system,
                 user: assembled.user,
-                schema: Some("code_change".into()),
+                schema: Some(schema.into()),
                 temperature: author.temperature,
                 max_tokens: author.max_tokens,
             },

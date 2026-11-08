@@ -109,6 +109,10 @@ pub(crate) fn require_metadata(
     let mut remaining = METADATA_BUDGET;
     let mut population = None;
     for (path, expected) in inputs {
+        if path == confined::inventory::KEY {
+            confined::inventory::require(root, expected)?;
+            continue;
+        }
         if path == "@files" || path.starts_with("@glob:") {
             if population.is_none() {
                 population = Some(confined::artifact_files(root)?);
@@ -158,6 +162,8 @@ pub(crate) struct Intent {
     history: History,
     context_metadata: BTreeMap<String, String>,
     writes: Vec<Write>,
+    #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
+    edit_originals: BTreeMap<String, String>,
 }
 #[derive(Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
@@ -215,6 +221,18 @@ impl Intent {
             ));
         }
         let id = crate::review::new_run_id("publish");
+        let edit_originals = if matches!(authority, Authority::Code) {
+            let value_path = crate::review::pending_path(run);
+            let value = files
+                .iter()
+                .find(|f| f.path == value_path)
+                .ok_or_else(|| refused("code publication has no raw reviewed artifact"))?;
+            let change: crate::code_loop::Change =
+                serde_json::from_str(&value.content).map_err(|e| refused(e.to_string()))?;
+            crate::code_loop::exact::originals(&Project::load(root)?, &change).map_err(refused)?
+        } else {
+            BTreeMap::new()
+        };
         let mut budget = legacy_batch_budget(files.len());
         let writes = batch::stage(root, &id, files, sources, metadata, &mut budget)?;
         let unique: BTreeSet<_> = writes.iter().map(|item| item.path.clone()).collect();
@@ -232,6 +250,7 @@ impl Intent {
                 .map(|(path, token)| (path.clone(), token.clone()))
                 .collect(),
             writes,
+            edit_originals,
         };
         intent.validate(root)?;
         let batch = Batch::new(root, &intent.id, &intent.writes)?;
@@ -300,6 +319,9 @@ impl Intent {
             }
         }
         if !matches!(self.authority, Authority::Code) {
+            if !self.edit_originals.is_empty() {
+                return Err(refused("plan publication cannot carry code edit originals"));
+            }
             return crate::sprint0::proposal::validate_publication(
                 root,
                 &self.authority,
@@ -385,6 +407,9 @@ impl Intent {
         let project = Project::load(root)?;
         let card = crate::sprint0::task(&project, task)
             .ok_or_else(|| refused("publication task is missing"))?;
+        let resolved =
+            crate::code_loop::exact::resolve_retained(&card, &change, &self.edit_originals)
+                .map_err(refused)?;
         let allowed: BTreeSet<_> = card
             .files
             .iter()
@@ -406,16 +431,23 @@ impl Intent {
             }
             if item.source {
                 count += 1;
-                if item.path.starts_with('.')
+                if crate::code_loop::protected_output(&item.path)
+                    || item.path.starts_with('.')
                     || item.path == "qboot.toml"
                     || item.path.starts_with("docs/reports/")
                     || !allowed.contains(item.path.as_str())
-                    || !change
-                        .files
+                    || !resolved
                         .iter()
                         .any(|f| f.path == item.path && f.content == item.content)
                     || self.before.files.get(&item.path)
                         != item.before.as_ref().map(Fingerprint::source_token).as_ref()
+                    || item.before.as_ref().is_some_and(|f| f.mode & 0o222 == 0)
+                    || (crate::code_loop::exact::scope(&card)
+                        .map_err(refused)?
+                        .is_some()
+                        && change.files.iter().any(|f| f.path == item.path)
+                        && !crate::code_loop::test_file(&item.path)
+                        && item.before.is_some())
                 {
                     return Err(refused("publication source is outside the reviewed task"));
                 }
@@ -443,8 +475,8 @@ impl Intent {
                 ));
             }
         }
-        if change.files.is_empty()
-            || count != change.files.len()
+        if resolved.is_empty()
+            || count != resolved.len()
             || expected != self.after
             || change.dispute.is_some()
         {

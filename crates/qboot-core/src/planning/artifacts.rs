@@ -75,6 +75,8 @@ pub struct TaskDraft {
     pub depends_on: Vec<String>,
     pub est_lines: u32,
     pub context_files: Vec<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub edit_scope: Option<crate::code_loop::exact::Scope>,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -563,6 +565,14 @@ pub fn render_task(id: &str, task: &TaskDraft, dependencies: &[String]) -> Strin
     for file in &task.context_files {
         text.push_str(&format!("- {file}\n"));
     }
+    if let Some(scope) = &task.edit_scope {
+        // Typed values serialize without an I/O or fallible custom serializer.
+        if let Ok(json) = serde_json::to_string(scope) {
+            text.push_str(&format!(
+                "\n## Exact edit scope\n{fence}json\n{json}\n{fence}\nEdit only these exact source spans. [{trace}]\n"
+            ));
+        }
+    }
     text
 }
 
@@ -626,6 +636,9 @@ pub fn check_tasks(project: &Project, story: &str, value: &Value) -> Vec<Semanti
     let keys: BTreeSet<_> = cards.tasks.iter().map(|t| t.key.as_str()).collect();
     let mut assigned = BTreeMap::<String, u32>::new();
     for task in &cards.tasks {
+        for message in super::gates::proposed_targets(project, &task.files) {
+            issues.push(issue("task_cards.target", message));
+        }
         if task.story != story {
             issues.push(issue("task_cards.story", "task belongs to another story"));
         }
@@ -651,6 +664,9 @@ pub fn check_tasks(project: &Project, story: &str, value: &Value) -> Vec<Semanti
             }
         }
         let task = candidate_task(task);
+        if let Err(message) = crate::code_loop::exact::validate_scope(project, &task) {
+            issues.push(issue("task_cards.exact_edit", message));
+        }
         for error in super::gates::task_check(project, &task).items {
             issues.push(issue("g10.split", error.message));
         }

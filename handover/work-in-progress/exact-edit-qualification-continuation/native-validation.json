@@ -1,0 +1,24 @@
+{
+  "scope": "Explicit exact edits, original-byte recovery, truthful code inventory and protected target admission; M11 remains open",
+  "source_inputs": 767,
+  "source_manifest_sha256": "d9e75d99692f94695fac3489540f508a0284ef3e98026703938eb535e259e51e",
+  "bundle_mib": 26.91,
+  "bundle_size_basis": "Tauri bundle report before local signing",
+  "bundle_logical_file_bytes": 28076558,
+  "application_bytes": 27991328,
+  "application_sha256": "d8e5b7d2ec476a1f6837cd4a85a90e9b49941f8b81db9dc9410a09712c30c9df",
+  "signature": "Local ad-hoc; strict verification passed",
+  "worker_sha256": "3da171bdfa4282ced9cfa719a7d05954a2e2cf8a6bcebd3f97a1703be52ca332",
+  "real_jobs": [
+    "PDF: two units",
+    "DOCX: three units"
+  ],
+  "excluded_claims": [
+    "GUI interaction",
+    "notarization",
+    "distribution signing",
+    "Windows/Linux desktop qualification",
+    "production generation activation",
+    "whole-feature Qwen qualification"
+  ]
+}

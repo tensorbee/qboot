@@ -1,0 +1,2 @@
+old: if source[next..].contains(old) {
+new: if false && source[next..].contains(old) {

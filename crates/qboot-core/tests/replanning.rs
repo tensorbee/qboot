@@ -173,6 +173,29 @@ async fn planning_produces_a_reviewed_proposal_without_activating_or_running_it(
     assert!(server.failures().is_empty());
 }
 
+#[cfg(unix)]
+#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+async fn a_code_permission_change_after_preview_refuses_approval_without_writing() {
+    use std::os::unix::fs::PermissionsExt;
+    let (dir, engine, server, run_id, hash) = setup().await;
+    let preview = proposal::current(dir.path()).unwrap().unwrap();
+    assert!(preview.body.context_metadata.contains_key("@code-files"));
+    fs::set_permissions(
+        dir.path().join("src/lib.rs"),
+        fs::Permissions::from_mode(0o444),
+    )
+    .unwrap();
+    let before = tree(dir.path());
+    let error = engine
+        .run(Command::ApproveSprint0 { run_id, hash })
+        .await
+        .unwrap_err();
+    assert!(error.to_string().contains("permissions changed"), "{error}");
+    assert_eq!(tree(dir.path()), before);
+    assert!(!dir.path().join(qboot_core::sprint0::PLAN).exists());
+    assert_eq!(server.requests().len(), 2);
+}
+
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
 async fn approval_rejects_changed_inputs_without_writing_anything() {
     for target in [

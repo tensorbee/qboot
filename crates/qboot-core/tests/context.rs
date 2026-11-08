@@ -8,6 +8,55 @@ use qboot_core::{
     prompts::Prompt,
 };
 
+#[cfg(unix)]
+#[test]
+fn planning_file_inventory_includes_actual_code_and_read_only_oracles() {
+    use std::{fs, os::unix::fs::PermissionsExt};
+    let dir = tempfile::tempdir().unwrap();
+    fs::write(
+        dir.path().join("qboot.toml"),
+        "[intake]\nname='inventory'\n",
+    )
+    .unwrap();
+    fs::write(dir.path().join("Cargo.toml"), "[package]\nname='sample'\n").unwrap();
+    fs::create_dir(dir.path().join("tests")).unwrap();
+    fs::write(
+        dir.path().join("tests/acceptance.rs"),
+        "// Independent oracle.\n",
+    )
+    .unwrap();
+    fs::set_permissions(
+        dir.path().join("tests/acceptance.rs"),
+        fs::Permissions::from_mode(0o444),
+    )
+    .unwrap();
+    let project = Project::load(dir.path()).unwrap();
+    let mut prompt = Prompt::parse(
+        "custom.md",
+        "+++\nrole='task-carder'\n+++\nPlan.\n=== TASK ===\nUse the existing paths.\n",
+    )
+    .unwrap();
+    prompt.slots.push(qboot_core::prompts::Slot {
+        name: "Existing files".into(),
+        source: "files:existing".into(),
+        priority: 1,
+        truncate: None,
+    });
+    let assembled = assemble(&project, &prompt, &Params::default(), None, 5000).unwrap();
+    assert!(
+        assembled.user.contains("Cargo.toml [writable]"),
+        "{}",
+        assembled.user
+    );
+    assert!(
+        assembled.user.contains("tests/acceptance.rs [read-only]"),
+        "{}",
+        assembled.user
+    );
+    assert!(assembled.metadata_inputs.contains_key("@code-files"));
+    assert!(!project.files.contains(&"Cargo.toml".into()));
+}
+
 #[test]
 fn decision_packet_slots_refuse_outside_the_packet_preparation_path() {
     let dir = tempfile::tempdir().unwrap();

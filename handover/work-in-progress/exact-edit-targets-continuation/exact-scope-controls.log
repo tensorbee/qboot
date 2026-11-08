@@ -1,0 +1,12 @@
+   Compiling qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+   Compiling qboot-testkit v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-testkit)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 6.90s
+     Running unittests src/lib.rs (target/debug/deps/qboot_core-42371714ff1a0ef5)
+
+running 3 tests
+test code_loop::exact::tests::scopes_refuse_stale_bytes_malformed_fences_and_overlapping_spans ... ok
+test code_loop::exact::tests::exact_edits_require_admitted_originals_and_preserve_the_legacy_contract ... ok
+test code_loop::exact::tests::limits_include_new_files_and_all_edit_replacements ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 506 filtered out; finished in 0.01s
+

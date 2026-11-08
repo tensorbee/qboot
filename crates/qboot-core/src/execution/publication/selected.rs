@@ -512,6 +512,10 @@ impl Intent {
         let outputs: BTreeSet<_> = self.writes.iter().map(|w| w.path.as_str()).collect();
         let mut population = None;
         for (path, token) in &self.metadata {
+            if path == confined::inventory::KEY {
+                confined::inventory::require(root, token)?;
+                continue;
+            }
             if outputs.contains(path.as_str()) {
                 continue;
             }

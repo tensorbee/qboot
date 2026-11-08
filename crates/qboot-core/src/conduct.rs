@@ -1906,7 +1906,7 @@ impl Engine {
                 priority: 1,
                 truncate: None,
             });
-            author.task.push_str("\nFor a file that does not yet exist, declare it in files as new:<relative-path>. Every context_files entry must already exist; always include CONVENTIONS.md. Keep dependencies acyclic and preserve the approved test names and covers.");
+            author.task.push_str("\nFor a file that does not yet exist, declare it in files as new:<relative-path>. Existing files must use their path without new:. Never include a read-only file in a task write list. Every context_files entry must already exist; always include CONVENTIONS.md. Keep dependencies acyclic and preserve the approved test names and covers.");
         }
         let budget = client.config().prompt_budget(author.max_tokens);
         if kind == Kind::Sprint0 {

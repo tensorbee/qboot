@@ -1,0 +1,20 @@
+   Compiling qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+   Compiling qboot-testkit v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-testkit)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 4.24s
+     Running tests/exact_reconstruction.rs (target/debug/deps/exact_reconstruction-2e31ad8580a0ac79)
+
+running 1 test
+
+thread 'ambiguous_matches_include_overlapping_occurrences' (6245724) panicked at crates/qboot-core/tests/exact_reconstruction.rs:39:9:
+"abc abc" "abc"
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+test ambiguous_matches_include_overlapping_occurrences ... FAILED
+
+failures:
+
+failures:
+    ambiguous_matches_include_overlapping_occurrences
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 9 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `-p qboot-core --test exact_reconstruction`

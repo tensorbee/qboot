@@ -16,6 +16,8 @@ use std::{
 };
 use tokio_util::sync::CancellationToken;
 
+pub mod exact;
+
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct CodeFile {
     pub path: String,
@@ -25,6 +27,8 @@ pub struct CodeFile {
 pub struct Change {
     #[serde(default)]
     pub files: Vec<CodeFile>,
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub edits: Vec<exact::FileEdit>,
     #[serde(default)]
     pub dispute: Option<Dispute>,
     #[serde(default)]
@@ -136,6 +140,27 @@ pub fn test_file(path: &str) -> bool {
         || name.contains(".test.")
         || name.contains(".spec.")
         || name.starts_with("test_")
+}
+
+/// Code outputs cannot alias engine artifacts or ignored build/dependency trees,
+/// including on case-insensitive filesystems. These paths have no code authority.
+pub(crate) fn protected_output(path: &str) -> bool {
+    path.eq_ignore_ascii_case(crate::project::CONFIG)
+        || path.split('/').any(|part| {
+            crate::project::IGNORED_DIRS
+                .iter()
+                .copied()
+                .chain([
+                    "docs",
+                    "backlog",
+                    "sprints",
+                    ".pnpm-store",
+                    ".venv",
+                    "__pycache__",
+                    ".pytest_cache",
+                ])
+                .any(|reserved| part.eq_ignore_ascii_case(reserved))
+        })
 }
 pub fn issue(code: &str, path: impl Into<String>, message: impl Into<String>) -> SemanticIssue {
     SemanticIssue {
@@ -337,7 +362,11 @@ pub fn precheck_rewrite(
     value: &Value,
     rewrite: Option<&str>,
 ) -> Vec<SemanticIssue> {
-    let mut errors = planning::artifacts::schema("code_change", value);
+    let schema = match exact::schema(task, tests) {
+        Ok(schema) => schema,
+        Err(e) => return vec![issue("code.exact_edit", &task.id, e)],
+    };
+    let mut errors = planning::artifacts::schema(schema, value);
     let Ok(change) = serde_json::from_value::<Change>(value.clone()) else {
         return errors;
     };
@@ -353,6 +382,20 @@ pub fn precheck_rewrite(
         ));
         return errors;
     }
+    let files = match exact::resolve(project, task, &change) {
+        Ok(files) => files,
+        Err(e) => {
+            errors.push(issue("code.exact_edit", &task.id, e));
+            return errors;
+        }
+    };
+    if tests && !change.edits.is_empty() {
+        errors.push(issue(
+            "code.exact_edit",
+            &task.id,
+            "test changes require complete files, never implementation edit scopes",
+        ));
+    }
     let allowed: BTreeSet<_> = task
         .files
         .iter()
@@ -367,14 +410,14 @@ pub fn precheck_rewrite(
     };
     frozen.extend(state.frozen_hashes.clone());
     let mut seen = BTreeSet::new();
-    for file in &change.files {
+    for file in &files {
+        if let Err(message) = planning::gates::writable_target(project, &file.path) {
+            errors.push(issue("code.target", &file.path, message));
+        }
         if !seen.insert(file.path.clone()) {
             errors.push(issue("code.path", &file.path, "duplicate file"));
         }
-        let protected = file
-            .path
-            .split('/')
-            .any(|part| matches!(part, ".git" | ".qboot" | "docs" | "backlog" | "sprints"));
+        let protected = protected_output(&file.path);
         if !allowed.contains(&file.path)
             || protected
             || planning::gates::safe_path(project, &file.path).is_none()
@@ -541,10 +584,11 @@ pub fn counterexample(
         }
         let file = counterexample_file(project, state, evidence)?;
         let change: Change = serde_json::from_value(artifact.clone()).map_err(|e| e.to_string())?;
+        let files = exact::resolve(project, task, &change)?;
         let ws =
             Workspace::create_current(&project.root, &crate::review::new_run_id("counterexample"))
                 .map_err(|e| e.to_string())?;
-        apply_files(ws.path(), &change.files)?;
+        apply_files(ws.path(), &files)?;
         apply_files(ws.path(), std::slice::from_ref(&file))?;
         let rust = file.path.ends_with(".rs");
         let python = file.path.ends_with(".py");
@@ -851,6 +895,10 @@ pub fn verify(
     let Ok(change) = serde_json::from_value::<Change>(value.clone()) else {
         return vec![issue("code.shape", &task.id, "invalid code change")];
     };
+    let files = match exact::resolve(project, task, &change) {
+        Ok(files) => files,
+        Err(e) => return vec![issue("code.exact_edit", &task.id, e)],
+    };
     let ws =
         match Workspace::create_current(&project.root, &crate::review::new_run_id("code-verify")) {
             Ok(ws) => ws,
@@ -867,7 +915,7 @@ pub fn verify(
             return vec![issue("code.stub", &task.id, e)];
         }
     }
-    if let Err(e) = apply_files(ws.path(), &change.files) {
+    if let Err(e) = apply_files(ws.path(), &files) {
         return vec![issue("code.apply", &task.id, e)];
     }
     let language = task

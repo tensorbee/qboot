@@ -888,6 +888,175 @@ fn implementer_cannot_change_frozen_tests_or_escape_the_task() {
     );
 }
 
+#[cfg(unix)]
+#[test]
+fn implementer_cannot_replace_a_read_only_task_target() {
+    use std::os::unix::fs::PermissionsExt;
+    let (_dir, project, task) = setup();
+    fs::set_permissions(
+        project.root.join("src/lib.rs"),
+        fs::Permissions::from_mode(0o444),
+    )
+    .unwrap();
+    let errors = code_loop::precheck(
+        &project,
+        &task,
+        &TaskState::default(),
+        false,
+        &implementation(),
+    );
+    assert!(
+        errors
+            .iter()
+            .any(|e| e.code == "code.target" && e.message.contains("read-only")),
+        "{errors:?}"
+    );
+}
+
+#[test]
+fn protected_paths_are_case_insensitive_even_when_the_task_declares_them() {
+    let (_dir, project, mut task) = setup();
+    for path in [
+        "DOCS/rogue.rs",
+        "BACKLOG/rogue.rs",
+        "SPRINTS/rogue.rs",
+        ".QBOOT/rogue.rs",
+        ".GIT/rogue.rs",
+        "QBOOT.TOML",
+        "TARGET/rogue.rs",
+        "src/NODE_MODULES/rogue.rs",
+        "DIST/rogue.rs",
+        ".VENV/rogue.rs",
+    ] {
+        if let Some(parent) = project.root.join(path).parent() {
+            fs::create_dir_all(parent).unwrap();
+        }
+        task.files = vec![format!("new:{path}")];
+        let value = json!({"files":[{"path":path,"content":"pub fn rogue() {}\n"}]});
+        let errors = code_loop::precheck(&project, &task, &TaskState::default(), false, &value);
+        assert!(
+            errors.iter().any(|e| e.code == "code.path"),
+            "{path}: {errors:?}"
+        );
+    }
+}
+
+#[test]
+fn an_exact_edit_reconstructs_and_tests_a_large_file_without_returning_its_contents() {
+    let (_dir, project, mut task) = setup();
+    fs::create_dir(project.root.join("scripts")).unwrap();
+    fs::write(
+        project.root.join("scripts/check.sh"),
+        "#!/bin/sh\nset -eu\ncargo test --offline\n",
+    )
+    .unwrap();
+    let prefix = "// Preserve this unrelated source byte-for-byte.\r\n".repeat(1600);
+    let original = "pub fn add(a: i32, b: i32) -> i32 { 0 }\n";
+    let source = format!("{prefix}{original}");
+    fs::write(project.root.join("src/lib.rs"), &source).unwrap();
+    fs::create_dir(project.root.join("tests")).unwrap();
+    let tests = "#[test]\nfn adds_values() { assert_eq!(sample::add(1,2),3); }\n";
+    fs::write(project.root.join("tests/add.rs"), tests).unwrap();
+    let source_hash = qboot_core::hash::sha256_hex(source.as_bytes());
+    let scope = json!({"version":1,"files":[{"path":"src/lib.rs","source_sha256":source_hash,"spans":[{"start":prefix.len(),"text":original}]}]});
+    task.text
+        .push_str(&format!("\n## Exact edit scope\n```json\n{scope}\n```\n"));
+    let value = json!({"edits":[{"path":"src/lib.rs","source_sha256":source_hash,"replacements":[{"old":"{ 0 }","new":"{ a + b }"}]}],"summary":"Implement addition in the approved span"});
+    let state = TaskState {
+        red_first: true,
+        test_names: task.tests.clone(),
+        frozen_hashes: [(
+            "tests/add.rs".into(),
+            qboot_core::hash::sha256_hex(tests.as_bytes()),
+        )]
+        .into(),
+        ..Default::default()
+    };
+    let errors = code_loop::precheck(&project, &task, &state, false, &value);
+    assert!(errors.is_empty(), "{errors:?}");
+    let errors = code_loop::verify(
+        &project,
+        &task,
+        &state,
+        false,
+        &value,
+        &CancellationToken::new(),
+        &mut |_, _| {},
+    );
+    assert!(errors.is_empty(), "{errors:?}");
+    assert_eq!(
+        fs::read_to_string(project.root.join("src/lib.rs")).unwrap(),
+        source
+    );
+    for (bad, expected) in [
+        (
+            json!({"edits":[{"path":"src/lib.rs","source_sha256":"0".repeat(64),"replacements":[{"old":"{ 0 }","new":"{ a+b }"}]}]}),
+            "code.exact_edit",
+        ),
+        (
+            json!({"edits":[{"path":"tests/add.rs","source_sha256":source_hash,"replacements":[{"old":"3","new":"0"}]}]}),
+            "code.exact_edit",
+        ),
+        (
+            json!({"edits":[{"path":"src/lib.rs","source_sha256":source_hash,"replacements":[{"old":"// Preserve","new":"// Change"}]}]}),
+            "code.exact_edit",
+        ),
+    ] {
+        let errors = code_loop::precheck(&project, &task, &state, false, &bad);
+        assert!(errors.iter().any(|e| e.code == expected), "{errors:?}");
+    }
+}
+
+#[test]
+fn exact_edit_counterexamples_execute_the_reconstructed_candidate() {
+    let (_dir, project, mut task) = setup();
+    fs::create_dir(project.root.join("docs")).unwrap();
+    fs::write(
+        project.root.join("docs/requirements.toml"),
+        "[[requirement]]\nid='R-CON-001'\nlayer='contracts'\ntext='Return the arithmetic sum.'\n",
+    )
+    .unwrap();
+    let project = Project::load(&project.root).unwrap();
+    fs::create_dir(project.root.join("tests")).unwrap();
+    let tests = "#[test]\nfn adds_values() { assert_eq!(sample::add(1,2),3); }\n";
+    fs::write(project.root.join("tests/add.rs"), tests).unwrap();
+    let source = fs::read_to_string(project.root.join("src/lib.rs")).unwrap();
+    let source_hash = qboot_core::hash::sha256_hex(source.as_bytes());
+    let scope = json!({"version":1,"files":[{"path":"src/lib.rs","source_sha256":source_hash,"spans":[{"start":0,"text":source}]}]});
+    task.text
+        .push_str(&format!("\n## Exact edit scope\n```json\n{scope}\n```\n"));
+    let candidate = json!({"edits":[{"path":"src/lib.rs","source_sha256":source_hash,"replacements":[{"old":"a+b","new":"3"}]}]});
+    let state = TaskState {
+        test_names: task.tests.clone(),
+        frozen_hashes: [(
+            "tests/add.rs".into(),
+            qboot_core::hash::sha256_hex(tests.as_bytes()),
+        )]
+        .into(),
+        ..Default::default()
+    };
+    let evidence = json!({"covers":"R-CON-001","test_name":"adds_other_values","test_code":"#[test] fn adds_other_values() { assert_eq!(sample::add(2,3),5); }"});
+    assert!(matches!(
+        code_loop::counterexample(
+            &project,
+            &task,
+            &state,
+            &evidence,
+            &candidate,
+            &CancellationToken::new()
+        ),
+        qboot_core::evidence::Verdict::Verified
+    ));
+    assert_eq!(
+        fs::read_to_string(project.root.join("src/lib.rs")).unwrap(),
+        source
+    );
+    assert_eq!(
+        fs::read_to_string(project.root.join("tests/add.rs")).unwrap(),
+        tests
+    );
+}
+
 #[test]
 fn approved_dispute_schema_accepts_no_code_but_rejects_mixed_responses() {
     let dispute = json!({"test_name":"adds_values","spec_ref":"R-CON-001","reason":"The expectation contradicts the approved contract."});

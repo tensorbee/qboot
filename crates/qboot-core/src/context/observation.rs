@@ -97,6 +97,31 @@ impl<'a> Reader<'a> {
         }
         Ok(self.metadata.into_inner())
     }
+    pub fn existing_files(&self) -> Result<Vec<String>, CoreError> {
+        let files = crate::fsio::confined::inventory::files(&self.root)?;
+        self.metadata.borrow_mut().insert(
+            crate::fsio::confined::inventory::KEY.into(),
+            crate::fsio::confined::inventory::token(&files)?,
+        );
+        let mut lines: Vec<_> = self
+            .files
+            .iter()
+            .filter(|p| !p.starts_with(".qboot/"))
+            .cloned()
+            .collect();
+        lines.extend(files.into_iter().map(|(path, mode)| {
+            format!(
+                "{path} [{}]",
+                if mode & 0o222 == 0 {
+                    "read-only"
+                } else {
+                    "writable"
+                }
+            )
+        }));
+        lines.sort();
+        Ok(lines)
+    }
     pub fn template(&self, prompt: &Prompt) {
         if let Some((path, token)) = &prompt.source_version {
             self.metadata

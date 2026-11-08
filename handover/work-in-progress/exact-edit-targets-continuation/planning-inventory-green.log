@@ -1,0 +1,75 @@
+   Compiling qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+   Compiling qboot-testkit v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-testkit)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 6.41s
+     Running tests/context.rs (target/debug/deps/context-84182af17ce5a191)
+
+running 8 tests
+test an_unfinished_template_parameter_is_refused ... ok
+test expanded_system_instructions_count_toward_the_call_budget ... ok
+test missing_task_and_system_parameters_are_refused_before_source_reads ... ok
+test decision_packet_slots_refuse_outside_the_packet_preparation_path ... ok
+test explicit_files_outside_the_sidebar_are_read_and_witnessed_without_adoption ... ok
+test braces_in_source_text_and_parameter_values_are_never_template_parameters ... ok
+test planning_file_inventory_includes_actual_code_and_read_only_oracles ... ok
+test explicit_sources_keep_exact_bytes_missing_inputs_and_glob_population ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/planning.rs (target/debug/deps/planning-b6825c843d5209f8)
+
+running 15 tests
+test reviewed_split_and_refinement_approve_backlog_and_freeze_story_edits ... FAILED
+test story_set_review_decisions_become_tracked_questions ... FAILED
+test story_wireframes_are_reviewed_scoped_and_versioned ... FAILED
+test sprint0_trace_diagnostic_identifies_the_invalid_reference_not_the_valid_one ... ok
+test reorder_preserves_priority_and_unknown_fields_and_cannot_change_column ... ok
+test oversized_task_is_sent_back_to_carder_once_then_escalates ... FAILED
+test test_list_review_question_blocks_ready_and_automatic_backlog_review ... FAILED
+test story_role_context_resolves_referenced_requirements_without_unrelated_content ... ok
+test story_questions_and_requirements_have_explicit_scope_and_global_ids ... ok
+test g8_requires_each_contract_transition_and_accepts_coverage_across_stories ... ok
+test g10_checks_lines_context_and_symlink_escape ... ok
+test proposed_task_cannot_declare_an_existing_file_new ... ok
+test split_test_and_card_round_trip_without_replacing_human_sections ... ok
+test proposed_tasks_refuse_read_only_files_even_with_new_prefix ... ok
+test task_cover_schema_matches_test_list_lifecycle_refs ... ok
+
+failures:
+
+---- reviewed_split_and_refinement_approve_backlog_and_freeze_story_edits stdout ----
+
+thread 'reviewed_split_and_refinement_approve_backlog_and_freeze_story_edits' (6129469) panicked at crates/qboot-core/tests/planning.rs:554:6:
+called `Result::unwrap()` on an `Err` value: Operation not permitted (os error 1)
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- story_set_review_decisions_become_tracked_questions stdout ----
+
+thread 'story_set_review_decisions_become_tracked_questions' (6129474) panicked at crates/qboot-core/tests/planning.rs:850:6:
+called `Result::unwrap()` on an `Err` value: Operation not permitted (os error 1)
+
+---- story_wireframes_are_reviewed_scoped_and_versioned stdout ----
+
+thread 'story_wireframes_are_reviewed_scoped_and_versioned' (6129475) panicked at crates/qboot-core/tests/planning.rs:738:6:
+called `Result::unwrap()` on an `Err` value: Operation not permitted (os error 1)
+
+---- oversized_task_is_sent_back_to_carder_once_then_escalates stdout ----
+
+thread 'oversized_task_is_sent_back_to_carder_once_then_escalates' (6129465) panicked at crates/qboot-core/tests/planning.rs:472:6:
+called `Result::unwrap()` on an `Err` value: Operation not permitted (os error 1)
+
+---- test_list_review_question_blocks_ready_and_automatic_backlog_review stdout ----
+
+thread 'test_list_review_question_blocks_ready_and_automatic_backlog_review' (6129477) panicked at crates/qboot-core/tests/planning.rs:910:6:
+called `Result::unwrap()` on an `Err` value: Operation not permitted (os error 1)
+
+
+failures:
+    oversized_task_is_sent_back_to_carder_once_then_escalates
+    reviewed_split_and_refinement_approve_backlog_and_freeze_story_edits
+    story_set_review_decisions_become_tracked_questions
+    story_wireframes_are_reviewed_scoped_and_versioned
+    test_list_review_question_blocks_ready_and_automatic_backlog_review
+
+test result: FAILED. 10 passed; 5 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.17s
+
+error: test failed, to rerun pass `-p qboot-core --test planning`

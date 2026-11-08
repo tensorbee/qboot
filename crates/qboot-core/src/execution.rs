@@ -123,6 +123,11 @@ impl DesignInputs {
             ),
             ("question_validation", include_str!("validators.rs")),
             ("code_loop", include_str!("code_loop.rs")),
+            ("exact_edits", include_str!("code_loop/exact.rs")),
+            (
+                "exact_reconstruction",
+                include_str!("code_loop/exact/reconstruct.rs"),
+            ),
             ("conduct_code", include_str!("conduct/code.rs")),
             ("test_audit", include_str!("conduct/code/audit.rs")),
             (
@@ -266,6 +271,7 @@ impl DesignInputs {
             ("fsio", include_str!("fsio.rs")),
             ("confined_io", include_str!("fsio/confined.rs")),
             ("confined_append", include_str!("fsio/confined/append.rs")),
+            ("code_inventory", include_str!("fsio/confined/inventory.rs")),
             ("init", include_str!("init.rs")),
             ("init_plan", include_str!("init/plan.rs")),
             ("init_receipt", include_str!("init/receipt.rs")),

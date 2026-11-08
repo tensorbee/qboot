@@ -1,0 +1,17 @@
+EVENT {"type":"review","progress":{"runId":"20261108085925-task_cards-4c2c","artifact":".qboot/sprints/sprint-0/proposal.json","state":"author","attempt":1,"maxAttempts":2,"failing":0,"lens":null}}
+EVENT {"type":"model","activity":{"type":"started","callId":"01M6X64J0VG8H87B51ZJ8V2GG7","role":"task-carder","estPromptTokens":2226,"budget":13660}}
+EVENT {"type":"model","activity":{"type":"finished","callId":"01M6X64J0VG8H87B51ZJ8V2GG7","promptTokens":1692,"completionTokens":438,"estimated":false,"elapsedMs":14892}}
+EVENT {"type":"review","progress":{"runId":"20261108085925-task_cards-4c2c","artifact":".qboot/sprints/sprint-0/proposal.json","state":"precheck","attempt":1,"maxAttempts":2,"failing":0,"lens":null}}
+EVENT {"type":"review","progress":{"runId":"20261108085925-task_cards-4c2c","artifact":".qboot/sprints/sprint-0/proposal.json","state":"critique","attempt":1,"maxAttempts":2,"failing":0,"lens":null}}
+EVENT {"type":"review","progress":{"runId":"20261108085925-task_cards-4c2c","artifact":".qboot/sprints/sprint-0/proposal.json","state":"critique","attempt":1,"maxAttempts":2,"failing":0,"lens":"completeness"}}
+EVENT {"type":"model","activity":{"type":"started","callId":"01M6X650Q9TMEWTHVWPR416X4E","role":"reviewer","estPromptTokens":2918,"budget":15660}}
+EVENT {"type":"model","activity":{"type":"finished","callId":"01M6X650Q9TMEWTHVWPR416X4E","promptTokens":2171,"completionTokens":262,"estimated":false,"elapsedMs":9001}}
+EVENT {"type":"review","progress":{"runId":"20261108085925-task_cards-4c2c","artifact":".qboot/sprints/sprint-0/proposal.json","state":"accept","attempt":1,"maxAttempts":2,"failing":0,"lens":null}}
+EVENT {"type":"file_changed","path":".qboot/ids.toml","origin":"qboot"}
+EVENT {"type":"file_changed","path":".qboot/sprints/sprint-0/proposals/20261108085925-task_cards-4c2c.json","origin":"qboot"}
+EVENT {"type":"file_changed","path":".qboot/sprints/sprint-0/proposal.json","origin":"qboot"}
+EVENT {"type":"file_changed","path":".qboot/review/20261108085925-task_cards-4c2c.toml","origin":"qboot"}
+EVENT {"type":"file_changed","path":".qboot/review/20261108085925-task_cards-4c2c.artifact.json","origin":"qboot"}
+EVENT {"type":"file_changed","path":"docs/reports/reviews/20261108085925-task_cards-4c2c-sprint0-proposal.md","origin":"qboot"}
+EVENT {"type":"file_changed","path":".qboot/state.toml","origin":"qboot"}
+OUTCOME {"type":"plan_proposed","runId":"20261108085925-task_cards-4c2c","hash":"c496e9d5f84c8b708db47dc4d621bf45cb27ddfd307ebb2d35f7d73578b3e353"}

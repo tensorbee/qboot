@@ -84,6 +84,18 @@ impl Envelope {
     ) -> Result<Self, CoreError> {
         let cards: crate::planning::artifacts::TaskCards =
             serde_json::from_value(value.clone()).map_err(|e| fail(e.to_string()))?;
+        for task in &cards.tasks {
+            crate::code_loop::exact::validate_scope(
+                project,
+                &crate::planning::artifacts::candidate_task(task),
+            )
+            .map_err(fail)?;
+            if let Some(message) =
+                crate::planning::gates::proposed_targets(project, &task.files).first()
+            {
+                return Err(fail(message));
+            }
+        }
         project.ids.check_ranges()?;
         project.ids.check_capacity("TASK", cards.tasks.len())?;
         let changes = super::apply(project, &cards);
@@ -97,7 +109,9 @@ impl Envelope {
             .metadata_inputs
             .iter()
             .filter(|(p, _)| {
-                p.as_str() == crate::execution::HISTORY || p.starts_with(".qboot/code/")
+                p.as_str() == crate::execution::HISTORY
+                    || p.as_str() == crate::fsio::confined::inventory::KEY
+                    || p.starts_with(".qboot/code/")
             })
             .map(|(p, h)| (p.clone(), h.clone()))
             .collect();
@@ -190,7 +204,9 @@ impl Envelope {
                     .metadata_inputs
                     .iter()
                     .filter(|(p, _)| {
-                        p.as_str() == crate::execution::HISTORY || p.starts_with(".qboot/code/")
+                        p.as_str() == crate::execution::HISTORY
+                            || p.as_str() == crate::fsio::confined::inventory::KEY
+                            || p.starts_with(".qboot/code/")
                     })
                     .map(|(p, h)| (p.clone(), h.clone()))
                     .collect()

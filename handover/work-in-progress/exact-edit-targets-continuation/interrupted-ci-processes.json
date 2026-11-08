@@ -1,0 +1,21 @@
+{
+  "reason": "New protected-path case-alias guard found in source review; no qualification claimed from this interrupted run.",
+  "root": 54690,
+  "processes": [
+    {
+      "pid": 54690,
+      "ppid": 54689,
+      "command": "target/debug/xtask ci"
+    },
+    {
+      "pid": 55442,
+      "ppid": 54690,
+      "command": "/Users/atulsharma/.rustup/toolchains/stable-aarch64-apple-darwin/bin/cargo test --workspace"
+    },
+    {
+      "pid": 57759,
+      "ppid": 55442,
+      "command": "/Users/atulsharma/Documents/projects/tensorbee/qboot/target/debug/deps/qboot_core-7874f6088ad34751"
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "images": 11,
+  "changedRowBands": 22,
+  "inspection": "Inspected both contact sheets of exact expected/actual/RGB differences. Changes are receipt SHA text and corresponding intrinsic select widths; no other changed pixels, masks, tolerances or assertions were introduced.",
+  "sheets": [
+    "source-baseline-contact-1.png",
+    "source-baseline-contact-2.png"
+  ]
+}

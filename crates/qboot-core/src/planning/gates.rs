@@ -301,6 +301,49 @@ pub fn task_check(project: &Project, task: &TaskDoc) -> GateReport {
     )
 }
 
+/// Admission of a new plan only. A retained card may still say `new:` after
+/// execution has created its file, so this must not become a universal G10 rule.
+pub(crate) fn proposed_targets(project: &Project, files: &[String]) -> Vec<String> {
+    let mut errors = Vec::new();
+    for file in files {
+        let (new, path) = file
+            .strip_prefix("new:")
+            .map_or((false, file.as_str()), |p| (true, p));
+        match writable_target(project, path) {
+            Ok(true) if new => errors.push(format!(
+                "{path} already exists; declare its existing path without new:"
+            )),
+            Ok(false) if !new => errors.push(format!(
+                "{path} does not exist; use new:<path> for a new file"
+            )),
+            Ok(_) => {}
+            Err(message) => errors.push(message),
+        }
+    }
+    errors
+}
+
+/// Return whether a writable ordinary target exists. Neither a new-file label
+/// nor atomic replacement grants authority to overwrite a read-only file.
+pub(crate) fn writable_target(project: &Project, path: &str) -> Result<bool, String> {
+    #[cfg(unix)]
+    {
+        match crate::fsio::confined::ordinary_mode(&project.root, path)
+            .map_err(|e| e.to_string())?
+        {
+            Some(mode) if mode & 0o222 == 0 => Err(format!(
+                "{path} is read-only; remove it from the task write list"
+            )),
+            mode => Ok(mode.is_some()),
+        }
+    }
+    #[cfg(not(unix))]
+    {
+        let _ = (project, path);
+        Err("task target admission requires a supported confined filesystem".into())
+    }
+}
+
 pub fn all_tasks(project: &Project) -> GateReport {
     let items = project
         .backlog

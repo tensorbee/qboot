@@ -1,0 +1,23 @@
+   Compiling qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+   Compiling qboot-testkit v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-testkit)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 3.48s
+     Running tests/code_loop.rs (target/debug/deps/code_loop-32db8d222e8ee08a)
+
+running 1 test
+test an_exact_edit_reconstructs_and_tests_a_large_file_without_returning_its_contents ... FAILED
+
+failures:
+
+---- an_exact_edit_reconstructs_and_tests_a_large_file_without_returning_its_contents stdout ----
+
+thread 'an_exact_edit_reconstructs_and_tests_a_large_file_without_returning_its_contents' (6167966) panicked at crates/qboot-core/tests/code_loop.rs:932:5:
+[SemanticIssue { code: "planning.schema", path: "", message: "Issue { path: \"\", message: \"Additional properties are not allowed ('edits' was unexpected)\" }" }, SemanticIssue { code: "planning.schema", path: "", message: "Issue { path: \"\", message: \"{\\\"edits\\\":[{\\\"path\\\":\\\"src/lib.rs\\\",\\\"replacements\\\":[{\\\"new\\\":\\\"{ a + b }\\\",\\\"old\\\":\\\"{ 0 }\\\"}],\\\"source_sha256\\\":\\\"60950ecd88f87184068aa166c8e8d24c1befc66501e8fe67fdc39ea2b1f5cb40\\\"}],\\\"summary\\\":\\\"Implement addition in the approved span\\\"} is not valid under any of the schemas listed in the 'oneOf' keyword\" }" }]
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    an_exact_edit_reconstructs_and_tests_a_large_file_without_returning_its_contents
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 22 filtered out; finished in 0.05s
+
+error: test failed, to rerun pass `-p qboot-core --test code_loop`

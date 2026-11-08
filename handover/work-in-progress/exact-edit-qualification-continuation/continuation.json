@@ -1,0 +1,16 @@
+{
+  "baseCommit": "19fc325248a1ba328755c7b1618a53e299fc2702",
+  "qualification": "qualification.json",
+  "fullCIPassed": true,
+  "ciSeconds": 1352.9,
+  "sourceInputs": 767,
+  "sourceManifestSha256": "d9e75d99692f94695fac3489540f508a0284ef3e98026703938eb535e259e51e",
+  "nativePassed": true,
+  "curatedHandoversUpdated": true,
+  "writeTiming": "Before the authorized local commit; consult Git HEAD for the final commit identity.",
+  "next": "Commit the exact reviewed path list, verify a clean tree, then continue remaining M11 work. No push, merge, tag or refreshed transfer bundle.",
+  "pendingQuestion": "Copied-project restoration UX remains unanswered; do not choose it silently.",
+  "M11Complete": false,
+  "productionActivation": false,
+  "acceptedQwenHelpers": 6
+}

@@ -67,6 +67,77 @@ fn card(lines: u32) -> Value {
 }
 
 #[test]
+fn proposed_task_cannot_declare_an_existing_file_new() {
+    let dir = tempfile::tempdir().unwrap();
+    let p = project(dir.path());
+    split(&p);
+    let p = Project::load(dir.path()).unwrap();
+    apply(
+        dir.path(),
+        artifacts::apply_tests(
+            &p,
+            &serde_json::from_value(tests("STORY-001", vec!["AC1".into()])).unwrap(),
+        ),
+    );
+    write(dir.path(), "src/invite.rs", "pub fn invite() {}\n");
+    let p = Project::load(dir.path()).unwrap();
+    let issues = artifacts::check_tasks(&p, "STORY-001", &card(80));
+    assert!(
+        issues
+            .iter()
+            .any(|i| i.code == "task_cards.target" && i.message.contains("already exists")),
+        "{issues:?}"
+    );
+    let mut existing = card(80);
+    existing["tasks"][0]["files"] = json!(["src/invite.rs"]);
+    assert!(artifacts::check_tasks(&p, "STORY-001", &existing).is_empty());
+}
+
+#[cfg(unix)]
+#[test]
+fn proposed_tasks_refuse_read_only_files_even_with_new_prefix() {
+    use std::os::unix::fs::PermissionsExt;
+    let dir = tempfile::tempdir().unwrap();
+    let p = project(dir.path());
+    split(&p);
+    let p = Project::load(dir.path()).unwrap();
+    apply(
+        dir.path(),
+        artifacts::apply_tests(
+            &p,
+            &serde_json::from_value(tests("STORY-001", vec!["AC1".into()])).unwrap(),
+        ),
+    );
+    write(dir.path(), "src/invite.rs", "pub fn invite() {}\n");
+    fs::set_permissions(
+        dir.path().join("src/invite.rs"),
+        fs::Permissions::from_mode(0o444),
+    )
+    .unwrap();
+    let p = Project::load(dir.path()).unwrap();
+    for path in ["src/invite.rs", "new:src/invite.rs"] {
+        let mut value = card(80);
+        value["tasks"][0]["files"] = json!([path]);
+        let issues = artifacts::check_tasks(&p, "STORY-001", &value);
+        assert!(
+            issues
+                .iter()
+                .any(|i| i.code == "task_cards.target" && i.message.contains("read-only")),
+            "{issues:?}"
+        );
+        value["tasks"][0]["story"] = json!("sprint0");
+        value["tasks"][0]["tests"][0]["covers"] = json!(["R-VIS-001"]);
+        let issues = qboot_core::sprint0::check(&p, &value);
+        assert!(
+            issues
+                .iter()
+                .any(|i| i.code == "sprint0.target" && i.message.contains("read-only")),
+            "{issues:?}"
+        );
+    }
+}
+
+#[test]
 fn sprint0_trace_diagnostic_identifies_the_invalid_reference_not_the_valid_one() {
     let dir = tempfile::tempdir().unwrap();
     let p = project(dir.path());

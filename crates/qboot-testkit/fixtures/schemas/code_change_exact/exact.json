@@ -1,0 +1,15 @@
+{
+  "edits": [
+    {
+      "path": "src/lib.rs",
+      "source_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "replacements": [
+        {
+          "old": "a - b",
+          "new": "a + b"
+        }
+      ]
+    }
+  ],
+  "summary": "Implement the approved addition span"
+}

@@ -1,0 +1,36 @@
+   Compiling qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+   Compiling qboot-testkit v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-testkit)
+error[E0599]: the method `to_string` exists for reference `&qboot_testkit::mock::Recorded`, but its trait bounds were not satisfied
+   --> crates/qboot-core/src/conduct/publication.rs:545:69
+    |
+545 |             let implementer=server.requests().into_iter().find(|r|r.to_string().contains("Implement TASK-001")).unwrap();
+    |                                                                     ^^^^^^^^^ method cannot be called on `&qboot_testkit::mock::Recorded` due to unsatisfied trait bounds
+    |
+   ::: crates/qboot-testkit/src/mock.rs:230:1
+    |
+230 | pub struct Recorded {
+    | ------------------- doesn't satisfy `qboot_testkit::mock::Recorded: ToString` or `qboot_testkit::mock::Recorded: std::fmt::Display`
+    |
+    = note: the following trait bounds were not satisfied:
+            `qboot_testkit::mock::Recorded: std::fmt::Display`
+            which is required by `qboot_testkit::mock::Recorded: ToString`
+            `&qboot_testkit::mock::Recorded: std::fmt::Display`
+            which is required by `&qboot_testkit::mock::Recorded: ToString`
+
+error[E0599]: `qboot_testkit::mock::Recorded` doesn't implement `std::fmt::Display`
+   --> crates/qboot-core/src/conduct/publication.rs:546:36
+    |
+546 |             let prompt=implementer.to_string();
+    |                                    ^^^^^^^^^ method cannot be called on `qboot_testkit::mock::Recorded` due to unsatisfied trait bounds
+    |
+   ::: crates/qboot-testkit/src/mock.rs:230:1
+    |
+230 | pub struct Recorded {
+    | ------------------- doesn't satisfy `qboot_testkit::mock::Recorded: ToString` or `qboot_testkit::mock::Recorded: std::fmt::Display`
+    |
+    = note: the following trait bounds were not satisfied:
+            `qboot_testkit::mock::Recorded: std::fmt::Display`
+            which is required by `qboot_testkit::mock::Recorded: ToString`
+
+For more information about this error, try `rustc --explain E0599`.
+error: could not compile `qboot-core` (lib test) due to 2 previous errors

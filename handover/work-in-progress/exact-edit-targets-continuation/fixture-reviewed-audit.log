@@ -1,0 +1,1 @@
+{"baseline": "19fc325", "exports": 45, "differences": "Exactly one reviewed initReport.written addition for .qboot/schemas/code_change_exact.schema.json, plus SHA256 text and hash-keyed ordering; every other recursive value and snapshot version matches.", "fixture_sha256": "07467cbc812f3eb85802e12cc057d46f1eaa4492ba33861e5f2b955055cfb60e"}

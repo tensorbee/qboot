@@ -1,6 +1,38 @@
 # Expanded M11 implementation sequence
 
-Latest verified checkpoint: complete ID-allocation guards and local transport controls
+Latest verified checkpoint: task-owned exact edits and code-target guards
+pass full CI in 1352.9s against 767 matching source/configuration inputs.
+Both 510-unit core passes succeed (395.24s / 396.04s), alongside
+61 UI and 232 browser/performance checks. Keypress p95 is 6 ms;
+scroll is 60.00 fps with at most 38 DOM rows. The 26.91 MiB macOS app passes
+strict local ad-hoc signature verification and actual embedded PDF/DOCX jobs.
+
+Prepared task cards can retain versioned literal edit scopes and whole-file hashes.
+Those tasks explicitly select the compatible exact-edit schema; executable checks
+and counterexamples use complete reconstructed candidates. Durable saves retain
+originals, recover across partial writes and refuse rehashed/changed originals.
+Legacy full-file outputs remain readable. Planning now lists actual code files,
+binds their permission inventory and refuses existing files labelled new or
+read-only write targets. Code output also refuses case aliases of protected
+artifacts and ignored build trees. Independent actual-file mutations prove the
+permission and overlapping-match guards. The new schema's init-report entry and
+SHA changes are audited; all eleven changed screenshots were inspected as exact
+RGB deltas without weakening masks, tolerances or assertions.
+See the [exact-edit qualification](work-in-progress/exact-edit-qualification-continuation/qualification.json).
+
+The fresh real-Qwen Engine trial proposed a reviewed Sprint 0 scaffold; it was
+not approved as a reconstruction feature. A separate direct two-call development
+probe failed compilation and then independent Unicode/size counterexamples.
+It stopped unaccepted; the framework primitive is frontier-written. The accepted
+Qwen helper count stays six. The [retained trial evidence](work-in-progress/exact-edit-targets-continuation/helper-evidence.json) records actual
+routes, raw calls, immutable oracles and build/source-witness limitations.
+Production generation/typed activation and whole-feature Qwen qualification stay
+off. M11 remains open: automatic feature-plan/scope selection and execution, the
+6,000-token microtask policy, lifecycle/typed intake and cited synthesis still
+need implementation. The copied-project restore-flow choice is pending, and the
+original stopped SMTP pilot remains unchanged.
+
+Earlier verified checkpoint: complete ID-allocation guards and local transport controls
 pass full CI in 1438.1s against 760 matching source/configuration inputs
 (503 core unit, 61 UI, 232 browser/performance checks; keypress p95
 5 ms, scroll 60.00 fps). The 26.77 MiB macOS app passes strict local
@@ -452,11 +484,42 @@ M11 is still open.
 
 ## Approved decision: small changes in large files
 
-The operator approved bounded exact edits on 8 November. Implementation and
-qualification remain required. This record does not itself change the current
-code-output schema or qualify a new Qwen coding helper.
+The operator approved bounded exact edits on 8 November. The framework protocol
+passes the qualification reported above. Prepared task cards can retain
+an optional, versioned `edit_scope` with whole-file hashes and literal byte spans;
+only those tasks select `code_change_exact`. Executable verification and
+counterexamples use reconstructed complete files. Publication retains originals
+so recovery never applies an edit to an already changed file. Legacy complete-file
+results retain their schema. See the [implementation evidence](work-in-progress/exact-edit-targets-continuation/)
+and [final qualification work](work-in-progress/exact-edit-qualification-continuation/).
 
-The current [code-change schema](../assets/schemas/code_change.schema.json)
+Focused controls cover large-file reconstruction, stale and changed originals,
+outside-span and frozen-test attempts, Unicode/overlapping matches, line/byte
+limits, partial writes and rehashed-original refusal. Scope rendering preserves
+the existing citation check. Planning now inventories actual code paths and
+refuses existing files labelled new and read-only targets. Final source review
+also found and repaired case aliases of protected paths and ignored build trees.
+The first CI run was deliberately interrupted for that guard; it is not a pass.
+Automatic feature scope selection and the approved feature-plan executor still
+require implementation. Production activation and whole-feature Qwen qualification
+remain off; M11 remains open.
+
+The new protocol has a 150-line result bound and uses the existing role packet
+budgets. The default 6,000-token feature-microtask policy remains part of the
+unimplemented feature planner/executor above; these Sprint 0 controls do not
+qualify that later workflow or automatically select source spans for it.
+
+The corrected real-Qwen inventory case produced a reviewed Sprint 0 scaffold,
+which was deliberately not approved as a reconstruction feature. A separate
+direct development probe failed compilation, then failed two of nine independent
+tests with Unicode boundary panics after one repair with frontier review feedback.
+It stopped unaccepted. The framework reconstruction primitive is frontier-written;
+the accepted Qwen helper count remains six. The retained [helper evidence](work-in-progress/exact-edit-targets-continuation/helper-evidence.json)
+records the actual routes and limitations. A line cap alone did not make this
+algorithm precise enough: future feature tasks should isolate matching, range
+validation, result-size arithmetic and reconstruction as separately tested duties.
+
+The legacy [code-change schema](../assets/schemas/code_change.schema.json)
 requires complete file contents and caps each file at 60,000 characters. In the
 inspected qboot checkpoint, conduct.rs had 137,454 characters and 3,557 lines;
 conduct/question_publication.rs had 325,676 characters and 7,480 lines. Neither

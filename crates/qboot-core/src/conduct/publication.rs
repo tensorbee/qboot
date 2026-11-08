@@ -56,9 +56,16 @@ impl Engine {
             .ok_or_else(|| refused("review has no input witness"))?;
         let change: Change =
             serde_json::from_value(value.clone()).map_err(|e| refused(e.to_string()))?;
+        let resolved = crate::code_loop::exact::resolve(
+            &project,
+            &crate::sprint0::task(&project, &state.task)
+                .ok_or_else(|| refused("publication task is missing"))?,
+            &change,
+        )
+        .map_err(refused)?;
         let mut after = before.clone();
         let mut final_task = state.clone();
-        for output in &change.files {
+        for output in &resolved {
             let hash = crate::hash::sha256_hex(output.content.as_bytes());
             let mode = before
                 .files
@@ -97,8 +104,7 @@ impl Engine {
                 design: after.design.clone(),
                 files: after.files.clone(),
             });
-            ledger.frozen_outputs = change
-                .files
+            ledger.frozen_outputs = resolved
                 .iter()
                 .filter_map(|output| {
                     after
@@ -137,8 +143,8 @@ impl Engine {
             },
         );
         final_state.refresh_phase();
-        let sources: BTreeSet<_> = change.files.iter().map(|f| f.path.clone()).collect();
-        let mut files = change.files;
+        let sources: BTreeSet<_> = resolved.iter().map(|f| f.path.clone()).collect();
+        let mut files = resolved;
         files.push(file(
             review::ledger_path(&ledger.run_id),
             toml::to_string(&ledger).map_err(|e| refused(e.to_string()))?,
@@ -382,6 +388,14 @@ mod tests {
         point: usize,
         other_task: bool,
     ) -> (tempfile::TempDir, Engine, MockServer) {
+        interrupted_mode(point, other_task, false).await
+    }
+
+    async fn interrupted_mode(
+        point: usize,
+        other_task: bool,
+        exact: bool,
+    ) -> (tempfile::TempDir, Engine, MockServer) {
         let dir = tempfile::tempdir().unwrap();
         qboot_testkit::sprint0::write_project(dir.path()).unwrap();
         let config = dir.path().join("qboot.toml");
@@ -396,6 +410,22 @@ mod tests {
         let call = |role, value: Value| ScriptedCall::new(role, &value.to_string());
         let clear = |lens| call("reviewer", json!({"lens":lens,"findings":[]}));
         let mut cards = json!({"tasks":[{"key":"tmp:1","title":"Connect addition","story":"sprint0","files":["src/lib.rs","new:src/addition.txt","new:tests/add.rs"],"contract":{"language":"rust","code":"pub fn add(a: i32, b: i32) -> i32;"},"behaviour":[{"text":"Expose the approved addition function","traces":["R-CON-001"]}],"tests":[{"name":"adds_values","covers":["R-CON-001"]}],"edge_cases":[],"depends_on":[],"est_lines":30,"context_files":["CONVENTIONS.md"]}]});
+        let source = if exact {
+            let source = format!(
+                "{}pub fn add(a: i32, b: i32) -> i32 {{ a - b }}\n",
+                "// Preserve unrelated bytes.\r\n".repeat(2500)
+            );
+            fs::write(dir.path().join("src/lib.rs"), &source).unwrap();
+            cards["tasks"][0]["edit_scope"] = json!({"version":1,"files":[{"path":"src/lib.rs","source_sha256":crate::hash::sha256_hex(source.as_bytes()),"spans":[{"start":source.find("pub fn").unwrap(),"text":"pub fn add(a: i32, b: i32) -> i32 { a - b }\n"}]}]});
+            Some(source)
+        } else {
+            None
+        };
+        let implementation = if let Some(source) = source {
+            json!({"edits":[{"path":"src/lib.rs","source_sha256":crate::hash::sha256_hex(source.as_bytes()),"replacements":[{"old":"a - b","new":"a + b"}]}],"files":[{"path":"src/addition.txt","content":"addition source\n"}]})
+        } else {
+            json!({"files":[{"path":"src/lib.rs","content":"pub fn add(a: i32, b: i32) -> i32 { let _ = include_str!(\"addition.txt\"); a + b }\n"},{"path":"src/addition.txt","content":"addition source\n"}]})
+        };
         if other_task {
             cards["tasks"].as_array_mut().unwrap().push(json!({"key":"tmp:2","title":"Check the second addition adapter","story":"sprint0","files":["new:src/second.rs","new:tests/second.rs"],"contract":{"language":"rust","code":"pub fn add(a: i32, b: i32) -> i32;"},"behaviour":[{"text":"Expose addition through another adapter","traces":["R-CON-001"]}],"tests":[{"name":"second_adds_values","covers":["R-CON-001"]}],"edge_cases":[],"depends_on":[],"est_lines":30,"context_files":["CONVENTIONS.md"]}));
         }
@@ -404,7 +434,7 @@ mod tests {
             clear("completeness"),
             call("test-writer", json!({"files":[{"path":"tests/add.rs","content":"// R-CON-001: return the arithmetic sum.\n#[test] fn adds_values() { assert_eq!(sample::add(1, 2), 3); }\n"}]})),
             clear("spec_conformance"),
-            call("implementer", json!({"files":[{"path":"src/lib.rs","content":"pub fn add(a: i32, b: i32) -> i32 { let _ = include_str!(\"addition.txt\"); a + b }\n"},{"path":"src/addition.txt","content":"addition source\n"}]})),
+            call("implementer", implementation),
             clear("spec_conformance"), clear("edge_cases"),
         ])).await.unwrap();
         let engine = Engine::open(dir.path(), false).unwrap();
@@ -419,10 +449,18 @@ mod tests {
             )
             .unwrap(),
         )));
-        let Outcome::PlanProposed { run_id, hash } =
-            engine.run(Command::PlanSprint0).await.unwrap()
-        else {
-            panic!("proposal missing")
+        let planned = engine.run(Command::PlanSprint0).await.unwrap();
+        let Outcome::PlanProposed { run_id, hash } = planned else {
+            let ledger = match &planned {
+                Outcome::Escalated { run_id, .. } => {
+                    Some(review::load_ledger(dir.path(), run_id).unwrap())
+                }
+                _ => None,
+            };
+            panic!(
+                "proposal missing: {planned:?}; {ledger:?}; {:?}",
+                server.failures()
+            )
         };
         engine
             .run(Command::ApproveSprint0 { run_id, hash })
@@ -509,6 +547,67 @@ mod tests {
             }
             assert_eq!(server.requests().len(), 7, "recovery has no model client");
         }
+    }
+
+    #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+    async fn exact_edit_publication_retains_originals_across_partial_source_writes() {
+        for point in [0, 1, 3, 9] {
+            let (dir, engine, server) = interrupted_mode(point, false, true).await;
+            let intent: Value = serde_json::from_slice(
+                &fs::read(dir.path().join(execution::publication::INTENT)).unwrap(),
+            )
+            .unwrap();
+            let original = intent["body"]["edit_originals"]["src/lib.rs"]
+                .as_str()
+                .unwrap()
+                .to_string();
+            assert!(original.len() > 60000);
+            assert!(original.ends_with("a - b }\n"));
+            drop(engine);
+            let _recovered = Engine::open(dir.path(), false).unwrap();
+            let project = Project::load(dir.path()).unwrap();
+            assert!(
+                code_loop::accepted(&project, &code_loop::load(&project, "TASK-001")),
+                "point {point}"
+            );
+            let after = fs::read_to_string(dir.path().join("src/lib.rs")).unwrap();
+            assert_eq!(after, original.replace("a - b", "a + b"));
+            assert!(!execution::publication::pending(dir.path()));
+            assert_eq!(server.requests().len(), 7);
+            let implementer = server
+                .requests()
+                .into_iter()
+                .find(|r| r.role == "implementer")
+                .unwrap();
+            let prompt = implementer.body.to_string();
+            assert!(prompt.contains("exact edits"));
+            assert!(!prompt.contains("Preserve unrelated bytes."));
+        }
+    }
+
+    #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+    async fn rehashing_an_edit_original_cannot_change_the_approved_reconstruction() {
+        let (dir, engine, _server) = interrupted_mode(1, false, true).await;
+        let path = dir.path().join(execution::publication::INTENT);
+        let original = fs::read(&path).unwrap();
+        let mut intent: Value = serde_json::from_slice(&original).unwrap();
+        let changed = intent["body"]["edit_originals"]["src/lib.rs"]
+            .as_str()
+            .unwrap()
+            .replace("a - b", "a / b");
+        intent["body"]["edit_originals"]["src/lib.rs"] = json!(changed);
+        intent["sha256"] = json!(crate::hash::sha256_hex(
+            &serde_json::to_vec(&intent["body"]).unwrap()
+        ));
+        let changed = serde_json::to_vec(&intent).unwrap();
+        fs::write(&path, &changed).unwrap();
+        let source = fs::read(dir.path().join("src/lib.rs")).unwrap();
+        drop(engine);
+        assert!(Engine::open(dir.path(), false).is_err());
+        assert_eq!(fs::read(&path).unwrap(), changed);
+        assert_eq!(fs::read(dir.path().join("src/lib.rs")).unwrap(), source);
+        fs::write(path, original).unwrap();
+        let _restored = Engine::open(dir.path(), false).unwrap();
     }
 
     #[tokio::test(flavor = "multi_thread", worker_threads = 2)]

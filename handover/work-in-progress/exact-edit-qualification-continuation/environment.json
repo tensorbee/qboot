@@ -1,0 +1,9 @@
+{
+  "rust": "rustc 1.99.0 (b940084d7 2026-09-28)",
+  "node": "v24.16.0",
+  "pnpm": "11.8.0",
+  "platform": "Darwin arm64",
+  "rustTestThreads": 4,
+  "nativeBuildOverlap": "Native compilation overlapped part of the first Rust test pass and completed before browser performance checks.",
+  "review": "Final 11 screenshot RGB deltas inspected; no masks/tolerances/assertions weakened."
+}

@@ -1,0 +1,29 @@
+   Compiling qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.68s
+     Running tests/context.rs (target/debug/deps/context-84182af17ce5a191)
+
+running 1 test
+test planning_file_inventory_includes_actual_code_and_read_only_oracles ... FAILED
+
+failures:
+
+---- planning_file_inventory_includes_actual_code_and_read_only_oracles stdout ----
+
+thread 'planning_file_inventory_includes_actual_code_and_read_only_oracles' (6125571) panicked at crates/qboot-core/tests/context.rs:25:5:
+# Context
+
+## Existing files
+qboot.toml
+
+# Task
+Use the existing paths.
+
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    planning_file_inventory_includes_actual_code_and_read_only_oracles
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 7 filtered out; finished in 0.01s
+
+error: test failed, to rerun pass `-p qboot-core --test context`

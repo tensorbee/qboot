@@ -227,6 +227,9 @@ pub fn check(project: &Project, value: &Value) -> Vec<SemanticIssue> {
     let mut index = crate::drafting::id_index(project);
     index.active.extend(planning::gates::transitions(project));
     for task in &cards.tasks {
+        for message in planning::gates::proposed_targets(project, &task.files) {
+            errors.push(issue("sprint0.target", message));
+        }
         if task.story != "sprint0" {
             errors.push(issue(
                 "sprint0.scope",
@@ -287,6 +290,9 @@ pub fn check(project: &Project, value: &Value) -> Vec<SemanticIssue> {
             ));
         }
         let candidate = artifacts::candidate_task(task);
+        if let Err(message) = crate::code_loop::exact::validate_scope(project, &candidate) {
+            errors.push(issue("sprint0.exact_edit", message));
+        }
         for error in planning::gates::task_check(project, &candidate).items {
             errors.push(issue("g10.split", error.message));
         }

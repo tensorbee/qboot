@@ -1751,6 +1751,10 @@ impl Intent {
             .collect();
         let mut population = None;
         for (path, expected) in &self.metadata {
+            if path == confined::inventory::KEY {
+                confined::inventory::require(root, expected)?;
+                continue;
+            }
             if outputs.contains(path.as_str()) {
                 continue;
             }

@@ -14,6 +14,7 @@ use std::{
 };
 
 mod append;
+pub(crate) mod inventory;
 pub(crate) use append::{append_baseline, append_checked};
 
 /// Inspect a destination without following any path-component links.
@@ -24,6 +25,17 @@ pub(crate) fn ordinary_exists(root: &Path, rel: &str) -> Result<bool, CoreError>
 /// Metadata only, without opening or decoding document contents. Each parent
 /// is held with NOFOLLOW and the leaf is inspected without following a link.
 pub(crate) fn ordinary_size(root: &Path, rel: &str) -> Result<Option<u64>, CoreError> {
+    ordinary_stat(root, rel)?
+        .map(|stat| u64::try_from(stat.st_size).map_err(|e| io(rel, e)))
+        .transpose()
+}
+
+/// Permission bits of an ordinary file, with the same no-follow rules as reads.
+pub(crate) fn ordinary_mode(root: &Path, rel: &str) -> Result<Option<u32>, CoreError> {
+    Ok(ordinary_stat(root, rel)?.map(|stat| u32::from(stat.st_mode) & 0o7777))
+}
+
+fn ordinary_stat(root: &Path, rel: &str) -> Result<Option<rustix::fs::Stat>, CoreError> {
     let Some((fd, name)) = parent(root, rel, false)? else {
         return Ok(None);
     };
@@ -32,9 +44,7 @@ pub(crate) fn ordinary_size(root: &Path, rel: &str) -> Result<Option<u64>, CoreE
             if rustix::fs::FileType::from_raw_mode(stat.st_mode)
                 == rustix::fs::FileType::RegularFile =>
         {
-            u64::try_from(stat.st_size)
-                .map(Some)
-                .map_err(|e| io(rel, e))
+            Ok(Some(stat))
         }
         Ok(_) => Err(io(rel, "destination is not an ordinary file")),
         Err(rustix::io::Errno::NOENT) => Ok(None),

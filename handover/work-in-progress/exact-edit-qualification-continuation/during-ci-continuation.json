@@ -1,0 +1,19 @@
+{
+  "baseCommit": "19fc325248a1ba328755c7b1618a53e299fc2702",
+  "sourceManifest": "source-manifest.json",
+  "sourceManifestSha256": "d9e75d99692f94695fac3489540f508a0284ef3e98026703938eb535e259e51e",
+  "sourceInputs": 767,
+  "CI": "Running cargo xtask ci in exec session 66829; full-ci.log is authoritative. Both 510-core-unit passes have succeeded (395.24s, 396.04s). No full CI pass yet.",
+  "native": "Rebuilt 26.91MiB app, strict local ad-hoc signature verified and real embedded PDF2/DOCX3 jobs passed; see native-smoke.json.",
+  "next": [
+    "Wait for full CI; inspect and fix any actual failure without weakening checks.",
+    "Run finish-qualification.py after full CI passes; it verifies all 767 source hashes plus actual native jobs and CI counts.",
+    "Update HANDOVER.md, handover/CLAUDE-TRANSFER.md, handover/M11-REPORT.md and the approved exact-edit section in handover/M11-EXECUTION-PLAN.md with the qualified checkpoint.",
+    "Review changed/new paths and commit the authorized changes with an exact path list; no push/merge/tag/new transfer bundle.",
+    "Continue remaining M11; automatic feature plan/task scope selection and the 6000-token microtask policy are still unimplemented."
+  ],
+  "Qwen": "Accepted helper count remains six. New qboot Engine inventory trial proposed a scaffold and was not approved. Separate two-call direct development probe stopped unaccepted; two original oracle tests panic and a supplemental size counterexample rejects valid input. Framework reconstruction is frontier-written. Routes and build/source-witness limits are explicit in ../exact-edit-targets-continuation/.",
+  "remainingQuestion": "Copied-project restoration: explicit preview/action versus automatic verified restoration; still unanswered; do not choose silently.",
+  "M11Complete": false,
+  "productionActivation": false
+}

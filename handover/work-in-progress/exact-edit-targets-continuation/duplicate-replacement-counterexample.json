@@ -1,0 +1,16 @@
+{
+  "case": "Replace a and bcdef with XX in a bcdef with max_bytes 7; the correct result XX XX has 5 bytes.",
+  "candidate": "primitive-candidate-2.rs",
+  "candidateSha256": "320f85e31d67ca74f6cffc9c66533660bfb7de66686a518643cb9b3cfc48fd40",
+  "actualQwenResult": "Compiled, then rejected the valid edit with claimed result length 9.",
+  "QwenExitCode": 101,
+  "QwenLog": "duplicate-replacement-qwen-red.log",
+  "actualFrameworkResult": "Compiled and passed the identical independent assertion.",
+  "frameworkExitCode": 0,
+  "frameworkLog": "duplicate-replacement-framework-green.log",
+  "frameworkSource": "crates/qboot-core/src/code_loop/exact/reconstruct.rs",
+  "frameworkSha256": "1c827b32bb1ecba4e3b9d33183b2b4a350832d712b4bd950a2a8aa5b638c3ea9",
+  "timing": "Independent supplemental counterexample after the two-call development trial stopped. No additional model call or repair.",
+  "acceptedHelperCount": 6,
+  "QwenOnlyClaim": false
+}

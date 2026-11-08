@@ -198,14 +198,7 @@ fn render(
     let text = match filled.as_str() {
         "intake" => read(project, "docs/intake.md").unwrap_or_else(|| NONE.into()),
         "conventions" => read(project, "CONVENTIONS.md").unwrap_or_else(|| NONE.into()),
-        "files:existing" => lines_or_none(
-            project
-                .files
-                .iter()
-                .filter(|p| !p.starts_with(".qboot/"))
-                .cloned()
-                .collect(),
-        ),
+        "files:existing" => lines_or_none(project.existing_files()?),
         "lessons" => read(project, "lessons.md").unwrap_or_else(|| NONE.into()),
         "assumptions:active" => lines_or_none(
             project
@@ -256,19 +249,23 @@ fn render(
             let id = s.trim_start_matches("task:files:");
             let task = crate::sprint0::task(project, id)
                 .or_else(|| crate::planning::TaskDoc::read(project, id));
-            lines_or_none(
-                task.into_iter()
-                    .flat_map(|task| task.files)
-                    .filter_map(|path| {
-                        let path = path.strip_prefix("new:").unwrap_or(&path);
-                        if crate::code_loop::test_file(path) {
-                            None
-                        } else {
-                            read(project, path).map(|text| format!("### {path}\n{text}"))
-                        }
-                    })
-                    .collect(),
-            )
+            let mut parts = Vec::new();
+            if let Some(task) = task {
+                for path in &task.files {
+                    let path = path.strip_prefix("new:").unwrap_or(path);
+                    if crate::code_loop::test_file(path) {
+                        continue;
+                    }
+                    // Witness the whole source; an approved literal scope is
+                    // a selection boundary, never normative-text truncation.
+                    if let Some(full) = read(project, path) {
+                        let selected = crate::code_loop::exact::context(project, &task, path)
+                            .map_err(CoreError::Refused)?;
+                        parts.push(selected.unwrap_or_else(|| format!("### {path}\n{full}")));
+                    }
+                }
+            }
+            lines_or_none(parts)
         }
         s if s.starts_with("task:") => {
             let id = s.trim_start_matches("task:");

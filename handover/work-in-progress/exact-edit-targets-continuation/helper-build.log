@@ -1,0 +1,18 @@
+     Locking 287 packages to highest Rust 1.99.0 compatible versions
+      Adding js-sys v0.3.106 (available: v0.3.107)
+      Adding wasm-bindgen v0.2.129 (available: v0.2.130)
+      Adding wasm-bindgen-macro v0.2.129 (available: v0.2.130)
+      Adding wasm-bindgen-macro-support v0.2.129 (available: v0.2.130)
+      Adding wasm-bindgen-shared v0.2.129 (available: v0.2.130)
+   Compiling tower v0.5.3
+   Compiling hyper-util v0.1.21
+   Compiling pulldown-cmark v0.13.6
+   Compiling tower-http v0.6.11
+   Compiling hyper-rustls v0.27.10
+   Compiling axum v0.8.9
+   Compiling reqwest v0.13.5
+   Compiling qboot-model v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-model)
+   Compiling qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+   Compiling qboot-testkit v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-testkit)
+   Compiling qboot-exact-edit-inventory-dev-harness v0.0.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/handover/work-in-progress/exact-edit-targets-continuation/runner-inventory)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 15.86s

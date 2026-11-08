@@ -1,0 +1,13 @@
+{
+  "items": [
+    {
+      "path": "/private/tmp/qboot-exact-duplicate-replacement-qwen",
+      "logicalFileBytesRemoved": 1104584
+    },
+    {
+      "path": "/private/tmp/qboot-exact-duplicate-replacement-framework",
+      "logicalFileBytesRemoved": 1127768
+    }
+  ],
+  "physicalDiskReclaimMeasured": false
+}
