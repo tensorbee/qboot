@@ -1,0 +1,10 @@
+   Compiling qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+   Compiling qboot-testkit v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-testkit)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 23.80s
+     Running unittests src/lib.rs (target/debug/deps/qboot_core-90d3b710662d5a01)
+
+running 1 test
+test conduct::question_publication::tests::a_story_link_cannot_authorize_removal_of_another_storys_real_reviewed_card ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 522 filtered out; finished in 4.69s
+

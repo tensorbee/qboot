@@ -2783,6 +2783,7 @@ fn critique_for<'a>(
             ids
         });
     Ok(Some(review::Critique {
+        question_reviewer: None,
         question_review: false,
         budget: client.config().prompt_budget(reviewer.max_tokens),
         temperature: project.config_f32("review", "critic_temperature", reviewer.temperature),

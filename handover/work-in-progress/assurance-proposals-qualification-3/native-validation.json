@@ -1,0 +1,21 @@
+{
+  "source_inputs": 812,
+  "source_manifest": "source-manifest-final.json",
+  "source_manifest_sha256": "027ff6e2bd3185cd7e253153b32550f311f0a6e2baf36f30f781127473664af8",
+  "bundle_mib": 27.94,
+  "bundle_size_basis": "Tauri report before local ad-hoc signing",
+  "application_sha256": "fd6c86a76b91a726db933533c175e1703c1f1f3e9b946d5c85c544c2cead1fd1",
+  "application_bytes": 29059424,
+  "signature": "Local ad-hoc; strict verification passed",
+  "worker_sha256": "60ad8c77e872f0890f6cb81aaec2031fb7ae1824910e338f43806c00ce139a8b",
+  "real_jobs": [
+    "PDF: 2 pages",
+    "DOCX: 3 paragraphs"
+  ],
+  "excluded_claims": [
+    "Native GUI interaction",
+    "Notarization/distribution signing",
+    "Linux/Windows desktop or check backend qualification",
+    "Embedded/activated check launcher or feature execution"
+  ]
+}

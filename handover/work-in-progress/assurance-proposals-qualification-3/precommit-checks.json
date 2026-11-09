@@ -1,0 +1,9 @@
+{
+  "frozen_input_population": 812,
+  "source_manifest_sha256": "027ff6e2bd3185cd7e253153b32550f311f0a6e2baf36f30f781127473664af8",
+  "frozen_source_check": "passed after staging",
+  "staged_non_log_whitespace_check": "passed",
+  "raw_log_whitespace": "Git reports original process-output trailing whitespace/blank EOF lines only in retained .log files. Bytes are preserved deliberately; no source/test assertion was changed to suppress this.",
+  "complete_CI_native_qualification": "passed",
+  "M11_complete": false
+}

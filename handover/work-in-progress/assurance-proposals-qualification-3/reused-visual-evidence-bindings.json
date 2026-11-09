@@ -1,0 +1,51 @@
+{
+  "source": "../assurance-proposals-qualification-2",
+  "basis": "All application source bytes unchanged after installing a missing external CI tool. Exact fixture and current PNG bytes match previously reviewed artifacts. Only visual evidence is reused; full CI is rerun from the beginning.",
+  "fixture_sha256": "4a4d8d01e4520759e2e6603b0b9816f8831d921c255ba3fc8ae087299676a8fd",
+  "images": [
+    {
+      "path": "app/e2e/__screenshots__/sources.spec.ts/source-docx-small.png",
+      "sha256": "c274e2e81477787c1e1df5b44bf7e17464b8d48dc06742d4ea2e6d67e6a824a0"
+    },
+    {
+      "path": "app/e2e/__screenshots__/sources.spec.ts/source-managed-history-large.png",
+      "sha256": "2272bf15097366e27973fead5a3f61ce85910de6906c38c453354e09cc669b60"
+    },
+    {
+      "path": "app/e2e/__screenshots__/sources.spec.ts/source-managed-history-small.png",
+      "sha256": "b486d43d6661f65c7a6887f37d61096f9148a2bb2003810ae82f540a41b355cc"
+    },
+    {
+      "path": "app/e2e/__screenshots__/sources.spec.ts/source-partial-large.png",
+      "sha256": "4026c7dcfb13ba9b93a96b5fd31d0440136387a6bd0fbd747667f592db91ba2a"
+    },
+    {
+      "path": "app/e2e/__screenshots__/sources.spec.ts/source-partial-small.png",
+      "sha256": "b99a19b6d10848ebe790330b72d0f6fb6548c46118d4411978061609e7b8c52f"
+    },
+    {
+      "path": "app/e2e/__screenshots__/sources.spec.ts/source-pdf-large.png",
+      "sha256": "1bfa785f00b05b74d21254a174822054e05983ecaa99afc90abace15b5a192c9"
+    },
+    {
+      "path": "app/e2e/__screenshots__/sources.spec.ts/source-pdf-small.png",
+      "sha256": "dbafa0b01eb8a455c62e6ada501c1ae7ef88d086ec475c1c593ba6c33776b389"
+    },
+    {
+      "path": "app/e2e/__screenshots__/sources.spec.ts/source-readonly-large.png",
+      "sha256": "86b65a3c31339a9db3b3c4c74c1e71d4e548da9c751c2c24bf33267a9a0fa940"
+    },
+    {
+      "path": "app/e2e/__screenshots__/sources.spec.ts/source-readonly-small.png",
+      "sha256": "1a426aaa4d8aa3ae532ec2b50d4016cdf73794ffc0e1008ebffc198994193634"
+    },
+    {
+      "path": "app/e2e/__screenshots__/sources.spec.ts/source-scan-large.png",
+      "sha256": "2ec9ad0955ec4d1c34e9b86d79d283d4acb614edaec09489b69c7ce193276ad0"
+    },
+    {
+      "path": "app/e2e/__screenshots__/sources.spec.ts/source-scan-small.png",
+      "sha256": "03ad058daec4a6e9a48441d26bae98b86eddc50b229df29b595ee58a8ae4909e"
+    }
+  ]
+}

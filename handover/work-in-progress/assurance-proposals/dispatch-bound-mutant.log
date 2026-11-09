@@ -1,0 +1,23 @@
+   Compiling qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+   Compiling qboot-testkit v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-testkit)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 6.23s
+     Running tests/engine_dispatch.rs (target/debug/deps/engine_dispatch-3647ee9b4a2f5224)
+
+running 1 test
+test engine_dispatch_keeps_command_futures_within_the_stack_budget ... FAILED
+
+failures:
+
+---- engine_dispatch_keeps_command_futures_within_the_stack_budget stdout ----
+
+thread 'engine_dispatch_keeps_command_futures_within_the_stack_budget' (9850807) panicked at crates/qboot-core/tests/engine_dispatch.rs:19:5:
+Engine command future occupies 25296 inline bytes
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    engine_dispatch_keeps_command_futures_within_the_stack_budget
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+error: test failed, to rerun pass `-p qboot-core --test engine_dispatch`

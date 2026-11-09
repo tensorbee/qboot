@@ -142,6 +142,13 @@ pub enum Command {
         design_run_id: String,
         design_hash: String,
     },
+    ProposeFeatureAssurance {
+        story: String,
+        design_run_id: String,
+        design_hash: String,
+        tasks_run_id: String,
+        tasks_hash: String,
+    },
     ApproveSprint0 {
         run_id: String,
         hash: String,
@@ -227,6 +234,13 @@ pub enum Command {
 )]
 #[cfg_attr(feature = "ts", derive(ts_rs::TS))]
 pub enum Outcome {
+    FeatureAssuranceProposed {
+        story: String,
+        run_id: String,
+        path: String,
+        hash: String,
+        reviewed: bool,
+    },
     FeatureTasksProposed {
         story: String,
         run_id: String,
@@ -604,6 +618,12 @@ impl Engine {
     }
 
     pub async fn run(&self, cmd: Command) -> Result<Outcome, CoreError> {
+        // Keep stage-sized state on the heap. Callers often compose several
+        // commands; their futures must not each embed the largest workflow.
+        Box::pin(self.run_command(cmd)).await
+    }
+
+    async fn run_command(&self, cmd: Command) -> Result<Outcome, CoreError> {
         // Cancel must stay available while a serialized command awaits a model.
         let _command = if matches!(&cmd, Command::Cancel) {
             None
@@ -692,6 +712,22 @@ impl Engine {
                     .await
             }
             Command::ApproveSprint0 { run_id, hash } => self.approve_sprint0(&run_id, &hash),
+            Command::ProposeFeatureAssurance {
+                story,
+                design_run_id,
+                design_hash,
+                tasks_run_id,
+                tasks_hash,
+            } => {
+                self.propose_feature_assurance(
+                    &story,
+                    &design_run_id,
+                    &design_hash,
+                    &tasks_run_id,
+                    &tasks_hash,
+                )
+                .await
+            }
             Command::RunCodeTask { task_id } => self.run_code_task(&task_id).await,
             Command::ReorderStory { story, before } => {
                 self.reorder_story(&story, before.as_deref())

@@ -1,0 +1,6 @@
+{
+  "prior_fixture_sha256": "43ad8cd3bdc6c26da99a35af88c85bc0f4f7301b939b1056fec908bdff33db3d",
+  "current_fixture_sha256": "4a4d8d01e4520759e2e6603b0b9816f8831d921c255ba3fc8ae087299676a8fd",
+  "reuse_permitted": false,
+  "next": "Renew source-hash screenshots and inspect actual RGB changes. Exact structural audit still passes."
+}

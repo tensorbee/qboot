@@ -1,0 +1,11 @@
+{
+  "status": "failed",
+  "stage": "ci/test",
+  "reason": "Stack overflow in existing core question-publication test; exact focused reproduction also aborts at unchanged test stack limits.",
+  "manifest": "source-manifest-final.json",
+  "source_inputs": 811,
+  "native_build_started": false,
+  "qualifies_checkpoint": false,
+  "evidence": "full-ci.log and ../assurance-proposals/core-stack-reproduction.log",
+  "next": "Measure async dispatcher footprint; fix heap/stack ownership without raising stack limits, preserve original test, regenerate affected source-bound fixtures and restart whole qualification on a new freeze."
+}

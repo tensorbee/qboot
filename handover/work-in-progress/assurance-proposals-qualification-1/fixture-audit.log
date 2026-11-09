@@ -1,0 +1,18 @@
+Traceback (most recent call last):
+  File "/Users/atulsharma/Documents/projects/tensorbee/qboot/handover/work-in-progress/assurance-proposals-qualification-1/audit-fixtures.py", line 41, in <module>
+    assert normalize(old)==normalize(strip_new(new)), 'Unexpected structural/content fixture change'
+                                     ~~~~~~~~~^^^^^
+  File "/Users/atulsharma/Documents/projects/tensorbee/qboot/handover/work-in-progress/assurance-proposals-qualification-1/audit-fixtures.py", line 31, in strip_new
+    if isinstance(value,dict): return {k:strip_new(v,path+'/'+k) for k,v in value.items()}
+                                         ~~~~~~~~~^^^^^^^^^^^^^^
+  File "/Users/atulsharma/Documents/projects/tensorbee/qboot/handover/work-in-progress/assurance-proposals-qualification-1/audit-fixtures.py", line 31, in strip_new
+    if isinstance(value,dict): return {k:strip_new(v,path+'/'+k) for k,v in value.items()}
+                                         ~~~~~~~~~^^^^^^^^^^^^^^
+  File "/Users/atulsharma/Documents/projects/tensorbee/qboot/handover/work-in-progress/assurance-proposals-qualification-1/audit-fixtures.py", line 31, in strip_new
+    if isinstance(value,dict): return {k:strip_new(v,path+'/'+k) for k,v in value.items()}
+                                         ~~~~~~~~~^^^^^^^^^^^^^^
+  [Previous line repeated 1 more time]
+  File "/Users/atulsharma/Documents/projects/tensorbee/qboot/handover/work-in-progress/assurance-proposals-qualification-1/audit-fixtures.py", line 22, in strip_new
+    assert all(x=={'role':x['role'],'customised':False} for x in additions),path
+           ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: /demoBoot/project/project/prompts

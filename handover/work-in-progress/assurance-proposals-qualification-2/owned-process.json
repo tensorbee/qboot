@@ -1,0 +1,11 @@
+{
+  "processes": [
+    {
+      "pid": 6777,
+      "parent_pid": 2709,
+      "argv": "/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/Resources/Python.app/Contents/MacOS/Python handover/work-in-progress/assurance-proposals-qualification-2/run-qualification.py"
+    }
+  ],
+  "unified_exec_session": 47198,
+  "scope": "Only this owned serial validation driver. Verify argv before signaling TERM; its handler stops the current child process group."
+}

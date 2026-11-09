@@ -1,0 +1,38 @@
+{
+  "containers": 6,
+  "running_containers": 6,
+  "volumes": 31,
+  "possible_qboot_containers": [],
+  "disk_summary": [
+    {
+      "Active": "6",
+      "Reclaimable": "0B (0%)",
+      "Size": "9.935GB",
+      "TotalCount": "6",
+      "Type": "Images"
+    },
+    {
+      "Active": "6",
+      "Reclaimable": "0B (0%)",
+      "Size": "168.4MB",
+      "TotalCount": "6",
+      "Type": "Containers"
+    },
+    {
+      "Active": "31",
+      "Reclaimable": "0B (0%)",
+      "Size": "104GB",
+      "TotalCount": "31",
+      "Type": "Local Volumes"
+    },
+    {
+      "Active": "0",
+      "Reclaimable": "0B",
+      "Size": "0B",
+      "TotalCount": "0",
+      "Type": "Build Cache"
+    }
+  ],
+  "deleted": [],
+  "policy": "Read-only inventory during CI. Preserve active/unknown stacks and data, stopped pilot and installed Qwen weights. No Docker resource was created by this unit; inspect any candidate ownership/use before deletion."
+}

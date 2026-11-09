@@ -1,0 +1,26 @@
+[
+  {
+    "label": "token-bound",
+    "source": "crates/qboot-core/src/feature_design/proposal/tasks/retained/assurance.rs",
+    "source_sha256": "e50887d5881f15dd87ba7be84bafd168f2db4f544cfbf4c4d252815eeee8b8f2",
+    "oracle": "framework_generates_reviewed_private_tasks_from_the_exact_retained_design",
+    "mutant_exit": 101,
+    "source_restored_exactly": true
+  },
+  {
+    "label": "source-witness",
+    "source": "crates/qboot-core/src/feature_design/proposal/tasks/retained/assurance.rs",
+    "source_sha256": "e50887d5881f15dd87ba7be84bafd168f2db4f544cfbf4c4d252815eeee8b8f2",
+    "oracle": "framework_generates_reviewed_private_tasks_from_the_exact_retained_design",
+    "mutant_exit": 101,
+    "source_restored_exactly": true
+  },
+  {
+    "label": "byte-population",
+    "source": "crates/qboot-core/src/feature_design/proposal/tasks/retained/assurance.rs",
+    "source_sha256": "e50887d5881f15dd87ba7be84bafd168f2db4f544cfbf4c4d252815eeee8b8f2",
+    "oracle": "assurance_inputs_preserve_missing_registries_and_refuse_oversized_complete_skill_text",
+    "mutant_exit": 101,
+    "source_restored_exactly": true
+  }
+]

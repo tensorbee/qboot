@@ -359,6 +359,7 @@ impl Engine {
         let verify_cancel = cancel.clone();
         let evidence_cancel = cancel.clone();
         let critique=Some(review::Critique {
+            question_reviewer: None,
             question_review:false,
             budget:configuration::budget(client.config().prompt_budget(reviewer.max_tokens),scoped),temperature:project.config_f32("review","critic_temperature",reviewer.temperature),
             artifact_kind:if tests {"Generated tests: compare each assertion and expected result with the approved contract and task. Cite an exact test excerpt and its conflicting contract ID. Do not infer expected behaviour from an implementation; none is provided."} else {"Sprint 0 implementation; findings must include a runnable counterexample with covers naming an active contract/requirement"}.into(),

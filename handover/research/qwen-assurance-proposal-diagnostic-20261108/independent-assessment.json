@@ -1,0 +1,30 @@
+{
+  "scope": "Synthetic developer-approved-story diagnostic only; no operator intake, approved feature plan or target implementation.",
+  "elapsed_ms": 380792,
+  "completed_model_calls": 3,
+  "model_request_attempts": 3,
+  "result": "Stopped at mandatory LLD gaps review; unreviewed draft retained. Task and assurance stages were not reached.",
+  "failure": "model.reasoning_exhausted: 4000-token critic output ended as incomplete JSON; 15790 reasoning characters and partial finding preserved.",
+  "independent_assessment": {
+    "author": "Deterministic checks passed; no proposed questions/upstream changes. This alone does not establish semantic completeness.",
+    "gaps": "The partial finding identifies missing unchecked/wrapping-overflow test intentions. The full candidate lists normal/negative and checked overflow/underflow cases, but no unchecked cases. This is a supported concern; the incomplete response was not admitted as a successful critic.",
+    "policy": "Actual contract is conditional on overflow checks, so debug/release shorthand should not substitute for the exact configured condition."
+  },
+  "manual_target_or_generated_artifact_edits": false,
+  "assurance_prompt_exercised": false,
+  "Qwen_helper_accepted_count": 6,
+  "Qwen_whole_feature_qualified": false,
+  "M11_complete": false,
+  "driver_source_sha256": "922121e1a976029b23076f6778751596048d1821145362f2e28aa65906528111",
+  "primary_research": [
+    {
+      "url": "https://raw.githubusercontent.com/ollama/ollama/v0.40.15/openai/openai.go",
+      "basis": "Observed server reports 0.40.15; source maps reasoning_effort none to false."
+    },
+    {
+      "url": "https://raw.githubusercontent.com/ollama/ollama/v0.40.15/docs/api/openai-compatibility.mdx",
+      "basis": "Documents discovering supported model-specific thinking values through /api/show."
+    }
+  ],
+  "next_control": "Fresh same synthetic workflow with explicit supported no-thinking setting, original prompts/limits unchanged; retain negative/quality results. Not an automatic change to app defaults."
+}

@@ -1,0 +1,10 @@
+{
+  "label": "dispatch-inline-state",
+  "source": "crates/qboot-core/src/engine.rs",
+  "source_sha256": "ffb9adff74bc943017c9db86f06c52c76fcaa23635b3dfd54c78a4891b947c88",
+  "mutant_exit": 101,
+  "source_restored_exactly": true,
+  "oracle": "engine_dispatch_keeps_command_futures_within_the_stack_budget",
+  "bound_bytes": 8192,
+  "original_unmodified_core_regression": "core-stack-reproduction.log aborts before correction; core-stack-restored.log passes after, with identical test and stack configuration"
+}

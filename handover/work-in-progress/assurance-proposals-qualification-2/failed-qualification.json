@@ -1,0 +1,12 @@
+{
+  "status": "failed",
+  "stage": "ci/insta",
+  "reason": "cargo-insta was missing from PATH and its old temporary prefix was absent. Pinned 1.49.0 has now been installed normally.",
+  "source_inputs": 812,
+  "workspace_core_passed": 523,
+  "core_seconds": 503.15,
+  "snapshot_phase_started": false,
+  "native_build_started": false,
+  "qualifies_checkpoint": false,
+  "next": "Check prerequisites early and rerun full CI/native serially in qualification-3; do not combine partial runs."
+}

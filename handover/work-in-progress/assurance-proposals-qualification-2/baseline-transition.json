@@ -1,0 +1,8 @@
+{
+  "initial_manifest_sha256": "027ff6e2bd3185cd7e253153b32550f311f0a6e2baf36f30f781127473664af8",
+  "final_manifest_sha256": "027ff6e2bd3185cd7e253153b32550f311f0a6e2baf36f30f781127473664af8",
+  "all_source_and_baseline_bytes_unchanged_after_initial_freeze": true,
+  "fresh_sources_checks": 20,
+  "current_images_differing_from_HEAD": 11,
+  "freshly_reviewed_hash_bands": 22
+}

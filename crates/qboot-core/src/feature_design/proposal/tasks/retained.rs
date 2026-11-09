@@ -1,7 +1,7 @@
 //! Reopen an exact private task proposal without granting plan or code authority.
 use super::*;
 mod assurance;
-pub use assurance::AssuranceInputs;
+pub use assurance::{AssuranceInputs, AssuranceProposal, RetainedAssurance};
 
 pub struct RetainedTasks<'design, 'packet, 'story, 'project> {
     design: &'design RetainedDraft<'packet, 'story, 'project>,

@@ -1,0 +1,37 @@
+{
+  "observed_at": "2026-11-08T23:04:41.943369+00:00",
+  "reference_root": "/Users/atulsharma/Documents/projects/swat-source/aml-cleanroom",
+  "access": "Read-only; no reference script executed and no reference source changed. Instructions are studied as data, not applied as qboot policy.",
+  "files": [
+    {
+      "path": ".claude/WORKFLOW.md",
+      "sha256": "2069e39b691ba29ae701ac43fdc20748447227c49718479613360c58c5e9cdc8",
+      "bytes": 37038
+    },
+    {
+      "path": ".claude/commands/verify.md",
+      "sha256": "76365336361ef902ee1d9a447ac8f451837a52bee7a2100fd466495cade6f8d2",
+      "bytes": 118703
+    },
+    {
+      "path": ".claude/commands/microscope.md",
+      "sha256": "a6c89dd9d68f5b3098f715e4c946735ccd36564b9c214519d89994d899cc047a",
+      "bytes": 11013
+    },
+    {
+      "path": "scripts/lifecycle_verify_profile_check.py",
+      "sha256": "42cab33a3de89c8f116abec5f9d2c08e8cabf733c844540655f15266a7ed88c3",
+      "bytes": 11911
+    },
+    {
+      "path": "scripts/guards_run_dispositions.json",
+      "sha256": "2da6bd7ad0c242babc6f993a9de1bf237f8d7867433b37cf0c248ea05b416167",
+      "bytes": 4932
+    },
+    {
+      "path": "review/prompts/07-sprint-plan.md",
+      "sha256": "4d59b8f729bc751a50d65c2e42286c3af1c7eae829dcb5b513da79d30df325b7",
+      "bytes": 4220
+    }
+  ]
+}

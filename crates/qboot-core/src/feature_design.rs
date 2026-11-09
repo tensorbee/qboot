@@ -7,7 +7,8 @@ mod packet;
 pub use packet::FeaturePacket;
 mod proposal;
 pub use proposal::{
-    AssuranceInputs, FeatureProposal, FeatureTaskProposal, RetainedDraft, RetainedTasks,
+    AssuranceInputs, AssuranceProposal, FeatureProposal, FeatureTaskProposal, RetainedAssurance,
+    RetainedDraft, RetainedTasks,
 };
 
 use crate::{

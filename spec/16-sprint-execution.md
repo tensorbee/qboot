@@ -95,6 +95,43 @@ backlog/design files, sprint plan or execution state. A reviewed draft may still
 contain unanswered questions and proposed upstream changes. Neither its review
 status nor this private record grants feature-plan approval or permission to code.
 
+## Private feature-assurance proposal boundary
+
+`ProposeFeatureAssurance` consumes the exact retained, reviewed feature design and
+task versions. Its inputs include every planned task/path, complete original feature
+sources, observed canonical skill text and guard declarations. Missing registries
+and unknown classifications remain explicit. Planned writes are not production
+scan subjects. Only duplicate engine approval/version indexes are omitted from the
+model representation; visible source entries carry their exact hashes and bases.
+All normative text and domain rows remain verbatim. The private record retains
+both complete original inputs and the actual model representation.
+
+The `feature_assurance` candidate classifies every planned surface, cites its
+sources, selects literal observed skill clauses, describes guard duties, and raises
+questions, policy proposals and missing assurance. Deterministic checks bind the
+exact population, active traces, source hashes/bases/excerpts, selected clauses and
+declared guard domains/traces. Security/workflow surfaces need guard duties;
+unknown classification needs a complete operator question. These checks do not
+establish the semantic correctness or applicability of a classification or guard.
+
+Blind faithfulness, gaps, scope, testability and prose reviews are mandatory. Each
+candidate question also receives its own complete option/prose assessment at its
+original pointer. Dedicated assurance author, repair, whole-proposal review and
+named-question review prompts preserve the same inputs and evidence admission.
+Every complete serialized call, including schema and bounded output-retry context,
+must fit 6,000 estimated input tokens; an oversized call stops without sending or
+truncating normative inputs. A valid negative review retains its severity; invalid
+evidence retries within the existing limit and then remains unreviewed.
+
+Save an immutable private `.qboot/features/STORY-NNN/assurance-proposals/<run>.json`
+record, with its bounded ledger and blockers, only while all original source and
+policy witnesses remain current. Reopening an exact reviewed version replays its
+mandatory critics and question assessments and checks private permissions, canonical
+encoding, full inputs, parent versions and blockers. Neither a passing draft review
+nor this reader grants skill/guard promotion, executable proof, plan approval or
+permission to run code. Canonical question adoption, independent applicability and
+fixture review, proof ownership and approved plan publication remain separate work.
+
 ## Skills and technology/domain context
 
 Use one canonical project skill registry, with small independently selectable

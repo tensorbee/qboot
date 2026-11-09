@@ -1,0 +1,11 @@
+{
+  "paths": {
+    "cargo": "/Users/atulsharma/.cargo/bin/cargo",
+    "cargo-insta": null,
+    "pnpm": "/Users/atulsharma/.local/share/fnm/node-versions/v24.16.0/installation/bin/pnpm"
+  },
+  "PATH": "/Users/atulsharma/.codex/packages/app-server-daemon/releases/0.167.0-aarch64-apple-darwin/codex-path:/Users/atulsharma/.codex/tmp/arg0-macos/codex-arg0wEyA9X:/Users/atulsharma/.codex/tmp/arg0-macos/codex-arg0qYO82A:/Users/atulsharma/.local/share/fnm/node-versions/v24.16.0/installation/lib/node_modules/@openai/codex/node_modules/@openai/codex-darwin-arm64/vendor/aarch64-apple-darwin/codex-path:/Users/atulsharma/.tensorfold/bin:/Users/atulsharma/.grok/bin:/Users/atulsharma/.opencode/bin:/Users/atulsharma/.local/share/fnm/node-versions/v24.16.0/installation/bin:/Users/atulsharma/.local/state/fnm_multishells/2529_1794057490686/bin:/opt/homebrew/bin:/opt/homebrew/sbin:/Users/atulsharma/.local/bin:/usr/local/bin:/System/Cryptexes/App/usr/bin:/usr/bin:/bin:/usr/sbin:/sbin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/local/bin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/bin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin:/pkg/env/global/bin:/opt/homebrew/bin:/Users/atulsharma/.cargo/bin",
+  "CARGO_HOME": null,
+  "expected_cargo_insta_path": "/Users/atulsharma/.cargo/bin/cargo-insta",
+  "expected_exists": false
+}

@@ -1,0 +1,6 @@
+{"stage": "ci", "argv": ["cargo", "xtask", "ci"]}
+Traceback (most recent call last):
+  File "/Users/atulsharma/Documents/projects/tensorbee/qboot/handover/work-in-progress/assurance-proposals-qualification-1/run-qualification.py", line 34, in <module>
+    assert code==0,(stage,code,str(path))
+           ^^^^^^^
+AssertionError: ('ci', 1, '/Users/atulsharma/Documents/projects/tensorbee/qboot/handover/work-in-progress/assurance-proposals-qualification-1/full-ci.log')

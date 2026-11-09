@@ -1,0 +1,39 @@
+   Compiling qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+warning: unused variable: `expected`
+   --> crates/qboot-core/src/feature_design/proposal/tasks/retained/assurance/proposal.rs:634:13
+    |
+634 |         let expected: BTreeSet<_> = (0..array(value, "questions").len())
+    |             ^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_expected`
+    |
+    = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused variable: `actual`
+   --> crates/qboot-core/src/feature_design/proposal/tasks/retained/assurance/proposal.rs:637:13
+    |
+637 |         let actual: BTreeSet<_> = last
+    |             ^^^^^^ help: if this is intentional, prefix it with an underscore: `_actual`
+
+   Compiling qboot-testkit v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-testkit)
+warning: `qboot-core` (lib) generated 2 warnings (run `cargo fix --lib -p qboot-core` to apply 2 suggestions)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 3.93s
+     Running tests/feature_assurance_proposals.rs (target/debug/deps/feature_assurance_proposals-9d6d3d9aff979cfc)
+
+running 1 test
+test a_proposed_assurance_question_needs_its_own_assessment_and_remains_unanswered ... FAILED
+
+failures:
+
+---- a_proposed_assurance_question_needs_its_own_assessment_and_remains_unanswered stdout ----
+
+thread 'a_proposed_assurance_question_needs_its_own_assessment_and_remains_unanswered' (9678439) panicked at crates/qboot-core/tests/feature_assurance_proposals.rs:433:5:
+assertion failed: inputs.retained_assurance(&run,
+        &qboot_core::hash::sha256_hex(&changed)).is_err()
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    a_proposed_assurance_question_needs_its_own_assessment_and_remains_unanswered
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 8 filtered out; finished in 19.50s
+
+error: test failed, to rerun pass `-p qboot-core --test feature_assurance_proposals`

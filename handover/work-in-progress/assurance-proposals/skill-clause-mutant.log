@@ -1,0 +1,23 @@
+   Compiling qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+   Compiling qboot-testkit v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-testkit)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 3.83s
+     Running tests/feature_assurance_proposals.rs (target/debug/deps/feature_assurance_proposals-9d6d3d9aff979cfc)
+
+running 1 test
+test observed_skill_and_guard_selection_bind_clauses_domains_and_requirement_traces ... FAILED
+
+failures:
+
+---- observed_skill_and_guard_selection_bind_clauses_domains_and_requirement_traces stdout ----
+
+thread 'observed_skill_and_guard_selection_bind_clauses_domains_and_requirement_traces' (9674654) panicked at crates/qboot-core/tests/feature_assurance_proposals.rs:246:9:
+clause
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    observed_skill_and_guard_selection_bind_clauses_domains_and_requirement_traces
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 8 filtered out; finished in 3.54s
+
+error: test failed, to rerun pass `-p qboot-core --test feature_assurance_proposals`

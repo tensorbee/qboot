@@ -1,0 +1,11 @@
+{
+  "processes": [
+    {
+      "pid": 47202,
+      "parent_pid": 2709,
+      "argv": "/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/Resources/Python.app/Contents/MacOS/Python handover/work-in-progress/assurance-proposals-qualification-3/run-qualification.py"
+    }
+  ],
+  "unified_exec_session": 90145,
+  "scope": "Verify exact argv before signaling TERM on explicit pause; handler stops its current child process group."
+}

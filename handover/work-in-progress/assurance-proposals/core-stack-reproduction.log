@@ -1,0 +1,14 @@
+   Compiling qboot-model v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-model)
+   Compiling qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+   Compiling qboot-testkit v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-testkit)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 24.00s
+     Running unittests src/lib.rs (target/debug/deps/qboot_core-90d3b710662d5a01)
+
+running 1 test
+
+thread 'conduct::question_publication::tests::a_story_link_cannot_authorize_removal_of_another_storys_real_reviewed_card' (9839800) has overflowed its stack
+fatal runtime error: stack overflow, aborting
+error: test failed, to rerun pass `-p qboot-core --lib`
+
+Caused by:
+  process didn't exit successfully: `/Users/atulsharma/Documents/projects/tensorbee/qboot/target/debug/deps/qboot_core-90d3b710662d5a01 'conduct::question_publication::tests::a_story_link_cannot_authorize_removal_of_another_storys_real_reviewed_card' --exact` (signal: 6, SIGABRT: process abort signal)

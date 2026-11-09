@@ -1,0 +1,17 @@
+   Compiling qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1.10s
+     Running tests/feature_assurance_proposals.rs (target/debug/deps/feature_assurance_proposals-9d6d3d9aff979cfc)
+
+running 9 tests
+test an_edit_during_assurance_authoring_stops_before_critique_or_publication ... ok
+test an_assurance_critic_question_stops_planning_without_rewriting_its_severity ... ok
+test complete_request_budget_includes_custom_author_instructions_before_sending ... ok
+test assurance_repairs_invalid_citations_without_changing_the_original_sources ... ok
+test incomplete_unknown_unbound_and_uncovered_assurance_cannot_pass_precheck ... ok
+test a_proposed_assurance_question_needs_its_own_assessment_and_remains_unanswered ... ok
+test observed_skill_and_guard_selection_bind_clauses_domains_and_requirement_traces ... ok
+test invalid_assurance_critic_evidence_exhausts_as_unreviewed_instead_of_disappearing ... ok
+test assurance_is_a_reviewed_private_proposal_bound_to_the_exact_retained_tasks ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 34.04s
+

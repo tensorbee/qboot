@@ -63,6 +63,56 @@ fn feature_drafts_require_complete_design_and_framed_questions_without_execution
 }
 
 #[test]
+fn assurance_drafts_reject_execution_authority_and_incomplete_surface_evidence() {
+    let s = store();
+    let value: Value = serde_json::from_str(
+        &fs::read_to_string(fixtures().join("feature_assurance/library.json")).unwrap(),
+    )
+    .unwrap();
+    assert!(s.validate("feature_assurance", &value).unwrap().is_empty());
+    for field in ["approved", "command", "files", "runtime_grants", "executed"] {
+        let mut bad = value.clone();
+        bad[field] = true.into();
+        assert!(
+            !s.validate("feature_assurance", &bad).unwrap().is_empty(),
+            "{field}"
+        );
+    }
+    for field in [
+        "task_key",
+        "path",
+        "domains",
+        "traces",
+        "reason",
+        "citations",
+        "guard_duties",
+        "skills",
+        "question_refs",
+    ] {
+        let mut bad = value.clone();
+        bad["surfaces"][0].as_object_mut().unwrap().remove(field);
+        assert!(
+            !s.validate("feature_assurance", &bad).unwrap().is_empty(),
+            "{field}"
+        );
+    }
+    for field in ["sha256", "basis", "quote", "path"] {
+        let mut bad = value.clone();
+        bad["surfaces"][0]["citations"][0]
+            .as_object_mut()
+            .unwrap()
+            .remove(field);
+        assert!(
+            !s.validate("feature_assurance", &bad).unwrap().is_empty(),
+            "{field}"
+        );
+    }
+    let mut bad = value;
+    bad["questions"] = serde_json::json!([{"question":"May policy change?"}]);
+    assert!(!s.validate("feature_assurance", &bad).unwrap().is_empty());
+}
+
+#[test]
 fn audit_rulings_require_a_decision_without_requiring_one_from_a_repairer_dispute() {
     let s = store();
     let dispute = serde_json::json!({"test_name":"unicode_prefix", "spec_ref":"R-CON-001", "reason":"The byte boundary preserves the accent."});

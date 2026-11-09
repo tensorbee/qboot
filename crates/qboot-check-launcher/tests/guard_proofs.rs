@@ -646,8 +646,7 @@ fn an_unavailable_self_test_does_not_invent_raw_process_output() {
     assert_eq!(view.record().not_run_cases, vec!["positive", "negative"]);
 }
 
-// Pending regression to append to guard_proofs.rs AFTER qualification-3 ends.
-// Not compiled or run. Uses that integration suite's existing helpers.
+// Regression prepared during qualification 3 and integrated after that run.
 #[test]
 fn a_detected_negative_cannot_hide_a_second_undetected_negative() {
     let root = tempfile::tempdir().expect("project");

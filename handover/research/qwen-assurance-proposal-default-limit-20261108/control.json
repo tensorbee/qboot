@@ -1,0 +1,6 @@
+{
+  "baseline": "qwen-assurance-proposal-no-thinking-20261108",
+  "changed_setting": "Review max_attempts=4, the normal qboot default; prior diagnostic used 2",
+  "unchanged": "Settled synthetic contract, original prompts, role output allowances, no-thinking setting and all guards",
+  "scope": "Fresh Engine path; generated designs/tasks remain unedited; no whole-feature or production qualification"
+}

@@ -102,6 +102,10 @@ time to the schema and validator of the role that authored the artifact.
 | `answer-analyst.md` | Turns answers into requirements, assumptions, coverage | answer_analysis |
 | `playback.md` | Draws the layer's understanding as diagram IR | diagram_set |
 | `spec-writer.md` | Writes layer documents as traced blocks | spec_draft |
+| `assurance-planner.md` | Proposes classifications, applicable guidance and guard duties for exact retained tasks without promotion or plan/code authority | feature_assurance |
+| `assurance-question-reviewer.md` | Complete option projection and prose review of one unanswered assurance question, with all original sources | question_assessment |
+| `assurance-repairer.md` | Bounded correction of assurance drafts from complete sources and the exact failure digest; no policy or execution authority | feature_assurance |
+| `assurance-reviewer.md` | Blind assurance and named-question review with complete sources and literal evidence | review_findings / question_assessment |
 | `feature-designer.md` | Proposes a feature LLD from an exact approved-story packet, without changing approval or execution state | feature_design |
 | `reviewer.md` | Reviews any artifact through one lens per call, blind, with checkable evidence (spec/15 §5) | review_findings |
 | `repairer.md` | Fixes an artifact from a failure digest or verified findings (spec/15 §3.2) | the author's schema |

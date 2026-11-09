@@ -1,0 +1,6 @@
+{
+  "baseline": "qwen-assurance-proposal-diagnostic-20261108",
+  "changed_setting": "reasoning_effort none, supported as false by installed model metadata",
+  "unchanged": "Synthetic settled source contract, prompts, role output limits, review/evidence and packet guards",
+  "scope": "Fresh Engine path; no generated artifact rewriting or frontier repair; no whole-feature claim"
+}

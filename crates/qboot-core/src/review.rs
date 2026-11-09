@@ -23,7 +23,14 @@ pub use feature_critic::FeatureCritic;
 pub mod question_assessment;
 
 pub(crate) fn feature_kind(kind: &str) -> bool {
-    matches!(kind, "feature_design" | "feature_tasks")
+    matches!(
+        kind,
+        "feature_design" | "feature_tasks" | "feature_assurance"
+    )
+}
+
+fn feature_questions(kind: &str) -> bool {
+    matches!(kind, "feature_design" | "feature_assurance")
 }
 
 pub const REVIEW_DIR: &str = ".qboot/review";
@@ -301,6 +308,7 @@ fn review_story(scope: &str) -> Option<&str> {
         scope
             .strip_prefix("feature-design:")
             .or_else(|| scope.strip_prefix("feature-tasks:"))
+            .or_else(|| scope.strip_prefix("feature-assurance:"))
             .filter(|id| crate::planning::numbered(id, "STORY-"))
     })
 }
@@ -756,6 +764,8 @@ pub type Render<'a> = Box<dyn Fn(&serde_json::Value) -> Vec<RenderedDoc> + Send 
 /// The reviewer calls for one artifact kind (spec/15 §5).
 pub struct Critique<'a> {
     pub reviewer: Prompt,
+    /// Optional complete instructions for a separately scoped question unit.
+    pub question_reviewer: Option<Prompt>,
     /// Explicit packet mode requests a narrow semantic task in existing lenses.
     pub question_review: bool,
     pub lenses: Vec<String>,
@@ -1003,10 +1013,13 @@ async fn critique_lens(
         ],
     }
     .with_project(spec.project);
-    let mut reviewer = c.reviewer.clone();
+    let selected = question_path
+        .and(c.question_reviewer.as_ref())
+        .unwrap_or(&c.reviewer);
+    let mut reviewer = selected.clone();
     let question_review =
-        c.question_review && (spec.kind != "feature_design" || question_path.is_some());
-    if question_review {
+        c.question_review && (!feature_questions(spec.kind) || question_path.is_some());
+    if question_review && c.question_reviewer.is_none() {
         reviewer.system.push('\n');
         reviewer
             .system
@@ -1019,10 +1032,10 @@ async fn critique_lens(
                 .map_err(CoreError::Refused)?,
             None => question_assessment::output_reserve(artifact),
         };
-        if reserve > reviewer.max_tokens {
+        if reserve > selected.max_tokens {
             return Err(CoreError::OverBudget {
                 tokens: reserve,
-                budget: reviewer.max_tokens,
+                budget: selected.max_tokens,
                 slots: vec![crate::context::SlotUsage {
                     name: "complete question assessment output".into(),
                     priority: 1,
@@ -1032,15 +1045,20 @@ async fn critique_lens(
             });
         }
         reviewer.system.push('\n');
-        reviewer.system.push_str(question_assessment::INSTRUCTIONS);
+        if c.question_reviewer.is_none() {
+            reviewer.system.push_str(question_assessment::INSTRUCTIONS);
+        }
         if let Some(path) = question_path {
             reviewer.system.push_str(&format!("\nThis unit contains only the original candidate question {path}. Return exactly one question_check for that exact pointer, covering every option. Other draft questions and sections are outside this unit; do not invent or assess them. Keep explanations concise and complete."));
         }
     }
-    let asm = crate::context::assemble(spec.project, &reviewer, &params, Some(&slots), c.budget)?;
+    let budget = c
+        .budget
+        .min(client.config().prompt_budget(selected.max_tokens));
+    let asm = crate::context::assemble(spec.project, &reviewer, &params, Some(&slots), budget)?;
     crate::context::require_inputs(spec.project, &spec.metadata_inputs, &asm.metadata_inputs)?;
     let req = ChatRequest {
-        role: c.reviewer.role.clone(),
+        role: selected.role.clone(),
         system: asm.system,
         user: asm.user,
         schema: Some(
@@ -1051,8 +1069,12 @@ async fn critique_lens(
             }
             .into(),
         ),
-        temperature: c.temperature,
-        max_tokens: c.reviewer.max_tokens,
+        temperature: if question_path.is_some() && c.question_reviewer.is_some() {
+            selected.temperature
+        } else {
+            c.temperature
+        },
+        max_tokens: selected.max_tokens,
     };
     let validation: Box<dyn qboot_model::SemanticValidator<serde_json::Value> + '_> = if assessed {
         match question_path {
@@ -1350,6 +1372,12 @@ pub async fn run(
             &mut spec.metadata_inputs,
             crate::context::declared_inputs(spec.project, &critique.reviewer, &parameters)?,
         )?;
+        if let Some(reviewer) = &critique.question_reviewer {
+            crate::context::merge_inputs(
+                &mut spec.metadata_inputs,
+                crate::context::declared_inputs(spec.project, reviewer, &parameters)?,
+            )?;
+        }
     }
     let report_lens = |state: ReviewState, attempt: u32, failing: u32, lens: Option<&str>| {
         progress(Progress {
@@ -1528,7 +1556,7 @@ pub async fn run(
                     let mut completed_lenses = Vec::new();
                     let mut units: Vec<_> =
                         c.lenses.iter().map(|lens| (lens.clone(), None)).collect();
-                    if spec.kind == "feature_design" && c.question_review {
+                    if feature_questions(spec.kind) && c.question_review {
                         for n in 0..current["questions"].as_array().map_or(0, Vec::len) {
                             units.push(("prose".into(), Some(format!("/questions/{n}"))));
                         }
@@ -1783,7 +1811,11 @@ pub async fn run(
         }
         let slots = ReviewSlots {
             inputs: spec.inputs.clone(),
-            artifact: serde_json::to_string_pretty(&current).unwrap_or_default(),
+            artifact: if spec.kind == "feature_assurance" {
+                current.to_string()
+            } else {
+                serde_json::to_string_pretty(&current).unwrap_or_default()
+            },
             digest: digest_text(&issues),
             ledger: ledger_lines,
         };

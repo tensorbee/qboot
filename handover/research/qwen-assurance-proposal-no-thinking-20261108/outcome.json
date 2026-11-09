@@ -1,0 +1,15 @@
+{
+  "elapsed_ms": 371396,
+  "result": {
+    "ok": {
+      "hash": "bb444cb964489480a21502480e7826e421474ae981b7335f93e29a2a256102db",
+      "path": ".qboot/features/STORY-001/task-proposals/20261108225625-feature_tasks-80fc.json",
+      "reviewed": false,
+      "runId": "20261108225625-feature_tasks-80fc",
+      "story": "STORY-001",
+      "type": "feature_tasks_proposed"
+    }
+  },
+  "timed_out": false,
+  "workflow": "ProposeFeatureDesign then ProposeFeatureTasks only for a reviewed, question-free, current design; optional ProposeFeatureAssurance from reviewed tasks; no plan approval or code execution"
+}

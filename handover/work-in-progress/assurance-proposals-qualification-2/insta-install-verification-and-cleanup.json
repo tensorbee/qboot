@@ -1,0 +1,9 @@
+{
+  "version": "cargo-insta 1.49.0",
+  "installed_path": "/Users/atulsharma/.cargo/bin/cargo-insta",
+  "binary_sha256": "f9a9336ec27d700fe6f51c30392389cd31bcd9446b77bc89a66d1779d8038f3d",
+  "installed_tool_preserved": true,
+  "owned_build_target": "/private/tmp/qboot-insta-install-build-glumw12t",
+  "removed_regular_files": 691,
+  "removed_logical_bytes": 178439641
+}

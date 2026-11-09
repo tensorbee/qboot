@@ -1,0 +1,64 @@
+$ playwright test init.spec.ts
+[WebServer] (node:90437) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] $ vite build --mode e2e --outDir dist-e2e
+[WebServer] (node:90461) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] [plugin builtin:vite-reporter] 
+[WebServer] (!) Some chunks are larger than 500 kB after minification. Consider:
+[WebServer] - Using dynamic import() to code-split the application
+[WebServer] - Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+[WebServer] - Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+[WebServer] (node:90474) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] $ vite preview --mode e2e --outDir dist-e2e --port 4317 --strictPort
+[WebServer] (node:90496) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 25 tests using 9 workers
+
+(node:90510) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:90512) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:90515) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:90511) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:90513) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:90514) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:90517) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:90518) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:90516) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   7 [webkit] › e2e/init.spec.ts:88:7 › large 1440×900 › input: endpoint (1.2s)
+  ✓   3 [webkit] › e2e/init.spec.ts:88:7 › large 1440×900 › input: number (1.2s)
+  ✓   8 [webkit] › e2e/init.spec.ts:88:7 › large 1440×900 › input: list (1.2s)
+  ✓   5 [webkit] › e2e/init.spec.ts:88:7 › large 1440×900 › input: commands (1.3s)
+  ✓   6 [webkit] › e2e/init.spec.ts:88:7 › large 1440×900 › input: choice (1.3s)
+  ✓   2 [webkit] › e2e/init.spec.ts:88:7 › large 1440×900 › input: multi-text (1.3s)
+  ✓   4 [webkit] › e2e/init.spec.ts:97:5 › large 1440×900 › summary (1.5s)
+  ✓   9 [webkit] › e2e/init.spec.ts:112:7 › large 1440×900 › G12 running (1.5s)
+  ✓   1 [webkit] › e2e/init.spec.ts:88:7 › large 1440×900 › input: text (1.9s)
+  ✓  13 [webkit] › e2e/init.spec.ts:88:7 › small 1024×700 › input: list (820ms)
+  ✓  14 [webkit] › e2e/init.spec.ts:88:7 › small 1024×700 › input: choice (825ms)
+  ✓  15 [webkit] › e2e/init.spec.ts:88:7 › small 1024×700 › input: multi-text (848ms)
+  ✓  16 [webkit] › e2e/init.spec.ts:88:7 › small 1024×700 › input: number (789ms)
+  ✓  17 [webkit] › e2e/init.spec.ts:88:7 › small 1024×700 › input: commands (808ms)
+  ✓  12 [webkit] › e2e/init.spec.ts:112:7 › large 1440×900 › G12 fail (1.1s)
+  ✓  10 [webkit] › e2e/init.spec.ts:112:7 › large 1440×900 › G12 pass (1.1s)
+  ✓  23 [webkit] › e2e/init.spec.ts:142:3 › behaviour › Enter moves on, Tab accepts a default, Finish stops at the first missing answer (319ms)
+  ✓  11 [webkit] › e2e/init.spec.ts:88:7 › small 1024×700 › input: text (1.4s)
+  ✓  18 [webkit] › e2e/init.spec.ts:88:7 › small 1024×700 › input: endpoint (783ms)
+  ✓  25 [webkit] › e2e/init.spec.ts:180:3 › behaviour › a folder that is not a project offers init; one that is offers to open (406ms)
+  ✓  20 [webkit] › e2e/init.spec.ts:112:7 › small 1024×700 › G12 running (961ms)
+  ✓  19 [webkit] › e2e/init.spec.ts:97:5 › small 1024×700 › summary (989ms)
+  ✓  21 [webkit] › e2e/init.spec.ts:112:7 › small 1024×700 › G12 pass (933ms)
+  ✓  24 [webkit] › e2e/init.spec.ts:158:3 › behaviour › Create sends the answers and opens the project at the end (759ms)
+  ✓  22 [webkit] › e2e/init.spec.ts:112:7 › small 1024×700 › G12 fail (959ms)
+
+  25 passed (4.7s)

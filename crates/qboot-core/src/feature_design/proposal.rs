@@ -14,7 +14,9 @@ use std::collections::BTreeSet;
 mod retained;
 mod tasks;
 pub use retained::RetainedDraft;
-pub use tasks::{AssuranceInputs, FeatureTaskProposal, RetainedTasks};
+pub use tasks::{
+    AssuranceInputs, AssuranceProposal, FeatureTaskProposal, RetainedAssurance, RetainedTasks,
+};
 
 const LIMIT: usize = 4 * 1024 * 1024;
 const REVIEW_GUIDANCE: &str = "\nReview every proposed section shown in this unit. Whole-design units cover behaviour, interfaces, errors, state/data, boundaries, tests and source citations. A question-only unit covers just its named question; do not require absent draft sections. Source roles matter: an observed implementation or manifest cannot establish an approved contract or owner policy. A requirement mentioning an operation does not by itself approve every detail of its observed signature or behavior. Challenge universal claims such as all inputs, always, total, none and no errors: try a boundary case consistent with the actual approved text. Absence of a stated policy is unknown, not approval of the language default or current implementation. If a claim exceeds approved evidence, quote its exact candidate passage and explain the gap or concrete counter-scenario. Do not invent an opposite source quotation or decide new behavior. Ask a fully framed operator question when product policy is needed. Do not demand changes that are already settled by an exact approved source. Keep explanations below 180 characters where possible; preserve complete sentences and exact excerpts. Unsupported claims that an approved requirement mandates a public signature or policy are blocking correctness defects, not minor wording issues. A universal return/result claim that fails a compatible boundary case is also blocking even when another section acknowledges that case. Check numeric limits, empty/missing values and error paths when applicable. Report these as excerpt-supported gaps; do not fabricate an opposite requirement. A fix must remove the unsupported approval claim, bound the behaviour to what is established, or propose a complete owner question/upstream change for unsettled product policy. Observed code and general conventions cannot supply missing approval. Internal implementation choices may be proposed as choices; never relabel them approved facts. Report genuine defects only.";
@@ -328,6 +330,7 @@ impl FeaturePacket<'_, '_> {
             precheck: Box::new(move |v| self.check_draft(v)),
             verify: Box::new(|_| vec![]),
             critique: Some(Critique {
+                question_reviewer: None,
                 question_review: true,
                 lenses: LENSES.iter().map(|s| (*s).into()).collect(),
                 temperature: reviewer.temperature,

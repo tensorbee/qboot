@@ -2,6 +2,8 @@
 //! This does not classify duties, select skills, review checkers or grant approval.
 use super::*;
 use crate::assurance::ObservedAssurance;
+mod proposal;
+pub use proposal::{AssuranceProposal, RetainedAssurance};
 
 const MAX_TOKENS: u32 = 6000;
 const MAX_BYTES: usize = 256 * 1024;

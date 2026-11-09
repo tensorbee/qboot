@@ -102,6 +102,16 @@ impl DesignInputs {
                 include_str!("feature_design/proposal/tasks/retained/assurance.rs"),
             ),
             (
+                "assurance_proposal",
+                include_str!("feature_design/proposal/tasks/retained/assurance/proposal.rs"),
+            ),
+            (
+                "retained_assurance",
+                include_str!(
+                    "feature_design/proposal/tasks/retained/assurance/proposal/retained.rs"
+                ),
+            ),
+            (
                 "feature_design_packet",
                 include_str!("feature_design/packet.rs"),
             ),
@@ -404,6 +414,11 @@ impl DesignInputs {
             );
         }
         for role in [
+            "feature-designer",
+            "assurance-planner",
+            "assurance-reviewer",
+            "assurance-question-reviewer",
+            "assurance-repairer",
             "task-carder",
             "reviewer",
             "repairer",
@@ -899,6 +914,19 @@ pub fn execution_scope(scope: &str) -> bool {
 /// A feature draft needs current design/workspace witnesses without acquiring
 /// Sprint 0 plan or code-execution authority.
 pub fn requires_frozen_inputs(kind: &str, scope: &str) -> Result<bool, CoreError> {
+    if let Some(story) = scope.strip_prefix("feature-assurance:") {
+        if kind != "feature_assurance" || !crate::planning::numbered(story, "STORY-") {
+            return Err(CoreError::Refused(
+                "invalid feature-assurance review kind or scope".into(),
+            ));
+        }
+        return Ok(true);
+    }
+    if kind == "feature_assurance" {
+        return Err(CoreError::Refused(
+            "feature-assurance reviews require a canonical story scope".into(),
+        ));
+    }
     if let Some(story) = scope.strip_prefix("feature-tasks:") {
         if kind != "feature_tasks" || !crate::planning::numbered(story, "STORY-") {
             return Err(CoreError::Refused(

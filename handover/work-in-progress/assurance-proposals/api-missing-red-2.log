@@ -1,0 +1,46 @@
+   Compiling qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+error[E0432]: unresolved import `qboot_core::feature_design::AssuranceProposal`
+ --> crates/qboot-core/tests/feature_assurance_proposals.rs:6:37
+  |
+6 |     feature_design::{ApprovedStory, AssuranceProposal},
+  |                                     ^^^^^^^^^^^^^^^^^ no `AssuranceProposal` in `feature_design`
+
+error[E0599]: no variant named `ProposeFeatureAssurance` found for enum `qboot_core::engine::Command`
+   --> crates/qboot-core/tests/feature_assurance_proposals.rs:120:107
+    |
+120 |     let Outcome::FeatureAssuranceProposed { run_id, path, hash, reviewed:true, .. } = engine.run(Command::ProposeFeatureAssurance {
+    |                                                                                                           ^^^^^^^^^^^^^^^^^^^^^^^
+    |
+help: there is a variant with a similar name
+    |
+120 -     let Outcome::FeatureAssuranceProposed { run_id, path, hash, reviewed:true, .. } = engine.run(Command::ProposeFeatureAssurance {
+120 +     let Outcome::FeatureAssuranceProposed { run_id, path, hash, reviewed:true, .. } = engine.run(Command::ProposeFeatureDesign {
+    |
+
+error[E0599]: no variant named `FeatureAssuranceProposed` found for enum `Outcome`
+   --> crates/qboot-core/tests/feature_assurance_proposals.rs:120:18
+    |
+120 |     let Outcome::FeatureAssuranceProposed { run_id, path, hash, reviewed:true, .. } = engine.run(Command::ProposeFeatureAssurance {
+    |                  ^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+help: there is a variant with a similar name
+    |
+120 -     let Outcome::FeatureAssuranceProposed { run_id, path, hash, reviewed:true, .. } = engine.run(Command::ProposeFeatureAssurance {
+120 +     let Outcome::FeatureDesignProposed { run_id, path, hash, reviewed:true, .. } = engine.run(Command::ProposeFeatureAssurance {
+    |
+
+error[E0599]: no method named `retained_assurance` found for struct `AssuranceInputs<'tasks, 'design, 'packet, 'story, 'project>` in the current scope
+   --> crates/qboot-core/tests/feature_assurance_proposals.rs:144:27
+    |
+144 |     let retained = inputs.retained_assurance(&run_id,&hash).unwrap();
+    |                           ^^^^^^^^^^^^^^^^^^ method not found in `AssuranceInputs<'_, '_, '_, '_, '_>`
+
+error[E0599]: no method named `retained_assurance` found for struct `AssuranceInputs<'tasks, 'design, 'packet, 'story, 'project>` in the current scope
+   --> crates/qboot-core/tests/feature_assurance_proposals.rs:163:24
+    |
+163 |         assert!(inputs.retained_assurance(&run_id,&qboot_core::hash::sha256_hex(&changed)).is_err(),"rehashed {fault}");
+    |                        ^^^^^^^^^^^^^^^^^^ method not found in `AssuranceInputs<'_, '_, '_, '_, '_>`
+
+Some errors have detailed explanations: E0432, E0599.
+For more information about an error, try `rustc --explain E0432`.
+error: could not compile `qboot-core` (test "feature_assurance_proposals") due to 5 previous errors

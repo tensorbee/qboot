@@ -1,0 +1,670 @@
+{
+  "prompt_status_basis": "Nine declared demo/backlog/sprint fixtures lack project prompt copies and therefore preserve existing is_customised(None != default) true semantics. Init-based fixtures carry exact default copies and report false. Only the four new statuses are removed for comparison; all original statuses are compared unchanged.",
+  "baseline": "43b0a043cbd0c1cd4c601a40ef71ba7a5d405191",
+  "exports": 45,
+  "exact_structural_additions": [
+    {
+      "path": "/demoBoot/project/project/prompts",
+      "added": [
+        {
+          "role": "assurance-planner",
+          "customised": true
+        },
+        {
+          "role": "assurance-question-reviewer",
+          "customised": true
+        },
+        {
+          "role": "assurance-repairer",
+          "customised": true
+        },
+        {
+          "role": "assurance-reviewer",
+          "customised": true
+        }
+      ]
+    },
+    {
+      "path": "/brokenBoot/project/project/prompts",
+      "added": [
+        {
+          "role": "assurance-planner",
+          "customised": true
+        },
+        {
+          "role": "assurance-question-reviewer",
+          "customised": true
+        },
+        {
+          "role": "assurance-repairer",
+          "customised": true
+        },
+        {
+          "role": "assurance-reviewer",
+          "customised": true
+        }
+      ]
+    },
+    {
+      "path": "/staleBoot/project/project/prompts",
+      "added": [
+        {
+          "role": "assurance-planner",
+          "customised": true
+        },
+        {
+          "role": "assurance-question-reviewer",
+          "customised": true
+        },
+        {
+          "role": "assurance-repairer",
+          "customised": true
+        },
+        {
+          "role": "assurance-reviewer",
+          "customised": true
+        }
+      ]
+    },
+    {
+      "path": "/lockedBoot/project/project/prompts",
+      "added": [
+        {
+          "role": "assurance-planner",
+          "customised": true
+        },
+        {
+          "role": "assurance-question-reviewer",
+          "customised": true
+        },
+        {
+          "role": "assurance-repairer",
+          "customised": true
+        },
+        {
+          "role": "assurance-reviewer",
+          "customised": true
+        }
+      ]
+    },
+    {
+      "path": "/initReport/written",
+      "added": [
+        ".qboot/prompts/assurance-planner.md",
+        ".qboot/prompts/assurance-question-reviewer.md",
+        ".qboot/prompts/assurance-repairer.md",
+        ".qboot/prompts/assurance-reviewer.md",
+        ".qboot/schemas/feature_assurance.schema.json"
+      ]
+    },
+    {
+      "path": "/interviewStartBoot/project/project/prompts",
+      "added": [
+        {
+          "role": "assurance-planner",
+          "customised": false
+        },
+        {
+          "role": "assurance-question-reviewer",
+          "customised": false
+        },
+        {
+          "role": "assurance-repairer",
+          "customised": false
+        },
+        {
+          "role": "assurance-reviewer",
+          "customised": false
+        }
+      ]
+    },
+    {
+      "path": "/interviewBoot/project/project/prompts",
+      "added": [
+        {
+          "role": "assurance-planner",
+          "customised": false
+        },
+        {
+          "role": "assurance-question-reviewer",
+          "customised": false
+        },
+        {
+          "role": "assurance-repairer",
+          "customised": false
+        },
+        {
+          "role": "assurance-reviewer",
+          "customised": false
+        }
+      ]
+    },
+    {
+      "path": "/interviewAnsweredBoot/project/project/prompts",
+      "added": [
+        {
+          "role": "assurance-planner",
+          "customised": false
+        },
+        {
+          "role": "assurance-question-reviewer",
+          "customised": false
+        },
+        {
+          "role": "assurance-repairer",
+          "customised": false
+        },
+        {
+          "role": "assurance-reviewer",
+          "customised": false
+        }
+      ]
+    },
+    {
+      "path": "/interviewAnalysedBoot/project/project/prompts",
+      "added": [
+        {
+          "role": "assurance-planner",
+          "customised": false
+        },
+        {
+          "role": "assurance-question-reviewer",
+          "customised": false
+        },
+        {
+          "role": "assurance-repairer",
+          "customised": false
+        },
+        {
+          "role": "assurance-reviewer",
+          "customised": false
+        }
+      ]
+    },
+    {
+      "path": "/escalatedBoot/project/project/prompts",
+      "added": [
+        {
+          "role": "assurance-planner",
+          "customised": false
+        },
+        {
+          "role": "assurance-question-reviewer",
+          "customised": false
+        },
+        {
+          "role": "assurance-repairer",
+          "customised": false
+        },
+        {
+          "role": "assurance-reviewer",
+          "customised": false
+        }
+      ]
+    },
+    {
+      "path": "/playbackEmptyBoot/project/project/prompts",
+      "added": [
+        {
+          "role": "assurance-planner",
+          "customised": false
+        },
+        {
+          "role": "assurance-question-reviewer",
+          "customised": false
+        },
+        {
+          "role": "assurance-repairer",
+          "customised": false
+        },
+        {
+          "role": "assurance-reviewer",
+          "customised": false
+        }
+      ]
+    },
+    {
+      "path": "/playbackBoot/project/project/prompts",
+      "added": [
+        {
+          "role": "assurance-planner",
+          "customised": false
+        },
+        {
+          "role": "assurance-question-reviewer",
+          "customised": false
+        },
+        {
+          "role": "assurance-repairer",
+          "customised": false
+        },
+        {
+          "role": "assurance-reviewer",
+          "customised": false
+        }
+      ]
+    },
+    {
+      "path": "/playbackRedrawnBoot/project/project/prompts",
+      "added": [
+        {
+          "role": "assurance-planner",
+          "customised": false
+        },
+        {
+          "role": "assurance-question-reviewer",
+          "customised": false
+        },
+        {
+          "role": "assurance-repairer",
+          "customised": false
+        },
+        {
+          "role": "assurance-reviewer",
+          "customised": false
+        }
+      ]
+    },
+    {
+      "path": "/draftReviewBoot/project/project/prompts",
+      "added": [
+        {
+          "role": "assurance-planner",
+          "customised": false
+        },
+        {
+          "role": "assurance-question-reviewer",
+          "customised": false
+        },
+        {
+          "role": "assurance-repairer",
+          "customised": false
+        },
+        {
+          "role": "assurance-reviewer",
+          "customised": false
+        }
+      ]
+    },
+    {
+      "path": "/approvedBoot/project/project/prompts",
+      "added": [
+        {
+          "role": "assurance-planner",
+          "customised": false
+        },
+        {
+          "role": "assurance-question-reviewer",
+          "customised": false
+        },
+        {
+          "role": "assurance-repairer",
+          "customised": false
+        },
+        {
+          "role": "assurance-reviewer",
+          "customised": false
+        }
+      ]
+    },
+    {
+      "path": "/backlogBoot/project/project/prompts",
+      "added": [
+        {
+          "role": "assurance-planner",
+          "customised": true
+        },
+        {
+          "role": "assurance-question-reviewer",
+          "customised": true
+        },
+        {
+          "role": "assurance-repairer",
+          "customised": true
+        },
+        {
+          "role": "assurance-reviewer",
+          "customised": true
+        }
+      ]
+    },
+    {
+      "path": "/sprintStaleProposalBoot/project/project/prompts",
+      "added": [
+        {
+          "role": "assurance-planner",
+          "customised": true
+        },
+        {
+          "role": "assurance-question-reviewer",
+          "customised": true
+        },
+        {
+          "role": "assurance-repairer",
+          "customised": true
+        },
+        {
+          "role": "assurance-reviewer",
+          "customised": true
+        }
+      ]
+    },
+    {
+      "path": "/sprintProposedBoot/project/project/prompts",
+      "added": [
+        {
+          "role": "assurance-planner",
+          "customised": true
+        },
+        {
+          "role": "assurance-question-reviewer",
+          "customised": true
+        },
+        {
+          "role": "assurance-repairer",
+          "customised": true
+        },
+        {
+          "role": "assurance-reviewer",
+          "customised": true
+        }
+      ]
+    },
+    {
+      "path": "/sprintPlannedBoot/project/project/prompts",
+      "added": [
+        {
+          "role": "assurance-planner",
+          "customised": true
+        },
+        {
+          "role": "assurance-question-reviewer",
+          "customised": true
+        },
+        {
+          "role": "assurance-repairer",
+          "customised": true
+        },
+        {
+          "role": "assurance-reviewer",
+          "customised": true
+        }
+      ]
+    },
+    {
+      "path": "/sprintReadyBoot/project/project/prompts",
+      "added": [
+        {
+          "role": "assurance-planner",
+          "customised": true
+        },
+        {
+          "role": "assurance-question-reviewer",
+          "customised": true
+        },
+        {
+          "role": "assurance-repairer",
+          "customised": true
+        },
+        {
+          "role": "assurance-reviewer",
+          "customised": true
+        }
+      ]
+    },
+    {
+      "path": "/sourcesBoot/project/project/prompts",
+      "added": [
+        {
+          "role": "assurance-planner",
+          "customised": false
+        },
+        {
+          "role": "assurance-question-reviewer",
+          "customised": false
+        },
+        {
+          "role": "assurance-repairer",
+          "customised": false
+        },
+        {
+          "role": "assurance-reviewer",
+          "customised": false
+        }
+      ]
+    },
+    {
+      "path": "/sourceProjects/before/project/prompts",
+      "added": [
+        {
+          "role": "assurance-planner",
+          "customised": false
+        },
+        {
+          "role": "assurance-question-reviewer",
+          "customised": false
+        },
+        {
+          "role": "assurance-repairer",
+          "customised": false
+        },
+        {
+          "role": "assurance-reviewer",
+          "customised": false
+        }
+      ]
+    },
+    {
+      "path": "/sourceProjects/corrected/project/prompts",
+      "added": [
+        {
+          "role": "assurance-planner",
+          "customised": false
+        },
+        {
+          "role": "assurance-question-reviewer",
+          "customised": false
+        },
+        {
+          "role": "assurance-repairer",
+          "customised": false
+        },
+        {
+          "role": "assurance-reviewer",
+          "customised": false
+        }
+      ]
+    },
+    {
+      "path": "/sourceProjects/docx/project/prompts",
+      "added": [
+        {
+          "role": "assurance-planner",
+          "customised": false
+        },
+        {
+          "role": "assurance-question-reviewer",
+          "customised": false
+        },
+        {
+          "role": "assurance-repairer",
+          "customised": false
+        },
+        {
+          "role": "assurance-reviewer",
+          "customised": false
+        }
+      ]
+    },
+    {
+      "path": "/sourceProjects/managed-edit/project/prompts",
+      "added": [
+        {
+          "role": "assurance-planner",
+          "customised": false
+        },
+        {
+          "role": "assurance-question-reviewer",
+          "customised": false
+        },
+        {
+          "role": "assurance-repairer",
+          "customised": false
+        },
+        {
+          "role": "assurance-reviewer",
+          "customised": false
+        }
+      ]
+    },
+    {
+      "path": "/sourceProjects/managed-restored/project/prompts",
+      "added": [
+        {
+          "role": "assurance-planner",
+          "customised": false
+        },
+        {
+          "role": "assurance-question-reviewer",
+          "customised": false
+        },
+        {
+          "role": "assurance-repairer",
+          "customised": false
+        },
+        {
+          "role": "assurance-reviewer",
+          "customised": false
+        }
+      ]
+    },
+    {
+      "path": "/sourceProjects/partial/project/prompts",
+      "added": [
+        {
+          "role": "assurance-planner",
+          "customised": false
+        },
+        {
+          "role": "assurance-question-reviewer",
+          "customised": false
+        },
+        {
+          "role": "assurance-repairer",
+          "customised": false
+        },
+        {
+          "role": "assurance-reviewer",
+          "customised": false
+        }
+      ]
+    },
+    {
+      "path": "/sourceProjects/paused/project/prompts",
+      "added": [
+        {
+          "role": "assurance-planner",
+          "customised": false
+        },
+        {
+          "role": "assurance-question-reviewer",
+          "customised": false
+        },
+        {
+          "role": "assurance-repairer",
+          "customised": false
+        },
+        {
+          "role": "assurance-reviewer",
+          "customised": false
+        }
+      ]
+    },
+    {
+      "path": "/sourceProjects/pdf/project/prompts",
+      "added": [
+        {
+          "role": "assurance-planner",
+          "customised": false
+        },
+        {
+          "role": "assurance-question-reviewer",
+          "customised": false
+        },
+        {
+          "role": "assurance-repairer",
+          "customised": false
+        },
+        {
+          "role": "assurance-reviewer",
+          "customised": false
+        }
+      ]
+    },
+    {
+      "path": "/sourceProjects/removed/project/prompts",
+      "added": [
+        {
+          "role": "assurance-planner",
+          "customised": false
+        },
+        {
+          "role": "assurance-question-reviewer",
+          "customised": false
+        },
+        {
+          "role": "assurance-repairer",
+          "customised": false
+        },
+        {
+          "role": "assurance-reviewer",
+          "customised": false
+        }
+      ]
+    },
+    {
+      "path": "/sourceProjects/retained/project/prompts",
+      "added": [
+        {
+          "role": "assurance-planner",
+          "customised": false
+        },
+        {
+          "role": "assurance-question-reviewer",
+          "customised": false
+        },
+        {
+          "role": "assurance-repairer",
+          "customised": false
+        },
+        {
+          "role": "assurance-reviewer",
+          "customised": false
+        }
+      ]
+    },
+    {
+      "path": "/sourceProjects/scan/project/prompts",
+      "added": [
+        {
+          "role": "assurance-planner",
+          "customised": false
+        },
+        {
+          "role": "assurance-question-reviewer",
+          "customised": false
+        },
+        {
+          "role": "assurance-repairer",
+          "customised": false
+        },
+        {
+          "role": "assurance-reviewer",
+          "customised": false
+        }
+      ]
+    }
+  ],
+  "remaining_differences": "SHA256 text or hash-keyed order only; every other value identical",
+  "fixtureSha256": "43ad8cd3bdc6c26da99a35af88c85bc0f4f7301b939b1056fec908bdff33db3d"
+}

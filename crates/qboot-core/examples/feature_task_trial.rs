@@ -1,4 +1,4 @@
-//! Developer-only real-Qwen design-to-task diagnostic on a synthetic story.
+//! Developer-only real-Qwen design/task/optional assurance diagnostic on a synthetic story.
 //! This does not qualify intent/interview -> whole-feature implementation.
 #![allow(clippy::print_stdout)]
 use qboot_core::{
@@ -32,8 +32,25 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
             .ok_or("fresh diagnostic project path required")?,
     );
     let case = args.next().unwrap_or_else(|| "sparse".into());
+    let assurance = match args.next().as_deref() {
+        None => false,
+        Some("assurance") => true,
+        _ => return Err("optional third argument must be assurance".into()),
+    };
+    let effort = args.next().unwrap_or_else(|| "low".into());
+    if !matches!(effort.as_str(), "low" | "none") {
+        return Err("optional reasoning setting must be low or none".into());
+    }
+    let max_attempts = match args.next().as_deref() {
+        None | Some("2") => 2,
+        Some("4") => 4,
+        _ => return Err("optional attempt limit must be 2 or 4".into()),
+    };
     if !matches!(case.as_str(), "sparse" | "settled") || args.next().is_some() {
-        return Err("case must be sparse or settled; no additional arguments".into());
+        return Err(
+            "case must be sparse or settled, followed optionally by assurance and low or none"
+                .into(),
+        );
     }
     let parent = root.parent().ok_or("project parent required")?;
     if root.exists() {
@@ -64,9 +81,21 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
         record.approved_hash = Some(hash);
         std::fs::write(state_path, state.write())?;
     }
+    if assurance {
+        for name in ["skills", "guards"] {
+            std::fs::create_dir_all(root.join(format!(".qboot/{name}")))?;
+            std::fs::write(
+                root.join(format!(".qboot/{name}/registry.toml")),
+                format!("version=1\n{name}=[]\n"),
+            )?;
+        }
+    }
     let config = root.join("qboot.toml");
     let original = std::fs::read_to_string(&config)?;
-    std::fs::write(&config, format!("{original}\n[review]\nmax_attempts=2\n"))?;
+    std::fs::write(
+        &config,
+        format!("{original}\n[review]\nmax_attempts={max_attempts}\n"),
+    )?;
     let mut model = ModelConfig {
         server: ServerProfile::Ollama,
         base_url: "http://127.0.0.1:11434/v1".into(),
@@ -75,17 +104,26 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
     };
     model
         .extra_body
-        .insert("reasoning_effort".into(), json!("low"));
+        .insert("reasoning_effort".into(), json!(effort));
     let project = Project::load(&root)?;
     let owner = ApprovedStory::resolve(&project, "STORY-001")?;
     let packet = owner.packet(12_000)?;
-    let prompts = ["feature-designer", "repairer", "reviewer"].map(|role| json!({"role":role,"sha256":qboot_core::hash::sha256_hex(qboot_core::prompts::default_text(role).unwrap_or_default().as_bytes())}));
+    let mut roles = vec!["feature-designer", "repairer", "reviewer", "task-carder"];
+    if assurance {
+        roles.extend([
+            "assurance-planner",
+            "assurance-reviewer",
+            "assurance-question-reviewer",
+            "assurance-repairer",
+        ]);
+    }
+    let prompts: Vec<_> = roles.into_iter().map(|role| json!({"role":role,"sha256":qboot_core::hash::sha256_hex(qboot_core::prompts::default_text(role).unwrap_or_default().as_bytes())})).collect();
     save(
         &parent.join("setup.json"),
         &json!({
-        "case":case,"scope":"Synthetic developer-approved-story design-to-task diagnostic, not whole-feature or interview qualification; no developer-authored task packet or target code is sent separately. The settled positive control supplies an explicit fictitious contract before qboot constructs its packet; it is not an operator approval.",
+        "case":case,"assurance_stage":assurance,"scope":"Synthetic developer-approved-story design-to-task diagnostic, not whole-feature or interview qualification; no developer-authored task packet or target code is sent separately. The settled positive control supplies an explicit fictitious contract before qboot constructs its packet; it is not an operator approval.",
             "model":model,"capabilities":"Ollama profile defaults; no Doctor qualification; observed model tag does not cryptographically pin runtime weights",
-            "review_max_attempts":2,"packet_tokens":packet.tokens(),"packet":packet.body(),"packet_metadata":packet.metadata_inputs(),"stage_inputs":owner.inputs(),
+            "review_max_attempts":max_attempts,"packet_tokens":packet.tokens(),"packet":packet.body(),"packet_metadata":packet.metadata_inputs(),"stage_inputs":owner.inputs(),
         "prompts":prompts
         }),
     )?;
@@ -139,13 +177,45 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
                 reviewed: true,
                 ..
             } => {
-                worker
+                let tasks = worker
                     .run(Command::ProposeFeatureTasks {
                         story: "STORY-001".into(),
-                        design_run_id: run_id,
-                        design_hash: hash,
+                        design_run_id: run_id.clone(),
+                        design_hash: hash.clone(),
                     })
-                    .await
+                    .await?;
+                if assurance {
+                    save(
+                        &root_for_task
+                            .parent()
+                            .ok_or_else(|| {
+                                qboot_core::error::CoreError::Refused(
+                                    "project parent missing".into(),
+                                )
+                            })?
+                            .join("task-outcome.json"),
+                        &json!({"outcome":tasks}),
+                    )
+                    .map_err(|e| qboot_core::error::CoreError::Refused(e.to_string()))?;
+                    if let qboot_core::engine::Outcome::FeatureTasksProposed {
+                        run_id: tasks_run_id,
+                        hash: tasks_hash,
+                        reviewed: true,
+                        ..
+                    } = &tasks
+                    {
+                        return worker
+                            .run(Command::ProposeFeatureAssurance {
+                                story: "STORY-001".into(),
+                                design_run_id: run_id,
+                                design_hash: hash,
+                                tasks_run_id: tasks_run_id.clone(),
+                                tasks_hash: tasks_hash.clone(),
+                            })
+                            .await;
+                    }
+                }
+                Ok(tasks)
             }
             other => Ok(other),
         }
@@ -165,7 +235,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
     };
     save(
         &parent.join("outcome.json"),
-        &json!({"workflow":"ProposeFeatureDesign then ProposeFeatureTasks only for a reviewed, question-free, current design; no plan approval or code execution","elapsed_ms":started.elapsed().as_millis(),"timed_out":timed_out,"result":result}),
+        &json!({"workflow":"ProposeFeatureDesign then ProposeFeatureTasks only for a reviewed, question-free, current design; optional ProposeFeatureAssurance from reviewed tasks; no plan approval or code execution","elapsed_ms":started.elapsed().as_millis(),"timed_out":timed_out,"result":result}),
     )?;
     println!("outcome {result}");
     pump.abort();

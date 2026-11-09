@@ -1,0 +1,26 @@
+{
+  "scope": "Fresh synthetic developer-approved-story Engine control at normal review max_attempts 4, supported no-thinking setting; no whole-feature qualification.",
+  "elapsed_ms": 427276,
+  "model_calls": 19,
+  "request_attempts": 23,
+  "reasoning_chars": 0,
+  "result": "Design reviewed; task cycle at attempt 3. Assurance not reached.",
+  "manual_generated_artifact_edits": false,
+  "assurance_prompt_exercised": false,
+  "independent_assessment": {
+    "mechanical_repair": "Missing new prefix/context confusion fixed without manual edits.",
+    "evidence_controls": "An out-of-scope missing ID and invented failing check claims were rejected and retried within the existing output limit.",
+    "supported_gap": "No executable setup is supplied for the unchecked overflow variant.",
+    "false_inference": "The claim that primitive Rust a+b cannot implement conditional checked/unchecked overflow is wrong for the supplied contract. A separate compiler-mode oracle will test the exact original observed source.",
+    "incomplete_prose": "One admitted claim/fix ends mid-sentence at the schema limit. Length validation and a passing task prose review do not establish complete critic prose.",
+    "cycle": "The same task bytes recur after bounded repair; cycle detection stops before max_attempts 4 rather than relabeling the draft accepted."
+  },
+  "limitations": [
+    "No new assurance role was exercised by any of the three real diagnostics.",
+    "Task-planning call bodies are not all capped at 6000 input tokens; new assurance role limits do not establish that broader requirement."
+  ],
+  "Qwen_helper_accepted_count": 6,
+  "Qwen_whole_feature_qualified": false,
+  "M11_complete": false,
+  "driver_source_sha256": "9bc5ce7276ca8ee16d9143e43f462889925a9a8f2148e124e6492dc4f0919199"
+}
