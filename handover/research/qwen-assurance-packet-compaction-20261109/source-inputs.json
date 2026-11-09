@@ -1,0 +1,12 @@
+{
+  "path": "crates/qboot-core/src/feature_design/proposal/tasks/retained/assurance.rs",
+  "sha256": "8ecd5b61ff936b4698f22497efb9aed752d7fbe9376a588248e7c2396f3e592f",
+  "bytes": 7042,
+  "frozen_test_path": "crates/qboot-core/tests/feature_assurance_classifications/guard_focus.rs",
+  "frozen_test_sha256": "161ce6ded0dafdc405b20992367f2f582893f42bf6ed98bf64225dd51e9d35bf",
+  "prompt_path": "assets/prompts/implementer.md",
+  "prompt_sha256": "a908d5cb52532fc4a05a7ae250a413e89c90526dac98e7b595ba93748f6ed778",
+  "protocol_source": "crates/qboot-core/src/conduct/code.rs",
+  "protocol_source_sha256": "27be51fa71d18102ed89dc6ae683233ce9ad48c7b9b6414cab8c9cfd9000ee0e",
+  "supervisor_sha256": "c1c02470a01a5f200fabea793b92f20a85410701b01ebac3072e4b69a4d4e7a4"
+}

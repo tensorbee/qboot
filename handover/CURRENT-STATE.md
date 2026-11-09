@@ -1,11 +1,61 @@
 # M11 current state — 9 November 2026
 
+M11 is **open**. Generation/typed activation is **off** and the original SMTP
+pilot remains **stopped**. No operator decision is pending. Local commits are
+authorized; no push, merge, tag or new transfer bundle is implied.
+
+The guard-focus/critic-generation checkpoint is ready to commit. Internal guard
+inspection binds one exact observed guard to a retained task/path, preserves whole
+sources/task obligations and refuses stale bytes or modes. Read-only and writable
+inspection perform no models, recovery, ID allocation, writes or permission repair.
+This establishes no applicability, coverage, proof, promotion, plan or execution.
+
+Critic requests use checked lossless metadata projections, exact requirement scope
+on production/replay and complete eligible-ID sets. Per-call generation views offer
+literal evidence when missing-ID/check evidence cannot be admissible, and refusal
+when no selected missing-ID replacement exists. Canonical schemas, semantic checks,
+protected findings/severity and the original input/output/transport limits remain.
+
+[Focused validation](work-in-progress/critic-packet-compaction/focused-validation.json)
+pins 922 source/configuration/fixture files. All 47 classification, nine legacy
+assurance and 19 task-proposal integrations pass. The full 87-test model suite,
+20 refinement units, nine test-kit tests, strict workspace lint, schema sync,
+bindings/45-export audit, TypeScript, 61 UI units and the dispatcher-size guard
+pass. All 20 Sources browser checks pass against independently reviewed baselines:
+12 images / 24 RGB bands change hash text only. Assertions, masks and tolerances
+remain unchanged. Eleven actual mutations are caught with exact source restoration;
+three earlier non-killing replay trials remain preserved and are not counted.
+
+Two Qwen coding contributions match their raw responses with formatting only and
+now pass focused qualification; accepted helpers total **eight**. The eligible-ID
+helper failed its original two attempts and contributed no code. Live Qwen review
+reliability remains insufficient: a grammar-constrained refusal correctly leaves
+the original draft unreviewed; the separate fresh classifier trial stops on
+nonliteral evidence and an oversized correction retry. No complete five-review,
+fresh-parent, successful repair or whole-feature result is claimed for that trial.
+Raw calls, source archives, failures and independent assessments are retained.
+
+Next: [guard applicability contract](work-in-progress/guard-applicability-contract/README.md),
+then actual author/review/meaning/retained-record production and complete per-task
+assurance composition. The next schema/tests are prepared outside production
+source, not installed. Fixture meaning/promotion, documentary verification,
+confined general execution, exact plan approval, sprint execution/review/closure,
+typed knowledge synthesis and whole-feature/platform qualification remain.
+
+The last full CI/native qualified source remains **331fa32**. This is focused
+validation, not a new full CI/native qualification. The owned screenshot-QA
+environment was removed (26,258,982 ordinary bytes; physical reclaim unmeasured).
+Docker inventory finds no confirmed obsolete qboot resources; other-project stacks
+and the active worktree are preserved.
+
+## Historical checkpoints
+
 The independent skill meaning gate passes focused validation. Source/evidence checkpoint: `fb2d14ec7638d36a5c83a5fca312b4952c86feb4`. The last full CI/native qualified source remains
-`331fa32`. M11 stays open. No model/build/test is active and no operator question is
+`331fa32`. M11 stays open. The guard continuation above has the current activity; no operator question is
 pending. Local commits are authorized; no push, merge, tag or new transfer bundle.
 
 [Focused validation](work-in-progress/applicability-meaning/focused-validation.json)
-pins 894 current source/configuration/fixture files. All 37 classification
+pins 894 source/configuration/fixture files at that historical checkpoint. All 37 classification
 integrations pass (445.71s), including legacy severity, questions, correction/retry
 budgets and saved-record/source tampering. Strict workspace/all-target lint passes
 with warnings denied (5m15s). Bindings, TypeScript, the 45-export fixture audit and
@@ -19,8 +69,7 @@ physical reclaim unmeasured). Full CI/native and broader source-proof renewal ar
 not claimed for this checkpoint.
 
 The fresh positive passes one author, five blind reviews and four meaning calls.
-Independent inspection agrees. Its 566 source inputs still match this working
-source. Exact damaged-reference and false-permission cases are rejected through
+Independent inspection agrees. Its 566 source inputs matched that focused checkpoint; the new guard work changes source. Exact damaged-reference and false-permission cases are rejected through
 fresh meanings; the final negative isolates applicability from a defective reason.
 Historical parent/negative-author/ordinary-critic fixtures and usage are labelled.
 Earlier false acceptance and attribution remain preserved. Some complete repair

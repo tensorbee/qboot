@@ -48,6 +48,9 @@ pub struct CallLog {
     pub attempt_budget: Option<AttemptBudget>,
     pub role: String,
     pub schema: Option<String>,
+    /// Generation grammar/prompt hint; never replaces canonical validation.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub schema_view: Option<crate::schema_view::SchemaView>,
     pub model: String,
     pub base_url: String,
     /// RFC 3339.
@@ -96,6 +99,7 @@ mod tests {
             attempt_budget: None,
             role: "interviewer".into(),
             schema: Some("question_batch".into()),
+            schema_view: None,
             model: "qwen".into(),
             base_url: "http://127.0.0.1:8080/v1".into(),
             started_at: "2026-10-26T09:14:02.123Z".into(),

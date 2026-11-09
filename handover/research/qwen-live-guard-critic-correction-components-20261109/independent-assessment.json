@@ -1,0 +1,11 @@
+{
+  "result": "prerequisite_budget_stop_before_fresh_correction",
+  "live_http_attempts": 0,
+  "fixture_attempts_consumed": 14,
+  "unconsumed_fixture_attempts": 2,
+  "stop": "too_large",
+  "detail": "Original longer candidate plus restored whole-review guidance needs 6048 complete serialized tokens at faithfulness, refusing before HTTP. Not a new correction/model result. Original candidate/critic fixtures remain unchanged.",
+  "all_572_source_inputs_match": true,
+  "model_allocation_released": true,
+  "next": "Pin actual candidate runtime regression, consolidate duplicate fixed reviewer guidance retaining every old required phrase/rule, keep opaque corpus digest engine-held with checked reconstruction, then retry component scope once source changes pass."
+}

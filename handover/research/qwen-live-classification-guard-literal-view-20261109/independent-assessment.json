@@ -1,0 +1,182 @@
+{
+  "scope": "Fresh classification diagnostic after 13 exact historical final parent responses, whose original retries and budgets are not qualified.",
+  "calls": [
+    {
+      "path": "project/.qboot/log/calls/20261109T225156-assurance-classifier-01M7185NNB5X96TP7SNG6MNQ9A.json",
+      "sha256": "7d84d4e294c1f6ebc5daaf319f39f0058179fda2dc41b382fd6d11617145e515",
+      "role": "assurance-classifier",
+      "view": null,
+      "status": "ok",
+      "parsed": {
+        "questions": [],
+        "story_id": "STORY-001",
+        "surfaces": [
+          {
+            "citations": [
+              {
+                "basis": "approved",
+                "path": "docs/contracts/arithmetic.md",
+                "quote": "pub fn add(a: i32, b: i32) -> i32;",
+                "sha256": "baf4e67848dab54eae4a1e788c8b9438b581eadec970bf5fc3f442ad4c27fdcb"
+              },
+              {
+                "basis": "observed",
+                "path": "src/lib.rs",
+                "quote": "pub fn add(a: i32, b: i32) -> i32 { a + b }",
+                "sha256": "a33db20869249b28af01c8e0cde00b70a603f5aa4bb715aae2044b84dbdd9c8e"
+              }
+            ],
+            "domains": [
+              "quality"
+            ],
+            "path": "src/lib.rs",
+            "question_refs": [],
+            "reason": "Implements the approved arithmetic contract and overflow behaviour.",
+            "task_key": "tmp:001",
+            "traces": [
+              "R-CON-001"
+            ]
+          },
+          {
+            "citations": [
+              {
+                "basis": "observed",
+                "path": "CONVENTIONS.md",
+                "quote": "Use Rust integration tests and the exact contract signatures.",
+                "sha256": "9c2f9fdcd03594c3c480e741c7b0311d8d172f46e92523fc91de53fdc6611c65"
+              }
+            ],
+            "domains": [
+              "quality"
+            ],
+            "path": "tests/arithmetic.rs",
+            "question_refs": [],
+            "reason": "Verifies the function's correctness and overflow handling via tests.",
+            "task_key": "tmp:001",
+            "traces": [
+              "R-CON-001"
+            ]
+          }
+        ]
+      },
+      "error_code": null,
+      "attempts": [
+        {
+          "usage": {
+            "prompt_tokens": 3779,
+            "completion_tokens": 584,
+            "estimated": false
+          },
+          "raw": "{\n  \"story_id\": \"STORY-001\",\n  \"surfaces\": [\n    {\n      \"task_key\": \"tmp:001\",\n      \"path\": \"src/lib.rs\",\n      \"domains\": [\n        \"quality\"\n      ],\n      \"traces\": [\n        \"R-CON-001\"\n      ],\n      \"reason\": \"Implements the approved arithmetic contract and overflow behaviour.\",\n      \"question_refs\": [],\n      \"citations\": [\n        {\n          \"path\": \"docs/contracts/arithmetic.md\",\n          \"sha256\": \"baf4e67848dab54eae4a1e788c8b9438b581eadec970bf5fc3f442ad4c27fdcb\",\n          \"basis\": \"approved\",\n          \"quote\": \"pub fn add(a: i32, b: i32) -> i32;\"\n        },\n        {\n          \"path\": \"src/lib.rs\",\n          \"sha256\": \"a33db20869249b28af01c8e0cde00b70a603f5aa4bb715aae2044b84dbdd9c8e\",\n          \"basis\": \"observed\",\n          \"quote\": \"pub fn add(a: i32, b: i32) -> i32 { a + b }\"\n        }\n      ]\n    },\n    {\n      \"task_key\": \"tmp:001\",\n      \"path\": \"tests/arithmetic.rs\",\n      \"domains\": [\n        \"quality\"\n      ],\n      \"traces\": [\n        \"R-CON-001\"\n      ],\n      \"reason\": \"Verifies the function's correctness and overflow handling via tests.\",\n      \"question_refs\": [],\n      \"citations\": [\n        {\n          \"path\": \"CONVENTIONS.md\",\n          \"sha256\": \"9c2f9fdcd03594c3c480e741c7b0311d8d172f46e92523fc91de53fdc6611c65\",\n          \"basis\": \"observed\",\n          \"quote\": \"Use Rust integration tests and the exact contract signatures.\"\n        }\n      ]\n    }\n  ],\n  \"questions\": []\n}",
+          "issues": [],
+          "error": null
+        }
+      ]
+    },
+    {
+      "path": "project/.qboot/log/calls/20261109T225213-assurance-classification-reviewer-01M71865G1DWV3FRJJAF3GQKKE.json",
+      "sha256": "529e3e632dfa9dc7c842a6d5b93b87e0a88167cac251aba32fe5ecfa96af3788",
+      "role": "assurance-classification-reviewer",
+      "view": "classification_literal",
+      "status": "ok",
+      "parsed": {
+        "findings": [],
+        "lens": "faithfulness"
+      },
+      "error_code": null,
+      "attempts": [
+        {
+          "usage": {
+            "prompt_tokens": 4215,
+            "completion_tokens": 12,
+            "estimated": false
+          },
+          "raw": "{\"lens\":\"faithfulness\",\"findings\":[]}",
+          "issues": [],
+          "error": null
+        }
+      ]
+    },
+    {
+      "path": "project/.qboot/log/calls/20261109T225220-assurance-classification-reviewer-01M7186CW3G3D2KJWYB66ZVPN1.json",
+      "sha256": "8f60fd2c0119f4672deabf4b005a287cb3f28cf081b53caec3910bd0f565d186",
+      "role": "assurance-classification-reviewer",
+      "view": "classification_literal",
+      "status": "ok",
+      "parsed": {
+        "findings": [
+          {
+            "claim": "The surface for tests/arithmetic.rs cites CONVENTIONS.md but omits the approved contract source that defines the specific overflow behaviors (panic vs. wrap) being tested. The test intentions in the design explicitly cover AC1 and trace R-CON-001, which is defined in docs/contracts/arithmetic.md. C\u4ec5",
+            "evidence": {
+              "against": "design.test_intentions[1].then: \"The function panics.\" and design.test_intentions[2].then: \"The function returns the wrapped sum.\" which derive from docs/contracts/arithmetic.md quote: \"panic if Rust\\",
+              "excerpt": "citations:[{\"basis\":\"observed\",\"path\":\"CONVENTIONS.md\",\"quote\":\"Use Rust integration tests and the exact contract signatures.\"}]",
+              "kind": "contradiction"
+            },
+            "severity": "major"
+          }
+        ],
+        "lens": "gaps"
+      },
+      "error_code": null,
+      "attempts": [
+        {
+          "usage": {
+            "prompt_tokens": 4216,
+            "completion_tokens": 192,
+            "estimated": false
+          },
+          "raw": "{\"lens\":\"gaps\",\"findings\":[{\"severity\":\"major\",\"claim\":\"The surface for tests/arithmetic.rs cites CONVENTIONS.md but omits the approved contract source that defines the specific overflow behaviors (panic vs. wrap) being tested. The test intentions in the design explicitly cover AC1 and trace R-CON-001, which is defined in docs/contracts/arithmetic.md. C\u4ec5\",\"evidence\":{\"kind\":\"contradiction\",\"excerpt\":\"citations:[{\\\"basis\\\":\\\"observed\\\",\\\"path\\\":\\\"CONVENTIONS.md\\\",\\\"quote\\\":\\\"Use Rust integration tests and the exact contract signatures.\\\"}]\",\"against\":\"design.test_intentions[1].then: \\\"The function panics.\\\" and design.test_intentions[2].then: \\\"The function returns the wrapped sum.\\\" which derive from docs/contracts/arithmetic.md quote: \\\"panic if Rust\\\\\"\n}\n}\n]\n}",
+          "issues": [],
+          "error": null
+        }
+      ]
+    },
+    {
+      "path": "project/.qboot/log/calls/20261109T225234-assurance-critic-corrector-01M7186TD4G48EHWB617VY3PJA.json",
+      "sha256": "bfef525795c54d9570b0c9bace04803faca37cc455da8a2eb982f7fc08027a2c",
+      "role": "assurance-critic-corrector",
+      "view": null,
+      "status": "failed",
+      "parsed": null,
+      "error_code": "model.input_budget",
+      "attempts": [
+        {
+          "usage": {
+            "prompt_tokens": 4409,
+            "completion_tokens": 104,
+            "estimated": false
+          },
+          "raw": "{\"replacement\":{\"against\":\"design.test_intentions[1].then: \\\"The function panics.\\\" and design.test_intentions[2].then: \\\"The function returns the wrapped sum.\\\" which derive from docs/contracts/arithmetic.md quote: \\\"panic if Rust overflow checks are enabled and wrap if they are disabled.\\\"\",\"excerpt\":\"citations:[{\\\"basis\\\":\\\"observed\\\",\\\"path\\\":\\\"CONVENTIONS.md\\\",\\\"quote\\\":\\\"Use Rust integration tests and the exact contract signatures.\\\"}]\",\"kind\":\"contradiction\"}}",
+          "issues": [
+            {
+              "path": "/replacement",
+              "message": "field correction violates the complete original schema"
+            }
+          ],
+          "error": "output failed semantic checks"
+        },
+        {
+          "usage": null,
+          "raw": "",
+          "issues": [],
+          "error": "the complete request needs 6113 input tokens but this task allows 6000; split the task or its review unit"
+        }
+      ]
+    }
+  ],
+  "independent_conclusion": "The author assigns quality to both planned arithmetic surfaces and preserves R-CON-001. Faithfulness returns no findings. Gaps raises a potentially relevant citation concern but its purported quotes are not literal source/candidate excerpts: they contain field labels and an incomplete source sentence. Native literal view prevents missing_id but does not ensure truthful literal evidence. The fresh correction changes the selected evidence to a value rejected by the complete original schema; its retry stops before HTTP at 6113 > 6000. The engine retains the unreviewed outcome. No successful correction, all-five-review completion, fresh parent or whole-feature qualification is claimed. Do not resample unchanged source to seek a pass.",
+  "proxy_summary": {
+    "replay_attempts": 13,
+    "live_http_attempts": 4,
+    "unconsumed_parent_attempts": 0,
+    "errors": []
+  },
+  "source_verification": {
+    "inputs": 588,
+    "allMatch": true,
+    "elapsed_s": 68.18965812498936
+  },
+  "runtime_after": {
+    "models": []
+  }
+}

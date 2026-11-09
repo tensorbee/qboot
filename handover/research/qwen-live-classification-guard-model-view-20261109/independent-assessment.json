@@ -1,0 +1,11 @@
+{
+  "result": "prerequisite_stopped_before_live_classification",
+  "fresh_qwen_http_attempts": 0,
+  "historical_parent_http_attempts": 10,
+  "stop": "too_large",
+  "detail": "Historical gaps critic first response has nonliteral evidence. With one complete observed guard, its correction request needs 6203 tokens and refuses before HTTP at the unchanged 6000 limit. Five historical parent attempts remain unconsumed. No fresh model assessment or guard-bearing positive result is claimed.",
+  "source_inputs": 570,
+  "all_source_hashes_match": true,
+  "runtime": "No model allocation was loaded; supervisor preserved/released owned state.",
+  "next_diagnostic": "Use exact final actual responses from each historical parent call as labelled fixtures, including unchanged major findings. This isolates fresh classification without replaying or qualifying historical retry protocol. It is not new parent review or whole-flow success."
+}

@@ -1,0 +1,25 @@
+{
+  "call_id": "01M714DXK6A3W6HRZS6ZVWGZWY",
+  "candidate": {
+    "edits": [
+      {
+        "path": "crates/qboot-core/src/review/critic_refinement.rs",
+        "replacements": [
+          {
+            "new": "fn packet(\n    lens: &str,\n    artifact: &Value,\n    response: &Value,\n    plan: &edits::Plan,\n) -> Result<Value, CoreError> {\n    Ok(json!({\"lens\":lens,\"candidate\":artifact,\"selected_field\":plan.model_field_view(response)?}))\n}\n\nfn constrained_packet(\n    lens: &str,\n    artifact: &Value,\n    response: &Value,\n    plan: &edits::Plan,\n    context: &EvidenceContext,\n) -> Result<Value, CoreError> {\n    let mut base = packet(lens, artifact, response, plan)?;\n    let path = plan.path()?;\n    if !path.ends_with(\"/evidence\") {\n        return Ok(base);\n    }\n    let selected_field = base\n        .get_mut(\"selected_field\")\n        .and_then(Value::as_object_mut)\n        .ok_or_else(|| CoreError::Refused(\"selected_field must be an object\"))?;\n    if selected_field.contains_key(\"eligible_ids\") {\n        return Err(CoreError::Refused(\n            \"selected_field already contains eligible_ids; refusing to overwrite engine metadata\",\n        ));\n    }\n    let finding = selected_field\n        .get(\"finding\")\n        .and_then(Value::as_object)\n        .ok_or_else(|| CoreError::Refused(\"selected_field.finding must be an object\"))?;\n    let kind = finding\n        .get(\"evidence\")\n        .and_then(Value::as_object)\n        .and_then(|e| e.get(\"kind\"))\n        .and_then(Value::as_str);\n    if kind != Some(\"missing_id\") {\n        return Ok(base);\n    }\n    let eligible: BTreeSet<String> = context\n        .in_scope\n        .iter()\n        .chain(context.active_ids.iter())\n        .filter(|id| !context.cited.contains(*id))\n        .cloned()\n        .collect();\n    let ids: Vec<Value> = eligible.iter().map(|id| Value::String(id.clone())).collect();\n    selected_field.insert(\"eligible_ids\".to_string(), Value::Array(ids));\n    Ok(base)\n}\n",
+            "old": "fn packet(\n    lens: &str,\n    artifact: &Value,\n    response: &Value,\n    plan: &edits::Plan,\n) -> Result<Value, CoreError> {\n    Ok(json!({\"lens\":lens,\"candidate\":artifact,\"selected_field\":plan.model_field_view(response)?}))\n}\n"
+          }
+        ],
+        "source_sha256": "433c3413013947dfe8f5b0a65580a06aad7be3cb7e8a50083ca263d6ae9fc478"
+      }
+    ]
+  },
+  "output_attempts": 1,
+  "scope": "Developer-scoped JSON coding response only. Not Engine plan execution, reviewed acceptance or authority. Primary review and frozen tests still required.",
+  "transport_retries": 0,
+  "usage": {
+    "completion_tokens": 715,
+    "estimated": false,
+    "prompt_tokens": 1953
+  }
+}

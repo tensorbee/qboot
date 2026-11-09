@@ -1,0 +1,22 @@
+{
+  "result": "one_fresh_wrong_correction_rejected_then_bounded_retry_stopped",
+  "scope": "Exact original historical parent final responses plus original classifier/first two critics replayed unchanged. Only one corrector HTTP attempt is fresh; no fresh author/initial critic or whole-flow success.",
+  "replayed_fixture_attempts": 16,
+  "fresh_corrector_http_attempts": 1,
+  "first_request_estimated_tokens": 5942,
+  "actual_prompt_tokens": 4485,
+  "actual_completion_tokens": 36,
+  "actual_response": {
+    "replacement": {
+      "kind": "missing_id",
+      "id": "R-CON-001"
+    }
+  },
+  "independent_verdict": "Incorrect: R-CON-001 is already cited in the candidate. Engine semantic admission rejects it without changing the original claim/severity/kind or candidate.",
+  "second_request_estimated_tokens": 6168,
+  "second_http_sent": false,
+  "all_574_source_inputs_match": true,
+  "elapsed_s": 34.000985041988315,
+  "owned_model_released": true,
+  "next": "Expose exact engine-derived eligible IDs for this field; the current set is empty. Preserve source text, candidate, whole finding, facts, original retry limits and all failed evidence. This is improved task specification, not a passing regrade."
+}

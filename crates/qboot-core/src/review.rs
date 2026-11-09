@@ -1042,7 +1042,7 @@ fn stage_lens_instructions(kind: &str, lens: &str) -> &'static str {
                 "Do domains and reasons follow cited behaviour, using the defined domain meanings and preserving source obligations?"
             }
             "gaps" => {
-                "Is any planned task/path, relevant domain, trace or required linked question omitted?"
+                "Any missing task/path, domain, requirement trace or owner question? Fixed schema rules are not owner decisions."
             }
             "scope" => {
                 "Check every planned task/path; domains follow cited behaviour, not registry coverage. Add no writes, policy decisions, skill/guard coverage, proof, approval or execution."

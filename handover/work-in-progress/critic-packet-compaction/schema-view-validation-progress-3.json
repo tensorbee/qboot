@@ -1,0 +1,17 @@
+[
+  {
+    "log": "model-schema-view-suite-3.log",
+    "exit": 0,
+    "elapsed_s": 136.6617981250165
+  },
+  {
+    "log": "schema-view-runtime-green.log",
+    "exit": 0,
+    "elapsed_s": 62.89322241701302
+  },
+  {
+    "log": "schema-view-refinement-controls.log",
+    "exit": 0,
+    "elapsed_s": 32.28442387501127
+  }
+]

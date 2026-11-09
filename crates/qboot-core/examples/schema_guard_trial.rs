@@ -1,8 +1,8 @@
 //! Developer-scoped Qwen coding probe using qboot's client and exact-edit schema.
 //! Does not execute a qboot plan, apply edits or confer managed-project authority.
 use qboot_model::{
-    CallLimits, Capabilities, ChatRequest, Client, EventSink, Issue, ModelConfig, SchemaStore,
-    SemanticValidator, ServerProfile,
+    AttemptBudget, CallLimits, Capabilities, ChatRequest, Client, EventSink, Issue, ModelConfig,
+    SchemaStore, SemanticValidator, ServerProfile,
 };
 use serde_json::{Value, json};
 use std::{io::Write, path::Path, sync::Arc};
@@ -30,7 +30,7 @@ impl SemanticValidator<Value> for Scope {
         } else {
             vec![Issue::new(
                 "/edits",
-                "Return one exact function replacement with the supplied file path/hash and full old text; no files, dispute or other edits.",
+                "Return one exact scoped replacement with the supplied file path/hash and full old text; no files, dispute or other edits.",
             )]
         }
     }
@@ -71,6 +71,19 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
         Arc::new(SchemaStore::builtin()?),
     )?
     .with_log_dir(out.join("calls"));
+    // Manual independent-review feedback can consume only a recorded remainder.
+    // The model client also clamps this to its unchanged configured ceilings.
+    let configured = client.attempt_budget();
+    let budget: AttemptBudget = input
+        .get("attempt_budget")
+        .map(|v| serde_json::from_value(v.clone()))
+        .transpose()?
+        .unwrap_or(configured);
+    if budget.output_attempts > configured.output_attempts
+        || budget.transport_retries > configured.transport_retries
+    {
+        return Err("diagnostic remaining attempts cannot exceed original client ceilings".into());
+    }
     let request = ChatRequest {
         role: "implementer".into(),
         system: input["system"].as_str().ok_or("missing system")?.into(),
@@ -80,15 +93,20 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
         max_tokens: 1800,
     };
     let result = client
-        .chat_json_with_limits::<Value>(
+        .chat_json_with_attempt_budget::<Value>(
             request,
             &Scope(input["scope"].clone()),
             &EventSink::none(),
             CancellationToken::new(),
             CallLimits {
-                scope: Some("developer-schema-guard-only"),
+                scope: Some(
+                    input["scope_id"]
+                        .as_str()
+                        .unwrap_or("developer-schema-guard-only"),
+                ),
                 input_tokens: Some(6000),
             },
+            budget,
         )
         .await;
     match result {

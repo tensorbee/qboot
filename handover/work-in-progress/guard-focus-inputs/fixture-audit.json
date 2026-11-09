@@ -1,0 +1,6 @@
+{
+  "baseline": "e73b4880edb1f104baddd5c01cd3da788c131123",
+  "exports": 45,
+  "differences": "SHA256 text or hash-keyed order only; all other values identical",
+  "fixture_sha256": "7a9f3841299cc395bc526637d83f1b60e6cf497d77334410b2194e814e19e5c4"
+}

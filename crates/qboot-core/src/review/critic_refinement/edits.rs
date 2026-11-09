@@ -184,6 +184,71 @@ impl Plan {
         )
     }
 
+    pub(super) fn model_field_view(&self, response: &Value) -> Result<Value, CoreError> {
+        if crate::review::artifact_hash(response) != self.response_hash {
+            return Err(refused("response hash mismatch"));
+        }
+        let full = self.field_view(response)?;
+        let expected_keys = BTreeSet::from([
+            "view",
+            "finding",
+            "path",
+            "current_value",
+            "errors",
+            "allowed_action",
+        ]);
+        let keys: BTreeSet<&str> = full
+            .as_object()
+            .ok_or_else(|| refused("field view not an object"))?
+            .keys()
+            .map(|k| k.as_str())
+            .collect();
+        if keys != expected_keys {
+            return Err(refused("field view shape mismatch"));
+        }
+        if full["view"]
+            != Value::String("one current finding, not a complete actual response".to_owned())
+        {
+            return Err(refused("view caption mismatch"));
+        }
+        let path = self.path()?;
+        let finding_path = path.split('/').take(3).collect::<Vec<_>>().join("/");
+        let relative = path
+            .strip_prefix(&finding_path)
+            .ok_or_else(|| refused("path does not start with finding prefix"))?;
+        let finding = &full["finding"];
+        let selected = finding
+            .pointer(relative)
+            .ok_or_else(|| refused("selected pointer missing in finding"))?;
+        if full["current_value"] != *selected {
+            return Err(refused("current_value differs from selected value"));
+        }
+        let errors = full["errors"]
+            .as_array()
+            .ok_or_else(|| refused("errors not an array"))?;
+        let mut compact_errors = Vec::with_capacity(errors.len());
+        for err in errors {
+            let s = err
+                .as_str()
+                .ok_or_else(|| refused("error entry not a string"))?;
+            if s.starts_with("Evidence does not verify:")
+                && s.ends_with(" Use exact text from this unit or a permitted active ID/current check. Preserve valid findings and their severity; this retry requests admissible evidence, not a passing verdict.")
+            {
+                let suffix = " Use exact text from this unit or a permitted active ID/current check. Preserve valid findings and their severity; this retry requests admissible evidence, not a passing verdict.";
+                let fact = &s[..s.len() - suffix.len()];
+                compact_errors.push(Value::String(fact.to_owned()));
+            } else {
+                compact_errors.push(err.clone());
+            }
+        }
+        Ok(serde_json::json!({
+            "finding": full["finding"],
+            "path": full["path"],
+            "errors": compact_errors,
+            "allowed_action": full["allowed_action"],
+        }))
+    }
+
     /// The wire reply has no IDs or paths. Only the engine derives this edit.
     pub(super) fn apply_field(&self, response: &Value, wire: &Value) -> Result<Value, CoreError> {
         self.path()?;

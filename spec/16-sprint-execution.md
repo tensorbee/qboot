@@ -358,3 +358,101 @@ Old records without the gate cannot be silently upgraded into usable decisions.
 This adds no code, promotion, plan or execution authority and changes no legacy
 artifact-kind review thresholds. Apply the same principle when guard applicability
 production is implemented; no placeholder guard producer is introduced here.
+
+## Engine metadata in bounded assurance views
+
+The classification-only v3 assurance model view retains every source text, citation identity, design,
+task, guard definition and observed byte/mode population. Full originals remain
+in the held capability and private proposal, bound by their exact source versions
+and canonical record/input checks. The combined original-input digest is checked
+before omission from the model wire; it is engine bookkeeping, not a source citation.
+Opaque producer publication handles and duplicate engine scope/protocol captions
+stay engine-held. Redundant missing-registry lists are omitted only when they
+match the explicit registry-row presence states. Fixed planned-write/unclassified
+annotations and registry warning captions may be omitted; declarations, paths,
+new-file facts and all domain values remain. Guard proof is encoded as
+not_established, never as a passing result. Canonical question provenance stays
+when question rows exist. Unknown annotations or inconsistent presence refuse
+instead of disappearing. Reopening reconstructs the exact view from originals.
+The older complete-assurance producer retains its original model view.
+Consolidated whole-classification fixed guidance retains the original domain meanings,
+severity, literal evidence, framed unanswered owner questions and every required
+lens, including with custom prompts. No review threshold changes.
+
+PrepareFeatureGuardInputs is an internal read-only inspection, not applicability.
+Resolve exact retained story/design/task/classification parents, one task/path and
+one existing observed guard. Preserve the full surface packet and whole-task
+obligations; add a guard pointer, complete row hash and separately named canonical
+definition hash. No definition hash is a checker-file hash or proof. Count the full
+borrowed envelope before cloning, preserving the 256 KiB and 6,000-token limits
+and lower requested limits. Missing IDs, stale bytes/modes or over-budget inputs
+refuse. Read-only and writable inspection never recovers, reloads state, allocates
+IDs, repairs modes, writes files or calls a model. A known catalogue cannot be
+silently replaced with legacy authority. No unfinished UI action is exposed.
+Guard applicability author/review, fixture meaning, promotion, proof and complete
+assurance composition remain separate requirements.
+
+
+## Lossless bounded critic correction views
+
+Version-6 compound critic records bind the actual compact model packet alongside
+the complete original response, full private field view, plan and original source
+witnesses. The original field-view API remains complete. Model projection checks
+the original response hash, exact own envelope keys/caption and equality of the
+selected value with its canonical pointer inside the complete finding. It may omit
+the duplicate selected value and the exact own descriptive caption. For recognized
+evidence errors only, it may omit the exact repeated retry-instruction suffix;
+mandatory system guidance retains those instructions. Every error fact, path,
+action, complete finding, candidate and original source remains unchanged. Unknown
+error text stays intact; unknown shapes/captions or mismatched pointers refuse.
+Replay reconstructs the same projection and original plan rather than upgrading
+old records. No claim, severity, evidence kind, owner answer, retry allowance or
+6,000-token complete-request bound changes. Oversized requests still stop before
+HTTP. This projection grants no new correction, promotion or execution authority.
+
+
+Classification missing-ID evidence uses the same active requirement vocabulary as
+the author precheck. Acceptance criteria remain active source facts and can be
+quoted, but they cannot become missing requirement traces or an owner choice to
+change the fixed schema. Bind this narrower in-scope set on production and replay;
+keep global active IDs and all source text intact. Named question units retain
+independent empty missing-ID scope. Preserve every critic's original severity,
+claims and bounded correction rules. Gaps guidance makes this fixed schema boundary
+explicit; operator questions still require real unresolved owner decisions.
+
+
+For a selected missing-ID evidence field, the actual correction packet also shows
+eligible_ids: the complete sorted intersection of active and in-scope IDs minus
+all IDs already cited by the candidate. Empty is explicit. The model must use one
+of those IDs or return cannot_correct; these are existing evidence constraints,
+not owner decisions or a new power to change a claim. Preserve complete sources,
+candidate, finding and every other field. Other evidence kinds and selected fields
+retain their base packet exactly. Hash/replay bind the actual constrained packet;
+never overwrite an occupied engine metadata namespace. Original attempt/transport
+allowances and complete 6,000-token request checks still apply.
+
+
+### Per-call generation views for already-inadmissible evidence forms
+
+The model client may select a registered, typed schema view for a single bounded
+call. `ClassificationLiteral` belongs only to `feature_assurance_findings` and
+retains its constraints while allowing excerpt/contradiction evidence.
+`CriticRefusal` belongs only to `feature_critic_correction` and retains the original
+`cannot_correct` string constraints. Reject incompatible pairs or missing view
+schemas before HTTP. Native transport sends the view schema; prompt-only transport
+shows it. Each attempt logs the exact wire request, and optional `schema_view` in
+the call log defaults to absent for older records.
+
+The canonical request schema, semantic validator, roles, source material, lower
+configured input limits, output attempts and transport retries remain authoritative.
+A generation view cannot admit a response rejected by those checks. A server that
+ignores the view follows the same canonical validation and bounded repair path.
+Views are local to one call and must not affect later calls.
+
+A classification critic receives the literal view only when the exact set of
+active, in-scope, uncited requirement IDs is empty and there are no current failing
+checks. Otherwise all original evidence alternatives remain available. A selected
+missing-ID evidence correction receives the refusal view only when its exact
+`eligible_ids` array is empty. The engine still makes a real model call; it must not
+manufacture a refusal. A grammar-constrained refusal is not independent discovery,
+a passing review, approval, guard proof or execution authority.

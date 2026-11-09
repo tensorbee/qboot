@@ -15,10 +15,15 @@ impl AssuranceInputs<'_, '_, '_, '_, '_> {
             &render_classifications(value),
             &inputs,
             &self.tasks.design.packet.review_ids(),
-            None,
+            Some(&self.active_requirements()),
             &ledger.scope,
         );
-        review::augment_literal_evidence(&mut evidence, value, Some(&self.model_inputs()?), None);
+        review::augment_literal_evidence(
+            &mut evidence,
+            value,
+            Some(&self.classification_model_inputs()?),
+            None,
+        );
         Ok(evidence)
     }
     fn validate_classification_review(
@@ -163,7 +168,7 @@ impl AssuranceInputs<'_, '_, '_, '_, '_> {
             task_path: self.tasks.path().into(),
             task_hash: self.tasks.hash().into(),
             inputs: self.body().clone(),
-            model_inputs: self.model_inputs()?,
+            model_inputs: self.classification_model_inputs()?,
             candidate,
             ledger,
             blockers,
@@ -226,7 +231,7 @@ impl<'tasks, 'design, 'packet, 'story, 'project>
             || proposal.task_path != self.tasks.path()
             || proposal.task_hash != self.tasks.hash()
             || proposal.inputs != *self.body()
-            || proposal.model_inputs != self.model_inputs()?
+            || proposal.model_inputs != self.classification_model_inputs()?
             || proposal.ledger.run_id != run
             || proposal.blockers != self.classification_blockers(proposal.candidate.as_ref(), true)
             || serde_json::to_vec_pretty(&proposal).map_err(|e| fail(e.to_string()))? != file.bytes

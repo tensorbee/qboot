@@ -1,0 +1,6 @@
+{
+  "owned_path": "/private/var/folders/n9/76v1nks11xnf4m09p5hsnrsm0000gn/T/qboot-critic-view-pixel-qa-pxknxilz",
+  "package": "Pillow==12.0.0",
+  "install_exit": 0,
+  "purpose": "Diagnostic RGB comparison of existing UI screenshots; remove this environment after QA."
+}

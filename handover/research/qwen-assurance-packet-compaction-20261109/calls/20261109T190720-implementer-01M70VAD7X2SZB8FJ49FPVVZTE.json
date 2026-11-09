@@ -1,0 +1,488 @@
+{
+  "call_id": "01M70VAD7X2SZB8FJ49FPVVZTE",
+  "scope": "developer-assurance-packet-compaction-only",
+  "input_limit_tokens": 6000,
+  "role": "implementer",
+  "schema": "code_change_exact",
+  "model": "qwen3.8:27b",
+  "base_url": "http://127.0.0.1:11434/v1",
+  "started_at": "2026-11-09T19:07:20.701994Z",
+  "status": "ok",
+  "error_code": null,
+  "attempts": [
+    {
+      "attempt": 1,
+      "request": {
+        "max_tokens": 1800,
+        "messages": [
+          {
+            "content": "You implement one small task so that its frozen tests pass and the project's checks\nstay green.\n\n- Implement exactly the contract; do not change signatures.\n- Never edit test files. They are fixed. Omit frozen test files from the output\n  entirely, even if you would return their contents unchanged.\n- Handle the error cases the contract names; no `unwrap`, `TODO` or placeholder code.\n- Only touch files listed in the task card.\n- Return complete contents only for implementation files you are authorised to\n  change, not patches, and a one-line `summary`.\n- `files` is a JSON array of objects with `path` and `content`, never a map keyed\n  by filename. Do not echo read-only files from the input.\n\nOutput one JSON object matching the schema. No other text.\nDeveloper-scoped coding control: the production exact-edit protocol below is reused as a constrained instruction, not as approval or execution of a qboot plan.\n\nThe engine selected the approved exact-edit protocol for this task. This overrides the default whole-file-only output instruction for scoped existing files: use edits with path, source_sha256 and exact old/new replacements. Full-file outputs remain available for declared new files. Follow the pinned literal scope and schema; never return a scoped file in files.",
+            "role": "system"
+          },
+          {
+            "content": "{\"api_facts\":[\"serde_json::to_string(&body) returns compact JSON as Result<String, serde_json::Error>; it preserves every JSON value and string. Existing code already uses serde_json compact serialization for borrowed byte counting and final surface packets.\",\"The current to_string_pretty count rejects one complete observed guard at 6828 estimated tokens against the unchanged 6000 cap. Packet JSON indentation is representation, not normative source text. The complete model requests keep their separate 6000-token check.\"],\"frozen_tests\":{\"path\":\"crates/qboot-core/tests/feature_assurance_classifications/guard_focus.rs\",\"selected_complete_test\":\"async fn complete_assurance_budget_uses_compact_json_without_losing_guard_sources() {\\n    let f = fixture(setup, |_, _| vec![]).await;\\n    let mut before = std::collections::BTreeMap::new();\\n    tree(f.dir.path(), f.dir.path(), &mut before);\\n    let project = Project::load(f.dir.path()).unwrap();\\n    let owner = ApprovedStory::resolve(&project, \\\"STORY-001\\\").unwrap();\\n    let packet = owner.packet(12000).unwrap();\\n    let design = packet\\n        .retained_draft(&f.design_run, &f.design_hash)\\n        .unwrap();\\n    let tasks = design.retained_tasks(&f.tasks_run, &f.tasks_hash).unwrap();\\n    let inputs = tasks\\n        .assurance_inputs(6000)\\n        .expect(\\\"A complete compact guard packet must fit without increasing the hard limit.\\\");\\n    let compact = inputs.body().to_string();\\n    assert_eq!(\\n        inputs.tokens(),\\n        qboot_model::tokens::estimate(&compact).tokens\\n    );\\n    assert!(inputs.tokens() <= 6000);\\n    assert!(\\n        qboot_model::tokens::estimate(&serde_json::to_string_pretty(inputs.body()).unwrap()).tokens\\n            > 6000\\n    );\\n    assert_eq!(inputs.body()[\\\"feature_sources\\\"], *packet.body());\\n    assert_eq!(inputs.body()[\\\"tasks\\\"], input_fixture()[\\\"tasks\\\"]);\\n    assert_eq!(inputs.body()[\\\"design\\\"], input_fixture()[\\\"design\\\"]);\\n    let registry: Value = toml::from_str(\\n        &fs::read_to_string(f.dir.path().join(\\\".qboot/guards/registry.toml\\\")).unwrap(),\\n    )\\n    .unwrap();\\n    let guard = &inputs.body()[\\\"guards\\\"][0];\\n    assert_eq!(guard[\\\"definition\\\"], registry[\\\"guards\\\"][0]);\\n    for field in [\\n        \\\"observed_subjects\\\",\\n        \\\"positive_inputs\\\",\\n        \\\"negative_inputs\\\",\\n        \\\"checker_inputs\\\",\\n        \\\"trigger_inputs\\\",\\n    ] {\\n        assert_eq!(guard[field].as_object().unwrap().len(), 1, \\\"{field}\\\");\\n    }\\n    assert_eq!(\\n        serde_json::from_str::<Value>(&compact).unwrap(),\\n        *inputs.body()\\n    );\\n    assert!(tasks.assurance_inputs(inputs.tokens() - 1).is_err());\\n    assert!(tasks.assurance_inputs(0).is_err());\\n    assert_eq!(\\n        tasks.assurance_inputs(inputs.tokens()).unwrap().body(),\\n        inputs.body()\\n    );\\n    assert!(tasks.assurance_inputs(u32::MAX).unwrap().tokens() <= 6000);\\n    let mut after = std::collections::BTreeMap::new();\\n    tree(f.dir.path(), f.dir.path(), &mut after);\\n    assert_eq!(before, after);\\n    assert_eq!(f.server.requests().len(), 12);\\n    assert_eq!(f.server.remaining(), 0);\\n    assert!(f.server.failures().is_empty());\\n    f.unchanged();\\n}\\n\",\"sha256\":\"161ce6ded0dafdc405b20992367f2f582893f42bf6ed98bf64225dd51e9d35bf\"},\"goal\":\"Count the complete assurance JSON packet in its compact serialized representation, without dropping or changing any values.\",\"id\":\"developer-assurance-packet-compaction-only\",\"qualification\":\"Developer-scoped helper using qboot client/exact-edit schema, not qboot-generated task boundaries, approved plan execution or whole-feature success. Independent review and frozen tests remain mandatory.\",\"red_evidence\":\"compact-packet-red.log: the frozen complete-guard regression fails at runtime with OverBudget tokens 6828, budget 6000. The underlying guard input command is not yet implemented; do not claim that later stage is green.\",\"requirements\":[\"Change only the supplied complete Rust statement, including its exact trailing newline. Return one edits entry and one replacement matching the supplied path, file SHA256 and old string exactly. No files or dispute.\",\"Serialize the whole existing body as compact JSON rather than pretty JSON. Keep the same error mapping and the original MAX_BYTES, MAX_TOKENS, lower requested budgets and every following check.\",\"Do not project, summarize, truncate, trim or remove any field or source text. Do not change body construction, signatures, tests, caps, policy or dependencies.\",\"Copy the exact old statement including its newline; replace only the serialization operation. New statement must preserve valid Rust and end with one newline.\"],\"source_scope\":{\"old\":\"        let text = serde_json::to_string_pretty(&body).map_err(|e| fail(e.to_string()))?;\\n\",\"path\":\"crates/qboot-core/src/feature_design/proposal/tasks/retained/assurance.rs\",\"source_sha256\":\"8ecd5b61ff936b4698f22497efb9aed752d7fbe9376a588248e7c2396f3e592f\",\"utf8_byte_offset\":5641}}",
+            "role": "user"
+          }
+        ],
+        "model": "qwen3.8:27b",
+        "reasoning_effort": "none",
+        "response_format": {
+          "json_schema": {
+            "name": "code_change_exact",
+            "schema": {
+              "anyOf": [
+                {
+                  "additionalProperties": false,
+                  "anyOf": [
+                    {
+                      "properties": {
+                        "files": {
+                          "minItems": 1
+                        }
+                      },
+                      "required": [
+                        "files"
+                      ]
+                    },
+                    {
+                      "properties": {
+                        "edits": {
+                          "minItems": 1
+                        }
+                      },
+                      "required": [
+                        "edits"
+                      ]
+                    }
+                  ],
+                  "not": {
+                    "required": [
+                      "dispute"
+                    ]
+                  },
+                  "properties": {
+                    "edits": {
+                      "items": {
+                        "additionalProperties": false,
+                        "properties": {
+                          "path": {
+                            "description": "Relative to the project root; must be in the task card's files or declared new.",
+                            "maxLength": 200,
+                            "pattern": "^[^/][^:*?\"<>|]*$",
+                            "type": "string"
+                          },
+                          "replacements": {
+                            "items": {
+                              "additionalProperties": false,
+                              "properties": {
+                                "new": {
+                                  "maxLength": 6000,
+                                  "type": "string"
+                                },
+                                "old": {
+                                  "maxLength": 6000,
+                                  "minLength": 1,
+                                  "type": "string"
+                                }
+                              },
+                              "required": [
+                                "old",
+                                "new"
+                              ],
+                              "type": "object"
+                            },
+                            "maxItems": 32,
+                            "minItems": 1,
+                            "type": "array"
+                          },
+                          "source_sha256": {
+                            "pattern": "^[0-9a-f]{64}$",
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "path",
+                          "source_sha256",
+                          "replacements"
+                        ],
+                        "type": "object"
+                      },
+                      "maxItems": 8,
+                      "type": "array"
+                    },
+                    "files": {
+                      "items": {
+                        "additionalProperties": false,
+                        "properties": {
+                          "content": {
+                            "description": "The whole file, not a patch.",
+                            "maxLength": 60000,
+                            "type": "string"
+                          },
+                          "path": {
+                            "description": "Relative to the project root; must be in the task card's files or declared new.",
+                            "maxLength": 200,
+                            "pattern": "^[^/][^:*?\"<>|]*$",
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "path",
+                          "content"
+                        ],
+                        "type": "object"
+                      },
+                      "maxItems": 12,
+                      "type": "array"
+                    },
+                    "summary": {
+                      "description": "One line for the attempt ledger: what changed and why.",
+                      "maxLength": 300,
+                      "type": "string"
+                    }
+                  },
+                  "title": "Code change with explicitly approved exact edit scope; compatible full-file and dispute results",
+                  "type": "object"
+                },
+                {
+                  "additionalProperties": false,
+                  "properties": {
+                    "dispute": {
+                      "additionalProperties": false,
+                      "description": "Repairer only: instead of changing code, dispute one frozen test.",
+                      "properties": {
+                        "reason": {
+                          "maxLength": 300,
+                          "minLength": 1,
+                          "type": "string"
+                        },
+                        "ruling": {
+                          "description": "Set only by the test auditor.",
+                          "enum": [
+                            "upheld",
+                            "rejected"
+                          ]
+                        },
+                        "spec_excerpt": {
+                          "description": "Exact words of the AC or contract the test misreads.",
+                          "maxLength": 300,
+                          "type": "string"
+                        },
+                        "spec_ref": {
+                          "description": "What review evidence may cite (spec/15 §5): a trace id, a story acceptance criterion (STORY-NNN/AC1), or a state transition (transition:<diagram>/<id>).",
+                          "pattern": "^(R-(VIS|ARC|CON|BLG|STY)-[0-9]{3}|A-((VIS|ARC|CON|BLG|STY)-[0-9]{3}|INTAKE-I[0-9]{1,2})|ADR-[0-9]{4}|STORY-[0-9]{3}/AC[0-9]{1,2}|transition:[a-z][a-z0-9-]{0,47}/[a-z][a-z0-9_-]{0,31})$",
+                          "type": "string"
+                        },
+                        "test_name": {
+                          "maxLength": 100,
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "test_name",
+                        "spec_ref",
+                        "reason"
+                      ],
+                      "title": "Repairer output when a frozen test is believed wrong (spec/15 §4.3); also the test auditor's ruling",
+                      "type": "object"
+                    },
+                    "edits": {
+                      "maxItems": 0
+                    },
+                    "files": {
+                      "maxItems": 0
+                    },
+                    "summary": {
+                      "description": "One line for the attempt ledger: what changed and why.",
+                      "maxLength": 300,
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "dispute"
+                  ],
+                  "title": "Code change with explicitly approved exact edit scope; compatible full-file and dispute results",
+                  "type": "object"
+                }
+              ],
+              "title": "Code change with explicitly approved exact edit scope; compatible full-file and dispute results"
+            },
+            "strict": true
+          },
+          "type": "json_schema"
+        },
+        "stream": true,
+        "stream_options": {
+          "include_usage": true
+        },
+        "temperature": 0.20000000298023224,
+        "top_p": 0.8999999761581421
+      },
+      "raw": "{\n  \"edits\": [\n    {\n      \"path\": \"crates/qboot-core/src/feature_design/proposal/tasks/retained/assurance.rs\",\n      \"source_sha256\": \"8ecd5b61ff936b4698f22497efb9aed752d7fbe9376a588248e7c2396f3e592f\",\n      \"old\": \"        let text = serde_json::to_string_pretty(&body).map_err(|e| fail(e.to_string()))?;\\n\",\n      \"new\": \"        let text = serde_json::to_string(&body).map_err(|e| fail(e.to_string()))?;\\n\"\n    }\n  ]\n}",
+      "reasoning": "",
+      "error_code": "model.schema_invalid",
+      "error": "output does not match schema `code_change_exact`",
+      "issues": [
+        {
+          "path": "/edits/0",
+          "message": "\"replacements\" is a required property"
+        },
+        {
+          "path": "/edits/0",
+          "message": "Additional properties are not allowed ('new', 'old' were unexpected)"
+        }
+      ],
+      "first_token_ms": 6664,
+      "total_ms": 8997,
+      "usage": {
+        "prompt_tokens": 1604,
+        "completion_tokens": 178,
+        "estimated": false
+      }
+    },
+    {
+      "attempt": 2,
+      "request": {
+        "max_tokens": 1800,
+        "messages": [
+          {
+            "content": "You implement one small task so that its frozen tests pass and the project's checks\nstay green.\n\n- Implement exactly the contract; do not change signatures.\n- Never edit test files. They are fixed. Omit frozen test files from the output\n  entirely, even if you would return their contents unchanged.\n- Handle the error cases the contract names; no `unwrap`, `TODO` or placeholder code.\n- Only touch files listed in the task card.\n- Return complete contents only for implementation files you are authorised to\n  change, not patches, and a one-line `summary`.\n- `files` is a JSON array of objects with `path` and `content`, never a map keyed\n  by filename. Do not echo read-only files from the input.\n\nOutput one JSON object matching the schema. No other text.\nDeveloper-scoped coding control: the production exact-edit protocol below is reused as a constrained instruction, not as approval or execution of a qboot plan.\n\nThe engine selected the approved exact-edit protocol for this task. This overrides the default whole-file-only output instruction for scoped existing files: use edits with path, source_sha256 and exact old/new replacements. Full-file outputs remain available for declared new files. Follow the pinned literal scope and schema; never return a scoped file in files.",
+            "role": "system"
+          },
+          {
+            "content": "{\"api_facts\":[\"serde_json::to_string(&body) returns compact JSON as Result<String, serde_json::Error>; it preserves every JSON value and string. Existing code already uses serde_json compact serialization for borrowed byte counting and final surface packets.\",\"The current to_string_pretty count rejects one complete observed guard at 6828 estimated tokens against the unchanged 6000 cap. Packet JSON indentation is representation, not normative source text. The complete model requests keep their separate 6000-token check.\"],\"frozen_tests\":{\"path\":\"crates/qboot-core/tests/feature_assurance_classifications/guard_focus.rs\",\"selected_complete_test\":\"async fn complete_assurance_budget_uses_compact_json_without_losing_guard_sources() {\\n    let f = fixture(setup, |_, _| vec![]).await;\\n    let mut before = std::collections::BTreeMap::new();\\n    tree(f.dir.path(), f.dir.path(), &mut before);\\n    let project = Project::load(f.dir.path()).unwrap();\\n    let owner = ApprovedStory::resolve(&project, \\\"STORY-001\\\").unwrap();\\n    let packet = owner.packet(12000).unwrap();\\n    let design = packet\\n        .retained_draft(&f.design_run, &f.design_hash)\\n        .unwrap();\\n    let tasks = design.retained_tasks(&f.tasks_run, &f.tasks_hash).unwrap();\\n    let inputs = tasks\\n        .assurance_inputs(6000)\\n        .expect(\\\"A complete compact guard packet must fit without increasing the hard limit.\\\");\\n    let compact = inputs.body().to_string();\\n    assert_eq!(\\n        inputs.tokens(),\\n        qboot_model::tokens::estimate(&compact).tokens\\n    );\\n    assert!(inputs.tokens() <= 6000);\\n    assert!(\\n        qboot_model::tokens::estimate(&serde_json::to_string_pretty(inputs.body()).unwrap()).tokens\\n            > 6000\\n    );\\n    assert_eq!(inputs.body()[\\\"feature_sources\\\"], *packet.body());\\n    assert_eq!(inputs.body()[\\\"tasks\\\"], input_fixture()[\\\"tasks\\\"]);\\n    assert_eq!(inputs.body()[\\\"design\\\"], input_fixture()[\\\"design\\\"]);\\n    let registry: Value = toml::from_str(\\n        &fs::read_to_string(f.dir.path().join(\\\".qboot/guards/registry.toml\\\")).unwrap(),\\n    )\\n    .unwrap();\\n    let guard = &inputs.body()[\\\"guards\\\"][0];\\n    assert_eq!(guard[\\\"definition\\\"], registry[\\\"guards\\\"][0]);\\n    for field in [\\n        \\\"observed_subjects\\\",\\n        \\\"positive_inputs\\\",\\n        \\\"negative_inputs\\\",\\n        \\\"checker_inputs\\\",\\n        \\\"trigger_inputs\\\",\\n    ] {\\n        assert_eq!(guard[field].as_object().unwrap().len(), 1, \\\"{field}\\\");\\n    }\\n    assert_eq!(\\n        serde_json::from_str::<Value>(&compact).unwrap(),\\n        *inputs.body()\\n    );\\n    assert!(tasks.assurance_inputs(inputs.tokens() - 1).is_err());\\n    assert!(tasks.assurance_inputs(0).is_err());\\n    assert_eq!(\\n        tasks.assurance_inputs(inputs.tokens()).unwrap().body(),\\n        inputs.body()\\n    );\\n    assert!(tasks.assurance_inputs(u32::MAX).unwrap().tokens() <= 6000);\\n    let mut after = std::collections::BTreeMap::new();\\n    tree(f.dir.path(), f.dir.path(), &mut after);\\n    assert_eq!(before, after);\\n    assert_eq!(f.server.requests().len(), 12);\\n    assert_eq!(f.server.remaining(), 0);\\n    assert!(f.server.failures().is_empty());\\n    f.unchanged();\\n}\\n\",\"sha256\":\"161ce6ded0dafdc405b20992367f2f582893f42bf6ed98bf64225dd51e9d35bf\"},\"goal\":\"Count the complete assurance JSON packet in its compact serialized representation, without dropping or changing any values.\",\"id\":\"developer-assurance-packet-compaction-only\",\"qualification\":\"Developer-scoped helper using qboot client/exact-edit schema, not qboot-generated task boundaries, approved plan execution or whole-feature success. Independent review and frozen tests remain mandatory.\",\"red_evidence\":\"compact-packet-red.log: the frozen complete-guard regression fails at runtime with OverBudget tokens 6828, budget 6000. The underlying guard input command is not yet implemented; do not claim that later stage is green.\",\"requirements\":[\"Change only the supplied complete Rust statement, including its exact trailing newline. Return one edits entry and one replacement matching the supplied path, file SHA256 and old string exactly. No files or dispute.\",\"Serialize the whole existing body as compact JSON rather than pretty JSON. Keep the same error mapping and the original MAX_BYTES, MAX_TOKENS, lower requested budgets and every following check.\",\"Do not project, summarize, truncate, trim or remove any field or source text. Do not change body construction, signatures, tests, caps, policy or dependencies.\",\"Copy the exact old statement including its newline; replace only the serialization operation. New statement must preserve valid Rust and end with one newline.\"],\"source_scope\":{\"old\":\"        let text = serde_json::to_string_pretty(&body).map_err(|e| fail(e.to_string()))?;\\n\",\"path\":\"crates/qboot-core/src/feature_design/proposal/tasks/retained/assurance.rs\",\"source_sha256\":\"8ecd5b61ff936b4698f22497efb9aed752d7fbe9376a588248e7c2396f3e592f\",\"utf8_byte_offset\":5641}}",
+            "role": "user"
+          },
+          {
+            "content": "{\n  \"edits\": [\n    {\n      \"path\": \"crates/qboot-core/src/feature_design/proposal/tasks/retained/assurance.rs\",\n      \"source_sha256\": \"8ecd5b61ff936b4698f22497efb9aed752d7fbe9376a588248e7c2396f3e592f\",\n      \"old\": \"        let text = serde_json::to_string_pretty(&body).map_err(|e| fail(e.to_string()))?;\\n\",\n      \"new\": \"        let text = serde_json::to_string(&body).map_err(|e| fail(e.to_string()))?;\\n\"\n    }\n  ]\n}",
+            "role": "assistant"
+          },
+          {
+            "content": "Your previous output was rejected.\nErrors:\n- /edits/0: \"replacements\" is a required property\n- /edits/0: Additional properties are not allowed ('new', 'old' were unexpected)\nReturn the corrected JSON object only.",
+            "role": "user"
+          }
+        ],
+        "model": "qwen3.8:27b",
+        "reasoning_effort": "none",
+        "response_format": {
+          "json_schema": {
+            "name": "code_change_exact",
+            "schema": {
+              "anyOf": [
+                {
+                  "additionalProperties": false,
+                  "anyOf": [
+                    {
+                      "properties": {
+                        "files": {
+                          "minItems": 1
+                        }
+                      },
+                      "required": [
+                        "files"
+                      ]
+                    },
+                    {
+                      "properties": {
+                        "edits": {
+                          "minItems": 1
+                        }
+                      },
+                      "required": [
+                        "edits"
+                      ]
+                    }
+                  ],
+                  "not": {
+                    "required": [
+                      "dispute"
+                    ]
+                  },
+                  "properties": {
+                    "edits": {
+                      "items": {
+                        "additionalProperties": false,
+                        "properties": {
+                          "path": {
+                            "description": "Relative to the project root; must be in the task card's files or declared new.",
+                            "maxLength": 200,
+                            "pattern": "^[^/][^:*?\"<>|]*$",
+                            "type": "string"
+                          },
+                          "replacements": {
+                            "items": {
+                              "additionalProperties": false,
+                              "properties": {
+                                "new": {
+                                  "maxLength": 6000,
+                                  "type": "string"
+                                },
+                                "old": {
+                                  "maxLength": 6000,
+                                  "minLength": 1,
+                                  "type": "string"
+                                }
+                              },
+                              "required": [
+                                "old",
+                                "new"
+                              ],
+                              "type": "object"
+                            },
+                            "maxItems": 32,
+                            "minItems": 1,
+                            "type": "array"
+                          },
+                          "source_sha256": {
+                            "pattern": "^[0-9a-f]{64}$",
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "path",
+                          "source_sha256",
+                          "replacements"
+                        ],
+                        "type": "object"
+                      },
+                      "maxItems": 8,
+                      "type": "array"
+                    },
+                    "files": {
+                      "items": {
+                        "additionalProperties": false,
+                        "properties": {
+                          "content": {
+                            "description": "The whole file, not a patch.",
+                            "maxLength": 60000,
+                            "type": "string"
+                          },
+                          "path": {
+                            "description": "Relative to the project root; must be in the task card's files or declared new.",
+                            "maxLength": 200,
+                            "pattern": "^[^/][^:*?\"<>|]*$",
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "path",
+                          "content"
+                        ],
+                        "type": "object"
+                      },
+                      "maxItems": 12,
+                      "type": "array"
+                    },
+                    "summary": {
+                      "description": "One line for the attempt ledger: what changed and why.",
+                      "maxLength": 300,
+                      "type": "string"
+                    }
+                  },
+                  "title": "Code change with explicitly approved exact edit scope; compatible full-file and dispute results",
+                  "type": "object"
+                },
+                {
+                  "additionalProperties": false,
+                  "properties": {
+                    "dispute": {
+                      "additionalProperties": false,
+                      "description": "Repairer only: instead of changing code, dispute one frozen test.",
+                      "properties": {
+                        "reason": {
+                          "maxLength": 300,
+                          "minLength": 1,
+                          "type": "string"
+                        },
+                        "ruling": {
+                          "description": "Set only by the test auditor.",
+                          "enum": [
+                            "upheld",
+                            "rejected"
+                          ]
+                        },
+                        "spec_excerpt": {
+                          "description": "Exact words of the AC or contract the test misreads.",
+                          "maxLength": 300,
+                          "type": "string"
+                        },
+                        "spec_ref": {
+                          "description": "What review evidence may cite (spec/15 §5): a trace id, a story acceptance criterion (STORY-NNN/AC1), or a state transition (transition:<diagram>/<id>).",
+                          "pattern": "^(R-(VIS|ARC|CON|BLG|STY)-[0-9]{3}|A-((VIS|ARC|CON|BLG|STY)-[0-9]{3}|INTAKE-I[0-9]{1,2})|ADR-[0-9]{4}|STORY-[0-9]{3}/AC[0-9]{1,2}|transition:[a-z][a-z0-9-]{0,47}/[a-z][a-z0-9_-]{0,31})$",
+                          "type": "string"
+                        },
+                        "test_name": {
+                          "maxLength": 100,
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "test_name",
+                        "spec_ref",
+                        "reason"
+                      ],
+                      "title": "Repairer output when a frozen test is believed wrong (spec/15 §4.3); also the test auditor's ruling",
+                      "type": "object"
+                    },
+                    "edits": {
+                      "maxItems": 0
+                    },
+                    "files": {
+                      "maxItems": 0
+                    },
+                    "summary": {
+                      "description": "One line for the attempt ledger: what changed and why.",
+                      "maxLength": 300,
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "dispute"
+                  ],
+                  "title": "Code change with explicitly approved exact edit scope; compatible full-file and dispute results",
+                  "type": "object"
+                }
+              ],
+              "title": "Code change with explicitly approved exact edit scope; compatible full-file and dispute results"
+            },
+            "strict": true
+          },
+          "type": "json_schema"
+        },
+        "stream": true,
+        "stream_options": {
+          "include_usage": true
+        },
+        "temperature": 0.20000000298023224,
+        "top_p": 0.8999999761581421
+      },
+      "raw": "{\n  \"edits\": [\n    {\n      \"path\": \"crates/qboot-core/src/feature_design/proposal/tasks/retained/assurance.rs\",\n      \"source_sha256\": \"8ecd5b61ff936b4698f22497efb9aed752d7fbe9376a588248e7c2396f3e592f\",\n      \"replacements\": [\n        {\n          \"old\": \"        let text = serde_json::to_string_pretty(&body).map_err(|e| fail(e.to_string()))?;\\n\",\n          \"new\": \"        let text = serde_json::to_string(&body).map_err(|e| fail(e.to_string()))?;\\n\"\n        }\n      ]\n    }\n  ]\n}",
+      "reasoning": "",
+      "error_code": null,
+      "error": null,
+      "issues": [],
+      "first_token_ms": 300,
+      "total_ms": 2866,
+      "usage": {
+        "prompt_tokens": 1850,
+        "completion_tokens": 194,
+        "estimated": false
+      }
+    }
+  ],
+  "parsed": {
+    "edits": [
+      {
+        "path": "crates/qboot-core/src/feature_design/proposal/tasks/retained/assurance.rs",
+        "replacements": [
+          {
+            "new": "        let text = serde_json::to_string(&body).map_err(|e| fail(e.to_string()))?;\n",
+            "old": "        let text = serde_json::to_string_pretty(&body).map_err(|e| fail(e.to_string()))?;\n"
+          }
+        ],
+        "source_sha256": "8ecd5b61ff936b4698f22497efb9aed752d7fbe9376a588248e7c2396f3e592f"
+      }
+    ]
+  },
+  "total_ms": 11864
+}

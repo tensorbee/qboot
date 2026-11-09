@@ -107,6 +107,7 @@ fn call(
         attempt_budget: None,
         role: role.into(),
         schema: Some("question_batch".into()),
+        schema_view: None,
         model: "qwen".into(),
         base_url: "http://127.0.0.1:8080/v1".into(),
         started_at: started_at.into(),

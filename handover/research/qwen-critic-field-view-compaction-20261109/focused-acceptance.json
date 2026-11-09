@@ -1,0 +1,9 @@
+{
+  "adopted_helper": true,
+  "unchanged_raw_or_rustfmt_only": true,
+  "source": "crates/qboot-core/src/review/critic_refinement/edits.rs",
+  "source_sha256": "ddfc2f0cd7089f9ed8bda7e01af337ec692c07d6a5c3fd185403e214b4f2e3b8",
+  "raw_replacement_sha256": "e3b6c402b919ecb88b51debaabb5e51e407849313e04db39bc87bd4bc95869b1",
+  "qualification": "../../work-in-progress/critic-packet-compaction/focused-validation.json",
+  "scope": "Development coding contribution only. No generated-project plan execution or whole-feature qualification."
+}

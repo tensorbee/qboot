@@ -1,0 +1,66 @@
+   Compiling qboot-model v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-model)
+   Compiling qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+   Compiling qboot-testkit v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-testkit)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 34.26s
+     Running tests/feature_assurance_classifications.rs (target/debug/deps/feature_assurance_classifications-aa26a41288462929)
+
+running 47 tests
+test a_valid_negative_question_survives_another_findings_evidence_correction ... ok
+test a_custom_classification_reviewer_cannot_omit_the_required_lens_instructions ... ok
+test an_honest_uncertain_projection_is_not_retried_into_a_pass ... ok
+test an_initial_lens_retry_consumes_the_remaining_correction_budget ... ok
+test a_classification_question_needs_a_complete_named_assessment_and_stays_unanswered has been running for over 60 seconds
+test a_small_classification_unit_keeps_the_complete_real_packet_and_every_surface has been running for over 60 seconds
+test changing_sources_during_either_question_component_prevents_publication ... ok
+test classification_repairs_keep_the_complete_candidate_failures_and_history ... ok
+test classification_request_budget::actual_guard_classification_candidate_fits_every_complete_blind_review ... ok
+test a_small_classification_unit_keeps_the_complete_real_packet_and_every_surface ... ok
+test classification_request_budget::fixed_classification_trace_rules_cannot_become_owner_decisions ... ok
+test classification_request_budget::missing_id_corrector_receives_the_exact_empty_eligible_set_without_changing_the_finding ... ok
+test a_classification_question_needs_a_complete_named_assessment_and_stays_unanswered ... ok
+test custom_correctors_keep_full_sources_candidate_failure_table_and_binding_rules ... ok
+test guard_focus::complete_assurance_budget_uses_compact_json_without_losing_guard_sources ... ok
+test custom_question_prompts_keep_complete_scope_sources_and_review_instructions ... ok
+test guard_budget::one_guard_keeps_complete_classification_inputs_within_each_request_limit ... ok
+test initial_transport_backoffs_do_not_restart_for_a_corrector ... ok
+test guard_budget::held_guard_focus_obeys_its_own_bound_and_refuses_byte_or_mode_rebasing ... ok
+test held_surface_inputs_preserve_skill_text_and_refuse_changed_original_witnesses ... ok
+test guard_focus::inspection_keeps_the_whole_guard_and_task_without_model_or_writes has been running for over 60 seconds
+test invalid_question_components_retry_within_limits_and_never_repair_the_author ... ok
+test oversized_complete_classification_requests_stop_before_http ... ok
+test invalid_critic_evidence_uses_a_small_correction_with_actual_wire_provenance has been running for over 60 seconds
+test oversized_corrector_requests_stop_before_http_with_the_whole_packet_retained ... ok
+test one_skill_applicability_proposal_keeps_complete_sources_and_separate_actual_reviews has been running for over 60 seconds
+test question_component_schema_substitution_stops_before_classification_authoring ... ok
+test invalid_critic_evidence_uses_a_small_correction_with_actual_wire_provenance ... ok
+test schema_views::an_impossible_missing_id_edit_has_a_refusal_only_generation_view ... ok
+test refinement_stops_for_honest_refusal_or_exhausted_invalid_evidence ... ok
+test schema_views::complete_trace_critics_generate_only_literal_evidence_without_changing_canonical_schema ... ok
+test guard_focus::inspection_keeps_the_whole_guard_and_task_without_model_or_writes ... ok
+test skill_controls::a_valid_skill_owner_finding_keeps_severity_and_stops_without_inferred_policy ... ok
+test skill_controls::changing_a_source_during_meaning_review_prevents_publication ... ok
+test skill_controls::custom_meaning_prompt_retains_each_fixed_field_and_complete_inputs ... ok
+test one_skill_applicability_proposal_keeps_complete_sources_and_separate_actual_reviews ... ok
+test skill_controls::independent_meaning_uncertainty_cannot_be_accepted_after_empty_blind_reviews ... ok
+test skill_controls::custom_skill_critics_receive_exact_lenses_and_original_sources ... ok
+test skill_controls::skill_scopes_require_original_witnesses_without_granting_execution ... ok
+test skill_controls::invalid_meaning_field_or_evidence_exhausts_without_author_repair has been running for over 60 seconds
+test skill_controls::invalid_skill_evidence_exhausts_bounded_review_without_author_repair ... ok
+test skill_controls::oversized_meaning_prompt_stops_before_http_without_truncation ... ok
+test skill_controls::source_changes_during_skill_author_or_review_prevent_publication has been running for over 60 seconds
+test skill_controls::uncertain_skill_has_two_independent_question_reviews_and_no_inferred_answer ... ok
+test skill_controls::source_changes_during_skill_author_or_review_prevent_publication ... ok
+test skill_controls::unsupported_meaning_repairs_without_regrading_major_findings ... ok
+test source_changes_during_either_refinement_component_prevent_publication ... ok
+test split_question_findings_keep_their_actual_call_and_severity ... ok
+test surface_input_inspection_retains_obligations_without_a_model_or_file_writes has been running for over 60 seconds
+test trace_scope_replay::reopening_a_rehashed_receipt_preserves_requirement_trace_scope has been running for over 60 seconds
+test trace_scope_replay::reopening_a_rehashed_receipt_preserves_requirement_trace_scope ... ok
+test two_scoped_field_calls_preserve_blockers_and_share_the_original_budget ... ok
+test wrong_corrector_schema_is_refused_before_classification_authoring ... ok
+test surface_input_inspection_retains_obligations_without_a_model_or_file_writes ... ok
+test unseen_candidate_content_is_not_question_prose_evidence ... ok
+test skill_controls::invalid_meaning_field_or_evidence_exhausts_without_author_repair ... ok
+
+test result: ok. 47 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 620.13s
+

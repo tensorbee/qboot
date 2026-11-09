@@ -1,0 +1,12 @@
+[
+  {
+    "log": "runtime-green-2.log",
+    "exit": 0,
+    "elapsed_s": 21.584195916977478
+  },
+  {
+    "log": "core-strict-lint.log",
+    "exit": 0,
+    "elapsed_s": 219.4041048749932
+  }
+]

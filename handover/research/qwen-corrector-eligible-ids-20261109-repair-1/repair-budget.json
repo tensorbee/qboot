@@ -1,0 +1,12 @@
+{
+  "original_call_id": "01M714DXK6A3W6HRZS6ZVWGZWY",
+  "original_outcome_sha256": "495939b5ab76c67fe3d1381fac015be71c611a57bd0582bbb03f117f0ba12a07",
+  "original_input_sha256": "e0d083fdcc73f383f4994c795ec94c3dd19e11ba3c33feb941fb8c4d5151f764",
+  "output_ceiling": 2,
+  "output_used": 1,
+  "output_remaining": 1,
+  "transport_ceiling": 2,
+  "transport_used": 0,
+  "transport_remaining": 2,
+  "scope": "One shared developer operation across original and manual-feedback repair; no reset or new acceptance claim."
+}

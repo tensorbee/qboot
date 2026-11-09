@@ -1,0 +1,8 @@
+{
+  "fixture": "crates/qboot-testkit/fixtures/feature_tasks/guard-critic-correction-call.json",
+  "sha256": "27becd483fe0eca62f5e5f8153f00bcc9cd38fdf41a13f9df45c292a1c263105",
+  "source": "original-failed-call.json",
+  "unchanged": true,
+  "test": "review::critic_refinement::packet_budget::real_guard_critic_request_fits_without_losing_sources_candidate_or_finding",
+  "scope": "Original complete pre-HTTP refused actual request; new regression is not an admitted or passing model output."
+}

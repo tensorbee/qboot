@@ -1,0 +1,30 @@
+{
+  "result": "wrong_id_despite_explicit_empty_choices_rejected",
+  "replayed_fixture_attempts": 16,
+  "fresh_http_attempts": 1,
+  "attempts": [
+    {
+      "attempt": 1,
+      "estimated_complete_request_tokens": 5979,
+      "raw": "{\"replacement\":{\"id\":\"R-CON-001\",\"kind\":\"missing_id\"}}",
+      "error_code": "model.semantic_invalid",
+      "usage": {
+        "prompt_tokens": 4504,
+        "completion_tokens": 19,
+        "estimated": false
+      }
+    },
+    {
+      "attempt": 2,
+      "estimated_complete_request_tokens": 6195,
+      "raw": "",
+      "error_code": "model.input_budget",
+      "usage": null
+    }
+  ],
+  "all_576_source_inputs_match": true,
+  "elapsed_s": 32.41785812500166,
+  "model_released": true,
+  "independent_verdict": "Qwen ignores eligible_ids:[] and again proposes already-cited R-CON-001. Engine rejects it and stops the oversized retry before HTTP. No honest refusal, accepted correction or complete classification result.",
+  "next": "Narrow generation transport schemas to already-admissible response forms, keeping canonical validation, evidence admission, severities, original limits and failed raw data unchanged. No unchanged resampling."
+}

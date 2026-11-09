@@ -1,0 +1,32 @@
+[
+  {
+    "log": "assurance-regressions-3.log",
+    "exit": 0,
+    "elapsed_s": 68.79639904201031
+  },
+  {
+    "log": "explicit-classification-view.log",
+    "exit": 0,
+    "elapsed_s": 106.11304624998593
+  },
+  {
+    "log": "guard-call-budget-stage-view.log",
+    "exit": 0,
+    "elapsed_s": 20.240889709006296
+  },
+  {
+    "log": "metadata-controls-2.log",
+    "exit": 0,
+    "elapsed_s": 37.19458112498978
+  },
+  {
+    "log": "typecheck.log",
+    "exit": 0,
+    "elapsed_s": 2.2256712499947753
+  },
+  {
+    "log": "ui-units.log",
+    "exit": 0,
+    "elapsed_s": 1.623806583986152
+  }
+]

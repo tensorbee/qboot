@@ -1,0 +1,17 @@
+{
+  "decision": "rejected_after_exhausted_original_budget",
+  "original_output_ceiling": 2,
+  "total_output_attempts": 2,
+  "total_transport_retries": 0,
+  "remaining": 0,
+  "set_semantics": "Fixed to intersection in repair.",
+  "remaining_defect": "CoreError::Refused still receives &str instead of String in three constructor sites. Actual qboot-core type counterexample emits E0308. Full function not applied or compiled; this is a minimal independent actual-type counterexample.",
+  "compiler_exit": 1,
+  "actual_library": "/Users/atulsharma/Documents/projects/tensorbee/qboot/target/debug/deps/libqboot_core-fc75c911d36f8057.rlib",
+  "actual_library_sha256": "f275ff2ad6634a26bb2c6bb701a70af6865d8b710823f2cba380e895b386f1cc",
+  "counterexample_sha256": "8540fa14d77c6e039a68c6a887d6706b425287e5932e136871708c6e21a118cf",
+  "error_source_sha256": "36c62bfcef1a34bd527aa87ae7039020c7bd505f737701756deb7c1e74d36dbf",
+  "target_unchanged": true,
+  "frozen_tests_unchanged": true,
+  "scope": "Failed developer helper, no accepted code or whole-feature claim. Primary will implement an independent wrapper; no extra Qwen attempt or budget reset."
+}

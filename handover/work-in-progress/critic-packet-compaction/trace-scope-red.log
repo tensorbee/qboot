@@ -1,0 +1,22 @@
+   Compiling qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 4.60s
+     Running tests/feature_assurance_classifications.rs (target/debug/deps/feature_assurance_classifications-bc8ed3e7f2db5415)
+
+running 1 test
+test classification_request_budget::fixed_classification_trace_rules_cannot_become_owner_decisions ... FAILED
+
+failures:
+
+---- classification_request_budget::fixed_classification_trace_rules_cannot_become_owner_decisions stdout ----
+
+thread 'classification_request_budget::fixed_classification_trace_rules_cannot_become_owner_decisions' (14779171) panicked at crates/qboot-core/tests/feature_assurance_classifications/classification_request_budget.rs:88:5:
+A critic cannot ask an operator to insert an ID the same stage rejects: Verified
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    classification_request_budget::fixed_classification_trace_rules_cannot_become_owner_decisions
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 42 filtered out; finished in 11.58s
+
+error: test failed, to rerun pass `-p qboot-core --test feature_assurance_classifications`

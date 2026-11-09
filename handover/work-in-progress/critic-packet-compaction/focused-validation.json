@@ -1,0 +1,99 @@
+{
+  "source_inputs": 922,
+  "source_manifest": "source-manifest-final.json",
+  "source_manifest_sha256": "5337a6c29ff09f94824d89b5dd5a6f8e791b6caf20ae01e97e22b0aa7e2401f4",
+  "coherent_production_source_unchanged": true,
+  "coherent_checks": [
+    {
+      "step": "format",
+      "exit": 0,
+      "elapsed_s": 0.6763800409971736
+    },
+    {
+      "step": "bindings",
+      "exit": 0,
+      "elapsed_s": 187.64477870898554
+    },
+    {
+      "step": "fixture-audit",
+      "exit": 0,
+      "elapsed_s": 0.26340445899404585
+    },
+    {
+      "step": "workspace-strict-lint",
+      "exit": 0,
+      "elapsed_s": 255.8973750419973
+    },
+    {
+      "step": "classification-regressions",
+      "exit": 0,
+      "elapsed_s": 673.5443713330023
+    },
+    {
+      "step": "assurance-regressions",
+      "exit": 0,
+      "elapsed_s": 171.30044958298095
+    },
+    {
+      "step": "task-regressions",
+      "exit": 0,
+      "elapsed_s": 55.730985917005455
+    },
+    {
+      "step": "testkit-regressions",
+      "exit": 0,
+      "elapsed_s": 156.66624037502334
+    },
+    {
+      "step": "schema-sync",
+      "exit": 0,
+      "elapsed_s": 45.30608737500734
+    },
+    {
+      "step": "ui-typecheck",
+      "exit": 0,
+      "elapsed_s": 2.269053124997299
+    },
+    {
+      "step": "ui-lint",
+      "exit": 0,
+      "elapsed_s": 3.3969873750174884
+    },
+    {
+      "step": "ui-format",
+      "exit": 0,
+      "elapsed_s": 1.0642722079937812
+    },
+    {
+      "step": "ui-tests",
+      "exit": 0,
+      "elapsed_s": 1.5569274160079658
+    }
+  ],
+  "classification_integrations": 47,
+  "legacy_assurance_integrations": 9,
+  "task_proposal_integrations": 19,
+  "model_suite_tests": 87,
+  "critic_refinement_units": 20,
+  "testkit_tests": 9,
+  "ui_unit_tests": 61,
+  "source_browser_tests": 20,
+  "browser_update_and_clean_pass": true,
+  "engine_dispatch_guard": true,
+  "actual_killing_mutations": 11,
+  "non_killing_replay_mutations_preserved": 3,
+  "fixture_exports": 45,
+  "reviewed_images": 12,
+  "Qwen_helper_accepted_count": 8,
+  "Qwen_whole_feature_qualified": false,
+  "fresh_classification_trial_completed_all_five_reviews": false,
+  "fresh_refusal_component": "Grammar-constrained honest refusal; draft remains unreviewed.",
+  "guard_inspection_implemented": true,
+  "guard_applicability_prepared_only": true,
+  "production_generation_and_typed_activation": false,
+  "original_SMTP_pilot": "STOPPED",
+  "full_current_source_CI_and_native_qualification": false,
+  "last_full_CI_native_source": "331fa32",
+  "M11_complete": false,
+  "next": "Guard applicability schema and source-bound mechanical admission, then author/review/meaning/records and complete population composition."
+}

@@ -1,0 +1,23 @@
+   Compiling qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+   Compiling qboot-testkit v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-testkit)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 21.08s
+     Running unittests src/lib.rs (target/debug/deps/qboot_core-42371714ff1a0ef5)
+
+running 1 test
+test review::critic_refinement::packet_budget::real_guard_critic_request_fits_without_losing_sources_candidate_or_finding ... FAILED
+
+failures:
+
+---- review::critic_refinement::packet_budget::real_guard_critic_request_fits_without_losing_sources_candidate_or_finding stdout ----
+
+thread 'review::critic_refinement::packet_budget::real_guard_critic_request_fits_without_losing_sources_candidate_or_finding' (14697904) panicked at crates/qboot-core/src/review/critic_refinement/packet_budget.rs:58:5:
+Complete actual guard correction needs 6070; cap stays 6000.
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    review::critic_refinement::packet_budget::real_guard_critic_request_fits_without_losing_sources_candidate_or_finding
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 554 filtered out; finished in 0.01s
+
+error: test failed, to rerun pass `-p qboot-core --lib`

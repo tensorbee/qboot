@@ -1,0 +1,25 @@
+{
+  "call_id": "01M711MKFTZM5ZAX7MHKQ5YPWD",
+  "candidate": {
+    "edits": [
+      {
+        "path": "crates/qboot-core/src/review/critic_refinement/edits.rs",
+        "replacements": [
+          {
+            "new": "    pub(super) fn field_view(&self, response: &Value) -> Result<Value, CoreError> {\n        let path = self.path()?;\n        let finding_path = path.split('/').take(3).collect::<Vec<_>>().join(\"/\");\n        let target = &self.targets[0];\n        Ok(\n            serde_json::json!({\"view\":\"one current finding, not a complete actual response\",\n            \"finding\": response.pointer(&finding_path).ok_or_else(|| refused(\"finding missing\"))?,\n            \"path\":path,\"current_value\":response.pointer(path).ok_or_else(||refused(\"field missing\"))?,\n            \"errors\":target.reasons,\"allowed_action\":if path.ends_with(\"/fix\") {\"remove\"} else {\"replace\"}}),\n        )\n    }\n\n    pub(super) fn model_field_view(&self, response: &Value) -> Result<Value, CoreError> {\n        if crate::review::artifact_hash(response) != self.response_hash {\n            return Err(refused(\"response hash mismatch\"));\n        }\n        let full = self.field_view(response)?;\n        let expected_keys = BTreeSet::from([\n            \"view\", \"finding\", \"path\", \"current_value\", \"errors\", \"allowed_action\",\n        ]);\n        let keys: BTreeSet<&str> = full\n            .as_object()\n            .ok_or_else(|| refused(\"field view not an object\"))?\n            .keys()\n            .map(|k| k.as_str())\n            .collect();\n        if keys != expected_keys {\n            return Err(refused(\"field view shape mismatch\"));\n        }\n        if full[\"view\"] != Value::String(\"one current finding, not a complete actual response\".to_owned()) {\n            return Err(refused(\"view caption mismatch\"));\n        }\n        let path = self.path()?;\n        let finding_path = path.split('/').take(3).collect::<Vec<_>>().join(\"/\");\n        let relative = path\n            .strip_prefix(&finding_path)\n            .ok_or_else(|| refused(\"path does not start with finding prefix\"))?;\n        let finding = &full[\"finding\"];\n        let selected = finding\n            .pointer(relative)\n            .ok_or_else(|| refused(\"selected pointer missing in finding\"))?;\n        if full[\"current_value\"] != *selected {\n            return Err(refused(\"current_value differs from selected value\"));\n        }\n        let errors = full[\"errors\"]\n            .as_array()\n            .ok_or_else(|| refused(\"errors not an array\"))?;\n        let mut compact_errors = Vec::with_capacity(errors.len());\n        for err in errors {\n            let s = err.as_str().ok_or_else(|| refused(\"error entry not a string\"))?;\n            if s.starts_with(\"Evidence does not verify:\")\n                && s.ends_with(\" Use exact text from this unit or a permitted active ID/current check. Preserve valid findings and their severity; this retry requests admissible evidence, not a passing verdict.\")\n            {\n                let suffix = \" Use exact text from this unit or a permitted active ID/current check. Preserve valid findings and their severity; this retry requests admissible evidence, not a passing verdict.\";\n                let fact = &s[..s.len() - suffix.len()];\n                compact_errors.push(Value::String(fact.to_owned()));\n            } else {\n                compact_errors.push(err.clone());\n            }\n        }\n        Ok(serde_json::json!({\n            \"finding\": full[\"finding\"],\n            \"path\": full[\"path\"],\n            \"errors\": compact_errors,\n            \"allowed_action\": full[\"allowed_action\"],\n        }))\n    }\n",
+            "old": "    pub(super) fn field_view(&self, response: &Value) -> Result<Value, CoreError> {\n        let path = self.path()?;\n        let finding_path = path.split('/').take(3).collect::<Vec<_>>().join(\"/\");\n        let target = &self.targets[0];\n        Ok(\n            serde_json::json!({\"view\":\"one current finding, not a complete actual response\",\n            \"finding\": response.pointer(&finding_path).ok_or_else(|| refused(\"finding missing\"))?,\n            \"path\":path,\"current_value\":response.pointer(path).ok_or_else(||refused(\"field missing\"))?,\n            \"errors\":target.reasons,\"allowed_action\":if path.ends_with(\"/fix\") {\"remove\"} else {\"replace\"}}),\n        )\n    }\n"
+          }
+        ],
+        "source_sha256": "359a1984c32f4c0f6f0a0c9941d531a277ca30f359d59bc72a2d0d438c685f0e"
+      }
+    ]
+  },
+  "output_attempts": 1,
+  "scope": "Developer-scoped JSON coding response only. Not Engine plan execution, reviewed acceptance or authority. Primary review and frozen tests still required.",
+  "transport_retries": 0,
+  "usage": {
+    "completion_tokens": 1185,
+    "estimated": false,
+    "prompt_tokens": 2534
+  }
+}

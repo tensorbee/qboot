@@ -6,7 +6,8 @@ pub(in crate::review) use records::logical_response;
 use super::{CoreError, EvidenceContext, FeatureCritic, Params, ReviewSlots};
 use crate::{project::Project, prompts::Prompt};
 use qboot_model::{
-    AttemptBudget, CallLimits, ChatRequest, ChatResult, Client, EventSink, Issue, SemanticValidator,
+    AttemptBudget, CallLimits, ChatRequest, ChatResult, Client, EventSink, Issue, SchemaView,
+    SchemaViewCall, SemanticValidator,
 };
 use serde::{Deserialize, Serialize};
 use serde_json::{Value, json};
@@ -17,8 +18,8 @@ pub(crate) const ROLE: &str = "assurance-critic-corrector";
 pub(crate) const SCHEMA: &str = "feature_critic_correction";
 pub(super) const KIND: &str = "feature_assurance_classification";
 pub(super) const FINDINGS: &str = "feature_assurance_findings";
-pub(super) const RULE: &str = "feature-critic-unit-v4/scoped-field-refinement-v1";
-const GUIDE: &str = "\nCorrect only the engine-selected invalid field in the shown finding. Preserve candidate, sources, claims, severity and all other fields. Keep evidence kind. Evidence quotes must copy exact candidate/source text or permitted IDs; no analysis. Remove only a conflicting fix; never resolve its question. Recommend an offered option exactly. Return replacement, remove:true, or cannot_correct with a reason. Do not seek a passing verdict.";
+pub(super) const RULE: &str = "feature-critic-unit-v6/scoped-field-refinement-v3";
+const GUIDE: &str = "\nCorrect only the engine-selected invalid field in the shown finding. Preserve candidate, sources, claims, severity and all other fields. Keep evidence kind. Evidence quotes must copy exact candidate/source text or permitted IDs; no analysis. Remove only a conflicting fix; never resolve its question. Recommend an offered option exactly. Return replacement, remove:true, or cannot_correct with a reason. Do not seek a passing verdict. Surface traces use active requirement IDs, never AC labels; fixed schema rules are not owner choices. Missing-ID evidence edits: use only eligible_ids; [] means cannot_correct.";
 
 /// A compound derivation, never a synthesized actual model response.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
@@ -106,7 +107,52 @@ fn packet(
     response: &Value,
     plan: &edits::Plan,
 ) -> Result<Value, CoreError> {
-    Ok(json!({"lens":lens,"candidate":artifact,"selected_field":plan.field_view(response)?}))
+    Ok(json!({"lens":lens,"candidate":artifact,"selected_field":plan.model_field_view(response)?}))
+}
+
+fn eligible_ids(context: &EvidenceContext) -> Vec<Value> {
+    context
+        .in_scope
+        .intersection(&context.active_ids)
+        .filter(|id| !context.cited.contains(*id))
+        .cloned()
+        .map(Value::String)
+        .collect()
+}
+fn initial_schema_view(context: &EvidenceContext) -> Option<SchemaView> {
+    (eligible_ids(context).is_empty() && context.failing_checks.is_empty())
+        .then_some(SchemaView::ClassificationLiteral)
+}
+
+// Expose existing evidence constraints; this adds no correction authority.
+fn constrained_packet(
+    lens: &str,
+    artifact: &Value,
+    response: &Value,
+    plan: &edits::Plan,
+    context: &EvidenceContext,
+) -> Result<Value, CoreError> {
+    let mut body = packet(lens, artifact, response, plan)?;
+    if !plan.path()?.ends_with("/evidence")
+        || body
+            .pointer("/selected_field/finding/evidence/kind")
+            .and_then(Value::as_str)
+            != Some("missing_id")
+    {
+        return Ok(body);
+    }
+    let eligible = eligible_ids(context);
+    let field = body
+        .get_mut("selected_field")
+        .and_then(Value::as_object_mut)
+        .ok_or_else(|| CoreError::Refused("corrector field namespace is not an object".into()))?;
+    if field.contains_key("eligible_ids") {
+        return Err(CoreError::Refused(
+            "corrector eligible-ID namespace is already occupied".into(),
+        ));
+    }
+    field.insert("eligible_ids".into(), Value::Array(eligible));
+    Ok(body)
 }
 
 fn packet_hash(
@@ -118,7 +164,7 @@ fn packet_hash(
 ) -> Result<String, CoreError> {
     Ok(super::artifact_hash(
         &json!({"original_inputs":context.inputs,"source_literals":context.source_literals,
-        "packet":packet(lens,artifact,response,plan)?}),
+        "packet":constrained_packet(lens,artifact,response,plan,context)?}),
     ))
 }
 
@@ -262,13 +308,16 @@ impl Unit<'_> {
         };
         let budget = client.attempt_budget();
         let original = client
-            .chat_json_with_attempt_budget::<Value>(
+            .chat_json_with_schema_view::<Value>(
                 request,
                 &LensIdentity(self.lens),
                 events,
                 cancel.clone(),
-                limits,
-                budget,
+                SchemaViewCall {
+                    limits,
+                    attempt_budget: budget,
+                    view: initial_schema_view(self.evidence),
+                },
             )
             .await
             .map_err(model_error)?;
@@ -315,9 +364,16 @@ impl Unit<'_> {
                 ],
             }
             .with_project(self.project);
+            let correction_packet =
+                constrained_packet(self.lens, self.artifact, &logical, &plan, self.evidence)?;
+            let view = correction_packet["selected_field"]
+                .get("eligible_ids")
+                .and_then(Value::as_array)
+                .filter(|ids| ids.is_empty())
+                .map(|_| SchemaView::CriticRefusal);
             let slots = ReviewSlots {
                 inputs: self.inputs.into(),
-                artifact: packet(self.lens, self.artifact, &logical, &plan)?.to_string(),
+                artifact: correction_packet.to_string(),
                 ..Default::default()
             };
             let assembled = crate::context::assemble(
@@ -334,7 +390,7 @@ impl Unit<'_> {
             )?;
             self.fresh()?;
             let patch = client
-                .chat_json_with_attempt_budget::<Value>(
+                .chat_json_with_schema_view::<Value>(
                     ChatRequest {
                         role: ROLE.into(),
                         system: assembled.system,
@@ -351,8 +407,11 @@ impl Unit<'_> {
                     },
                     events,
                     cancel.clone(),
-                    limits,
-                    remaining,
+                    SchemaViewCall {
+                        limits,
+                        attempt_budget: remaining,
+                        view,
+                    },
                 )
                 .await
                 .map_err(model_error)?;
@@ -447,3 +506,11 @@ fn remaining_budget(
             .ok_or_else(|| unreviewed("critic transport-attempt accounting is invalid"))?,
     })
 }
+
+#[cfg(test)]
+#[allow(clippy::unwrap_used)]
+mod packet_budget;
+
+#[cfg(test)]
+#[allow(clippy::unwrap_used)]
+mod constraint_controls;

@@ -1,0 +1,109 @@
+{
+  "baseline_commit": "e73b4880edb1f104baddd5c01cd3da788c131123",
+  "files": [
+    {
+      "path": "crates/qboot-core/examples/feature_task_trial.rs",
+      "sha256": "e73b3f180b943144e2c9427b3e3ed74f411f337d488b39742b79aee4b63c36d9"
+    },
+    {
+      "path": "crates/qboot-core/examples/schema_guard_trial.rs",
+      "sha256": "e53fc44cb97296ebaeb342a768dce5fc25152b293e22ff7f38e11cc1cfaa909f"
+    },
+    {
+      "path": "crates/qboot-core/src/conduct/feature.rs",
+      "sha256": "571ef662a0135862f5975dd96be990be5ab1c45b5ae6b4af044bbfb2db266f51"
+    },
+    {
+      "path": "crates/qboot-core/src/conduct/feature/guard_inputs.rs",
+      "sha256": "a27ef720f5fde0de6e10015d72e5a98a00087e19d5fee0cb77eb81cef3dbc254"
+    },
+    {
+      "path": "crates/qboot-core/src/engine.rs",
+      "sha256": "89c97cf1385416689243e4e97c0063e67254c2c548bbd8268e75695a4ffc9570"
+    },
+    {
+      "path": "crates/qboot-core/src/execution.rs",
+      "sha256": "3adc14415fd7426537c46485ea5e2442e921a306f481630ac5b42dc828ead473"
+    },
+    {
+      "path": "crates/qboot-core/src/feature_design.rs",
+      "sha256": "42f65d6c5f61efa8a882b958ec97561083528d99e5bcb2b1bb2f4abf2e63be3c"
+    },
+    {
+      "path": "crates/qboot-core/src/feature_design/proposal.rs",
+      "sha256": "8f4bf0fa3e79700e167405995e9138e0154384a3951b183e93f59b160d6b57ed"
+    },
+    {
+      "path": "crates/qboot-core/src/feature_design/proposal/tasks.rs",
+      "sha256": "510c80490b76ac0fe3777852c62ce4fb214a43d8a0dadb12996dcf1a3289797a"
+    },
+    {
+      "path": "crates/qboot-core/src/feature_design/proposal/tasks/retained.rs",
+      "sha256": "69a031344781d058ffe5728192dbfa6191f68073d1d20a3f60288dc55b6d2f8b"
+    },
+    {
+      "path": "crates/qboot-core/src/feature_design/proposal/tasks/retained/assurance.rs",
+      "sha256": "f2b7ed732dcd3288b843de1315ae552ff280b4dc40895b646fd07e894e6dae13"
+    },
+    {
+      "path": "crates/qboot-core/src/feature_design/proposal/tasks/retained/assurance/proposal.rs",
+      "sha256": "c24d055d002cc77ffcf0da9abb073ed845fa35df533e34092479b78e2ce93852"
+    },
+    {
+      "path": "crates/qboot-core/src/feature_design/proposal/tasks/retained/assurance/proposal/classification.rs",
+      "sha256": "3c0e6ec2993e567c7ce48907331eedc0cb88b600df6fc049ee7d4514d6debb51"
+    },
+    {
+      "path": "crates/qboot-core/src/feature_design/proposal/tasks/retained/assurance/proposal/classification/records.rs",
+      "sha256": "7e6b7ba76264d081678a2e3bbf8588187ce9a2b5a2d79ec8873490622e573fd1"
+    },
+    {
+      "path": "crates/qboot-core/src/feature_design/proposal/tasks/retained/assurance/proposal/classification/stage.rs",
+      "sha256": "9a37c41afed74e22e4bb2d10aeb555b51637e62adcd91d0ab5d8ee1d3e9cb46b"
+    },
+    {
+      "path": "crates/qboot-core/src/feature_design/proposal/tasks/retained/assurance/proposal/classification/surface.rs",
+      "sha256": "c7f09ed6d903dafcfbe6d22d52e47ed0589de576abd5bf9c515f85113f920649"
+    },
+    {
+      "path": "crates/qboot-core/src/feature_design/proposal/tasks/retained/assurance/proposal/classification/surface/guard.rs",
+      "sha256": "3f2c173975fbc2bb2d922ad057d58c64c03eb05be8971c755a1d3b011d7e2455"
+    },
+    {
+      "path": "crates/qboot-core/src/review/critic_refinement.rs",
+      "sha256": "acef7a5a3a3b8192b76e68cf7c462bed6eb9e3560fd8436e110dd9de3270ae08"
+    },
+    {
+      "path": "crates/qboot-core/src/review/critic_refinement/edits.rs",
+      "sha256": "ddfc2f0cd7089f9ed8bda7e01af337ec692c07d6a5c3fd185403e214b4f2e3b8"
+    },
+    {
+      "path": "crates/qboot-core/src/review/critic_refinement/edits/tests.rs",
+      "sha256": "80c3108dc9a42c85c40eff1034bfa06443d48ab4fbae079460483241b0c0c305"
+    },
+    {
+      "path": "crates/qboot-core/src/review/critic_refinement/packet_budget.rs",
+      "sha256": "077100904ce121135e3396f1395ff196a6b2db58b3ca1e6e9d027fe352cadbee"
+    },
+    {
+      "path": "crates/qboot-core/tests/feature_assurance_classifications.rs",
+      "sha256": "30a374e894d9dc16dfa0f217b55046d7db608bc1169a20a648fef5f6a6402300"
+    },
+    {
+      "path": "crates/qboot-core/tests/feature_assurance_classifications/guard_budget.rs",
+      "sha256": "050fd9f1b114a2407b2a9cbcac1334a5b2dbe0765ac7d805a7fead93d75994cb"
+    },
+    {
+      "path": "crates/qboot-core/tests/feature_assurance_classifications/guard_focus.rs",
+      "sha256": "161ce6ded0dafdc405b20992367f2f582893f42bf6ed98bf64225dd51e9d35bf"
+    },
+    {
+      "path": "crates/qboot-testkit/fixtures/feature_tasks/guard-critic-correction-call.json",
+      "sha256": "27becd483fe0eca62f5e5f8153f00bcc9cd38fdf41a13f9df45c292a1c263105"
+    },
+    {
+      "path": "spec/16-sprint-execution.md",
+      "sha256": "1337a1f29bb0a8a03bab323256cf05d21c71e73ff9ba172166fa0c07a06383f6"
+    }
+  ]
+}

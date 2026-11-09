@@ -23,6 +23,7 @@ use crate::error::ModelError;
 use crate::events::{EventSink, ModelEvent};
 use crate::extract::parse_json;
 use crate::schema::SchemaStore;
+use crate::schema_view::SchemaView;
 use crate::sse::SseParser;
 use crate::think::{Segment, ThinkSplitter, fix_orphan_close};
 use crate::tokens::{TokenCount, estimate};
@@ -73,6 +74,18 @@ pub struct CallLimits<'a> {
 pub struct AttemptBudget {
     pub output_attempts: NonZeroU8,
     pub transport_retries: usize,
+}
+
+/// A bounded generation hint. Canonical validation and semantic checks stay intact.
+pub struct SchemaViewCall<'a> {
+    pub limits: CallLimits<'a>,
+    pub attempt_budget: AttemptBudget,
+    pub view: Option<SchemaView>,
+}
+struct CallOptions<'a> {
+    limits: CallLimits<'a>,
+    attempt_budget: Option<AttemptBudget>,
+    schema_view: Option<SchemaView>,
 }
 
 #[derive(Debug, Clone, PartialEq)]
@@ -232,8 +245,41 @@ impl Client {
         limits: CallLimits<'_>,
         attempt_budget: AttemptBudget,
     ) -> Result<ChatResult<T>, ModelError> {
-        self.chat_json_with_budget(req, validator, events, cancel, limits, Some(attempt_budget))
-            .await
+        self.chat_json_with_options(
+            req,
+            validator,
+            events,
+            cancel,
+            CallOptions {
+                limits,
+                attempt_budget: Some(attempt_budget),
+                schema_view: None,
+            },
+        )
+        .await
+    }
+
+    /// Use a compatible generation view without changing canonical admission.
+    pub async fn chat_json_with_schema_view<T: DeserializeOwned>(
+        &self,
+        req: ChatRequest,
+        validator: &dyn SemanticValidator<T>,
+        events: &EventSink,
+        cancel: CancellationToken,
+        call: SchemaViewCall<'_>,
+    ) -> Result<ChatResult<T>, ModelError> {
+        self.chat_json_with_options(
+            req,
+            validator,
+            events,
+            cancel,
+            CallOptions {
+                limits: call.limits,
+                attempt_budget: Some(call.attempt_budget),
+                schema_view: call.view,
+            },
+        )
+        .await
     }
 
     /// One validated JSON call, with corrective retries (spec/02 §4–5).
@@ -278,19 +324,33 @@ impl Client {
         cancel: CancellationToken,
         limits: CallLimits<'_>,
     ) -> Result<ChatResult<T>, ModelError> {
-        self.chat_json_with_budget(req, validator, events, cancel, limits, None)
-            .await
+        self.chat_json_with_options(
+            req,
+            validator,
+            events,
+            cancel,
+            CallOptions {
+                limits,
+                attempt_budget: None,
+                schema_view: None,
+            },
+        )
+        .await
     }
 
-    async fn chat_json_with_budget<T: DeserializeOwned>(
+    async fn chat_json_with_options<T: DeserializeOwned>(
         &self,
         req: ChatRequest,
         validator: &dyn SemanticValidator<T>,
         events: &EventSink,
         cancel: CancellationToken,
-        limits: CallLimits<'_>,
-        attempt_budget: Option<AttemptBudget>,
+        options: CallOptions<'_>,
     ) -> Result<ChatResult<T>, ModelError> {
+        let CallOptions {
+            limits,
+            attempt_budget,
+            schema_view,
+        } = options;
         let attempt_budget = attempt_budget.map(|budget| {
             let configured = self.attempt_budget();
             AttemptBudget {
@@ -302,6 +362,18 @@ impl Client {
             && self.schemas.bundled(name).is_none()
         {
             return Err(ModelError::UnknownSchema(name.clone()));
+        }
+        if let Some(view) = schema_view {
+            if req.schema.as_deref() != Some(view.canonical()) {
+                return Err(ModelError::SchemaViewMismatch {
+                    view: view.schema(),
+                    expected: view.canonical(),
+                    actual: req.schema.clone(),
+                });
+            }
+            if self.schemas.bundled(view.schema()).is_none() {
+                return Err(ModelError::UnknownSchema(view.schema().into()));
+            }
         }
         let call_id = CallId::new();
         let started = Instant::now();
@@ -315,6 +387,7 @@ impl Client {
             attempt_budget,
             role: req.role.clone(),
             schema: req.schema.clone(),
+            schema_view,
             model: self.cfg.name.clone(),
             base_url: self.cfg.base_url.clone(),
             started_at: now_rfc3339(),
@@ -324,7 +397,7 @@ impl Client {
             parsed: None,
             total_ms: 0,
         };
-        let user = self.user_message(&req);
+        let user = self.user_message(&req, schema_view);
         let est_prompt = estimate(&req.system).tokens + estimate(&user).tokens;
         events.send(ModelEvent::Started {
             call_id: call_id.clone(),
@@ -341,7 +414,7 @@ impl Client {
         let mut transport_try = 0usize;
 
         loop {
-            let body = self.body(&req, &messages);
+            let body = self.body(&req, &messages, schema_view);
             let attempt_started = Instant::now();
             let attempt_no = log.attempts.len() as u8 + 1;
             if let Some(budget) = input_limit {
@@ -503,12 +576,12 @@ impl Client {
     }
 
     /// The user message, with the schema appended in prompt-only mode (spec/02 §2).
-    fn user_message(&self, req: &ChatRequest) -> String {
+    fn user_message(&self, req: &ChatRequest, schema_view: Option<SchemaView>) -> String {
         match &req.schema {
             Some(name) if !self.caps.native_for(name) => {
                 let schema = self
                     .schemas
-                    .bundled(name)
+                    .bundled(schema_view.map(SchemaView::schema).unwrap_or(name.as_str()))
                     .map(|s| serde_json::to_string_pretty(s).unwrap_or_default())
                     .unwrap_or_default();
                 format!(
@@ -520,7 +593,12 @@ impl Client {
         }
     }
 
-    fn body(&self, req: &ChatRequest, messages: &[Value]) -> Value {
+    fn body(
+        &self,
+        req: &ChatRequest,
+        messages: &[Value],
+        schema_view: Option<SchemaView>,
+    ) -> Value {
         let mut body = json!({
             "model": self.cfg.name,
             "messages": messages,
@@ -532,11 +610,13 @@ impl Client {
         });
         if let Some(name) = &req.schema
             && self.caps.native_for(name)
-            && let Some(schema) = self.schemas.server(name)
+            && let Some(schema) = self
+                .schemas
+                .server(schema_view.map(SchemaView::schema).unwrap_or(name.as_str()))
         {
             body["response_format"] = json!({
                 "type": "json_schema",
-                "json_schema": {"name": name, "strict": true, "schema": schema}
+                "json_schema": {"name": schema_view.map(SchemaView::schema).unwrap_or(name.as_str()), "strict": true, "schema": schema}
             });
         }
         if let Value::Object(map) = &mut body {

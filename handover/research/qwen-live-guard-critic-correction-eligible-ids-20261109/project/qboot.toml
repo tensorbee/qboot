@@ -1,0 +1,7 @@
+schema_version = 1
+
+[intake]
+name = "sample"
+
+[review]
+max_attempts=4

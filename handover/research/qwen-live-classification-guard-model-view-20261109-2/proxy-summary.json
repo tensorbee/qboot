@@ -1,0 +1,10 @@
+{
+  "replay_attempts": 13,
+  "live_http_attempts": 5,
+  "unconsumed_parent_attempts": 0,
+  "errors": [
+    "AssertionError('assurance-critic-corrector')",
+    "AssertionError('assurance-critic-corrector')",
+    "AssertionError('assurance-critic-corrector')"
+  ]
+}

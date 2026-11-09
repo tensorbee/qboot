@@ -1,0 +1,24 @@
+   Compiling qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 4.53s
+     Running tests/feature_assurance_classifications.rs (target/debug/deps/feature_assurance_classifications-bc8ed3e7f2db5415)
+
+running 1 test
+test classification_request_budget::missing_id_corrector_receives_the_exact_empty_eligible_set_without_changing_the_finding ... FAILED
+
+failures:
+
+---- classification_request_budget::missing_id_corrector_receives_the_exact_empty_eligible_set_without_changing_the_finding stdout ----
+
+thread 'classification_request_budget::missing_id_corrector_receives_the_exact_empty_eligible_set_without_changing_the_finding' (14832849) panicked at crates/qboot-core/tests/feature_assurance_classifications/classification_request_budget.rs:155:5:
+assertion `left == right` failed: The corrector must see that no allowed missing ID exists, rather than guessing a cited ID.
+  left: Null
+ right: Array []
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    classification_request_budget::missing_id_corrector_receives_the_exact_empty_eligible_set_without_changing_the_finding
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 43 filtered out; finished in 16.74s
+
+error: test failed, to rerun pass `-p qboot-core --test feature_assurance_classifications`

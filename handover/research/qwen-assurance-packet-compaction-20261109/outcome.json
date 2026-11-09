@@ -1,0 +1,25 @@
+{
+  "call_id": "01M70VAD7X2SZB8FJ49FPVVZTE",
+  "candidate": {
+    "edits": [
+      {
+        "path": "crates/qboot-core/src/feature_design/proposal/tasks/retained/assurance.rs",
+        "replacements": [
+          {
+            "new": "        let text = serde_json::to_string(&body).map_err(|e| fail(e.to_string()))?;\n",
+            "old": "        let text = serde_json::to_string_pretty(&body).map_err(|e| fail(e.to_string()))?;\n"
+          }
+        ],
+        "source_sha256": "8ecd5b61ff936b4698f22497efb9aed752d7fbe9376a588248e7c2396f3e592f"
+      }
+    ]
+  },
+  "output_attempts": 2,
+  "scope": "Developer-scoped JSON coding response only. Not Engine plan execution, reviewed acceptance or authority. Primary review and frozen tests still required.",
+  "transport_retries": 0,
+  "usage": {
+    "completion_tokens": 194,
+    "estimated": false,
+    "prompt_tokens": 1850
+  }
+}

@@ -1,0 +1,4 @@
+{
+  "note": "First authority test invocation used an incomplete exact filter, ran zero matching tests and was interrupted while enumerating integration binaries. It is not counted as validation. The correctly qualified --lib invocation in anchor-unit-2.log runs one actual test and passes.",
+  "strict_lint_first": "Stale embedded extractor prerequisite caused qboot-app build-script refusal. The remaining lint jobs were interrupted, original log retained; no passing lint claim. cargo xtask extractor then completed successfully and refreshed the debug payload."
+}

@@ -1,0 +1,29 @@
+{
+  "scope": "One fresh correction component; 16 unchanged historical response fixtures. Not a fresh parent/classifier/blind-review or whole-flow qualification.",
+  "call": "20261109T225059-assurance-critic-corrector-01M7183XHBAFBD7M726MDBKX1H.json",
+  "call_sha256": "4abebb8e7f71fe10d05b004ce145710a0449ce92e15e13e2fa871f40d4600904",
+  "schema_view": "critic_refusal",
+  "parsed": {
+    "cannot_correct": "The evidence kind is 'missing_id' and eligible_ids is empty ([]), so no valid ID can be used to replace the invalid one."
+  },
+  "independent_conclusion": "The refusal explains the empty eligible set accurately. Native grammar limits this call to refusal, so this is not independent discovery. The original invalid finding was not edited or accepted; outcome remains unreviewed.",
+  "usage": {
+    "prompt_tokens": 4504,
+    "completion_tokens": 34,
+    "estimated": false
+  },
+  "source_verification": {
+    "inputs": 588,
+    "allMatch": true,
+    "elapsed_s": 33.568802541994955
+  },
+  "proxy_summary": {
+    "replay_attempts": 16,
+    "live_http_attempts": 1,
+    "unconsumed_parent_attempts": 0,
+    "errors": []
+  },
+  "runtime_after": {
+    "models": []
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "fixture": "crates/qboot-testkit/fixtures/feature_tasks/guard-classification-author-call.json",
+  "source": "handover/research/qwen-live-classification-guard-model-view-20261109-3/project/.qboot/log/calls/20261109T202208-assurance-classifier-01M70ZKBEK4KY25P7T11Y5MRDD.json",
+  "sha256": "d640a273e521efd58864bc6841cc03e0be66f92f1cdb7dc8d7e3a1a2aef00dde",
+  "scope": "Exact actual author response as fixture; scripted empty critics are controlled unit responses, not new model review or whole-flow success."
+}

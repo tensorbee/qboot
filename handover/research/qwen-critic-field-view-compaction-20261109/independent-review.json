@@ -1,0 +1,15 @@
+{
+  "reviewer": "Primary independent literal code review",
+  "adopted_response_without_semantic_changes": true,
+  "source_sha256_before": "359a1984c32f4c0f6f0a0c9941d531a277ca30f359d59bc72a2d0d438c685f0e",
+  "raw_replacement_sha256": "e3b6c402b919ecb88b51debaabb5e51e407849313e04db39bc87bd4bc95869b1",
+  "checks": [
+    "Exact original file hash and single old block match; old field_view byte prefix unchanged.",
+    "Complete response hash binds the original before projection.",
+    "Own view shape/caption checked; selected value equality follows original canonical field path inside whole finding.",
+    "Whole finding/path/errors/action preserved; known evidence-retry suffix removed only with recognized prefix and suffix. Unknown errors unchanged.",
+    "Byte slicing is safe after exact suffix match; no unsafe code, unwrap, dependency, source mutation, cap or output/transport changes."
+  ],
+  "framework_changes": "Primary wires model_field_view into actual packet creation and increments compound rule to v5/v2; original full field view and plan/response witnesses remain. rustfmt may change layout only.",
+  "status": "Frozen green, protection controls, lint and replay regressions pending; not an accepted helper or whole-feature result."
+}

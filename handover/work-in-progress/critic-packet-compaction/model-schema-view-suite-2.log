@@ -1,0 +1,51 @@
+   Compiling qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+   Compiling qboot-testkit v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-testkit)
+   Compiling qboot-model v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-model)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 26.61s
+     Running unittests src/lib.rs (target/debug/deps/qboot_model-2d6877bf65169c74)
+
+running 26 tests
+test config::tests::profiles_round_trip ... ok
+test client::tests::truncates_by_chars ... ok
+test client::tests::retry_message_format ... ok
+test extract::tests::prose_around_json_and_braces_in_strings ... ok
+test probe::tests::formats ... ok
+test config::tests::root_url_strips_v1 ... ok
+test config::tests::budget_matches_spec ... ok
+test sse::tests::finish_flushes_unterminated_event ... ok
+test extract::tests::fenced_block ... ok
+test schema::tests::builtin_list_matches_assets ... FAILED
+test extract::tests::errors ... ok
+test sse::tests::parses_events_split_anywhere ... ok
+test calllog::tests::file_name_and_round_trip ... ok
+test think::tests::keeps_partial_tags_that_never_complete ... ok
+test think::tests::orphan_close_moves_head_to_reasoning ... ok
+test think::tests::strips_think_block ... ok
+test tokens::tests::prose_and_code_rates ... ok
+test schema::tests::private_native_annotation_cleanup_preserves_data_names_constants_and_examples ... ok
+test think::tests::any_chunking ... ok
+test schema::tests::unknown_schema_is_none ... ok
+test schema::tests::cross_file_refs_are_inlined ... ok
+test schema::tests::wire_json_lists_required_properties_first ... ok
+test schema::tests::reports_at_most_ten_issues_with_paths ... ok
+test schema::tests::bundled_schemas_have_no_refs_or_ids ... ok
+test schema::tests::server_schemas_use_only_complete_any_of_alternatives ... ok
+test think::tests::any_two_way_split ... ok
+
+failures:
+
+---- schema::tests::builtin_list_matches_assets stdout ----
+
+thread 'schema::tests::builtin_list_matches_assets' (15022964) panicked at crates/qboot-model/src/schema.rs:753:9:
+assertion `left == right` failed: update BUILTIN when schemas are added
+  left: ["answer_analysis", "code_change", "code_change_exact", "common", "diagram_set", "feature_applicability_meaning", "feature_assurance", "feature_assurance_classification", "feature_assurance_findings", "feature_classification_literal_findings", "feature_critic_refusal", "feature_critic_correction", "feature_design", "feature_skill_applicability", "feature_skill_findings", "feature_task_findings", "question_assessment", "question_batch", "question_framing", "question_projection", "review_findings", "spec_draft", "story_set", "task_cards", "test_audit", "test_dispute", "test_list"]
+ right: ["answer_analysis", "code_change", "code_change_exact", "common", "diagram_set", "feature_applicability_meaning", "feature_assurance", "feature_assurance_classification", "feature_assurance_findings", "feature_classification_literal_findings", "feature_critic_correction", "feature_critic_refusal", "feature_design", "feature_skill_applicability", "feature_skill_findings", "feature_task_findings", "question_assessment", "question_batch", "question_framing", "question_projection", "review_findings", "spec_draft", "story_set", "task_cards", "test_audit", "test_dispute", "test_list"]
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    schema::tests::builtin_list_matches_assets
+
+test result: FAILED. 25 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s
+
+error: test failed, to rerun pass `-p qboot-model --lib`

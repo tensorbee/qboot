@@ -1,0 +1,14 @@
+{
+  "result": "unreviewed_complete_request_budget_stop",
+  "fresh_qwen_http_attempts": 3,
+  "historical_parent_fixture_attempts": 13,
+  "parent_protocol": "Only original final actual parent responses and original usage as fixtures. No original retry-history replay or new parent-budget/meaning qualification. Original major findings unchanged.",
+  "source_inputs": 570,
+  "all_source_hashes_match": true,
+  "elapsed_s": 70.4956528339826,
+  "runtime_released": true,
+  "author_assessment": "Both complete surfaces are quality and all exact source/hash/basis citations verify. No guard execution or fixture coverage is asserted.",
+  "critic_assessment": "Faithfulness is empty. Gaps critic invents an inactive transition ID for an AC1-tracing question, despite the classification trace vocabulary requiring active requirement IDs. The second option is clipped (Keep `traces` as `[). This is not an admissible review or usable owner question. Finding remains recorded with original minor severity; no operator answer is inferred.",
+  "stop": "Corrector complete serialized request is 6070 estimated input tokens and is refused before HTTP at 6000. The proxy now permits the existing corrector role and reports no errors. No correction success or complete positive classification is claimed.",
+  "next": "Finish focused deterministic/regression validation, then separately reduce redundant engine correction-envelope bookkeeping without dropping candidate/source/finding values, raising caps or restarting budgets. Do not sample unchanged whole trials until a favourable result."
+}

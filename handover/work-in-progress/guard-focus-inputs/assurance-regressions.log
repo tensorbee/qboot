@@ -1,0 +1,32 @@
+   Compiling qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 8.45s
+     Running tests/feature_assurance_proposals.rs (target/debug/deps/feature_assurance_proposals-9d6d3d9aff979cfc)
+
+running 9 tests
+test observed_skill_and_guard_selection_bind_clauses_domains_and_requirement_traces ... ok
+test incomplete_unknown_unbound_and_uncovered_assurance_cannot_pass_precheck ... ok
+test an_edit_during_assurance_authoring_stops_before_critique_or_publication ... ok
+test complete_request_budget_includes_custom_author_instructions_before_sending ... ok
+test invalid_assurance_critic_evidence_exhausts_as_unreviewed_instead_of_disappearing ... ok
+test an_assurance_critic_question_stops_planning_without_rewriting_its_severity ... ok
+test assurance_repairs_invalid_citations_without_changing_the_original_sources ... ok
+test assurance_is_a_reviewed_private_proposal_bound_to_the_exact_retained_tasks ... FAILED
+test a_proposed_assurance_question_needs_its_own_assessment_and_remains_unanswered ... ok
+
+failures:
+
+---- assurance_is_a_reviewed_private_proposal_bound_to_the_exact_retained_tasks stdout ----
+
+thread 'assurance_is_a_reviewed_private_proposal_bound_to_the_exact_retained_tasks' (14675594) panicked at crates/qboot-core/tests/feature_assurance_proposals.rs:716:13:
+assertion `left == right` failed: lost input design_source
+  left: Null
+ right: Object {"path": String(".qboot/features/STORY-001/proposals/20261109204739-feature_design-6973.json"), "sha256": String("79e2c7883e3a708016b982b7d368ae0c4ed7a1b2b9412d8e3e7a96c66e502ac6")}
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    assurance_is_a_reviewed_private_proposal_bound_to_the_exact_retained_tasks
+
+test result: FAILED. 8 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 29.24s
+
+error: test failed, to rerun pass `-p qboot-core --test feature_assurance_proposals`

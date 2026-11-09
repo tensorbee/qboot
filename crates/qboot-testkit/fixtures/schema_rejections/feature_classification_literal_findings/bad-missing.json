@@ -1,0 +1,14 @@
+{
+  "lens": "gaps",
+  "findings": [
+    {
+      "severity": "minor",
+      "claim": "An absent trace.",
+      "evidence": {
+        "kind": "missing_id",
+        "id": "R-CON-001"
+      },
+      "fix": "Add the trace."
+    }
+  ]
+}

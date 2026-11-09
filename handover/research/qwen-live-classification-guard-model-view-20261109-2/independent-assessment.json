@@ -1,0 +1,12 @@
+{
+  "result": "unreviewed_diagnostic_proxy_failure",
+  "fresh_http_attempts_completed": 5,
+  "scope": "Fresh classifier and four critics; original final actual parent responses were historical fixtures, not fresh parent review or retry qualification.",
+  "source_inputs": 570,
+  "all_source_hashes_match": true,
+  "runtime_released": true,
+  "positive_author_assessment": "Both complete arithmetic task/path surfaces are quality; approved and observed citations match exact original versions. No guard execution or proof is claimed.",
+  "critic_assessment": "Testability critic uses missing_id R-CON-001 even though the candidate retains that trace; evidence is invalid. Its major claim also incorrectly treats a relevant general testing convention as insufficient to classify a test surface as quality. Claim is clipped; no complete usable review is claimed.",
+  "plumbing_failure": "Diagnostic proxy omitted the existing assurance-critic-corrector live role and rejected three HTTP transport attempts. This is supervisor failure, not product rejection of correction output. No correction response was generated.",
+  "next": "Correct only the supervisor allowed-role set, keep product source fixed, retain both failed runs and perform one new complete classification diagnostic. No repeated favourable sampling or reliability claim."
+}

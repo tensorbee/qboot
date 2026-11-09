@@ -268,6 +268,7 @@ mod tests {
             attempt_budget: None,
             role: "reviewer".into(),
             schema: None,
+            schema_view: None,
             model: "qwen".into(),
             base_url: "http://localhost/v1".into(),
             started_at: "2026-11-05T10:00:00Z".into(),

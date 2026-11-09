@@ -1,0 +1,61 @@
+   Compiling qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 4.53s
+     Running `target/debug/examples/feature_task_trial /Users/atulsharma/Documents/projects/tensorbee/qboot/handover/research/qwen-live-guard-critic-correction-components-20261109/project settled guard-classifications none 4`
+event {"type":"review","progress":{"runId":"20261109211020-feature_design-aa32","artifact":".qboot/features/STORY-001/proposals/20261109211020-feature_design-aa32.json","state":"author","attempt":1,"maxAttempts":4,"failing":0,"lens":null}}
+event {"type":"model","activity":{"type":"started","callId":"01M712BKQ2W98DV1KF8JR7XYNG","role":"feature-designer","estPromptTokens":3364,"budget":13660}}
+event {"type":"review","progress":{"runId":"20261109211020-feature_design-aa32","artifact":".qboot/features/STORY-001/proposals/20261109211020-feature_design-aa32.json","state":"precheck","attempt":1,"maxAttempts":4,"failing":0,"lens":null}}
+event {"type":"model","activity":{"type":"finished","callId":"01M712BKQ2W98DV1KF8JR7XYNG","promptTokens":3397,"completionTokens":1327,"estimated":false,"elapsedMs":9}}
+event {"type":"review","progress":{"runId":"20261109211020-feature_design-aa32","artifact":".qboot/features/STORY-001/proposals/20261109211020-feature_design-aa32.json","state":"critique","attempt":1,"maxAttempts":4,"failing":0,"lens":null}}
+event {"type":"review","progress":{"runId":"20261109211020-feature_design-aa32","artifact":".qboot/features/STORY-001/proposals/20261109211020-feature_design-aa32.json","state":"critique","attempt":1,"maxAttempts":4,"failing":0,"lens":"faithfulness"}}
+event {"type":"model","activity":{"type":"started","callId":"01M712BKV1VBW529Y88W7A8GAY","role":"reviewer","estPromptTokens":5345,"budget":15660}}
+event {"type":"review","progress":{"runId":"20261109211020-feature_design-aa32","artifact":".qboot/features/STORY-001/proposals/20261109211020-feature_design-aa32.json","state":"critique","attempt":1,"maxAttempts":4,"failing":0,"lens":"gaps"}}
+event {"type":"model","activity":{"type":"finished","callId":"01M712BKV1VBW529Y88W7A8GAY","promptTokens":4957,"completionTokens":21,"estimated":false,"elapsedMs":4}}
+event {"type":"model","activity":{"type":"started","callId":"01M712BKWV3ECZ60K2YGZ7CFD1","role":"reviewer","estPromptTokens":5327,"budget":15660}}
+event {"type":"review","progress":{"runId":"20261109211020-feature_design-aa32","artifact":".qboot/features/STORY-001/proposals/20261109211020-feature_design-aa32.json","state":"critique","attempt":1,"maxAttempts":4,"failing":0,"lens":"interface_consistency"}}
+event {"type":"model","activity":{"type":"finished","callId":"01M712BKWV3ECZ60K2YGZ7CFD1","promptTokens":4949,"completionTokens":21,"estimated":false,"elapsedMs":2}}
+event {"type":"model","activity":{"type":"started","callId":"01M712BKXZ6GPYM0SZ0TQ47BF5","role":"reviewer","estPromptTokens":5342,"budget":15660}}
+event {"type":"review","progress":{"runId":"20261109211020-feature_design-aa32","artifact":".qboot/features/STORY-001/proposals/20261109211020-feature_design-aa32.json","state":"critique","attempt":1,"maxAttempts":4,"failing":0,"lens":"testability"}}
+event {"type":"model","activity":{"type":"finished","callId":"01M712BKXZ6GPYM0SZ0TQ47BF5","promptTokens":4953,"completionTokens":22,"estimated":false,"elapsedMs":1}}
+event {"type":"model","activity":{"type":"started","callId":"01M712BKZ22SER480CAYV8TJQP","role":"reviewer","estPromptTokens":5331,"budget":15660}}
+event {"type":"review","progress":{"runId":"20261109211020-feature_design-aa32","artifact":".qboot/features/STORY-001/proposals/20261109211020-feature_design-aa32.json","state":"critique","attempt":1,"maxAttempts":4,"failing":0,"lens":"prose"}}
+event {"type":"model","activity":{"type":"finished","callId":"01M712BKZ22SER480CAYV8TJQP","promptTokens":4950,"completionTokens":21,"estimated":false,"elapsedMs":2}}
+event {"type":"model","activity":{"type":"started","callId":"01M712BM0690HDTGTXV40A2GK7","role":"reviewer","estPromptTokens":5567,"budget":15660}}
+event {"type":"review","progress":{"runId":"20261109211020-feature_design-aa32","artifact":".qboot/features/STORY-001/proposals/20261109211020-feature_design-aa32.json","state":"accept","attempt":1,"maxAttempts":4,"failing":0,"lens":null}}
+event {"type":"model","activity":{"type":"finished","callId":"01M712BM0690HDTGTXV40A2GK7","promptTokens":5073,"completionTokens":21,"estimated":false,"elapsedMs":2}}
+event {"type":"notice","level":"info","text":"Reviewed feature LLD draft saved. Resolve its recorded blockers before implementation."}
+event {"type":"review","progress":{"runId":"20261109211020-feature_tasks-50aa","artifact":".qboot/features/STORY-001/task-proposals/20261109211020-feature_tasks-50aa.json","state":"author","attempt":1,"maxAttempts":4,"failing":0,"lens":null}}
+event {"type":"model","activity":{"type":"started","callId":"01M712BN1GRZYPBJYHWRCZF1KB","role":"feature-task-planner","estPromptTokens":3557,"budget":13660}}
+event {"type":"review","progress":{"runId":"20261109211020-feature_tasks-50aa","artifact":".qboot/features/STORY-001/task-proposals/20261109211020-feature_tasks-50aa.json","state":"precheck","attempt":1,"maxAttempts":4,"failing":0,"lens":null}}
+event {"type":"model","activity":{"type":"finished","callId":"01M712BN1GRZYPBJYHWRCZF1KB","promptTokens":3113,"completionTokens":642,"estimated":false,"elapsedMs":5}}
+event {"type":"review","progress":{"runId":"20261109211020-feature_tasks-50aa","artifact":".qboot/features/STORY-001/task-proposals/20261109211020-feature_tasks-50aa.json","state":"repair","attempt":2,"maxAttempts":4,"failing":2,"lens":null}}
+event {"type":"model","activity":{"type":"started","callId":"01M712BN4CCVKD4NAMX77Y56AP","role":"feature-task-repairer","estPromptTokens":3472,"budget":13660}}
+event {"type":"review","progress":{"runId":"20261109211020-feature_tasks-50aa","artifact":".qboot/features/STORY-001/task-proposals/20261109211020-feature_tasks-50aa.json","state":"precheck","attempt":2,"maxAttempts":4,"failing":0,"lens":null}}
+event {"type":"model","activity":{"type":"finished","callId":"01M712BN4CCVKD4NAMX77Y56AP","promptTokens":3266,"completionTokens":642,"estimated":false,"elapsedMs":2}}
+event {"type":"review","progress":{"runId":"20261109211020-feature_tasks-50aa","artifact":".qboot/features/STORY-001/task-proposals/20261109211020-feature_tasks-50aa.json","state":"critique","attempt":2,"maxAttempts":4,"failing":0,"lens":null}}
+event {"type":"review","progress":{"runId":"20261109211020-feature_tasks-50aa","artifact":".qboot/features/STORY-001/task-proposals/20261109211020-feature_tasks-50aa.json","state":"critique","attempt":2,"maxAttempts":4,"failing":0,"lens":"faithfulness"}}
+event {"type":"model","activity":{"type":"started","callId":"01M712BN864AK1W60G6P1JK4N9","role":"feature-task-reviewer","estPromptTokens":3685,"budget":13660}}
+event {"type":"review","progress":{"runId":"20261109211020-feature_tasks-50aa","artifact":".qboot/features/STORY-001/task-proposals/20261109211020-feature_tasks-50aa.json","state":"critique","attempt":2,"maxAttempts":4,"failing":0,"lens":"gaps"}}
+event {"type":"model","activity":{"type":"finished","callId":"01M712BN864AK1W60G6P1JK4N9","promptTokens":3394,"completionTokens":21,"estimated":false,"elapsedMs":4}}
+event {"type":"model","activity":{"type":"started","callId":"01M712BN9D5AP5C0ZRFSW3BVKR","role":"feature-task-reviewer","estPromptTokens":3667,"budget":13660}}
+event {"type":"review","progress":{"runId":"20261109211020-feature_tasks-50aa","artifact":".qboot/features/STORY-001/task-proposals/20261109211020-feature_tasks-50aa.json","state":"critique","attempt":2,"maxAttempts":4,"failing":0,"lens":"interface_consistency"}}
+event {"type":"model","activity":{"type":"finished","callId":"01M712BN9D5AP5C0ZRFSW3BVKR","promptTokens":3706,"completionTokens":217,"estimated":false,"elapsedMs":2}}
+event {"type":"model","activity":{"type":"started","callId":"01M712BNAHTT6955K03PQV488T","role":"feature-task-reviewer","estPromptTokens":3682,"budget":13660}}
+event {"type":"review","progress":{"runId":"20261109211020-feature_tasks-50aa","artifact":".qboot/features/STORY-001/task-proposals/20261109211020-feature_tasks-50aa.json","state":"critique","attempt":2,"maxAttempts":4,"failing":0,"lens":"testability"}}
+event {"type":"model","activity":{"type":"finished","callId":"01M712BNAHTT6955K03PQV488T","promptTokens":3390,"completionTokens":22,"estimated":false,"elapsedMs":2}}
+event {"type":"model","activity":{"type":"started","callId":"01M712BNBNY218C46HRF5ETJ15","role":"feature-task-reviewer","estPromptTokens":3670,"budget":13660}}
+event {"type":"review","progress":{"runId":"20261109211020-feature_tasks-50aa","artifact":".qboot/features/STORY-001/task-proposals/20261109211020-feature_tasks-50aa.json","state":"critique","attempt":2,"maxAttempts":4,"failing":0,"lens":"prose"}}
+event {"type":"model","activity":{"type":"finished","callId":"01M712BNBNY218C46HRF5ETJ15","promptTokens":3387,"completionTokens":123,"estimated":false,"elapsedMs":2}}
+event {"type":"model","activity":{"type":"started","callId":"01M712BNCSZXPKMWHE3G4QDJ40","role":"feature-task-reviewer","estPromptTokens":3759,"budget":13660}}
+event {"type":"review","progress":{"runId":"20261109211020-feature_tasks-50aa","artifact":".qboot/features/STORY-001/task-proposals/20261109211020-feature_tasks-50aa.json","state":"accept","attempt":2,"maxAttempts":4,"failing":0,"lens":null}}
+event {"type":"model","activity":{"type":"finished","callId":"01M712BNCSZXPKMWHE3G4QDJ40","promptTokens":3435,"completionTokens":21,"estimated":false,"elapsedMs":2}}
+event {"type":"notice","level":"info","text":"Reviewed feature task draft saved. Plan approval and assurance checks are still required."}
+event {"type":"review","progress":{"runId":"20261109211025-feature_assurance_classification-7f80","artifact":".qboot/features/STORY-001/assurance-classifications/20261109211025-feature_assurance_classification-7f80.json","state":"author","attempt":1,"maxAttempts":4,"failing":0,"lens":null}}
+event {"type":"model","activity":{"type":"started","callId":"01M712BYQ3JCA6QVR9DR52JE08","role":"assurance-classifier","estPromptTokens":3462,"budget":16660}}
+event {"type":"review","progress":{"runId":"20261109211025-feature_assurance_classification-7f80","artifact":".qboot/features/STORY-001/assurance-classifications/20261109211025-feature_assurance_classification-7f80.json","state":"precheck","attempt":1,"maxAttempts":4,"failing":0,"lens":null}}
+event {"type":"model","activity":{"type":"finished","callId":"01M712BYQ3JCA6QVR9DR52JE08","promptTokens":3839,"completionTokens":599,"estimated":false,"elapsedMs":2}}
+event {"type":"review","progress":{"runId":"20261109211025-feature_assurance_classification-7f80","artifact":".qboot/features/STORY-001/assurance-classifications/20261109211025-feature_assurance_classification-7f80.json","state":"critique","attempt":1,"maxAttempts":4,"failing":0,"lens":null}}
+event {"type":"review","progress":{"runId":"20261109211025-feature_assurance_classification-7f80","artifact":".qboot/features/STORY-001/assurance-classifications/20261109211025-feature_assurance_classification-7f80.json","state":"critique","attempt":1,"maxAttempts":4,"failing":0,"lens":"faithfulness"}}
+event {"type":"review","progress":{"runId":"20261109211025-feature_assurance_classification-7f80","artifact":".qboot/features/STORY-001/assurance-classifications/20261109211025-feature_assurance_classification-7f80.json","state":"escalate","attempt":1,"maxAttempts":4,"failing":0,"lens":null}}
+event {"type":"model","activity":{"type":"started","callId":"01M712BYW14XW47D07XHGX21FS","role":"assurance-classification-reviewer","estPromptTokens":3892,"budget":16660}}
+event {"type":"notice","level":"warning","text":"Surface classifications saved with review findings; complete assurance is still required."}
+outcome {"ok":{"hash":"3aabf590b24a66a75e14dfb516b980a3963bcfcf0d2bfb843683c4f7a58a1e60","path":".qboot/features/STORY-001/assurance-classifications/20261109211025-feature_assurance_classification-7f80.json","reviewed":false,"runId":"20261109211025-feature_assurance_classification-7f80","story":"STORY-001","type":"feature_assurance_classifications_proposed"}}

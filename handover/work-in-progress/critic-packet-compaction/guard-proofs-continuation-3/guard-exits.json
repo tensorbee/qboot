@@ -1,0 +1,42 @@
+[
+  {
+    "label": "reopening-requirement-scope",
+    "source": "crates/qboot-core/src/feature_design/proposal/tasks/retained/assurance/proposal/classification/records.rs",
+    "source_sha256": "3beec0ba6b01470b79519f3443ff3537bf518d419fd7537d1d4e47bfd738b084",
+    "mutant_sha256": "7e6b7ba76264d081678a2e3bbf8588187ce9a2b5a2d79ec8873490622e573fd1",
+    "oracle": "trace_scope_replay::reopening_a_rehashed_receipt_preserves_requirement_trace_scope",
+    "mutant_exit": 101,
+    "source_restored_exactly": true,
+    "log": "reopening-requirement-scope-mutant.log"
+  },
+  {
+    "label": "generation-retains-eligible-ids",
+    "source": "crates/qboot-core/src/review/critic_refinement.rs",
+    "source_sha256": "5c50b6128eb9cde927f62b874d984730e30558a0b56fceb985171ab6b7ac0fd7",
+    "mutant_sha256": "c44eb8f0a9ba04a0a45de8b9230cd0284af99c5c1f65b3527410b24b9d8c032f",
+    "oracle": "review::critic_refinement::constraint_controls::generation_views_never_suppress_an_admissible_missing_id_or_current_check",
+    "mutant_exit": 101,
+    "source_restored_exactly": true,
+    "log": "generation-retains-eligible-ids-mutant.log"
+  },
+  {
+    "label": "generation-retains-current-checks",
+    "source": "crates/qboot-core/src/review/critic_refinement.rs",
+    "source_sha256": "5c50b6128eb9cde927f62b874d984730e30558a0b56fceb985171ab6b7ac0fd7",
+    "mutant_sha256": "de2b5a3361ffab206cf441e1f2d468815de0a37350a3b78b9b088aaff7e5a004",
+    "oracle": "review::critic_refinement::constraint_controls::generation_views_never_suppress_an_admissible_missing_id_or_current_check",
+    "mutant_exit": 101,
+    "source_restored_exactly": true,
+    "log": "generation-retains-current-checks-mutant.log"
+  },
+  {
+    "label": "canonical-schema-still-authoritative",
+    "source": "crates/qboot-model/src/client.rs",
+    "source_sha256": "79a2cce6db4b89fa2f3983233c0a033ab73d62828db002bbcbae00dbd08e4133",
+    "mutant_sha256": "20c88235bff35b35d910b7e643af8e9ed78e58fa202d4346f19afda098f2eaf2",
+    "oracle": "a_loose_custom_generation_view_cannot_relax_the_base_schema",
+    "mutant_exit": 101,
+    "source_restored_exactly": true,
+    "log": "canonical-schema-still-authoritative-mutant.log"
+  }
+]

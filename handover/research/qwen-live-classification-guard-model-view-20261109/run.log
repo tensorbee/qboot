@@ -1,0 +1,43 @@
+   Compiling qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 2m 10s
+     Running `target/debug/examples/feature_task_trial /Users/atulsharma/Documents/projects/tensorbee/qboot/handover/research/qwen-live-classification-guard-model-view-20261109/project settled guard-classifications none 4`
+event {"type":"review","progress":{"runId":"20261109201839-feature_design-b284","artifact":".qboot/features/STORY-001/proposals/20261109201839-feature_design-b284.json","state":"author","attempt":1,"maxAttempts":4,"failing":0,"lens":null}}
+event {"type":"model","activity":{"type":"started","callId":"01M70ZCZMT9BBP6KY0KNHWSCE8","role":"feature-designer","estPromptTokens":3364,"budget":13660}}
+event {"type":"review","progress":{"runId":"20261109201839-feature_design-b284","artifact":".qboot/features/STORY-001/proposals/20261109201839-feature_design-b284.json","state":"precheck","attempt":1,"maxAttempts":4,"failing":0,"lens":null}}
+event {"type":"model","activity":{"type":"finished","callId":"01M70ZCZMT9BBP6KY0KNHWSCE8","promptTokens":3397,"completionTokens":1327,"estimated":false,"elapsedMs":4}}
+event {"type":"review","progress":{"runId":"20261109201839-feature_design-b284","artifact":".qboot/features/STORY-001/proposals/20261109201839-feature_design-b284.json","state":"critique","attempt":1,"maxAttempts":4,"failing":0,"lens":null}}
+event {"type":"review","progress":{"runId":"20261109201839-feature_design-b284","artifact":".qboot/features/STORY-001/proposals/20261109201839-feature_design-b284.json","state":"critique","attempt":1,"maxAttempts":4,"failing":0,"lens":"faithfulness"}}
+event {"type":"model","activity":{"type":"started","callId":"01M70ZCZRPVNC9AQ3PXTNR17BM","role":"reviewer","estPromptTokens":5345,"budget":15660}}
+event {"type":"review","progress":{"runId":"20261109201839-feature_design-b284","artifact":".qboot/features/STORY-001/proposals/20261109201839-feature_design-b284.json","state":"critique","attempt":1,"maxAttempts":4,"failing":0,"lens":"gaps"}}
+event {"type":"model","activity":{"type":"finished","callId":"01M70ZCZRPVNC9AQ3PXTNR17BM","promptTokens":4957,"completionTokens":21,"estimated":false,"elapsedMs":2}}
+event {"type":"model","activity":{"type":"started","callId":"01M70ZCZTDAF53PRKYVVCQ5A8K","role":"reviewer","estPromptTokens":5327,"budget":15660}}
+event {"type":"review","progress":{"runId":"20261109201839-feature_design-b284","artifact":".qboot/features/STORY-001/proposals/20261109201839-feature_design-b284.json","state":"critique","attempt":1,"maxAttempts":4,"failing":0,"lens":"interface_consistency"}}
+event {"type":"model","activity":{"type":"finished","callId":"01M70ZCZTDAF53PRKYVVCQ5A8K","promptTokens":4949,"completionTokens":21,"estimated":false,"elapsedMs":2}}
+event {"type":"model","activity":{"type":"started","callId":"01M70ZCZVH5E5HAJGB1DMRHEPC","role":"reviewer","estPromptTokens":5342,"budget":15660}}
+event {"type":"review","progress":{"runId":"20261109201839-feature_design-b284","artifact":".qboot/features/STORY-001/proposals/20261109201839-feature_design-b284.json","state":"critique","attempt":1,"maxAttempts":4,"failing":0,"lens":"testability"}}
+event {"type":"model","activity":{"type":"finished","callId":"01M70ZCZVH5E5HAJGB1DMRHEPC","promptTokens":4953,"completionTokens":22,"estimated":false,"elapsedMs":2}}
+event {"type":"model","activity":{"type":"started","callId":"01M70ZCZWM5DE4KJ1SJQXEG9VR","role":"reviewer","estPromptTokens":5331,"budget":15660}}
+event {"type":"review","progress":{"runId":"20261109201839-feature_design-b284","artifact":".qboot/features/STORY-001/proposals/20261109201839-feature_design-b284.json","state":"critique","attempt":1,"maxAttempts":4,"failing":0,"lens":"prose"}}
+event {"type":"model","activity":{"type":"finished","callId":"01M70ZCZWM5DE4KJ1SJQXEG9VR","promptTokens":4950,"completionTokens":21,"estimated":false,"elapsedMs":2}}
+event {"type":"model","activity":{"type":"started","callId":"01M70ZCZXSGJ5FDSM04GS3WDVA","role":"reviewer","estPromptTokens":5567,"budget":15660}}
+event {"type":"review","progress":{"runId":"20261109201839-feature_design-b284","artifact":".qboot/features/STORY-001/proposals/20261109201839-feature_design-b284.json","state":"accept","attempt":1,"maxAttempts":4,"failing":0,"lens":null}}
+event {"type":"model","activity":{"type":"finished","callId":"01M70ZCZXSGJ5FDSM04GS3WDVA","promptTokens":5073,"completionTokens":21,"estimated":false,"elapsedMs":2}}
+event {"type":"notice","level":"info","text":"Reviewed feature LLD draft saved. Resolve its recorded blockers before implementation."}
+event {"type":"review","progress":{"runId":"20261109201840-feature_tasks-1cc0","artifact":".qboot/features/STORY-001/task-proposals/20261109201840-feature_tasks-1cc0.json","state":"author","attempt":1,"maxAttempts":4,"failing":0,"lens":null}}
+event {"type":"model","activity":{"type":"started","callId":"01M70ZD0ZFZGK4V33Q3WR31EMC","role":"feature-task-planner","estPromptTokens":3557,"budget":13660}}
+event {"type":"review","progress":{"runId":"20261109201840-feature_tasks-1cc0","artifact":".qboot/features/STORY-001/task-proposals/20261109201840-feature_tasks-1cc0.json","state":"precheck","attempt":1,"maxAttempts":4,"failing":0,"lens":null}}
+event {"type":"model","activity":{"type":"finished","callId":"01M70ZD0ZFZGK4V33Q3WR31EMC","promptTokens":3113,"completionTokens":642,"estimated":false,"elapsedMs":2}}
+event {"type":"review","progress":{"runId":"20261109201840-feature_tasks-1cc0","artifact":".qboot/features/STORY-001/task-proposals/20261109201840-feature_tasks-1cc0.json","state":"repair","attempt":2,"maxAttempts":4,"failing":2,"lens":null}}
+event {"type":"model","activity":{"type":"started","callId":"01M70ZD129X47WMQQCHNM3ENMX","role":"feature-task-repairer","estPromptTokens":3472,"budget":13660}}
+event {"type":"review","progress":{"runId":"20261109201840-feature_tasks-1cc0","artifact":".qboot/features/STORY-001/task-proposals/20261109201840-feature_tasks-1cc0.json","state":"precheck","attempt":2,"maxAttempts":4,"failing":0,"lens":null}}
+event {"type":"model","activity":{"type":"finished","callId":"01M70ZD129X47WMQQCHNM3ENMX","promptTokens":3266,"completionTokens":642,"estimated":false,"elapsedMs":3}}
+event {"type":"review","progress":{"runId":"20261109201840-feature_tasks-1cc0","artifact":".qboot/features/STORY-001/task-proposals/20261109201840-feature_tasks-1cc0.json","state":"critique","attempt":2,"maxAttempts":4,"failing":0,"lens":null}}
+event {"type":"review","progress":{"runId":"20261109201840-feature_tasks-1cc0","artifact":".qboot/features/STORY-001/task-proposals/20261109201840-feature_tasks-1cc0.json","state":"critique","attempt":2,"maxAttempts":4,"failing":0,"lens":"faithfulness"}}
+event {"type":"model","activity":{"type":"started","callId":"01M70ZD164TEQYR72WVWGJK8A5","role":"feature-task-reviewer","estPromptTokens":3685,"budget":13660}}
+event {"type":"review","progress":{"runId":"20261109201840-feature_tasks-1cc0","artifact":".qboot/features/STORY-001/task-proposals/20261109201840-feature_tasks-1cc0.json","state":"critique","attempt":2,"maxAttempts":4,"failing":0,"lens":"gaps"}}
+event {"type":"model","activity":{"type":"finished","callId":"01M70ZD164TEQYR72WVWGJK8A5","promptTokens":3394,"completionTokens":21,"estimated":false,"elapsedMs":2}}
+event {"type":"model","activity":{"type":"started","callId":"01M70ZD179PR01NGVHYBFXM6DW","role":"feature-task-reviewer","estPromptTokens":3667,"budget":13660}}
+event {"type":"review","progress":{"runId":"20261109201840-feature_tasks-1cc0","artifact":".qboot/features/STORY-001/task-proposals/20261109201840-feature_tasks-1cc0.json","state":"escalate","attempt":2,"maxAttempts":4,"failing":0,"lens":null}}
+event {"type":"model","activity":{"type":"retry","callId":"01M70ZD179PR01NGVHYBFXM6DW","attempt":2,"reason":"model.semantic_invalid: /findings/0/evidence: Evidence does not verify: the excerpt \"tests:[{name:add_overflow_panic},{name:add_overflow_wrap}]\" is not in the artifact. Use exact text from this unit or a permitted active ID/current check. Preserve valid findings and their severity; this retry requests admissible evidence, not a passing verdict."}}
+event {"type":"notice","level":"warning","text":"Feature task draft needs attention before plan approval."}
+outcome {"ok":{"hash":"047d99f406a3a2aa1f0732d0dcf3354e3a3948d359bd1c1ad0295451d391235e","path":".qboot/features/STORY-001/task-proposals/20261109201840-feature_tasks-1cc0.json","reviewed":false,"runId":"20261109201840-feature_tasks-1cc0","story":"STORY-001","type":"feature_tasks_proposed"}}

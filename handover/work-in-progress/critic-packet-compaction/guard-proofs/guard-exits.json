@@ -1,0 +1,82 @@
+[
+  {
+    "label": "original-response-binding",
+    "source": "crates/qboot-core/src/review/critic_refinement/edits.rs",
+    "source_sha256": "ddfc2f0cd7089f9ed8bda7e01af337ec692c07d6a5c3fd185403e214b4f2e3b8",
+    "mutant_sha256": "ea17d0117b8b2ffa166ed5e8d1d5cab474e002517f9a328964ce768642579f74",
+    "oracle": "review::critic_refinement::edits::tests::model_projection_refuses_changed_response_hashes_and_missing_field_pointers",
+    "mutant_exit": 101,
+    "source_restored_exactly": true,
+    "log": "original-response-binding-mutant.log"
+  },
+  {
+    "label": "actual-compact-packet",
+    "source": "crates/qboot-core/src/review/critic_refinement.rs",
+    "source_sha256": "5c50b6128eb9cde927f62b874d984730e30558a0b56fceb985171ab6b7ac0fd7",
+    "mutant_sha256": "e72cc61c48057c468cf3343bb334bcf229accf120262fcc4635dfd98450101c6",
+    "oracle": "review::critic_refinement::packet_budget::real_guard_critic_request_fits_without_losing_sources_candidate_or_finding",
+    "mutant_exit": 101,
+    "source_restored_exactly": true,
+    "log": "actual-compact-packet-mutant.log"
+  },
+  {
+    "label": "unknown-error-prefix",
+    "source": "crates/qboot-core/src/review/critic_refinement/edits.rs",
+    "source_sha256": "ddfc2f0cd7089f9ed8bda7e01af337ec692c07d6a5c3fd185403e214b4f2e3b8",
+    "mutant_sha256": "50d6d5523f8542661ec38da623ff9fc008727831c736a9ba0d568614e9ef8aa6",
+    "oracle": "review::critic_refinement::edits::tests::model_projection_preserves_all_finding_data_and_unrecognized_error_text",
+    "mutant_exit": 101,
+    "source_restored_exactly": true,
+    "log": "unknown-error-prefix-mutant.log"
+  },
+  {
+    "label": "unknown-annotation-renewed",
+    "source": "crates/qboot-core/src/feature_design/proposal/tasks/retained/assurance/proposal.rs",
+    "source_sha256": "162b68a32431ee0a31d0effb8bf2a7afe3e65e6b613fce3a4b20739185b001db",
+    "mutant_sha256": "909799e7a031795d5acad83002370c4e4b4733a0d63af8aba778e1a15205b817",
+    "oracle": "feature_design::proposal::tasks::retained::assurance::proposal::compact_metadata_controls::unfamiliar_annotations_or_disagreeing_presence_stop_instead_of_disappearing",
+    "mutant_exit": 101,
+    "source_restored_exactly": true,
+    "log": "unknown-annotation-renewed-mutant.log"
+  },
+  {
+    "label": "eligible-intersection-not-union",
+    "source": "crates/qboot-core/src/review/critic_refinement.rs",
+    "source_sha256": "5c50b6128eb9cde927f62b874d984730e30558a0b56fceb985171ab6b7ac0fd7",
+    "mutant_sha256": "0d52cbecfdbefe36c25dfc6aba36328d40361abe555520efa89bf4ca275fd480",
+    "oracle": "review::critic_refinement::constraint_controls::eligible_choices_are_complete_sorted_active_in_scope_and_not_cited",
+    "mutant_exit": 101,
+    "source_restored_exactly": true,
+    "log": "eligible-intersection-not-union-mutant.log"
+  },
+  {
+    "label": "eligible-excludes-cited",
+    "source": "crates/qboot-core/src/review/critic_refinement.rs",
+    "source_sha256": "5c50b6128eb9cde927f62b874d984730e30558a0b56fceb985171ab6b7ac0fd7",
+    "mutant_sha256": "1aa2c40f343b0e97fee75869ef6e90bfacf3891fed4c8660b085f086431e37be",
+    "oracle": "review::critic_refinement::constraint_controls::eligible_choices_are_complete_sorted_active_in_scope_and_not_cited",
+    "mutant_exit": 101,
+    "source_restored_exactly": true,
+    "log": "eligible-excludes-cited-mutant.log"
+  },
+  {
+    "label": "producer-requirement-scope",
+    "source": "crates/qboot-core/src/feature_design/proposal/tasks/retained/assurance/proposal/classification/stage.rs",
+    "source_sha256": "b546f8c38727e83c023ec1d4487dc993ee4476ed1767f84fa0a11133bc94b9b0",
+    "mutant_sha256": "0523c6dcf3c4ea7576b949b69ba6928c1cf19826240301c514ad3a948f0821ce",
+    "oracle": "classification_request_budget::fixed_classification_trace_rules_cannot_become_owner_decisions",
+    "mutant_exit": 101,
+    "source_restored_exactly": true,
+    "log": "producer-requirement-scope-mutant.log"
+  },
+  {
+    "label": "reopening-requirement-scope",
+    "source": "crates/qboot-core/src/feature_design/proposal/tasks/retained/assurance/proposal/classification/records.rs",
+    "source_sha256": "3beec0ba6b01470b79519f3443ff3537bf518d419fd7537d1d4e47bfd738b084",
+    "mutant_sha256": "7e6b7ba76264d081678a2e3bbf8588187ce9a2b5a2d79ec8873490622e573fd1",
+    "oracle": "trace_scope_replay::reopening_a_rehashed_receipt_preserves_requirement_trace_scope",
+    "mutant_exit": 0,
+    "source_restored_exactly": true,
+    "log": "reopening-requirement-scope-mutant.log"
+  }
+]

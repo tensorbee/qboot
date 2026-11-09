@@ -7,8 +7,9 @@ mod packet;
 pub use packet::FeaturePacket;
 mod proposal;
 pub use proposal::{
-    AssuranceClassificationProposal, RetainedClassifications, RetainedSkillApplicability,
-    SkillApplicabilityInputs, SkillApplicabilityProposal, SurfaceAssuranceInputs,
+    AssuranceClassificationProposal, GuardFocusInputs, RetainedClassifications,
+    RetainedSkillApplicability, SkillApplicabilityInputs, SkillApplicabilityProposal,
+    SurfaceAssuranceInputs,
 };
 pub use proposal::{
     AssuranceInputs, AssuranceProposal, FeatureProposal, FeatureTaskProposal, RetainedAssurance,

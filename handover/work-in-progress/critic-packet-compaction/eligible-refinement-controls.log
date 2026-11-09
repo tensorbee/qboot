@@ -1,0 +1,27 @@
+   Compiling qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 11.44s
+     Running unittests src/lib.rs (target/debug/deps/qboot_core-42371714ff1a0ef5)
+
+running 19 tests
+test review::critic_refinement::edits::tests::plans_are_canonical_but_do_not_expand_an_issue_into_a_review_rewrite ... ok
+test review::critic_refinement::edits::tests::stale_response_and_forged_plan_targets_are_refused ... ok
+test review::critic_refinement::edits::tests::model_projection_preserves_all_finding_data_and_unrecognized_error_text ... ok
+test review::critic_refinement::edits::tests::model_projection_refuses_changed_response_hashes_and_missing_field_pointers ... ok
+test review::critic_refinement::constraint_controls::other_kinds_and_other_selected_fields_keep_the_base_packet_exactly ... ok
+test review::critic_refinement::constraint_controls::eligible_choices_are_complete_sorted_active_in_scope_and_not_cited ... ok
+test review::critic_refinement::edits::tests::one_invalid_field_can_be_refined_without_withdrawing_an_unresolved_question ... ok
+test review::critic_refinement::packet_budget::real_guard_critic_request_fits_without_losing_sources_candidate_or_finding ... ok
+test review::critic_refinement::edits::tests::a_no_op_reports_identical_json_and_the_honest_refusal_route ... ok
+test review::critic_refinement::edits::tests::a_large_unadmitted_review_is_scoped_without_losing_or_rebinding_its_siblings ... ok
+test review::critic_refinement::edits::tests::exact_edits_preserve_every_protected_field_and_other_finding ... ok
+test review::critic_refinement::edits::tests::recommended_wording_must_be_an_existing_offered_choice ... ok
+test review::critic_refinement::edits::tests::invalid_edit_batches_never_partially_modify_the_original ... ok
+test review::critic_refinement::records::tests::an_already_valid_negative_cannot_be_regraded_through_refinement ... ok
+test review::critic_refinement::records::tests::a_field_cannot_unlock_a_previously_valid_recommendation ... ok
+test review::critic_refinement::records::tests::schema_valid_corrections_cannot_borrow_evidence_or_edit_protected_fields ... ok
+test review::critic_refinement::records::tests::component_bindings_and_shared_limits_survive_rehashed_record_changes ... ok
+test review::critic_refinement::records::tests::sequential_field_replay_rejects_missing_reordered_and_reused_components ... ok
+test review::critic_refinement::records::tests::replay_retains_actual_responses_and_negative_severities ... ok
+
+test result: ok. 19 passed; 0 failed; 0 ignored; 0 measured; 540 filtered out; finished in 0.11s
+

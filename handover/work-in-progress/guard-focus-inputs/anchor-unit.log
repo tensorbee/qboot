@@ -1,0 +1,9 @@
+   Compiling qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 32.07s
+     Running unittests src/lib.rs (target/debug/deps/qboot_core-42371714ff1a0ef5)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 554 filtered out; finished in 0.00s
+
+     Running tests/assurance_registries.rs (target/debug/deps/assurance_registries-0dc2f61665d770f5)

@@ -87,13 +87,17 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
     let case = args.next().unwrap_or_else(|| "sparse".into());
     let stage = args.next();
     let skill_applicability = stage.as_deref() == Some("skill");
-    let classifications = matches!(stage.as_deref(), Some("classifications" | "skill"));
+    let observed_guard = stage.as_deref() == Some("guard-classifications");
+    let classifications = matches!(
+        stage.as_deref(),
+        Some("classifications" | "guard-classifications" | "skill")
+    );
     let assurance = match stage.as_deref() {
         None => false,
-        Some("assurance" | "classifications" | "skill") => true,
+        Some("assurance" | "classifications" | "guard-classifications" | "skill") => true,
         _ => {
             return Err(
-                "optional third argument must be assurance, classifications or skill".into(),
+                "optional third argument must be assurance, classifications, guard-classifications or skill".into(),
             );
         }
     };
@@ -108,7 +112,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
     };
     if !matches!(case.as_str(), "sparse" | "settled") || args.next().is_some() {
         return Err(
-            "case must be sparse or settled, followed optionally by assurance/classifications/skill and low or none"
+            "case must be sparse or settled, followed optionally by assurance/classifications/guard-classifications/skill and low or none"
                 .into(),
         );
     }
@@ -149,6 +153,31 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
                 format!("version=1\n{name}=[]\n"),
             )?;
         }
+    }
+    if observed_guard {
+        // Source observation only: this comment-only diagnostic checker is not
+        // executed, promoted or represented as meaningful fixture coverage.
+        std::fs::create_dir_all(root.join("scripts"))?;
+        std::fs::create_dir_all(root.join("fixtures/guard"))?;
+        let checker = "# Observed fixture checker; not executed or qualified by inspection.\n";
+        std::fs::write(root.join("scripts/arithmetic_guard.py"), checker)?;
+        for (name, text) in [
+            ("positive", "positive fixture\n"),
+            ("negative", "negative fixture\n"),
+        ] {
+            std::fs::write(root.join(format!("fixtures/guard/{name}.txt")), text)?;
+        }
+        let definition = json!({"id":"arithmetic-contract","purpose":"Check the approved arithmetic contract.",
+            "domains":["quality"],"traces":["R-CON-001"],
+            "checker_files":[{"path":"scripts/arithmetic_guard.py","sha256":qboot_core::hash::sha256_hex(checker.as_bytes())}],
+            "command":["python3","scripts/arithmetic_guard.py","@subjects"],
+            "self_test":["python3","scripts/arithmetic_guard.py","--self-test"],
+            "subjects":["src/lib.rs"],"positive_inputs":["fixtures/guard/positive.txt"],
+            "negative_inputs":["fixtures/guard/negative.txt"],"trigger_inputs":["docs/contracts/arithmetic.md"]});
+        std::fs::write(
+            root.join(".qboot/guards/registry.toml"),
+            toml::to_string(&json!({"version":1,"guards":[definition]}))?,
+        )?;
     }
     if skill_applicability {
         let text =
@@ -226,7 +255,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
     save(
         &parent.join("setup.json"),
         &json!({
-        "case":case,"assurance_stage":assurance,"classification_stage":classifications,"skill_applicability_stage":skill_applicability,"parent_mode":std::env::var("QBOOT_TRIAL_PARENT_MODE").ok(),"scope":"Synthetic developer-approved-story diagnostic, not whole-feature or interview qualification. The settled control supplies a fictitious contract; skill mode supplies one observed skill and selects the first retained pair. No target task card, policy answer, code or operator approval is supplied.",
+        "case":case,"assurance_stage":assurance,"classification_stage":classifications,"observed_guard_fixture":observed_guard,"skill_applicability_stage":skill_applicability,"parent_mode":std::env::var("QBOOT_TRIAL_PARENT_MODE").ok(),"scope":"Synthetic developer-approved-story diagnostic, not whole-feature or interview qualification. The settled control supplies a fictitious contract; skill mode supplies one observed skill and selects the first retained pair. Guard-classifications supplies one unproved, unexecuted observed guard; its comment-only checker and labelled files establish no fixture meaning or coverage. No target task card, policy answer, code or operator approval is supplied.",
             "model":model,"capabilities":"Ollama profile defaults; no Doctor qualification; observed model tag does not cryptographically pin runtime weights",
             "review_max_attempts":max_attempts,"packet_tokens":packet.tokens(),"packet":packet.body(),"packet_metadata":packet.metadata_inputs(),"stage_inputs":owner.inputs(),
         "prompts":prompts
@@ -374,7 +403,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
     };
     save(
         &parent.join("outcome.json"),
-        &json!({"workflow":"ProposeFeatureDesign then ProposeFeatureTasks only for a reviewed, question-free, current design; optional assurance/classification and one-skill proposal from checked retained parents; no plan approval or code execution","classification_stage":classifications,"skill_applicability_stage":skill_applicability,"elapsed_ms":started.elapsed().as_millis(),"timed_out":timed_out,"result":result}),
+        &json!({"workflow":"ProposeFeatureDesign then ProposeFeatureTasks only for a reviewed, question-free, current design; optional assurance/classification and one-skill proposal from checked retained parents; no plan approval or code execution","classification_stage":classifications,"observed_guard_fixture":observed_guard,"skill_applicability_stage":skill_applicability,"elapsed_ms":started.elapsed().as_millis(),"timed_out":timed_out,"result":result}),
     )?;
     println!("outcome {result}");
     pump.abort();

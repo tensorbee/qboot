@@ -1,0 +1,25 @@
+   Compiling qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+   Compiling qboot-testkit v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-testkit)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 21.92s
+     Running unittests src/lib.rs (target/debug/deps/qboot_core-42371714ff1a0ef5)
+
+running 1 test
+test review::critic_refinement::constraint_controls::generation_views_never_suppress_an_admissible_missing_id_or_current_check ... FAILED
+
+failures:
+
+---- review::critic_refinement::constraint_controls::generation_views_never_suppress_an_admissible_missing_id_or_current_check stdout ----
+
+thread 'review::critic_refinement::constraint_controls::generation_views_never_suppress_an_admissible_missing_id_or_current_check' (15124593) panicked at crates/qboot-core/src/review/critic_refinement/constraint_controls.rs:110:5:
+assertion `left == right` failed: Current check evidence remains available.
+  left: Some(ClassificationLiteral)
+ right: None
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    review::critic_refinement::constraint_controls::generation_views_never_suppress_an_admissible_missing_id_or_current_check
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 559 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `-p qboot-core --lib`

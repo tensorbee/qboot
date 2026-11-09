@@ -1,0 +1,7 @@
+{
+  "removed_path": "/private/var/folders/n9/76v1nks11xnf4m09p5hsnrsm0000gn/T/qboot-critic-view-pixel-qa-pxknxilz",
+  "ordinary_file_bytes_removed": 26258982,
+  "physical_reclaim_measured": false,
+  "diagnostic_images_and_logs_retained": true,
+  "docker_and_worktrees": "cleanup-inventory.json; no confirmed obsolete qboot resources"
+}

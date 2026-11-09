@@ -52,8 +52,16 @@ pub const BUILTIN: &[(&str, &str)] = &[
         include_str!("../../../assets/schemas/feature_assurance_findings.schema.json"),
     ),
     (
+        "feature_classification_literal_findings",
+        include_str!("../../../assets/schemas/feature_classification_literal_findings.schema.json"),
+    ),
+    (
         "feature_critic_correction",
         include_str!("../../../assets/schemas/feature_critic_correction.schema.json"),
+    ),
+    (
+        "feature_critic_refusal",
+        include_str!("../../../assets/schemas/feature_critic_refusal.schema.json"),
     ),
     (
         "feature_design",
@@ -214,7 +222,9 @@ impl SchemaStore {
             let mut server = loosen(&bundled);
             if matches!(
                 name.as_str(),
-                "feature_assurance_findings" | "feature_skill_findings"
+                "feature_assurance_findings"
+                    | "feature_skill_findings"
+                    | "feature_classification_literal_findings"
             ) {
                 omit_transport_annotations(&mut server);
             }

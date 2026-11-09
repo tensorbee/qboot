@@ -4,8 +4,9 @@ use super::*;
 use crate::assurance::ObservedAssurance;
 mod proposal;
 pub use proposal::{
-    AssuranceClassificationProposal, RetainedClassifications, RetainedSkillApplicability,
-    SkillApplicabilityInputs, SkillApplicabilityProposal, SurfaceAssuranceInputs,
+    AssuranceClassificationProposal, GuardFocusInputs, RetainedClassifications,
+    RetainedSkillApplicability, SkillApplicabilityInputs, SkillApplicabilityProposal,
+    SurfaceAssuranceInputs,
 };
 pub use proposal::{AssuranceProposal, RetainedAssurance};
 
@@ -125,7 +126,7 @@ impl<'design, 'packet, 'story, 'project> RetainedTasks<'design, 'packet, 'story,
             "missing_registries":observation.missing_registries(),
             "scope":"Inputs for an assurance proposal only. Planned writes are not observed production scan subjects. Skill and guard applicability, independent meaning/fixture review, runtime proof, policy decisions and exact plan approval remain unresolved. No selection, guard pass, approval or permission to execute is established. Prior critic verdicts are deliberately excluded."
         });
-        let text = serde_json::to_string_pretty(&body).map_err(|e| fail(e.to_string()))?;
+        let text = serde_json::to_string(&body).map_err(|e| fail(e.to_string()))?;
         if text.len() > MAX_BYTES {
             return Err(fail(
                 "the complete rendered assurance-planning inputs exceed 256 KiB",

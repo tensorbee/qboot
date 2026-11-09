@@ -765,7 +765,8 @@ async fn a_small_classification_unit_keeps_the_complete_real_packet_and_every_su
     let tasks = design.retained_tasks(&tasks_run, &tasks_hash).unwrap();
     let inputs = tasks.assurance_inputs(6000).unwrap();
     let original = inputs.body().clone();
-    let model_inputs = inputs.model_inputs().unwrap();
+    // Compare against the explicit stage view; legacy assurance keeps its own view.
+    let model_inputs = inputs.classification_model_inputs().unwrap();
     let state = fs::read(dir.path().join(".qboot/state.toml")).unwrap();
     let ids = fs::read(dir.path().join(".qboot/ids.toml")).unwrap();
     // Runtime red on an unsupported typed command, not an API compile failure.
@@ -2158,3 +2159,18 @@ async fn oversized_complete_classification_requests_stop_before_http() {
 
 #[path = "feature_assurance_classifications/skill_controls.rs"]
 mod skill_controls;
+
+#[path = "feature_assurance_classifications/guard_focus.rs"]
+mod guard_focus;
+
+#[path = "feature_assurance_classifications/guard_budget.rs"]
+mod guard_budget;
+
+#[path = "feature_assurance_classifications/classification_request_budget.rs"]
+mod classification_request_budget;
+
+#[path = "feature_assurance_classifications/trace_scope_replay.rs"]
+mod trace_scope_replay;
+
+#[path = "feature_assurance_classifications/schema_views.rs"]
+mod schema_views;

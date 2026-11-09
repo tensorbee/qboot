@@ -1,0 +1,16 @@
+{
+  "decision": "rejected_before_application",
+  "source_and_frozen_tests_unchanged": true,
+  "issues": [
+    "chain(in_scope, active_ids) computes a union; contract requires intersection before subtracting cited. It would expose inactive/out-of-scope IDs.",
+    "BTreeSet is not imported in the scoped file; scope forbids unrelated import edits.",
+    "CoreError::Refused takes String; supplied &str arguments do not compile."
+  ],
+  "original_output_attempts": 1,
+  "original_transport_retries": 0,
+  "original_output_ceiling": 2,
+  "remaining_output_attempts": 1,
+  "remaining_transport_retries": 2,
+  "next": "One remaining bounded manual-feedback repair through the same qboot client/schema; no target or test change, no allowance reset.",
+  "scope": "Developer helper failure, not accepted code, plan execution or whole-feature result."
+}

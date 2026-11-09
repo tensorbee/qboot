@@ -1,0 +1,11 @@
+   Compiling qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+   Compiling qboot-testkit v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-testkit)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 19.69s
+     Running unittests src/lib.rs (target/debug/deps/qboot_core-42371714ff1a0ef5)
+
+running 2 tests
+test feature_design::proposal::tasks::retained::assurance::proposal::compact_metadata_controls::unfamiliar_annotations_or_disagreeing_presence_stop_instead_of_disappearing ... ok
+test feature_design::proposal::tasks::retained::assurance::proposal::compact_metadata_controls::canonical_provenance_and_all_domain_values_survive_annotation_compaction ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 551 filtered out; finished in 0.00s
+

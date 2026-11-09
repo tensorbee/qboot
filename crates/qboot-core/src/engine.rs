@@ -169,6 +169,20 @@ pub enum Command {
         path: String,
         token_budget: u32,
     },
+    /// Inspect source-bound inputs only: no recovery, model, IDs or file writes.
+    PrepareFeatureGuardInputs {
+        story: String,
+        design_run_id: String,
+        design_hash: String,
+        tasks_run_id: String,
+        tasks_hash: String,
+        classifications_run_id: String,
+        classifications_hash: String,
+        task_key: String,
+        path: String,
+        guard_id: String,
+        token_budget: u32,
+    },
     ProposeFeatureSkillApplicability {
         story: String,
         design_run_id: String,
@@ -277,6 +291,16 @@ pub enum Outcome {
         story: String,
         task_key: String,
         path: String,
+        body_json: String,
+        packet_hash: String,
+        packet_tokens: u32,
+        packet_budget: u32,
+    },
+    FeatureGuardInputsPrepared {
+        story: String,
+        task_key: String,
+        path: String,
+        guard_id: String,
         body_json: String,
         packet_hash: String,
         packet_tokens: u32,
@@ -688,13 +712,18 @@ impl Engine {
         #[cfg(unix)]
         if !matches!(
             &cmd,
-            Command::Cancel | Command::PrepareFeatureAssuranceSurface { .. }
+            Command::Cancel
+                | Command::PrepareFeatureAssuranceSurface { .. }
+                | Command::PrepareFeatureGuardInputs { .. }
         ) {
             self.recover_publication()?;
         }
         if !matches!(
             &cmd,
-            Command::Cancel | Command::Reload | Command::PrepareFeatureAssuranceSurface { .. }
+            Command::Cancel
+                | Command::Reload
+                | Command::PrepareFeatureAssuranceSurface { .. }
+                | Command::PrepareFeatureGuardInputs { .. }
         ) && self.project().catalogue.is_some()
         {
             self.reload_checked()?;
@@ -702,6 +731,9 @@ impl Engine {
         match cmd {
             command @ Command::ProposeFeatureSkillApplicability { .. } => {
                 self.propose_feature_skill_applicability(&command).await
+            }
+            command @ Command::PrepareFeatureGuardInputs { .. } => {
+                self.prepare_feature_guard_inputs(&command)
             }
             command @ Command::PrepareFeatureAssuranceSurface { .. } => {
                 self.prepare_feature_assurance_surface(&command)

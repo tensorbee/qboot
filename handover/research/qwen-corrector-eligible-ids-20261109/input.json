@@ -1,0 +1,68 @@
+{
+  "scope_id": "developer-corrector-eligible-ids-only",
+  "system": "You implement one small task so that its frozen tests pass and the project's checks\nstay green.\n\n- Implement exactly the contract; do not change signatures.\n- Never edit test files. They are fixed. Omit frozen test files from the output\n  entirely, even if you would return their contents unchanged.\n- Handle the error cases the contract names; no `unwrap`, `TODO` or placeholder code.\n- Only touch files listed in the task card.\n- Return complete contents only for implementation files you are authorised to\n  change, not patches, and a one-line `summary`.\n- `files` is a JSON array of objects with `path` and `content`, never a map keyed\n  by filename. Do not echo read-only files from the input.\n\nOutput one JSON object matching the schema. No other text.\nDeveloper-scoped control: reuse this production exact-edit protocol; no qboot plan/execution authority.\n\nThe engine selected the approved exact-edit protocol for this task. This overrides the default whole-file-only output instruction for scoped existing files: use edits with path, source_sha256 and exact old/new replacements. Full-file outputs remain available for declared new files. Follow the pinned literal scope and schema; never return a scoped file in files.",
+  "scope": {
+    "path": "crates/qboot-core/src/review/critic_refinement.rs",
+    "source_sha256": "433c3413013947dfe8f5b0a65580a06aad7be3cb7e8a50083ca263d6ae9fc478",
+    "old": "fn packet(\n    lens: &str,\n    artifact: &Value,\n    response: &Value,\n    plan: &edits::Plan,\n) -> Result<Value, CoreError> {\n    Ok(json!({\"lens\":lens,\"candidate\":artifact,\"selected_field\":plan.model_field_view(response)?}))\n}\n",
+    "utf8_byte_offset": 4065
+  },
+  "task": {
+    "id": "developer-corrector-eligible-ids-only",
+    "goal": "Append one private constrained_packet function which adds exact engine-derived eligible missing IDs to the already compact packet.",
+    "requirements": [
+      "Return one edits entry with replacements:[{old,new}], exact supplied path/hash/old, no files or dispute. New must start with all supplied old bytes unchanged, then append only the new function. Do not change packet, signatures, other code or tests. Primary will wire the new function after independent review.",
+      "New signature: fn constrained_packet(lens: &str, artifact: &Value, response: &Value, plan: &edits::Plan, context: &EvidenceContext) -> Result<Value, CoreError>. Start from packet(lens,artifact,response,plan)?; preserve every returned field and whole finding/candidate unchanged.",
+      "Only when plan.path()? ends with /evidence AND the selected_field.finding.evidence.kind is exactly missing_id, add selected_field.eligible_ids. For every other selected field/kind, return the base packet exactly unchanged, with no eligible_ids field.",
+      "eligible_ids is the COMPLETE sorted JSON string array of IDs in context.in_scope AND context.active_ids, excluding all context.cited. The sets are BTreeSet<String>; preserve their deterministic order, original identifiers, empty sets and all eligible members. No truncation, caps, guessed IDs, policies or owner answers.",
+      "Before insertion require selected_field to be an object and refuse an already-present eligible_ids key; never overwrite unknown engine metadata. Use CoreError::Refused with a clear message for invalid namespace/shape. No unwrap/expect, source/context/Plan mutation, dependencies or model calls.",
+      "Existing imports provide CoreError, EvidenceContext, Value and json!. edits::Plan.path(&self) -> Result<&str,CoreError> is accessible. EvidenceContext.active_ids/in_scope/cited are public BTreeSet<String>. packet returns object {lens,candidate,selected_field}; selected_field has whole finding, path, errors and allowed_action."
+    ],
+    "examples": [
+      {
+        "active": [
+          "AC1",
+          "R-CON-001",
+          "R-CON-002"
+        ],
+        "in_scope": [
+          "R-CON-001",
+          "R-CON-002",
+          "R-CON-999"
+        ],
+        "cited": [
+          "R-CON-001"
+        ],
+        "eligible_ids": [
+          "R-CON-002"
+        ]
+      },
+      {
+        "active": [
+          "AC1",
+          "R-CON-001"
+        ],
+        "in_scope": [
+          "R-CON-001"
+        ],
+        "cited": [
+          "R-CON-001"
+        ],
+        "eligible_ids": []
+      }
+    ],
+    "source_scope": {
+      "path": "crates/qboot-core/src/review/critic_refinement.rs",
+      "source_sha256": "433c3413013947dfe8f5b0a65580a06aad7be3cb7e8a50083ca263d6ae9fc478",
+      "old": "fn packet(\n    lens: &str,\n    artifact: &Value,\n    response: &Value,\n    plan: &edits::Plan,\n) -> Result<Value, CoreError> {\n    Ok(json!({\"lens\":lens,\"candidate\":artifact,\"selected_field\":plan.model_field_view(response)?}))\n}\n",
+      "utf8_byte_offset": 4065
+    },
+    "frozen_tests": {
+      "path": "crates/qboot-core/tests/feature_assurance_classifications/classification_request_budget.rs",
+      "sha256": "f264049f6d1fc05b3d82f60a0af2ba3add46a5dee21bfc3a470d282677451a49",
+      "complete_selected_test": "async fn missing_id_corrector_receives_the_exact_empty_eligible_set_without_changing_the_finding() {\n    let author: Value = serde_json::from_str(include_str!(\n        \"../../../qboot-testkit/fixtures/feature_tasks/guard-classification-author-call.json\"\n    ))\n    .unwrap();\n    let actual = author[\"parsed\"].clone();\n    let failed: Value = serde_json::from_str(include_str!(\n        \"../../../qboot-testkit/fixtures/feature_tasks/guard-critic-correction-call.json\"\n    ))\n    .unwrap();\n    let user = failed[\"attempts\"][0][\"request\"][\"messages\"][1][\"content\"]\n        .as_str()\n        .unwrap();\n    let rest = user\n        .split_once(\"## Exact candidate and selected critic field\\n\")\n        .unwrap()\n        .1;\n    let original = serde_json::Deserializer::from_str(rest)\n        .into_iter::<Value>()\n        .next()\n        .unwrap()\n        .unwrap();\n    let finding = original[\"selected_field\"][\"finding\"].clone();\n    let critic = json!({\"lens\":\"gaps\",\"findings\":[finding.clone()]});\n    let f = fixture(super::guard_budget::setup, |_,_| vec![\n        call(\"assurance-classifier\",&actual),\n        call(\"assurance-classification-reviewer\",&json!({\"lens\":\"faithfulness\",\"findings\":[]})),\n        call(\"assurance-classification-reviewer\",&critic),\n        call(\"assurance-critic-corrector\",&json!({\"cannot_correct\":\"No permitted requirement ID is absent; the unchanged claim asks for an invalid AC trace.\"}))\n    ]).await;\n    let outcome = f.classify().await.unwrap();\n    assert_eq!(\n        outcome[\"reviewed\"], false,\n        \"Honest refusal must remain unreviewed.\"\n    );\n    assert_eq!(f.record(&outcome)[\"candidate\"], actual);\n    let logs = classification_call_logs(&f, \"assurance-critic-corrector\");\n    assert_eq!(logs.len(), 1);\n    assert!(logs[0][\"parsed\"][\"cannot_correct\"].is_string());\n    let request = &logs[0][\"attempts\"][0][\"request\"];\n    let user = request[\"messages\"][1][\"content\"].as_str().unwrap();\n    let rest = user\n        .split_once(\"## Exact candidate and selected critic field\\n\")\n        .unwrap()\n        .1;\n    let packet = serde_json::Deserializer::from_str(rest)\n        .into_iter::<Value>()\n        .next()\n        .unwrap()\n        .unwrap();\n    assert_eq!(\n        packet[\"selected_field\"][\"eligible_ids\"],\n        json!([]),\n        \"The corrector must see that no allowed missing ID exists, rather than guessing a cited ID.\"\n    );\n    assert_eq!(packet[\"selected_field\"][\"finding\"], finding);\n    assert_eq!(packet[\"candidate\"], actual);\n    assert!(qboot_model::tokens::estimate(&request.to_string()).tokens <= 6000);\n    assert_eq!(f.server.requests().len(), 16);\n    assert_eq!(f.server.remaining(), 0);\n    assert!(f.server.failures().is_empty());\n    f.unchanged();\n}\n"
+    },
+    "red_evidence": "eligible-ids-red.log: real Engine corrector request has Null for eligible_ids instead of the required empty array; original candidate/finding are retained. Existing code rejects Qwen guessing an already cited ID. New function is not wired yet.",
+    "qualification": "Developer-scoped qboot-client exact-edit helper, not generated task planning, accepted helper, plan execution or whole-feature qualification. Independent review, frozen tests and set-algebra/replay checks remain required."
+  }
+}

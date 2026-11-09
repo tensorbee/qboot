@@ -1,0 +1,12 @@
+[
+  {
+    "label": "reopening-requirement-scope",
+    "source": "crates/qboot-core/src/feature_design/proposal/tasks/retained/assurance/proposal/classification/records.rs",
+    "source_sha256": "3beec0ba6b01470b79519f3443ff3537bf518d419fd7537d1d4e47bfd738b084",
+    "mutant_sha256": "7e6b7ba76264d081678a2e3bbf8588187ce9a2b5a2d79ec8873490622e573fd1",
+    "oracle": "trace_scope_replay::reopening_a_rehashed_receipt_preserves_requirement_trace_scope",
+    "mutant_exit": 0,
+    "source_restored_exactly": true,
+    "log": "reopening-requirement-scope-mutant.log"
+  }
+]

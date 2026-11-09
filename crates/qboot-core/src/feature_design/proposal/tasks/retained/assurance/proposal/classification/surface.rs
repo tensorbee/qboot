@@ -1,6 +1,8 @@
 //! Complete single-surface inputs, bound to a retained classification capability.
 use super::*;
 use std::io::{self, Write};
+mod guard;
+pub use guard::GuardFocusInputs;
 mod skill;
 pub use skill::{RetainedSkillApplicability, SkillApplicabilityInputs, SkillApplicabilityProposal};
 

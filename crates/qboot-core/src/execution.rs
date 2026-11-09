@@ -122,6 +122,16 @@ impl DesignInputs {
                 "classification_surface_inspection",
                 include_str!("conduct/feature/surface.rs"),
             ),
+            (
+                "guard_focus_inspection",
+                include_str!("conduct/feature/guard_inputs.rs"),
+            ),
+            (
+                "guard_focus_inputs",
+                include_str!(
+                    "feature_design/proposal/tasks/retained/assurance/proposal/classification/surface/guard.rs"
+                ),
+            ),
             ("literal_evidence", include_str!("evidence.rs")),
             (
                 "skill_applicability_inputs",
@@ -228,6 +238,10 @@ impl DesignInputs {
             (
                 "model_schema_transport",
                 include_str!("../../qboot-model/src/schema.rs"),
+            ),
+            (
+                "model.schema_view",
+                include_str!("../../qboot-model/src/schema_view.rs"),
             ),
             (
                 "model_call_log",

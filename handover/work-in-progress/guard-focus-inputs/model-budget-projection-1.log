@@ -1,0 +1,25 @@
+   Compiling qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+   Compiling qboot-testkit v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-testkit)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 14.68s
+     Running tests/feature_assurance_classifications.rs (target/debug/deps/feature_assurance_classifications-bc8ed3e7f2db5415)
+
+running 1 test
+test guard_budget::one_guard_keeps_complete_classification_inputs_within_each_request_limit ... FAILED
+
+failures:
+
+---- guard_budget::one_guard_keeps_complete_classification_inputs_within_each_request_limit stdout ----
+
+thread 'guard_budget::one_guard_keeps_complete_classification_inputs_within_each_request_limit' (14466627) panicked at crates/qboot-core/tests/feature_assurance_classifications/guard_budget.rs:52:5:
+assertion `left == right` failed
+  left: Array [Object {"basis": String("observed"), "path": String(".qboot/skills/registry.toml"), "sha256": String("848b96ff680a75e44ea77a0c8d4315c0a8e281445ef1560f912f4ef80c16d6aa"), "text": String("version=1\nskills=[]\n")}, Object {"basis": String("observed"), "path": String(".qboot/guards/registry.toml"), "sha256": String("24ca40d25b64e460e6144cc10656dbbe2338ff3129ebb1b95b8f0a7b130d147f"), "text": String("version = 1\n\n[[guards]]\ncommand = [\"python3\", \"scripts/arithmetic_guard.py\", \"@subjects\"]\ndomains = [\"quality\"]\nid = \"arithmetic-contract\"\nnegative_inputs = [\"fixtures/guard/negative.txt\"]\npositive_inputs = [\"fixtures/guard/positive.txt\"]\npurpose = \"Check the approved arithmetic contract.\"\nself_test = [\"python3\", \"scripts/arithmetic_guard.py\", \"--self-test\"]\nsubjects = [\"src/lib.rs\"]\ntraces = [\"R-CON-001\"]\ntrigger_inputs = [\"docs/contracts/arithmetic.md\"]\n\n[[guards.checker_files]]\npath = \"scripts/arithmetic_guard.py\"\nsha256 = \"06e8d230d144c2be08ab9c20734efc0e8e00ab9c708aaf3456e66336451e1d28\"\n")}]
+ right: Array [Object {"classification": String("unclassified"), "evidence": String("No applicability or execution result is established by reading this registry."), "path": String(".qboot/skills/registry.toml"), "text": String("version=1\nskills=[]\n")}, Object {"classification": String("unclassified"), "evidence": String("No applicability or execution result is established by reading this registry."), "path": String(".qboot/guards/registry.toml"), "text": String("version = 1\n\n[[guards]]\ncommand = [\"python3\", \"scripts/arithmetic_guard.py\", \"@subjects\"]\ndomains = [\"quality\"]\nid = \"arithmetic-contract\"\nnegative_inputs = [\"fixtures/guard/negative.txt\"]\npositive_inputs = [\"fixtures/guard/positive.txt\"]\npurpose = \"Check the approved arithmetic contract.\"\nself_test = [\"python3\", \"scripts/arithmetic_guard.py\", \"--self-test\"]\nsubjects = [\"src/lib.rs\"]\ntraces = [\"R-CON-001\"]\ntrigger_inputs = [\"docs/contracts/arithmetic.md\"]\n\n[[guards.checker_files]]\npath = \"scripts/arithmetic_guard.py\"\nsha256 = \"06e8d230d144c2be08ab9c20734efc0e8e00ab9c708aaf3456e66336451e1d28\"\n")}]
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    guard_budget::one_guard_keeps_complete_classification_inputs_within_each_request_limit
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 39 filtered out; finished in 17.13s
+
+error: test failed, to rerun pass `-p qboot-core --test feature_assurance_classifications`

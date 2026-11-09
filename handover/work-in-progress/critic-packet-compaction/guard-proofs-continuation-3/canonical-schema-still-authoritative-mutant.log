@@ -1,0 +1,24 @@
+   Compiling qboot-model v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-model)
+   Compiling qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+   Compiling qboot-testkit v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-testkit)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 24.36s
+     Running tests/schema_views.rs (target/debug/deps/schema_views-0c1a67b706809c15)
+
+running 1 test
+test a_loose_custom_generation_view_cannot_relax_the_base_schema ... FAILED
+
+failures:
+
+---- a_loose_custom_generation_view_cannot_relax_the_base_schema stdout ----
+
+thread 'a_loose_custom_generation_view_cannot_relax_the_base_schema' (15128402) panicked at crates/qboot-model/tests/schema_views.rs:249:5:
+assertion failed: matches!(result, Err(ModelError::Exhausted { attempts: 1, .. }))
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    a_loose_custom_generation_view_cannot_relax_the_base_schema
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 4 filtered out; finished in 0.02s
+
+error: test failed, to rerun pass `-p qboot-model --test schema_views`

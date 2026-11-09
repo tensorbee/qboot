@@ -1,0 +1,13 @@
+{"step": "format", "exit": 0, "elapsed_s": 0.6763800409971736}
+{"step": "bindings", "exit": 0, "elapsed_s": 187.64477870898554}
+{"step": "fixture-audit", "exit": 0, "elapsed_s": 0.26340445899404585}
+{"step": "workspace-strict-lint", "exit": 0, "elapsed_s": 255.8973750419973}
+{"step": "classification-regressions", "exit": 0, "elapsed_s": 673.5443713330023}
+{"step": "assurance-regressions", "exit": 0, "elapsed_s": 171.30044958298095}
+{"step": "task-regressions", "exit": 0, "elapsed_s": 55.730985917005455}
+{"step": "testkit-regressions", "exit": 0, "elapsed_s": 156.66624037502334}
+{"step": "schema-sync", "exit": 0, "elapsed_s": 45.30608737500734}
+{"step": "ui-typecheck", "exit": 0, "elapsed_s": 2.269053124997299}
+{"step": "ui-lint", "exit": 0, "elapsed_s": 3.3969873750174884}
+{"step": "ui-format", "exit": 0, "elapsed_s": 1.0642722079937812}
+{"step": "ui-tests", "exit": 0, "elapsed_s": 1.5569274160079658}

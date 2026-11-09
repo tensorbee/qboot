@@ -236,3 +236,66 @@ fn a_large_unadmitted_review_is_scoped_without_losing_or_rebinding_its_siblings(
         assert!(plan.apply_field(&original, &wire).is_err());
     }
 }
+
+#[test]
+fn model_projection_preserves_all_finding_data_and_unrecognized_error_text() {
+    // Adversarial strings are synthetic pure-data controls, not a model result.
+    let suffix = " Use exact text from this unit or a permitted active ID/current check. Preserve valid findings and their severity; this retry requests admissible evidence, not a passing verdict.";
+    let mut original = response();
+    original["findings"][0]["claim"] = format!("Keep Ω, negation and the caption one current finding, not a complete actual response.{suffix}").into();
+    let errors = [
+        format!("Evidence does not verify: inactive ID.{suffix}"),
+        format!("Unknown engine problem.{suffix}"),
+        "Evidence does not verify: retain this unfamiliar suffix. Ω".into(),
+        "Keep this entire different error, with no repeated instructions.".into(),
+    ];
+    let issues: Vec<_> = errors
+        .iter()
+        .map(|s| Issue::new("/findings/0/evidence", s))
+        .collect();
+    let plan = Plan::build(&original, &issues).unwrap().first();
+    let before = original.clone();
+    let full = plan.field_view(&original).unwrap();
+    let compact = plan.model_field_view(&original).unwrap();
+    assert_eq!(original, before);
+    assert_eq!(compact["finding"], original["findings"][0]);
+    assert_eq!(compact["path"], full["path"]);
+    assert_eq!(compact["allowed_action"], full["allowed_action"]);
+    assert!(compact.get("current_value").is_none());
+    assert!(compact.get("view").is_none());
+    assert_eq!(full["current_value"], original["findings"][0]["evidence"]);
+    assert_eq!(
+        compact["errors"],
+        json!([
+            "Evidence does not verify: inactive ID.",
+            errors[2],
+            errors[3],
+            errors[1]
+        ])
+    );
+    assert_eq!(
+        full["errors"],
+        json!([errors[0], errors[2], errors[3], errors[1]]),
+        "The original private plan/error view retains its existing canonical sorted order."
+    );
+}
+
+#[test]
+fn model_projection_refuses_changed_response_hashes_and_missing_field_pointers() {
+    let original = response();
+    let plan = Plan::build(&original, &issues()).unwrap().first();
+    assert!(plan.model_field_view(&original).is_ok());
+    let mut changed = original.clone();
+    changed["findings"][0]["claim"] = "A changed claim with the same selected value.".into();
+    assert!(plan.model_field_view(&changed).is_err());
+    let mut forged = plan.clone();
+    forged.response_hash = "0".repeat(64);
+    assert!(forged.model_field_view(&original).is_err());
+    let mut forged = plan.clone();
+    forged.targets[0].path = "/findings/0/absent_field".into();
+    assert!(forged.model_field_view(&original).is_err());
+    assert_eq!(
+        plan.field_view(&original).unwrap()["finding"],
+        original["findings"][0]
+    );
+}

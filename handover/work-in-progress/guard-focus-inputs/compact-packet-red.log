@@ -1,0 +1,22 @@
+   Compiling qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 4.20s
+     Running tests/feature_assurance_classifications.rs (target/debug/deps/feature_assurance_classifications-bc8ed3e7f2db5415)
+
+running 1 test
+test guard_focus::complete_assurance_budget_uses_compact_json_without_losing_guard_sources ... FAILED
+
+failures:
+
+---- guard_focus::complete_assurance_budget_uses_compact_json_without_losing_guard_sources stdout ----
+
+thread 'guard_focus::complete_assurance_budget_uses_compact_json_without_losing_guard_sources' (14351255) panicked at crates/qboot-core/tests/feature_assurance_classifications/guard_focus.rs:154:10:
+A complete compact guard packet must fit without increasing the hard limit.: OverBudget { tokens: 6828, budget: 6000, slots: [SlotUsage { name: "Complete assurance-planning inputs", priority: 1, tokens: 6828, truncated: false }] }
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    guard_focus::complete_assurance_budget_uses_compact_json_without_losing_guard_sources
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 38 filtered out; finished in 4.72s
+
+error: test failed, to rerun pass `-p qboot-core --test feature_assurance_classifications`

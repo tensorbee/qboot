@@ -1,0 +1,15 @@
+{
+  "containers": {
+    "count": 6,
+    "qboot_candidates": []
+  },
+  "volumes": {
+    "count": 31,
+    "qboot_candidates": []
+  },
+  "dangling_images": {
+    "count": 0,
+    "qboot_candidates": []
+  },
+  "decision": "No confirmed obsolete qboot resource found. Other-project resources preserved. Sole Git worktree active. Build artifacts retained during running validation."
+}

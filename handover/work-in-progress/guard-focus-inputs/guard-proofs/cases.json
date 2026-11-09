@@ -1,0 +1,42 @@
+[
+  {
+    "label": "catalogue-anchor",
+    "source": "crates/qboot-core/src/conduct/feature/guard_inputs.rs",
+    "old": "            if self.project().catalogue.is_some() && project.catalogue.is_none() {\n                return Err(refused(\"active artefact catalogue authority disappeared\"));\n            }\n",
+    "new": "",
+    "oracle": "conduct::feature::guard_inputs::tests::guard_inspection_preserves_a_known_catalogue_authority_anchor",
+    "suite": "lib",
+    "crate": "qboot-core",
+    "failed": 1
+  },
+  {
+    "label": "held-source-freshness",
+    "source": "crates/qboot-core/src/feature_design/proposal/tasks/retained/assurance/proposal/classification/surface/guard.rs",
+    "old": "        self.parent.require_current()\n",
+    "new": "        Ok(())\n",
+    "oracle": "guard_budget::held_guard_focus_obeys_its_own_bound_and_refuses_byte_or_mode_rebasing",
+    "suite": "feature_assurance_classifications",
+    "crate": "qboot-core",
+    "failed": 1
+  },
+  {
+    "label": "lower-guard-budget",
+    "source": "crates/qboot-core/src/feature_design/proposal/tasks/retained/assurance/proposal/classification/surface/guard.rs",
+    "old": "        let (body, tokens) = bounded_json(&envelope, token_budget)?;",
+    "new": "        let (body, tokens) = bounded_json(&envelope, 6000)?;\n        let _ = token_budget;",
+    "oracle": "guard_budget::held_guard_focus_obeys_its_own_bound_and_refuses_byte_or_mode_rebasing",
+    "suite": "feature_assurance_classifications",
+    "crate": "qboot-core",
+    "failed": 1
+  },
+  {
+    "label": "unknown-annotation",
+    "source": "crates/qboot-core/src/feature_design/proposal/tasks/retained/assurance/proposal.rs",
+    "old": "        if value[field] != expected {\n            return Err(fail(\"unrecognized engine annotation cannot be omitted\"));\n        }",
+    "new": "        let _ = expected;",
+    "oracle": "feature_design::proposal::tasks::retained::assurance::proposal::compact_metadata_controls::unfamiliar_annotations_or_disagreeing_presence_stop_instead_of_disappearing",
+    "suite": "lib",
+    "crate": "qboot-core",
+    "failed": 1
+  }
+]

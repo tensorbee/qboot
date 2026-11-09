@@ -1,0 +1,6 @@
+{
+  "source": "handover/research/qwen-live-classification-guard-model-view-20261109-3/project/.qboot/log/calls/20261109T202301-assurance-critic-corrector-01M70ZN030HTDD4PSBKDJNJPTS.json",
+  "sha256": "27becd483fe0eca62f5e5f8153f00bcc9cd38fdf41a13f9df45c292a1c263105",
+  "copy_sha256": "27becd483fe0eca62f5e5f8153f00bcc9cd38fdf41a13f9df45c292a1c263105",
+  "scope": "Exact original failed actual call; no HTTP sent for this correction. Its preceding classifier/critics were live; parent final responses were historical fixtures. No new or passing model result."
+}

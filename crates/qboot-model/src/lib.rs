@@ -13,6 +13,7 @@ pub mod events;
 pub mod extract;
 pub mod probe;
 pub mod schema;
+pub mod schema_view;
 pub mod sse;
 pub mod think;
 pub mod tokens;
@@ -20,12 +21,13 @@ pub mod validate;
 
 pub use capabilities::{Capabilities, ReasoningMode, StructuredOutput};
 pub use client::{
-    AttemptBudget, CallId, CallLimits, ChatRequest, ChatResult, Client, RetryPolicy, TextChat,
-    Usage,
+    AttemptBudget, CallId, CallLimits, ChatRequest, ChatResult, Client, RetryPolicy,
+    SchemaViewCall, TextChat, Usage,
 };
 pub use config::{ModelConfig, ServerProfile};
 pub use error::ModelError;
 pub use events::{EventSink, ModelEvent};
 pub use schema::{SchemaError, SchemaStore};
+pub use schema_view::SchemaView;
 pub use tokens::TokenCount;
 pub use validate::{Issue, NoValidation, SemanticValidator};

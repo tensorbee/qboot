@@ -1,0 +1,23 @@
+   Compiling qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+   Compiling qboot-testkit v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-testkit)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 13.67s
+     Running tests/feature_assurance_classifications.rs (target/debug/deps/feature_assurance_classifications-bc8ed3e7f2db5415)
+
+running 1 test
+test trace_scope_replay::reopening_a_rehashed_receipt_preserves_requirement_trace_scope ... FAILED
+
+failures:
+
+---- trace_scope_replay::reopening_a_rehashed_receipt_preserves_requirement_trace_scope stdout ----
+
+thread 'trace_scope_replay::reopening_a_rehashed_receipt_preserves_requirement_trace_scope' (15117896) panicked at crates/qboot-core/tests/feature_assurance_classifications/trace_scope_replay.rs:90:10:
+Even canonical rehashed receipt bytes cannot broaden missing-ID scope to assumptions.
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    trace_scope_replay::reopening_a_rehashed_receipt_preserves_requirement_trace_scope
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 46 filtered out; finished in 40.42s
+
+error: test failed, to rerun pass `-p qboot-core --test feature_assurance_classifications`

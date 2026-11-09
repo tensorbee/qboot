@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/Users/atulsharma/Documents/projects/tensorbee/qboot/handover/work-in-progress/guard-focus-inputs/run-live-guard-classification-final-parent-fixtures.py", line 117, in <module>
+    assert not errors,errors
+           ^^^^^^^^^^
+AssertionError: ["AssertionError('assurance-critic-corrector')", "AssertionError('assurance-critic-corrector')", "AssertionError('assurance-critic-corrector')"]

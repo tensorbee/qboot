@@ -1,0 +1,10 @@
+{
+  "reviewer": "Primary agent independent literal source review",
+  "adopted_response_without_changes": true,
+  "change": "Only the serializer method changes from to_string_pretty to to_string; the full body, error mapping, byte/token limits and every following check remain unchanged.",
+  "protocol": "First response schema-invalid (flat old/new); second admitted within the existing single retry, no transport retries. Both raw attempts retained.",
+  "source_before_sha256": "8ecd5b61ff936b4698f22497efb9aed752d7fbe9376a588248e7c2396f3e592f",
+  "candidate_sha256": "169a8989809a5cea7befa0a78d21fbe9dbf85e6abb17a18a3281fa091a50c5bb",
+  "tests": "Frozen compaction/preservation/lower/hard-cap controls are still required before helper acceptance.",
+  "scope": "Developer-scoped helper, not qboot-generated feature planning, approved plan or whole-feature execution."
+}

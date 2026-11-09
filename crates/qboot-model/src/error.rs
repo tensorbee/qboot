@@ -48,6 +48,12 @@ pub enum ModelError {
         "[model.extra_body] cannot replace qboot request field `{0}`; remove it so the bound prompt, model, schema and output limits remain intact"
     )]
     ReservedField(String),
+    #[error("generation view `{view}` requires canonical schema `{expected}`, received {actual:?}")]
+    SchemaViewMismatch {
+        view: &'static str,
+        expected: &'static str,
+        actual: Option<String>,
+    },
     #[error("unknown schema `{0}`")]
     UnknownSchema(String),
     #[error("model output still invalid after {attempts} attempts: {last}")]
@@ -74,6 +80,7 @@ impl ModelError {
             ModelError::ReasoningExhausted { .. } => "model.reasoning_exhausted",
             ModelError::ReservedField(_) => "model.reserved_field",
             ModelError::UnknownSchema(_) => "model.schema_unknown",
+            ModelError::SchemaViewMismatch { .. } => "model.schema_view_mismatch",
             ModelError::Exhausted { .. } => "model.exhausted",
         }
     }

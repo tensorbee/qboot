@@ -29,6 +29,7 @@ pub fn write(root: &Path) -> std::io::Result<()> {
         attempt_budget: None,
         role: "interviewer".into(),
         schema: Some("question_batch".into()),
+        schema_view: None,
         model: "qwen".into(),
         base_url: "http://127.0.0.1:11434/v1".into(),
         started_at: "2026-10-27T09:30:00Z".into(),

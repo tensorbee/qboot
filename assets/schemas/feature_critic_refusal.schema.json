@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "qboot/feature_critic_refusal.schema.json",
+  "title": "Explain why the selected critic field cannot be corrected",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "cannot_correct"
+  ],
+  "properties": {
+    "cannot_correct": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 300
+    }
+  }
+}

@@ -1,0 +1,12 @@
+[
+  {
+    "log": "trace-scope-green.log",
+    "exit": 0,
+    "elapsed_s": 54.3324501249881
+  },
+  {
+    "log": "scope-refinement-controls.log",
+    "exit": 0,
+    "elapsed_s": 22.824784583004657
+  }
+]

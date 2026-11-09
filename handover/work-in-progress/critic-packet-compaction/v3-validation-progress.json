@@ -1,0 +1,27 @@
+[
+  {
+    "log": "review-runtime-green.log",
+    "exit": 0,
+    "elapsed_s": 48.05024912499357
+  },
+  {
+    "log": "mandatory-guidance-green.log",
+    "exit": 0,
+    "elapsed_s": 20.12921316700522
+  },
+  {
+    "log": "v3-full-inverse-green.log",
+    "exit": 0,
+    "elapsed_s": 20.292142749996856
+  },
+  {
+    "log": "v3-metadata-controls.log",
+    "exit": 0,
+    "elapsed_s": 23.174042583996197
+  },
+  {
+    "log": "v3-refinement-controls.log",
+    "exit": 0,
+    "elapsed_s": 0.2806754170160275
+  }
+]

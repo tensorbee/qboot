@@ -5,8 +5,9 @@ use super::*;
 mod classification;
 mod retained;
 pub use classification::{
-    AssuranceClassificationProposal, RetainedClassifications, RetainedSkillApplicability,
-    SkillApplicabilityInputs, SkillApplicabilityProposal, SurfaceAssuranceInputs,
+    AssuranceClassificationProposal, GuardFocusInputs, RetainedClassifications,
+    RetainedSkillApplicability, SkillApplicabilityInputs, SkillApplicabilityProposal,
+    SurfaceAssuranceInputs,
 };
 pub use retained::RetainedAssurance;
 const LENSES: &[&str] = &["faithfulness", "gaps", "scope", "testability", "prose"];
@@ -43,6 +44,102 @@ fn render(value: &Value) -> Vec<RenderedDoc> {
             .collect(),
     }]
 }
+fn compact_engine_annotations(value: &mut Value, original_hash: &str) -> Result<(), CoreError> {
+    fn remove_exact(value: &mut Value, field: &str, expected: &str) -> Result<(), CoreError> {
+        if value[field] != expected {
+            return Err(fail("unrecognized engine annotation cannot be omitted"));
+        }
+        value
+            .as_object_mut()
+            .ok_or_else(|| fail("model input object missing"))?
+            .remove(field);
+        Ok(())
+    }
+    remove_exact(value, "original_inputs_sha256", original_hash)?;
+    for field in ["task_source", "design_source"] {
+        value
+            .as_object_mut()
+            .ok_or_else(|| fail("model input object missing"))?
+            .remove(field)
+            .ok_or_else(|| fail("original producer handle is missing"))?;
+    }
+    remove_exact(
+        value,
+        "scope",
+        "Inputs for an assurance proposal only. Planned writes are not observed production scan subjects. Skill and guard applicability, independent meaning/fixture review, runtime proof, policy decisions and exact plan approval remain unresolved. No selection, guard pass, approval or permission to execute is established. Prior critic verdicts are deliberately excluded.",
+    )?;
+    remove_exact(value, "protocol", "qboot-assurance-planning-inputs-v1")?;
+    value["protocol"] = "qboot-assurance-model-inputs-v3".into();
+    let sources = &mut value["feature_sources"];
+    remove_exact(
+        sources,
+        "scope",
+        "Inputs for a proposed LLD. Repository text is observed, not proof of working or verified code. Uninspected paths and unclassified assurance remain unresolved. Existing task references are history, not newly generated microtasks. No design approval or execution authority is granted.",
+    )?;
+    remove_exact(sources, "protocol", "qboot-feature-design-inputs-v1")?;
+    if sources["canonical_questions"]
+        .as_array()
+        .is_some_and(Vec::is_empty)
+    {
+        remove_exact(
+            sources,
+            "question_provenance",
+            "Canonical rows only; not original operator submissions or typed-answer receipts.",
+        )?;
+    }
+    let mut missing = BTreeSet::new();
+    for row in sources["assurance_registries"]
+        .as_array_mut()
+        .ok_or_else(|| fail("registry population missing"))?
+    {
+        remove_exact(
+            row,
+            "evidence",
+            "No applicability or execution result is established by reading this registry.",
+        )?;
+        if row["classification"] == "missing" {
+            missing.insert(text(row, "path").to_owned());
+        } else {
+            remove_exact(row, "classification", "unclassified")?;
+        }
+    }
+    let original_missing: BTreeSet<_> = value["missing_registries"]
+        .as_array()
+        .ok_or_else(|| fail("missing registry population absent"))?
+        .iter()
+        .map(|p| {
+            p.as_str()
+                .ok_or_else(|| fail("invalid missing registry path"))
+        })
+        .collect::<Result<_, _>>()?;
+    if original_missing != missing.iter().map(String::as_str).collect() {
+        return Err(fail("registry presence annotations disagree"));
+    }
+    value
+        .as_object_mut()
+        .ok_or_else(|| fail("model input object missing"))?
+        .remove("missing_registries");
+    for row in value["planned_surfaces"]
+        .as_array_mut()
+        .ok_or_else(|| fail("planned surface population missing"))?
+    {
+        remove_exact(row, "kind", "planned_write")?;
+        remove_exact(row, "classification", "unclassified")?;
+    }
+    for guard in value["guards"]
+        .as_array_mut()
+        .ok_or_else(|| fail("guard population missing"))?
+    {
+        remove_exact(
+            guard,
+            "proof",
+            "Not established. Source witnesses are observations, not reviewed fixture expectations or executed checks.",
+        )?;
+        guard["proof"] = "not_established".into();
+    }
+    Ok(())
+}
+
 impl AssuranceInputs<'_, '_, '_, '_, '_> {
     /// Remove only duplicate engine bookkeeping from the model representation.
     /// All source text and domain rows remain verbatim; full witnesses stay in
@@ -707,5 +804,86 @@ impl AssuranceInputs<'_, '_, '_, '_, '_> {
         crate::execution::require_current(&record.ledger, &owner.project.root)?;
         confined::write_new(&owner.project.root, &path, &bytes, 0o600, Some(0o600))?;
         Ok((path, hash, reviewed))
+    }
+}
+
+#[cfg(test)]
+mod compact_metadata_controls {
+    use super::*;
+    fn sample() -> Value {
+        serde_json::json!({
+            "protocol":"qboot-assurance-planning-inputs-v1",
+            "original_inputs_sha256":"original-source-digest",
+            "task_source":{"path":"private-task","sha256":"task-version"},
+            "design_source":{"path":"private-design","sha256":"design-version"},
+            "scope":"Inputs for an assurance proposal only. Planned writes are not observed production scan subjects. Skill and guard applicability, independent meaning/fixture review, runtime proof, policy decisions and exact plan approval remain unresolved. No selection, guard pass, approval or permission to execute is established. Prior critic verdicts are deliberately excluded.",
+            "missing_registries":["missing-registry"],
+            "design":{"scope":"This domain scope must remain exact.","negation":"Never send the inputs remotely."},
+            "feature_sources":{
+                "scope":"Inputs for a proposed LLD. Repository text is observed, not proof of working or verified code. Uninspected paths and unclassified assurance remain unresolved. Existing task references are history, not newly generated microtasks. No design approval or execution authority is granted.",
+                "protocol":"qboot-feature-design-inputs-v1",
+                "canonical_questions":[{"text":"An existing canonical row."}],
+                "question_provenance":"Canonical rows only; not original operator submissions or typed-answer receipts.",
+                "assurance_registries":[{"path":"missing-registry","text":null,"classification":"missing","evidence":"No applicability or execution result is established by reading this registry."}],
+                "approved_documents":[{"text":"The source's scope, proof and evidence words are ordinary data.\nNever change this quoted line."}]
+            },
+            "planned_surfaces":[{"task_key":"tmp:1","path":"new.rs","new_file":true,"kind":"planned_write","classification":"unclassified"}],
+            "guards":[{"definition":{"purpose":"Keep both overflow modes, never I/O."},"checker_inputs":{"scripts/check.py":"exact-byte-and-mode-token"},"observed_subjects":{"new.rs":"original-observation"},"proof":"Not established. Source witnesses are observations, not reviewed fixture expectations or executed checks."}]
+        })
+    }
+    #[test]
+    fn canonical_provenance_and_all_domain_values_survive_annotation_compaction() {
+        let original = sample();
+        let mut projected = original.clone();
+        assert!(compact_engine_annotations(&mut projected, "original-source-digest").is_ok());
+        assert_eq!(
+            projected["feature_sources"]["canonical_questions"],
+            original["feature_sources"]["canonical_questions"]
+        );
+        assert_eq!(
+            projected["feature_sources"]["question_provenance"],
+            original["feature_sources"]["question_provenance"]
+        );
+        assert_eq!(
+            projected["feature_sources"]["approved_documents"],
+            original["feature_sources"]["approved_documents"]
+        );
+        assert_eq!(
+            projected["feature_sources"]["assurance_registries"][0]["classification"],
+            "missing"
+        );
+        assert!(projected.get("original_inputs_sha256").is_none());
+        assert_eq!(projected["design"], original["design"]);
+        for field in ["definition", "checker_inputs", "observed_subjects"] {
+            assert_eq!(projected["guards"][0][field], original["guards"][0][field]);
+        }
+        assert_eq!(projected["guards"][0]["proof"], "not_established");
+        assert_eq!(projected["planned_surfaces"][0]["new_file"], true);
+    }
+    #[test]
+    fn unfamiliar_annotations_or_disagreeing_presence_stop_instead_of_disappearing() {
+        for path in [
+            "/original_inputs_sha256",
+            "/scope",
+            "/protocol",
+            "/feature_sources/scope",
+            "/feature_sources/protocol",
+            "/feature_sources/assurance_registries/0/evidence",
+            "/planned_surfaces/0/kind",
+            "/planned_surfaces/0/classification",
+            "/guards/0/proof",
+            "/missing_registries/0",
+        ] {
+            let mut value = sample();
+            let selected = value.pointer_mut(path);
+            assert!(selected.is_some(), "{path}");
+            if let Some(selected) = selected {
+                *selected = "Unrecognized policy or evidence.".into();
+            }
+            assert!(
+                compact_engine_annotations(&mut value, "original-source-digest").is_err(),
+                "{path}"
+            );
+        }
     }
 }

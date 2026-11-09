@@ -1,0 +1,12 @@
+[
+  {
+    "log": "eligible-ids-green.log",
+    "exit": 0,
+    "elapsed_s": 52.24621749998187
+  },
+  {
+    "log": "eligible-refinement-controls.log",
+    "exit": 0,
+    "elapsed_s": 26.456659791001584
+  }
+]

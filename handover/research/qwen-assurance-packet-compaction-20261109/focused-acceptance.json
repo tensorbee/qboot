@@ -1,0 +1,9 @@
+{
+  "adopted_helper": true,
+  "unchanged_raw_or_rustfmt_only": true,
+  "source": "crates/qboot-core/src/feature_design/proposal/tasks/retained/assurance.rs",
+  "source_sha256": "f2b7ed732dcd3288b843de1315ae552ff280b4dc40895b646fd07e894e6dae13",
+  "raw_replacement_sha256": "c502f6cf0f85670cb53f290620b8acf29b2663a821748e95c2b051ca9c05710b",
+  "qualification": "../../work-in-progress/critic-packet-compaction/focused-validation.json",
+  "scope": "Development coding contribution only. No generated-project plan execution or whole-feature qualification."
+}

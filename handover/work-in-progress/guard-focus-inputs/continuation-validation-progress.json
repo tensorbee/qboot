@@ -1,0 +1,17 @@
+[
+  {
+    "log": "custom-guidance-restored.log",
+    "exit": 0,
+    "elapsed_s": 67.18180150000262
+  },
+  {
+    "log": "guard-call-budget-restored-guidance.log",
+    "exit": 0,
+    "elapsed_s": 17.207012124999892
+  },
+  {
+    "log": "assurance-regressions.log",
+    "exit": 101,
+    "elapsed_s": 59.28367529201205
+  }
+]

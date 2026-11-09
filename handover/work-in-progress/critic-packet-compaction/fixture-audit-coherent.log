@@ -1,0 +1,1 @@
+{"baseline": "e73b4880edb1f104baddd5c01cd3da788c131123", "exports": 45, "differences": "Exactly two added bundled schema paths in initReport/written; remaining changes SHA256 text or hash-keyed order only; all other values identical", "fixture_sha256": "ad3e8484419ec3e4814c571bd2f08c08fe85a3af41848a7fd9cfad6c6074e996"}

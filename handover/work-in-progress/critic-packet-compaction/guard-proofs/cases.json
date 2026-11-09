@@ -1,0 +1,112 @@
+[
+  {
+    "label": "original-response-binding",
+    "source": "crates/qboot-core/src/review/critic_refinement/edits.rs",
+    "old": "        if crate::review::artifact_hash(response) != self.response_hash {\n            return Err(refused(\"response hash mismatch\"));\n        }\n",
+    "new": "",
+    "oracle": "review::critic_refinement::edits::tests::model_projection_refuses_changed_response_hashes_and_missing_field_pointers",
+    "suite": "lib",
+    "crate": "qboot-core",
+    "failed": 1
+  },
+  {
+    "label": "actual-compact-packet",
+    "source": "crates/qboot-core/src/review/critic_refinement.rs",
+    "old": "\"selected_field\":plan.model_field_view(response)?",
+    "new": "\"selected_field\":plan.field_view(response)?",
+    "oracle": "review::critic_refinement::packet_budget::real_guard_critic_request_fits_without_losing_sources_candidate_or_finding",
+    "suite": "lib",
+    "crate": "qboot-core",
+    "failed": 1
+  },
+  {
+    "label": "unknown-error-prefix",
+    "source": "crates/qboot-core/src/review/critic_refinement/edits.rs",
+    "old": "            if s.starts_with(\"Evidence does not verify:\")",
+    "new": "            if true",
+    "oracle": "review::critic_refinement::edits::tests::model_projection_preserves_all_finding_data_and_unrecognized_error_text",
+    "suite": "lib",
+    "crate": "qboot-core",
+    "failed": 1
+  },
+  {
+    "label": "unknown-annotation-renewed",
+    "source": "crates/qboot-core/src/feature_design/proposal/tasks/retained/assurance/proposal.rs",
+    "old": "        if value[field] != expected {\n            return Err(fail(\"unrecognized engine annotation cannot be omitted\"));\n        }",
+    "new": "        let _ = expected;",
+    "oracle": "feature_design::proposal::tasks::retained::assurance::proposal::compact_metadata_controls::unfamiliar_annotations_or_disagreeing_presence_stop_instead_of_disappearing",
+    "suite": "lib",
+    "crate": "qboot-core",
+    "failed": 1
+  },
+  {
+    "label": "eligible-intersection-not-union",
+    "source": "crates/qboot-core/src/review/critic_refinement.rs",
+    "old": "        .intersection(&context.active_ids)",
+    "new": "        .union(&context.active_ids)",
+    "oracle": "review::critic_refinement::constraint_controls::eligible_choices_are_complete_sorted_active_in_scope_and_not_cited",
+    "suite": "lib",
+    "crate": "qboot-core",
+    "failed": 1
+  },
+  {
+    "label": "eligible-excludes-cited",
+    "source": "crates/qboot-core/src/review/critic_refinement.rs",
+    "old": "        .filter(|id| !context.cited.contains(*id))",
+    "new": "        .filter(|_| true)",
+    "oracle": "review::critic_refinement::constraint_controls::eligible_choices_are_complete_sorted_active_in_scope_and_not_cited",
+    "suite": "lib",
+    "crate": "qboot-core",
+    "failed": 1
+  },
+  {
+    "label": "producer-requirement-scope",
+    "source": "crates/qboot-core/src/feature_design/proposal/tasks/retained/assurance/proposal/classification/stage.rs",
+    "old": "                in_scope: Some(self.active_requirements()),",
+    "new": "                in_scope: None,",
+    "oracle": "classification_request_budget::fixed_classification_trace_rules_cannot_become_owner_decisions",
+    "suite": "feature_assurance_classifications",
+    "crate": "qboot-core",
+    "failed": 1
+  },
+  {
+    "label": "reopening-requirement-scope",
+    "source": "crates/qboot-core/src/feature_design/proposal/tasks/retained/assurance/proposal/classification/records.rs",
+    "old": "            Some(&self.active_requirements()),",
+    "new": "            None,",
+    "oracle": "trace_scope_replay::reopening_a_rehashed_receipt_preserves_requirement_trace_scope",
+    "suite": "feature_assurance_classifications",
+    "crate": "qboot-core",
+    "failed": 1
+  },
+  {
+    "label": "generation-retains-eligible-ids",
+    "source": "crates/qboot-core/src/review/critic_refinement.rs",
+    "old": "eligible_ids(context).is_empty() && context.failing_checks.is_empty()",
+    "new": "context.failing_checks.is_empty()",
+    "oracle": "review::critic_refinement::constraint_controls::generation_views_never_suppress_an_admissible_missing_id_or_current_check",
+    "suite": "lib",
+    "crate": "qboot-core",
+    "failed": 1
+  },
+  {
+    "label": "generation-retains-current-checks",
+    "source": "crates/qboot-core/src/review/critic_refinement.rs",
+    "old": "eligible_ids(context).is_empty() && context.failing_checks.is_empty()",
+    "new": "eligible_ids(context).is_empty()",
+    "oracle": "review::critic_refinement::constraint_controls::generation_views_never_suppress_an_admissible_missing_id_or_current_check",
+    "suite": "lib",
+    "crate": "qboot-core",
+    "failed": 1
+  },
+  {
+    "label": "canonical-schema-still-authoritative",
+    "source": "crates/qboot-model/src/client.rs",
+    "old": ".validate(name, &parsed)",
+    "new": ".validate(\"feature_critic_refusal\", &parsed)",
+    "oracle": "a_loose_custom_generation_view_cannot_relax_the_base_schema",
+    "suite": "schema_views",
+    "crate": "qboot-model",
+    "failed": 1
+  }
+]

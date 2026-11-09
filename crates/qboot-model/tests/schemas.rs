@@ -556,3 +556,71 @@ fn applicability_meaning_requires_scoped_verdicts_and_supporting_sources() {
         );
     }
 }
+
+#[test]
+fn generation_views_are_strict_subsets_of_their_canonical_shapes() {
+    let schemas = store();
+    let mut literal = schemas
+        .bundled("feature_classification_literal_findings")
+        .unwrap()
+        .clone();
+    let mut skill = schemas.bundled("feature_skill_findings").unwrap().clone();
+    literal.as_object_mut().unwrap().remove("title");
+    skill.as_object_mut().unwrap().remove("title");
+    assert_eq!(
+        literal, skill,
+        "Every literal finding and question constraint is retained."
+    );
+    let base = schemas.bundled("feature_critic_correction").unwrap();
+    let expected = base["oneOf"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .find(|v| v["properties"].get("cannot_correct").is_some())
+        .unwrap();
+    let mut actual = schemas.bundled("feature_critic_refusal").unwrap().clone();
+    actual.as_object_mut().unwrap().remove("title");
+    assert_eq!(
+        &actual, expected,
+        "Refusal is an unchanged canonical alternative, never a new acceptance."
+    );
+    for reason in ["x".into(), "x".repeat(300)] {
+        let value = serde_json::json!({"cannot_correct":reason});
+        assert!(
+            schemas
+                .validate("feature_critic_refusal", &value)
+                .unwrap()
+                .is_empty()
+        );
+        assert!(
+            schemas
+                .validate("feature_critic_correction", &value)
+                .unwrap()
+                .is_empty()
+        );
+    }
+}
+
+#[test]
+fn generation_view_negative_samples_are_rejected() {
+    let schemas = store();
+    for name in [
+        "feature_critic_refusal",
+        "feature_classification_literal_findings",
+    ] {
+        let dir = fixtures()
+            .parent()
+            .unwrap()
+            .join("schema_rejections")
+            .join(name);
+        for file in fs::read_dir(dir).unwrap() {
+            let file = file.unwrap().path();
+            let value: Value = serde_json::from_slice(&fs::read(&file).unwrap()).unwrap();
+            assert!(
+                !schemas.validate(name, &value).unwrap().is_empty(),
+                "{}",
+                file.display()
+            );
+        }
+    }
+}

@@ -1,0 +1,12 @@
+   Compiling qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+   Compiling qboot-testkit v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-testkit)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 14.20s
+     Running tests/feature_assurance_classifications.rs (target/debug/deps/feature_assurance_classifications-bc8ed3e7f2db5415)
+
+running 3 tests
+test classification_request_budget::fixed_classification_trace_rules_cannot_become_owner_decisions ... ok
+test classification_request_budget::missing_id_corrector_receives_the_exact_empty_eligible_set_without_changing_the_finding ... ok
+test classification_request_budget::actual_guard_classification_candidate_fits_every_complete_blind_review ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 41 filtered out; finished in 23.28s
+

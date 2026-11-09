@@ -25,7 +25,7 @@ impl AssuranceInputs<'_, '_, '_, '_, '_> {
         mandatory(&mut author);
         author.system.push_str(GUIDANCE);
         let slots = ReviewSlots {
-            inputs: serde_json::to_string(&self.model_inputs()?)
+            inputs: serde_json::to_string(&self.classification_model_inputs()?)
                 .map_err(|e| fail(e.to_string()))?,
             ..Default::default()
         };
@@ -68,7 +68,6 @@ impl AssuranceInputs<'_, '_, '_, '_, '_> {
         reviewer.system.push_str(REVIEW_GUIDANCE);
         questions.system.push_str(QUESTION_GUIDANCE);
         const FINDING_GUIDANCE: &str = "\nReport defects only; otherwise return findings: []. No praise. Evidence must quote exact candidate/source text or permitted active IDs. A contradiction must conflict, not agree. Put reasoning in claim, never in quotation fields.";
-        reviewer.system.push_str(FINDING_GUIDANCE);
         questions.system.push_str(FINDING_GUIDANCE);
         for prompt in [&mut reviewer, &mut questions, &mut projector] {
             prompt.require_review_inputs();
@@ -147,7 +146,7 @@ impl AssuranceInputs<'_, '_, '_, '_, '_> {
                 literal_artifact: None,
                 meaning: None,
                 question_projector: Some(projector),
-                literal_inputs: Some(self.model_inputs()?),
+                literal_inputs: Some(self.classification_model_inputs()?),
                 question_reviewer: Some(questions),
                 question_review: true,
                 lenses: LENSES.iter().map(|s| (*s).into()).collect(),
@@ -158,7 +157,7 @@ impl AssuranceInputs<'_, '_, '_, '_, '_> {
                 evidence_kinds: review::DOCUMENT_EVIDENCE,
                 render: Box::new(render_classifications),
                 active_ids: self.tasks.design.packet.review_ids(),
-                in_scope: None,
+                in_scope: Some(self.active_requirements()),
             }),
             resume: None,
             resume_by_user: false,

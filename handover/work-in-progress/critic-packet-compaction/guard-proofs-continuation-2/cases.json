@@ -1,0 +1,42 @@
+[
+  {
+    "label": "reopening-requirement-scope",
+    "source": "crates/qboot-core/src/feature_design/proposal/tasks/retained/assurance/proposal/classification/records.rs",
+    "old": "            Some(&self.active_requirements()),",
+    "new": "            None,",
+    "oracle": "trace_scope_replay::reopening_a_rehashed_receipt_preserves_requirement_trace_scope",
+    "suite": "feature_assurance_classifications",
+    "crate": "qboot-core",
+    "failed": 1
+  },
+  {
+    "label": "generation-retains-eligible-ids",
+    "source": "crates/qboot-core/src/review/critic_refinement.rs",
+    "old": "eligible_ids(context).is_empty() && context.failing_checks.is_empty()",
+    "new": "context.failing_checks.is_empty()",
+    "oracle": "review::critic_refinement::constraint_controls::generation_views_never_suppress_an_admissible_missing_id_or_current_check",
+    "suite": "lib",
+    "crate": "qboot-core",
+    "failed": 1
+  },
+  {
+    "label": "generation-retains-current-checks",
+    "source": "crates/qboot-core/src/review/critic_refinement.rs",
+    "old": "eligible_ids(context).is_empty() && context.failing_checks.is_empty()",
+    "new": "eligible_ids(context).is_empty()",
+    "oracle": "review::critic_refinement::constraint_controls::generation_views_never_suppress_an_admissible_missing_id_or_current_check",
+    "suite": "lib",
+    "crate": "qboot-core",
+    "failed": 1
+  },
+  {
+    "label": "canonical-schema-still-authoritative",
+    "source": "crates/qboot-model/src/client.rs",
+    "old": ".validate(name, &parsed)",
+    "new": ".validate(\"feature_critic_refusal\", &parsed)",
+    "oracle": "a_loose_custom_generation_view_cannot_relax_the_base_schema",
+    "suite": "schema_views",
+    "crate": "qboot-model",
+    "failed": 1
+  }
+]

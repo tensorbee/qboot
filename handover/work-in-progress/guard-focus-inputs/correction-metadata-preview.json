@@ -1,0 +1,9 @@
+{
+  "scope": "Offline design experiment only; not application code, admitted output, new model call or qualification. Original raw request unchanged.",
+  "source": "handover/research/qwen-live-classification-guard-model-view-20261109-3/project/.qboot/log/calls/20261109T202301-assurance-critic-corrector-01M70ZN030HTDD4PSBKDJNJPTS.json",
+  "sha256": "27becd483fe0eca62f5e5f8153f00bcc9cd38fdf41a13f9df45c292a1c263105",
+  "original_estimate": 6070,
+  "preview_estimate": 5940,
+  "removed": "Exact own view caption; duplicate current_value after equality against selected whole finding; exact repeated engine correction-guidance suffix. Original sources/candidate/whole finding/path/action/error facts preserved. Instructions stay in mandatory corrector system guide.",
+  "implementation_requirement": "Keep full original private witnesses, require canonical field pointer/equality and known annotations, retain complete errors for unknown suffixes, reconstruct original and test every value. No severity/claim/evidence-kind/retry changes."
+}
