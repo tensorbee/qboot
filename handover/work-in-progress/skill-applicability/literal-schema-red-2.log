@@ -1,0 +1,22 @@
+   Compiling qboot-model v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-model)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 3.62s
+     Running tests/schemas.rs (target/debug/deps/schemas-1f86b28f8a24883c)
+
+running 1 test
+test skill_review_schema_preserves_all_literal_review_constraints_and_excludes_unexecuted_evidence ... FAILED
+
+failures:
+
+---- skill_review_schema_preserves_all_literal_review_constraints_and_excludes_unexecuted_evidence stdout ----
+
+thread 'skill_review_schema_preserves_all_literal_review_constraints_and_excludes_unexecuted_evidence' (13084375) panicked at crates/qboot-model/tests/schemas.rs:29:62:
+One-skill critics need their own literal-only schema.
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    skill_review_schema_preserves_all_literal_review_constraints_and_excludes_unexecuted_evidence
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 12 filtered out; finished in 0.03s
+
+error: test failed, to rerun pass `-p qboot-model --test schemas`

@@ -107,12 +107,16 @@ fn issue(code: &str, message: impl Into<String>) -> SemanticIssue {
 
 pub fn schema(name: &str, value: &Value) -> Vec<SemanticIssue> {
     match qboot_model::SchemaStore::builtin() {
-        Ok(store) => store
-            .validate(name, value)
-            .unwrap_or_default()
-            .into_iter()
-            .map(|e| issue("planning.schema", format!("{e:?}")))
-            .collect(),
+        Ok(store) => match store.validate(name, value) {
+            Some(issues) => issues
+                .into_iter()
+                .map(|e| issue("planning.schema", format!("{e:?}")))
+                .collect(),
+            None => vec![issue(
+                "planning.schema",
+                format!("unknown planning schema: {name}"),
+            )],
+        },
         Err(e) => vec![issue("planning.schema", e.to_string())],
     }
 }

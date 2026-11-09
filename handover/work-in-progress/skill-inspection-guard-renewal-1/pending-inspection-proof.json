@@ -1,0 +1,7 @@
+{
+  "source": "crates/qboot-core/src/engine.rs",
+  "source_sha256": "60ec5de4bae9170a43b1e75704f77c6321bc2f3526d4694278e231526620bcc9",
+  "mutant_exit": 101,
+  "source_restored_exactly": true,
+  "oracle": "conduct::publication::tests::surface_inspection_in_a_writable_window_does_not_recover_a_pending_save"
+}

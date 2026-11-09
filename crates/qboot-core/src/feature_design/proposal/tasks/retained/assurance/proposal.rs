@@ -4,7 +4,10 @@ use super::*;
 
 mod classification;
 mod retained;
-pub use classification::{AssuranceClassificationProposal, RetainedClassifications};
+pub use classification::{
+    AssuranceClassificationProposal, RetainedClassifications, RetainedSkillApplicability,
+    SkillApplicabilityInputs, SkillApplicabilityProposal, SurfaceAssuranceInputs,
+};
 pub use retained::RetainedAssurance;
 const LENSES: &[&str] = &["faithfulness", "gaps", "scope", "testability", "prose"];
 

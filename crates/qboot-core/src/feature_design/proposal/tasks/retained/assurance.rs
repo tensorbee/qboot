@@ -3,7 +3,10 @@
 use super::*;
 use crate::assurance::ObservedAssurance;
 mod proposal;
-pub use proposal::{AssuranceClassificationProposal, RetainedClassifications};
+pub use proposal::{
+    AssuranceClassificationProposal, RetainedClassifications, RetainedSkillApplicability,
+    SkillApplicabilityInputs, SkillApplicabilityProposal, SurfaceAssuranceInputs,
+};
 pub use proposal::{AssuranceProposal, RetainedAssurance};
 
 const MAX_TOKENS: u32 = 6000;

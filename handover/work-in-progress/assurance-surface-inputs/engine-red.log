@@ -1,0 +1,22 @@
+   Compiling qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 4.07s
+     Running tests/feature_assurance_classifications.rs (target/debug/deps/feature_assurance_classifications-bc8ed3e7f2db5415)
+
+running 1 test
+test surface_input_inspection_retains_obligations_without_a_model_or_file_writes ... FAILED
+
+failures:
+
+---- surface_input_inspection_retains_obligations_without_a_model_or_file_writes stdout ----
+
+thread 'surface_input_inspection_retains_obligations_without_a_model_or_file_writes' (12768269) panicked at crates/qboot-core/tests/feature_assurance_classifications.rs:268:10:
+The Engine must support read-only surface assurance inputs.: Error("unknown variant `prepare_feature_assurance_surface`, expected one of `check`, `recheck`, `reload`, `start_layer`, `run_round`, `set_answer`, `ingest_answers`, `close_interview`, `split`, `refine`, `close_story_interview`, `review_backlog`, `plan_sprint0`, `propose_sprint0`, `propose_feature_design`, `propose_feature_tasks`, `propose_feature_assurance`, `propose_feature_assurance_classifications`, `approve_sprint0`, `run_code_task`, `reorder_story`, `answer_category`, `resolve_escalation`, `cancel`, `playback`, `redraw`, `mark_diagram`, `reopen`, `draft`, `redraft`, `ask_finding`, `approval_gates`, `approve`, `reset_prompts`", line: 0, column: 0)
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    surface_input_inspection_retains_obligations_without_a_model_or_file_writes
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 22 filtered out; finished in 15.51s
+
+error: test failed, to rerun pass `-p qboot-core --test feature_assurance_classifications`

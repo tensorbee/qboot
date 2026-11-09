@@ -112,7 +112,39 @@ impl DesignInputs {
                     "feature_design/proposal/tasks/retained/assurance/proposal/classification/records.rs"
                 ),
             ),
+            (
+                "classification_surface_inputs",
+                include_str!(
+                    "feature_design/proposal/tasks/retained/assurance/proposal/classification/surface.rs"
+                ),
+            ),
+            (
+                "classification_surface_inspection",
+                include_str!("conduct/feature/surface.rs"),
+            ),
             ("literal_evidence", include_str!("evidence.rs")),
+            (
+                "skill_applicability_inputs",
+                include_str!(
+                    "feature_design/proposal/tasks/retained/assurance/proposal/classification/surface/skill.rs"
+                ),
+            ),
+            (
+                "skill_applicability_stage",
+                include_str!(
+                    "feature_design/proposal/tasks/retained/assurance/proposal/classification/surface/skill/stage.rs"
+                ),
+            ),
+            (
+                "skill_applicability_records",
+                include_str!(
+                    "feature_design/proposal/tasks/retained/assurance/proposal/classification/surface/skill/records.rs"
+                ),
+            ),
+            (
+                "skill_applicability_conduct",
+                include_str!("conduct/feature/skill.rs"),
+            ),
             (
                 "retained_feature_drafts",
                 include_str!("feature_design/proposal/retained.rs"),
@@ -971,6 +1003,35 @@ pub fn execution_scope(scope: &str) -> bool {
 /// A feature draft needs current design/workspace witnesses without acquiring
 /// Sprint 0 plan or code-execution authority.
 pub fn requires_frozen_inputs(kind: &str, scope: &str) -> Result<bool, CoreError> {
+    if let Some(rest) = scope.strip_prefix("feature-skill-applicability:") {
+        let mut parts = rest.split('/');
+        let story = parts.next().unwrap_or_default();
+        let pair = parts.next().unwrap_or_default();
+        let skill = parts.next().unwrap_or_default();
+        if !matches!(
+            kind,
+            "feature_skill_applicability" | "feature_question_unit"
+        ) || !crate::planning::numbered(story, "STORY-")
+            || !crate::knowledge::catalogue::valid_sha256(pair)
+            || skill.is_empty()
+            || skill.len() > 64
+            || !skill.as_bytes()[0].is_ascii_lowercase()
+            || !skill
+                .bytes()
+                .all(|b| b.is_ascii_lowercase() || b.is_ascii_digit() || b == b'-')
+            || parts.next().is_some()
+        {
+            return Err(CoreError::Refused(
+                "invalid skill applicability or nested-question kind/scope".into(),
+            ));
+        }
+        return Ok(true);
+    }
+    if kind == "feature_skill_applicability" {
+        return Err(CoreError::Refused(
+            "skill applicability requires its exact source-bound scope".into(),
+        ));
+    }
     if let Some(story) = scope.strip_prefix("feature-assurance-classification:") {
         if !matches!(
             kind,

@@ -1,0 +1,192 @@
+{
+  "source_docs_check": "Pass excluding immutable raw evidence trees; all findings in the full staged check were reviewed individually.",
+  "exceptions": [
+    {
+      "path": "handover/research/qwen-skill-applicability-20261109/response-022.sse",
+      "line": 556,
+      "finding": "new blank line at EOF.",
+      "sha256": "c2d31a6405a79a0f43d4c8d2460dabb66aa6ddca02107e6662b5e1ddf0b4a433"
+    },
+    {
+      "path": "handover/research/qwen-skill-applicability-20261109/response-023.sse",
+      "line": 36,
+      "finding": "new blank line at EOF.",
+      "sha256": "e6802e8b10c3774081dd30435608278bf0027796fbbff02ec5f13059524466c3"
+    },
+    {
+      "path": "handover/research/qwen-skill-applicability-20261109/response-024.sse",
+      "line": 36,
+      "finding": "new blank line at EOF.",
+      "sha256": "b865bedf3ef577a5c35b322207ed3c124681ce961085ee3dbacafd1930316708"
+    },
+    {
+      "path": "handover/research/qwen-skill-applicability-20261109/response-025.sse",
+      "line": 34,
+      "finding": "new blank line at EOF.",
+      "sha256": "0572e0ae14720cdcb62858564454608d36b6fcf38984d8a36cbb0a1db4ecaa87"
+    },
+    {
+      "path": "handover/research/qwen-skill-applicability-20261109/response-026.sse",
+      "line": 36,
+      "finding": "new blank line at EOF.",
+      "sha256": "f88cf1685f125fe17d7e1713e9a38a89e0c50fefc095b2b4e1a7d5b1fa2ef92f"
+    },
+    {
+      "path": "handover/research/qwen-skill-applicability-20261109/response-027.sse",
+      "line": 36,
+      "finding": "new blank line at EOF.",
+      "sha256": "349c902e4ca858c5cd7c8a396eb9854873cb52cf66fa550fd61c41c6f80691fb"
+    },
+    {
+      "path": "handover/research/qwen-skill-negative-20261109/response-023.sse",
+      "line": 230,
+      "finding": "new blank line at EOF.",
+      "sha256": "efa63669b63f997bc7f07920956bb0346721def346746f601f8874812eb1d2b8"
+    },
+    {
+      "path": "handover/research/qwen-skill-negative-20261109/response-024.sse",
+      "line": 234,
+      "finding": "new blank line at EOF.",
+      "sha256": "ab7007b2126200d606156f19cee352805c2258eda2f559e19fac01948480ea0a"
+    },
+    {
+      "path": "handover/research/qwen-skill-negative-20261109/response-025.sse",
+      "line": 216,
+      "finding": "new blank line at EOF.",
+      "sha256": "a2f498e8b1124e812b4f7e420beb730add9a4a03a22f4ced5361744e20646cae"
+    },
+    {
+      "path": "handover/research/qwen-skill-negative-20261109/response-026.sse",
+      "line": 264,
+      "finding": "new blank line at EOF.",
+      "sha256": "ca069353cd39e455d4232bc1a3bb3ce2366b51097bb2b48d316ceb0b06ccd2b1"
+    },
+    {
+      "path": "handover/research/qwen-skill-negative-20261109/response-027.sse",
+      "line": 224,
+      "finding": "new blank line at EOF.",
+      "sha256": "2a0d9fee2540a0c1ea123b94aae353dbb96dc1f703b62cc1cef347ea1b2cb9e4"
+    },
+    {
+      "path": "handover/work-in-progress/assurance-surface-inputs/bindings.log",
+      "line": 6,
+      "finding": "new blank line at EOF.",
+      "sha256": "4e4095514f4f0c4245160abafa33a5196a965fbc026087055b6778914fd01fbd"
+    },
+    {
+      "path": "handover/work-in-progress/assurance-surface-inputs/catalogue-anchor-green.log",
+      "line": 10,
+      "finding": "new blank line at EOF.",
+      "sha256": "8e47982c76e784fa5b21b6221979ead8cc6cba83a5e82dc7691aa4692cffd81a"
+    },
+    {
+      "path": "handover/work-in-progress/assurance-surface-inputs/classification-suite.log",
+      "line": 40,
+      "finding": "new blank line at EOF.",
+      "sha256": "582d7bf8b75c9ba332195ddc9443ece875667a55861df7403a9a4a07928f5c5c"
+    },
+    {
+      "path": "handover/work-in-progress/assurance-surface-inputs/engine-green-1.log",
+      "line": 11,
+      "finding": "new blank line at EOF.",
+      "sha256": "f064ad00f55513d60228f3b91546c7cee1fe70faa1879b8bb77cda4636adf661"
+    },
+    {
+      "path": "handover/work-in-progress/assurance-surface-inputs/held-source-controls.log",
+      "line": 9,
+      "finding": "new blank line at EOF.",
+      "sha256": "3c6c8311cff870bf946369bd0b4acc137363b4218492e372556b75320ca196d6"
+    },
+    {
+      "path": "handover/work-in-progress/assurance-surface-inputs/packet-controls.log",
+      "line": 11,
+      "finding": "new blank line at EOF.",
+      "sha256": "3e757b4df3b39cfd865f7f805154ddc96659fd7910a162c33f6d93f6dfed9359"
+    },
+    {
+      "path": "handover/work-in-progress/assurance-surface-inputs/pending-inspection-green.log",
+      "line": 8,
+      "finding": "new blank line at EOF.",
+      "sha256": "4849ff859ec3cf7ebec51623184f747284f5e69daffc906bfe141a7bd0380414"
+    },
+    {
+      "path": "handover/work-in-progress/assurance-surface-inputs/whole-task-engine-controls.log",
+      "line": 11,
+      "finding": "new blank line at EOF.",
+      "sha256": "83908e61fa07504340149af7a8261b325a85d22afd98c919de8a236113a7160f"
+    },
+    {
+      "path": "handover/work-in-progress/assurance-surface-inputs/whole-task-packet-controls.log",
+      "line": 13,
+      "finding": "new blank line at EOF.",
+      "sha256": "562106d36be6ffa49fe21cbbbadcc304292e356016ec68fd52285683111b2996"
+    },
+    {
+      "path": "handover/work-in-progress/planning-schema-admission/affected-tests-2.log",
+      "line": 57,
+      "finding": "new blank line at EOF.",
+      "sha256": "3a13c453c687fb8734ba02aa31ccd5809d44a78400c96d4cb1c4ff0e41684b13"
+    },
+    {
+      "path": "handover/work-in-progress/planning-schema-admission/green.log",
+      "line": 11,
+      "finding": "new blank line at EOF.",
+      "sha256": "1e14feaff0d7df98566603783416ac0a78a1f6e6c057e440999e46bb195f59bd"
+    },
+    {
+      "path": "handover/work-in-progress/skill-applicability/bindings.log",
+      "line": 6,
+      "finding": "new blank line at EOF.",
+      "sha256": "f15c5587d86f34e454baca95600cc3cebd8bc644d1284b9ac7ffcf6e1b2c3166"
+    },
+    {
+      "path": "handover/work-in-progress/skill-applicability/controls-green-2.log",
+      "line": 25,
+      "finding": "new blank line at EOF.",
+      "sha256": "d901a3c9836af36f0a97d23d55580ed22fbd24b51b8111333031be132ab0a5f2"
+    },
+    {
+      "path": "handover/work-in-progress/skill-applicability/engine-green-5.log",
+      "line": 12,
+      "finding": "new blank line at EOF.",
+      "sha256": "96775e10acd5c902070dd8bed296412ec966e567200ee15c874c237294aff906"
+    },
+    {
+      "path": "handover/work-in-progress/skill-applicability/literal-schema-green-1.log",
+      "line": 23,
+      "finding": "new blank line at EOF.",
+      "sha256": "b09d40182bfac143f96440c739d5d1eef2eb4f8d744c5551d37dfe976b31d81f"
+    },
+    {
+      "path": "handover/work-in-progress/skill-applicability/question-red-1.log",
+      "line": 10,
+      "finding": "new blank line at EOF.",
+      "sha256": "ba3991c9a0df56a50999731550c66b652caf6e7e0fa6be209b2bed3268dec7fc"
+    },
+    {
+      "path": "handover/work-in-progress/skill-applicability/schema-mirrors.log",
+      "line": 5,
+      "finding": "new blank line at EOF.",
+      "sha256": "e0ff83e8d044707a0fc5e22a0ba63f5a284ebeeec585517dc7fff4735d31d563"
+    },
+    {
+      "path": "handover/work-in-progress/skill-applicability/surface-unit-green.log",
+      "line": 12,
+      "finding": "new blank line at EOF.",
+      "sha256": "a34414740ddceeac47ab889c38b077391f0119b8c6b17d9218830760ccde06f8"
+    },
+    {
+      "path": "handover/work-in-progress/skill-applicability/ui-unit.log",
+      "line": 10,
+      "finding": "new blank line at EOF.",
+      "sha256": "98cbea4555bde528a9d5170a7861bd1acbab8c10065a6cd51e6ff97243b3ba46"
+    },
+    {
+      "path": "handover/work-in-progress/skill-inspection-guard-renewal-1/green.log",
+      "line": 10,
+      "finding": "new blank line at EOF.",
+      "sha256": "5786697ebe1d430c6c0f37d769a66abca1bc7cbcb7cd409e1ec01a7c193ad2c9"
+    }
+  ],
+  "reason": "SSE event framing and native command output retain their actual trailing blank lines. No raw bytes, findings, assertions, masks or tolerances were modified to pass whitespace checks."
+}

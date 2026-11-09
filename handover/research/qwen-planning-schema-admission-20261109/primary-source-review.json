@@ -1,0 +1,20 @@
+{
+  "scope": "Primary-reviewed adoption of actual raw Qwen code into the application; not an automatic qboot/Engine or accepted helper qualification.",
+  "client_trial": "Failed after two semantic-scope rejections; unchanged, not relabelled.",
+  "source_log": "calls/20261109T163516-implementer-01M70JKYGC0BSE1T8WE4JDY9XD.json",
+  "source_log_sha256": "dbba2b35fe1a47b5cc6713804dc7a69b24abc401014966b095dea6a27c09b93c",
+  "actual_attempt_used": 1,
+  "responses_identical": true,
+  "raw_json_sha256": "70133326c65d09292f2ed79731ced7372a52b4c165dee9674d3997e70425f2f2",
+  "path": "crates/qboot-core/src/planning/artifacts.rs",
+  "before_sha256": "d707fc5ed7327df815e2728b055de2cce3442279950b51c67adef09c91def963",
+  "after_sha256": "db0188b0419a4205768556efd1a31eb5d64919362419480c87699e8c00db25c2",
+  "range_start": 2650,
+  "removed_bytes": 394,
+  "inserted_bytes": 557,
+  "independent_admission": "Exact path/hash, nonempty globally unique original text including overlap search, entirely inside the approved literal window; all prefix/suffix bytes unchanged. Raw old/new strings were never normalized.",
+  "review": "Preserves public signature, known-schema validation mapping and compile-error handling. Adds an explicit unknown-name planning.schema issue containing the actual name. No dependency/cache/review-policy/test changes.",
+  "frozen_tests_unchanged": true,
+  "accepted_coding_helpers": 6,
+  "tests": "Pending actual green run."
+}

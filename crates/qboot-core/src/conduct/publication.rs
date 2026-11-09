@@ -497,6 +497,50 @@ mod tests {
     }
 
     #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+    async fn surface_inspection_in_a_writable_window_does_not_recover_a_pending_save() {
+        let (dir, engine, server) = interrupted(1).await;
+        engine.set_model(None);
+        let intent_path = dir.path().join(execution::publication::INTENT);
+        let intent = fs::read(&intent_path).unwrap();
+        let state = fs::read(dir.path().join(crate::project::STATE)).unwrap();
+        let ids = fs::read(dir.path().join(crate::project::IDS)).unwrap();
+        let history = fs::read(dir.path().join(execution::HISTORY)).ok();
+        assert!(!dir.path().join("src/addition.txt").exists());
+        let result = engine
+            .run(Command::PrepareFeatureAssuranceSurface {
+                story: "STORY-001".into(),
+                design_run_id: "missing".into(),
+                design_hash: "0".repeat(64),
+                tasks_run_id: "missing".into(),
+                tasks_hash: "0".repeat(64),
+                classifications_run_id: "missing".into(),
+                classifications_hash: "0".repeat(64),
+                task_key: "tmp:001".into(),
+                path: "src/lib.rs".into(),
+                token_budget: 6000,
+            })
+            .await;
+        assert!(
+            result.is_err(),
+            "Missing retained parents cannot become usable inputs."
+        );
+        assert!(
+            execution::publication::pending(dir.path()),
+            "Inspection must not run writable command recovery."
+        );
+        assert_eq!(fs::read(intent_path).unwrap(), intent);
+        assert_eq!(
+            fs::read(dir.path().join(crate::project::STATE)).unwrap(),
+            state
+        );
+        assert_eq!(fs::read(dir.path().join(crate::project::IDS)).unwrap(), ids);
+        assert_eq!(fs::read(dir.path().join(execution::HISTORY)).ok(), history);
+        assert!(!dir.path().join("src/addition.txt").exists());
+        assert_eq!(server.requests().len(), 7);
+        assert!(server.failures().is_empty());
+    }
+
+    #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
     async fn reopening_recovers_every_publication_boundary_without_repeating_model_calls() {
         // Intent, both source renames, ledger/artifact/report, task/project state,
         // history and the last point before intent removal.

@@ -1,7 +1,10 @@
 //! Reopen an exact private task proposal without granting plan or code authority.
 use super::*;
 mod assurance;
-pub use assurance::{AssuranceClassificationProposal, RetainedClassifications};
+pub use assurance::{
+    AssuranceClassificationProposal, RetainedClassifications, RetainedSkillApplicability,
+    SkillApplicabilityInputs, SkillApplicabilityProposal, SurfaceAssuranceInputs,
+};
 pub use assurance::{AssuranceInputs, AssuranceProposal, RetainedAssurance};
 
 pub struct RetainedTasks<'design, 'packet, 'story, 'project> {

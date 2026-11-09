@@ -1,6 +1,12 @@
 # M11 progress — Sprint 0, code loop and release
 
-Current source checkpoint: **331fa32**. Read [current M11 state](CURRENT-STATE.md) first.
+Latest unqualified continuation: read [current M11 state](CURRENT-STATE.md) first. The new
+skill-applicability negative calibration detects a real acceptance-policy gap;
+the operator choice in the correctness-admission proposal is pending. The separate
+unknown-schema fix passes frozen, lint and affected-suite checks. No newer full
+CI/native or whole-feature qualification is claimed; M11 remains open.
+
+Latest fully qualified source checkpoint: **331fa32**. Read [current M11 state](CURRENT-STATE.md) first.
 [Complete CI/native qualification](work-in-progress/scoped-field-qualification-1/qualification.json)
 passed on 1,584 unchanged inputs: both 546-test core runs, all 22 classification
 integrations twice, 61 UI and 242 browser checks. Twenty-nine actual mutations

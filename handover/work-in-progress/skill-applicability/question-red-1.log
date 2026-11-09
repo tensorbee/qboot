@@ -1,0 +1,10 @@
+   Compiling qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+error[E0583]: file not found for module `skill_controls`
+    --> crates/qboot-core/tests/feature_assurance_classifications.rs:2120:1
+     |
+2120 | mod skill_controls;
+     | ^^^^^^^^^^^^^^^^^^^
+     |
+     = help: to create the module `skill_controls`, create file "crates/qboot-core/tests/skill_controls.rs" or "crates/qboot-core/tests/skill_controls/mod.rs"
+     = note: if there is a `mod skill_controls` elsewhere in the crate already, import it with `use crate::...` instead
+

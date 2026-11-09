@@ -20,6 +20,48 @@ fn store() -> SchemaStore {
 }
 
 #[test]
+fn skill_review_schema_preserves_all_literal_review_constraints_and_excludes_unexecuted_evidence() {
+    let schemas = store();
+    let mut expected = schemas
+        .bundled("feature_assurance_findings")
+        .unwrap()
+        .clone();
+    expected.as_object_mut().unwrap().remove("title");
+    expected
+        .pointer_mut("/properties/findings/items/properties/evidence/oneOf")
+        .unwrap()
+        .as_array_mut()
+        .unwrap()
+        .retain(|variant| {
+            matches!(
+                variant["properties"]["kind"]["const"].as_str(),
+                Some("excerpt" | "contradiction")
+            )
+        });
+    let mut actual = schemas
+        .bundled("feature_skill_findings")
+        .expect("One-skill critics need their own literal-only schema.")
+        .clone();
+    actual.as_object_mut().unwrap().remove("title");
+    assert_eq!(
+        actual, expected,
+        "Every remaining strict constraint and question field must be identical."
+    );
+    for evidence in [
+        serde_json::json!({"kind":"missing_id","id":"R-CON-001"}),
+        serde_json::json!({"kind":"check","check":"unexecuted"}),
+    ] {
+        let reply = serde_json::json!({"lens":"faithfulness","findings":[{"severity":"major","claim":"A claimed defect.","evidence":evidence}]});
+        assert!(
+            !schemas
+                .validate("feature_skill_findings", &reply)
+                .unwrap()
+                .is_empty()
+        );
+    }
+}
+
+#[test]
 fn every_schema_compiles() {
     let s = store();
     assert!(s.names().count() >= 11);

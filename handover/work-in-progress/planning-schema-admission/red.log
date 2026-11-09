@@ -1,0 +1,23 @@
+   Compiling qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 4.21s
+     Running tests/planning_schema_admission.rs (target/debug/deps/planning_schema_admission-82cabbdb2ae141e2)
+
+running 2 tests
+test unknown_planning_schema_fails_closed_with_its_identity ... FAILED
+test known_planning_schemas_keep_validating_each_supplied_value ... ok
+
+failures:
+
+---- unknown_planning_schema_fails_closed_with_its_identity stdout ----
+
+thread 'unknown_planning_schema_fails_closed_with_its_identity' (13827752) panicked at crates/qboot-core/tests/planning_schema_admission.rs:9:5:
+An unknown schema must produce an explicit validation failure, got []
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    unknown_planning_schema_fails_closed_with_its_identity
+
+test result: FAILED. 1 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.14s
+
+error: test failed, to rerun pass `-p qboot-core --test planning_schema_admission`

@@ -14,7 +14,10 @@ use std::collections::BTreeSet;
 mod retained;
 mod tasks;
 pub use retained::RetainedDraft;
-pub use tasks::{AssuranceClassificationProposal, RetainedClassifications};
+pub use tasks::{
+    AssuranceClassificationProposal, RetainedClassifications, RetainedSkillApplicability,
+    SkillApplicabilityInputs, SkillApplicabilityProposal, SurfaceAssuranceInputs,
+};
 pub use tasks::{
     AssuranceInputs, AssuranceProposal, FeatureTaskProposal, RetainedAssurance, RetainedTasks,
 };

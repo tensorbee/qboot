@@ -4,7 +4,10 @@ use super::*;
 use crate::planning::artifacts::TaskCards;
 mod model_inputs;
 mod retained;
-pub use retained::{AssuranceClassificationProposal, RetainedClassifications};
+pub use retained::{
+    AssuranceClassificationProposal, RetainedClassifications, RetainedSkillApplicability,
+    SkillApplicabilityInputs, SkillApplicabilityProposal, SurfaceAssuranceInputs,
+};
 pub use retained::{AssuranceInputs, AssuranceProposal, RetainedAssurance, RetainedTasks};
 
 const GUIDANCE: &str = "\nUse all approved sources and the retained design, a reviewed draft without approval. Assign every approved-story/design test exactly once with its name and covers unchanged. Include each AC ID in behaviour[].traces; prose mentions and test covers alone do not establish behaviour coverage. One observable behaviour per task; at most 150 changed lines or the lower project limit. Depend only on earlier temporary task keys; inherited TASK IDs prove no completion. Declare implementation and test destinations, prefixing absent outputs with new:<path>. Only observed existing paths are context; use literal source-bound edit_scope spans if the whole file exceeds the budget. Never invent sources, hashes, context, signatures or guard passes. Skill selection, security/workflow duties and guard classification need the separate assurance gate. Raise unresolved behaviour/policy decisions as fully framed reviewer questions. Use complete plain-English sentences, preserving meaning and citations.";

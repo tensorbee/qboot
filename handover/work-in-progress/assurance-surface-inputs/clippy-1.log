@@ -1,0 +1,18 @@
+    Checking qboot-model v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-model)
+    Checking qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+    Checking qboot-testkit v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-testkit)
+error: items after a test module
+   --> crates/qboot-core/src/feature_design/proposal/tasks/retained/assurance/proposal/classification/surface.rs:142:1
+    |
+142 | mod tests {
+    | ^^^^^^^^^
+...
+189 | impl SurfaceAssuranceInputs<'_, '_, '_, '_, '_, '_, '_> {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#items_after_test_module
+    = note: `-D clippy::items-after-test-module` implied by `-D warnings`
+    = help: to override `-D warnings` add `#[allow(clippy::items_after_test_module)]`
+    = help: move the items to before the test module was defined
+
+error: could not compile `qboot-core` (lib test) due to 1 previous error

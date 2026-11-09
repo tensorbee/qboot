@@ -1,0 +1,8 @@
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.14s
+     Running unittests src/lib.rs (target/debug/deps/qboot_core-42371714ff1a0ef5)
+
+running 1 test
+test conduct::publication::tests::surface_inspection_in_a_writable_window_does_not_recover_a_pending_save ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 548 filtered out; finished in 5.17s
+

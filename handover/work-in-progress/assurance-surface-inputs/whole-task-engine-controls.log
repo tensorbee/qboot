@@ -1,0 +1,11 @@
+   Compiling qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 2.92s
+     Running tests/feature_assurance_classifications.rs (target/debug/deps/feature_assurance_classifications-bc8ed3e7f2db5415)
+
+running 2 tests
+test held_surface_inputs_preserve_skill_text_and_refuse_changed_original_witnesses ... ok
+test surface_input_inspection_retains_obligations_without_a_model_or_file_writes has been running for over 60 seconds
+test surface_input_inspection_retains_obligations_without_a_model_or_file_writes ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 22 filtered out; finished in 68.99s
+

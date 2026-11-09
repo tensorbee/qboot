@@ -1,0 +1,11 @@
+   Compiling qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+   Compiling qboot-testkit v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-testkit)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 12.48s
+     Running tests/planning_schema_admission.rs (target/debug/deps/planning_schema_admission-82cabbdb2ae141e2)
+
+running 2 tests
+test unknown_planning_schema_fails_closed_with_its_identity ... ok
+test known_planning_schemas_keep_validating_each_supplied_value ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.15s
+

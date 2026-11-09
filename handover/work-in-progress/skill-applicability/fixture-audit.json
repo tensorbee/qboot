@@ -1,0 +1,670 @@
+{
+  "exports": 45,
+  "baseline": "cd7b29492344c92531459d0380c0add899f36814",
+  "structural_additions": [
+    {
+      "path": "/demoBoot/project/project/prompts",
+      "added": [
+        {
+          "role": "assurance-skill-planner",
+          "customised": true
+        },
+        {
+          "role": "assurance-skill-question-reviewer",
+          "customised": true
+        },
+        {
+          "role": "assurance-skill-repairer",
+          "customised": true
+        },
+        {
+          "role": "assurance-skill-reviewer",
+          "customised": true
+        }
+      ]
+    },
+    {
+      "path": "/brokenBoot/project/project/prompts",
+      "added": [
+        {
+          "role": "assurance-skill-planner",
+          "customised": true
+        },
+        {
+          "role": "assurance-skill-question-reviewer",
+          "customised": true
+        },
+        {
+          "role": "assurance-skill-repairer",
+          "customised": true
+        },
+        {
+          "role": "assurance-skill-reviewer",
+          "customised": true
+        }
+      ]
+    },
+    {
+      "path": "/staleBoot/project/project/prompts",
+      "added": [
+        {
+          "role": "assurance-skill-planner",
+          "customised": true
+        },
+        {
+          "role": "assurance-skill-question-reviewer",
+          "customised": true
+        },
+        {
+          "role": "assurance-skill-repairer",
+          "customised": true
+        },
+        {
+          "role": "assurance-skill-reviewer",
+          "customised": true
+        }
+      ]
+    },
+    {
+      "path": "/lockedBoot/project/project/prompts",
+      "added": [
+        {
+          "role": "assurance-skill-planner",
+          "customised": true
+        },
+        {
+          "role": "assurance-skill-question-reviewer",
+          "customised": true
+        },
+        {
+          "role": "assurance-skill-repairer",
+          "customised": true
+        },
+        {
+          "role": "assurance-skill-reviewer",
+          "customised": true
+        }
+      ]
+    },
+    {
+      "path": "/initReport/written",
+      "added": [
+        ".qboot/prompts/assurance-skill-planner.md",
+        ".qboot/prompts/assurance-skill-question-reviewer.md",
+        ".qboot/prompts/assurance-skill-repairer.md",
+        ".qboot/prompts/assurance-skill-reviewer.md",
+        ".qboot/schemas/feature_skill_applicability.schema.json",
+        ".qboot/schemas/feature_skill_findings.schema.json"
+      ]
+    },
+    {
+      "path": "/interviewStartBoot/project/project/prompts",
+      "added": [
+        {
+          "role": "assurance-skill-planner",
+          "customised": false
+        },
+        {
+          "role": "assurance-skill-question-reviewer",
+          "customised": false
+        },
+        {
+          "role": "assurance-skill-repairer",
+          "customised": false
+        },
+        {
+          "role": "assurance-skill-reviewer",
+          "customised": false
+        }
+      ]
+    },
+    {
+      "path": "/interviewBoot/project/project/prompts",
+      "added": [
+        {
+          "role": "assurance-skill-planner",
+          "customised": false
+        },
+        {
+          "role": "assurance-skill-question-reviewer",
+          "customised": false
+        },
+        {
+          "role": "assurance-skill-repairer",
+          "customised": false
+        },
+        {
+          "role": "assurance-skill-reviewer",
+          "customised": false
+        }
+      ]
+    },
+    {
+      "path": "/interviewAnsweredBoot/project/project/prompts",
+      "added": [
+        {
+          "role": "assurance-skill-planner",
+          "customised": false
+        },
+        {
+          "role": "assurance-skill-question-reviewer",
+          "customised": false
+        },
+        {
+          "role": "assurance-skill-repairer",
+          "customised": false
+        },
+        {
+          "role": "assurance-skill-reviewer",
+          "customised": false
+        }
+      ]
+    },
+    {
+      "path": "/interviewAnalysedBoot/project/project/prompts",
+      "added": [
+        {
+          "role": "assurance-skill-planner",
+          "customised": false
+        },
+        {
+          "role": "assurance-skill-question-reviewer",
+          "customised": false
+        },
+        {
+          "role": "assurance-skill-repairer",
+          "customised": false
+        },
+        {
+          "role": "assurance-skill-reviewer",
+          "customised": false
+        }
+      ]
+    },
+    {
+      "path": "/escalatedBoot/project/project/prompts",
+      "added": [
+        {
+          "role": "assurance-skill-planner",
+          "customised": false
+        },
+        {
+          "role": "assurance-skill-question-reviewer",
+          "customised": false
+        },
+        {
+          "role": "assurance-skill-repairer",
+          "customised": false
+        },
+        {
+          "role": "assurance-skill-reviewer",
+          "customised": false
+        }
+      ]
+    },
+    {
+      "path": "/playbackEmptyBoot/project/project/prompts",
+      "added": [
+        {
+          "role": "assurance-skill-planner",
+          "customised": false
+        },
+        {
+          "role": "assurance-skill-question-reviewer",
+          "customised": false
+        },
+        {
+          "role": "assurance-skill-repairer",
+          "customised": false
+        },
+        {
+          "role": "assurance-skill-reviewer",
+          "customised": false
+        }
+      ]
+    },
+    {
+      "path": "/playbackBoot/project/project/prompts",
+      "added": [
+        {
+          "role": "assurance-skill-planner",
+          "customised": false
+        },
+        {
+          "role": "assurance-skill-question-reviewer",
+          "customised": false
+        },
+        {
+          "role": "assurance-skill-repairer",
+          "customised": false
+        },
+        {
+          "role": "assurance-skill-reviewer",
+          "customised": false
+        }
+      ]
+    },
+    {
+      "path": "/playbackRedrawnBoot/project/project/prompts",
+      "added": [
+        {
+          "role": "assurance-skill-planner",
+          "customised": false
+        },
+        {
+          "role": "assurance-skill-question-reviewer",
+          "customised": false
+        },
+        {
+          "role": "assurance-skill-repairer",
+          "customised": false
+        },
+        {
+          "role": "assurance-skill-reviewer",
+          "customised": false
+        }
+      ]
+    },
+    {
+      "path": "/draftReviewBoot/project/project/prompts",
+      "added": [
+        {
+          "role": "assurance-skill-planner",
+          "customised": false
+        },
+        {
+          "role": "assurance-skill-question-reviewer",
+          "customised": false
+        },
+        {
+          "role": "assurance-skill-repairer",
+          "customised": false
+        },
+        {
+          "role": "assurance-skill-reviewer",
+          "customised": false
+        }
+      ]
+    },
+    {
+      "path": "/approvedBoot/project/project/prompts",
+      "added": [
+        {
+          "role": "assurance-skill-planner",
+          "customised": false
+        },
+        {
+          "role": "assurance-skill-question-reviewer",
+          "customised": false
+        },
+        {
+          "role": "assurance-skill-repairer",
+          "customised": false
+        },
+        {
+          "role": "assurance-skill-reviewer",
+          "customised": false
+        }
+      ]
+    },
+    {
+      "path": "/backlogBoot/project/project/prompts",
+      "added": [
+        {
+          "role": "assurance-skill-planner",
+          "customised": true
+        },
+        {
+          "role": "assurance-skill-question-reviewer",
+          "customised": true
+        },
+        {
+          "role": "assurance-skill-repairer",
+          "customised": true
+        },
+        {
+          "role": "assurance-skill-reviewer",
+          "customised": true
+        }
+      ]
+    },
+    {
+      "path": "/sprintStaleProposalBoot/project/project/prompts",
+      "added": [
+        {
+          "role": "assurance-skill-planner",
+          "customised": true
+        },
+        {
+          "role": "assurance-skill-question-reviewer",
+          "customised": true
+        },
+        {
+          "role": "assurance-skill-repairer",
+          "customised": true
+        },
+        {
+          "role": "assurance-skill-reviewer",
+          "customised": true
+        }
+      ]
+    },
+    {
+      "path": "/sprintProposedBoot/project/project/prompts",
+      "added": [
+        {
+          "role": "assurance-skill-planner",
+          "customised": true
+        },
+        {
+          "role": "assurance-skill-question-reviewer",
+          "customised": true
+        },
+        {
+          "role": "assurance-skill-repairer",
+          "customised": true
+        },
+        {
+          "role": "assurance-skill-reviewer",
+          "customised": true
+        }
+      ]
+    },
+    {
+      "path": "/sprintPlannedBoot/project/project/prompts",
+      "added": [
+        {
+          "role": "assurance-skill-planner",
+          "customised": true
+        },
+        {
+          "role": "assurance-skill-question-reviewer",
+          "customised": true
+        },
+        {
+          "role": "assurance-skill-repairer",
+          "customised": true
+        },
+        {
+          "role": "assurance-skill-reviewer",
+          "customised": true
+        }
+      ]
+    },
+    {
+      "path": "/sprintReadyBoot/project/project/prompts",
+      "added": [
+        {
+          "role": "assurance-skill-planner",
+          "customised": true
+        },
+        {
+          "role": "assurance-skill-question-reviewer",
+          "customised": true
+        },
+        {
+          "role": "assurance-skill-repairer",
+          "customised": true
+        },
+        {
+          "role": "assurance-skill-reviewer",
+          "customised": true
+        }
+      ]
+    },
+    {
+      "path": "/sourcesBoot/project/project/prompts",
+      "added": [
+        {
+          "role": "assurance-skill-planner",
+          "customised": false
+        },
+        {
+          "role": "assurance-skill-question-reviewer",
+          "customised": false
+        },
+        {
+          "role": "assurance-skill-repairer",
+          "customised": false
+        },
+        {
+          "role": "assurance-skill-reviewer",
+          "customised": false
+        }
+      ]
+    },
+    {
+      "path": "/sourceProjects/before/project/prompts",
+      "added": [
+        {
+          "role": "assurance-skill-planner",
+          "customised": false
+        },
+        {
+          "role": "assurance-skill-question-reviewer",
+          "customised": false
+        },
+        {
+          "role": "assurance-skill-repairer",
+          "customised": false
+        },
+        {
+          "role": "assurance-skill-reviewer",
+          "customised": false
+        }
+      ]
+    },
+    {
+      "path": "/sourceProjects/corrected/project/prompts",
+      "added": [
+        {
+          "role": "assurance-skill-planner",
+          "customised": false
+        },
+        {
+          "role": "assurance-skill-question-reviewer",
+          "customised": false
+        },
+        {
+          "role": "assurance-skill-repairer",
+          "customised": false
+        },
+        {
+          "role": "assurance-skill-reviewer",
+          "customised": false
+        }
+      ]
+    },
+    {
+      "path": "/sourceProjects/docx/project/prompts",
+      "added": [
+        {
+          "role": "assurance-skill-planner",
+          "customised": false
+        },
+        {
+          "role": "assurance-skill-question-reviewer",
+          "customised": false
+        },
+        {
+          "role": "assurance-skill-repairer",
+          "customised": false
+        },
+        {
+          "role": "assurance-skill-reviewer",
+          "customised": false
+        }
+      ]
+    },
+    {
+      "path": "/sourceProjects/managed-edit/project/prompts",
+      "added": [
+        {
+          "role": "assurance-skill-planner",
+          "customised": false
+        },
+        {
+          "role": "assurance-skill-question-reviewer",
+          "customised": false
+        },
+        {
+          "role": "assurance-skill-repairer",
+          "customised": false
+        },
+        {
+          "role": "assurance-skill-reviewer",
+          "customised": false
+        }
+      ]
+    },
+    {
+      "path": "/sourceProjects/managed-restored/project/prompts",
+      "added": [
+        {
+          "role": "assurance-skill-planner",
+          "customised": false
+        },
+        {
+          "role": "assurance-skill-question-reviewer",
+          "customised": false
+        },
+        {
+          "role": "assurance-skill-repairer",
+          "customised": false
+        },
+        {
+          "role": "assurance-skill-reviewer",
+          "customised": false
+        }
+      ]
+    },
+    {
+      "path": "/sourceProjects/partial/project/prompts",
+      "added": [
+        {
+          "role": "assurance-skill-planner",
+          "customised": false
+        },
+        {
+          "role": "assurance-skill-question-reviewer",
+          "customised": false
+        },
+        {
+          "role": "assurance-skill-repairer",
+          "customised": false
+        },
+        {
+          "role": "assurance-skill-reviewer",
+          "customised": false
+        }
+      ]
+    },
+    {
+      "path": "/sourceProjects/paused/project/prompts",
+      "added": [
+        {
+          "role": "assurance-skill-planner",
+          "customised": false
+        },
+        {
+          "role": "assurance-skill-question-reviewer",
+          "customised": false
+        },
+        {
+          "role": "assurance-skill-repairer",
+          "customised": false
+        },
+        {
+          "role": "assurance-skill-reviewer",
+          "customised": false
+        }
+      ]
+    },
+    {
+      "path": "/sourceProjects/pdf/project/prompts",
+      "added": [
+        {
+          "role": "assurance-skill-planner",
+          "customised": false
+        },
+        {
+          "role": "assurance-skill-question-reviewer",
+          "customised": false
+        },
+        {
+          "role": "assurance-skill-repairer",
+          "customised": false
+        },
+        {
+          "role": "assurance-skill-reviewer",
+          "customised": false
+        }
+      ]
+    },
+    {
+      "path": "/sourceProjects/removed/project/prompts",
+      "added": [
+        {
+          "role": "assurance-skill-planner",
+          "customised": false
+        },
+        {
+          "role": "assurance-skill-question-reviewer",
+          "customised": false
+        },
+        {
+          "role": "assurance-skill-repairer",
+          "customised": false
+        },
+        {
+          "role": "assurance-skill-reviewer",
+          "customised": false
+        }
+      ]
+    },
+    {
+      "path": "/sourceProjects/retained/project/prompts",
+      "added": [
+        {
+          "role": "assurance-skill-planner",
+          "customised": false
+        },
+        {
+          "role": "assurance-skill-question-reviewer",
+          "customised": false
+        },
+        {
+          "role": "assurance-skill-repairer",
+          "customised": false
+        },
+        {
+          "role": "assurance-skill-reviewer",
+          "customised": false
+        }
+      ]
+    },
+    {
+      "path": "/sourceProjects/scan/project/prompts",
+      "added": [
+        {
+          "role": "assurance-skill-planner",
+          "customised": false
+        },
+        {
+          "role": "assurance-skill-question-reviewer",
+          "customised": false
+        },
+        {
+          "role": "assurance-skill-repairer",
+          "customised": false
+        },
+        {
+          "role": "assurance-skill-reviewer",
+          "customised": false
+        }
+      ]
+    }
+  ],
+  "other_changes": "SHA256 values or hash-keyed order only; all other content/status remains exact.",
+  "fixture_sha256": "36834000a55d84fb53edc53b534d95ff398bff01303ec1e3a09d5b99aff3432e"
+}

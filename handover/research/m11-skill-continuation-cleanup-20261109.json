@@ -1,0 +1,22 @@
+{
+  "removed": [
+    {
+      "path": "target/debug/examples/schema_guard_trial",
+      "logical_bytes": 34977808,
+      "inode": 1633286461,
+      "links": 1
+    },
+    {
+      "path": "target/debug/examples/schema_guard_trial-f26cecd85e803cc9",
+      "logical_bytes": 34977808,
+      "inode": 1633286459,
+      "links": 1
+    }
+  ],
+  "logical_bytes_unlinked": 69955616,
+  "physical_reclaim_measured": false,
+  "basis": "Owned completed developer probe executables only; no matching active process. Sources, raw/model evidence and shared object/incremental caches retained.",
+  "docker": "Fresh qboot-name container/volume and qboot-tag image inventory empty; nothing removed. Unknown/other-project resources preserved.",
+  "git_worktrees": "Only active worktree; nothing removed.",
+  "preserved": "Active app/extractors/caches, original stopped pilot, transfer/evidence archives, model weights and all sources."
+}

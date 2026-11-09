@@ -1,0 +1,72 @@
+   Compiling qboot-model v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-model)
+   Compiling qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+error: expected one of `::`, `;`, or `as`, found `,`
+ --> crates/qboot-core/src/feature_design/proposal/tasks/retained/assurance/proposal/classification.rs:8:40
+  |
+8 | pub use surface::SurfaceAssuranceInputs, SkillApplicabilityInputs, SkillApplicabilityProposal, RetainedSkillApplicability;
+  |                                        ^ expected one of `::`, `;`, or `as`
+
+error[E0599]: no method named `retained_classifications` found for struct `tasks::retained::assurance::AssuranceInputs<'tasks, 'design, 'packet, 'story, 'project>` in the current scope
+  --> crates/qboot-core/src/conduct/feature/skill.rs:24:39
+   |
+24 |             let classification=inputs.retained_classifications(classifications_run_id,classifications_hash)?;
+   |                                       ^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+  ::: crates/qboot-core/src/feature_design/proposal/tasks/retained/assurance.rs:25:1
+   |
+25 | pub struct AssuranceInputs<'tasks, 'design, 'packet, 'story, 'project> {
+   | ---------------------------------------------------------------------- method `retained_classifications` not found for this struct
+   |
+help: there is a method `retained_assurance` with a similar name
+   |
+24 -             let classification=inputs.retained_classifications(classifications_run_id,classifications_hash)?;
+24 +             let classification=inputs.retained_assurance(classifications_run_id,classifications_hash)?;
+   |
+
+error[E0599]: no method named `classification_review_spec` found for struct `tasks::retained::assurance::AssuranceInputs<'tasks, 'design, 'packet, 'story, 'project>` in the current scope
+  --> crates/qboot-core/src/conduct/feature.rs:90:31
+   |
+90 |             let spec = inputs.classification_review_spec(&client, run_id.clone())?;
+   |                               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+  ::: crates/qboot-core/src/feature_design/proposal/tasks/retained/assurance.rs:25:1
+   |
+25 | pub struct AssuranceInputs<'tasks, 'design, 'packet, 'story, 'project> {
+   | ---------------------------------------------------------------------- method `classification_review_spec` not found for this struct
+   |
+help: there is a method `assurance_review_spec` with a similar name
+   |
+90 -             let spec = inputs.classification_review_spec(&client, run_id.clone())?;
+90 +             let spec = inputs.assurance_review_spec(&client, run_id.clone())?;
+   |
+
+error[E0599]: no method named `save_classifications` found for struct `tasks::retained::assurance::AssuranceInputs<'tasks, 'design, 'packet, 'story, 'project>` in the current scope
+   --> crates/qboot-core/src/conduct/feature.rs:104:49
+    |
+104 |             let (path, hash, reviewed) = inputs.save_classifications(end?)?;
+    |                                                 ^^^^^^^^^^^^^^^^^^^^ method not found in `tasks::retained::assurance::AssuranceInputs<'_, '_, '_, '_, '_>`
+    |
+   ::: crates/qboot-core/src/feature_design/proposal/tasks/retained/assurance.rs:25:1
+    |
+ 25 | pub struct AssuranceInputs<'tasks, 'design, 'packet, 'story, 'project> {
+    | ---------------------------------------------------------------------- method `save_classifications` not found for this struct
+
+error[E0599]: no method named `retained_classifications` found for struct `tasks::retained::assurance::AssuranceInputs<'tasks, 'design, 'packet, 'story, 'project>` in the current scope
+  --> crates/qboot-core/src/conduct/feature/surface.rs:51:24
+   |
+51 |                 inputs.retained_classifications(classifications_run_id, classifications_hash)?;
+   |                        ^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+  ::: crates/qboot-core/src/feature_design/proposal/tasks/retained/assurance.rs:25:1
+   |
+25 | pub struct AssuranceInputs<'tasks, 'design, 'packet, 'story, 'project> {
+   | ---------------------------------------------------------------------- method `retained_classifications` not found for this struct
+   |
+help: there is a method `retained_assurance` with a similar name
+   |
+51 -                 inputs.retained_classifications(classifications_run_id, classifications_hash)?;
+51 +                 inputs.retained_assurance(classifications_run_id, classifications_hash)?;
+   |
+
+For more information about this error, try `rustc --explain E0599`.
+error: could not compile `qboot-core` (lib) due to 5 previous errors

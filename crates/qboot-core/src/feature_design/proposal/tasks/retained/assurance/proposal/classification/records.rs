@@ -248,6 +248,9 @@ impl<'tasks, 'design, 'packet, 'story, 'project>
     }
 }
 impl RetainedClassifications<'_, '_, '_, '_, '_, '_> {
+    pub(super) fn assurance_inputs(&self) -> &AssuranceInputs<'_, '_, '_, '_, '_> {
+        self.inputs
+    }
     pub fn proposal(&self) -> &AssuranceClassificationProposal {
         &self.proposal
     }

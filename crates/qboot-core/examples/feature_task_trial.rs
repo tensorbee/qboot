@@ -24,6 +24,59 @@ fn save(path: &Path, value: &Value) -> Result<(), Box<dyn std::error::Error>> {
     file.sync_all()?;
     Ok(())
 }
+
+// Developer diagnostic selection from checked retained data, never a task card
+// or plan. All remaining path/skill choices remain unresolved by this trial.
+fn first_skill_command(
+    root: &Path,
+    design_run: &str,
+    design_hash: &str,
+    tasks_run: &str,
+    tasks_hash: &str,
+    classified: &qboot_core::engine::Outcome,
+) -> Result<Option<Command>, qboot_core::error::CoreError> {
+    let qboot_core::engine::Outcome::FeatureAssuranceClassificationsProposed {
+        run_id,
+        hash,
+        reviewed: true,
+        ..
+    } = classified
+    else {
+        return Ok(None);
+    };
+    let project = Project::load(root)?;
+    let owner = ApprovedStory::resolve(&project, "STORY-001")?;
+    let packet = owner.packet(12000)?;
+    let design = packet.retained_draft(design_run, design_hash)?;
+    let tasks = design.retained_tasks(tasks_run, tasks_hash)?;
+    let inputs = tasks.assurance_inputs(6000)?;
+    let parent = inputs.retained_classifications(run_id, hash)?;
+    let pair = parent
+        .proposal()
+        .candidate
+        .as_ref()
+        .and_then(|v| v["surfaces"].as_array())
+        .and_then(|rows| rows.first())
+        .ok_or_else(|| {
+            qboot_core::error::CoreError::Refused("diagnostic has no retained task/path".into())
+        })?;
+    let task_key = pair["task_key"].as_str().unwrap_or_default();
+    let path = pair["path"].as_str().unwrap_or_default();
+    let surface = parent.surface_inputs(task_key, path, 6000)?;
+    let _skill = surface.skill_applicability_inputs("rust-boundary", 6000)?;
+    Ok(Some(Command::ProposeFeatureSkillApplicability {
+        story: "STORY-001".into(),
+        design_run_id: design_run.into(),
+        design_hash: design_hash.into(),
+        tasks_run_id: tasks_run.into(),
+        tasks_hash: tasks_hash.into(),
+        classifications_run_id: run_id.clone(),
+        classifications_hash: hash.clone(),
+        task_key: task_key.into(),
+        path: path.into(),
+        skill_id: "rust-boundary".into(),
+    }))
+}
 #[tokio::main]
 async fn main() -> Result<(), Box<dyn std::error::Error>> {
     let mut args = std::env::args().skip(1);
@@ -33,11 +86,16 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
     );
     let case = args.next().unwrap_or_else(|| "sparse".into());
     let stage = args.next();
-    let classifications = stage.as_deref() == Some("classifications");
+    let skill_applicability = stage.as_deref() == Some("skill");
+    let classifications = matches!(stage.as_deref(), Some("classifications" | "skill"));
     let assurance = match stage.as_deref() {
         None => false,
-        Some("assurance" | "classifications") => true,
-        _ => return Err("optional third argument must be assurance or classifications".into()),
+        Some("assurance" | "classifications" | "skill") => true,
+        _ => {
+            return Err(
+                "optional third argument must be assurance, classifications or skill".into(),
+            );
+        }
     };
     let effort = args.next().unwrap_or_else(|| "low".into());
     if !matches!(effort.as_str(), "low" | "none") {
@@ -50,7 +108,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
     };
     if !matches!(case.as_str(), "sparse" | "settled") || args.next().is_some() {
         return Err(
-            "case must be sparse or settled, followed optionally by assurance/classifications and low or none"
+            "case must be sparse or settled, followed optionally by assurance/classifications/skill and low or none"
                 .into(),
         );
     }
@@ -91,6 +149,18 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
                 format!("version=1\n{name}=[]\n"),
             )?;
         }
+    }
+    if skill_applicability {
+        let text =
+            "# Rust arithmetic\n\nKeep the exact add signature and both approved overflow modes.\n";
+        std::fs::write(root.join(".qboot/skills/rust.md"), text)?;
+        std::fs::write(
+            root.join(".qboot/skills/registry.toml"),
+            format!(
+                "version=1\n[[skills]]\nid='rust-boundary'\npath='.qboot/skills/rust.md'\nsha256='{}'\ntechnology='rust'\ntraces=['R-CON-001']\n",
+                qboot_core::hash::sha256_hex(text.as_bytes())
+            ),
+        )?;
     }
     let config = root.join("qboot.toml");
     let original = std::fs::read_to_string(&config)?;
@@ -144,11 +214,19 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
             "assurance-repairer",
         ]);
     }
+    if skill_applicability {
+        roles.extend([
+            "assurance-skill-planner",
+            "assurance-skill-reviewer",
+            "assurance-skill-repairer",
+            "assurance-skill-question-reviewer",
+        ]);
+    }
     let prompts: Vec<_> = roles.into_iter().map(|role| json!({"role":role,"sha256":qboot_core::hash::sha256_hex(qboot_core::prompts::default_text(role).unwrap_or_default().as_bytes())})).collect();
     save(
         &parent.join("setup.json"),
         &json!({
-        "case":case,"assurance_stage":assurance,"classification_stage":classifications,"parent_mode":std::env::var("QBOOT_TRIAL_PARENT_MODE").ok(),"scope":"Synthetic developer-approved-story design-to-task diagnostic, not whole-feature or interview qualification; no developer-authored task packet or target code is sent separately. The settled positive control supplies an explicit fictitious contract before qboot constructs its packet; it is not an operator approval.",
+        "case":case,"assurance_stage":assurance,"classification_stage":classifications,"skill_applicability_stage":skill_applicability,"parent_mode":std::env::var("QBOOT_TRIAL_PARENT_MODE").ok(),"scope":"Synthetic developer-approved-story diagnostic, not whole-feature or interview qualification. The settled control supplies a fictitious contract; skill mode supplies one observed skill and selects the first retained pair. No target task card, policy answer, code or operator approval is supplied.",
             "model":model,"capabilities":"Ollama profile defaults; no Doctor qualification; observed model tag does not cryptographically pin runtime weights",
             "review_max_attempts":max_attempts,"packet_tokens":packet.tokens(),"packet":packet.body(),"packet_metadata":packet.metadata_inputs(),"stage_inputs":owner.inputs(),
         "prompts":prompts
@@ -234,21 +312,46 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
                         let command = if classifications {
                             Command::ProposeFeatureAssuranceClassifications {
                                 story: "STORY-001".into(),
-                                design_run_id: run_id,
-                                design_hash: hash,
+                                design_run_id: run_id.clone(),
+                                design_hash: hash.clone(),
                                 tasks_run_id: tasks_run_id.clone(),
                                 tasks_hash: tasks_hash.clone(),
                             }
                         } else {
                             Command::ProposeFeatureAssurance {
                                 story: "STORY-001".into(),
-                                design_run_id: run_id,
-                                design_hash: hash,
+                                design_run_id: run_id.clone(),
+                                design_hash: hash.clone(),
                                 tasks_run_id: tasks_run_id.clone(),
                                 tasks_hash: tasks_hash.clone(),
                             }
                         };
-                        return worker.run(command).await;
+                        let classified = worker.run(command).await?;
+                        if skill_applicability {
+                            save(
+                                &root_for_task
+                                    .parent()
+                                    .ok_or_else(|| {
+                                        qboot_core::error::CoreError::Refused(
+                                            "project parent missing".into(),
+                                        )
+                                    })?
+                                    .join("classification-outcome.json"),
+                                &json!({"outcome":classified}),
+                            )
+                            .map_err(|e| qboot_core::error::CoreError::Refused(e.to_string()))?;
+                            if let Some(command) = first_skill_command(
+                                &root_for_task,
+                                &run_id,
+                                &hash,
+                                tasks_run_id,
+                                tasks_hash,
+                                &classified,
+                            )? {
+                                return worker.run(command).await;
+                            }
+                        }
+                        return Ok(classified);
                     }
                 }
                 Ok(tasks)
@@ -271,7 +374,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
     };
     save(
         &parent.join("outcome.json"),
-        &json!({"workflow":"ProposeFeatureDesign then ProposeFeatureTasks only for a reviewed, question-free, current design; optional full assurance or smaller surface classifications from reviewed tasks; no plan approval or code execution","classification_stage":classifications,"elapsed_ms":started.elapsed().as_millis(),"timed_out":timed_out,"result":result}),
+        &json!({"workflow":"ProposeFeatureDesign then ProposeFeatureTasks only for a reviewed, question-free, current design; optional assurance/classification and one-skill proposal from checked retained parents; no plan approval or code execution","classification_stage":classifications,"skill_applicability_stage":skill_applicability,"elapsed_ms":started.elapsed().as_millis(),"timed_out":timed_out,"result":result}),
     )?;
     println!("outcome {result}");
     pump.abort();

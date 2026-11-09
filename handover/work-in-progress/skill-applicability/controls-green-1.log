@@ -1,0 +1,38 @@
+   Compiling qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+   Compiling qboot-testkit v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-testkit)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 4m 45s
+     Running tests/feature_assurance_classifications.rs (target/debug/deps/feature_assurance_classifications-bc8ed3e7f2db5415)
+
+running 6 tests
+test skill_controls::skill_scopes_require_original_witnesses_without_granting_execution ... ok
+test skill_controls::a_valid_skill_owner_finding_keeps_severity_and_stops_without_inferred_policy has been running for over 60 seconds
+test skill_controls::custom_skill_critics_receive_exact_lenses_and_original_sources has been running for over 60 seconds
+test skill_controls::invalid_skill_evidence_exhausts_bounded_review_without_author_repair has been running for over 60 seconds
+test skill_controls::source_changes_during_skill_author_or_review_prevent_publication has been running for over 60 seconds
+test skill_controls::uncertain_skill_has_two_independent_question_reviews_and_no_inferred_answer has been running for over 60 seconds
+
+thread 'skill_controls::invalid_skill_evidence_exhausts_bounded_review_without_author_repair' (13674570) panicked at crates/qboot-core/tests/feature_assurance_classifications/skill_controls.rs:175:5:
+assertion `left == right` failed
+  left: String("too_large")
+ right: "model_failure"
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+test skill_controls::invalid_skill_evidence_exhausts_bounded_review_without_author_repair ... FAILED
+test skill_controls::a_valid_skill_owner_finding_keeps_severity_and_stops_without_inferred_policy ... ok
+
+thread 'skill_controls::uncertain_skill_has_two_independent_question_reviews_and_no_inferred_answer' (13674573) panicked at crates/qboot-core/tests/feature_assurance_classifications/skill_controls.rs:77:5:
+assertion `left == right` failed: ["model error (prose review): the complete request needs 6311 input tokens but this task allows 6000; split the task or its review unit (model.input_budget)"]; []
+  left: Bool(false)
+ right: true
+test skill_controls::uncertain_skill_has_two_independent_question_reviews_and_no_inferred_answer ... FAILED
+test skill_controls::custom_skill_critics_receive_exact_lenses_and_original_sources ... ok
+test skill_controls::source_changes_during_skill_author_or_review_prevent_publication ... ok
+
+failures:
+
+failures:
+    skill_controls::invalid_skill_evidence_exhausts_bounded_review_without_author_repair
+    skill_controls::uncertain_skill_has_two_independent_question_reviews_and_no_inferred_answer
+
+test result: FAILED. 4 passed; 2 failed; 0 ignored; 0 measured; 25 filtered out; finished in 161.99s
+
+error: test failed, to rerun pass `-p qboot-core --test feature_assurance_classifications`

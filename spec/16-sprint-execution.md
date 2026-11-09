@@ -212,6 +212,24 @@ remain unanswered. Full assurance composition, skill/guard applicability, promot
 proof, plan approval and execution remain separate requirements. This stage grants
 none of those authorities.
 
+`PrepareFeatureAssuranceSurface` is an internal read-only inspection operation.
+It resolves exact retained story/design/task/classification versions and selects
+one existing task/path pair. Its packet preserves all original model sources, the
+complete classification candidate, exact classification path/hash, the selected
+row and an exact JSON pointer/value hash to the whole parent task in the unchanged
+inputs, including its contract, paths, limits, behaviour, tests and dependencies. Model-selected trace IDs never replace that obligation population.
+Missing registries and unresolved meanings stay explicit; preparation establishes
+no skill/guard choice, coverage, promotion, proof, approval or execution authority.
+No unfinished UI action is exposed.
+
+Inspection requires no model and performs no publication recovery, identity
+allocation, file write or permission repair, including in a writable window. Its
+borrowed capability rechecks original witnesses rather than rebasing edited files.
+Count repeated populations and the full JSON envelope against 256 KiB before
+cloning. The packet estimate obeys lower requested budgets and a 6,000-token hard
+cap. This is not complete serialized model-request qualification; every eventual
+author/reviewer/correction call must still enforce its own complete request limit.
+
 ## Skills and technology/domain context
 
 Use one canonical project skill registry, with small independently selectable
@@ -280,3 +298,46 @@ operations; editing an export cannot authorise a transition.
 - UI, keyboard, accessibility, bindings and all existing M11 regressions pass.
 - The real-model pilot and release/platform evidence are renewed for the expanded
   implementation. Earlier M11 packages/CI remain checkpoint evidence only.
+
+`ProposeFeatureSkillApplicability` is an internal single-skill producer. Resolve the
+exact retained classification and one existing task/path, then select one observed
+skill by its original registry identity. Unanswered classification questions or
+missing guidance refuse this route. The immutable private record retains the whole
+surface packet, classification path/hash, whole-task pointer/hash and exact observed
+skill pointer/value hash. These are engine witnesses, not execution permission.
+
+Its v2 model view contains every unchanged original normative feature/registry
+input, the complete selected classification row and the selected skill ID. All
+contract, task behaviour, paths, limits, tests, dependencies and observed skill text
+remain. Opaque publication/witness tokens and unrelated derived classification rows
+remain engine-held; they are not repeated on every model request. Equality checks
+bind this view to its complete original sources. No normative material is summarized,
+truncated or normalized. Every complete serialized request, including native schema
+and retry material, keeps the 6000-token hard limit; exhaustion stops unreviewed.
+
+Use `feature_skill_applicability` for the author/repairer and literal-only
+`feature_skill_findings` for five independent blind lenses. The latter retains all
+original assurance-review constraints except the missing-ID and unexecuted-check
+alternatives, which this stage does not permit. Enforce each requested lens and its
+instructions in the engine even with custom prompts. Distinct literal clauses must
+come from the exact selected skill/hash; semantic reviews check their completeness,
+qualifications and relevance. Applicable requires clauses and no question; not
+applicable requires neither; uncertain requires one fully framed question and no
+selected clauses. Recommendations remain unanswered, with free-text entry available.
+
+Each question uses separate original-question projection and prose/meaning calls.
+The skill prose reviewer role is allowed only for this new parent kind; existing
+classification protocols remain unchanged. Preserve actual responses, call identities,
+severity and source bindings. Invalid evidence uses bounded retries, then stops
+unreviewed; unanswered owner findings stop without inferring policy. These new
+critics do not silently inherit classification-only field-correction authority.
+
+Write canonical private records with mode 0600 under
+`.qboot/features/STORY-NNN/skill-applicability/<pair-hash>/<skill-id>/<run>.json`.
+Exact reopening checks sources, view equality, producer identities, final mandatory
+critic/question components, encoding and permissions. All such drafts retain blockers
+for complete applicability/composition, guard duties, fixture meaning, promotion,
+proof and exact plan approval. An uncertain choice also retains its owner-decision
+blocker. No task IDs, approved artifacts, registries or code-execution authority are
+created by this stage. Complete historical review replay remains a prerequisite
+before later execution/closure relies on those audit histories.

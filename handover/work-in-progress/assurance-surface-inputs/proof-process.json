@@ -1,0 +1,5 @@
+{
+  "pid": 51533,
+  "source": "/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core/src/engine.rs",
+  "scope": "Signal this runner so its finally block restores source and stops its child group."
+}

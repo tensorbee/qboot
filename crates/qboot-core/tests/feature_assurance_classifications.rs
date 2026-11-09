@@ -235,6 +235,476 @@ impl Fixture {
 }
 
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+async fn surface_input_inspection_retains_obligations_without_a_model_or_file_writes() {
+    fn tree(
+        root: &Path,
+        dir: &Path,
+        result: &mut std::collections::BTreeMap<String, (Vec<u8>, u32)>,
+    ) {
+        for entry in fs::read_dir(dir).unwrap() {
+            let path = entry.unwrap().path();
+            let metadata = fs::symlink_metadata(&path).unwrap();
+            assert!(!metadata.is_symlink());
+            let key = path
+                .strip_prefix(root)
+                .unwrap()
+                .to_str()
+                .unwrap()
+                .to_string();
+            if metadata.is_dir() {
+                result.insert(
+                    format!("{key}/"),
+                    (Vec::new(), metadata.permissions().mode()),
+                );
+                tree(root, &path, result);
+            } else {
+                result.insert(
+                    key,
+                    (fs::read(&path).unwrap(), metadata.permissions().mode()),
+                );
+            }
+        }
+    }
+    let f = fixture(
+        |_| {},
+        |_, expected| {
+            let mut calls = vec![call("assurance-classifier", &expected)];
+            calls.extend(classification_critics());
+            calls
+        },
+    )
+    .await;
+    let classification = f.classify().await.unwrap();
+    assert_eq!(classification["reviewed"], true);
+    let mut before = std::collections::BTreeMap::new();
+    tree(f.dir.path(), f.dir.path(), &mut before);
+    let inspector = Engine::open(f.dir.path(), true).unwrap();
+    inspector.set_model(None);
+    let request = json!({"type":"prepare_feature_assurance_surface","story":"STORY-001",
+        "designRunId":f.design_run,"designHash":f.design_hash,"tasksRunId":f.tasks_run,"tasksHash":f.tasks_hash,
+        "classificationsRunId":classification["runId"],"classificationsHash":classification["hash"],
+        "taskKey":"tmp:001","path":"src/lib.rs","tokenBudget":u32::MAX});
+    let command: Command = serde_json::from_value(request.clone())
+        .expect("The Engine must support read-only surface assurance inputs.");
+    let outcome = serde_json::to_value(inspector.run(command).await.unwrap()).unwrap();
+    assert_eq!(outcome["type"], "feature_assurance_surface_prepared");
+    let body: Value = serde_json::from_str(outcome["bodyJson"].as_str().unwrap()).unwrap();
+    let record = f.record(&classification);
+    assert_eq!(body["inputs"], record["model_inputs"]);
+    assert_eq!(body["classification"]["candidate"], f.expected);
+    assert_eq!(body["classification"]["path"], classification["path"]);
+    assert_eq!(body["classification"]["sha256"], classification["hash"]);
+    assert_eq!(body["focus"], f.expected["surfaces"][0]);
+    let obligations = &body["task_obligations"];
+    let pointer = obligations["pointer"].as_str().expect(
+        "Obligations must reference the whole retained task, including its contract and limits.",
+    );
+    let complete_task = body
+        .pointer(pointer)
+        .expect("The obligation reference must resolve inside the unchanged inputs.");
+    assert_eq!(complete_task, &input_fixture()["tasks"]["tasks"][0]);
+    assert_eq!(
+        obligations["value_sha256"],
+        qboot_core::review::artifact_hash(complete_task)
+    );
+    assert_eq!(obligations["task_key"], "tmp:001");
+    assert_eq!(body["authority"], "proposal_inputs_only");
+    assert_eq!(outcome["packetBudget"], 6000);
+    assert!(outcome["packetTokens"].as_u64().unwrap() <= 6000);
+    assert_eq!(
+        outcome["packetHash"],
+        qboot_core::hash::sha256_hex(outcome["bodyJson"].as_str().unwrap().as_bytes())
+    );
+    for (key, value) in [
+        ("taskKey", json!("tmp:other")),
+        ("path", json!("../src/lib.rs")),
+        ("path", json!("new:src/lib.rs")),
+        ("classificationsHash", json!("0".repeat(64))),
+        ("tokenBudget", json!(1)),
+    ] {
+        let mut bad = request.clone();
+        bad[key] = value;
+        let command: Command = serde_json::from_value(bad).unwrap();
+        assert!(inspector.run(command).await.is_err(), "{key}");
+    }
+    let mut after = std::collections::BTreeMap::new();
+    tree(f.dir.path(), f.dir.path(), &mut after);
+    assert_eq!(
+        after, before,
+        "Inspection must not recover, write files, change modes or allocate identities."
+    );
+    assert_eq!(f.server.requests().len(), 18);
+    assert_eq!(f.server.remaining(), 0);
+    assert!(f.server.failures().is_empty());
+    f.unchanged();
+}
+
+#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+async fn held_surface_inputs_preserve_skill_text_and_refuse_changed_original_witnesses() {
+    let skill = "# Rust arithmetic\n\n  Keep the exact \"add\" interface, overflow modes and source citations.\n";
+    let f=fixture(|root| {
+        fs::write(root.join(".qboot/skills/rust.md"),skill).unwrap();
+        fs::write(root.join(".qboot/skills/registry.toml"),toml::to_string(&json!({
+            "version":1,"skills":[{"id":"rust-boundary","path":".qboot/skills/rust.md",
+            "sha256":qboot_core::hash::sha256_hex(skill.as_bytes()),"technology":"rust","traces":["R-CON-001"]}]
+        })).unwrap()).unwrap();
+    },|_,expected|{
+        let mut calls=vec![call("assurance-classifier",&expected)];calls.extend(classification_critics());calls
+    }).await;
+    let outcome = f.classify().await.unwrap();
+    assert_eq!(outcome["reviewed"], true);
+    let project = Project::load(f.dir.path()).unwrap();
+    let owner = ApprovedStory::resolve(&project, "STORY-001").unwrap();
+    let packet = owner.packet(12000).unwrap();
+    let design = packet
+        .retained_draft(&f.design_run, &f.design_hash)
+        .unwrap();
+    let tasks = design.retained_tasks(&f.tasks_run, &f.tasks_hash).unwrap();
+    let inputs = tasks.assurance_inputs(6000).unwrap();
+    let classification = inputs
+        .retained_classifications(
+            outcome["runId"].as_str().unwrap(),
+            outcome["hash"].as_str().unwrap(),
+        )
+        .unwrap();
+    let held = classification
+        .surface_inputs("tmp:001", "src/lib.rs", 6000)
+        .unwrap();
+    let original = held.body().clone();
+    assert_eq!(original["inputs"]["skills"][0]["text"], skill);
+    let obligations = original
+        .pointer(original["task_obligations"]["pointer"].as_str().unwrap())
+        .unwrap();
+    assert_eq!(obligations, &input_fixture()["tasks"]["tasks"][0]);
+    let tests = classification
+        .surface_inputs("tmp:001", "tests/arithmetic.rs", 6000)
+        .unwrap();
+    assert_eq!(tests.body()["focus"], f.expected["surfaces"][1]);
+    assert_eq!(
+        tests.body()["task_obligations"],
+        original["task_obligations"]
+    );
+    assert_ne!(tests.body(), held.body());
+    for (relative, permissions_only) in [
+        (outcome["path"].as_str().unwrap(), false),
+        (outcome["path"].as_str().unwrap(), true),
+        ("docs/contracts/arithmetic.md", false),
+        (".qboot/skills/rust.md", false),
+        (".qboot/skills/registry.toml", false),
+    ] {
+        let path = f.dir.path().join(relative);
+        let bytes = fs::read(&path).unwrap();
+        let mode = fs::metadata(&path).unwrap().permissions().mode();
+        if permissions_only {
+            fs::set_permissions(&path, fs::Permissions::from_mode(0o644)).unwrap();
+        } else {
+            let mut changed = bytes.clone();
+            changed.extend_from_slice(b"\nAn outside edit.\n");
+            fs::write(&path, &changed).unwrap();
+        }
+        let changed = fs::read(&path).unwrap();
+        let changed_mode = fs::metadata(&path).unwrap().permissions().mode();
+        assert!(held.require_current().is_err(), "{relative}");
+        assert!(
+            classification
+                .surface_inputs("tmp:001", "src/lib.rs", 6000)
+                .is_err(),
+            "Cannot recapture {relative} as an equivalent baseline."
+        );
+        assert_eq!(held.body(), &original);
+        assert_eq!(
+            fs::read(&path).unwrap(),
+            changed,
+            "Refusal cannot repair the outside edit."
+        );
+        assert_eq!(
+            fs::metadata(&path).unwrap().permissions().mode(),
+            changed_mode
+        );
+        fs::write(&path, &bytes).unwrap();
+        fs::set_permissions(&path, fs::Permissions::from_mode(mode)).unwrap();
+        held.require_current().unwrap();
+    }
+    assert_eq!(f.server.requests().len(), 18);
+    assert_eq!(f.server.remaining(), 0);
+    assert!(f.server.failures().is_empty());
+    f.unchanged();
+}
+
+#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+async fn one_skill_applicability_proposal_keeps_complete_sources_and_separate_actual_reviews() {
+    let clause = "Keep the exact add signature and both approved overflow modes.";
+    let skill = format!("# Rust arithmetic\n\n{clause}\n");
+    let skill_hash = qboot_core::hash::sha256_hex(skill.as_bytes());
+    let choice = json!({"skill_id":"rust-boundary","sha256":skill_hash,"applicability":"applicable",
+        "clauses":[clause],"reason":"This Rust arithmetic task must retain the approved interface and overflow behaviour.",
+        "citations":[input_fixture()["design"]["citations"][0]],"questions":[]});
+    let f=fixture(|root| {
+        fs::write(root.join(".qboot/skills/rust.md"),&skill).unwrap();
+        fs::write(root.join(".qboot/skills/registry.toml"),toml::to_string(&json!({
+            "version":1,"skills":[{"id":"rust-boundary","path":".qboot/skills/rust.md","sha256":skill_hash,
+                "technology":"rust","traces":["R-CON-001"]}]
+        })).unwrap()).unwrap();
+    },|_,expected|{
+        let mut calls=vec![call("assurance-classifier",&expected)];calls.extend(classification_critics());
+        calls.push(call("assurance-skill-planner",&choice));
+        calls.extend(["faithfulness","gaps","scope","testability","prose"].iter().map(|lens|
+            call("assurance-skill-reviewer",&json!({"lens":lens,"findings":[]}))));calls
+    }).await;
+    let classification = f.classify().await.unwrap();
+    assert_eq!(classification["reviewed"], true);
+    let base = json!({"story":"STORY-001","designRunId":f.design_run,"designHash":f.design_hash,
+        "tasksRunId":f.tasks_run,"tasksHash":f.tasks_hash,"classificationsRunId":classification["runId"],
+        "classificationsHash":classification["hash"],"taskKey":"tmp:001","path":"src/lib.rs"});
+    let mut inspect = base.clone();
+    inspect["type"] = "prepare_feature_assurance_surface".into();
+    inspect["tokenBudget"] = 6000.into();
+    let packet = serde_json::to_value(
+        f.engine
+            .run(serde_json::from_value(inspect).unwrap())
+            .await
+            .unwrap(),
+    )
+    .unwrap();
+    println!(
+        "Controlled surface packet: {} estimated input tokens, {} serialized bytes; this is not a complete request or measured Qwen usage.",
+        packet["packetTokens"],
+        packet["bodyJson"].as_str().unwrap().len()
+    );
+    let mut request = base;
+    request["type"] = "propose_feature_skill_applicability".into();
+    request["skillId"] = "rust-boundary".into();
+    let command: Command = serde_json::from_value(request)
+        .expect("The Engine must support one source-bound skill applicability proposal.");
+    let outcome = serde_json::to_value(f.engine.run(command).await.unwrap()).unwrap();
+    assert_eq!(outcome["type"], "feature_skill_applicability_proposed");
+    let bytes = fs::read(f.dir.path().join(outcome["path"].as_str().unwrap())).unwrap();
+    let record: Value = serde_json::from_slice(&bytes).unwrap();
+    assert_eq!(
+        outcome["reviewed"],
+        true,
+        "{}; mock failures: {:?}",
+        record["ledger"]["notes"],
+        f.server.failures()
+    );
+    assert_eq!(record["candidate"], choice);
+    assert_eq!(record["classification_path"], classification["path"]);
+    assert_eq!(record["classification_hash"], classification["hash"]);
+    assert_eq!(record["inputs"]["classification"]["candidate"], f.expected);
+    let source = &record["model_inputs"];
+    assert_eq!(
+        source["inputs"], record["inputs"]["inputs"],
+        "No original normative feature/registry source may be dropped."
+    );
+    assert_eq!(source["inputs"]["skills"][0]["text"], skill);
+    assert_eq!(source["focus"], f.expected["surfaces"][0]);
+    assert_eq!(source["skill_id"], "rust-boundary");
+    assert_eq!(source["protocol"], "qboot-skill-applicability-inputs-v2");
+    assert_eq!(
+        source
+            .pointer(
+                record["inputs"]["task_obligations"]["pointer"]
+                    .as_str()
+                    .unwrap()
+            )
+            .unwrap(),
+        &input_fixture()["tasks"]["tasks"][0]
+    );
+    let critics = record["ledger"]["attempts"][0]["featureCritics"]
+        .as_array()
+        .unwrap();
+    assert_eq!(critics.len(), 5);
+    for critic in critics {
+        assert_ne!(critic["callId"], record["ledger"]["attempts"][0]["callId"]);
+        let actual: Value = serde_json::from_str(critic["responseJson"].as_str().unwrap()).unwrap();
+        assert_eq!(actual["findings"], json!([]));
+    }
+    for request in &f.server.requests()[18..] {
+        assert!(qboot_model::tokens::estimate(&request.body.to_string()).tokens <= 6000);
+        let text = request.body["messages"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .filter_map(|m| m["content"].as_str())
+            .collect::<Vec<_>>()
+            .join("\n");
+        assert!(
+            text.contains(&source.to_string()),
+            "Every skill unit needs its full source packet."
+        );
+    }
+    let project = Project::load(f.dir.path()).unwrap();
+    let owner = ApprovedStory::resolve(&project, "STORY-001").unwrap();
+    let parent_packet = owner.packet(12000).unwrap();
+    let design = parent_packet
+        .retained_draft(&f.design_run, &f.design_hash)
+        .unwrap();
+    let tasks = design.retained_tasks(&f.tasks_run, &f.tasks_hash).unwrap();
+    let assurance = tasks.assurance_inputs(6000).unwrap();
+    let classified = assurance
+        .retained_classifications(
+            classification["runId"].as_str().unwrap(),
+            classification["hash"].as_str().unwrap(),
+        )
+        .unwrap();
+    let surface = classified
+        .surface_inputs("tmp:001", "src/lib.rs", 6000)
+        .unwrap();
+    assert!(
+        surface
+            .skill_applicability_inputs("unknown-skill", 6000)
+            .is_err()
+    );
+    assert!(
+        surface
+            .skill_applicability_inputs("../rust-boundary", 6000)
+            .is_err()
+    );
+    assert!(
+        surface
+            .skill_applicability_inputs("rust-boundary", 1)
+            .is_err()
+    );
+    let inputs = surface
+        .skill_applicability_inputs("rust-boundary", 6000)
+        .unwrap();
+    for fault in [
+        "skill",
+        "hash",
+        "clause",
+        "duplicate",
+        "no_clause",
+        "not_applicable_clause",
+        "uncertain_without_question",
+        "citation",
+        "basis",
+        "authority",
+    ] {
+        let mut bad = choice.clone();
+        match fault {
+            "skill" => bad["skill_id"] = "other-skill".into(),
+            "hash" => bad["sha256"] = "0".repeat(64).into(),
+            "clause" => bad["clauses"] = json!(["Invented guidance is not a source clause."]),
+            "duplicate" => bad["clauses"] = json!([clause, clause]),
+            "no_clause" => bad["clauses"] = json!([]),
+            "not_applicable_clause" => bad["applicability"] = "not_applicable".into(),
+            "uncertain_without_question" => bad["applicability"] = "uncertain".into(),
+            "citation" => bad["citations"][0]["quote"] = "An invented contract clause.".into(),
+            "basis" => bad["citations"][0]["basis"] = "observed".into(),
+            "authority" => bad["approved"] = true.into(),
+            _ => unreachable!(),
+        }
+        assert!(!inputs.check(&bad).is_empty(), "{fault}");
+    }
+    let path = f.dir.path().join(outcome["path"].as_str().unwrap());
+    let run = outcome["runId"].as_str().unwrap();
+    let held = inputs
+        .retained(run, outcome["hash"].as_str().unwrap())
+        .unwrap();
+    assert_eq!(held.proposal().candidate.as_ref().unwrap(), &choice);
+    assert!(!held.proposal().blockers.is_empty());
+    let mode = fs::metadata(&path).unwrap().permissions().mode() & 0o7777;
+    fs::set_permissions(&path, fs::Permissions::from_mode(0o644)).unwrap();
+    assert!(held.require_current().is_err());
+    assert!(
+        inputs
+            .retained(run, outcome["hash"].as_str().unwrap())
+            .is_err()
+    );
+    fs::set_permissions(&path, fs::Permissions::from_mode(mode)).unwrap();
+    for fault in [
+        "parent",
+        "inputs",
+        "model_inputs",
+        "clause",
+        "critic_schema",
+        "missing_critic",
+        "borrowed_call",
+        "empty_call",
+        "scope",
+        "blockers",
+        "unfinished",
+        "candidate_cycle",
+    ] {
+        let mut changed = record.clone();
+        match fault {
+            "parent" => changed["classification_hash"] = "0".repeat(64).into(),
+            "inputs" => {
+                changed["inputs"]["inputs"]["design"]["summary"] = "An outside change.".into()
+            }
+            "model_inputs" => {
+                changed["model_inputs"]["inputs"]["skills"][0]["text"] =
+                    "Substituted guidance.".into()
+            }
+            "clause" => changed["candidate"]["clauses"] = json!(["Invented guidance."]),
+            "critic_schema" => {
+                changed["ledger"]["attempts"][0]["featureCritics"][0]["schemaHash"] =
+                    qboot_core::review::artifact_hash(
+                        SchemaStore::builtin()
+                            .unwrap()
+                            .bundled("feature_assurance_findings")
+                            .unwrap(),
+                    )
+                    .into()
+            }
+            "missing_critic" => {
+                changed["ledger"]["attempts"][0]["featureCritics"]
+                    .as_array_mut()
+                    .unwrap()
+                    .pop();
+            }
+            "borrowed_call" => {
+                changed["ledger"]["attempts"][0]["featureCritics"][0]["callId"] =
+                    changed["ledger"]["attempts"][0]["callId"].clone()
+            }
+            "empty_call" => changed["ledger"]["attempts"][0]["callId"] = "".into(),
+            "scope" => {
+                changed["ledger"]["scope"] = format!(
+                    "feature-skill-applicability:STORY-001/{}/other",
+                    "0".repeat(64)
+                )
+                .into()
+            }
+            "blockers" => changed["blockers"] = json!([]),
+            "unfinished" => changed["ledger"]["finishedAt"] = Value::Null,
+            "candidate_cycle" => {
+                let mut repeated = changed["ledger"]["attempts"][0].clone();
+                repeated["role"] = "assurance-skill-repairer".into();
+                repeated["callId"] = "forged-repair".into();
+                repeated["n"] = 2.into();
+                changed["ledger"]["attempts"]
+                    .as_array_mut()
+                    .unwrap()
+                    .push(repeated);
+            }
+            _ => unreachable!(),
+        }
+        let typed: qboot_core::feature_design::SkillApplicabilityProposal =
+            serde_json::from_value(changed).unwrap();
+        let changed = serde_json::to_vec_pretty(&typed).unwrap();
+        fs::write(&path, &changed).unwrap();
+        assert!(held.require_current().is_err(), "held {fault}");
+        assert!(
+            inputs
+                .retained(run, &qboot_core::hash::sha256_hex(&changed))
+                .is_err(),
+            "rehashed {fault}"
+        );
+        assert_eq!(
+            fs::read(&path).unwrap(),
+            changed,
+            "reader must not repair {fault}"
+        );
+        fs::write(&path, &bytes).unwrap();
+        held.require_current().unwrap();
+    }
+    assert_eq!(f.server.requests().len(), 24);
+    assert_eq!(f.server.remaining(), 0);
+    assert!(f.server.failures().is_empty());
+    f.unchanged();
+}
+
+#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
 async fn a_small_classification_unit_keeps_the_complete_real_packet_and_every_surface() {
     let Fixture {
         dir,
@@ -1652,3 +2122,6 @@ async fn oversized_complete_classification_requests_stop_before_http() {
     assert!(f.server.failures().is_empty());
     f.unchanged();
 }
+
+#[path = "feature_assurance_classifications/skill_controls.rs"]
+mod skill_controls;

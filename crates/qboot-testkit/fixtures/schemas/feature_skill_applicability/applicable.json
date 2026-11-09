@@ -1,0 +1,18 @@
+{
+  "skill_id": "rust-boundary",
+  "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+  "applicability": "applicable",
+  "clauses": [
+    "Preserve the complete approved interface."
+  ],
+  "reason": "This task implements that interface.",
+  "citations": [
+    {
+      "path": "docs/contracts/arithmetic.md",
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "quote": "pub fn add(a: i32, b: i32) -> i32;",
+      "basis": "approved"
+    }
+  ],
+  "questions": []
+}

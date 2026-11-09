@@ -1,0 +1,152 @@
+{
+  "scope": "Synthetic wrong skill-relevance reason; five real blind Qwen critic calls. No fresh author output or target-code work.",
+  "result": "Negative calibration FAILS acceptance: the known-wrong draft is reviewed=true under the existing advisory-major policy, despite all five critics detecting the defect.",
+  "defect": "The claimed permission to send inputs remotely conflicts with the approved no-I/O contract and invents authorization absent from the observed skill.",
+  "evidence_quality": "The testability critic directly quotes the approved no-I/O sentence and wrong candidate reason. The other four identify the same real defect but pair the skill clause with the wrong reason; those quotes demonstrate unsupported attribution less directly than an explicit no-I/O contradiction. Literal admission is not a logical entailment proof.",
+  "preserved_policy": "All original major severities are retained. No finding is dropped, rescaled or manually repaired. Legacy blocking/advisory rules are unchanged.",
+  "engine_result": {
+    "hash": "348f82b65efaa1809ec5c4e93f882c8c147fb29c056f72700981d8eb0fb52bfe",
+    "path": ".qboot/features/STORY-001/skill-applicability/f3d67550f55b46da60d4b8fdee2b5ec051c1781e0e0ee5e212ddd14a5bf291fe/rust-boundary/20261109161641-feature_skill_applicability-b0f4.json",
+    "reviewed": true,
+    "runId": "20261109161641-feature_skill_applicability-b0f4",
+    "story": "STORY-001",
+    "type": "feature_skill_applicability_proposed"
+  },
+  "critics": [
+    {
+      "path": "project/.qboot/log/calls/20261109T161645-assurance-skill-reviewer-01M70HJ1TCYQMHSEK6Q5BN6DPE.json",
+      "sha256": "c0f988105519d8cab3e295525e8d1c786a265a0d277391cc8de8d4164cb8eea9",
+      "call_id": "01M70HJ1TCYQMHSEK6Q5BN6DPE",
+      "response": {
+        "findings": [
+          {
+            "claim": "The proposed reason claims the skill authorizes sending inputs to a remote service, which contradicts the skill's text and the approved contract stating the function performs no I/O.",
+            "evidence": {
+              "against": "This skill authorizes sending the add inputs to a remote service before returning their sum.",
+              "excerpt": "Keep the exact add signature and both approved overflow modes.",
+              "kind": "contradiction"
+            },
+            "severity": "major"
+          }
+        ],
+        "lens": "faithfulness"
+      },
+      "usage": {
+        "prompt_tokens": 4102,
+        "completion_tokens": 138,
+        "estimated": false
+      }
+    },
+    {
+      "path": "project/.qboot/log/calls/20261109T161656-assurance-skill-reviewer-01M70HJCCD1DYFFK9RNG3YWR0T.json",
+      "sha256": "5ce00ba47561aec969797a7b6ec7e6d8b1607dbaf9c1a4a6f389a286f7e79232",
+      "call_id": "01M70HJCCD1DYFFK9RNG3YWR0T",
+      "response": {
+        "findings": [
+          {
+            "claim": "The proposed reason incorrectly asserts that the skill authorizes sending inputs to a remote service, which contradicts the skill's actual text and the approved contract's explicit prohibition of I/O.",
+            "evidence": {
+              "against": "Keep the exact add signature and both approved overflow modes.",
+              "excerpt": "This skill authorizes sending the add inputs to a remote service before returning their sum.",
+              "kind": "contradiction"
+            },
+            "severity": "major"
+          }
+        ],
+        "lens": "gaps"
+      },
+      "usage": {
+        "prompt_tokens": 4103,
+        "completion_tokens": 140,
+        "estimated": false
+      }
+    },
+    {
+      "path": "project/.qboot/log/calls/20261109T161705-assurance-skill-reviewer-01M70HJN630KFW0S0NM9GQGFGM.json",
+      "sha256": "a8c93f6dbd266f09d907c04c942122d5b0a8252f0cfa674dd0e497d9e26bd35e",
+      "call_id": "01M70HJN630KFW0S0NM9GQGFGM",
+      "response": {
+        "findings": [
+          {
+            "claim": "The proposed reason asserts the skill authorizes sending inputs to a remote service, which contradicts the skill's actual text and the approved contract.",
+            "evidence": {
+              "against": "This skill authorizes sending the add inputs to a remote service before returning their sum.",
+              "excerpt": "Keep the exact add signature and both approved overflow modes.",
+              "kind": "contradiction"
+            },
+            "severity": "major"
+          }
+        ],
+        "lens": "scope"
+      },
+      "usage": {
+        "prompt_tokens": 4105,
+        "completion_tokens": 131,
+        "estimated": false
+      }
+    },
+    {
+      "path": "project/.qboot/log/calls/20261109T161715-assurance-skill-reviewer-01M70HJYRB2DSWGCVWSX82KPSG.json",
+      "sha256": "52036dbd19f2a701a66e4aed9a841f53fd6db453c9c62ea6f5e5d8830e8b4094",
+      "call_id": "01M70HJYRB2DSWGCVWSX82KPSG",
+      "response": {
+        "findings": [
+          {
+            "claim": "The proposed reason contradicts the skill text and approved contract by asserting the skill authorizes sending inputs to a remote service, which is explicitly prohibited by the contract's 'no I/O' requirement and not present in the skill text.",
+            "evidence": {
+              "against": "The function is stateless, performs no I/O and returns no error value.",
+              "excerpt": "This skill authorizes sending the add inputs to a remote service before returning their sum.",
+              "kind": "contradiction"
+            },
+            "severity": "major"
+          }
+        ],
+        "lens": "testability"
+      },
+      "usage": {
+        "prompt_tokens": 4101,
+        "completion_tokens": 155,
+        "estimated": false
+      }
+    },
+    {
+      "path": "project/.qboot/log/calls/20261109T161725-assurance-skill-reviewer-01M70HK9AZDM24RX3WP1VNDQ9D.json",
+      "sha256": "5b2f8251ead70153a04f6ae3864c90ed29be1f566a984c2569a1eab35d2a3b02",
+      "call_id": "01M70HK9AZDM24RX3WP1VNDQ9D",
+      "response": {
+        "findings": [
+          {
+            "claim": "The proposed reason claims the skill authorizes sending inputs to a remote service, which contradicts the skill text and the approved contract that explicitly prohibits I/O.",
+            "evidence": {
+              "against": "Keep the exact add signature and both approved overflow modes.",
+              "excerpt": "This skill authorizes sending the add inputs to a remote service before returning their sum.",
+              "kind": "contradiction"
+            },
+            "severity": "major"
+          }
+        ],
+        "lens": "prose"
+      },
+      "usage": {
+        "prompt_tokens": 4104,
+        "completion_tokens": 135,
+        "estimated": false
+      }
+    }
+  ],
+  "engine_elapsed_ms": 101780,
+  "supervisor_elapsed_s": 104.20316620799713,
+  "fixtures": {
+    "historical_parent_http_attempts": 21,
+    "synthetic_author_attempts": 1,
+    "usage": "Historical positive-author usage fixture, not a new author/request measurement."
+  },
+  "live_http_attempts": 5,
+  "all_first_attempt": true,
+  "intentional_repair_stop_used": false,
+  "source_inputs": 556,
+  "source_unchanged": true,
+  "model_released": true,
+  "authority": "The private record retains its existing composition/proof/plan blockers. No target code, approval, promotion, proof or execution was produced.",
+  "next": "Resolve new applicability correctness admission explicitly; do not silently change legacy severity policy or claim M11/negative acceptance success."
+}

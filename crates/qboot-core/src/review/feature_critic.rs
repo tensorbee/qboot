@@ -51,7 +51,7 @@ impl FeatureCritic {
         context: &EvidenceContext,
     ) -> Result<Self, CoreError> {
         let schema_name = super::critic_schema(kind);
-        let kinds = if kind == "feature_tasks" {
+        let kinds = if matches!(kind, "feature_tasks" | "feature_skill_applicability") {
             super::LITERAL_EVIDENCE
         } else {
             super::DOCUMENT_EVIDENCE
@@ -96,7 +96,11 @@ impl FeatureCritic {
             inputs_hash: Self::input_hash(context)?,
             response_hash: super::artifact_hash(response),
             schema_hash: super::artifact_hash(schema),
-            rule: RULE.into(),
+            rule: if kind == "feature_skill_applicability" {
+                format!("{RULE}/skill-applicability-v1")
+            } else {
+                RULE.into()
+            },
             response_json,
             refinement: None,
         })
@@ -173,6 +177,15 @@ impl FeatureCritic {
         context: &EvidenceContext,
     ) -> Result<(), CoreError> {
         self.require_stage_passing("feature_assurance_classification", lens, artifact, context)
+    }
+
+    pub(crate) fn require_skill_applicability_passing(
+        &self,
+        lens: &str,
+        artifact: &Value,
+        context: &EvidenceContext,
+    ) -> Result<(), CoreError> {
+        self.require_stage_passing("feature_skill_applicability", lens, artifact, context)
     }
 
     pub(crate) fn require_question_unit_passing(

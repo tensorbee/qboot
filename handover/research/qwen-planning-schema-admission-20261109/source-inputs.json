@@ -1,0 +1,12 @@
+{
+  "path": "crates/qboot-core/src/planning/artifacts.rs",
+  "sha256": "d707fc5ed7327df815e2728b055de2cce3442279950b51c67adef09c91def963",
+  "bytes": 24838,
+  "frozen_test_path": "crates/qboot-core/tests/planning_schema_admission.rs",
+  "frozen_test_sha256": "b332c98ae8067ce5f1aa172fe670a04b60774983268497aac20033c798772f9e",
+  "prompt_path": "assets/prompts/implementer.md",
+  "prompt_sha256": "a908d5cb52532fc4a05a7ae250a413e89c90526dac98e7b595ba93748f6ed778",
+  "protocol_source": "crates/qboot-core/src/conduct/code.rs",
+  "protocol_source_sha256": "e14608c61759d1bf3fe8ab744df24425ede5c34980d5df2e2be666a42de1f918",
+  "supervisor_sha256": "d60ff5aec05303ab81a5b34e8855555bec64120e1af1d7ca55c3f8979470eb8a"
+}

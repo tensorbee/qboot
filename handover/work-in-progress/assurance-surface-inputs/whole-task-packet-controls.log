@@ -1,0 +1,13 @@
+   Compiling qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+   Compiling qboot-testkit v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-testkit)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 13.89s
+     Running unittests src/lib.rs (target/debug/deps/qboot_core-42371714ff1a0ef5)
+
+running 4 tests
+test feature_design::proposal::tasks::retained::assurance::proposal::classification::surface::tests::obligation_references_bind_the_complete_task_and_cannot_name_another_value ... ok
+test feature_design::proposal::tasks::retained::assurance::proposal::classification::surface::tests::surface_packet_budget_only_lowers_the_hard_cap_and_never_normalizes_sources ... ok
+test feature_design::proposal::tasks::retained::assurance::proposal::classification::surface::tests::repeated_surface_populations_hit_the_byte_limit_before_becoming_owned_json ... ok
+test conduct::feature::surface::tests::inspection_cannot_downgrade_a_known_catalogue_to_legacy_authority ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 547 filtered out; finished in 0.03s
+

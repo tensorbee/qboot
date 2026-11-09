@@ -107,6 +107,10 @@ time to the schema and validator of the role that authored the artifact.
 | `assurance-question-reviewer.md` | Complete option projection and prose review of one unanswered assurance question, with all original sources | question_assessment |
 | `assurance-repairer.md` | Bounded correction of assurance drafts from complete sources and the exact failure digest; no policy or execution authority | feature_assurance |
 | `assurance-reviewer.md` | Blind assurance and named-question review with complete sources and literal evidence | review_findings / question_assessment |
+| `assurance-skill-planner.md` | Proposes applicability of one exact observed skill for one planned path, preserving all original feature sources | feature_skill_applicability |
+| `assurance-skill-reviewer.md` | Five blind literal-evidence reviews of the one-skill proposal; no code or coverage claim | feature_skill_findings |
+| `assurance-skill-repairer.md` | Repairs the bounded proposal from original sources, failures and history | feature_skill_applicability |
+| `assurance-skill-question-reviewer.md` | Independent prose/meaning review of an original applicability question; recommendations remain unanswered | feature_assurance_findings |
 | `feature-designer.md` | Proposes a feature LLD from an exact approved-story packet, without changing approval or execution state | feature_design |
 | `feature-task-planner.md` | Plans feature microtasks from the complete retained design and source packet without duplicated legacy context slots | task_cards |
 | `feature-task-repairer.md` | Repairs bounded feature task plans with complete inputs, candidate, failures and history | task_cards |

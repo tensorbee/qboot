@@ -1,0 +1,185 @@
+{
+  "baseline_commit": "cd7b29492344c92531459d0380c0add899f36814",
+  "files": [
+    {
+      "path": "assets/prompts/assurance-skill-planner.md",
+      "sha256": "20e35a3d86c6b2b42287305df1a113349ae0ebf19089b1795d7b1671d725a5c6"
+    },
+    {
+      "path": "assets/prompts/assurance-skill-question-reviewer.md",
+      "sha256": "8682a403c2edb5bba7e17952c7280c1f0042e956f5a3bacff8a8bd27302656af"
+    },
+    {
+      "path": "assets/prompts/assurance-skill-repairer.md",
+      "sha256": "f97ae22af73378dec65e75111a613af1e1b5f1e1dfb2b29ac4fdae933a4191f7"
+    },
+    {
+      "path": "assets/prompts/assurance-skill-reviewer.md",
+      "sha256": "a2ef1ffac3b311c3672bae8c88967ae376b3728812f196b9eacf59e9277efe91"
+    },
+    {
+      "path": "assets/schemas/feature_skill_applicability.schema.json",
+      "sha256": "9b7befc257a726046c27c51313c245671e3152c78345a2a58fcb2661d1ae3069"
+    },
+    {
+      "path": "assets/schemas/feature_skill_findings.schema.json",
+      "sha256": "965e93aa0da9e84289549dfee34ded541f5c18ea0bb9a40305bd02b6ec9eef17"
+    },
+    {
+      "path": "crates/qboot-core/examples/feature_task_trial.rs",
+      "sha256": "f2b70b6b4369a2f4a7cae5d235487b58a24232daec9ef62ea96067925590c408"
+    },
+    {
+      "path": "crates/qboot-core/src/assets.rs",
+      "sha256": "f88a1884dca45fd6540693c2fb77a428c56a5a3e7c464e319fd525e0135390c4"
+    },
+    {
+      "path": "crates/qboot-core/src/conduct/feature.rs",
+      "sha256": "0416e24e3d33e146e82bedba9618fde987d819fbd930eef1cec229767ef2594b"
+    },
+    {
+      "path": "crates/qboot-core/src/conduct/feature/skill.rs",
+      "sha256": "a86a1ef2a118e8139238a1c9d7008ad768f2bcea90c605bd078fe4ef069b65a1"
+    },
+    {
+      "path": "crates/qboot-core/src/conduct/feature/surface.rs",
+      "sha256": "8b12205e2ce77ea37337ad66390ea1788ccfe2f7d31e3080ef0a438ed9c13820"
+    },
+    {
+      "path": "crates/qboot-core/src/conduct/publication.rs",
+      "sha256": "7f33994ad664088abe2ba41075684d767b4e5e498b19898dd03de27c62106113"
+    },
+    {
+      "path": "crates/qboot-core/src/engine.rs",
+      "sha256": "60ec5de4bae9170a43b1e75704f77c6321bc2f3526d4694278e231526620bcc9"
+    },
+    {
+      "path": "crates/qboot-core/src/execution.rs",
+      "sha256": "cdd8d89e2c7d9427c93b5a870bfcd69029bdce5d926dae82d153c5a3016bf23a"
+    },
+    {
+      "path": "crates/qboot-core/src/feature_design.rs",
+      "sha256": "b1382d4ac71b2fd21162bcb2fd2dfad0f8908043d000cf12139af6579b8842a9"
+    },
+    {
+      "path": "crates/qboot-core/src/feature_design/proposal.rs",
+      "sha256": "2f65ce0d0536dd8208cacc4f240dfe772f4e53811a311eeb5b4221d8b71ab7f4"
+    },
+    {
+      "path": "crates/qboot-core/src/feature_design/proposal/tasks.rs",
+      "sha256": "a00ebf5514dcb43ea52eac06a4068b5d4c92aa7a50290ca70fab4a9c6a2c5968"
+    },
+    {
+      "path": "crates/qboot-core/src/feature_design/proposal/tasks/retained.rs",
+      "sha256": "eaf39a831d1ec45a266e933c396215523253fb7eabd69e5b2fc4055cf451bda4"
+    },
+    {
+      "path": "crates/qboot-core/src/feature_design/proposal/tasks/retained/assurance.rs",
+      "sha256": "8ecd5b61ff936b4698f22497efb9aed752d7fbe9376a588248e7c2396f3e592f"
+    },
+    {
+      "path": "crates/qboot-core/src/feature_design/proposal/tasks/retained/assurance/proposal.rs",
+      "sha256": "5b755d26ffca082d12af36df9f770912395c4e6f1d5d1d68c37e8cd01dfe2122"
+    },
+    {
+      "path": "crates/qboot-core/src/feature_design/proposal/tasks/retained/assurance/proposal/classification.rs",
+      "sha256": "dc191da2ad208ac3bd73dadd63ef9094fd1fd50990ee2e555a4077305e8feef5"
+    },
+    {
+      "path": "crates/qboot-core/src/feature_design/proposal/tasks/retained/assurance/proposal/classification/records.rs",
+      "sha256": "09a715645a8796f61db14741adcf16a428884bccb51e9cf7163106d7081f1ab2"
+    },
+    {
+      "path": "crates/qboot-core/src/feature_design/proposal/tasks/retained/assurance/proposal/classification/surface.rs",
+      "sha256": "806b4462ff453acc67a6632c9a95a76d5164dfae2284af110a0fd5fdb50188c7"
+    },
+    {
+      "path": "crates/qboot-core/src/feature_design/proposal/tasks/retained/assurance/proposal/classification/surface/skill.rs",
+      "sha256": "d53a427c744e2fae3faeea70dd6c535665964b4da34fc28c93f5d260cfc30a54"
+    },
+    {
+      "path": "crates/qboot-core/src/feature_design/proposal/tasks/retained/assurance/proposal/classification/surface/skill/records.rs",
+      "sha256": "c71d4619050f208d8e35a823b5733eacf236d26b20d7be7181f16daf6ea1a950"
+    },
+    {
+      "path": "crates/qboot-core/src/feature_design/proposal/tasks/retained/assurance/proposal/classification/surface/skill/stage.rs",
+      "sha256": "bb5843578f250d0be179cd8f25537c2ba3e175fd5ce11cc0c304f1bb038b09a7"
+    },
+    {
+      "path": "crates/qboot-core/src/review.rs",
+      "sha256": "6e25088a52031fa09d2ba52eae8bedb3e4be89c60ebf62e9c39270d9704ff77b"
+    },
+    {
+      "path": "crates/qboot-core/src/review/feature_critic.rs",
+      "sha256": "4af1c46ba627982f37ede439735ca1fadc93ea063b57b6a8e0421876023ce815"
+    },
+    {
+      "path": "crates/qboot-core/src/review/question_assessment/split.rs",
+      "sha256": "fdfda3594a8be6aa4135350ff9e5a329cd40c02d1f17c1c471d97e0807970e28"
+    },
+    {
+      "path": "crates/qboot-core/tests/feature_assurance_classifications.rs",
+      "sha256": "3f9136852100b3608bc64f67b01ce61f3aca2f52c3e4aff5fcee1aff73764318"
+    },
+    {
+      "path": "crates/qboot-core/tests/feature_assurance_classifications/skill_controls.rs",
+      "sha256": "3a9b3b9cbccc819f53252ef30766a796c1e3005dbd61d0be01e143dd8a28313f"
+    },
+    {
+      "path": "crates/qboot-model/src/schema.rs",
+      "sha256": "6aca3132726384f0af48c17ed9b059511da9a5a5bae82251217d0c8116220f5f"
+    },
+    {
+      "path": "crates/qboot-model/tests/schemas.rs",
+      "sha256": "1a3ccfbf10d07e0294a0fa262fda71a984785f447e890cf9b2deeb4662e6d28b"
+    },
+    {
+      "path": "crates/qboot-testkit/fixtures/schemas/feature_skill_applicability/applicable.json",
+      "sha256": "59c48212d47bf321650ab5c78da75980bd0b2fd28a50c73927fb416c1ac3a732"
+    },
+    {
+      "path": "crates/qboot-testkit/fixtures/schemas/feature_skill_applicability/not-applicable.json",
+      "sha256": "f2aeffe58f65eff813c576d45737cf9f3c92f5bf75ad7f71324dfd60da0f2e3f"
+    },
+    {
+      "path": "crates/qboot-testkit/fixtures/schemas/feature_skill_findings/empty.json",
+      "sha256": "e1c923f3bf2bf25be04a792d0468ff1e4d2dca67c25023d11794291d73b951b0"
+    },
+    {
+      "path": "crates/qboot-testkit/fixtures/schemas/feature_skill_findings/literal.json",
+      "sha256": "5be944c02f76a0cda2a663b637214e74512252027eda21bd605b26c896bb52d4"
+    },
+    {
+      "path": "spec/05-schemas/feature_skill_applicability.schema.json",
+      "sha256": "9b7befc257a726046c27c51313c245671e3152c78345a2a58fcb2661d1ae3069"
+    },
+    {
+      "path": "spec/05-schemas/feature_skill_findings.schema.json",
+      "sha256": "965e93aa0da9e84289549dfee34ded541f5c18ea0bb9a40305bd02b6ec9eef17"
+    },
+    {
+      "path": "spec/08-prompts/README.md",
+      "sha256": "448186197330bdec6637445cef1dae023a874c99edf64d9e5e81d75bf90c296e"
+    },
+    {
+      "path": "spec/08-prompts/assurance-skill-planner.md",
+      "sha256": "20e35a3d86c6b2b42287305df1a113349ae0ebf19089b1795d7b1671d725a5c6"
+    },
+    {
+      "path": "spec/08-prompts/assurance-skill-question-reviewer.md",
+      "sha256": "8682a403c2edb5bba7e17952c7280c1f0042e956f5a3bacff8a8bd27302656af"
+    },
+    {
+      "path": "spec/08-prompts/assurance-skill-repairer.md",
+      "sha256": "f97ae22af73378dec65e75111a613af1e1b5f1e1dfb2b29ac4fdae933a4191f7"
+    },
+    {
+      "path": "spec/08-prompts/assurance-skill-reviewer.md",
+      "sha256": "a2ef1ffac3b311c3672bae8c88967ae376b3728812f196b9eacf59e9277efe91"
+    },
+    {
+      "path": "spec/16-sprint-execution.md",
+      "sha256": "6fcbd11c494d56115c7227f2f84cf78d7c70f28f904828d21f782d1abebf941d"
+    }
+  ]
+}

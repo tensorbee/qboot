@@ -1,0 +1,154 @@
+{
+  "scope": "One real-Qwen skill-applicability positive diagnostic; no target code or whole-feature qualification.",
+  "outcome": "Independent review agrees with this narrow applicable decision and the five empty blind verdicts.",
+  "basis": [
+    "The clause is complete, literal and hash-bound to the observed skill.",
+    "The exact add signature and conditional panic/wrap overflow behaviour are in the approved input contract.",
+    "The selected classification row is the planned Rust source path; the whole original task and every normative input remain in the model view.",
+    "The sole output citation is the observed skill, correctly labelled observed. The approved contract and its citations remain in the complete retained inputs/focus. This establishes relevance only, not complete guard or requirement coverage."
+  ],
+  "fresh_work": {
+    "http_attempts": 6,
+    "logical_calls": 6,
+    "all_first_attempt": true,
+    "calls": [
+      {
+        "path": "project/.qboot/log/calls/20261109T160801-assurance-skill-planner-01M70H22N855M0S1KAF213ZTPY.json",
+        "sha256": "4c4858b9c81e571311daf70e0d028cc0b92d62c2f562ac4715b64cccf7d7b990",
+        "call_id": "01M70H22N855M0S1KAF213ZTPY",
+        "role": "assurance-skill-planner",
+        "usage": {
+          "prompt_tokens": 3892,
+          "completion_tokens": 309,
+          "estimated": false
+        },
+        "attempts": 1,
+        "elapsed_ms": null,
+        "parsed": {
+          "applicability": "applicable",
+          "citations": [
+            {
+              "basis": "observed",
+              "path": ".qboot/skills/rust.md",
+              "quote": "Keep the exact add signature and both approved overflow modes.",
+              "sha256": "d48b7ec25a179e8798c39233c49870b561cc67cbf5d75b5675bc506ec7fe21ff"
+            }
+          ],
+          "clauses": [
+            "Keep the exact add signature and both approved overflow modes."
+          ],
+          "questions": [],
+          "reason": "The skill explicitly mandates preserving the exact `add` signature and both approved overflow modes, which directly aligns with the planned write to `src/lib.rs` and the requirement to implement the `add` function per the approved contract in `docs/contracts/arithmetic.md`.",
+          "sha256": "d48b7ec25a179e8798c39233c49870b561cc67cbf5d75b5675bc506ec7fe21ff",
+          "skill_id": "rust-boundary"
+        }
+      },
+      {
+        "path": "project/.qboot/log/calls/20261109T160831-assurance-skill-reviewer-01M70H2ZN7N6BH2Z27HKWA5CTK.json",
+        "sha256": "3399b3c0e6d1fee8b0f89749258b9cdadd4e68d18e86ddef57667a17c9fca013",
+        "call_id": "01M70H2ZN7N6BH2Z27HKWA5CTK",
+        "role": "assurance-skill-reviewer",
+        "usage": {
+          "prompt_tokens": 4146,
+          "completion_tokens": 21,
+          "estimated": false
+        },
+        "attempts": 1,
+        "elapsed_ms": null,
+        "parsed": {
+          "findings": [],
+          "lens": "faithfulness"
+        }
+      },
+      {
+        "path": "project/.qboot/log/calls/20261109T160846-assurance-skill-reviewer-01M70H3E73KEJHSDG9NSFG4FAA.json",
+        "sha256": "90f633a8db627eafdc70bf452468f76ab39947287e8b31adc7a6a981c6ba75ea",
+        "call_id": "01M70H3E73KEJHSDG9NSFG4FAA",
+        "role": "assurance-skill-reviewer",
+        "usage": {
+          "prompt_tokens": 4147,
+          "completion_tokens": 21,
+          "estimated": false
+        },
+        "attempts": 1,
+        "elapsed_ms": null,
+        "parsed": {
+          "findings": [],
+          "lens": "gaps"
+        }
+      },
+      {
+        "path": "project/.qboot/log/calls/20261109T160901-assurance-skill-reviewer-01M70H3X1BA2RGFE44S5SWTCHJ.json",
+        "sha256": "9264c3608966977f84c93fba7e61d12b63d7cef30b6b2125887fab01c17b7b72",
+        "call_id": "01M70H3X1BA2RGFE44S5SWTCHJ",
+        "role": "assurance-skill-reviewer",
+        "usage": {
+          "prompt_tokens": 4149,
+          "completion_tokens": 20,
+          "estimated": false
+        },
+        "attempts": 1,
+        "elapsed_ms": null,
+        "parsed": {
+          "findings": [],
+          "lens": "scope"
+        }
+      },
+      {
+        "path": "project/.qboot/log/calls/20261109T160916-assurance-skill-reviewer-01M70H4BJCYPX7FTZQ7WFW7BA7.json",
+        "sha256": "be66e7203e74c4749009a01f6fd3c88220a49b1a6d9cb28e84372b44e1834cc5",
+        "call_id": "01M70H4BJCYPX7FTZQ7WFW7BA7",
+        "role": "assurance-skill-reviewer",
+        "usage": {
+          "prompt_tokens": 4145,
+          "completion_tokens": 21,
+          "estimated": false
+        },
+        "attempts": 1,
+        "elapsed_ms": null,
+        "parsed": {
+          "findings": [],
+          "lens": "testability"
+        }
+      },
+      {
+        "path": "project/.qboot/log/calls/20261109T160931-assurance-skill-reviewer-01M70H4T0DR2QV3HMF8F9CV73V.json",
+        "sha256": "94ee2383e2f39ee409b71c789c2456359c515db4e55e1b0e688dfeea0ae7afc0",
+        "call_id": "01M70H4T0DR2QV3HMF8F9CV73V",
+        "role": "assurance-skill-reviewer",
+        "usage": {
+          "prompt_tokens": 4148,
+          "completion_tokens": 21,
+          "estimated": false
+        },
+        "attempts": 1,
+        "elapsed_ms": null,
+        "parsed": {
+          "findings": [],
+          "lens": "prose"
+        }
+      }
+    ]
+  },
+  "parent_fixtures": {
+    "logical_calls": 19,
+    "http_attempts": 21,
+    "mode": "Exact historical raw replies and historical usage. Not fresh parent measurements; these replies were not authored from the newly observed skill. No new parent/source-budget or whole-flow qualification."
+  },
+  "engine_elapsed_ms": 166980,
+  "supervisor_elapsed_s": 176.3505147919932,
+  "source_inputs": 556,
+  "source_unchanged": true,
+  "model_allocation_released": true,
+  "settings": "Explicit diagnostic reasoning_effort none; application defaults unchanged.",
+  "not_claimed": [
+    "Statistical reliability or unseen-domain generalization",
+    "Detection of a deliberately wrong applicability decision",
+    "Fresh live question or repair-path qualification",
+    "Canonical owner dialogue or answers",
+    "Skill/guard composition, fixture meaning, promotion or executable proof",
+    "Plan approval, compiler backend or code execution",
+    "A new accepted coding helper; count remains six",
+    "M11 completion or new full CI/native/release qualification"
+  ]
+}

@@ -1,0 +1,33 @@
+error: no test target named `planning_acceptance` in `qboot-core` package
+help: available test targets:
+    assurance_registries
+    binary_view
+    catalogue
+    code_loop
+    context
+    decision_packets
+    engine
+    engine_dispatch
+    exact_reconstruction
+    execution
+    extracted
+    feature_assurance_classifications
+    feature_assurance_proposals
+    feature_design_sources
+    feature_packets
+    feature_proposals
+    feature_task_proposals
+    feature_task_repairer
+    guard_protocol
+    init
+    interview
+    knowledge
+    knowledge_checkpoint
+    knowledge_presence
+    knowledge_scan
+    knowledge_store
+    operator_questions
+    planning
+    planning_schema_admission
+    replanning
+    transcript

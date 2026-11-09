@@ -156,6 +156,31 @@ pub enum Command {
         tasks_run_id: String,
         tasks_hash: String,
     },
+    /// Inspect source-bound inputs only: no recovery, model, IDs or file writes.
+    PrepareFeatureAssuranceSurface {
+        story: String,
+        design_run_id: String,
+        design_hash: String,
+        tasks_run_id: String,
+        tasks_hash: String,
+        classifications_run_id: String,
+        classifications_hash: String,
+        task_key: String,
+        path: String,
+        token_budget: u32,
+    },
+    ProposeFeatureSkillApplicability {
+        story: String,
+        design_run_id: String,
+        design_hash: String,
+        tasks_run_id: String,
+        tasks_hash: String,
+        classifications_run_id: String,
+        classifications_hash: String,
+        task_key: String,
+        path: String,
+        skill_id: String,
+    },
     ApproveSprint0 {
         run_id: String,
         hash: String,
@@ -241,6 +266,22 @@ pub enum Command {
 )]
 #[cfg_attr(feature = "ts", derive(ts_rs::TS))]
 pub enum Outcome {
+    FeatureSkillApplicabilityProposed {
+        story: String,
+        run_id: String,
+        path: String,
+        hash: String,
+        reviewed: bool,
+    },
+    FeatureAssuranceSurfacePrepared {
+        story: String,
+        task_key: String,
+        path: String,
+        body_json: String,
+        packet_hash: String,
+        packet_tokens: u32,
+        packet_budget: u32,
+    },
     FeatureAssuranceProposed {
         story: String,
         run_id: String,
@@ -645,14 +686,26 @@ impl Engine {
             Some(self.inner.commands.lock().await)
         };
         #[cfg(unix)]
-        if !matches!(&cmd, Command::Cancel) {
+        if !matches!(
+            &cmd,
+            Command::Cancel | Command::PrepareFeatureAssuranceSurface { .. }
+        ) {
             self.recover_publication()?;
         }
-        if !matches!(&cmd, Command::Cancel | Command::Reload) && self.project().catalogue.is_some()
+        if !matches!(
+            &cmd,
+            Command::Cancel | Command::Reload | Command::PrepareFeatureAssuranceSurface { .. }
+        ) && self.project().catalogue.is_some()
         {
             self.reload_checked()?;
         }
         match cmd {
+            command @ Command::ProposeFeatureSkillApplicability { .. } => {
+                self.propose_feature_skill_applicability(&command).await
+            }
+            command @ Command::PrepareFeatureAssuranceSurface { .. } => {
+                self.prepare_feature_assurance_surface(&command)
+            }
             Command::Reload => {
                 self.reload();
                 Ok(Outcome::Done)

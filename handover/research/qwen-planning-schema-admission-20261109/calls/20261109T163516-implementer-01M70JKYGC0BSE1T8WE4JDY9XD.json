@@ -1,0 +1,476 @@
+{
+  "call_id": "01M70JKYGC0BSE1T8WE4JDY9XD",
+  "scope": "developer-schema-guard-only",
+  "input_limit_tokens": 6000,
+  "role": "implementer",
+  "schema": "code_change_exact",
+  "model": "qwen3.8:27b",
+  "base_url": "http://127.0.0.1:11434/v1",
+  "started_at": "2026-11-09T16:35:16.108803Z",
+  "status": "failed",
+  "error_code": "model.exhausted",
+  "attempts": [
+    {
+      "attempt": 1,
+      "request": {
+        "max_tokens": 1800,
+        "messages": [
+          {
+            "content": "You implement one small task so that its frozen tests pass and the project's checks\nstay green.\n\n- Implement exactly the contract; do not change signatures.\n- Never edit test files. They are fixed. Omit frozen test files from the output\n  entirely, even if you would return their contents unchanged.\n- Handle the error cases the contract names; no `unwrap`, `TODO` or placeholder code.\n- Only touch files listed in the task card.\n- Return complete contents only for implementation files you are authorised to\n  change, not patches, and a one-line `summary`.\n- `files` is a JSON array of objects with `path` and `content`, never a map keyed\n  by filename. Do not echo read-only files from the input.\n\nOutput one JSON object matching the schema. No other text.\nDeveloper-scoped coding control: the production exact-edit protocol below is reused as a constrained instruction, not as approval or execution of a qboot plan.\n\nThe engine selected the approved exact-edit protocol for this task. This overrides the default whole-file-only output instruction for scoped existing files: use edits with path, source_sha256 and exact old/new replacements. Full-file outputs remain available for declared new files. Follow the pinned literal scope and schema; never return a scoped file in files.",
+            "role": "system"
+          },
+          {
+            "content": "{\"api_facts\":[\"SchemaStore::builtin() returns Result<SchemaStore,SchemaError>.\",\"store.validate(name, value) returns Option<Vec<qboot_model::Issue>>; None means the schema is absent.\",\"Existing issue(code: &str, message: impl Into<String>) -> SemanticIssue; Value and SemanticIssue are already imported.\"],\"frozen_tests\":{\"path\":\"crates/qboot-core/tests/planning_schema_admission.rs\",\"sha256\":\"b332c98ae8067ce5f1aa172fe670a04b60774983268497aac20033c798772f9e\",\"text\":\"//! Unknown validation protocols must never look like successful validation.\\nuse qboot_core::planning::artifacts::schema;\\nuse serde_json::json;\\n\\n#[test]\\nfn unknown_planning_schema_fails_closed_with_its_identity() {\\n    let name = \\\"unregistered_planning_output\\\";\\n    let issues = schema(name, &json!({\\\"unchecked\\\": true}));\\n    assert!(\\n        issues\\n            .iter()\\n            .any(|issue| issue.code == \\\"planning.schema\\\" && issue.message.contains(name)),\\n        \\\"An unknown schema must produce an explicit validation failure, got {issues:?}\\\"\\n    );\\n}\\n\\n#[test]\\nfn known_planning_schemas_keep_validating_each_supplied_value() {\\n    for _ in 0..3 {\\n        assert!(\\n            schema(\\n                \\\"feature_skill_findings\\\",\\n                &json!({\\\"lens\\\":\\\"prose\\\",\\\"findings\\\":[]})\\n            )\\n            .is_empty()\\n        );\\n        assert!(\\n            !schema(\\n                \\\"feature_skill_findings\\\",\\n                &json!({\\\"lens\\\":\\\"prose\\\",\\\"findings\\\":[],\\\"unchecked\\\":true})\\n            )\\n            .is_empty()\\n        );\\n    }\\n}\\n\"},\"goal\":\"Unknown planning schema names must fail validation explicitly instead of returning an empty success list.\",\"id\":\"developer-schema-admission-only\",\"qualification\":\"Developer-scoped packet, not qboot-generated task boundaries or Engine plan execution. Human review and real frozen tests are still required.\",\"red_evidence\":\"The unknown-name test fails with got []; registered-schema positive/negative control passes.\",\"requirements\":[\"Change only the supplied schema function. Preserve its public signature and the exact registered-schema validation and schema-compilation error behavior.\",\"For an unregistered name, return at least one SemanticIssue with code planning.schema and a message containing that exact name.\",\"No new dependencies, caching, changed tests, other functions, approval policy or review-severity changes. Do not introduce unwrap, TODO or placeholders.\",\"Return one edits entry with the supplied full-file SHA256 and one replacement whose old text is the entire supplied function. New code must fit that exact function scope. Do not return files or a dispute.\"],\"source_scope\":{\"old\":\"pub fn schema(name: &str, value: &Value) -> Vec<SemanticIssue> {\\n    match qboot_model::SchemaStore::builtin() {\\n        Ok(store) => store\\n            .validate(name, value)\\n            .unwrap_or_default()\\n            .into_iter()\\n            .map(|e| issue(\\\"planning.schema\\\", format!(\\\"{e:?}\\\")))\\n            .collect(),\\n        Err(e) => vec![issue(\\\"planning.schema\\\", e.to_string())],\\n    }\\n}\\n\",\"path\":\"crates/qboot-core/src/planning/artifacts.rs\",\"source_sha256\":\"d707fc5ed7327df815e2728b055de2cce3442279950b51c67adef09c91def963\",\"utf8_byte_offset\":2650}}",
+            "role": "user"
+          }
+        ],
+        "model": "qwen3.8:27b",
+        "reasoning_effort": "none",
+        "response_format": {
+          "json_schema": {
+            "name": "code_change_exact",
+            "schema": {
+              "anyOf": [
+                {
+                  "additionalProperties": false,
+                  "anyOf": [
+                    {
+                      "properties": {
+                        "files": {
+                          "minItems": 1
+                        }
+                      },
+                      "required": [
+                        "files"
+                      ]
+                    },
+                    {
+                      "properties": {
+                        "edits": {
+                          "minItems": 1
+                        }
+                      },
+                      "required": [
+                        "edits"
+                      ]
+                    }
+                  ],
+                  "not": {
+                    "required": [
+                      "dispute"
+                    ]
+                  },
+                  "properties": {
+                    "edits": {
+                      "items": {
+                        "additionalProperties": false,
+                        "properties": {
+                          "path": {
+                            "description": "Relative to the project root; must be in the task card's files or declared new.",
+                            "maxLength": 200,
+                            "pattern": "^[^/][^:*?\"<>|]*$",
+                            "type": "string"
+                          },
+                          "replacements": {
+                            "items": {
+                              "additionalProperties": false,
+                              "properties": {
+                                "new": {
+                                  "maxLength": 6000,
+                                  "type": "string"
+                                },
+                                "old": {
+                                  "maxLength": 6000,
+                                  "minLength": 1,
+                                  "type": "string"
+                                }
+                              },
+                              "required": [
+                                "old",
+                                "new"
+                              ],
+                              "type": "object"
+                            },
+                            "maxItems": 32,
+                            "minItems": 1,
+                            "type": "array"
+                          },
+                          "source_sha256": {
+                            "pattern": "^[0-9a-f]{64}$",
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "path",
+                          "source_sha256",
+                          "replacements"
+                        ],
+                        "type": "object"
+                      },
+                      "maxItems": 8,
+                      "type": "array"
+                    },
+                    "files": {
+                      "items": {
+                        "additionalProperties": false,
+                        "properties": {
+                          "content": {
+                            "description": "The whole file, not a patch.",
+                            "maxLength": 60000,
+                            "type": "string"
+                          },
+                          "path": {
+                            "description": "Relative to the project root; must be in the task card's files or declared new.",
+                            "maxLength": 200,
+                            "pattern": "^[^/][^:*?\"<>|]*$",
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "path",
+                          "content"
+                        ],
+                        "type": "object"
+                      },
+                      "maxItems": 12,
+                      "type": "array"
+                    },
+                    "summary": {
+                      "description": "One line for the attempt ledger: what changed and why.",
+                      "maxLength": 300,
+                      "type": "string"
+                    }
+                  },
+                  "title": "Code change with explicitly approved exact edit scope; compatible full-file and dispute results",
+                  "type": "object"
+                },
+                {
+                  "additionalProperties": false,
+                  "properties": {
+                    "dispute": {
+                      "additionalProperties": false,
+                      "description": "Repairer only: instead of changing code, dispute one frozen test.",
+                      "properties": {
+                        "reason": {
+                          "maxLength": 300,
+                          "minLength": 1,
+                          "type": "string"
+                        },
+                        "ruling": {
+                          "description": "Set only by the test auditor.",
+                          "enum": [
+                            "upheld",
+                            "rejected"
+                          ]
+                        },
+                        "spec_excerpt": {
+                          "description": "Exact words of the AC or contract the test misreads.",
+                          "maxLength": 300,
+                          "type": "string"
+                        },
+                        "spec_ref": {
+                          "description": "What review evidence may cite (spec/15 §5): a trace id, a story acceptance criterion (STORY-NNN/AC1), or a state transition (transition:<diagram>/<id>).",
+                          "pattern": "^(R-(VIS|ARC|CON|BLG|STY)-[0-9]{3}|A-((VIS|ARC|CON|BLG|STY)-[0-9]{3}|INTAKE-I[0-9]{1,2})|ADR-[0-9]{4}|STORY-[0-9]{3}/AC[0-9]{1,2}|transition:[a-z][a-z0-9-]{0,47}/[a-z][a-z0-9_-]{0,31})$",
+                          "type": "string"
+                        },
+                        "test_name": {
+                          "maxLength": 100,
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "test_name",
+                        "spec_ref",
+                        "reason"
+                      ],
+                      "title": "Repairer output when a frozen test is believed wrong (spec/15 §4.3); also the test auditor's ruling",
+                      "type": "object"
+                    },
+                    "edits": {
+                      "maxItems": 0
+                    },
+                    "files": {
+                      "maxItems": 0
+                    },
+                    "summary": {
+                      "description": "One line for the attempt ledger: what changed and why.",
+                      "maxLength": 300,
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "dispute"
+                  ],
+                  "title": "Code change with explicitly approved exact edit scope; compatible full-file and dispute results",
+                  "type": "object"
+                }
+              ],
+              "title": "Code change with explicitly approved exact edit scope; compatible full-file and dispute results"
+            },
+            "strict": true
+          },
+          "type": "json_schema"
+        },
+        "stream": true,
+        "stream_options": {
+          "include_usage": true
+        },
+        "temperature": 0.20000000298023224,
+        "top_p": 0.8999999761581421
+      },
+      "raw": "{\n  \"edits\": [\n    {\n      \"path\": \"crates/qboot-core/src/planning/artifacts.rs\",\n      \"source_sha256\": \"d707fc5ed7327df815e2728b055de2cce3442279950b51c67adef09c91def963\",\n      \"replacements\": [\n        {\n          \"old\": \"pub fn schema(name: &str, value: &Value) -> Vec<SemanticIssue> {\\n    match qboot_model::SchemaStore::builtin() {\\n        Ok(store) => store\\n            .validate(name, value)\\n            .unwrap_or_default()\\n            .into_iter()\\n            .map(|e| issue(\\\"planning.schema\\\", format!(\\\"{e:?}\\\")))\\n            .collect(),\\n        Err(e) => vec![issue(\\\"planning.schema\\\", e.to_string())],\\n    }\\n}\",\n          \"new\": \"pub fn schema(name: &str, value: &Value) -> Vec<SemanticIssue> {\\n    match qboot_model::SchemaStore::builtin() {\\n        Ok(store) => match store.validate(name, value) {\\n            Some(issues) => issues\\n                .into_iter()\\n                .map(|e| issue(\\\"planning.schema\\\", format!(\\\"{e:?}\\\")))\\n                .collect(),\\n            None => vec![issue(\\n                \\\"planning.schema\\\",\\n                format!(\\\"unknown planning schema: {name}\\\"),\\n            )],\\n        },\\n        Err(e) => vec![issue(\\\"planning.schema\\\", e.to_string())],\\n    }\\n}\"\n        }\n      ]\n    }\n  ]\n}",
+      "reasoning": "",
+      "error_code": "model.semantic_invalid",
+      "error": "output failed semantic checks",
+      "issues": [
+        {
+          "path": "/edits",
+          "message": "Return one exact function replacement with the supplied file path/hash and full old text; no files, dispute or other edits."
+        }
+      ],
+      "first_token_ms": 3750,
+      "total_ms": 8889,
+      "usage": {
+        "prompt_tokens": 1137,
+        "completion_tokens": 399,
+        "estimated": false
+      }
+    },
+    {
+      "attempt": 2,
+      "request": {
+        "max_tokens": 1800,
+        "messages": [
+          {
+            "content": "You implement one small task so that its frozen tests pass and the project's checks\nstay green.\n\n- Implement exactly the contract; do not change signatures.\n- Never edit test files. They are fixed. Omit frozen test files from the output\n  entirely, even if you would return their contents unchanged.\n- Handle the error cases the contract names; no `unwrap`, `TODO` or placeholder code.\n- Only touch files listed in the task card.\n- Return complete contents only for implementation files you are authorised to\n  change, not patches, and a one-line `summary`.\n- `files` is a JSON array of objects with `path` and `content`, never a map keyed\n  by filename. Do not echo read-only files from the input.\n\nOutput one JSON object matching the schema. No other text.\nDeveloper-scoped coding control: the production exact-edit protocol below is reused as a constrained instruction, not as approval or execution of a qboot plan.\n\nThe engine selected the approved exact-edit protocol for this task. This overrides the default whole-file-only output instruction for scoped existing files: use edits with path, source_sha256 and exact old/new replacements. Full-file outputs remain available for declared new files. Follow the pinned literal scope and schema; never return a scoped file in files.",
+            "role": "system"
+          },
+          {
+            "content": "{\"api_facts\":[\"SchemaStore::builtin() returns Result<SchemaStore,SchemaError>.\",\"store.validate(name, value) returns Option<Vec<qboot_model::Issue>>; None means the schema is absent.\",\"Existing issue(code: &str, message: impl Into<String>) -> SemanticIssue; Value and SemanticIssue are already imported.\"],\"frozen_tests\":{\"path\":\"crates/qboot-core/tests/planning_schema_admission.rs\",\"sha256\":\"b332c98ae8067ce5f1aa172fe670a04b60774983268497aac20033c798772f9e\",\"text\":\"//! Unknown validation protocols must never look like successful validation.\\nuse qboot_core::planning::artifacts::schema;\\nuse serde_json::json;\\n\\n#[test]\\nfn unknown_planning_schema_fails_closed_with_its_identity() {\\n    let name = \\\"unregistered_planning_output\\\";\\n    let issues = schema(name, &json!({\\\"unchecked\\\": true}));\\n    assert!(\\n        issues\\n            .iter()\\n            .any(|issue| issue.code == \\\"planning.schema\\\" && issue.message.contains(name)),\\n        \\\"An unknown schema must produce an explicit validation failure, got {issues:?}\\\"\\n    );\\n}\\n\\n#[test]\\nfn known_planning_schemas_keep_validating_each_supplied_value() {\\n    for _ in 0..3 {\\n        assert!(\\n            schema(\\n                \\\"feature_skill_findings\\\",\\n                &json!({\\\"lens\\\":\\\"prose\\\",\\\"findings\\\":[]})\\n            )\\n            .is_empty()\\n        );\\n        assert!(\\n            !schema(\\n                \\\"feature_skill_findings\\\",\\n                &json!({\\\"lens\\\":\\\"prose\\\",\\\"findings\\\":[],\\\"unchecked\\\":true})\\n            )\\n            .is_empty()\\n        );\\n    }\\n}\\n\"},\"goal\":\"Unknown planning schema names must fail validation explicitly instead of returning an empty success list.\",\"id\":\"developer-schema-admission-only\",\"qualification\":\"Developer-scoped packet, not qboot-generated task boundaries or Engine plan execution. Human review and real frozen tests are still required.\",\"red_evidence\":\"The unknown-name test fails with got []; registered-schema positive/negative control passes.\",\"requirements\":[\"Change only the supplied schema function. Preserve its public signature and the exact registered-schema validation and schema-compilation error behavior.\",\"For an unregistered name, return at least one SemanticIssue with code planning.schema and a message containing that exact name.\",\"No new dependencies, caching, changed tests, other functions, approval policy or review-severity changes. Do not introduce unwrap, TODO or placeholders.\",\"Return one edits entry with the supplied full-file SHA256 and one replacement whose old text is the entire supplied function. New code must fit that exact function scope. Do not return files or a dispute.\"],\"source_scope\":{\"old\":\"pub fn schema(name: &str, value: &Value) -> Vec<SemanticIssue> {\\n    match qboot_model::SchemaStore::builtin() {\\n        Ok(store) => store\\n            .validate(name, value)\\n            .unwrap_or_default()\\n            .into_iter()\\n            .map(|e| issue(\\\"planning.schema\\\", format!(\\\"{e:?}\\\")))\\n            .collect(),\\n        Err(e) => vec![issue(\\\"planning.schema\\\", e.to_string())],\\n    }\\n}\\n\",\"path\":\"crates/qboot-core/src/planning/artifacts.rs\",\"source_sha256\":\"d707fc5ed7327df815e2728b055de2cce3442279950b51c67adef09c91def963\",\"utf8_byte_offset\":2650}}",
+            "role": "user"
+          },
+          {
+            "content": "{\n  \"edits\": [\n    {\n      \"path\": \"crates/qboot-core/src/planning/artifacts.rs\",\n      \"source_sha256\": \"d707fc5ed7327df815e2728b055de2cce3442279950b51c67adef09c91def963\",\n      \"replacements\": [\n        {\n          \"old\": \"pub fn schema(name: &str, value: &Value) -> Vec<SemanticIssue> {\\n    match qboot_model::SchemaStore::builtin() {\\n        Ok(store) => store\\n            .validate(name, value)\\n            .unwrap_or_default()\\n            .into_iter()\\n            .map(|e| issue(\\\"planning.schema\\\", format!(\\\"{e:?}\\\")))\\n            .collect(),\\n        Err(e) => vec![issue(\\\"planning.schema\\\", e.to_string())],\\n    }\\n}\",\n          \"new\": \"pub fn schema(name: &str, value: &Value) -> Vec<SemanticIssue> {\\n    match qboot_model::SchemaStore::builtin() {\\n        Ok(store) => match store.validate(name, value) {\\n            Some(issues) => issues\\n                .into_iter()\\n                .map(|e| issue(\\\"planning.schema\\\", format!(\\\"{e:?}\\\")))\\n                .collect(),\\n            None => vec![issue(\\n                \\\"planning.schema\\\",\\n                format!(\\\"unknown planning schema: {name}\\\"),\\n            )],\\n        },\\n        Err(e) => vec![issue(\\\"planning.schema\\\", e.to_string())],\\n    }\\n}\"\n        }\n      ]\n    }\n  ]\n}",
+            "role": "assistant"
+          },
+          {
+            "content": "Your previous output was rejected.\nErrors:\n- /edits: Return one exact function replacement with the supplied file path/hash and full old text; no files, dispute or other edits.\nReturn the corrected JSON object only.",
+            "role": "user"
+          }
+        ],
+        "model": "qwen3.8:27b",
+        "reasoning_effort": "none",
+        "response_format": {
+          "json_schema": {
+            "name": "code_change_exact",
+            "schema": {
+              "anyOf": [
+                {
+                  "additionalProperties": false,
+                  "anyOf": [
+                    {
+                      "properties": {
+                        "files": {
+                          "minItems": 1
+                        }
+                      },
+                      "required": [
+                        "files"
+                      ]
+                    },
+                    {
+                      "properties": {
+                        "edits": {
+                          "minItems": 1
+                        }
+                      },
+                      "required": [
+                        "edits"
+                      ]
+                    }
+                  ],
+                  "not": {
+                    "required": [
+                      "dispute"
+                    ]
+                  },
+                  "properties": {
+                    "edits": {
+                      "items": {
+                        "additionalProperties": false,
+                        "properties": {
+                          "path": {
+                            "description": "Relative to the project root; must be in the task card's files or declared new.",
+                            "maxLength": 200,
+                            "pattern": "^[^/][^:*?\"<>|]*$",
+                            "type": "string"
+                          },
+                          "replacements": {
+                            "items": {
+                              "additionalProperties": false,
+                              "properties": {
+                                "new": {
+                                  "maxLength": 6000,
+                                  "type": "string"
+                                },
+                                "old": {
+                                  "maxLength": 6000,
+                                  "minLength": 1,
+                                  "type": "string"
+                                }
+                              },
+                              "required": [
+                                "old",
+                                "new"
+                              ],
+                              "type": "object"
+                            },
+                            "maxItems": 32,
+                            "minItems": 1,
+                            "type": "array"
+                          },
+                          "source_sha256": {
+                            "pattern": "^[0-9a-f]{64}$",
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "path",
+                          "source_sha256",
+                          "replacements"
+                        ],
+                        "type": "object"
+                      },
+                      "maxItems": 8,
+                      "type": "array"
+                    },
+                    "files": {
+                      "items": {
+                        "additionalProperties": false,
+                        "properties": {
+                          "content": {
+                            "description": "The whole file, not a patch.",
+                            "maxLength": 60000,
+                            "type": "string"
+                          },
+                          "path": {
+                            "description": "Relative to the project root; must be in the task card's files or declared new.",
+                            "maxLength": 200,
+                            "pattern": "^[^/][^:*?\"<>|]*$",
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "path",
+                          "content"
+                        ],
+                        "type": "object"
+                      },
+                      "maxItems": 12,
+                      "type": "array"
+                    },
+                    "summary": {
+                      "description": "One line for the attempt ledger: what changed and why.",
+                      "maxLength": 300,
+                      "type": "string"
+                    }
+                  },
+                  "title": "Code change with explicitly approved exact edit scope; compatible full-file and dispute results",
+                  "type": "object"
+                },
+                {
+                  "additionalProperties": false,
+                  "properties": {
+                    "dispute": {
+                      "additionalProperties": false,
+                      "description": "Repairer only: instead of changing code, dispute one frozen test.",
+                      "properties": {
+                        "reason": {
+                          "maxLength": 300,
+                          "minLength": 1,
+                          "type": "string"
+                        },
+                        "ruling": {
+                          "description": "Set only by the test auditor.",
+                          "enum": [
+                            "upheld",
+                            "rejected"
+                          ]
+                        },
+                        "spec_excerpt": {
+                          "description": "Exact words of the AC or contract the test misreads.",
+                          "maxLength": 300,
+                          "type": "string"
+                        },
+                        "spec_ref": {
+                          "description": "What review evidence may cite (spec/15 §5): a trace id, a story acceptance criterion (STORY-NNN/AC1), or a state transition (transition:<diagram>/<id>).",
+                          "pattern": "^(R-(VIS|ARC|CON|BLG|STY)-[0-9]{3}|A-((VIS|ARC|CON|BLG|STY)-[0-9]{3}|INTAKE-I[0-9]{1,2})|ADR-[0-9]{4}|STORY-[0-9]{3}/AC[0-9]{1,2}|transition:[a-z][a-z0-9-]{0,47}/[a-z][a-z0-9_-]{0,31})$",
+                          "type": "string"
+                        },
+                        "test_name": {
+                          "maxLength": 100,
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "test_name",
+                        "spec_ref",
+                        "reason"
+                      ],
+                      "title": "Repairer output when a frozen test is believed wrong (spec/15 §4.3); also the test auditor's ruling",
+                      "type": "object"
+                    },
+                    "edits": {
+                      "maxItems": 0
+                    },
+                    "files": {
+                      "maxItems": 0
+                    },
+                    "summary": {
+                      "description": "One line for the attempt ledger: what changed and why.",
+                      "maxLength": 300,
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "dispute"
+                  ],
+                  "title": "Code change with explicitly approved exact edit scope; compatible full-file and dispute results",
+                  "type": "object"
+                }
+              ],
+              "title": "Code change with explicitly approved exact edit scope; compatible full-file and dispute results"
+            },
+            "strict": true
+          },
+          "type": "json_schema"
+        },
+        "stream": true,
+        "stream_options": {
+          "include_usage": true
+        },
+        "temperature": 0.20000000298023224,
+        "top_p": 0.8999999761581421
+      },
+      "raw": "{\n  \"edits\": [\n    {\n      \"path\": \"crates/qboot-core/src/planning/artifacts.rs\",\n      \"source_sha256\": \"d707fc5ed7327df815e2728b055de2cce3442279950b51c67adef09c91def963\",\n      \"replacements\": [\n        {\n          \"old\": \"pub fn schema(name: &str, value: &Value) -> Vec<SemanticIssue> {\\n    match qboot_model::SchemaStore::builtin() {\\n        Ok(store) => store\\n            .validate(name, value)\\n            .unwrap_or_default()\\n            .into_iter()\\n            .map(|e| issue(\\\"planning.schema\\\", format!(\\\"{e:?}\\\")))\\n            .collect(),\\n        Err(e) => vec![issue(\\\"planning.schema\\\", e.to_string())],\\n    }\\n}\",\n          \"new\": \"pub fn schema(name: &str, value: &Value) -> Vec<SemanticIssue> {\\n    match qboot_model::SchemaStore::builtin() {\\n        Ok(store) => match store.validate(name, value) {\\n            Some(issues) => issues\\n                .into_iter()\\n                .map(|e| issue(\\\"planning.schema\\\", format!(\\\"{e:?}\\\")))\\n                .collect(),\\n            None => vec![issue(\\n                \\\"planning.schema\\\",\\n                format!(\\\"unknown planning schema: {name}\\\"),\\n            )],\\n        },\\n        Err(e) => vec![issue(\\\"planning.schema\\\", e.to_string())],\\n    }\\n}\"\n        }\n      ]\n    }\n  ]\n}",
+      "reasoning": "",
+      "error_code": "model.semantic_invalid",
+      "error": "output failed semantic checks",
+      "issues": [
+        {
+          "path": "/edits",
+          "message": "Return one exact function replacement with the supplied file path/hash and full old text; no files, dispute or other edits."
+        }
+      ],
+      "first_token_ms": 297,
+      "total_ms": 5552,
+      "usage": {
+        "prompt_tokens": 1596,
+        "completion_tokens": 399,
+        "estimated": false
+      }
+    }
+  ],
+  "parsed": null,
+  "total_ms": 14442
+}

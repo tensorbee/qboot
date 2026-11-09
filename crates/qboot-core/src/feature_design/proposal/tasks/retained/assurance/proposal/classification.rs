@@ -3,7 +3,12 @@ use super::*;
 mod checks;
 mod records;
 mod stage;
+mod surface;
 pub use records::RetainedClassifications;
+pub use surface::{
+    RetainedSkillApplicability, SkillApplicabilityInputs, SkillApplicabilityProposal,
+    SurfaceAssuranceInputs,
+};
 
 const KIND: &str = "feature_assurance_classification";
 const SCHEMA: &str = "feature_assurance_classification";

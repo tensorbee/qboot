@@ -6,7 +6,10 @@ use std::collections::BTreeMap;
 mod packet;
 pub use packet::FeaturePacket;
 mod proposal;
-pub use proposal::{AssuranceClassificationProposal, RetainedClassifications};
+pub use proposal::{
+    AssuranceClassificationProposal, RetainedClassifications, RetainedSkillApplicability,
+    SkillApplicabilityInputs, SkillApplicabilityProposal, SurfaceAssuranceInputs,
+};
 pub use proposal::{
     AssuranceInputs, AssuranceProposal, FeatureProposal, FeatureTaskProposal, RetainedAssurance,
     RetainedDraft, RetainedTasks,

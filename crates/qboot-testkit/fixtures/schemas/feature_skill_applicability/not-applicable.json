@@ -1,0 +1,16 @@
+{
+  "skill_id": "rust-boundary",
+  "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+  "applicability": "not_applicable",
+  "clauses": [],
+  "reason": "This skill concerns another technology.",
+  "citations": [
+    {
+      "path": "docs/contracts/arithmetic.md",
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "quote": "pub fn add(a: i32, b: i32) -> i32;",
+      "basis": "approved"
+    }
+  ],
+  "questions": []
+}

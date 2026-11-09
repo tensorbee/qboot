@@ -31,6 +31,7 @@ pub(crate) fn feature_kind(kind: &str) -> bool {
             | "feature_tasks"
             | "feature_assurance"
             | "feature_assurance_classification"
+            | "feature_skill_applicability"
             | "feature_question_unit"
     )
 }
@@ -38,7 +39,10 @@ pub(crate) fn feature_kind(kind: &str) -> bool {
 fn feature_questions(kind: &str) -> bool {
     matches!(
         kind,
-        "feature_design" | "feature_assurance" | "feature_assurance_classification"
+        "feature_design"
+            | "feature_assurance"
+            | "feature_assurance_classification"
+            | "feature_skill_applicability"
     )
 }
 
@@ -972,6 +976,7 @@ fn critic_schema(kind: &str) -> &'static str {
         "feature_assurance_classification" | "feature_question_unit" => {
             "feature_assurance_findings"
         }
+        "feature_skill_applicability" => "feature_skill_findings",
         _ => "review_findings",
     }
 }
@@ -1005,7 +1010,26 @@ pub fn lens_instructions(lens: &str) -> &'static str {
 }
 
 fn stage_lens_instructions(kind: &str, lens: &str) -> &'static str {
-    if kind == "feature_assurance_classification" {
+    if kind == "feature_skill_applicability" {
+        match lens {
+            "faithfulness" => {
+                "Does relevance follow all original sources and the whole task, preserving literal clauses and qualifications?"
+            }
+            "gaps" => {
+                "Is a relevant duty, qualification or owner decision missing? This unit cannot establish complete registry coverage."
+            }
+            "scope" => {
+                "Invent no policy, sources or paths; grant no coverage, promotion, proof, approval or execution."
+            }
+            "testability" => {
+                "Can relevance and source references be checked? Require no execution evidence from this proposal."
+            }
+            "prose" => {
+                "Use clear complete plain English. Preserve meaning, numbers, negation and exceptions; style stays advisory."
+            }
+            _ => lens_instructions(lens),
+        }
+    } else if kind == "feature_assurance_classification" {
         match lens {
             "faithfulness" => {
                 "Do domains and reasons follow cited behaviour, using the defined domain meanings and preserving source obligations?"
@@ -1164,6 +1188,12 @@ async fn critique_lens(
     if spec.kind == "feature_assurance_classification" && question_path.is_none() {
         reviewer.system.push_str(&format!(
             "\nRequired classification lens: {lens}\n{}",
+            stage_lens_instructions(spec.kind, lens)
+        ));
+    }
+    if spec.kind == "feature_skill_applicability" && question_path.is_none() {
+        reviewer.system.push_str(&format!(
+            "\nRequired skill applicability lens: {lens}\n{}",
             stage_lens_instructions(spec.kind, lens)
         ));
     }
@@ -1700,11 +1730,13 @@ pub async fn run(
                 // This small stage must repair the candidate, not seek another
                 // verdict on the same work. Retain the real repair call without
                 // inventing a new critique or discarding earlier negative evidence.
-                if spec.kind == "feature_assurance_classification"
-                    && ledger
-                        .attempts
-                        .iter()
-                        .any(|a| a.artifact_hash == rec.artifact_hash)
+                if matches!(
+                    spec.kind,
+                    "feature_assurance_classification" | "feature_skill_applicability"
+                ) && ledger
+                    .attempts
+                    .iter()
+                    .any(|a| a.artifact_hash == rec.artifact_hash)
                 {
                     let cycle = vec![crate::code_loop::issue(
                         "review.cycle",
@@ -2040,7 +2072,10 @@ pub async fn run(
             inputs: spec.inputs.clone(),
             artifact: if matches!(
                 spec.kind,
-                "feature_assurance" | "feature_tasks" | "feature_assurance_classification"
+                "feature_assurance"
+                    | "feature_tasks"
+                    | "feature_assurance_classification"
+                    | "feature_skill_applicability"
             ) {
                 current.to_string()
             } else {

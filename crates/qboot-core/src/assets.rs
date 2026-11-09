@@ -48,6 +48,22 @@ pub const PROMPTS: &[(&str, &str)] = &[
         include_str!("../../../assets/prompts/assurance-reviewer.md"),
     ),
     (
+        "assurance-skill-planner.md",
+        include_str!("../../../assets/prompts/assurance-skill-planner.md"),
+    ),
+    (
+        "assurance-skill-question-reviewer.md",
+        include_str!("../../../assets/prompts/assurance-skill-question-reviewer.md"),
+    ),
+    (
+        "assurance-skill-repairer.md",
+        include_str!("../../../assets/prompts/assurance-skill-repairer.md"),
+    ),
+    (
+        "assurance-skill-reviewer.md",
+        include_str!("../../../assets/prompts/assurance-skill-reviewer.md"),
+    ),
+    (
         "feature-designer.md",
         include_str!("../../../assets/prompts/feature-designer.md"),
     ),

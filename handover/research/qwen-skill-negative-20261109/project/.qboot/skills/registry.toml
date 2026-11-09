@@ -1,0 +1,7 @@
+version=1
+[[skills]]
+id='rust-boundary'
+path='.qboot/skills/rust.md'
+sha256='d48b7ec25a179e8798c39233c49870b561cc67cbf5d75b5675bc506ec7fe21ff'
+technology='rust'
+traces=['R-CON-001']

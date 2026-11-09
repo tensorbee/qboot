@@ -1,0 +1,10 @@
+{
+  "source_sha256": "db0188b0419a4205768556efd1a31eb5d64919362419480c87699e8c00db25c2",
+  "frozen_test_sha256": "b332c98ae8067ce5f1aa172fe670a04b60774983268497aac20033c798772f9e",
+  "test_result": "2 passed, including the previous unknown-name runtime red.",
+  "evidence": "handover/work-in-progress/planning-schema-admission/green.log",
+  "green_log_sha256": "1e14feaff0d7df98566603783416ac0a78a1f6e6c057e440999e46bb195f59bd",
+  "automatic_client_trial": "Still failed; neither raw attempts nor outcome relabelled.",
+  "broader_validation": "Pending",
+  "accepted_coding_helper_count": 6
+}

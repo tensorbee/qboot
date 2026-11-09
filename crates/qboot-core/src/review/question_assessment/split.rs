@@ -76,9 +76,14 @@ pub(in crate::review) async fn run(
         .question_reviewer
         .as_ref()
         .ok_or_else(|| CoreError::Refused("missing question prose reviewer".into()))?;
+    let question_role = if spec.kind == "feature_skill_applicability" {
+        "assurance-skill-question-reviewer"
+    } else {
+        "assurance-classification-question-reviewer"
+    };
     if projector.role != "assurance-question-projector"
         || projector.schema.as_deref() != Some(SCHEMA)
-        || reviewer.role != "assurance-classification-question-reviewer"
+        || reviewer.role != question_role
         || reviewer.schema.as_deref() != Some("feature_assurance_findings")
     {
         return Err(CoreError::Refused(
