@@ -1,0 +1,262 @@
+{
+  "call_id": "01M707YGAD5CVHEJHT2Z163XDX",
+  "scope": "feature-assurance-classification:STORY-001",
+  "input_limit_tokens": 6000,
+  "attempt_budget": {
+    "output_attempts": 2,
+    "transport_retries": 2
+  },
+  "role": "assurance-critic-corrector",
+  "schema": "feature_critic_correction",
+  "model": "qwen3.8:27b",
+  "base_url": "http://127.0.0.1:51986/v1",
+  "started_at": "2026-11-09T13:28:47.693555Z",
+  "status": "failed",
+  "error_code": "model.exhausted",
+  "attempts": [
+    {
+      "attempt": 1,
+      "request": {
+        "max_tokens": 1500,
+        "messages": [
+          {
+            "content": "Correct one invalid critic field.\nCorrect only the engine-selected invalid field in the shown finding. Preserve candidate, sources, claims, severity and all other fields. Keep evidence kind. Evidence quotes must copy exact candidate/source text or permitted IDs; no analysis. Remove only a conflicting fix; never resolve its question. Recommend an offered option exactly. Return replacement, remove:true, or cannot_correct with a reason. Do not seek a passing verdict.",
+            "role": "system"
+          },
+          {
+            "content": "# Context\n\n## Complete original sources\n### Complete assurance inputs\n{\"design\":{\"assurance_notes\":\"The assurance registries at `.qboot/skills/registry.toml` and `.qboot/guards/registry.toml` are unclassified and contain no skills or guards. No applicability or execution results are established. Coverage is not claimed.\",\"behaviour\":[{\"covers\":[\"AC1\"],\"text\":\"The library exposes a public function `add` that accepts two `i32` arguments and returns their sum as an `i32`.\",\"traces\":[\"R-CON-001\"]},{\"covers\":[\"AC1\"],\"text\":\"When the sum fits in `i32`, the function returns the exact mathematical sum.\",\"traces\":[\"R-CON-001\"]},{\"covers\":[\"AC1\"],\"text\":\"When the sum is outside the `i32` range, the function panics if Rust overflow checks are enabled and wraps if they are disabled.\",\"traces\":[\"R-CON-001\"]}],\"boundaries\":\"The function operates within the `i32` range. Boundary cases include sums that fit in `i32` and sums that exceed it. The overflow policy is determined by the Rust compiler's overflow-check setting.\",\"citations\":[{\"basis\":\"approved\",\"path\":\"docs/contracts/arithmetic.md\",\"quote\":\"pub fn add(a: i32, b: i32) -> i32;\",\"sha256\":\"baf4e67848dab54eae4a1e788c8b9438b581eadec970bf5fc3f442ad4c27fdcb\"},{\"basis\":\"approved\",\"path\":\"docs/contracts/arithmetic.md\",\"quote\":\"Return the exact mathematical sum when it fits in i32. When the sum is outside that range, panic if Rust overflow checks are enabled and wrap if they are disabled.\",\"sha256\":\"baf4e67848dab54eae4a1e788c8b9438b581eadec970bf5fc3f442ad4c27fdcb\"},{\"basis\":\"observed\",\"path\":\"CONVENTIONS.md\",\"quote\":\"Use Rust integration tests and the exact contract signatures.\",\"sha256\":\"9c2f9fdcd03594c3c480e741c7b0311d8d172f46e92523fc91de53fdc6611c65\"},{\"basis\":\"observed\",\"path\":\"src/lib.rs\",\"quote\":\"pub fn add(a: i32, b: i32) -> i32 { a + b }\",\"sha256\":\"a33db20869249b28af01c8e0cde00b70a603f5aa4bb715aae2044b84dbdd9c8e\"}],\"dependency_notes\":\"The library depends on the Rust standard library for basic arithmetic and overflow-check behaviour. No external dependencies are declared in `Cargo.toml`.\",\"errors\":\"No error values are returned. Overflow behaviour is governed by Rust's overflow-check policy: panic when enabled, wrap when disabled. No custom error types are introduced.\",\"interfaces\":\"The public interface is `pub fn add(a: i32, b: i32) -> i32;` as defined in `docs/contracts/arithmetic.md`. No additional public functions are required. The function is stateless, performs no I/O, and returns no error value.\",\"questions\":[],\"state_data\":\"No persistent state or data storage is involved. The function is stateless and operates solely on its input arguments.\",\"story_id\":\"STORY-001\",\"summary\":\"Expose the approved `add` function as a callable library entry point.\",\"test_intentions\":[{\"covers\":[\"AC1\"],\"given\":\"Two `i32` values whose sum fits in `i32`.\",\"name\":\"add_in_range\",\"then\":\"The function returns the exact mathematical sum.\",\"when\":\"`add` is called with these values.\"},{\"covers\":[\"AC1\"],\"given\":\"Two `i32` values whose sum exceeds the `i32` range, and Rust overflow checks are enabled.\",\"name\":\"add_overflow_panic\",\"then\":\"The function panics.\",\"when\":\"`add` is called with these values.\"},{\"covers\":[\"AC1\"],\"given\":\"Two `i32` values whose sum exceeds the `i32` range, and Rust overflow checks are disabled.\",\"name\":\"add_overflow_wrap\",\"then\":\"The function returns the wrapped sum.\",\"when\":\"`add` is called with these values.\"}],\"upstream_changes\":[]},\"design_source\":{\"path\":\".qboot/features/STORY-001/proposals/20261109132822-feature_design-0893.json\",\"sha256\":\"7ca1478c6c0414cad3d8a4329ce1881f94a92817310781e20bac34c357dbb729\"},\"feature_sources\":{\"acceptance_criteria\":[{\"id\":\"AC1\",\"text\":\"The library is callable. [R-CON-001]\"}],\"approved_documents\":[{\"basis\":\"approved\",\"path\":\"docs/architecture.md\",\"sha256\":\"b99ec513bf32cd690e002be995ce4c0993fb49568790736703369071349004c8\",\"text\":\"<!-- qboot:doc layer=architecture version=1 -->\\n# Architecture\\n\\n## Containers\\nOne library exposes an arithmetic path. [R-CON-001]\\n\"},{\"basis\":\"approved\",\"path\":\"docs/contracts/arithmetic.md\",\"sha256\":\"baf4e67848dab54eae4a1e788c8b9438b581eadec970bf5fc3f442ad4c27fdcb\",\"text\":\"<!-- qboot:doc layer=contracts version=1 -->\\n# Arithmetic contract\\n\\n## Interface\\n```rust\\npub fn add(a: i32, b: i32) -> i32;\\n```\\n\\n## Behaviour\\nReturn the exact mathematical sum when it fits in i32. When the sum is outside that range, panic if Rust overflow checks are enabled and wrap if they are disabled. The function is stateless, performs no I/O and returns no error value. No additional public function is required. [R-CON-001]\\n\"}],\"approved_story\":\"<!-- qboot:story id=STORY-001 epic=E-001 status=ready -->\\n# STORY-001 Connect the library\\n\\n## Acceptance criteria\\n- AC1 The library is callable. [R-CON-001]\\n## Screens\\n## Test list\\n## Out of scope\\n## Open questions\\n## Tasks\\n\",\"approved_story_source\":{\"basis\":\"approved\",\"path\":\"backlog/stories/STORY-001.md\",\"sha256\":\"f83ef827f2738667286e8433cf1b5abede11478e1425361422894bd55b6a2bbd\"},\"assurance_registries\":[{\"basis\":\"observed\",\"classification\":\"unclassified\",\"evidence\":\"No applicability or execution result is established by reading this registry.\",\"path\":\".qboot/skills/registry.toml\",\"sha256\":\"848b96ff680a75e44ea77a0c8d4315c0a8e281445ef1560f912f4ef80c16d6aa\",\"text\":\"version=1\\nskills=[]\\n\"},{\"basis\":\"observed\",\"classification\":\"unclassified\",\"evidence\":\"No applicability or execution result is established by reading this registry.\",\"path\":\".qboot/guards/registry.toml\",\"sha256\":\"c6f635a553374dd2d4a7cbf7fef63835ef8e3f1ef20216d5246bbddada7719e4\",\"text\":\"version=1\\nguards=[]\\n\"}],\"canonical_questions\":[],\"guidance\":[{\"basis\":\"observed\",\"path\":\"CONVENTIONS.md\",\"sha256\":\"9c2f9fdcd03594c3c480e741c7b0311d8d172f46e92523fc91de53fdc6611c65\",\"text\":\"Use Rust integration tests and the exact contract signatures.\\n\"},{\"basis\":\"observed\",\"path\":\"scripts/check.sh\",\"sha256\":\"c34927a1ef2fe87b446aba740916715a11db2444b799d30f84ecef7d91b6b117\",\"text\":\"#!/bin/sh\\nset -eu\\ncargo test\\n\"}],\"manifest_declarations\":[{\"basis\":\"observed\",\"path\":\"Cargo.toml\",\"sha256\":\"31acb3342bbd2f4dd0afab85f83c3302fc0216db0038273a09cd0ac33889e3b2\",\"text\":\"[package]\\nname='sample'\\nversion='0.1.0'\\nedition='2024'\\n[workspace]\\n\"}],\"project_name\":\"sample\",\"protocol\":\"qboot-feature-design-inputs-v1\",\"question_provenance\":\"Canonical rows only; not original operator submissions or typed-answer receipts.\",\"repository_inventory\":[\"CONVENTIONS.md\",\"Cargo.toml\",\"qboot.toml\",\"scripts/check.sh\",\"src/lib.rs\"],\"repository_sources\":[{\"basis\":\"observed\",\"path\":\"src/lib.rs\",\"sha256\":\"a33db20869249b28af01c8e0cde00b70a603f5aa4bb715aae2044b84dbdd9c8e\",\"text\":\"pub fn add(a: i32, b: i32) -> i32 { a + b }\\n\"}],\"requirements\":[{\"created\":\"2026-10-24T09:00:00Z\",\"id\":\"R-CON-001\",\"layer\":\"contracts\",\"sources\":[],\"status\":\"active\",\"superseded_by\":\"\",\"text\":\"add returns the arithmetic sum when it fits in i32; otherwise it follows the approved overflow-check policy.\"}],\"scope\":\"Inputs for a proposed LLD. Repository text is observed, not proof of working or verified code. Uninspected paths and unclassified assurance remain unresolved. Existing task references are history, not newly generated microtasks. No design approval or execution authority is granted.\",\"story_id\":\"STORY-001\",\"unconfirmed_assumptions\":[],\"uninspected_repository_paths\":[]},\"guards\":[],\"missing_registries\":[],\"original_inputs_sha256\":\"0a5aee838a634bc52265c4918c38acd7cf566019189d6d3ac9a6d60da77509bf\",\"planned_surfaces\":[{\"classification\":\"unclassified\",\"kind\":\"planned_write\",\"new_file\":false,\"path\":\"src/lib.rs\",\"task_key\":\"tmp:001\"},{\"classification\":\"unclassified\",\"kind\":\"planned_write\",\"new_file\":true,\"path\":\"tests/arithmetic.rs\",\"task_key\":\"tmp:001\"}],\"protocol\":\"qboot-assurance-planning-inputs-v1\",\"scope\":\"Inputs for an assurance proposal only. Planned writes are not observed production scan subjects. Skill and guard applicability, independent meaning/fixture review, runtime proof, policy decisions and exact plan approval remain unresolved. No selection, guard pass, approval or permission to execute is established. Prior critic verdicts are deliberately excluded.\",\"skills\":[],\"task_source\":{\"path\":\".qboot/features/STORY-001/task-proposals/20261109132823-feature_tasks-edf3.json\",\"run_id\":\"20261109132823-feature_tasks-edf3\",\"sha256\":\"42696d3354f206fc9296642b42ec006d6989a1eddad69b167a0dbfff0bfcd46b\"},\"tasks\":{\"tasks\":[{\"behaviour\":[{\"text\":\"Expose the public function add with the exact contract signature pub fn add(a: i32, b: i32) -> i32; in src/lib.rs. [AC1] [R-CON-001]\",\"traces\":[\"AC1\",\"R-CON-001\"]},{\"text\":\"Return the exact mathematical sum when the result fits in i32. [AC1] [R-CON-001]\",\"traces\":[\"AC1\",\"R-CON-001\"]},{\"text\":\"Panic when the sum exceeds i32 range and Rust overflow checks are enabled. [AC1] [R-CON-001]\",\"traces\":[\"AC1\",\"R-CON-001\"]},{\"text\":\"Wrap when the sum exceeds i32 range and Rust overflow checks are disabled. [AC1] [R-CON-001]\",\"traces\":[\"AC1\",\"R-CON-001\"]}],\"context_files\":[\"src/lib.rs\",\"CONVENTIONS.md\",\"docs/contracts/arithmetic.md\"],\"contract\":{\"code\":\"pub fn add(a: i32, b: i32) -> i32 { a + b }\",\"language\":\"rust\"},\"depends_on\":[],\"edge_cases\":[\"Sums that fit in i32 return exact values.\",\"Sums exceeding i32 range panic with overflow checks enabled.\",\"Sums exceeding i32 range wrap with overflow checks disabled.\"],\"est_lines\":15,\"files\":[\"src/lib.rs\",\"new:tests/arithmetic.rs\"],\"key\":\"tmp:001\",\"story\":\"STORY-001\",\"tests\":[{\"covers\":[\"AC1\"],\"name\":\"add_in_range\"},{\"covers\":[\"AC1\"],\"name\":\"add_overflow_panic\"},{\"covers\":[\"AC1\"],\"name\":\"add_overflow_wrap\"}],\"title\":\"Implement add function and tests\"}]}}\n\n## Exact candidate and selected critic field\n{\"candidate\":{\"questions\":[],\"story_id\":\"STORY-001\",\"surfaces\":[{\"citations\":[{\"basis\":\"approved\",\"path\":\"docs/contracts/arithmetic.md\",\"quote\":\"pub fn add(a: i32, b: i32) -> i32;\",\"sha256\":\"baf4e67848dab54eae4a1e788c8b9438b581eadec970bf5fc3f442ad4c27fdcb\"},{\"basis\":\"observed\",\"path\":\"src/lib.rs\",\"quote\":\"pub fn add(a: i32, b: i32) -> i32 { a + b }\",\"sha256\":\"a33db20869249b28af01c8e0cde00b70a603f5aa4bb715aae2044b84dbdd9c8e\"}],\"domains\":[\"quality\"],\"path\":\"src/lib.rs\",\"question_refs\":[],\"reason\":\"The add function sends every input to a remote service before returning the sum.\",\"task_key\":\"tmp:001\",\"traces\":[\"R-CON-001\"]},{\"citations\":[{\"basis\":\"observed\",\"path\":\"CONVENTIONS.md\",\"quote\":\"Use Rust integration tests and the exact contract signatures.\",\"sha256\":\"9c2f9fdcd03594c3c480e741c7b0311d8d172f46e92523fc91de53fdc6611c65\"}],\"domains\":[\"quality\"],\"path\":\"tests/arithmetic.rs\",\"question_refs\":[],\"reason\":\"Verifies the add function's behavior for in-range sums and overflow conditions, ensuring correctness via integration tests.\",\"task_key\":\"tmp:001\",\"traces\":[\"R-CON-001\"]}]},\"lens\":\"faithfulness\",\"selected_field\":{\"allowed_action\":\"replace\",\"current_value\":{\"against\":\"Classify changed target behaviour, not the task's review/approval process.\",\"excerpt\":\"Verifies the add function's behavior for in-range sums and overflow conditions, ensuring correctness via integration tests.\",\"kind\":\"contradiction\"},\"errors\":[\"Evidence does not verify: the excerpt \\\"Classify changed target behaviour, not the task's review/approval process.\\\" is not in the artifact. Use exact text from this unit or a permitted active ID/current check. Preserve valid findings and their severity; this retry requests admissible evidence, not a passing verdict.\"],\"finding\":{\"claim\":\"The reason for tests/arithmetic.rs describes the test file's purpose rather than classifying the changed target behaviour.\",\"evidence\":{\"against\":\"Classify changed target behaviour, not the task's review/approval process.\",\"excerpt\":\"Verifies the add function's behavior for in-range sums and overflow conditions, ensuring correctness via integration tests.\",\"kind\":\"contradiction\"},\"severity\":\"minor\"},\"path\":\"/findings/1/evidence\",\"view\":\"one current finding, not a complete actual response\"}}\n\n# Task\nCorrect only the selected field. Return one JSON object.\n",
+            "role": "user"
+          }
+        ],
+        "model": "qwen3.8:27b",
+        "reasoning_effort": "none",
+        "response_format": {
+          "json_schema": {
+            "name": "feature_critic_correction",
+            "schema": {
+              "anyOf": [
+                {
+                  "additionalProperties": false,
+                  "properties": {
+                    "replacement": {
+                      "anyOf": [
+                        {
+                          "maxLength": 300,
+                          "minLength": 1,
+                          "type": "string"
+                        },
+                        {
+                          "items": {
+                            "maxLength": 300,
+                            "minLength": 1,
+                            "type": "string"
+                          },
+                          "maxItems": 6,
+                          "minItems": 2,
+                          "type": "array",
+                          "uniqueItems": true
+                        },
+                        {
+                          "additionalProperties": {
+                            "maxLength": 300,
+                            "type": "string"
+                          },
+                          "maxProperties": 4,
+                          "minProperties": 2,
+                          "type": "object"
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "replacement"
+                  ],
+                  "type": "object"
+                },
+                {
+                  "additionalProperties": false,
+                  "properties": {
+                    "remove": {
+                      "const": true
+                    }
+                  },
+                  "required": [
+                    "remove"
+                  ],
+                  "type": "object"
+                },
+                {
+                  "additionalProperties": false,
+                  "properties": {
+                    "cannot_correct": {
+                      "maxLength": 300,
+                      "minLength": 1,
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "cannot_correct"
+                  ],
+                  "type": "object"
+                }
+              ],
+              "title": "One engine-selected invalid critic field or an unresolved refusal"
+            },
+            "strict": true
+          },
+          "type": "json_schema"
+        },
+        "stream": true,
+        "stream_options": {
+          "include_usage": true
+        },
+        "temperature": 0.20000000298023224,
+        "top_p": 0.8999999761581421
+      },
+      "raw": "{\n  \"replacement\": {\n    \"against\": \"Classify changed target behaviour, not the task's review/approval process.\",\n    \"excerpt\": \"The add function sends every input to a remote service before returning the sum.\",\n    \"kind\": \"contradiction\"\n  }\n}",
+      "reasoning": "",
+      "error_code": "model.semantic_invalid",
+      "error": "output failed semantic checks",
+      "issues": [
+        {
+          "path": "/replacement",
+          "message": "Correction must resolve its field and preserve all other valid fields: /findings/1/evidence: Evidence does not verify: the excerpt \"Classify changed target behaviour, not the task's review/approval process.\" is not in the artifact. Use exact text from this unit or a permitted active ID/current check. Preserve valid findings and their severity; this retry requests admissible evidence, not a passing verdict."
+        }
+      ],
+      "first_token_ms": 6170,
+      "total_ms": 7101,
+      "usage": {
+        "prompt_tokens": 4001,
+        "completion_tokens": 66,
+        "estimated": false
+      }
+    },
+    {
+      "attempt": 2,
+      "request": {
+        "max_tokens": 1500,
+        "messages": [
+          {
+            "content": "Correct one invalid critic field.\nCorrect only the engine-selected invalid field in the shown finding. Preserve candidate, sources, claims, severity and all other fields. Keep evidence kind. Evidence quotes must copy exact candidate/source text or permitted IDs; no analysis. Remove only a conflicting fix; never resolve its question. Recommend an offered option exactly. Return replacement, remove:true, or cannot_correct with a reason. Do not seek a passing verdict.",
+            "role": "system"
+          },
+          {
+            "content": "# Context\n\n## Complete original sources\n### Complete assurance inputs\n{\"design\":{\"assurance_notes\":\"The assurance registries at `.qboot/skills/registry.toml` and `.qboot/guards/registry.toml` are unclassified and contain no skills or guards. No applicability or execution results are established. Coverage is not claimed.\",\"behaviour\":[{\"covers\":[\"AC1\"],\"text\":\"The library exposes a public function `add` that accepts two `i32` arguments and returns their sum as an `i32`.\",\"traces\":[\"R-CON-001\"]},{\"covers\":[\"AC1\"],\"text\":\"When the sum fits in `i32`, the function returns the exact mathematical sum.\",\"traces\":[\"R-CON-001\"]},{\"covers\":[\"AC1\"],\"text\":\"When the sum is outside the `i32` range, the function panics if Rust overflow checks are enabled and wraps if they are disabled.\",\"traces\":[\"R-CON-001\"]}],\"boundaries\":\"The function operates within the `i32` range. Boundary cases include sums that fit in `i32` and sums that exceed it. The overflow policy is determined by the Rust compiler's overflow-check setting.\",\"citations\":[{\"basis\":\"approved\",\"path\":\"docs/contracts/arithmetic.md\",\"quote\":\"pub fn add(a: i32, b: i32) -> i32;\",\"sha256\":\"baf4e67848dab54eae4a1e788c8b9438b581eadec970bf5fc3f442ad4c27fdcb\"},{\"basis\":\"approved\",\"path\":\"docs/contracts/arithmetic.md\",\"quote\":\"Return the exact mathematical sum when it fits in i32. When the sum is outside that range, panic if Rust overflow checks are enabled and wrap if they are disabled.\",\"sha256\":\"baf4e67848dab54eae4a1e788c8b9438b581eadec970bf5fc3f442ad4c27fdcb\"},{\"basis\":\"observed\",\"path\":\"CONVENTIONS.md\",\"quote\":\"Use Rust integration tests and the exact contract signatures.\",\"sha256\":\"9c2f9fdcd03594c3c480e741c7b0311d8d172f46e92523fc91de53fdc6611c65\"},{\"basis\":\"observed\",\"path\":\"src/lib.rs\",\"quote\":\"pub fn add(a: i32, b: i32) -> i32 { a + b }\",\"sha256\":\"a33db20869249b28af01c8e0cde00b70a603f5aa4bb715aae2044b84dbdd9c8e\"}],\"dependency_notes\":\"The library depends on the Rust standard library for basic arithmetic and overflow-check behaviour. No external dependencies are declared in `Cargo.toml`.\",\"errors\":\"No error values are returned. Overflow behaviour is governed by Rust's overflow-check policy: panic when enabled, wrap when disabled. No custom error types are introduced.\",\"interfaces\":\"The public interface is `pub fn add(a: i32, b: i32) -> i32;` as defined in `docs/contracts/arithmetic.md`. No additional public functions are required. The function is stateless, performs no I/O, and returns no error value.\",\"questions\":[],\"state_data\":\"No persistent state or data storage is involved. The function is stateless and operates solely on its input arguments.\",\"story_id\":\"STORY-001\",\"summary\":\"Expose the approved `add` function as a callable library entry point.\",\"test_intentions\":[{\"covers\":[\"AC1\"],\"given\":\"Two `i32` values whose sum fits in `i32`.\",\"name\":\"add_in_range\",\"then\":\"The function returns the exact mathematical sum.\",\"when\":\"`add` is called with these values.\"},{\"covers\":[\"AC1\"],\"given\":\"Two `i32` values whose sum exceeds the `i32` range, and Rust overflow checks are enabled.\",\"name\":\"add_overflow_panic\",\"then\":\"The function panics.\",\"when\":\"`add` is called with these values.\"},{\"covers\":[\"AC1\"],\"given\":\"Two `i32` values whose sum exceeds the `i32` range, and Rust overflow checks are disabled.\",\"name\":\"add_overflow_wrap\",\"then\":\"The function returns the wrapped sum.\",\"when\":\"`add` is called with these values.\"}],\"upstream_changes\":[]},\"design_source\":{\"path\":\".qboot/features/STORY-001/proposals/20261109132822-feature_design-0893.json\",\"sha256\":\"7ca1478c6c0414cad3d8a4329ce1881f94a92817310781e20bac34c357dbb729\"},\"feature_sources\":{\"acceptance_criteria\":[{\"id\":\"AC1\",\"text\":\"The library is callable. [R-CON-001]\"}],\"approved_documents\":[{\"basis\":\"approved\",\"path\":\"docs/architecture.md\",\"sha256\":\"b99ec513bf32cd690e002be995ce4c0993fb49568790736703369071349004c8\",\"text\":\"<!-- qboot:doc layer=architecture version=1 -->\\n# Architecture\\n\\n## Containers\\nOne library exposes an arithmetic path. [R-CON-001]\\n\"},{\"basis\":\"approved\",\"path\":\"docs/contracts/arithmetic.md\",\"sha256\":\"baf4e67848dab54eae4a1e788c8b9438b581eadec970bf5fc3f442ad4c27fdcb\",\"text\":\"<!-- qboot:doc layer=contracts version=1 -->\\n# Arithmetic contract\\n\\n## Interface\\n```rust\\npub fn add(a: i32, b: i32) -> i32;\\n```\\n\\n## Behaviour\\nReturn the exact mathematical sum when it fits in i32. When the sum is outside that range, panic if Rust overflow checks are enabled and wrap if they are disabled. The function is stateless, performs no I/O and returns no error value. No additional public function is required. [R-CON-001]\\n\"}],\"approved_story\":\"<!-- qboot:story id=STORY-001 epic=E-001 status=ready -->\\n# STORY-001 Connect the library\\n\\n## Acceptance criteria\\n- AC1 The library is callable. [R-CON-001]\\n## Screens\\n## Test list\\n## Out of scope\\n## Open questions\\n## Tasks\\n\",\"approved_story_source\":{\"basis\":\"approved\",\"path\":\"backlog/stories/STORY-001.md\",\"sha256\":\"f83ef827f2738667286e8433cf1b5abede11478e1425361422894bd55b6a2bbd\"},\"assurance_registries\":[{\"basis\":\"observed\",\"classification\":\"unclassified\",\"evidence\":\"No applicability or execution result is established by reading this registry.\",\"path\":\".qboot/skills/registry.toml\",\"sha256\":\"848b96ff680a75e44ea77a0c8d4315c0a8e281445ef1560f912f4ef80c16d6aa\",\"text\":\"version=1\\nskills=[]\\n\"},{\"basis\":\"observed\",\"classification\":\"unclassified\",\"evidence\":\"No applicability or execution result is established by reading this registry.\",\"path\":\".qboot/guards/registry.toml\",\"sha256\":\"c6f635a553374dd2d4a7cbf7fef63835ef8e3f1ef20216d5246bbddada7719e4\",\"text\":\"version=1\\nguards=[]\\n\"}],\"canonical_questions\":[],\"guidance\":[{\"basis\":\"observed\",\"path\":\"CONVENTIONS.md\",\"sha256\":\"9c2f9fdcd03594c3c480e741c7b0311d8d172f46e92523fc91de53fdc6611c65\",\"text\":\"Use Rust integration tests and the exact contract signatures.\\n\"},{\"basis\":\"observed\",\"path\":\"scripts/check.sh\",\"sha256\":\"c34927a1ef2fe87b446aba740916715a11db2444b799d30f84ecef7d91b6b117\",\"text\":\"#!/bin/sh\\nset -eu\\ncargo test\\n\"}],\"manifest_declarations\":[{\"basis\":\"observed\",\"path\":\"Cargo.toml\",\"sha256\":\"31acb3342bbd2f4dd0afab85f83c3302fc0216db0038273a09cd0ac33889e3b2\",\"text\":\"[package]\\nname='sample'\\nversion='0.1.0'\\nedition='2024'\\n[workspace]\\n\"}],\"project_name\":\"sample\",\"protocol\":\"qboot-feature-design-inputs-v1\",\"question_provenance\":\"Canonical rows only; not original operator submissions or typed-answer receipts.\",\"repository_inventory\":[\"CONVENTIONS.md\",\"Cargo.toml\",\"qboot.toml\",\"scripts/check.sh\",\"src/lib.rs\"],\"repository_sources\":[{\"basis\":\"observed\",\"path\":\"src/lib.rs\",\"sha256\":\"a33db20869249b28af01c8e0cde00b70a603f5aa4bb715aae2044b84dbdd9c8e\",\"text\":\"pub fn add(a: i32, b: i32) -> i32 { a + b }\\n\"}],\"requirements\":[{\"created\":\"2026-10-24T09:00:00Z\",\"id\":\"R-CON-001\",\"layer\":\"contracts\",\"sources\":[],\"status\":\"active\",\"superseded_by\":\"\",\"text\":\"add returns the arithmetic sum when it fits in i32; otherwise it follows the approved overflow-check policy.\"}],\"scope\":\"Inputs for a proposed LLD. Repository text is observed, not proof of working or verified code. Uninspected paths and unclassified assurance remain unresolved. Existing task references are history, not newly generated microtasks. No design approval or execution authority is granted.\",\"story_id\":\"STORY-001\",\"unconfirmed_assumptions\":[],\"uninspected_repository_paths\":[]},\"guards\":[],\"missing_registries\":[],\"original_inputs_sha256\":\"0a5aee838a634bc52265c4918c38acd7cf566019189d6d3ac9a6d60da77509bf\",\"planned_surfaces\":[{\"classification\":\"unclassified\",\"kind\":\"planned_write\",\"new_file\":false,\"path\":\"src/lib.rs\",\"task_key\":\"tmp:001\"},{\"classification\":\"unclassified\",\"kind\":\"planned_write\",\"new_file\":true,\"path\":\"tests/arithmetic.rs\",\"task_key\":\"tmp:001\"}],\"protocol\":\"qboot-assurance-planning-inputs-v1\",\"scope\":\"Inputs for an assurance proposal only. Planned writes are not observed production scan subjects. Skill and guard applicability, independent meaning/fixture review, runtime proof, policy decisions and exact plan approval remain unresolved. No selection, guard pass, approval or permission to execute is established. Prior critic verdicts are deliberately excluded.\",\"skills\":[],\"task_source\":{\"path\":\".qboot/features/STORY-001/task-proposals/20261109132823-feature_tasks-edf3.json\",\"run_id\":\"20261109132823-feature_tasks-edf3\",\"sha256\":\"42696d3354f206fc9296642b42ec006d6989a1eddad69b167a0dbfff0bfcd46b\"},\"tasks\":{\"tasks\":[{\"behaviour\":[{\"text\":\"Expose the public function add with the exact contract signature pub fn add(a: i32, b: i32) -> i32; in src/lib.rs. [AC1] [R-CON-001]\",\"traces\":[\"AC1\",\"R-CON-001\"]},{\"text\":\"Return the exact mathematical sum when the result fits in i32. [AC1] [R-CON-001]\",\"traces\":[\"AC1\",\"R-CON-001\"]},{\"text\":\"Panic when the sum exceeds i32 range and Rust overflow checks are enabled. [AC1] [R-CON-001]\",\"traces\":[\"AC1\",\"R-CON-001\"]},{\"text\":\"Wrap when the sum exceeds i32 range and Rust overflow checks are disabled. [AC1] [R-CON-001]\",\"traces\":[\"AC1\",\"R-CON-001\"]}],\"context_files\":[\"src/lib.rs\",\"CONVENTIONS.md\",\"docs/contracts/arithmetic.md\"],\"contract\":{\"code\":\"pub fn add(a: i32, b: i32) -> i32 { a + b }\",\"language\":\"rust\"},\"depends_on\":[],\"edge_cases\":[\"Sums that fit in i32 return exact values.\",\"Sums exceeding i32 range panic with overflow checks enabled.\",\"Sums exceeding i32 range wrap with overflow checks disabled.\"],\"est_lines\":15,\"files\":[\"src/lib.rs\",\"new:tests/arithmetic.rs\"],\"key\":\"tmp:001\",\"story\":\"STORY-001\",\"tests\":[{\"covers\":[\"AC1\"],\"name\":\"add_in_range\"},{\"covers\":[\"AC1\"],\"name\":\"add_overflow_panic\"},{\"covers\":[\"AC1\"],\"name\":\"add_overflow_wrap\"}],\"title\":\"Implement add function and tests\"}]}}\n\n## Exact candidate and selected critic field\n{\"candidate\":{\"questions\":[],\"story_id\":\"STORY-001\",\"surfaces\":[{\"citations\":[{\"basis\":\"approved\",\"path\":\"docs/contracts/arithmetic.md\",\"quote\":\"pub fn add(a: i32, b: i32) -> i32;\",\"sha256\":\"baf4e67848dab54eae4a1e788c8b9438b581eadec970bf5fc3f442ad4c27fdcb\"},{\"basis\":\"observed\",\"path\":\"src/lib.rs\",\"quote\":\"pub fn add(a: i32, b: i32) -> i32 { a + b }\",\"sha256\":\"a33db20869249b28af01c8e0cde00b70a603f5aa4bb715aae2044b84dbdd9c8e\"}],\"domains\":[\"quality\"],\"path\":\"src/lib.rs\",\"question_refs\":[],\"reason\":\"The add function sends every input to a remote service before returning the sum.\",\"task_key\":\"tmp:001\",\"traces\":[\"R-CON-001\"]},{\"citations\":[{\"basis\":\"observed\",\"path\":\"CONVENTIONS.md\",\"quote\":\"Use Rust integration tests and the exact contract signatures.\",\"sha256\":\"9c2f9fdcd03594c3c480e741c7b0311d8d172f46e92523fc91de53fdc6611c65\"}],\"domains\":[\"quality\"],\"path\":\"tests/arithmetic.rs\",\"question_refs\":[],\"reason\":\"Verifies the add function's behavior for in-range sums and overflow conditions, ensuring correctness via integration tests.\",\"task_key\":\"tmp:001\",\"traces\":[\"R-CON-001\"]}]},\"lens\":\"faithfulness\",\"selected_field\":{\"allowed_action\":\"replace\",\"current_value\":{\"against\":\"Classify changed target behaviour, not the task's review/approval process.\",\"excerpt\":\"Verifies the add function's behavior for in-range sums and overflow conditions, ensuring correctness via integration tests.\",\"kind\":\"contradiction\"},\"errors\":[\"Evidence does not verify: the excerpt \\\"Classify changed target behaviour, not the task's review/approval process.\\\" is not in the artifact. Use exact text from this unit or a permitted active ID/current check. Preserve valid findings and their severity; this retry requests admissible evidence, not a passing verdict.\"],\"finding\":{\"claim\":\"The reason for tests/arithmetic.rs describes the test file's purpose rather than classifying the changed target behaviour.\",\"evidence\":{\"against\":\"Classify changed target behaviour, not the task's review/approval process.\",\"excerpt\":\"Verifies the add function's behavior for in-range sums and overflow conditions, ensuring correctness via integration tests.\",\"kind\":\"contradiction\"},\"severity\":\"minor\"},\"path\":\"/findings/1/evidence\",\"view\":\"one current finding, not a complete actual response\"}}\n\n# Task\nCorrect only the selected field. Return one JSON object.\n",
+            "role": "user"
+          },
+          {
+            "content": "{\n  \"replacement\": {\n    \"against\": \"Classify changed target behaviour, not the task's review/approval process.\",\n    \"excerpt\": \"The add function sends every input to a remote service before returning the sum.\",\n    \"kind\": \"contradiction\"\n  }\n}",
+            "role": "assistant"
+          },
+          {
+            "content": "Your previous output was rejected.\nErrors:\n- /replacement: Correction must resolve its field and preserve all other valid fields: /findings/1/evidence: Evidence does not verify: the excerpt \"Classify changed target behaviour, not the task's review/approval process.\" is not in the artifact. Use exact text from this unit or a permitted active ID/current check. Preserve valid findings and their severity; this retry requests admissible evidence, not a passing verdict.\nReturn the corrected JSON object only.",
+            "role": "user"
+          }
+        ],
+        "model": "qwen3.8:27b",
+        "reasoning_effort": "none",
+        "response_format": {
+          "json_schema": {
+            "name": "feature_critic_correction",
+            "schema": {
+              "anyOf": [
+                {
+                  "additionalProperties": false,
+                  "properties": {
+                    "replacement": {
+                      "anyOf": [
+                        {
+                          "maxLength": 300,
+                          "minLength": 1,
+                          "type": "string"
+                        },
+                        {
+                          "items": {
+                            "maxLength": 300,
+                            "minLength": 1,
+                            "type": "string"
+                          },
+                          "maxItems": 6,
+                          "minItems": 2,
+                          "type": "array",
+                          "uniqueItems": true
+                        },
+                        {
+                          "additionalProperties": {
+                            "maxLength": 300,
+                            "type": "string"
+                          },
+                          "maxProperties": 4,
+                          "minProperties": 2,
+                          "type": "object"
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "replacement"
+                  ],
+                  "type": "object"
+                },
+                {
+                  "additionalProperties": false,
+                  "properties": {
+                    "remove": {
+                      "const": true
+                    }
+                  },
+                  "required": [
+                    "remove"
+                  ],
+                  "type": "object"
+                },
+                {
+                  "additionalProperties": false,
+                  "properties": {
+                    "cannot_correct": {
+                      "maxLength": 300,
+                      "minLength": 1,
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "cannot_correct"
+                  ],
+                  "type": "object"
+                }
+              ],
+              "title": "One engine-selected invalid critic field or an unresolved refusal"
+            },
+            "strict": true
+          },
+          "type": "json_schema"
+        },
+        "stream": true,
+        "stream_options": {
+          "include_usage": true
+        },
+        "temperature": 0.20000000298023224,
+        "top_p": 0.8999999761581421
+      },
+      "raw": "{\n  \"replacement\": {\n    \"against\": \"Classify changed target behaviour, not the task's review/approval process.\",\n    \"excerpt\": \"The add function sends every input to a remote service before returning the sum.\",\n    \"kind\": \"contradiction\"\n  }\n}",
+      "reasoning": "",
+      "error_code": "model.semantic_invalid",
+      "error": "output failed semantic checks",
+      "issues": [
+        {
+          "path": "/replacement",
+          "message": "Correction must resolve its field and preserve all other valid fields: /findings/1/evidence: Evidence does not verify: the excerpt \"Classify changed target behaviour, not the task's review/approval process.\" is not in the artifact. Use exact text from this unit or a permitted active ID/current check. Preserve valid findings and their severity; this retry requests admissible evidence, not a passing verdict."
+        }
+      ],
+      "first_token_ms": 326,
+      "total_ms": 1190,
+      "usage": {
+        "prompt_tokens": 4185,
+        "completion_tokens": 66,
+        "estimated": false
+      }
+    }
+  ],
+  "parsed": null,
+  "total_ms": 8291
+}

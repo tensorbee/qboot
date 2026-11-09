@@ -1,0 +1,16 @@
+{
+  "classification_stage": true,
+  "elapsed_ms": 38201,
+  "result": {
+    "ok": {
+      "hash": "187e2e9e4b586b363818a156216350af01f243497a5243159535701f071e9e7b",
+      "path": ".qboot/features/STORY-001/assurance-classifications/20261109132827-feature_assurance_classification-1d74.json",
+      "reviewed": false,
+      "runId": "20261109132827-feature_assurance_classification-1d74",
+      "story": "STORY-001",
+      "type": "feature_assurance_classifications_proposed"
+    }
+  },
+  "timed_out": false,
+  "workflow": "ProposeFeatureDesign then ProposeFeatureTasks only for a reviewed, question-free, current design; optional full assurance or smaller surface classifications from reviewed tasks; no plan approval or code execution"
+}

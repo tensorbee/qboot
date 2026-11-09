@@ -19,7 +19,8 @@ production defaults unchanged. No new live correction/question or whole-feature
 success is claimed. Accepted coding helpers remain six; generation/typed activation
 stays off; original SMTP pilot stays stopped.
 
-Next: a labelled live negative calibration and the [assurance composition design](research/assurance-composition-next-unit-20261109.md),
+The [negative calibration](research/qwen-negative-classification-20261109-2/independent-assessment.json) detected the planted contradiction but stopped unreviewed on extra invalid findings. No clean negative-completion or blocking-detection result is claimed.
+Next: the [assurance composition design](research/assurance-composition-next-unit-20261109.md),
 then applicability/proof, verification modes, qualified execution, plans and sprint
 closure. Typed intake/lifecycle/cited synthesis and whole-feature/platform evidence
 remain. Older narratives below do not supersede current state or authorize replaying

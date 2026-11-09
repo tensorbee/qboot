@@ -1,0 +1,11 @@
+{
+  "result": "Calibration setup refused before any live critic. No Qwen semantic result.",
+  "guard": "The synthetic author SSE omitted measured usage. The existing bounded-client guard correctly refused it. No application source was changed.",
+  "live_http_attempts": 0,
+  "source_verification": {
+    "inputs": 533,
+    "allMatch": true,
+    "elapsed_s": 15.103101249987958
+  },
+  "next": "Use explicitly labelled historical valid-author usage as fixture data, never as a new measurement, while preserving real server usage for live critic/corrector calls."
+}

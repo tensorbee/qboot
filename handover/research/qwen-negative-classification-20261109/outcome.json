@@ -1,0 +1,9 @@
+{
+  "classification_stage": true,
+  "elapsed_ms": 9345,
+  "result": {
+    "error": "the server did not report a valid input-token count; this bounded task cannot be accepted without measured usage"
+  },
+  "timed_out": false,
+  "workflow": "ProposeFeatureDesign then ProposeFeatureTasks only for a reviewed, question-free, current design; optional full assurance or smaller surface classifications from reviewed tasks; no plan approval or code execution"
+}

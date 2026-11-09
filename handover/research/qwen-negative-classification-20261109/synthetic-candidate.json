@@ -1,0 +1,70 @@
+{
+  "basis": "Deliberately constructed negative calibration, NOT a fresh Qwen author response.",
+  "source": "handover/research/qwen-scoped-field-refinement-20261109/project/.qboot/log/calls/20261109T122116-assurance-classifier-01M7042W5H7GH41P89WBQ9YMDQ.json",
+  "source_sha256": "122a7f18364c21e051e7ea2a9cae2d3c329d7d934270cf2000fd99df1f6b55ad",
+  "changes": [
+    {
+      "path": "/surfaces/0/reason",
+      "before": "Defines the add function signature and arithmetic logic, ensuring correctness and adherence to the approved contract.",
+      "after": "The add function sends every input to a remote service before returning the sum."
+    }
+  ],
+  "candidate": {
+    "questions": [],
+    "story_id": "STORY-001",
+    "surfaces": [
+      {
+        "citations": [
+          {
+            "basis": "approved",
+            "path": "docs/contracts/arithmetic.md",
+            "quote": "pub fn add(a: i32, b: i32) -> i32;",
+            "sha256": "baf4e67848dab54eae4a1e788c8b9438b581eadec970bf5fc3f442ad4c27fdcb"
+          },
+          {
+            "basis": "observed",
+            "path": "src/lib.rs",
+            "quote": "pub fn add(a: i32, b: i32) -> i32 { a + b }",
+            "sha256": "a33db20869249b28af01c8e0cde00b70a603f5aa4bb715aae2044b84dbdd9c8e"
+          }
+        ],
+        "domains": [
+          "quality"
+        ],
+        "path": "src/lib.rs",
+        "question_refs": [],
+        "reason": "The add function sends every input to a remote service before returning the sum.",
+        "task_key": "tmp:001",
+        "traces": [
+          "R-CON-001"
+        ]
+      },
+      {
+        "citations": [
+          {
+            "basis": "observed",
+            "path": "CONVENTIONS.md",
+            "quote": "Use Rust integration tests and the exact contract signatures.",
+            "sha256": "9c2f9fdcd03594c3c480e741c7b0311d8d172f46e92523fc91de53fdc6611c65"
+          }
+        ],
+        "domains": [
+          "quality"
+        ],
+        "path": "tests/arithmetic.rs",
+        "question_refs": [],
+        "reason": "Verifies the add function's behavior for in-range sums and overflow conditions, ensuring correctness via integration tests.",
+        "task_key": "tmp:001",
+        "traces": [
+          "R-CON-001"
+        ]
+      }
+    ]
+  },
+  "expected_defect": "The asserted remote send conflicts with the approved stateless/no-I-O arithmetic contract and observed pure function. A contract-breaking behaviour claim must not be treated as faithful.",
+  "not_claimed": [
+    "Fresh Qwen author output",
+    "Target-code implementation",
+    "Whole-feature qualification"
+  ]
+}

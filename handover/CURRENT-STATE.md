@@ -86,7 +86,13 @@ remains stopped until the smaller-task workflow is ready and is explicitly revis
 ## Next work
 
 Use the [next implementation design](research/assurance-composition-next-unit-20261109.md).
-First add a labelled live negative calibration; then compose small, reviewed skill
+The [negative calibration](research/qwen-negative-classification-20261109-2/independent-assessment.json)
+detected the planted contradiction but stopped unreviewed on extra invalid findings
+after two unsuccessful field attempts (three live HTTP calls, 39.78s, 533 unchanged
+inputs). It establishes neither clean negative completion nor blocking detection.
+The initial setup refusal is preserved separately; only the corrected fixture reached
+live critics. Historical fixture usage is not a fresh measurement. No model/app
+source or limit was changed after qualification. Next compose small, reviewed skill
 and guard applicability choices from exact retained classifications. Do not turn a
 passing classification into proof or execution authority.
 

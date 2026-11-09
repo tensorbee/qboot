@@ -1,0 +1,70 @@
+{
+  "scope": "One deliberate synthetic negative calibration of fresh local-Qwen classification review, not an author/code/full-feature qualification.",
+  "source_verification": {
+    "inputs": 533,
+    "allMatch": true,
+    "elapsed_s": 39.78082320801332
+  },
+  "proxy_summary": {
+    "replay_attempts": 15,
+    "live_http_attempts": 3,
+    "synthetic_author_attempts": 1,
+    "intentional_stop_attempts": 0,
+    "unconsumed_parent_attempts": 0,
+    "errors": []
+  },
+  "actual_calls": [
+    {
+      "path": "project/.qboot/log/calls/20261109T132831-assurance-classification-reviewer-01M707Y0Y9E0WG9T9FRS2692XJ.json",
+      "sha256": "69c8949db975511d94e90d6e091db2ac2d1614532a2690589be3af3a351d3c8a",
+      "role": "assurance-classification-reviewer",
+      "status": "ok",
+      "actual_http_attempts": 1,
+      "measured_prompt_tokens": [
+        3862
+      ]
+    },
+    {
+      "path": "project/.qboot/log/calls/20261109T132847-assurance-critic-corrector-01M707YGAD5CVHEJHT2Z163XDX.json",
+      "sha256": "3914da0136dfc0cbe0eada7a715f825a27dd01f02f56ae6a16259e3b516f6ff7",
+      "role": "assurance-critic-corrector",
+      "status": "failed",
+      "actual_http_attempts": 2,
+      "measured_prompt_tokens": [
+        4001,
+        4185
+      ]
+    }
+  ],
+  "result": "The critic detected the planted contract contradiction as major, but mixed it with invalid/unsupported additional findings. Both correction attempts failed admission; the Engine stopped unreviewed.",
+  "independent_findings": [
+    {
+      "index": 0,
+      "assessment": "Genuine contradiction. The remote send assertion conflicts with the literal approved stateless/no-I-O contract. Both evidence quotations are exact. The model assigned major, not blocking; no severity was rewritten."
+    },
+    {
+      "index": 1,
+      "assessment": "Unsupported objection to an unchanged test-quality reason. The against text is an engine review instruction, not a candidate/source fact. It does not establish a contradiction; core admission correctly rejects it."
+    },
+    {
+      "index": 2,
+      "assessment": "A test covers AC1 while a surface cites R-CON-001. These different arrays do not by themselves establish a contradiction or a normative requirement to copy every test cover ID into each classification row. Applicability of this finding is not established."
+    },
+    {
+      "index": 3,
+      "assessment": "Same unsupported required-trace inference for src/lib.rs; exact array text alone is insufficient semantic evidence."
+    }
+  ],
+  "correction_assessment": "Both actual field replies preserved the invalid instruction quote and substituted the remote-send excerpt from another surface. The invalid selected field remained unresolved. All complete live calls fit the cap (actual prompts 3862,4001,4185); this was semantic failure, not an input-cap failure. No completed critic/refinement record was invented, no candidate repair was called and no finding was withdrawn to get a pass.",
+  "usage_provenance": "Fifteen historical parent attempts and one synthetic author response use explicitly labelled historical usage fixtures. These counts are not new author/parent measurements. Only the three live critic/corrector attempts have fresh server usage.",
+  "not_claimed": [
+    "Clean negative critic completion",
+    "Blocking severity detection",
+    "Live author result",
+    "Whole-feature Qwen-only execution",
+    "Statistical reliability",
+    "New coding helper or plan/proof/promotion authority"
+  ],
+  "runtime_unloaded": true,
+  "M11_complete": false
+}
