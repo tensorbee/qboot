@@ -1,0 +1,23 @@
+{
+  "source_checkpoint": "efdde89fd82a15a1959e554e9addc7816b44675e",
+  "qualified": false,
+  "M11_complete": false,
+  "previous_fully_qualified_source": "331fa323e2a2a4cdde7c39575dbf5e0a774c0ea9",
+  "pending_operator_choice": "handover/research/applicability-correctness-admission-20261109.md",
+  "options": [
+    "Independent evidence-bound meaning checks before new applicability decisions are used (recommended).",
+    "Every admitted major triggers repair only in new applicability stages.",
+    "Manual approval of every flagged applicability decision."
+  ],
+  "do_not_assume_answer": true,
+  "owned_build_test_model_active": false,
+  "next": [
+    "Consume the operator choice before changing applicability admission; preserve legacy thresholds and original findings/severity.",
+    "Implement and negatively calibrate the chosen new gate under unchanged sources, retry and6000-token limits.",
+    "Regenerate extractor/bindings/receipt hashes after final core changes; audit fixtures and actual image diffs.",
+    "Renew current-source guard proofs, full CI/native/platform evidence, and continue remaining M11 authorities."
+  ],
+  "validation_scope": "Targeted only; no new full CI/native/whole-feature qualification. Exact evidence is linked from CURRENT-STATE.md.",
+  "qwen_code_contribution": "Actual raw function adopted after primary source review; original developer-client trial remains failed, accepted helper count remains six.",
+  "cleanup": "69,955,616 logical bytes unlinked from two completed diagnostic executables; physical reclaim not measured. Docker candidates absent, only active worktree, stopped pilot/evidence preserved."
+}
