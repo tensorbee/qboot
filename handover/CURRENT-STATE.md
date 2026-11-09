@@ -1,144 +1,149 @@
 # M11 current state — 9 November 2026
 
-Unqualified continuation after the saved checkpoint: smaller assurance surface
-classifications are being implemented. See [active work](work-in-progress/assurance-classification/RESUME-STATE.md).
-The validation below applies to the saved source commit, not these later edits.
-
-M11 is open. Qualified application source: `05f946abda5928c560938f76fe981e8200b640f3` (`05f946a`).
+M11 is open. Qualified application source: `7e0d53c8e1010a7f888a8db71502f4e290f4c54e` (`7e0d53c`).
 Branch: `m11-feature-design-proposals`. Local commits are authorized; push, merge,
-tag and a refreshed transfer bundle are separate actions.
+tag and a refreshed transfer bundle remain separate actions. No build, test or
+model process is active at this checkpoint.
 
-Read this file first. Earlier checkpoint narratives remain in the other handovers
-for history; they do not supersede this state or authorize replaying old commands.
-No build, test or model process is active at this checkpoint.
+Read this file first. Historical narratives do not supersede it or authorize
+replaying old commands. Previous qualified source: `05f946a`.
 
 ## What is qualified
 
-Private feature task proposals use dedicated planner, repairer and reviewer prompts.
-All complete serialized author, critic, repair and output-retry requests enforce the
-unchanged 6,000-token input cap, including schema and history. Custom prompts cannot
-omit required source, candidate, failure or history slots. Task proposals check
-estimated limits, exact planned test identities/ownership, dependencies and source
-freshness; they do not establish actual executed line counts or test results.
+Private assurance classification proposals consume the exact retained feature design
+and task versions, with every original source and planned task/path. They classify
+surfaces, bind citations and active traces, and frame questions. They grant no skill
+selection, guard coverage, proof, promotion, plan approval or execution authority.
+The typed command is internal; no unfinished UI action was added.
 
-Private task format v2 retains full original inputs and the exact lossless model
-representation. Only duplicate engine indexes are omitted from model text; normative
-source content stays intact. Reopening checks both representations, the planner on
-the first attempt, the dedicated repairer on later attempts and the engine-owned
-literal-evidence schema. Rehashed role/schema/source substitutions are refused.
+Five blind lenses remain mandatory. Each original question receives two separate
+actual calls: option projection and independent prose/meaning review. Both retain
+full sources and exact question/parent bindings. Prose cannot see projection rulings
+or sibling candidate fields. Actual responses, roles, schemas and call identities
+remain separate from the engine's derived logical assessment. Honest negatives
+retain their severity; invalid evidence retries within existing limits, then stops
+unreviewed. Questions remain unanswered.
 
-Feature critics can quote exact logical JSON string values, including quotation
-marks. JSON escaping no longer causes a genuine quote to be rejected. Candidate
-fields stay separate; source values cannot become candidate excerpts; question
-reviews stay inside their original pointer. Retained replay binds the same source
-views with a versioned rule. No fuzzy matching or arbitrary document unescaping.
+All complete serialized requests, including schema and retry history, enforce the
+unchanged 6,000-token input cap. Canonical private records replay source freshness,
+permissions, exact populations, fixed schemas, distinct calls and both question
+components. Repeated classification candidates stop before further critique;
+retained records cannot claim a passing regrade of unchanged work. Legacy review
+cycle and blocking/advisory policies remain unchanged.
 
-[Full qualification](work-in-progress/feature-planning-qualification-1/qualification.json):
+Dedicated classifier, reviewer, repairer, projector and question-review roles are
+registered. Shorter assurance-review schema descriptions preserve all strict
+validation constraints; a schema-equivalence regression checks this. Task-planner
+guidance now explicitly locates acceptance traces and requires new-file markers.
 
-- 851 unchanged source/configuration/validation inputs; full CI passed in 1,934.8s.
-- Both 529-test core passes succeeded: 460.40s and 455.23s; 23 native guard controls
-  per pass. All 61 UI and 242 browser/performance checks passed.
-- Observed keypress p95: 4ms; scrolling: 60.03fps; maximum DOM rows: 38.
-- 27 deliberate current-source guard mutations failed their independent controls;
-  original bytes were restored exactly. This is developer evidence, not live guard
-  promotion or trusted proof reuse in a managed project.
-- All 45 fixture exports audited; only three new prompt roles, three initialization
-  prompt paths and one schema path are structural additions. Other differences are
-  hashes/key order. Ten Sources PNGs / 20 bands reviewed as exact hash-text changes.
-- The 27.97 MiB macOS app passes strict local ad-hoc signature verification and real
-  embedded PDF (two pages) / DOCX (three paragraphs) jobs. Native GUI interaction,
-  other desktops, general compiler/process-tree execution and distribution signing
-  are outside this evidence.
+## Qualification
+
+[Complete CI/native evidence](work-in-progress/assurance-classification-qualification-3/qualification.json):
+
+- 1,077 unchanged source/configuration/validation inputs; full CI passed in 2,728.9s.
+- Both 531-test core passes succeeded: 563.73s and 563.27s. All 12 classification
+  integration controls passed twice; 23 native guard controls passed per run.
+- All 61 UI and 242 browser/performance checks passed. Keypress p95: 6ms;
+  scrolling: 59.97fps; maximum DOM rows: 38.
+- 40 deliberate current-source guard mutations failed their independent controls;
+  exact original bytes were restored. This is developer validation, not trusted
+  proof reuse or guard promotion in a managed project.
+- All 45 fixture exports audited; eight Sources PNGs / 16 bands reviewed as exact
+  hash-text changes. Assertions, masks and tolerances remain unchanged.
+- The 28.14 MiB macOS app passes strict local ad-hoc signature verification and real
+  embedded PDF (two pages) / DOCX (three paragraphs) jobs. Native GUI, other desktop
+  platforms, general compiler/process-tree execution and distribution remain outside
+  this evidence.
 
 Source manifest SHA256:
-`fb213a5247ef7c34e43a1413435f829610edccdc388eee93c0e3438869394ed7`.
-The manifest records the source predecessor c532ea6; its exact file hashes establish
-what was tested before the new source commit was created.
+`b99c07dce7864af40ce4a26d9122a745afa56b0dbb2d8ac585ca5c78c8c9c5f7`.
+Its predecessor is `f3eb353`; exact file hashes identify the tested source before
+this source commit was created. Both failed whole runs remain immutable: existing
+inventory tests caught unsorted prompt registration, then unsorted schema registration.
+Only registration order was corrected; no schema constraint or test was weakened.
 
 ## Actual Qwen result
 
-[Latest frozen trial](research/qwen-scoped-task-repair-20261109/independent-assessment.json):
-247.179s, 14 call records / 16 logged attempts, 15 with HTTP output; all 494 source
-inputs unchanged. Qwen's dedicated task repair corrected the new-file path marker,
-and all five task critics ran. Gaps rejected two invalid quotations before a
-corrected third. Two real missing overflow-check execution settings remained major
-advisories: existing policy sends only blocking findings to automatic repair.
-A reviewed private draft is not an execution-ready or approved plan.
+[Latest frozen diagnostic](research/qwen-live-classification-compact-annotations-20261109/independent-assessment.json):
+62.58s, 520 unchanged inputs, 15 historical parent response/usage attempts and three
+live classification HTTP attempts. Replayed parents are fixtures, not fresh parent
+measurements or whole-flow qualification. The live author passed mechanical checks;
+faithfulness and gaps critics ran. Literal evidence admission does not establish the
+truth of a critic's argument. Gaps returned an invalid recommendation, conflicting
+fix/question fields and an already-traced missing-ID claim. Its next complete retry
+needed 6,639 tokens and was refused before HTTP. Remaining lenses and question units
+never ran; the draft is unreviewed. Raw responses and independent assessments remain.
 
-Assurance authoring then stopped before HTTP at 7,201 estimated input tokens
-(cap 6,000). No assurance output or target code was generated. No generated design,
-card or target was manually repaired. The owned model allocation was unloaded;
-installed weights remain. Model defaults were not changed by the diagnostic.
+Two fresh all-live parent trials also stopped: task repair needed 6,224 tokens;
+a later task-prose evidence retry needed 6,002. Earlier controlled classifier trials
+and their failures remain separately labelled. No generated target or parent was
+manually corrected to claim success. The owned model allocation was unloaded;
+model defaults and installed weights remain unchanged.
 
 Accepted real-Qwen code helpers: six. Whole-feature Qwen-only qualification: false.
 Production generation and typed-answer activation: off. Original SMTP pilot: stopped
-and unchanged; do not restart it until the smaller-task workflow is ready and the
-operator revisits that choice.
+and unchanged until the smaller-task workflow is ready and the operator revisits it.
 
 ## Continue here
 
-1. Implement [smaller complete assurance units](research/assurance-composition-budget-next-20261109.md).
-   An offline classification-output prototype fits 5,283 estimated tokens with every
-   source/user message unchanged. It is not implementation or an HTTP success.
-   First preserve all original inputs, use small output schemas and enumerate every
-   required unit in the engine. Qualify author, review, repair, retry, composition
-   and retained replay without increasing caps or weakening checks.
-2. Implement [required-obligation preservation](research/contract-obligation-preservation-next-20261109.md).
-   An earlier real LLD repair deleted a required conditional test intention and all
-   five critics accepted it. Exact task test-name ownership cannot recover a lost
-   design obligation. Corrections of wrong/duplicate initial intentions still need
-   evidence; do not blindly freeze every generated mistake.
-3. Add explicit verification variants and qualify the confined compiler/process-tree
-   boundary. Missing settings, skipped/zero tests or unavailable execution cannot
-   count as a pass. Keep the approved restricted-copy/read-only-tool/local-service
-   policy; no unrestricted fallback or access to originals/control sockets.
-4. Finish independent skill/guard/fixture meaning and applicability review, promotion
-   and proof ownership; exact feature-plan ID reservation, approval and recoverable
-   publication; bounded execution packets/dependency outputs and serial execution;
+1. Implement [bounded critic admission/correction](research/bounded-critic-admission-next-20261109.md)
+   without dropping normative inputs, valid findings, severity or actual-call
+   provenance. Stop unreviewed when correction fails or cannot fit. A small
+   [question-generation-order experiment](research/question-generation-order-next-20261109.md)
+   can test options before recommendation while preserving every validation rule.
+   Neither proposal is implemented or a new approved public protocol.
+2. Complete independent skill/guard/fixture meaning and applicability review,
+   assurance composition, promotion and executable proof ownership. A classification
+   alone establishes none of these. Preserve complete population/cross-plan checks.
+3. Implement required-obligation preservation and explicit verification variants;
+   qualify the restricted compiler/process-tree boundary. Earlier model review lost
+   a conditional test obligation. Missing modes, skipped/zero tests and unavailable
+   execution cannot pass. Keep restricted copies/read-only tools/approved local
+   services, with no unrestricted host fallback.
+4. Finish exact feature-plan ID reservation, approval and recoverable publication;
+   bounded task packets/dependency outputs, actual limits, serial execution,
    as-built evidence, sprint review and close.
 5. Complete typed intake/lifecycle, cited synthesis and the guided document/answer
-   conversation, then qualify ordinary owner intent/answers through a whole feature
-   using Qwen alone. Frontier-authored helper cards or repaired targets do not qualify.
+   conversation; qualify a whole feature from ordinary intent/answers using Qwen
+   alone. Helper cards or frontier-repaired targets do not qualify. Renew the pilot,
+   platform and release evidence only at the appropriate gates.
 
-The detailed earlier checklist remains in [execution plan](M11-EXECUTION-PLAN.md).
-The [unit record](work-in-progress/feature-task-repairer/README.md) links executable
-reds, positive controls, exact source mutations and all actual model limitations.
+See the detailed [execution plan](M11-EXECUTION-PLAN.md). The classification
+[unit history](work-in-progress/assurance-classification/RESUME-STATE.md) retains
+chronological diagnostics; its old session IDs are ended, not current work.
 
 ## Settled operating choices
 
-- Generated projects use `docs/` recursively for original documents/transcripts.
-  Keep versions, source spans/timestamps and provenance; produce cited drafts for
-  vision, HLD, LLD and wiki areas. Drafts do not approve policy or behaviour.
-- Support Markdown, text, text PDFs, DOCX and timestamped transcripts; flag scans
-  and audio for extraction. Qwen must ask about ambiguous source meaning.
-- Every operator question uses plain English, useful options, an exact recommended
-  option with a specific reason, and free-text entry. Never auto-select an answer.
-- Run approved ready tasks automatically; stop for decisions, failed guards or
+- Project `docs/` is recursive source intake: versions, spans/timestamps and provenance;
+  cited vision/HLD/LLD/wiki drafts. Markdown, text, text PDFs, DOCX and timestamped
+  transcripts are supported inputs; scans/audio need extraction. Qwen asks about
+  ambiguity. Drafts do not approve policy or behaviour.
+- Every question offers useful plain-English options, an exact recommendation with
+  a specific reason and free-text entry. Never auto-submit an answer.
+- Approved ready tasks run automatically; stop for decisions, failed guards or
   exhausted repairs. Evolve domain/technology skills and checks; security/workflow
-  duties need guards. Ask about changes to approved behaviour or policy.
-- Code/configuration/guard work needs executable red-first checks. Documentation and
-  skills need applicable guards plus citation, prose and meaning-preservation review.
-  Invalid mandatory feature evidence retries within the existing bound, then stops
-  unreviewed. Preserve severity and legacy blocking/advisory policy.
-- Keep Sprint 0 cards in `sprints/sprint-0/tasks/`, linked from the plan, preserving
-  backlog approval. Test disputes may contain no code files; ordinary changes must.
-- Use exact source-checked small edits for large files. Copied-project restoration
-  is an explicit action with a verified preview; read-only opens never repair files.
-- Sprint close updates completion/design/sprint records. Git operations remain
-  separately authorized actions. The four-theme switcher is already implemented.
-
-Pilot endpoint/SMTP choices and older evidence are retained in
-[transfer decisions](CLAUDE-TRANSFER.md); do not ask the operator to settle them again.
+  changes need guards. Changes to approved behaviour/policy need the operator.
+- Code/configuration/guards use executable red-first checks. Documentation/skills
+  use applicable guards plus citation, prose and meaning-preservation review.
+- Sprint 0 cards stay in `sprints/sprint-0/tasks/`, linked from the plan. Test disputes
+  may contain no code files; ordinary code changes must. Exact source-checked small
+  edits are approved. Copied-project restoration uses an explicit verified preview;
+  read-only opens never repair files.
+- Sprint close updates records; Git actions remain separately authorized. Four themes
+  are implemented. Pilot/API/SMTP choices remain in the transfer history; do not reask.
 
 ## Validation and cleanup discipline
 
-Use stable Rust explicitly and serialize builds, source mutations and model trials.
-Freeze sources during actual model runs; retain raw failures and exact source bytes.
-Do not trim immutable logs to satisfy whitespace checks or combine partial failed
-qualification runs into a pass. Run complete `cargo xtask ci` before a new verified
-checkpoint and the relevant native checks when claiming packaged-worker evidence.
+Use stable Rust explicitly; serialize builds, source mutations and model trials.
+Freeze sources during trials; retain raw failures and exact source bytes. Do not trim
+immutable logs or combine partial failed qualifications into a pass. Full
+`cargo xtask ci` is required for a qualified checkpoint.
 
-This unit removed its owned temporary Pillow environment (26,240,069 file bytes).
-Docker reports no reclaimable resources: six other-project containers, all images
-used and 31 active volumes. Only the active worktree exists. Preserve those resources,
-installed weights, active caches, the stopped pilot, transfer bundle and raw evidence.
+Two owned temporary review environments were removed (26,237,101 file bytes each),
+plus an untracked 19,222-byte Python cache outside the source manifest. Latest Docker
+inventory: ten other-project containers, 59 volumes, no qboot-labelled candidate;
+only this active Git worktree. Shared Docker usage reports an intermittent snapshotter
+error. No shared Docker repair/prune or resource deletion was performed. The first
+cleanup summary omitted a command status; use its explicit
+[recheck](research/assurance-classification-cleanup-20261109-recheck.json). Preserve
+unknown/active resources, weights, stopped pilot, transfer bundle and immutable evidence.

@@ -1,13 +1,21 @@
 # Continue qboot on another machine with Claude
 
-Current source checkpoint: **05f946a**. Read [current M11 state](CURRENT-STATE.md) first.
-Full CI and native validation passed on 851 unchanged inputs; both 529-test core
-runs, 61 UI and 242 browser checks passed. M11 remains open. Actual Qwen task
-repair succeeded; assurance still exceeded its complete request budget before HTTP.
-No new whole-feature qualification or production activation is claimed.
+Current source checkpoint: **7e0d53c**. Read [current M11 state](CURRENT-STATE.md) first.
+[Complete CI/native qualification](work-in-progress/assurance-classification-qualification-3/qualification.json) passed on 1,077 unchanged
+inputs: both 531-test core runs, 61 UI and 242 browser checks, 40 current-source
+mutation proofs, and the locally signed 28.14 MiB macOS app with real PDF/DOCX jobs.
+Private surface classifications and two-call question assessment preserve full
+sources, fixed evidence/schema bindings and the unchanged 6,000-token cap.
 
-The older checkpoint narratives below are retained for history. Current instructions,
-next work and validation limits are in the linked current-state file.
+M11 remains open. The latest live classifier reached authoring and two critics,
+then stopped unreviewed when its invalid-evidence retry needed 6,639 tokens.
+Historical parent replay is fixture data, not fresh whole-flow qualification. Next:
+bounded critic correction, complete assurance composition, obligation preservation
+and qualified execution. Accepted Qwen code helpers remain six; whole-feature
+qualification is false; production/typed activation is off; SMTP pilot stays stopped.
+
+Older narratives below are historical. They do not supersede the current-state file
+or authorize replaying old commands. No push, merge, tag or new transfer is implied.
 
 Previous verified checkpoint: private feature-assurance proposals and bounded
 command futures pass complete CI in 1666.2s on 812

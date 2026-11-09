@@ -300,3 +300,11 @@ mutation may overlap. Do not edit any source or qualification helper/evidence in
 until it finishes. Handover notes outside that frozen population can be updated.
 Both prior failed runs and manifests remain immutable; do not poll their ended
 sessions44735/57016 or the ended preparation sessions.
+
+QUALIFICATION COMPLETE: exec3396 ended exit0. Full CI2728.9s, core531 twice
+563.73/563.27s, UI61/browser242,40 current source proofs, native28.14MiB strict
+ad-hoc signature and PDF2/DOCX3 all pass on1077 unchanged inputs. Source commit
+7e0d53c; current instructions now live in handover/CURRENT-STATE.md. All earlier
+session IDs are historical. No build/model remains active at this checkpoint.
+Only owned untracked Python cache19222B removed after freeze verification; the
+source manifest still matches. M11 remains OPEN; continue bounded critic work.
