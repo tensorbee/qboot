@@ -1,6 +1,11 @@
 # Expanded M11 implementation sequence
 
-Latest verified checkpoint: private feature-assurance proposals and bounded
+Current source checkpoint: **05f946a**. Read [current M11 state](CURRENT-STATE.md)
+first. Complete CI/native validation passes on 851 unchanged inputs. M11 remains
+open; continue smaller complete assurance units and required-obligation preservation.
+The detailed historical checkpoint narrative and implementation checklist follow.
+
+Previous verified checkpoint: private feature-assurance proposals and bounded
 command futures pass complete CI in 1666.2s on 812
 unchanged source/configuration inputs. Both 523-test core passes succeed
 (453.53s / 463.91s), with 23 native

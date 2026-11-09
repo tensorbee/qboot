@@ -1,6 +1,15 @@
 # M10 approved — M11 in progress
 
-Latest verified checkpoint: private feature-assurance proposals and bounded
+Current source checkpoint: **05f946a**. Read [current M11 state](handover/CURRENT-STATE.md) first.
+Full CI and native validation passed on 851 unchanged inputs; both 529-test core
+runs, 61 UI and 242 browser checks passed. M11 remains open. Actual Qwen task
+repair succeeded; assurance still exceeded its complete request budget before HTTP.
+No new whole-feature qualification or production activation is claimed.
+
+The older checkpoint narratives below are retained for history. Current instructions,
+next work and validation limits are in the linked current-state file.
+
+Previous verified checkpoint: private feature-assurance proposals and bounded
 command futures pass complete CI in 1666.2s on 812
 unchanged source/configuration inputs. Both 523-test core passes succeed
 (453.53s / 463.91s), with 23 native
