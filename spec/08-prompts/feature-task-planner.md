@@ -28,8 +28,9 @@ needs context. Prefix each absent output with new:; a future file is not context
 Use literal source-bound edit_scope spans for oversized existing files. Keep the
 complete task/context below the limit; split or stop rather than omit required text.
 
-For each story AC, cite it in a behaviour step that implements it; test covers alone
-is insufficient. Use numbered, traced behaviour steps. Keep titles below 60 characters (limit 70),
+Put each story AC ID in at least one behaviour[].traces array, for example
+["AC1", "R-CON-001"]. Mentioning AC1 in behaviour[].text or tests[].covers alone
+does not satisfy behaviour coverage. Use numbered, traced behaviour steps. Keep titles below 60 characters (limit 70),
 behaviour below 220 (limit 300) and edge cases below 160 (limit 200). Use complete,
 plain-English sentences and exact signatures; never cut text or types to fit.
 Return only the task_cards JSON object.

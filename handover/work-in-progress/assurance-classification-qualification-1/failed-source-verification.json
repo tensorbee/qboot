@@ -1,0 +1,8 @@
+{
+  "source_check": {
+    "inputs": 988,
+    "allMatch": true,
+    "manifestSha256": "431cc123f249bd878aa64ca954f6bd82de60ffbdde333d6b71eece202d6fb662"
+  },
+  "failure": "Only assets::tests::prompt_list_matches_assets failed;530 other core tests passed467.57s. Native stages were not reached."
+}

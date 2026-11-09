@@ -1,0 +1,12 @@
+{
+  "loopback_port": 52827,
+  "expected_replayed_calls": 13,
+  "expected_replayed_http_attempts": 15,
+  "live_roles": [
+    "assurance-classification-question-reviewer",
+    "assurance-classification-repairer",
+    "assurance-classification-reviewer",
+    "assurance-classifier",
+    "assurance-question-projector"
+  ]
+}

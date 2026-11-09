@@ -1,0 +1,28 @@
+   Compiling qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 1.42s
+     Running `target/debug/examples/feature_task_trial /Users/atulsharma/Documents/projects/tensorbee/qboot/handover/research/qwen-live-classification-recorded-parents-20261109/project settled classifications none 4`
+event {"type":"review","progress":{"runId":"20261109063538-feature_design-9dee","artifact":".qboot/features/STORY-001/proposals/20261109063538-feature_design-9dee.json","state":"author","attempt":1,"maxAttempts":4,"failing":0,"lens":null}}
+event {"type":"model","activity":{"type":"started","callId":"01M6ZGA09MJ3VTVBVEVAP1BRW0","role":"feature-designer","estPromptTokens":3001,"budget":13660}}
+event {"type":"review","progress":{"runId":"20261109063538-feature_design-9dee","artifact":".qboot/features/STORY-001/proposals/20261109063538-feature_design-9dee.json","state":"precheck","attempt":1,"maxAttempts":4,"failing":0,"lens":null}}
+event {"type":"model","activity":{"type":"finished","callId":"01M6ZGA09MJ3VTVBVEVAP1BRW0","promptTokens":3001,"completionTokens":1532,"estimated":true,"elapsedMs":3}}
+event {"type":"review","progress":{"runId":"20261109063538-feature_design-9dee","artifact":".qboot/features/STORY-001/proposals/20261109063538-feature_design-9dee.json","state":"critique","attempt":1,"maxAttempts":4,"failing":0,"lens":null}}
+event {"type":"review","progress":{"runId":"20261109063538-feature_design-9dee","artifact":".qboot/features/STORY-001/proposals/20261109063538-feature_design-9dee.json","state":"critique","attempt":1,"maxAttempts":4,"failing":0,"lens":"faithfulness"}}
+event {"type":"model","activity":{"type":"started","callId":"01M6ZGA0DB6MYBDTB5K9R14PXQ","role":"reviewer","estPromptTokens":4982,"budget":15660}}
+event {"type":"review","progress":{"runId":"20261109063538-feature_design-9dee","artifact":".qboot/features/STORY-001/proposals/20261109063538-feature_design-9dee.json","state":"critique","attempt":1,"maxAttempts":4,"failing":0,"lens":"gaps"}}
+event {"type":"model","activity":{"type":"finished","callId":"01M6ZGA0DB6MYBDTB5K9R14PXQ","promptTokens":4982,"completionTokens":18,"estimated":true,"elapsedMs":2}}
+event {"type":"model","activity":{"type":"started","callId":"01M6ZGA0F02KSQAJWM6QRXTAHF","role":"reviewer","estPromptTokens":4964,"budget":15660}}
+event {"type":"review","progress":{"runId":"20261109063538-feature_design-9dee","artifact":".qboot/features/STORY-001/proposals/20261109063538-feature_design-9dee.json","state":"critique","attempt":1,"maxAttempts":4,"failing":0,"lens":"interface_consistency"}}
+event {"type":"model","activity":{"type":"finished","callId":"01M6ZGA0F02KSQAJWM6QRXTAHF","promptTokens":4964,"completionTokens":15,"estimated":true,"elapsedMs":1}}
+event {"type":"model","activity":{"type":"started","callId":"01M6ZGA0G18HTTT33M2RJ51N9G","role":"reviewer","estPromptTokens":4979,"budget":15660}}
+event {"type":"review","progress":{"runId":"20261109063538-feature_design-9dee","artifact":".qboot/features/STORY-001/proposals/20261109063538-feature_design-9dee.json","state":"critique","attempt":1,"maxAttempts":4,"failing":0,"lens":"testability"}}
+event {"type":"model","activity":{"type":"finished","callId":"01M6ZGA0G18HTTT33M2RJ51N9G","promptTokens":4979,"completionTokens":22,"estimated":true,"elapsedMs":1}}
+event {"type":"model","activity":{"type":"started","callId":"01M6ZGA0H2EGVR5PK1KGGF1ZVN","role":"reviewer","estPromptTokens":4967,"budget":15660}}
+event {"type":"review","progress":{"runId":"20261109063538-feature_design-9dee","artifact":".qboot/features/STORY-001/proposals/20261109063538-feature_design-9dee.json","state":"critique","attempt":1,"maxAttempts":4,"failing":0,"lens":"prose"}}
+event {"type":"model","activity":{"type":"finished","callId":"01M6ZGA0H2EGVR5PK1KGGF1ZVN","promptTokens":4967,"completionTokens":18,"estimated":true,"elapsedMs":1}}
+event {"type":"model","activity":{"type":"started","callId":"01M6ZGA0J3DFY5D16QB2D97MVR","role":"reviewer","estPromptTokens":5204,"budget":15660}}
+event {"type":"review","progress":{"runId":"20261109063538-feature_design-9dee","artifact":".qboot/features/STORY-001/proposals/20261109063538-feature_design-9dee.json","state":"accept","attempt":1,"maxAttempts":4,"failing":0,"lens":null}}
+event {"type":"model","activity":{"type":"finished","callId":"01M6ZGA0J3DFY5D16QB2D97MVR","promptTokens":5204,"completionTokens":16,"estimated":true,"elapsedMs":1}}
+event {"type":"notice","level":"info","text":"Reviewed feature LLD draft saved. Resolve its recorded blockers before implementation."}
+event {"type":"review","progress":{"runId":"20261109063539-feature_tasks-f951","artifact":".qboot/features/STORY-001/task-proposals/20261109063539-feature_tasks-f951.json","state":"author","attempt":1,"maxAttempts":4,"failing":0,"lens":null}}
+event {"type":"model","activity":{"type":"started","callId":"01M6ZGA1HRVCB75A0X50X8VMA1","role":"feature-task-planner","estPromptTokens":3248,"budget":13660}}
+outcome {"error":"the server did not report a valid input-token count; this bounded task cannot be accepted without measured usage"}

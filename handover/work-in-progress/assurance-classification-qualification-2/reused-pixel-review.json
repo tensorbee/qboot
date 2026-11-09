@@ -1,0 +1,40 @@
+{
+  "original_review": "handover/work-in-progress/assurance-classification-qualification-1",
+  "current_source_browser_checks": 20,
+  "current_pngs_exactly_match_reviewed_bytes": true,
+  "no_new_environment_or_cleanup_claim": "Original review and its already-completed cleanup are retained; no second cleanup counted.",
+  "images": [
+    {
+      "path": "app/e2e/__screenshots__/sources.spec.ts/source-docx-large.png",
+      "sha256": "6b4aa5856cd98c9b5322fa88d372521cbeb05640bc8bcab0fb244d512464dcd6"
+    },
+    {
+      "path": "app/e2e/__screenshots__/sources.spec.ts/source-docx-small.png",
+      "sha256": "95906dbc5580e7a47b5e8cbb7824cb19edec3642d89c7f5f5fe6752e26a9948d"
+    },
+    {
+      "path": "app/e2e/__screenshots__/sources.spec.ts/source-managed-history-small.png",
+      "sha256": "453754f34352e84cdc265fbe8c7d46a733320dad972227214d18f6fa31060fcb"
+    },
+    {
+      "path": "app/e2e/__screenshots__/sources.spec.ts/source-partial-large.png",
+      "sha256": "836c09941de62f95095f3089a15c9ff93152dea9aae9499d022cf0c7c5445040"
+    },
+    {
+      "path": "app/e2e/__screenshots__/sources.spec.ts/source-partial-small.png",
+      "sha256": "7285cd14dbdcb8c948709bc2fa739726b3750ed36eddf6366751f19c0a35afa2"
+    },
+    {
+      "path": "app/e2e/__screenshots__/sources.spec.ts/source-pdf-small.png",
+      "sha256": "42bcb70e4b548d83c4f5ec0ddf6d54db68a9d54e95232553e766e02461d90c39"
+    },
+    {
+      "path": "app/e2e/__screenshots__/sources.spec.ts/source-readonly-small.png",
+      "sha256": "1e6205eb5629c5497b8183346bec2eab5de7b290d4aa8df5ba7736673ec51441"
+    },
+    {
+      "path": "app/e2e/__screenshots__/sources.spec.ts/source-scan-small.png",
+      "sha256": "7c75700d654991336273c1e58e5df07794c03a6f551ef329eada362d5821a21c"
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+   Compiling qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+   Compiling qboot-testkit v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-testkit)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 4.13s
+     Running tests/feature_assurance_classifications.rs (target/debug/deps/feature_assurance_classifications-bc8ed3e7f2db5415)
+
+running 1 test
+test a_classification_question_needs_a_complete_named_assessment_and_stays_unanswered ... FAILED
+
+failures:
+
+---- a_classification_question_needs_a_complete_named_assessment_and_stays_unanswered stdout ----
+
+thread 'a_classification_question_needs_a_complete_named_assessment_and_stays_unanswered' (11240387) panicked at crates/qboot-core/tests/feature_assurance_classifications.rs:489:5:
+assertion `left == right` failed: "too_large"; ["model error (prose review): the complete request needs 6864 input tokens but this task allows 6000; split the task or its review unit (model.input_budget)"]
+  left: Bool(false)
+ right: true
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    a_classification_question_needs_a_complete_named_assessment_and_stays_unanswered
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 3 filtered out; finished in 12.99s
+
+error: test failed, to rerun pass `-p qboot-core --test feature_assurance_classifications`

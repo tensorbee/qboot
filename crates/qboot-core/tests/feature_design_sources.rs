@@ -171,6 +171,7 @@ fn guard_spec(project: &Project) -> qboot_core::review::Spec<'_> {
         repair_budget: 4000,
         input_limit: None,
         inputs: "Approved story.".into(),
+        author_admission: None,
         precheck: Box::new(|_| vec![]),
         verify: Box::new(|_| vec![]),
         critique: None,

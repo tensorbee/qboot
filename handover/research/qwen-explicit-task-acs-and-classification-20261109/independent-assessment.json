@@ -1,0 +1,50 @@
+{
+  "scope": "Fresh actual-Qwen design/task diagnostic; stopped during task prose evidence admission before classification. No generated task or target code was manually repaired.",
+  "source_verification": {
+    "inputs": 520,
+    "allMatch": true,
+    "elapsed_s": 217.33174191700527
+  },
+  "model_calls": 12,
+  "attempt_records": 15,
+  "http_attempts_with_output": 14,
+  "task_mechanical_result": "Initial Qwen card now includes AC1 in behaviour.traces and new:tests/arithmetic.rs, passing deterministic checks. It ends a behaviour item with the incomplete fragment The 1 and incorrectly says a sum exceeds i32::MIN for a lower-bound case.",
+  "critic_result": "The prose critic correctly noticed the fragment, but supplied an inadmissibly short quotation then a nonliteral quotation. The next complete retry exceeded the input cap and was refused before HTTP. The draft remained unreviewed; no author repair followed an unadmitted review.",
+  "failed_prose_attempts": [
+    {
+      "attempt": 1,
+      "error_code": "model.semantic_invalid",
+      "error": "output failed semantic checks",
+      "raw_empty": false,
+      "usage": {
+        "prompt_tokens": 3566,
+        "completion_tokens": 130,
+        "estimated": false
+      }
+    },
+    {
+      "attempt": 2,
+      "error_code": "model.semantic_invalid",
+      "error": "output failed semantic checks",
+      "raw_empty": false,
+      "usage": {
+        "prompt_tokens": 3788,
+        "completion_tokens": 147,
+        "estimated": false
+      }
+    },
+    {
+      "attempt": 3,
+      "error_code": "model.input_budget",
+      "error": "the complete request needs 6002 input tokens but this task allows 6000; split the task or its review unit",
+      "raw_empty": true,
+      "usage": null
+    }
+  ],
+  "other_findings": "Gaps/testability critics retained major missing overflow-mode setup findings. The minor request for an additional callable smoke test is not established by a test-name-only quote: the planned integration tests may already demonstrate callability; no implementation was executed.",
+  "classification_http_calls": 0,
+  "accepted_qwen_code_helpers": 6,
+  "whole_feature_qualified": false,
+  "runtime_unloaded": true,
+  "next": "Isolate live classification using unchanged previously recorded Qwen parent values and historical responses, with an explicit replay/live trace. Keep complete-request caps and literal evidence admission unchanged. Full task repair/critic request scaling and prose quality remain open."
+}

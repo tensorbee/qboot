@@ -1,0 +1,26 @@
+{
+  "question_checks": [
+    {
+      "question_path": "/questions/0",
+      "primary_axis": "Who will call the library?",
+      "options": [
+        {
+          "index": 0,
+          "primary_answer": [
+            "Another local program"
+          ],
+          "extra_commitments": []
+        },
+        {
+          "index": 1,
+          "primary_answer": [
+            "A web service"
+          ],
+          "extra_commitments": []
+        }
+      ],
+      "ruling": "pass",
+      "explanation": "One caller decision with distinct options."
+    }
+  ]
+}

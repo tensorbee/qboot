@@ -1,0 +1,3 @@
+$ tsc --noEmit
+src/ipc/bindings.gen.ts(393,38): error TS2304: Cannot find name 'SplitReview'.
+[ELIFECYCLE] Command failed with exit code 2.

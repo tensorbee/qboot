@@ -2099,6 +2099,7 @@ impl Engine {
             ),
             repairer,
             inputs,
+            author_admission: None,
             precheck,
             verify,
             critique,
@@ -2783,6 +2784,8 @@ fn critique_for<'a>(
             ids
         });
     Ok(Some(review::Critique {
+        literal_artifact: None,
+        question_projector: None,
         literal_inputs: None,
         question_reviewer: None,
         question_review: false,

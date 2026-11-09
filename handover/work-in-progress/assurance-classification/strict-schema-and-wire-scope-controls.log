@@ -1,0 +1,24 @@
+   Compiling qboot-model v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-model)
+   Compiling qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+   Compiling qboot-testkit v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-testkit)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 7.59s
+     Running tests/feature_assurance_classifications.rs (target/debug/deps/feature_assurance_classifications-bc8ed3e7f2db5415)
+
+running 12 tests
+test oversized_complete_classification_requests_stop_before_http ... ok
+test question_component_schema_substitution_stops_before_classification_authoring ... ok
+test an_honest_uncertain_projection_is_not_retried_into_a_pass ... ok
+test a_custom_classification_reviewer_cannot_omit_the_required_lens_instructions ... ok
+test custom_question_prompts_keep_complete_scope_sources_and_review_instructions ... ok
+test changing_sources_during_either_question_component_prevents_publication ... ok
+test unseen_candidate_content_is_not_question_prose_evidence ... ok
+test invalid_question_components_retry_within_limits_and_never_repair_the_author ... ok
+test split_question_findings_keep_their_actual_call_and_severity ... ok
+test classification_repairs_keep_the_complete_candidate_failures_and_history ... ok
+test a_classification_question_needs_a_complete_named_assessment_and_stays_unanswered has been running for over 60 seconds
+test a_small_classification_unit_keeps_the_complete_real_packet_and_every_surface has been running for over 60 seconds
+test a_small_classification_unit_keeps_the_complete_real_packet_and_every_surface ... ok
+test a_classification_question_needs_a_complete_named_assessment_and_stays_unanswered ... ok
+
+test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 90.83s
+

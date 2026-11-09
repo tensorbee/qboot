@@ -1,0 +1,412 @@
+{
+  "scope": "Exact historical Qwen output replay under current Engine checks. These are not fresh parent model calls or a new whole-flow success. No generated value or finding is edited. Historical usage is omitted from replay responses.",
+  "calls": [
+    {
+      "role": "feature-designer",
+      "original_call_id": "01M6Z5HPG4JC4P8QS104Y7A0PN",
+      "source": "handover/research/qwen-scoped-task-repair-20261109/project/.qboot/log/calls/20261109T032736-feature-designer-01M6Z5HPG4JC4P8QS104Y7A0PN.json",
+      "source_sha256": "3bd40f22aff3a15af25e3f3203864080627ce58175f1004ba3b70f3647dc7628",
+      "parsed": {
+        "assurance_notes": "The assurance registries at `.qboot/skills/registry.toml` and `.qboot/guards/registry.toml` are unclassified and contain no skills or guards. No applicability or execution results are established. Coverage is not claimed.",
+        "behaviour": [
+          {
+            "covers": [
+              "AC1"
+            ],
+            "text": "The library exposes a public function `add` that accepts two `i32` arguments and returns their sum as an `i32`.",
+            "traces": [
+              "R-CON-001"
+            ]
+          },
+          {
+            "covers": [
+              "AC1"
+            ],
+            "text": "When the sum fits in `i32`, the function returns the exact mathematical sum.",
+            "traces": [
+              "R-CON-001"
+            ]
+          },
+          {
+            "covers": [
+              "AC1"
+            ],
+            "text": "When the sum is outside the `i32` range, the function panics if Rust overflow checks are enabled and wraps if they are disabled.",
+            "traces": [
+              "R-CON-001"
+            ]
+          }
+        ],
+        "boundaries": "The function operates within the `i32` range. Boundary cases include sums that fit in `i32` and sums that exceed it. The overflow policy is determined by the Rust compiler's overflow-check setting.",
+        "citations": [
+          {
+            "basis": "approved",
+            "path": "docs/contracts/arithmetic.md",
+            "quote": "pub fn add(a: i32, b: i32) -> i32;",
+            "sha256": "baf4e67848dab54eae4a1e788c8b9438b581eadec970bf5fc3f442ad4c27fdcb"
+          },
+          {
+            "basis": "approved",
+            "path": "docs/contracts/arithmetic.md",
+            "quote": "Return the exact mathematical sum when it fits in i32. When the sum is outside that range, panic if Rust overflow checks are enabled and wrap if they are disabled.",
+            "sha256": "baf4e67848dab54eae4a1e788c8b9438b581eadec970bf5fc3f442ad4c27fdcb"
+          },
+          {
+            "basis": "observed",
+            "path": "CONVENTIONS.md",
+            "quote": "Use Rust integration tests and the exact contract signatures.",
+            "sha256": "9c2f9fdcd03594c3c480e741c7b0311d8d172f46e92523fc91de53fdc6611c65"
+          },
+          {
+            "basis": "observed",
+            "path": "src/lib.rs",
+            "quote": "pub fn add(a: i32, b: i32) -> i32 { a + b }",
+            "sha256": "a33db20869249b28af01c8e0cde00b70a603f5aa4bb715aae2044b84dbdd9c8e"
+          }
+        ],
+        "dependency_notes": "The library depends on the Rust standard library for basic arithmetic and overflow-check behaviour. No external dependencies are declared in `Cargo.toml`.",
+        "errors": "No error values are returned. Overflow behaviour is governed by Rust's overflow-check policy: panic when enabled, wrap when disabled. No custom error types are introduced.",
+        "interfaces": "The public interface is `pub fn add(a: i32, b: i32) -> i32;` as defined in `docs/contracts/arithmetic.md`. No additional public functions are required. The function is stateless, performs no I/O, and returns no error value.",
+        "questions": [],
+        "state_data": "No persistent state or data storage is involved. The function is stateless and operates solely on its input arguments.",
+        "story_id": "STORY-001",
+        "summary": "Expose the approved `add` function as a callable library entry point.",
+        "test_intentions": [
+          {
+            "covers": [
+              "AC1"
+            ],
+            "given": "Two `i32` values whose sum fits in `i32`.",
+            "name": "add_in_range",
+            "then": "The function returns the exact mathematical sum.",
+            "when": "`add` is called with these values."
+          },
+          {
+            "covers": [
+              "AC1"
+            ],
+            "given": "Two `i32` values whose sum exceeds the `i32` range, and Rust overflow checks are enabled.",
+            "name": "add_overflow_panic",
+            "then": "The function panics.",
+            "when": "`add` is called with these values."
+          },
+          {
+            "covers": [
+              "AC1"
+            ],
+            "given": "Two `i32` values whose sum exceeds the `i32` range, and Rust overflow checks are disabled.",
+            "name": "add_overflow_wrap",
+            "then": "The function returns the wrapped sum.",
+            "when": "`add` is called with these values."
+          }
+        ],
+        "upstream_changes": []
+      },
+      "attempts": 1
+    },
+    {
+      "role": "reviewer",
+      "original_call_id": "01M6Z5K1MSM45SQAVQJW4WSRKN",
+      "source": "handover/research/qwen-scoped-task-repair-20261109/project/.qboot/log/calls/20261109T032820-reviewer-01M6Z5K1MSM45SQAVQJW4WSRKN.json",
+      "source_sha256": "10aa9df93c06b86c2a898ff0dc96d330a45028791d9fa6aeeee2daa3b13e2ebb",
+      "parsed": {
+        "findings": [],
+        "lens": "faithfulness"
+      },
+      "attempts": 1
+    },
+    {
+      "role": "reviewer",
+      "original_call_id": "01M6Z5KB1KC2RXAHWEFD3WZ0JN",
+      "source": "handover/research/qwen-scoped-task-repair-20261109/project/.qboot/log/calls/20261109T032830-reviewer-01M6Z5KB1KC2RXAHWEFD3WZ0JN.json",
+      "source_sha256": "a731a79684ba01a9752e4bb92661277abbeaf5c0b3dd851093011082af71b841",
+      "parsed": {
+        "findings": [],
+        "lens": "gaps"
+      },
+      "attempts": 1
+    },
+    {
+      "role": "reviewer",
+      "original_call_id": "01M6Z5KN85QKA46R512GEQD0QV",
+      "source": "handover/research/qwen-scoped-task-repair-20261109/project/.qboot/log/calls/20261109T032840-reviewer-01M6Z5KN85QKA46R512GEQD0QV.json",
+      "source_sha256": "9cca657e18d9c0483755dde41aac612f2e1bd36d762961bf27d34dfa49cab38d",
+      "parsed": {
+        "findings": [],
+        "lens": "interface_consistency"
+      },
+      "attempts": 1
+    },
+    {
+      "role": "reviewer",
+      "original_call_id": "01M6Z5M07VR4W1CP4TR47NBDJC",
+      "source": "handover/research/qwen-scoped-task-repair-20261109/project/.qboot/log/calls/20261109T032851-reviewer-01M6Z5M07VR4W1CP4TR47NBDJC.json",
+      "source_sha256": "7684286d28eaaa49a14d19e85ebd55bc67d9319bca5fc8e2bb95ba8cd6cc3bd0",
+      "parsed": {
+        "findings": [],
+        "lens": "testability"
+      },
+      "attempts": 1
+    },
+    {
+      "role": "reviewer",
+      "original_call_id": "01M6Z5MC2XAD50S3Y2KAJVWK93",
+      "source": "handover/research/qwen-scoped-task-repair-20261109/project/.qboot/log/calls/20261109T032904-reviewer-01M6Z5MC2XAD50S3Y2KAJVWK93.json",
+      "source_sha256": "5f1306a5bcc841345cdb4746d2b24aeb3dd861f9d60c35930f96242895ffab23",
+      "parsed": {
+        "findings": [],
+        "lens": "prose"
+      },
+      "attempts": 1
+    },
+    {
+      "role": "feature-task-planner",
+      "original_call_id": "01M6Z5MSYA3ZYA2YQG1Q0PWJPH",
+      "source": "handover/research/qwen-scoped-task-repair-20261109/project/.qboot/log/calls/20261109T032918-feature-task-planner-01M6Z5MSYA3ZYA2YQG1Q0PWJPH.json",
+      "source_sha256": "3e95699b8756d04d743e7afe81b990b6dc4e0d3c0740e69675dd4c1e14f27539",
+      "parsed": {
+        "tasks": [
+          {
+            "behaviour": [
+              {
+                "text": "Expose the public function add with the exact contract signature pub fn add(a: i32, b: i32) -> i32; in src/lib.rs. [AC1] [R-CON-001]",
+                "traces": [
+                  "AC1",
+                  "R-CON-001"
+                ]
+              },
+              {
+                "text": "Return the exact mathematical sum when the result fits in i32. [AC1] [R-CON-001]",
+                "traces": [
+                  "AC1",
+                  "R-CON-001"
+                ]
+              },
+              {
+                "text": "Panic when the sum exceeds i32 range and Rust overflow checks are enabled. [AC1] [R-CON-001]",
+                "traces": [
+                  "AC1",
+                  "R-CON-001"
+                ]
+              },
+              {
+                "text": "Wrap when the sum exceeds i32 range and Rust overflow checks are disabled. [AC1] [R-CON-001]",
+                "traces": [
+                  "AC1",
+                  "R-CON-001"
+                ]
+              }
+            ],
+            "context_files": [
+              "src/lib.rs",
+              "CONVENTIONS.md",
+              "docs/contracts/arithmetic.md"
+            ],
+            "contract": {
+              "code": "pub fn add(a: i32, b: i32) -> i32 { a + b }",
+              "language": "rust"
+            },
+            "depends_on": [],
+            "edge_cases": [
+              "Sums that fit in i32 return exact values.",
+              "Sums exceeding i32 range panic with overflow checks enabled.",
+              "Sums exceeding i32 range wrap with overflow checks disabled."
+            ],
+            "est_lines": 15,
+            "files": [
+              "src/lib.rs",
+              "tests/arithmetic.rs"
+            ],
+            "key": "tmp:001",
+            "story": "STORY-001",
+            "tests": [
+              {
+                "covers": [
+                  "AC1"
+                ],
+                "name": "add_in_range"
+              },
+              {
+                "covers": [
+                  "AC1"
+                ],
+                "name": "add_overflow_panic"
+              },
+              {
+                "covers": [
+                  "AC1"
+                ],
+                "name": "add_overflow_wrap"
+              }
+            ],
+            "title": "Implement add function and tests"
+          }
+        ]
+      },
+      "attempts": 1
+    },
+    {
+      "role": "feature-task-repairer",
+      "original_call_id": "01M6Z5NNE74X1HTAPCKF8DWVPV",
+      "source": "handover/research/qwen-scoped-task-repair-20261109/project/.qboot/log/calls/20261109T032946-feature-task-repairer-01M6Z5NNE74X1HTAPCKF8DWVPV.json",
+      "source_sha256": "06dad2d4df2ccf7bb8eb84a1404b2d71ed7cf6455087f5b7cbd1b7cc9bf5ff09",
+      "parsed": {
+        "tasks": [
+          {
+            "behaviour": [
+              {
+                "text": "Expose the public function add with the exact contract signature pub fn add(a: i32, b: i32) -> i32; in src/lib.rs. [AC1] [R-CON-001]",
+                "traces": [
+                  "AC1",
+                  "R-CON-001"
+                ]
+              },
+              {
+                "text": "Return the exact mathematical sum when the result fits in i32. [AC1] [R-CON-001]",
+                "traces": [
+                  "AC1",
+                  "R-CON-001"
+                ]
+              },
+              {
+                "text": "Panic when the sum exceeds i32 range and Rust overflow checks are enabled. [AC1] [R-CON-001]",
+                "traces": [
+                  "AC1",
+                  "R-CON-001"
+                ]
+              },
+              {
+                "text": "Wrap when the sum exceeds i32 range and Rust overflow checks are disabled. [AC1] [R-CON-001]",
+                "traces": [
+                  "AC1",
+                  "R-CON-001"
+                ]
+              }
+            ],
+            "context_files": [
+              "src/lib.rs",
+              "CONVENTIONS.md",
+              "docs/contracts/arithmetic.md"
+            ],
+            "contract": {
+              "code": "pub fn add(a: i32, b: i32) -> i32 { a + b }",
+              "language": "rust"
+            },
+            "depends_on": [],
+            "edge_cases": [
+              "Sums that fit in i32 return exact values.",
+              "Sums exceeding i32 range panic with overflow checks enabled.",
+              "Sums exceeding i32 range wrap with overflow checks disabled."
+            ],
+            "est_lines": 15,
+            "files": [
+              "src/lib.rs",
+              "new:tests/arithmetic.rs"
+            ],
+            "key": "tmp:001",
+            "story": "STORY-001",
+            "tests": [
+              {
+                "covers": [
+                  "AC1"
+                ],
+                "name": "add_in_range"
+              },
+              {
+                "covers": [
+                  "AC1"
+                ],
+                "name": "add_overflow_panic"
+              },
+              {
+                "covers": [
+                  "AC1"
+                ],
+                "name": "add_overflow_wrap"
+              }
+            ],
+            "title": "Implement add function and tests"
+          }
+        ]
+      },
+      "attempts": 1
+    },
+    {
+      "role": "feature-task-reviewer",
+      "original_call_id": "01M6Z5PGR8Y106VX4F4RSMZXDB",
+      "source": "handover/research/qwen-scoped-task-repair-20261109/project/.qboot/log/calls/20261109T033014-feature-task-reviewer-01M6Z5PGR8Y106VX4F4RSMZXDB.json",
+      "source_sha256": "4dbbc7aecbfb53c13c6a0b7b5b0d3301cf01aa7024e0ab44217b429c11e4a9d1",
+      "parsed": {
+        "findings": [],
+        "lens": "faithfulness"
+      },
+      "attempts": 1
+    },
+    {
+      "role": "feature-task-reviewer",
+      "original_call_id": "01M6Z5PW4V4A0KZ0QGBAS6N8HD",
+      "source": "handover/research/qwen-scoped-task-repair-20261109/project/.qboot/log/calls/20261109T033026-feature-task-reviewer-01M6Z5PW4V4A0KZ0QGBAS6N8HD.json",
+      "source_sha256": "cd283baa50fa61e260232983958b0ea033c753e236fe8778ff8a63b22c78392c",
+      "parsed": {
+        "findings": [
+          {
+            "claim": "The proposed plan does not specify how to compile or run `add_overflow_panic` and `add_overflow_wrap` with the required `overflow-checks` settings.",
+            "evidence": {
+              "against": "Panic when the sum exceeds i32 range and Rust overflow checks are enabled. [AC1] [R-CON-001]",
+              "excerpt": "\"edge_cases\":[\"Sums that fit in i32 return exact values.\",\"Sums exceeding i32 range panic with overflow checks enabled.\",\"Sums exceeding i32 range wrap with overflow checks disabled.\"]",
+              "kind": "contradiction"
+            },
+            "fix": "Add explicit build flags or a separate test profile to enable and disable `overflow-checks` for the respective tests.",
+            "severity": "major"
+          }
+        ],
+        "lens": "gaps"
+      },
+      "attempts": 3
+    },
+    {
+      "role": "feature-task-reviewer",
+      "original_call_id": "01M6Z5QWSSTAZXTGV6KTN340W3",
+      "source": "handover/research/qwen-scoped-task-repair-20261109/project/.qboot/log/calls/20261109T033059-feature-task-reviewer-01M6Z5QWSSTAZXTGV6KTN340W3.json",
+      "source_sha256": "9fdf7bf9ff297b9652212b875f8d76495b1bbf92c6c8f057a9a3cfe878bbd6f5",
+      "parsed": {
+        "findings": [],
+        "lens": "interface_consistency"
+      },
+      "attempts": 1
+    },
+    {
+      "role": "feature-task-reviewer",
+      "original_call_id": "01M6Z5R765FGS8V3S3ZD5KQXJ7",
+      "source": "handover/research/qwen-scoped-task-repair-20261109/project/.qboot/log/calls/20261109T033110-feature-task-reviewer-01M6Z5R765FGS8V3S3ZD5KQXJ7.json",
+      "source_sha256": "fe598af5357297579406bebba8ca3961e2e176b3f4528dc78756e4048228525c",
+      "parsed": {
+        "findings": [
+          {
+            "claim": "add_overflow_panic and add_overflow_wrap tests require specific overflow-check configurations.",
+            "evidence": {
+              "doc": "design.test_intentions",
+              "excerpt": "Rust overflow checks are enabled",
+              "kind": "excerpt"
+            },
+            "fix": "Specify how the test harness enables or disables Rust overflow checks for each test case.",
+            "severity": "major"
+          }
+        ],
+        "lens": "testability"
+      },
+      "attempts": 1
+    },
+    {
+      "role": "feature-task-reviewer",
+      "original_call_id": "01M6Z5RPTYYRGYS1ZHCM9508SG",
+      "source": "handover/research/qwen-scoped-task-repair-20261109/project/.qboot/log/calls/20261109T033126-feature-task-reviewer-01M6Z5RPTYYRGYS1ZHCM9508SG.json",
+      "source_sha256": "a004e1f10209385d19792d2dc42c2eaa9a62a70f675d1ef182de92a5d2e14348",
+      "parsed": {
+        "findings": [],
+        "lens": "prose"
+      },
+      "attempts": 1
+    }
+  ]
+}

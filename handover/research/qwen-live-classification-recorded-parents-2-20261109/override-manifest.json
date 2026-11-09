@@ -1,0 +1,193 @@
+{
+  "baseline_commit": "f3eb353998b2a2862b92a784e5d8d5e07bc404fa",
+  "files": [
+    {
+      "path": "assets/prompts/assurance-classification-question-reviewer.md",
+      "sha256": "925c532c728b2f1a77b653e70e70658d036a055cf0faaf204ca28b3d7035c5d9"
+    },
+    {
+      "path": "assets/prompts/assurance-classification-repairer.md",
+      "sha256": "3225a4ff523734aede6ae15d516925a1320cbaf329724d06ccaec1039c2d7518"
+    },
+    {
+      "path": "assets/prompts/assurance-classification-reviewer.md",
+      "sha256": "40afa39b0af36c0720f989573cda9f775a975abfe9d9ba761d8c43e9252487be"
+    },
+    {
+      "path": "assets/prompts/assurance-classifier.md",
+      "sha256": "23ea53357b01af9387b340c0f4939f19989cff6c1824d8bed9aa8c2424988ad7"
+    },
+    {
+      "path": "assets/prompts/assurance-question-projector.md",
+      "sha256": "86d998bf2d1efab1fec322d3e6e347cd41643399b33373f2e14be350540e8b0a"
+    },
+    {
+      "path": "assets/prompts/feature-task-planner.md",
+      "sha256": "3a7ab47ba85cb62cd9c3c0f992d543af77a27d2b42a6b96253ec8229139b1fa0"
+    },
+    {
+      "path": "assets/schemas/feature_assurance_classification.schema.json",
+      "sha256": "cd12dfb7ae09a7652c5eb3621b62f16f1b93ecdaa5885f06f39dae90cb7db32d"
+    },
+    {
+      "path": "assets/schemas/feature_assurance_findings.schema.json",
+      "sha256": "6d8be420120d8b245fb994dacf6296cc9d09b8d42bda69aafde6d6c4943aebc8"
+    },
+    {
+      "path": "assets/schemas/question_projection.schema.json",
+      "sha256": "97d9d909d0c515158998caf6e148d1e780ac30bf60d84679a64ce8c85f0e2bc6"
+    },
+    {
+      "path": "crates/qboot-core/examples/feature_task_trial.rs",
+      "sha256": "72ba33b126c3afc7b4197a742489650976608226ced557e2b36749f5f950f394"
+    },
+    {
+      "path": "crates/qboot-core/src/assets.rs",
+      "sha256": "035ec39b0e7f3eacefc1b52d7c0361edd19fdd498951312e2d533b68db38e34c"
+    },
+    {
+      "path": "crates/qboot-core/src/conduct.rs",
+      "sha256": "ee2c8161906fbd15542a91b55ac2d3f3e366afe0e86da565027974c2dd1cc44e"
+    },
+    {
+      "path": "crates/qboot-core/src/conduct/code.rs",
+      "sha256": "e14608c61759d1bf3fe8ab744df24425ede5c34980d5df2e2be666a42de1f918"
+    },
+    {
+      "path": "crates/qboot-core/src/conduct/feature.rs",
+      "sha256": "823c20d4cb4dbb365db55a99b111335857daa874f2d733eff38c4d4871d75efd"
+    },
+    {
+      "path": "crates/qboot-core/src/engine.rs",
+      "sha256": "d682e5900b68cb3a76e9ce224dc0fdefbf4b4a4a6a49f626fe324f7dec62e0a5"
+    },
+    {
+      "path": "crates/qboot-core/src/execution.rs",
+      "sha256": "ed157300c6b2164067ff2dffd62fd3e515951832a3e248599de6ac6a42e756f8"
+    },
+    {
+      "path": "crates/qboot-core/src/feature_design.rs",
+      "sha256": "ca34ddb806ec1eac87f7266f99abe7a7e29264ccad86f554a0b57a6b4ec8bd6e"
+    },
+    {
+      "path": "crates/qboot-core/src/feature_design/proposal.rs",
+      "sha256": "8c6c7554e824881d7a76a6948916b6ebc73c056d828c51a8827e06d7be537193"
+    },
+    {
+      "path": "crates/qboot-core/src/feature_design/proposal/tasks.rs",
+      "sha256": "8456b52f70c6775c5954cf6ceee5ddea5130e8f1b7e890b93557dd34e3765d71"
+    },
+    {
+      "path": "crates/qboot-core/src/feature_design/proposal/tasks/retained.rs",
+      "sha256": "3e78bd611c41992f897ab0dd0d52dc2b147c636708f9019f066d3cbcb8e4ef9f"
+    },
+    {
+      "path": "crates/qboot-core/src/feature_design/proposal/tasks/retained/assurance.rs",
+      "sha256": "742c9edbd83154d438990899b2611807a1c285f228fb2ad1a003c43effb23b5c"
+    },
+    {
+      "path": "crates/qboot-core/src/feature_design/proposal/tasks/retained/assurance/proposal.rs",
+      "sha256": "7affaaca45eba6546a07d88c1009cf5de9bffb73577b85539db5e094752335f5"
+    },
+    {
+      "path": "crates/qboot-core/src/feature_design/proposal/tasks/retained/assurance/proposal/classification.rs",
+      "sha256": "23bde5551816ca1500325b0b674499eb9fddf19aa13dba4a382a284f41493438"
+    },
+    {
+      "path": "crates/qboot-core/src/feature_design/proposal/tasks/retained/assurance/proposal/classification/checks.rs",
+      "sha256": "0d0b5407797ee8aeab24ac171caea39b48950bb4c96459512fa643229e4da37b"
+    },
+    {
+      "path": "crates/qboot-core/src/feature_design/proposal/tasks/retained/assurance/proposal/classification/records.rs",
+      "sha256": "f5f9dd1dfb519be499d1dc1d465ab217d784368e9e5064075a28a52ce6ed4cbb"
+    },
+    {
+      "path": "crates/qboot-core/src/feature_design/proposal/tasks/retained/assurance/proposal/classification/stage.rs",
+      "sha256": "e7085a3c57767ec0db2e1af3339ebc2479f7cf2482105b9e794455b6ffd1bd97"
+    },
+    {
+      "path": "crates/qboot-core/src/review.rs",
+      "sha256": "3657d1234a478bb05f2080b7a14f3a17c3fda03335d4c871ae62022438316305"
+    },
+    {
+      "path": "crates/qboot-core/src/review/feature_critic.rs",
+      "sha256": "32755eb2829a9ca0f7fb022d7c618af3b888536c3625d99bcdb8bc10d715ba9e"
+    },
+    {
+      "path": "crates/qboot-core/src/review/question_assessment.rs",
+      "sha256": "93907a3c82dc8cca9c76ea2b899ce31f1a9f5fa0c4a48628bf4b800a167c7eec"
+    },
+    {
+      "path": "crates/qboot-core/src/review/question_assessment/split.rs",
+      "sha256": "cad4e8274cb6ede56c1de08045d232c6984bc52259a9a4fd37e64dc4c0860b1d"
+    },
+    {
+      "path": "crates/qboot-core/tests/feature_assurance_classifications.rs",
+      "sha256": "afb079f8ac8fa9f490a7ab7caf72cfe9491f3242218c20138e3c1a7e7260ee3a"
+    },
+    {
+      "path": "crates/qboot-core/tests/feature_design_sources.rs",
+      "sha256": "d4ce87f61016cd5bfceee29037fdc972d144fad6e12520bb1cf43cfab2d9eb48"
+    },
+    {
+      "path": "crates/qboot-model/src/schema.rs",
+      "sha256": "aa6b1fb962ba09bf572454657a20cea9967338d0fe8887f0c867d1703d29742b"
+    },
+    {
+      "path": "crates/qboot-testkit/fixtures/feature_tasks/qwen-assurance-classification-inputs.json",
+      "sha256": "8d08bf59e80c72bcbc67a8c01cc135d16587da4df82c708e6d8387b0decb02fe"
+    },
+    {
+      "path": "crates/qboot-testkit/fixtures/schemas/feature_assurance_classification/basic.json",
+      "sha256": "c0c4a1b374cc34ecd75f8b31511c0742d76aaf7c8d4c6e0b5d8a9227b78d093e"
+    },
+    {
+      "path": "crates/qboot-testkit/fixtures/schemas/feature_assurance_findings/basic.json",
+      "sha256": "5be944c02f76a0cda2a663b637214e74512252027eda21bd605b26c896bb52d4"
+    },
+    {
+      "path": "crates/qboot-testkit/fixtures/schemas/question_projection/basic.json",
+      "sha256": "05077f3ca96fed4da4a4c436e0bd37511374001000d75665e65db2bbe03bef58"
+    },
+    {
+      "path": "spec/05-schemas/feature_assurance_classification.schema.json",
+      "sha256": "cd12dfb7ae09a7652c5eb3621b62f16f1b93ecdaa5885f06f39dae90cb7db32d"
+    },
+    {
+      "path": "spec/05-schemas/feature_assurance_findings.schema.json",
+      "sha256": "6d8be420120d8b245fb994dacf6296cc9d09b8d42bda69aafde6d6c4943aebc8"
+    },
+    {
+      "path": "spec/05-schemas/question_projection.schema.json",
+      "sha256": "97d9d909d0c515158998caf6e148d1e780ac30bf60d84679a64ce8c85f0e2bc6"
+    },
+    {
+      "path": "spec/08-prompts/assurance-classification-question-reviewer.md",
+      "sha256": "925c532c728b2f1a77b653e70e70658d036a055cf0faaf204ca28b3d7035c5d9"
+    },
+    {
+      "path": "spec/08-prompts/assurance-classification-repairer.md",
+      "sha256": "3225a4ff523734aede6ae15d516925a1320cbaf329724d06ccaec1039c2d7518"
+    },
+    {
+      "path": "spec/08-prompts/assurance-classification-reviewer.md",
+      "sha256": "40afa39b0af36c0720f989573cda9f775a975abfe9d9ba761d8c43e9252487be"
+    },
+    {
+      "path": "spec/08-prompts/assurance-classifier.md",
+      "sha256": "23ea53357b01af9387b340c0f4939f19989cff6c1824d8bed9aa8c2424988ad7"
+    },
+    {
+      "path": "spec/08-prompts/assurance-question-projector.md",
+      "sha256": "86d998bf2d1efab1fec322d3e6e347cd41643399b33373f2e14be350540e8b0a"
+    },
+    {
+      "path": "spec/08-prompts/feature-task-planner.md",
+      "sha256": "3a7ab47ba85cb62cd9c3c0f992d543af77a27d2b42a6b96253ec8229139b1fa0"
+    },
+    {
+      "path": "spec/16-sprint-execution.md",
+      "sha256": "2fcf481a394dbb69707ac7af7fde23d50095d8ab67e0a24217536987096fdffd"
+    }
+  ]
+}

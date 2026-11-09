@@ -1,0 +1,142 @@
+[
+  {
+    "label": "live-cycle",
+    "source": "crates/qboot-core/src/review.rs",
+    "source_sha256": "0981ee7561da871ebb1436102ec3d81179fd6dfda30f3ca3b120442b519b03d5",
+    "mutant_sha256": "e85628a9b012e6196e44cc339fc7c4e6922e5417da89d5a16fd895be358b0c65",
+    "oracle": "an_honest_uncertain_projection_is_not_retried_into_a_pass",
+    "mutant_exit": 101,
+    "source_restored_exactly": true,
+    "log": "live-cycle-mutant.log"
+  },
+  {
+    "label": "retained-repeat",
+    "source": "crates/qboot-core/src/feature_design/proposal/tasks/retained/assurance/proposal/classification/records.rs",
+    "source_sha256": "f5f9dd1dfb519be499d1dc1d465ab217d784368e9e5064075a28a52ce6ed4cbb",
+    "mutant_sha256": "95a686ad336519a6a46eb1a0f3a23db3485eeae4361955bc5b5bf025f8e9c6f2",
+    "oracle": "a_small_classification_unit_keeps_the_complete_real_packet_and_every_surface",
+    "mutant_exit": 101,
+    "source_restored_exactly": true,
+    "log": "retained-repeat-mutant.log"
+  },
+  {
+    "label": "question-pointer",
+    "source": "crates/qboot-core/src/review/question_assessment/split.rs",
+    "source_sha256": "cad4e8274cb6ede56c1de08045d232c6984bc52259a9a4fd37e64dc4c0860b1d",
+    "mutant_sha256": "d59ae19485f4458d0cda6afd98c5797aae29b3b711c91787b180274523e213a1",
+    "oracle": "review::question_assessment::split::tests::identical_question_text_cannot_substitute_a_different_pointers_prose_call",
+    "mutant_exit": 101,
+    "source_restored_exactly": true,
+    "log": "question-pointer-mutant.log"
+  },
+  {
+    "label": "unseen-projection",
+    "source": "crates/qboot-core/src/review/question_assessment/split.rs",
+    "source_sha256": "cad4e8274cb6ede56c1de08045d232c6984bc52259a9a4fd37e64dc4c0860b1d",
+    "mutant_sha256": "66397914315b16db597b09a23c7aa59941b363f9f768737149c0b63d675ca493",
+    "oracle": "unseen_candidate_content_is_not_question_prose_evidence",
+    "mutant_exit": 101,
+    "source_restored_exactly": true,
+    "log": "unseen-projection-mutant.log"
+  },
+  {
+    "label": "unseen-sibling",
+    "source": "crates/qboot-core/src/review/question_assessment/split.rs",
+    "source_sha256": "cad4e8274cb6ede56c1de08045d232c6984bc52259a9a4fd37e64dc4c0860b1d",
+    "mutant_sha256": "1e1249f29827b67948883894be9492b3c578f8bef37e3a377cfef202d606435f",
+    "oracle": "unseen_candidate_content_is_not_question_prose_evidence",
+    "mutant_exit": 101,
+    "source_restored_exactly": true,
+    "log": "unseen-sibling-mutant.log"
+  },
+  {
+    "label": "projection-admission",
+    "source": "crates/qboot-core/src/review/question_assessment/split.rs",
+    "source_sha256": "cad4e8274cb6ede56c1de08045d232c6984bc52259a9a4fd37e64dc4c0860b1d",
+    "mutant_sha256": "c2d2998c7a9812ce785dde8559c69485a901dfa390bc26056f752f32fdbbd106",
+    "oracle": "invalid_question_components_retry_within_limits_and_never_repair_the_author",
+    "mutant_exit": 101,
+    "source_restored_exactly": true,
+    "log": "projection-admission-mutant.log"
+  },
+  {
+    "label": "complete-cap",
+    "source": "crates/qboot-core/src/feature_design/proposal/tasks/retained/assurance/proposal/classification/stage.rs",
+    "source_sha256": "a8d5bef4f52b25bcbf9bf2fc98ec979924e615c51a37338ec8a31cadf61f7f44",
+    "mutant_sha256": "865215b57d4cec1e6750b6c246192d4eb107a090a3b7f385408fd73706b37a9d",
+    "oracle": "oversized_complete_classification_requests_stop_before_http",
+    "mutant_exit": 101,
+    "source_restored_exactly": true,
+    "log": "complete-cap-mutant.log"
+  },
+  {
+    "label": "private-mode",
+    "source": "crates/qboot-core/src/feature_design/proposal/tasks/retained/assurance/proposal/classification/records.rs",
+    "source_sha256": "f5f9dd1dfb519be499d1dc1d465ab217d784368e9e5064075a28a52ce6ed4cbb",
+    "mutant_sha256": "7b1be287a498d7926385a4647a61631bbac1df7551ab8ffcbc3ab90d949d96a5",
+    "oracle": "a_small_classification_unit_keeps_the_complete_real_packet_and_every_surface",
+    "mutant_exit": 101,
+    "source_restored_exactly": true,
+    "log": "private-mode-mutant.log"
+  },
+  {
+    "label": "producer-call",
+    "source": "crates/qboot-core/src/feature_design/proposal/tasks/retained/assurance/proposal/classification/records.rs",
+    "source_sha256": "f5f9dd1dfb519be499d1dc1d465ab217d784368e9e5064075a28a52ce6ed4cbb",
+    "mutant_sha256": "50bc79713b7da2fce0718e0a8faa9ff532239a6f464dd1880969b7cb0ce9b113",
+    "oracle": "a_small_classification_unit_keeps_the_complete_real_packet_and_every_surface",
+    "mutant_exit": 101,
+    "source_restored_exactly": true,
+    "log": "producer-call-mutant.log"
+  },
+  {
+    "label": "whole-population",
+    "source": "crates/qboot-core/src/feature_design/proposal/tasks/retained/assurance/proposal/classification/checks.rs",
+    "source_sha256": "0d0b5407797ee8aeab24ac171caea39b48950bb4c96459512fa643229e4da37b",
+    "mutant_sha256": "d9757f1e40d47a9a58020621d2f7443a6dc362c73d35c5a0eb2622b247796f22",
+    "oracle": "a_small_classification_unit_keeps_the_complete_real_packet_and_every_surface",
+    "mutant_exit": 101,
+    "source_restored_exactly": true,
+    "log": "whole-population-mutant.log"
+  },
+  {
+    "label": "citation-routing",
+    "source": "crates/qboot-core/src/feature_design/proposal/tasks/retained/assurance/proposal/classification/checks.rs",
+    "source_sha256": "0d0b5407797ee8aeab24ac171caea39b48950bb4c96459512fa643229e4da37b",
+    "mutant_sha256": "130aa9ffdcd442f93ee7fd7a277d6cd121e9637ba0dc53aef2436981c1b05215",
+    "oracle": "a_small_classification_unit_keeps_the_complete_real_packet_and_every_surface",
+    "mutant_exit": 101,
+    "source_restored_exactly": true,
+    "log": "citation-routing-mutant.log"
+  },
+  {
+    "label": "mandatory-question-lens",
+    "source": "crates/qboot-core/src/feature_design/proposal/tasks/retained/assurance/proposal/classification.rs",
+    "source_sha256": "6230c1938d2aff8531f514b4841edd4fc5d43899963a8ceece98680d43305675",
+    "mutant_sha256": "68a7764e5c282d4bd3637a80b21923abf54c0ea4e25f1f86b94cb545adfc067d",
+    "oracle": "custom_question_prompts_keep_complete_scope_sources_and_review_instructions",
+    "mutant_exit": 101,
+    "source_restored_exactly": true,
+    "log": "mandatory-question-lens-mutant.log"
+  },
+  {
+    "label": "schema-constraints",
+    "source": "assets/schemas/feature_assurance_findings.schema.json",
+    "source_sha256": "94b2d4f6af12a682354b9f87bc3396d08ddc68c045f517132bc7f1dfee25d9ed",
+    "mutant_sha256": "da1f4a73209557506155a34b0f2986101822d95a67211a7a7353a6f0eb0abb6e",
+    "oracle": "compact_assurance_annotations_preserve_documentary_review_constraints",
+    "mutant_exit": 101,
+    "source_restored_exactly": true,
+    "log": "schema-constraints-mutant.log"
+  },
+  {
+    "label": "dispatch-inline",
+    "source": "crates/qboot-core/src/engine.rs",
+    "source_sha256": "d682e5900b68cb3a76e9ce224dc0fdefbf4b4a4a6a49f626fe324f7dec62e0a5",
+    "mutant_sha256": "46d592706f2237a5c09078fd5257e46c27a94cae36e0479ee9c3a4ed8006f38e",
+    "oracle": "engine_dispatch_keeps_command_futures_within_the_stack_budget",
+    "mutant_exit": 101,
+    "source_restored_exactly": true,
+    "log": "dispatch-inline-mutant.log"
+  }
+]

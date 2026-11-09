@@ -1,0 +1,109 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "qboot/question_projection.schema.json",
+  "title": "One original question option projection; not an operator answer",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "question_checks"
+  ],
+  "properties": {
+    "question_checks": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "question_path",
+          "primary_axis",
+          "options",
+          "ruling",
+          "explanation"
+        ],
+        "properties": {
+          "question_path": {
+            "type": "string",
+            "pattern": "^/(questions|contradictions)/[0-9]+$",
+            "maxLength": 40
+          },
+          "primary_axis": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 300,
+            "description": "Copy the exact candidate question text; no paraphrase or broader matter."
+          },
+          "options": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 6,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "index",
+                "primary_answer",
+                "extra_commitments"
+              ],
+              "properties": {
+                "index": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 5
+                },
+                "primary_answer": {
+                  "type": "array",
+                  "minItems": 1,
+                  "maxItems": 6,
+                  "items": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 100
+                  }
+                },
+                "extra_commitments": {
+                  "type": "array",
+                  "minItems": 0,
+                  "maxItems": 6,
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "excerpt",
+                      "decision"
+                    ],
+                    "properties": {
+                      "excerpt": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 200
+                      },
+                      "decision": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 160
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "ruling": {
+            "enum": [
+              "pass",
+              "repair",
+              "uncertain"
+            ]
+          },
+          "explanation": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 300
+          }
+        }
+      }
+    }
+  }
+}

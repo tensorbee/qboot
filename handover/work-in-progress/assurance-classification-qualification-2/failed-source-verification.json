@@ -1,0 +1,8 @@
+{
+  "source_check": {
+    "inputs": 1033,
+    "allMatch": true,
+    "manifestSha256": "be314aa44c296332b5d992c29cc800457a0625dca0eac95d484be39c505d7de9"
+  },
+  "failure": "Core531 and classification integrations pass. Model library24/25 pass; only original schema registry ordering guard fails. Native stages not reached."
+}

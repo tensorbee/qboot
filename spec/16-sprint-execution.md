@@ -161,6 +161,33 @@ nor this reader grants skill/guard promotion, executable proof, plan approval or
 permission to run code. Canonical question adoption, independent applicability and
 fixture review, proof ownership and approved plan publication remain separate work.
 
+The smaller private `feature_assurance_classification` stage accepts the same exact
+retained design/task parents and complete source packet. Its output classifies every
+planned task/path with citations, traces and framed questions; it proposes no skill
+selection, guard duties, policy changes or coverage. The five mandatory lenses and
+unchanged severity, evidence admission and 6,000-token complete-request cap apply.
+A repeated candidate stops as a cycle before further critique. Reopening a reviewed
+record must reject a claimed passing regrade of unchanged work.
+
+For this smaller stage, each original question receives two blind calls: an option
+projection using `question_projection`, then an independent prose/meaning review
+using `feature_assurance_findings`. Both receive all original source text, the exact
+question pointer and parent candidate hash; the prose critic sees the original
+question, not the projection verdict or sibling candidate fields. The engine retains
+both actual call identities and responses in one completed logical assessment. The
+saved projection response is never replaced with a fabricated combined response.
+Invalid outputs use existing bounded retries, then stop unreviewed; honest negative
+projections and valid findings are admitted with their original severity. An
+incomplete pair remains raw call evidence and cannot count as a completed assessment.
+
+Save immutable private classification records under
+`.qboot/features/STORY-NNN/assurance-classifications/<run>.json`. Exact reopening
+replays the fixed stage schemas and both question components, checks distinct call
+identities, current sources, canonical encoding and private permissions. Questions
+remain unanswered. Full assurance composition, skill/guard applicability, promotion,
+proof, plan approval and execution remain separate requirements. This stage grants
+none of those authorities.
+
 ## Skills and technology/domain context
 
 Use one canonical project skill registry, with small independently selectable

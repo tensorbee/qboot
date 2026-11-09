@@ -1,0 +1,23 @@
+   Compiling qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+   Compiling qboot-testkit v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-testkit)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 4.49s
+     Running tests/feature_proposals.rs (target/debug/deps/feature_proposals-1845f90724ab484b)
+
+running 1 test
+test logical_source_quotes_support_contradictions_and_retained_replay ... FAILED
+
+failures:
+
+---- logical_source_quotes_support_contradictions_and_retained_replay stdout ----
+
+thread 'logical_source_quotes_support_contradictions_and_retained_replay' (11481047) panicked at crates/qboot-core/tests/feature_proposals.rs:189:5:
+["model error (faithfulness review): model output still invalid after 2 attempts: output failed semantic checks (model.exhausted)"]
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    logical_source_quotes_support_contradictions_and_retained_replay
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 13 filtered out; finished in 0.53s
+
+error: test failed, to rerun pass `-p qboot-core --test feature_proposals`

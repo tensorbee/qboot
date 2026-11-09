@@ -118,6 +118,24 @@ impl FeatureCritic {
         self.require_stage_passing("feature_tasks", lens, artifact, context)
     }
 
+    pub(crate) fn require_classification_passing(
+        &self,
+        lens: &str,
+        artifact: &Value,
+        context: &EvidenceContext,
+    ) -> Result<(), CoreError> {
+        self.require_stage_passing("feature_assurance_classification", lens, artifact, context)
+    }
+
+    pub(crate) fn require_question_unit_passing(
+        &self,
+        lens: &str,
+        artifact: &Value,
+        context: &EvidenceContext,
+    ) -> Result<(), CoreError> {
+        self.require_stage_passing("feature_question_unit", lens, artifact, context)
+    }
+
     fn require_stage_passing(
         &self,
         kind: &str,

@@ -1,0 +1,12 @@
+{
+  "observed_at": "2026-11-09T09:16:08.853495+00:00",
+  "container_count": 0,
+  "containers": [],
+  "qboot_named_containers": [],
+  "volume_count": 59,
+  "qboot_named_volumes": [],
+  "docker_usage_exit": 0,
+  "docker_usage_error": "",
+  "worktrees": "worktree /Users/atulsharma/Documents/projects/tensorbee/qboot\nHEAD f3eb353998b2a2862b92a784e5d8d5e07bc404fa\nbranch refs/heads/m11-feature-design-proposals\n\n",
+  "disposition": "No confirmed obsolete qboot Docker resource or extra worktree found. Preserved other-project/unknown resources. Docker usage failed at its snapshotter; did not repair or prune shared Docker. No removal performed in this inspection. Earlier two owned review environments were removed, each 26237101 file bytes."
+}

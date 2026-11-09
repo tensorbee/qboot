@@ -1,5 +1,9 @@
 # M11 current state — 9 November 2026
 
+Unqualified continuation after the saved checkpoint: smaller assurance surface
+classifications are being implemented. See [active work](work-in-progress/assurance-classification/RESUME-STATE.md).
+The validation below applies to the saved source commit, not these later edits.
+
 M11 is open. Qualified application source: `05f946abda5928c560938f76fe981e8200b640f3` (`05f946a`).
 Branch: `m11-feature-design-proposals`. Local commits are authorized; push, merge,
 tag and a refreshed transfer bundle are separate actions.

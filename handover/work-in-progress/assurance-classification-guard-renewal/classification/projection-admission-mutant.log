@@ -1,0 +1,25 @@
+   Compiling qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+   Compiling qboot-testkit v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-testkit)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 4.44s
+     Running tests/feature_assurance_classifications.rs (target/debug/deps/feature_assurance_classifications-bc8ed3e7f2db5415)
+
+running 1 test
+test invalid_question_components_retry_within_limits_and_never_repair_the_author ... FAILED
+
+failures:
+
+---- invalid_question_components_retry_within_limits_and_never_repair_the_author stdout ----
+
+thread 'invalid_question_components_retry_within_limits_and_never_repair_the_author' (11506582) panicked at crates/qboot-core/tests/feature_assurance_classifications.rs:820:9:
+assertion `left == right` failed
+  left: String("ok")
+ right: "failed"
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    invalid_question_components_retry_within_limits_and_never_repair_the_author
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 11 filtered out; finished in 13.39s
+
+error: test failed, to rerun pass `-p qboot-core --test feature_assurance_classifications`

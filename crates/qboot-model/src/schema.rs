@@ -40,6 +40,14 @@ pub const BUILTIN: &[(&str, &str)] = &[
         include_str!("../../../assets/schemas/feature_assurance.schema.json"),
     ),
     (
+        "feature_assurance_classification",
+        include_str!("../../../assets/schemas/feature_assurance_classification.schema.json"),
+    ),
+    (
+        "feature_assurance_findings",
+        include_str!("../../../assets/schemas/feature_assurance_findings.schema.json"),
+    ),
+    (
         "feature_design",
         include_str!("../../../assets/schemas/feature_design.schema.json"),
     ),
@@ -58,6 +66,10 @@ pub const BUILTIN: &[(&str, &str)] = &[
     (
         "question_framing",
         include_str!("../../../assets/schemas/question_framing.schema.json"),
+    ),
+    (
+        "question_projection",
+        include_str!("../../../assets/schemas/question_projection.schema.json"),
     ),
     (
         "review_findings",

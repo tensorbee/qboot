@@ -11,6 +11,9 @@ use serde_json::Value;
 use super::{FindingRecord, Severity, artifact_hash};
 use crate::evidence::Verdict;
 
+pub(crate) mod split;
+pub use split::SplitReview;
+
 pub const RULE: &str = "question-projection-v2";
 pub const INSTRUCTIONS: &str = "Return question_assessment JSON for the prose lens. In question_checks cover EVERY question and contradiction by its exact zero-based JSON pointer (/questions/0 or /contradictions/0), including EVERY option once by index. Copy the exact question text into primary_axis; do not paraphrase, broaden or reinterpret the asked matter. Answer precisely that question. For a question beginning Who, primary_answer labels must name only the people, groups or roles responsible for the asked action. Use short role noun phrases, not action descriptions, capabilities, interaction models or login/viewing conditions. Reuse identical role labels whenever two choices assign the same people; their different actions or extra permissions cannot make those people different. For each option project only its answer on that axis as primary_answer, an array of short literal labels copied from that SAME option (case-insensitive matches allowed). Reuse the same labels for the same primary answer across options. An actor-set choice may have several labels; conjunction alone is not an extra decision. In extra_commitments quote exact option-local text for each additional unsettled permission, mechanism or policy bundled with the primary answer; explain the added decision. Do not list context already settled in the supplied inputs as an added decision. Distinct options giving the same primary answer while varying an additional decision need repair. Keep proposed tradeoffs separate from claims of settled owner intent. Give ruling pass, repair or uncertain, and a plain-English explanation. Empty findings does not replace these checks. An honest failing or uncertain assessment is valid output; do not relabel it merely to obtain pass. Use empty question_checks only if the artifact contains no decisions. Report genuine defects only.";
 
@@ -24,13 +27,17 @@ pub struct AssessmentRecord {
     pub response_hash: String,
     pub rule: String,
     pub schema_hash: String,
-    /// Complete admitted response, including passing projections and findings.
+    /// Actual admitted response. In split mode this is the projection wire value;
+    /// the separate prose call is retained in split_review, never synthesized here.
     pub response_json: String,
     pub derived_checks: Vec<String>,
     /// A single original candidate pointer; absent for legacy full-batch review.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     #[cfg_attr(feature = "ts", ts(optional))]
     pub question_path: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    #[cfg_attr(feature = "ts", ts(optional))]
+    pub split_review: Option<SplitReview>,
 }
 
 #[derive(Deserialize)]
@@ -392,6 +399,7 @@ fn derive_scoped(
             response_json: value.to_string(),
             derived_checks: derived_checks.into_iter().collect(),
             question_path: selected.map(str::to_string),
+            split_review: None,
         },
         findings,
     ))

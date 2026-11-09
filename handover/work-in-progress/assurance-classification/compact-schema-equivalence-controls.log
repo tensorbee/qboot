@@ -1,0 +1,31 @@
+   Compiling qboot-model v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-model)
+   Compiling qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+   Compiling qboot-testkit v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-testkit)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 7.72s
+     Running tests/schemas.rs (target/debug/deps/schemas-1f86b28f8a24883c)
+
+running 8 tests
+test every_schema_compiles ... ok
+test samples_with_a_broken_field_are_rejected ... ok
+test compact_assurance_annotations_preserve_documentary_review_constraints ... FAILED
+test feature_drafts_require_complete_design_and_framed_questions_without_execution_claims ... ok
+test proposed_task_reviews_offer_only_literal_evidence_without_execution_claims ... ok
+test audit_rulings_require_a_decision_without_requiring_one_from_a_repairer_dispute ... ok
+test assurance_drafts_reject_execution_authority_and_incomplete_surface_evidence ... ok
+test every_output_schema_has_a_valid_sample ... ok
+
+failures:
+
+---- compact_assurance_annotations_preserve_documentary_review_constraints stdout ----
+
+thread 'compact_assurance_annotations_preserve_documentary_review_constraints' (11437903) panicked at crates/qboot-model/tests/schemas.rs:50:10:
+called `Option::unwrap()` on a `None` value
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    compact_assurance_annotations_preserve_documentary_review_constraints
+
+test result: FAILED. 7 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
+
+error: test failed, to rerun pass `-p qboot-model --test schemas`

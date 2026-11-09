@@ -25,12 +25,19 @@ pub mod question_assessment;
 pub(crate) fn feature_kind(kind: &str) -> bool {
     matches!(
         kind,
-        "feature_design" | "feature_tasks" | "feature_assurance"
+        "feature_design"
+            | "feature_tasks"
+            | "feature_assurance"
+            | "feature_assurance_classification"
+            | "feature_question_unit"
     )
 }
 
 fn feature_questions(kind: &str) -> bool {
-    matches!(kind, "feature_design" | "feature_assurance")
+    matches!(
+        kind,
+        "feature_design" | "feature_assurance" | "feature_assurance_classification"
+    )
 }
 
 pub const REVIEW_DIR: &str = ".qboot/review";
@@ -309,6 +316,7 @@ fn review_story(scope: &str) -> Option<&str> {
             .strip_prefix("feature-design:")
             .or_else(|| scope.strip_prefix("feature-tasks:"))
             .or_else(|| scope.strip_prefix("feature-assurance:"))
+            .or_else(|| scope.strip_prefix("feature-assurance-classification:"))
             .filter(|id| crate::planning::numbered(id, "STORY-"))
     })
 }
@@ -739,6 +747,8 @@ pub struct Spec<'a> {
     pub input_limit: Option<u32>,
     pub inputs: String,
     /// Precheck: the semantic validator.
+    /// Optional review-author admission; invalid projections retry before admission.
+    pub author_admission: Option<Box<dyn qboot_model::SemanticValidator<serde_json::Value> + 'a>>,
     pub precheck: Check<'a>,
     /// Verify: a deterministic check of the applied artifact (empty = pass).
     pub verify: Check<'a>,
@@ -767,6 +777,10 @@ pub struct Critique<'a> {
     /// Exact structured feature source slot, for logical (not serialization) quotes.
     /// Legacy plain-text review does not infer or unescape structured sources.
     pub literal_inputs: Option<serde_json::Value>,
+    /// Explicit question-only candidate view for a nested projection/prose unit.
+    pub literal_artifact: Option<serde_json::Value>,
+    /// A separate projection producer; None preserves combined legacy assessment.
+    pub question_projector: Option<Prompt>,
     /// Optional complete instructions for a separately scoped question unit.
     pub question_reviewer: Option<Prompt>,
     /// Explicit packet mode requests a narrow semantic task in existing lenses.
@@ -948,10 +962,12 @@ pub const DOCUMENT_EVIDENCE: &[&str] = &["excerpt", "contradiction", "missing_id
 pub const LITERAL_EVIDENCE: &[&str] = &["excerpt", "contradiction"];
 
 fn critic_schema(kind: &str) -> &'static str {
-    if kind == "feature_tasks" {
-        "feature_task_findings"
-    } else {
-        "review_findings"
+    match kind {
+        "feature_tasks" => "feature_task_findings",
+        "feature_assurance_classification" | "feature_question_unit" => {
+            "feature_assurance_findings"
+        }
+        _ => "review_findings",
     }
 }
 pub const DIAGRAM_EVIDENCE: &[&str] = &["contradiction", "missing_id", "check"];
@@ -984,7 +1000,11 @@ pub fn lens_instructions(lens: &str) -> &'static str {
 }
 
 fn stage_lens_instructions(kind: &str, lens: &str) -> &'static str {
-    if kind == "feature_tasks" && lens == "prose" {
+    if kind == "feature_assurance_classification" && lens == "scope" {
+        "Does classification cover every planned task/path without adding writes, resolving policy or claiming skill/guard coverage, proof, approval or execution? Proposed domains follow cited behaviour; registry coverage is separate."
+    } else if kind == "feature_assurance_classification" && lens == "prose" {
+        "Check clear, complete plain English and consistent terms. Preserve citations, numbers, negation, duties and exceptions. Flag changed meaning or false coverage/completion/approval claims. Style stays advisory; invent no facts or punctuation bans. Questions get named assessments."
+    } else if kind == "feature_tasks" && lens == "prose" {
         "Review task prose for the implementer: clear, complete plain English and consistent project terms. Preserve signatures, test identities, citations, numbers, negation, duties and exceptions. Flag misleading completion/approval claims or changed contract meaning. Style preferences stay advisory; no invented facts or blanket punctuation rules."
     } else {
         lens_instructions(lens)
@@ -1120,6 +1140,12 @@ async fn critique_lens(
         if let Some(path) = question_path {
             reviewer.system.push_str(&format!("\nThis unit contains only the original candidate question {path}. Return exactly one question_check for that exact pointer, covering every option. Other draft questions and sections are outside this unit; do not invent or assess them. Keep explanations concise and complete."));
         }
+    }
+    if spec.kind == "feature_assurance_classification" && question_path.is_none() {
+        reviewer.system.push_str(&format!(
+            "\nRequired classification lens: {lens}\n{}",
+            stage_lens_instructions(spec.kind, lens)
+        ));
     }
     let budget = c
         .budget
@@ -1448,6 +1474,12 @@ pub async fn run(
                 crate::context::declared_inputs(spec.project, reviewer, &parameters)?,
             )?;
         }
+        if let Some(projector) = &critique.question_projector {
+            crate::context::merge_inputs(
+                &mut spec.metadata_inputs,
+                crate::context::declared_inputs(spec.project, projector, &parameters)?,
+            )?;
+        }
     }
     let report_lens = |state: ReviewState, attempt: u32, failing: u32, lens: Option<&str>| {
         progress(Progress {
@@ -1498,7 +1530,7 @@ pub async fn run(
             let r = client
                 .chat_json_with_limits::<serde_json::Value>(
                     spec.author.clone(),
-                    &NoValidation,
+                    spec.author_admission.as_deref().unwrap_or(&NoValidation),
                     events,
                     cancel.clone(),
                     qboot_model::CallLimits {
@@ -1607,6 +1639,39 @@ pub async fn run(
                     check(&current)
                 };
                 let mut rec = record_attempt(n + 1, &made, &current, step, &spec.artifact, &issues);
+                // This small stage must repair the candidate, not seek another
+                // verdict on the same work. Retain the real repair call without
+                // inventing a new critique or discarding earlier negative evidence.
+                if spec.kind == "feature_assurance_classification"
+                    && ledger
+                        .attempts
+                        .iter()
+                        .any(|a| a.artifact_hash == rec.artifact_hash)
+                {
+                    let cycle = vec![crate::code_loop::issue(
+                        "review.cycle",
+                        &spec.artifact,
+                        "unchanged repair cannot resolve an earlier review",
+                    )];
+                    ledger.attempts.push(record_attempt(
+                        n + 1,
+                        &made,
+                        &current,
+                        "precheck",
+                        &spec.artifact,
+                        &cycle,
+                    ));
+                    ledger.stop = Some(StopReason::Cycle);
+                    ledger.notes.push(
+                        "A repair returned a previously reviewed classification; its earlier evidence remains unresolved.".into(),
+                    );
+                    ledger.finished_at = Some(crate::engine::now_rfc3339());
+                    report(ReviewState::Escalate, n + 1, 1);
+                    return Ok(End::Escalated {
+                        value: Some(current),
+                        ledger,
+                    });
+                }
                 // Critique only when every deterministic check passes (spec/15 §1).
                 if issues.is_empty()
                     && let Some(c) = &spec.critique
@@ -1623,7 +1688,7 @@ pub async fn run(
                     if feature_kind(spec.kind) {
                         augment_literal_evidence(
                             &mut ctx,
-                            &current,
+                            c.literal_artifact.as_ref().unwrap_or(&current),
                             c.literal_inputs.as_ref(),
                             None,
                         );
@@ -1665,22 +1730,38 @@ pub async fn run(
                                 question_path.as_deref(),
                             );
                         }
-                        match critique_lens(
-                            client,
-                            &spec,
-                            c,
-                            lens,
-                            (
-                                scoped_docs.as_deref().unwrap_or(&docs),
-                                scoped_evidence.as_ref().unwrap_or(&ctx),
-                                &current,
-                                question_path.as_deref(),
-                            ),
-                            events,
-                            cancel.clone(),
-                        )
-                        .await
+                        let result = if let Some(path) = question_path
+                            .as_deref()
+                            .filter(|_| c.question_projector.is_some())
                         {
+                            question_assessment::split::run(
+                                client,
+                                &spec,
+                                c,
+                                &current,
+                                path,
+                                events,
+                                cancel.clone(),
+                            )
+                            .await
+                        } else {
+                            critique_lens(
+                                client,
+                                &spec,
+                                c,
+                                lens,
+                                (
+                                    scoped_docs.as_deref().unwrap_or(&docs),
+                                    scoped_evidence.as_ref().unwrap_or(&ctx),
+                                    &current,
+                                    question_path.as_deref(),
+                                ),
+                                events,
+                                cancel.clone(),
+                            )
+                            .await
+                        };
+                        match result {
                             Ok(f) => {
                                 found.extend(f.findings);
                                 assessments.extend(f.assessment);
@@ -1899,7 +1980,10 @@ pub async fn run(
         }
         let slots = ReviewSlots {
             inputs: spec.inputs.clone(),
-            artifact: if matches!(spec.kind, "feature_assurance" | "feature_tasks") {
+            artifact: if matches!(
+                spec.kind,
+                "feature_assurance" | "feature_tasks" | "feature_assurance_classification"
+            ) {
                 current.to_string()
             } else {
                 serde_json::to_string_pretty(&current).unwrap_or_default()

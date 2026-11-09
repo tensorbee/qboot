@@ -1,0 +1,73 @@
+{
+  "core_units": 531,
+  "ui_units": 61,
+  "browser_checks": 242,
+  "guard_count": 40,
+  "fixture_exports": 45,
+  "guard_reports": [
+    {
+      "path": "handover/work-in-progress/guard-records-continuation/registry-current-proof.json",
+      "source_fallback": "crates/qboot-core/src/assurance.rs"
+    },
+    {
+      "path": "handover/work-in-progress/guard-subject-expectations/protocol-current-proof.json",
+      "source_fallback": "crates/qboot-core/src/assurance/protocol.rs"
+    },
+    {
+      "path": "handover/work-in-progress/check-isolation-continuation/raw-current-proof.json",
+      "source_fallback": "crates/qboot-core/src/runner/process.rs"
+    },
+    {
+      "path": "handover/work-in-progress/check-isolation-continuation/native-guard-readonly-proofs.json",
+      "source_fallback": null
+    },
+    {
+      "path": "handover/work-in-progress/guard-subject-expectations/admission-refinement-proofs.json",
+      "source_fallback": null
+    },
+    {
+      "path": "handover/work-in-progress/guard-records-continuation/audit-private-mode-proof.json",
+      "source_fallback": null
+    },
+    {
+      "path": "handover/work-in-progress/guard-subject-expectations/subject-comparison-proof.json",
+      "source_fallback": null
+    },
+    {
+      "path": "handover/work-in-progress/assurance-classification-guard-renewal/logical/current-guard-proofs.json",
+      "source_fallback": null
+    },
+    {
+      "path": "handover/work-in-progress/assurance-classification-guard-renewal/proposal/proposal-guard-proofs.json",
+      "source_fallback": null
+    },
+    {
+      "path": "handover/work-in-progress/assurance-classification-guard-renewal/packet/packet-guard-proofs.json",
+      "source_fallback": null
+    },
+    {
+      "path": "handover/work-in-progress/assurance-classification-guard-renewal/classification/guard-proofs.json",
+      "source_fallback": null
+    }
+  ],
+  "scope": "Private bounded surface classification proposals with exact retained design/task parents, full original/model inputs, five blind lenses and two actual calls per original question. Passing drafts confer no plan, coverage, proof, promotion or execution authority.",
+  "limitations": [
+    "M11 remains open; production generation and typed activation off; original SMTP pilot stopped.",
+    "Current live-Qwen classification calibration stopped unreviewed during critic admission; historical parent replay usage is fixture data, not new measurements or full-flow qualification.",
+    "Large invalid critic responses and task repairs still exceed complete6000-token request limits; further bounded admission/composition is required.",
+    "No independent skill/guard applicability/proposal integration, guard promotion or executable proof ownership completion.",
+    "No qualified general compiler/process-tree backend, exact feature-plan publication, serial feature execution or whole-feature success.",
+    "Typed intake/lifecycle/cited synthesis and sprint integration/review/close remain unfinished.",
+    "No native GUI, Linux/Windows desktop, notarization or distribution signing qualification."
+  ],
+  "prior_failed_run": [
+    {
+      "path": "handover/work-in-progress/assurance-classification-qualification-1",
+      "failure": "Frozen source988 unchanged.530/531 core tests passed; existing prompt inventory test rejected unsorted embedded registration. Registry reordered; no assertion weakened. Native stages not reached."
+    },
+    {
+      "path": "handover/work-in-progress/assurance-classification-qualification-2",
+      "failure": "Frozen1033 inputs unchanged. Core531 plus classification integrations pass; model library24/25 pass, schema inventory ordering test alone fails. Only registration order changed; no schema or assertion weakened."
+    }
+  ]
+}

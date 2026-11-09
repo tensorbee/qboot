@@ -1,0 +1,797 @@
+{
+  "prompt_status_basis": "Nine declared demo/backlog/sprint fixtures lack project prompt copies and therefore preserve existing is_customised(None != default) true semantics. Init-based fixtures carry exact default copies and report false. Only the five new statuses are removed for comparison; all original statuses are compared unchanged.",
+  "baseline": "f3eb353998b2a2862b92a784e5d8d5e07bc404fa",
+  "exports": 45,
+  "exact_structural_additions": [
+    {
+      "path": "/demoBoot/project/project/prompts",
+      "added": [
+        {
+          "role": "assurance-classification-question-reviewer",
+          "customised": true
+        },
+        {
+          "role": "assurance-classification-repairer",
+          "customised": true
+        },
+        {
+          "role": "assurance-classification-reviewer",
+          "customised": true
+        },
+        {
+          "role": "assurance-classifier",
+          "customised": true
+        },
+        {
+          "role": "assurance-question-projector",
+          "customised": true
+        }
+      ]
+    },
+    {
+      "path": "/brokenBoot/project/project/prompts",
+      "added": [
+        {
+          "role": "assurance-classification-question-reviewer",
+          "customised": true
+        },
+        {
+          "role": "assurance-classification-repairer",
+          "customised": true
+        },
+        {
+          "role": "assurance-classification-reviewer",
+          "customised": true
+        },
+        {
+          "role": "assurance-classifier",
+          "customised": true
+        },
+        {
+          "role": "assurance-question-projector",
+          "customised": true
+        }
+      ]
+    },
+    {
+      "path": "/staleBoot/project/project/prompts",
+      "added": [
+        {
+          "role": "assurance-classification-question-reviewer",
+          "customised": true
+        },
+        {
+          "role": "assurance-classification-repairer",
+          "customised": true
+        },
+        {
+          "role": "assurance-classification-reviewer",
+          "customised": true
+        },
+        {
+          "role": "assurance-classifier",
+          "customised": true
+        },
+        {
+          "role": "assurance-question-projector",
+          "customised": true
+        }
+      ]
+    },
+    {
+      "path": "/lockedBoot/project/project/prompts",
+      "added": [
+        {
+          "role": "assurance-classification-question-reviewer",
+          "customised": true
+        },
+        {
+          "role": "assurance-classification-repairer",
+          "customised": true
+        },
+        {
+          "role": "assurance-classification-reviewer",
+          "customised": true
+        },
+        {
+          "role": "assurance-classifier",
+          "customised": true
+        },
+        {
+          "role": "assurance-question-projector",
+          "customised": true
+        }
+      ]
+    },
+    {
+      "path": "/initReport/written",
+      "added": [
+        ".qboot/prompts/assurance-classification-question-reviewer.md",
+        ".qboot/prompts/assurance-classification-repairer.md",
+        ".qboot/prompts/assurance-classification-reviewer.md",
+        ".qboot/prompts/assurance-classifier.md",
+        ".qboot/prompts/assurance-question-projector.md",
+        ".qboot/schemas/feature_assurance_classification.schema.json",
+        ".qboot/schemas/feature_assurance_findings.schema.json",
+        ".qboot/schemas/question_projection.schema.json"
+      ]
+    },
+    {
+      "path": "/interviewStartBoot/project/project/prompts",
+      "added": [
+        {
+          "role": "assurance-classification-question-reviewer",
+          "customised": false
+        },
+        {
+          "role": "assurance-classification-repairer",
+          "customised": false
+        },
+        {
+          "role": "assurance-classification-reviewer",
+          "customised": false
+        },
+        {
+          "role": "assurance-classifier",
+          "customised": false
+        },
+        {
+          "role": "assurance-question-projector",
+          "customised": false
+        }
+      ]
+    },
+    {
+      "path": "/interviewBoot/project/project/prompts",
+      "added": [
+        {
+          "role": "assurance-classification-question-reviewer",
+          "customised": false
+        },
+        {
+          "role": "assurance-classification-repairer",
+          "customised": false
+        },
+        {
+          "role": "assurance-classification-reviewer",
+          "customised": false
+        },
+        {
+          "role": "assurance-classifier",
+          "customised": false
+        },
+        {
+          "role": "assurance-question-projector",
+          "customised": false
+        }
+      ]
+    },
+    {
+      "path": "/interviewAnsweredBoot/project/project/prompts",
+      "added": [
+        {
+          "role": "assurance-classification-question-reviewer",
+          "customised": false
+        },
+        {
+          "role": "assurance-classification-repairer",
+          "customised": false
+        },
+        {
+          "role": "assurance-classification-reviewer",
+          "customised": false
+        },
+        {
+          "role": "assurance-classifier",
+          "customised": false
+        },
+        {
+          "role": "assurance-question-projector",
+          "customised": false
+        }
+      ]
+    },
+    {
+      "path": "/interviewAnalysedBoot/project/project/prompts",
+      "added": [
+        {
+          "role": "assurance-classification-question-reviewer",
+          "customised": false
+        },
+        {
+          "role": "assurance-classification-repairer",
+          "customised": false
+        },
+        {
+          "role": "assurance-classification-reviewer",
+          "customised": false
+        },
+        {
+          "role": "assurance-classifier",
+          "customised": false
+        },
+        {
+          "role": "assurance-question-projector",
+          "customised": false
+        }
+      ]
+    },
+    {
+      "path": "/escalatedBoot/project/project/prompts",
+      "added": [
+        {
+          "role": "assurance-classification-question-reviewer",
+          "customised": false
+        },
+        {
+          "role": "assurance-classification-repairer",
+          "customised": false
+        },
+        {
+          "role": "assurance-classification-reviewer",
+          "customised": false
+        },
+        {
+          "role": "assurance-classifier",
+          "customised": false
+        },
+        {
+          "role": "assurance-question-projector",
+          "customised": false
+        }
+      ]
+    },
+    {
+      "path": "/playbackEmptyBoot/project/project/prompts",
+      "added": [
+        {
+          "role": "assurance-classification-question-reviewer",
+          "customised": false
+        },
+        {
+          "role": "assurance-classification-repairer",
+          "customised": false
+        },
+        {
+          "role": "assurance-classification-reviewer",
+          "customised": false
+        },
+        {
+          "role": "assurance-classifier",
+          "customised": false
+        },
+        {
+          "role": "assurance-question-projector",
+          "customised": false
+        }
+      ]
+    },
+    {
+      "path": "/playbackBoot/project/project/prompts",
+      "added": [
+        {
+          "role": "assurance-classification-question-reviewer",
+          "customised": false
+        },
+        {
+          "role": "assurance-classification-repairer",
+          "customised": false
+        },
+        {
+          "role": "assurance-classification-reviewer",
+          "customised": false
+        },
+        {
+          "role": "assurance-classifier",
+          "customised": false
+        },
+        {
+          "role": "assurance-question-projector",
+          "customised": false
+        }
+      ]
+    },
+    {
+      "path": "/playbackRedrawnBoot/project/project/prompts",
+      "added": [
+        {
+          "role": "assurance-classification-question-reviewer",
+          "customised": false
+        },
+        {
+          "role": "assurance-classification-repairer",
+          "customised": false
+        },
+        {
+          "role": "assurance-classification-reviewer",
+          "customised": false
+        },
+        {
+          "role": "assurance-classifier",
+          "customised": false
+        },
+        {
+          "role": "assurance-question-projector",
+          "customised": false
+        }
+      ]
+    },
+    {
+      "path": "/draftReviewBoot/project/project/prompts",
+      "added": [
+        {
+          "role": "assurance-classification-question-reviewer",
+          "customised": false
+        },
+        {
+          "role": "assurance-classification-repairer",
+          "customised": false
+        },
+        {
+          "role": "assurance-classification-reviewer",
+          "customised": false
+        },
+        {
+          "role": "assurance-classifier",
+          "customised": false
+        },
+        {
+          "role": "assurance-question-projector",
+          "customised": false
+        }
+      ]
+    },
+    {
+      "path": "/approvedBoot/project/project/prompts",
+      "added": [
+        {
+          "role": "assurance-classification-question-reviewer",
+          "customised": false
+        },
+        {
+          "role": "assurance-classification-repairer",
+          "customised": false
+        },
+        {
+          "role": "assurance-classification-reviewer",
+          "customised": false
+        },
+        {
+          "role": "assurance-classifier",
+          "customised": false
+        },
+        {
+          "role": "assurance-question-projector",
+          "customised": false
+        }
+      ]
+    },
+    {
+      "path": "/backlogBoot/project/project/prompts",
+      "added": [
+        {
+          "role": "assurance-classification-question-reviewer",
+          "customised": true
+        },
+        {
+          "role": "assurance-classification-repairer",
+          "customised": true
+        },
+        {
+          "role": "assurance-classification-reviewer",
+          "customised": true
+        },
+        {
+          "role": "assurance-classifier",
+          "customised": true
+        },
+        {
+          "role": "assurance-question-projector",
+          "customised": true
+        }
+      ]
+    },
+    {
+      "path": "/sprintStaleProposalBoot/project/project/prompts",
+      "added": [
+        {
+          "role": "assurance-classification-question-reviewer",
+          "customised": true
+        },
+        {
+          "role": "assurance-classification-repairer",
+          "customised": true
+        },
+        {
+          "role": "assurance-classification-reviewer",
+          "customised": true
+        },
+        {
+          "role": "assurance-classifier",
+          "customised": true
+        },
+        {
+          "role": "assurance-question-projector",
+          "customised": true
+        }
+      ]
+    },
+    {
+      "path": "/sprintProposedBoot/project/project/prompts",
+      "added": [
+        {
+          "role": "assurance-classification-question-reviewer",
+          "customised": true
+        },
+        {
+          "role": "assurance-classification-repairer",
+          "customised": true
+        },
+        {
+          "role": "assurance-classification-reviewer",
+          "customised": true
+        },
+        {
+          "role": "assurance-classifier",
+          "customised": true
+        },
+        {
+          "role": "assurance-question-projector",
+          "customised": true
+        }
+      ]
+    },
+    {
+      "path": "/sprintPlannedBoot/project/project/prompts",
+      "added": [
+        {
+          "role": "assurance-classification-question-reviewer",
+          "customised": true
+        },
+        {
+          "role": "assurance-classification-repairer",
+          "customised": true
+        },
+        {
+          "role": "assurance-classification-reviewer",
+          "customised": true
+        },
+        {
+          "role": "assurance-classifier",
+          "customised": true
+        },
+        {
+          "role": "assurance-question-projector",
+          "customised": true
+        }
+      ]
+    },
+    {
+      "path": "/sprintReadyBoot/project/project/prompts",
+      "added": [
+        {
+          "role": "assurance-classification-question-reviewer",
+          "customised": true
+        },
+        {
+          "role": "assurance-classification-repairer",
+          "customised": true
+        },
+        {
+          "role": "assurance-classification-reviewer",
+          "customised": true
+        },
+        {
+          "role": "assurance-classifier",
+          "customised": true
+        },
+        {
+          "role": "assurance-question-projector",
+          "customised": true
+        }
+      ]
+    },
+    {
+      "path": "/sourcesBoot/project/project/prompts",
+      "added": [
+        {
+          "role": "assurance-classification-question-reviewer",
+          "customised": false
+        },
+        {
+          "role": "assurance-classification-repairer",
+          "customised": false
+        },
+        {
+          "role": "assurance-classification-reviewer",
+          "customised": false
+        },
+        {
+          "role": "assurance-classifier",
+          "customised": false
+        },
+        {
+          "role": "assurance-question-projector",
+          "customised": false
+        }
+      ]
+    },
+    {
+      "path": "/sourceProjects/before/project/prompts",
+      "added": [
+        {
+          "role": "assurance-classification-question-reviewer",
+          "customised": false
+        },
+        {
+          "role": "assurance-classification-repairer",
+          "customised": false
+        },
+        {
+          "role": "assurance-classification-reviewer",
+          "customised": false
+        },
+        {
+          "role": "assurance-classifier",
+          "customised": false
+        },
+        {
+          "role": "assurance-question-projector",
+          "customised": false
+        }
+      ]
+    },
+    {
+      "path": "/sourceProjects/corrected/project/prompts",
+      "added": [
+        {
+          "role": "assurance-classification-question-reviewer",
+          "customised": false
+        },
+        {
+          "role": "assurance-classification-repairer",
+          "customised": false
+        },
+        {
+          "role": "assurance-classification-reviewer",
+          "customised": false
+        },
+        {
+          "role": "assurance-classifier",
+          "customised": false
+        },
+        {
+          "role": "assurance-question-projector",
+          "customised": false
+        }
+      ]
+    },
+    {
+      "path": "/sourceProjects/docx/project/prompts",
+      "added": [
+        {
+          "role": "assurance-classification-question-reviewer",
+          "customised": false
+        },
+        {
+          "role": "assurance-classification-repairer",
+          "customised": false
+        },
+        {
+          "role": "assurance-classification-reviewer",
+          "customised": false
+        },
+        {
+          "role": "assurance-classifier",
+          "customised": false
+        },
+        {
+          "role": "assurance-question-projector",
+          "customised": false
+        }
+      ]
+    },
+    {
+      "path": "/sourceProjects/managed-edit/project/prompts",
+      "added": [
+        {
+          "role": "assurance-classification-question-reviewer",
+          "customised": false
+        },
+        {
+          "role": "assurance-classification-repairer",
+          "customised": false
+        },
+        {
+          "role": "assurance-classification-reviewer",
+          "customised": false
+        },
+        {
+          "role": "assurance-classifier",
+          "customised": false
+        },
+        {
+          "role": "assurance-question-projector",
+          "customised": false
+        }
+      ]
+    },
+    {
+      "path": "/sourceProjects/managed-restored/project/prompts",
+      "added": [
+        {
+          "role": "assurance-classification-question-reviewer",
+          "customised": false
+        },
+        {
+          "role": "assurance-classification-repairer",
+          "customised": false
+        },
+        {
+          "role": "assurance-classification-reviewer",
+          "customised": false
+        },
+        {
+          "role": "assurance-classifier",
+          "customised": false
+        },
+        {
+          "role": "assurance-question-projector",
+          "customised": false
+        }
+      ]
+    },
+    {
+      "path": "/sourceProjects/partial/project/prompts",
+      "added": [
+        {
+          "role": "assurance-classification-question-reviewer",
+          "customised": false
+        },
+        {
+          "role": "assurance-classification-repairer",
+          "customised": false
+        },
+        {
+          "role": "assurance-classification-reviewer",
+          "customised": false
+        },
+        {
+          "role": "assurance-classifier",
+          "customised": false
+        },
+        {
+          "role": "assurance-question-projector",
+          "customised": false
+        }
+      ]
+    },
+    {
+      "path": "/sourceProjects/paused/project/prompts",
+      "added": [
+        {
+          "role": "assurance-classification-question-reviewer",
+          "customised": false
+        },
+        {
+          "role": "assurance-classification-repairer",
+          "customised": false
+        },
+        {
+          "role": "assurance-classification-reviewer",
+          "customised": false
+        },
+        {
+          "role": "assurance-classifier",
+          "customised": false
+        },
+        {
+          "role": "assurance-question-projector",
+          "customised": false
+        }
+      ]
+    },
+    {
+      "path": "/sourceProjects/pdf/project/prompts",
+      "added": [
+        {
+          "role": "assurance-classification-question-reviewer",
+          "customised": false
+        },
+        {
+          "role": "assurance-classification-repairer",
+          "customised": false
+        },
+        {
+          "role": "assurance-classification-reviewer",
+          "customised": false
+        },
+        {
+          "role": "assurance-classifier",
+          "customised": false
+        },
+        {
+          "role": "assurance-question-projector",
+          "customised": false
+        }
+      ]
+    },
+    {
+      "path": "/sourceProjects/removed/project/prompts",
+      "added": [
+        {
+          "role": "assurance-classification-question-reviewer",
+          "customised": false
+        },
+        {
+          "role": "assurance-classification-repairer",
+          "customised": false
+        },
+        {
+          "role": "assurance-classification-reviewer",
+          "customised": false
+        },
+        {
+          "role": "assurance-classifier",
+          "customised": false
+        },
+        {
+          "role": "assurance-question-projector",
+          "customised": false
+        }
+      ]
+    },
+    {
+      "path": "/sourceProjects/retained/project/prompts",
+      "added": [
+        {
+          "role": "assurance-classification-question-reviewer",
+          "customised": false
+        },
+        {
+          "role": "assurance-classification-repairer",
+          "customised": false
+        },
+        {
+          "role": "assurance-classification-reviewer",
+          "customised": false
+        },
+        {
+          "role": "assurance-classifier",
+          "customised": false
+        },
+        {
+          "role": "assurance-question-projector",
+          "customised": false
+        }
+      ]
+    },
+    {
+      "path": "/sourceProjects/scan/project/prompts",
+      "added": [
+        {
+          "role": "assurance-classification-question-reviewer",
+          "customised": false
+        },
+        {
+          "role": "assurance-classification-repairer",
+          "customised": false
+        },
+        {
+          "role": "assurance-classification-reviewer",
+          "customised": false
+        },
+        {
+          "role": "assurance-classifier",
+          "customised": false
+        },
+        {
+          "role": "assurance-question-projector",
+          "customised": false
+        }
+      ]
+    }
+  ],
+  "remaining_differences": "SHA256 text or hash-keyed order only; every other value identical",
+  "fixtureSha256": "72da64bf5ac037c6e9d3601d966cc6b62e977a37a4127e5a7353f63afa294d05"
+}

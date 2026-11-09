@@ -1,0 +1,189 @@
+{
+  "provenance": {
+    "tasks": {
+      "call_path": "handover/research/qwen-scoped-task-repair-20261109/project/.qboot/log/calls/20261109T032946-feature-task-repairer-01M6Z5NNE74X1HTAPCKF8DWVPV.json",
+      "call_sha256": "06dad2d4df2ccf7bb8eb84a1404b2d71ed7cf6455087f5b7cbd1b7cc9bf5ff09",
+      "value_sha256": "ea3a7492145eb58c6a900a0a91b03d8490afa1fa368905ac7ac7123e9316eef9"
+    },
+    "design": {
+      "call_path": "handover/research/qwen-scoped-task-repair-20261109/project/.qboot/log/calls/20261109T032736-feature-designer-01M6Z5HPG4JC4P8QS104Y7A0PN.json",
+      "call_sha256": "3bd40f22aff3a15af25e3f3203864080627ce58175f1004ba3b70f3647dc7628",
+      "value_sha256": "8e2b224497209b97752ec6f1f2b4c9842df2713a778695d3498a9a0463e0bc09"
+    }
+  },
+  "tasks": {
+    "tasks": [
+      {
+        "behaviour": [
+          {
+            "text": "Expose the public function add with the exact contract signature pub fn add(a: i32, b: i32) -> i32; in src/lib.rs. [AC1] [R-CON-001]",
+            "traces": [
+              "AC1",
+              "R-CON-001"
+            ]
+          },
+          {
+            "text": "Return the exact mathematical sum when the result fits in i32. [AC1] [R-CON-001]",
+            "traces": [
+              "AC1",
+              "R-CON-001"
+            ]
+          },
+          {
+            "text": "Panic when the sum exceeds i32 range and Rust overflow checks are enabled. [AC1] [R-CON-001]",
+            "traces": [
+              "AC1",
+              "R-CON-001"
+            ]
+          },
+          {
+            "text": "Wrap when the sum exceeds i32 range and Rust overflow checks are disabled. [AC1] [R-CON-001]",
+            "traces": [
+              "AC1",
+              "R-CON-001"
+            ]
+          }
+        ],
+        "context_files": [
+          "src/lib.rs",
+          "CONVENTIONS.md",
+          "docs/contracts/arithmetic.md"
+        ],
+        "contract": {
+          "code": "pub fn add(a: i32, b: i32) -> i32 { a + b }",
+          "language": "rust"
+        },
+        "depends_on": [],
+        "edge_cases": [
+          "Sums that fit in i32 return exact values.",
+          "Sums exceeding i32 range panic with overflow checks enabled.",
+          "Sums exceeding i32 range wrap with overflow checks disabled."
+        ],
+        "est_lines": 15,
+        "files": [
+          "src/lib.rs",
+          "new:tests/arithmetic.rs"
+        ],
+        "key": "tmp:001",
+        "story": "STORY-001",
+        "tests": [
+          {
+            "covers": [
+              "AC1"
+            ],
+            "name": "add_in_range"
+          },
+          {
+            "covers": [
+              "AC1"
+            ],
+            "name": "add_overflow_panic"
+          },
+          {
+            "covers": [
+              "AC1"
+            ],
+            "name": "add_overflow_wrap"
+          }
+        ],
+        "title": "Implement add function and tests"
+      }
+    ]
+  },
+  "design": {
+    "assurance_notes": "The assurance registries at `.qboot/skills/registry.toml` and `.qboot/guards/registry.toml` are unclassified and contain no skills or guards. No applicability or execution results are established. Coverage is not claimed.",
+    "behaviour": [
+      {
+        "covers": [
+          "AC1"
+        ],
+        "text": "The library exposes a public function `add` that accepts two `i32` arguments and returns their sum as an `i32`.",
+        "traces": [
+          "R-CON-001"
+        ]
+      },
+      {
+        "covers": [
+          "AC1"
+        ],
+        "text": "When the sum fits in `i32`, the function returns the exact mathematical sum.",
+        "traces": [
+          "R-CON-001"
+        ]
+      },
+      {
+        "covers": [
+          "AC1"
+        ],
+        "text": "When the sum is outside the `i32` range, the function panics if Rust overflow checks are enabled and wraps if they are disabled.",
+        "traces": [
+          "R-CON-001"
+        ]
+      }
+    ],
+    "boundaries": "The function operates within the `i32` range. Boundary cases include sums that fit in `i32` and sums that exceed it. The overflow policy is determined by the Rust compiler's overflow-check setting.",
+    "citations": [
+      {
+        "basis": "approved",
+        "path": "docs/contracts/arithmetic.md",
+        "quote": "pub fn add(a: i32, b: i32) -> i32;",
+        "sha256": "baf4e67848dab54eae4a1e788c8b9438b581eadec970bf5fc3f442ad4c27fdcb"
+      },
+      {
+        "basis": "approved",
+        "path": "docs/contracts/arithmetic.md",
+        "quote": "Return the exact mathematical sum when it fits in i32. When the sum is outside that range, panic if Rust overflow checks are enabled and wrap if they are disabled.",
+        "sha256": "baf4e67848dab54eae4a1e788c8b9438b581eadec970bf5fc3f442ad4c27fdcb"
+      },
+      {
+        "basis": "observed",
+        "path": "CONVENTIONS.md",
+        "quote": "Use Rust integration tests and the exact contract signatures.",
+        "sha256": "9c2f9fdcd03594c3c480e741c7b0311d8d172f46e92523fc91de53fdc6611c65"
+      },
+      {
+        "basis": "observed",
+        "path": "src/lib.rs",
+        "quote": "pub fn add(a: i32, b: i32) -> i32 { a + b }",
+        "sha256": "a33db20869249b28af01c8e0cde00b70a603f5aa4bb715aae2044b84dbdd9c8e"
+      }
+    ],
+    "dependency_notes": "The library depends on the Rust standard library for basic arithmetic and overflow-check behaviour. No external dependencies are declared in `Cargo.toml`.",
+    "errors": "No error values are returned. Overflow behaviour is governed by Rust's overflow-check policy: panic when enabled, wrap when disabled. No custom error types are introduced.",
+    "interfaces": "The public interface is `pub fn add(a: i32, b: i32) -> i32;` as defined in `docs/contracts/arithmetic.md`. No additional public functions are required. The function is stateless, performs no I/O, and returns no error value.",
+    "questions": [],
+    "state_data": "No persistent state or data storage is involved. The function is stateless and operates solely on its input arguments.",
+    "story_id": "STORY-001",
+    "summary": "Expose the approved `add` function as a callable library entry point.",
+    "test_intentions": [
+      {
+        "covers": [
+          "AC1"
+        ],
+        "given": "Two `i32` values whose sum fits in `i32`.",
+        "name": "add_in_range",
+        "then": "The function returns the exact mathematical sum.",
+        "when": "`add` is called with these values."
+      },
+      {
+        "covers": [
+          "AC1"
+        ],
+        "given": "Two `i32` values whose sum exceeds the `i32` range, and Rust overflow checks are enabled.",
+        "name": "add_overflow_panic",
+        "then": "The function panics.",
+        "when": "`add` is called with these values."
+      },
+      {
+        "covers": [
+          "AC1"
+        ],
+        "given": "Two `i32` values whose sum exceeds the `i32` range, and Rust overflow checks are disabled.",
+        "name": "add_overflow_wrap",
+        "then": "The function returns the wrapped sum.",
+        "when": "`add` is called with these values."
+      }
+    ],
+    "upstream_changes": []
+  }
+}

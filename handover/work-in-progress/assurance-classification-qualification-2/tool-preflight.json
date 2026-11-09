@@ -1,0 +1,65 @@
+{
+  "paths": {
+    "cargo": "/Users/atulsharma/.cargo/bin/cargo",
+    "cargo-insta": "/Users/atulsharma/.cargo/bin/cargo-insta",
+    "rustc": "/Users/atulsharma/.cargo/bin/rustc",
+    "pnpm": "/Users/atulsharma/.local/share/fnm/node-versions/v24.16.0/installation/bin/pnpm",
+    "codesign": "/usr/bin/codesign"
+  },
+  "versions": [
+    {
+      "argv": [
+        "cargo",
+        "--version"
+      ],
+      "stdout": "cargo 1.99.0 (5f94df478 2026-08-27)",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "rustc",
+        "--version",
+        "--verbose"
+      ],
+      "stdout": "rustc 1.99.0 (b940084d7 2026-09-28)\nbinary: rustc\ncommit-hash: b940084d7eb6a299eb4bfeb8e34901bc051e7ac4\ncommit-date: 2026-09-28\nhost: aarch64-apple-darwin\nrelease: 1.99.0\nLLVM version: 23.1.1",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "cargo",
+        "insta",
+        "--version"
+      ],
+      "stdout": "cargo-insta 1.49.0",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "cargo",
+        "fmt",
+        "--version"
+      ],
+      "stdout": "rustfmt 1.10.0-stable (b940084d7e 2026-09-28)",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "cargo",
+        "clippy",
+        "--version"
+      ],
+      "stdout": "clippy 0.1.99 (b940084d7e 2026-09-28)",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "pnpm",
+        "--version"
+      ],
+      "stdout": "11.8.0",
+      "stderr": ""
+    }
+  ],
+  "cargo_insta_sha256": "f9a9336ec27d700fe6f51c30392389cd31bcd9446b77bc89a66d1779d8038f3d",
+  "scope": "Availability/version checks only; complete CI/native work follows separately."
+}

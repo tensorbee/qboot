@@ -1,0 +1,46 @@
+   Compiling qboot-model v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-model)
+   Compiling qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+warning: type `AssessedLens` is more private than the item `split::run`
+    --> crates/qboot-core/src/review/question_assessment/split.rs:62:1
+     |
+  62 | / pub(crate) async fn run(
+  63 | |     client: &Client,
+  64 | |     spec: &Spec<'_>,
+  65 | |     c: &Critique<'_>,
+...    |
+  69 | |     cancel: CancellationToken,
+  70 | | ) -> Result<AssessedLens, CoreError> {
+     | |____________________________________^ function `split::run` is reachable at visibility `pub(crate)`
+     |
+note: but type `AssessedLens` is only usable at visibility `pub(self)`
+    --> crates/qboot-core/src/review.rs:1308:1
+     |
+1308 | struct AssessedLens {
+     | ^^^^^^^^^^^^^^^^^^^
+     = note: `#[warn(private_interfaces)]` on by default
+
+   Compiling qboot-testkit v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-testkit)
+warning: `qboot-core` (lib) generated 1 warning
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 13.83s
+     Running tests/feature_assurance_classifications.rs (target/debug/deps/feature_assurance_classifications-bc8ed3e7f2db5415)
+
+running 1 test
+test a_classification_question_needs_a_complete_named_assessment_and_stays_unanswered ... FAILED
+
+failures:
+
+---- a_classification_question_needs_a_complete_named_assessment_and_stays_unanswered stdout ----
+
+thread 'a_classification_question_needs_a_complete_named_assessment_and_stays_unanswered' (11286980) panicked at crates/qboot-core/tests/feature_assurance_classifications.rs:489:5:
+assertion `left == right` failed: "model_failure"; ["model error (prose review): model server returned HTTP 500: mock: no scripted call left (model.http)"]
+  left: Bool(false)
+ right: true
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    a_classification_question_needs_a_complete_named_assessment_and_stays_unanswered
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 3 filtered out; finished in 17.49s
+
+error: test failed, to rerun pass `-p qboot-core --test feature_assurance_classifications`

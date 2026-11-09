@@ -1,0 +1,59 @@
+$ playwright test sources.spec.ts
+[WebServer] (node:74133) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] $ vite build --mode e2e --outDir dist-e2e
+[WebServer] (node:74155) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] [plugin builtin:vite-reporter] 
+[WebServer] (!) Some chunks are larger than 500 kB after minification. Consider:
+[WebServer] - Using dynamic import() to code-split the application
+[WebServer] - Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+[WebServer] - Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+[WebServer] (node:74165) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] $ vite preview --mode e2e --outDir dist-e2e --port 4317 --strictPort
+[WebServer] (node:74187) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 20 tests using 9 workers
+
+(node:74195) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:74193) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:74194) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:74201) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:74197) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:74196) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:74200) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:74199) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:74198) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   9 [webkit] › e2e/sources.spec.ts:208:5 › Sources large › untracked binary paths keep original-file actions in activated projects (1.4s)
+  ✓   4 [webkit] › e2e/sources.spec.ts:191:5 › Sources large › legacy binary viewing uses metadata without activating Sources (1.4s)
+  ✓   5 [webkit] › e2e/sources.spec.ts:71:5 › Sources large › retains prior text and provenance after correction and removal (1.5s)
+  ✓   3 [webkit] › e2e/sources.spec.ts:117:5 › Sources large › cancels without replacing the retained source (1.6s)
+  ✓   7 [webkit] › e2e/sources.spec.ts:133:5 › Sources large › shows DOCX paragraph and transcript timestamp provenance (1.7s)
+  ✓   6 [webkit] › e2e/sources.spec.ts:99:5 › Sources large › shows partial coverage and flags a completed scan extraction (2.1s)
+  ✓   1 [webkit] › e2e/sources.spec.ts:152:5 › Sources large › disables mutation for retained observations and absent workers (2.3s)
+  ✓   8 [webkit] › e2e/sources.spec.ts:41:5 › Sources large › extracts a selected PDF locally with the model offline (2.4s)
+  ✓  12 [webkit] › e2e/sources.spec.ts:71:5 › Sources small › retains prior text and provenance after correction and removal (853ms)
+  ✓  10 [webkit] › e2e/sources.spec.ts:223:5 › Sources large › restored registered files show retained history without a removal claim (1.0s)
+  ✓  14 [webkit] › e2e/sources.spec.ts:117:5 › Sources small › cancels without replacing the retained source (852ms)
+  ✓  13 [webkit] › e2e/sources.spec.ts:99:5 › Sources small › shows partial coverage and flags a completed scan extraction (1.3s)
+  ✓  15 [webkit] › e2e/sources.spec.ts:133:5 › Sources small › shows DOCX paragraph and transcript timestamp provenance (934ms)
+  ✓  11 [webkit] › e2e/sources.spec.ts:41:5 › Sources small › extracts a selected PDF locally with the model offline (1.6s)
+  ✓  19 [webkit] › e2e/sources.spec.ts:208:5 › Sources small › untracked binary paths keep original-file actions in activated projects (720ms)
+  ✓  18 [webkit] › e2e/sources.spec.ts:191:5 › Sources small › legacy binary viewing uses metadata without activating Sources (758ms)
+  ✓   2 [webkit] › e2e/sources.spec.ts:170:5 › Sources large › failed and stale jobs cannot attach text to an old selection (3.4s)
+  ✓  20 [webkit] › e2e/sources.spec.ts:223:5 › Sources small › restored registered files show retained history without a removal claim (818ms)
+  ✓  16 [webkit] › e2e/sources.spec.ts:152:5 › Sources small › disables mutation for retained observations and absent workers (1.3s)
+  ✓  17 [webkit] › e2e/sources.spec.ts:170:5 › Sources small › failed and stale jobs cannot attach text to an old selection (2.5s)
+
+  20 passed (6.7s)

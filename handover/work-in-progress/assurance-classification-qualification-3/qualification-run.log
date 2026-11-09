@@ -1,0 +1,7 @@
+{"stage": "ci", "argv": ["cargo", "xtask", "ci"]}
+{"stage": "native-build", "argv": ["pnpm", "tauri", "build", "--bundles", "app", "--no-sign", "--ci"]}
+{"stage": "native-sign", "argv": ["codesign", "--force", "--deep", "--sign", "-", "target/release/bundle/macos/qboot.app"]}
+{"stage": "native-sign-verify", "argv": ["codesign", "--verify", "--deep", "--strict", "--verbose=2", "target/release/bundle/macos/qboot.app"]}
+{"stage": "native-smoke", "argv": ["/opt/homebrew/opt/python@3.14/bin/python3.14", "/Users/atulsharma/Documents/projects/tensorbee/qboot/handover/work-in-progress/assurance-classification-qualification-3/native-worker-smoke.py"]}
+{"stage": "admit", "argv": ["/opt/homebrew/opt/python@3.14/bin/python3.14", "/Users/atulsharma/Documents/projects/tensorbee/qboot/handover/work-in-progress/assurance-classification-qualification-3/finish-qualification.py"]}
+Complete qualification passed

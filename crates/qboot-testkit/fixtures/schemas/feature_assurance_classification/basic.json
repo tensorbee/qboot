@@ -1,0 +1,26 @@
+{
+  "story_id": "STORY-001",
+  "surfaces": [
+    {
+      "task_key": "tmp:1",
+      "path": "src/lib.rs",
+      "domains": [
+        "quality"
+      ],
+      "traces": [
+        "R-CON-001"
+      ],
+      "reason": "Preserve the approved library contract.",
+      "question_refs": [],
+      "citations": [
+        {
+          "path": "docs/contracts/library.md",
+          "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+          "basis": "approved",
+          "quote": "The library is callable."
+        }
+      ]
+    }
+  ],
+  "questions": []
+}

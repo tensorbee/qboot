@@ -1,0 +1,35 @@
+   Compiling qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+warning: unused variable: `path`
+  --> crates/qboot-core/src/review/question_assessment/split.rs:23:50
+   |
+23 | fn scoped_inputs(inputs: &str, artifact: &Value, path: &str) -> String {
+   |                                                  ^^^^ help: if this is intentional, prefix it with an underscore: `_path`
+   |
+   = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+   Compiling qboot-testkit v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-testkit)
+warning: `qboot-core` (lib) generated 1 warning (run `cargo fix --lib -p qboot-core` to apply 1 suggestion)
+warning: `qboot-core` (lib test) generated 1 warning (1 duplicate)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 12.67s
+     Running unittests src/lib.rs (target/debug/deps/qboot_core-42371714ff1a0ef5)
+
+running 1 test
+test review::question_assessment::split::tests::identical_question_text_cannot_substitute_a_different_pointers_prose_call ... FAILED
+
+failures:
+
+---- review::question_assessment::split::tests::identical_question_text_cannot_substitute_a_different_pointers_prose_call stdout ----
+
+thread 'review::question_assessment::split::tests::identical_question_text_cannot_substitute_a_different_pointers_prose_call' (11503035) panicked at crates/qboot-core/src/review/question_assessment/split.rs:374:9:
+assertion `left != right` failed
+  left: "130464f52648a1f326469d1bae2a7faee5316ecd6db1be45838aef85c6cb733c"
+ right: "130464f52648a1f326469d1bae2a7faee5316ecd6db1be45838aef85c6cb733c"
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    review::question_assessment::split::tests::identical_question_text_cannot_substitute_a_different_pointers_prose_call
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 530 filtered out; finished in 0.16s
+
+error: test failed, to rerun pass `-p qboot-core --lib`

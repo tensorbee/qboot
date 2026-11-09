@@ -84,6 +84,34 @@ impl DesignInputs {
             ),
             ("plan_authority", include_str!("execution/plan.rs")),
             ("review", include_str!("review.rs")),
+            (
+                "split_question_reviews",
+                include_str!("review/question_assessment/split.rs"),
+            ),
+            (
+                "classification_0",
+                include_str!(
+                    "feature_design/proposal/tasks/retained/assurance/proposal/classification.rs"
+                ),
+            ),
+            (
+                "classification_1",
+                include_str!(
+                    "feature_design/proposal/tasks/retained/assurance/proposal/classification/checks.rs"
+                ),
+            ),
+            (
+                "classification_2",
+                include_str!(
+                    "feature_design/proposal/tasks/retained/assurance/proposal/classification/stage.rs"
+                ),
+            ),
+            (
+                "classification_3",
+                include_str!(
+                    "feature_design/proposal/tasks/retained/assurance/proposal/classification/records.rs"
+                ),
+            ),
             ("literal_evidence", include_str!("evidence.rs")),
             (
                 "retained_feature_drafts",
@@ -423,6 +451,11 @@ impl DesignInputs {
             "feature-task-planner",
             "feature-task-repairer",
             "feature-task-reviewer",
+            "assurance-question-projector",
+            "assurance-classification-question-reviewer",
+            "assurance-classifier",
+            "assurance-classification-reviewer",
+            "assurance-classification-repairer",
             "assurance-planner",
             "assurance-reviewer",
             "assurance-question-reviewer",

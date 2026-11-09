@@ -32,10 +32,12 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
             .ok_or("fresh diagnostic project path required")?,
     );
     let case = args.next().unwrap_or_else(|| "sparse".into());
-    let assurance = match args.next().as_deref() {
+    let stage = args.next();
+    let classifications = stage.as_deref() == Some("classifications");
+    let assurance = match stage.as_deref() {
         None => false,
-        Some("assurance") => true,
-        _ => return Err("optional third argument must be assurance".into()),
+        Some("assurance" | "classifications") => true,
+        _ => return Err("optional third argument must be assurance or classifications".into()),
     };
     let effort = args.next().unwrap_or_else(|| "low".into());
     if !matches!(effort.as_str(), "low" | "none") {
@@ -48,7 +50,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
     };
     if !matches!(case.as_str(), "sparse" | "settled") || args.next().is_some() {
         return Err(
-            "case must be sparse or settled, followed optionally by assurance and low or none"
+            "case must be sparse or settled, followed optionally by assurance/classifications and low or none"
                 .into(),
         );
     }
@@ -102,6 +104,16 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
         name: "qwen3.8:27b".into(),
         ..Default::default()
     };
+    // Developer-only local replay/proxy diagnostics. Never an external model URL.
+    if let Ok(url) = std::env::var("QBOOT_TRIAL_MODEL_URL") {
+        let port = url
+            .strip_prefix("http://127.0.0.1:")
+            .and_then(|s| s.strip_suffix("/v1"))
+            .and_then(|s| s.parse::<u16>().ok())
+            .filter(|port| *port != 0)
+            .ok_or("diagnostic model URL must be an explicit IPv4 loopback port /v1")?;
+        model.base_url = format!("http://127.0.0.1:{port}/v1");
+    }
     model
         .extra_body
         .insert("reasoning_effort".into(), json!(effort));
@@ -116,7 +128,15 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
         "feature-task-repairer",
         "feature-task-reviewer",
     ];
-    if assurance {
+    if classifications {
+        roles.extend([
+            "assurance-classifier",
+            "assurance-classification-reviewer",
+            "assurance-classification-repairer",
+            "assurance-question-projector",
+            "assurance-classification-question-reviewer",
+        ]);
+    } else if assurance {
         roles.extend([
             "assurance-planner",
             "assurance-reviewer",
@@ -128,7 +148,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
     save(
         &parent.join("setup.json"),
         &json!({
-        "case":case,"assurance_stage":assurance,"scope":"Synthetic developer-approved-story design-to-task diagnostic, not whole-feature or interview qualification; no developer-authored task packet or target code is sent separately. The settled positive control supplies an explicit fictitious contract before qboot constructs its packet; it is not an operator approval.",
+        "case":case,"assurance_stage":assurance,"classification_stage":classifications,"parent_mode":std::env::var("QBOOT_TRIAL_PARENT_MODE").ok(),"scope":"Synthetic developer-approved-story design-to-task diagnostic, not whole-feature or interview qualification; no developer-authored task packet or target code is sent separately. The settled positive control supplies an explicit fictitious contract before qboot constructs its packet; it is not an operator approval.",
             "model":model,"capabilities":"Ollama profile defaults; no Doctor qualification; observed model tag does not cryptographically pin runtime weights",
             "review_max_attempts":max_attempts,"packet_tokens":packet.tokens(),"packet":packet.body(),"packet_metadata":packet.metadata_inputs(),"stage_inputs":owner.inputs(),
         "prompts":prompts
@@ -211,15 +231,24 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
                         ..
                     } = &tasks
                     {
-                        return worker
-                            .run(Command::ProposeFeatureAssurance {
+                        let command = if classifications {
+                            Command::ProposeFeatureAssuranceClassifications {
                                 story: "STORY-001".into(),
                                 design_run_id: run_id,
                                 design_hash: hash,
                                 tasks_run_id: tasks_run_id.clone(),
                                 tasks_hash: tasks_hash.clone(),
-                            })
-                            .await;
+                            }
+                        } else {
+                            Command::ProposeFeatureAssurance {
+                                story: "STORY-001".into(),
+                                design_run_id: run_id,
+                                design_hash: hash,
+                                tasks_run_id: tasks_run_id.clone(),
+                                tasks_hash: tasks_hash.clone(),
+                            }
+                        };
+                        return worker.run(command).await;
                     }
                 }
                 Ok(tasks)
@@ -242,7 +271,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
     };
     save(
         &parent.join("outcome.json"),
-        &json!({"workflow":"ProposeFeatureDesign then ProposeFeatureTasks only for a reviewed, question-free, current design; optional ProposeFeatureAssurance from reviewed tasks; no plan approval or code execution","elapsed_ms":started.elapsed().as_millis(),"timed_out":timed_out,"result":result}),
+        &json!({"workflow":"ProposeFeatureDesign then ProposeFeatureTasks only for a reviewed, question-free, current design; optional full assurance or smaller surface classifications from reviewed tasks; no plan approval or code execution","classification_stage":classifications,"elapsed_ms":started.elapsed().as_millis(),"timed_out":timed_out,"result":result}),
     )?;
     println!("outcome {result}");
     pump.abort();

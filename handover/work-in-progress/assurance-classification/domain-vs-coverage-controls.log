@@ -1,0 +1,73 @@
+   Compiling qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+   Compiling qboot-testkit v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-testkit)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 6.96s
+     Running tests/feature_assurance_classifications.rs (target/debug/deps/feature_assurance_classifications-bc8ed3e7f2db5415)
+
+running 10 tests
+test question_component_schema_substitution_stops_before_classification_authoring ... ok
+test an_honest_uncertain_projection_is_not_retried_into_a_pass ... FAILED
+test changing_sources_during_either_question_component_prevents_publication ... FAILED
+test split_question_findings_keep_their_actual_call_and_severity ... FAILED
+test a_classification_question_needs_a_complete_named_assessment_and_stays_unanswered ... FAILED
+test invalid_question_components_retry_within_limits_and_never_repair_the_author ... FAILED
+test custom_question_prompts_keep_complete_scope_sources_and_review_instructions ... FAILED
+test a_custom_classification_reviewer_cannot_omit_the_required_lens_instructions ... ok
+test classification_repairs_keep_the_complete_candidate_failures_and_history ... ok
+test a_small_classification_unit_keeps_the_complete_real_packet_and_every_surface has been running for over 60 seconds
+test a_small_classification_unit_keeps_the_complete_real_packet_and_every_surface ... ok
+
+failures:
+
+---- an_honest_uncertain_projection_is_not_retried_into_a_pass stdout ----
+
+thread 'an_honest_uncertain_projection_is_not_retried_into_a_pass' (11416013) panicked at crates/qboot-core/tests/feature_assurance_classifications.rs:691:5:
+assertion `left == right` failed: ["model error (prose review): the complete request needs 6013 input tokens but this task allows 6000; split the task or its review unit (model.input_budget)"]
+  left: String("too_large")
+ right: "cycle"
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- changing_sources_during_either_question_component_prevents_publication stdout ----
+
+thread 'changing_sources_during_either_question_component_prevents_publication' (11416014) panicked at crates/qboot-core/tests/feature_assurance_classifications.rs:964:9:
+projection source change must invalidate the original witnesses
+
+---- split_question_findings_keep_their_actual_call_and_severity stdout ----
+
+thread 'split_question_findings_keep_their_actual_call_and_severity' (11416019) panicked at crates/qboot-core/tests/feature_assurance_classifications.rs:861:9:
+assertion `left == right` failed
+  left: Bool(false)
+ right: true
+
+---- a_classification_question_needs_a_complete_named_assessment_and_stays_unanswered stdout ----
+
+thread 'a_classification_question_needs_a_complete_named_assessment_and_stays_unanswered' (11416010) panicked at crates/qboot-core/tests/feature_assurance_classifications.rs:503:5:
+assertion `left == right` failed: "too_large"; ["model error (prose review): the complete request needs 6013 input tokens but this task allows 6000; split the task or its review unit (model.input_budget)"]
+  left: Bool(false)
+ right: true
+
+---- invalid_question_components_retry_within_limits_and_never_repair_the_author stdout ----
+
+thread 'invalid_question_components_retry_within_limits_and_never_repair_the_author' (11416017) panicked at crates/qboot-core/tests/feature_assurance_classifications.rs:784:9:
+assertion `left == right` failed: ["model error (prose review): the complete request needs 6013 input tokens but this task allows 6000; split the task or its review unit (model.input_budget)"]
+  left: String("too_large")
+ right: "model_failure"
+
+---- custom_question_prompts_keep_complete_scope_sources_and_review_instructions stdout ----
+
+thread 'custom_question_prompts_keep_complete_scope_sources_and_review_instructions' (11416016) panicked at crates/qboot-core/tests/feature_assurance_classifications.rs:904:5:
+assertion `left == right` failed: ["model error (prose review): the complete request needs 6013 input tokens but this task allows 6000; split the task or its review unit (model.input_budget)"]
+  left: Bool(false)
+ right: true
+
+
+failures:
+    a_classification_question_needs_a_complete_named_assessment_and_stays_unanswered
+    an_honest_uncertain_projection_is_not_retried_into_a_pass
+    changing_sources_during_either_question_component_prevents_publication
+    custom_question_prompts_keep_complete_scope_sources_and_review_instructions
+    invalid_question_components_retry_within_limits_and_never_repair_the_author
+    split_question_findings_keep_their_actual_call_and_severity
+
+test result: FAILED. 4 passed; 6 failed; 0 ignored; 0 measured; 0 filtered out; finished in 71.80s
+
+error: test failed, to rerun pass `-p qboot-core --test feature_assurance_classifications`

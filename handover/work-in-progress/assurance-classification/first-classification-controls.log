@@ -1,0 +1,26 @@
+   Compiling qboot-model v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-model)
+   Compiling qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+   Compiling qboot-testkit v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-testkit)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 13.06s
+     Running tests/feature_assurance_classifications.rs (target/debug/deps/feature_assurance_classifications-bc8ed3e7f2db5415)
+
+running 1 test
+test a_small_classification_unit_keeps_the_complete_real_packet_and_every_surface ... FAILED
+
+failures:
+
+---- a_small_classification_unit_keeps_the_complete_real_packet_and_every_surface stdout ----
+
+thread 'a_small_classification_unit_keeps_the_complete_real_packet_and_every_surface' (11160989) panicked at crates/qboot-core/tests/feature_assurance_classifications.rs:150:5:
+assertion `left == right` failed
+  left: Bool(false)
+ right: true
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    a_small_classification_unit_keeps_the_complete_real_packet_and_every_surface
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 16.27s
+
+error: test failed, to rerun pass `-p qboot-core --test feature_assurance_classifications`

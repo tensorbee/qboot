@@ -359,6 +359,8 @@ impl Engine {
         let verify_cancel = cancel.clone();
         let evidence_cancel = cancel.clone();
         let critique=Some(review::Critique {
+            literal_artifact: None,
+            question_projector: None,
             literal_inputs: None,
             question_reviewer: None,
             question_review:false,
@@ -422,6 +424,7 @@ impl Engine {
             ),
             repairer,
             inputs,
+            author_admission: None,
             precheck: Box::new(move |v| {
                 code_loop::precheck_rewrite(project, task, state, tests, v, rewrite_name.as_deref())
             }),
@@ -723,6 +726,7 @@ impl Engine {
             repair_temperature: repairer.temperature,
             repairer,
             inputs: input,
+            author_admission: None,
             precheck: Box::new(move |value| audit::check_ruling(value, &expected, &spec_text)),
             verify: Box::new(|_| Vec::new()),
             critique: None,

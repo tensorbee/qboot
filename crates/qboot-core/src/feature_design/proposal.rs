@@ -14,6 +14,7 @@ use std::collections::BTreeSet;
 mod retained;
 mod tasks;
 pub use retained::RetainedDraft;
+pub use tasks::{AssuranceClassificationProposal, RetainedClassifications};
 pub use tasks::{
     AssuranceInputs, AssuranceProposal, FeatureTaskProposal, RetainedAssurance, RetainedTasks,
 };
@@ -329,9 +330,12 @@ impl FeaturePacket<'_, '_> {
             repair_temperature: repairer.temperature,
             repairer,
             inputs,
+            author_admission: None,
             precheck: Box::new(move |v| self.check_draft(v)),
             verify: Box::new(|_| vec![]),
             critique: Some(Critique {
+                literal_artifact: None,
+                question_projector: None,
                 literal_inputs: Some(self.body().clone()),
                 question_reviewer: None,
                 question_review: true,

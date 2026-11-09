@@ -1,0 +1,30 @@
+{
+  "scope": "Fresh real Qwen design/task diagnostic; stopped before the new classification stage. No task, target or model output was manually repaired.",
+  "source_inputs": {
+    "inputs": 520,
+    "allMatch": true,
+    "elapsed_s": 142.12859300000127
+  },
+  "model_calls": 8,
+  "attempt_records": 8,
+  "http_attempts_with_output": 7,
+  "design_review": "All five blind design critics returned no findings. The design preserves enabled-check panic and disabled-check wrap behaviour and intentions; named overflow tests cover above-MAX but do not explicitly exercise below-MIN. This is an independent completeness concern, not an executed counterexample.",
+  "task_defects": [
+    "Absent tests/arithmetic.rs lacked new: marker and was consequently treated as an unobserved existing output.",
+    "AC1 appeared in behaviour prose and tests.covers but was absent from behaviour.traces, as required by the existing checker."
+  ],
+  "task_value_sha256": "65c3174e488a7731fcfe50b03646a6a54b62b25c64e9970c3313d1b2e2c47f02",
+  "repair_admission": {
+    "error_code": "model.input_budget",
+    "error": "the complete request needs 6224 input tokens but this task allows 6000; split the task or its review unit",
+    "raw_empty": true,
+    "usage": null,
+    "sent_http": false
+  },
+  "classification_http_calls": 0,
+  "plan_or_code_execution": false,
+  "accepted_qwen_code_helpers": 6,
+  "whole_feature_qualified": false,
+  "runtime_unloaded": true,
+  "next": "Clarify the exact behaviour.traces field in the planner without changing checks, then retry a fresh frozen full flow. Repair/request scaling remains unresolved; do not raise caps or delete normative text."
+}

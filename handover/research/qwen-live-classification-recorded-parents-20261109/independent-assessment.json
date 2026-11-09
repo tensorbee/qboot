@@ -1,0 +1,24 @@
+{
+  "scope": "Failed classification-only harness preflight. Historical parent outputs were replayed with no usage, which qboot correctly refuses for a bounded task. No classifier or live model call occurred.",
+  "outcome": {
+    "classification_stage": true,
+    "elapsed_ms": 1528,
+    "result": {
+      "error": "the server did not report a valid input-token count; this bounded task cannot be accepted without measured usage"
+    },
+    "timed_out": false,
+    "workflow": "ProposeFeatureDesign then ProposeFeatureTasks only for a reviewed, question-free, current design; optional full assurance or smaller surface classifications from reviewed tasks; no plan approval or code execution"
+  },
+  "proxy": {
+    "replay_attempts": 7,
+    "live_http_attempts": 0,
+    "unconsumed_parent_attempts": 8,
+    "errors": []
+  },
+  "sources": {
+    "inputs": 520,
+    "allMatch": true,
+    "elapsed_s": 4.824555457977112
+  },
+  "next": "Use an explicitly labelled historical parent response/usage fixture in a separate fresh controlled diagnostic. Replayed usage is not new measured parent-budget evidence. Only classification roles and their live server usage can count as fresh model evidence."
+}

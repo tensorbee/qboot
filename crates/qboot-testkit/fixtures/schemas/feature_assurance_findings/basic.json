@@ -1,0 +1,15 @@
+{
+  "lens": "scope",
+  "findings": [
+    {
+      "severity": "minor",
+      "claim": "Keep the classification boundary explicit.",
+      "evidence": {
+        "kind": "excerpt",
+        "doc": "feature assurance classifications",
+        "excerpt": "Preserve the approved library contract."
+      },
+      "fix": "Explain which quality duty applies to this planned path."
+    }
+  ]
+}

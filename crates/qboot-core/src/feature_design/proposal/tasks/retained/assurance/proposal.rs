@@ -2,7 +2,9 @@
 //! registry promotion, operator plan approval or permission to execute code.
 use super::*;
 
+mod classification;
 mod retained;
+pub use classification::{AssuranceClassificationProposal, RetainedClassifications};
 pub use retained::RetainedAssurance;
 const LENSES: &[&str] = &["faithfulness", "gaps", "scope", "testability", "prose"];
 
@@ -492,9 +494,12 @@ impl AssuranceInputs<'_, '_, '_, '_, '_> {
             repair_temperature: repairer.temperature,
             repairer,
             inputs,
+            author_admission: None,
             precheck: Box::new(move |v| self.check_assurance(v)),
             verify: Box::new(|_| vec![]),
             critique: Some(Critique {
+                literal_artifact: None,
+                question_projector: None,
                 literal_inputs: Some(self.model_inputs()?),
                 question_reviewer: Some(question_reviewer),
                 question_review: true,

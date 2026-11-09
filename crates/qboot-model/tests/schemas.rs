@@ -26,6 +26,42 @@ fn every_schema_compiles() {
 }
 
 #[test]
+fn compact_assurance_annotations_preserve_documentary_review_constraints() {
+    fn without_annotations(value: &mut Value) {
+        match value {
+            Value::Object(fields) => {
+                for name in ["title", "description", "$comment"] {
+                    fields.remove(name);
+                }
+                for child in fields.values_mut() {
+                    without_annotations(child);
+                }
+            }
+            Value::Array(values) => values.iter_mut().for_each(without_annotations),
+            _ => {}
+        }
+    }
+    let schemas = store();
+    let mut expected = schemas.bundled("review_findings").unwrap().clone();
+    expected["properties"]["lens"]["enum"] =
+        serde_json::json!(["faithfulness", "gaps", "scope", "testability", "prose"]);
+    expected["properties"]["findings"]["items"]["properties"]["evidence"]["oneOf"]
+        .as_array_mut()
+        .unwrap()
+        .retain(|kind| kind["properties"]["kind"]["const"] != "counterexample");
+    let mut actual = schemas
+        .bundled("feature_assurance_findings")
+        .unwrap()
+        .clone();
+    without_annotations(&mut expected);
+    without_annotations(&mut actual);
+    assert_eq!(
+        actual, expected,
+        "Only the already-excluded code evidence and stage lenses differ; no validation constraint may be shortened away."
+    );
+}
+
+#[test]
 fn feature_drafts_require_complete_design_and_framed_questions_without_execution_claims() {
     let s = store();
     let value: Value = serde_json::from_str(

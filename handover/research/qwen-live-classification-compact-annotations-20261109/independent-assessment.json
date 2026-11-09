@@ -1,0 +1,22 @@
+{
+  "scope": "Classification-only live Qwen after15 exact historical parent output/usage attempts. Historical parent counts are fixture data, not fresh parent-budget measurements.",
+  "proxy": {
+    "replay_attempts": 15,
+    "live_http_attempts": 3,
+    "unconsumed_parent_attempts": 0,
+    "errors": []
+  },
+  "sources": {
+    "inputs": 520,
+    "allMatch": true,
+    "elapsed_s": 62.575123417016584
+  },
+  "live_calls": "One classifier author and two documentary critics reached real local Qwen. No manual candidate/target correction.",
+  "result": "Classification precheck passes with quality on both paths and literal citations. Faithfulness response admitted with a major finding. Gaps response has an invalid exact recommendation, both fix/question fields, and missing_id for R-CON-001 even though it is already traced. Complete corrective retry6639>6000 stopped BEFORE HTTP. Remaining lenses and question units never ran; private draft reviewed=false.",
+  "independent_semantic_assessment": "The admitted faithfulness quotes locate, but requiring every surface citation to restate the entire arithmetic contract is not itself established by the classification-only scope. Treat its major claim as an advisory hypothesis, not a proven defect; source completeness of the task/implementation remains a separate obligation. Literal evidence admission cannot prove argument validity.",
+  "schema_safety": "The model ran only on the strict compact schema after exact annotation-free validation equivalence passed, never on the earlier rejected server-schema intermediate.",
+  "next": "A smaller critic-response admission/correction unit or other reviewed complete-context decomposition is needed for large invalid findings. Preserve all normative sources, valid finding severities, actual raw response provenance and the6000 cap. Do not rerun until another prompt happens to pass or treat this controlled-parent calibration as end-to-end success.",
+  "accepted_qwen_code_helpers": 6,
+  "whole_feature_qualified": false,
+  "runtime_unloaded": true
+}

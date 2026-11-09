@@ -1,0 +1,21 @@
+{
+  "scope": "Classification-only live Qwen calibration after exact historical Qwen parent output and usage fixture replay. Replayed parent usage is not new measured parent-budget evidence; only classification roles are live.",
+  "proxy": {
+    "replay_attempts": 15,
+    "live_http_attempts": 1,
+    "unconsumed_parent_attempts": 0,
+    "errors": []
+  },
+  "source_verification": {
+    "inputs": 520,
+    "allMatch": true,
+    "elapsed_s": 33.43128049999359
+  },
+  "actual_classifier": "Qwen produced both exact task/path surfaces and literal citations with hashes/bases. It classified both unknown solely because registries were unclassified/empty, supplied no linked operator questions, and clipped a reason at the schema length bound.",
+  "engine_result": "Two deterministic unknown-without-question failures; no critic calls. Complete repair6028>6000 refused before HTTP with empty raw/usageNone. Private record reviewed=false. No generated candidate was edited.",
+  "budget_and_semantic_followup": "Distinguish proposed purpose-based domains from existing registry coverage; use short complete reasons and classification-specific scope review. Keep unknown-question checks, all normative inputs, exact evidence and6000 cap unchanged.",
+  "live_question_units": 0,
+  "accepted_qwen_code_helpers": 6,
+  "whole_feature_qualified": false,
+  "runtime_unloaded": true
+}

@@ -1,0 +1,27 @@
+[
+  {
+    "stage": "schemas",
+    "code": 0,
+    "elapsed_s": 15.3630812499905
+  },
+  {
+    "stage": "schema-mirrors",
+    "code": 0,
+    "elapsed_s": 0.8751583750126883
+  },
+  {
+    "stage": "feature-regressions",
+    "code": 0,
+    "elapsed_s": 114.20418699999573
+  },
+  {
+    "stage": "split-scope",
+    "code": 0,
+    "elapsed_s": 10.87040433299262
+  },
+  {
+    "stage": "strict-clippy-final",
+    "code": 0,
+    "elapsed_s": 2.249520208017202
+  }
+]

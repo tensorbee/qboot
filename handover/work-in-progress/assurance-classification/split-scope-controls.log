@@ -1,0 +1,11 @@
+   Compiling qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+   Compiling qboot-testkit v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-testkit)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 18.05s
+     Running unittests src/lib.rs (target/debug/deps/qboot_core-42371714ff1a0ef5)
+
+running 2 tests
+test review::question_assessment::split::tests::prose_evidence_cannot_quote_unseen_projection_rationale_or_sibling_content ... ok
+test review::question_assessment::split::tests::identical_question_text_cannot_substitute_a_different_pointers_prose_call ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 529 filtered out; finished in 0.21s
+
