@@ -1,10 +1,10 @@
 # M10 approved — M11 in progress
 
-Latest unqualified continuation: read [current M11 state](handover/CURRENT-STATE.md) first. The new
-skill-applicability negative calibration detects a real acceptance-policy gap;
-option 1 (independent meaning checks) is approved and implementation is active. The separate
-unknown-schema fix passes frozen, lint and affected-suite checks. No newer full
-CI/native or whole-feature qualification is claimed; M11 remains open.
+Latest focused source/evidence checkpoint: **fb2d14e**. Independent skill meaning
+checks pass focused runtime, Qwen positive/negative, mutation, binding and UI
+validation. Read [current M11 state](handover/CURRENT-STATE.md) first. This is not a new
+full CI/native or whole-feature qualification; that source remains **331fa32**.
+M11 is open. Next are guard applicability and complete per-task assurance.
 
 Latest fully qualified source checkpoint: **331fa32**. Read [current M11 state](handover/CURRENT-STATE.md) first.
 [Complete CI/native qualification](handover/work-in-progress/scoped-field-qualification-1/qualification.json)

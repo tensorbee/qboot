@@ -1,7 +1,6 @@
 # M11 current state — 9 November 2026
 
-The independent skill meaning gate passes focused validation. Source/evidence is
-being saved as a local checkpoint; the last full CI/native qualified source remains
+The independent skill meaning gate passes focused validation. Source/evidence checkpoint: `fb2d14ec7638d36a5c83a5fca312b4952c86feb4`. The last full CI/native qualified source remains
 `331fa32`. M11 stays open. No model/build/test is active and no operator question is
 pending. Local commits are authorized; no push, merge, tag or new transfer bundle.
 

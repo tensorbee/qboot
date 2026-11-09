@@ -1,0 +1,52 @@
+{
+  "scope": "Confirmed qboot-named/tagged Docker resources and Git worktrees only; unknown resources and active caches preserved.",
+  "inventory": [
+    {
+      "status": "fulfilled",
+      "value": {
+        "key": "containers",
+        "chunk_id": "36a60c",
+        "wall_time_seconds": 0.000006375,
+        "exit_code": 0,
+        "original_token_count": 0,
+        "output": ""
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "key": "volumes",
+        "chunk_id": "794de8",
+        "wall_time_seconds": 0.000006541,
+        "exit_code": 0,
+        "original_token_count": 0,
+        "output": ""
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "key": "images",
+        "chunk_id": "5453dc",
+        "wall_time_seconds": 0.0000065,
+        "exit_code": 0,
+        "original_token_count": 0,
+        "output": ""
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "key": "worktrees",
+        "chunk_id": "70f0e6",
+        "wall_time_seconds": 0.000007,
+        "exit_code": 0,
+        "original_token_count": 39,
+        "output": "worktree /Users/atulsharma/Documents/projects/tensorbee/qboot\nHEAD fb2d14ec7638d36a5c83a5fca312b4952c86feb4\nbranch refs/heads/m11-feature-design-proposals\n\n"
+      }
+    }
+  ],
+  "removed_resources": [],
+  "reason": "No matching Docker containers, volumes or images. The only worktree is the active one.",
+  "owned_temporary_qa_cleanup": "pixel-review-cleanup.json"
+}
