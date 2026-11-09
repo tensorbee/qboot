@@ -1,0 +1,32 @@
+{
+  "scope": "Independent assessment after explicit domain/lens instructions and aggregate feature-admission feedback. Historical parent replay is fixture data, not a fresh whole flow.",
+  "source_verification": {
+    "inputs": 521,
+    "allMatch": true,
+    "elapsed_s": 76.14648520798073
+  },
+  "proxy": {
+    "replay_attempts": 15,
+    "live_http_attempts": 2,
+    "unconsumed_parent_attempts": 0,
+    "errors": []
+  },
+  "critic_log": "project/.qboot/log/calls/20261109T094924-assurance-classification-reviewer-01M6ZVCSJVNZ5J1461ZMZN3GMK.json",
+  "critic_log_sha256": "f697aa389d44889683024fc5dbd21ccf40e265f40cb9b5687e06446dd0938690",
+  "observations": [
+    "Live author passes mechanical classification checks on both exact paths.",
+    "First faithfulness critic quotes actual candidate citation text as excerpt but puts invented argument, clipped at the schema bound, in against. Evidence admission refuses the response.",
+    "The critic calls integration-test conventions workflow despite the supplied quality(correctness/tests/conventions) definition. Its argument does not establish that lifecycle/gates/approvals apply to this pure arithmetic test surface.",
+    "Literal evidence admission does not establish semantic truth; this response was not admitted.",
+    "Retry needs6430 estimated complete input tokens versus6000 cap; refused before HTTP. Remaining lenses and question units never ran.",
+    "Owned model allocation was unloaded; runtime-after.json is empty."
+  ],
+  "reviewed": false,
+  "next_complete_input_tokens": 6430,
+  "input_cap": 6000,
+  "retry_sent": false,
+  "Qwen_helper_accepted_count": 6,
+  "whole_feature_qualified": false,
+  "M11_complete": false,
+  "next": "Implement bounded exact-field refinement of invalid critic evidence, recording every actual component and derived response separately. No source truncation, valid-finding/claim/severity edits, withdrawn findings, raised caps or unbounded retries."
+}

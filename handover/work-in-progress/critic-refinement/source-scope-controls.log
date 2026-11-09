@@ -1,0 +1,16 @@
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.13s
+     Running tests/feature_design_sources.rs (target/debug/deps/feature_design_sources-1215c9fa21e35935)
+
+running 9 tests
+test classification_and_nested_question_scopes_require_original_frozen_inputs ... ok
+test parsing_an_exact_buffer_preserves_crlf_and_does_not_read_current_disk ... ok
+test an_unbound_feature_review_refuses_before_its_author_request ... ok
+test fresh_workspace_equality_cannot_admit_stale_loaded_intake ... ok
+test even_semantically_unchanged_config_bytes_must_match_the_loaded_version ... ok
+test membership_approval_and_loaded_hashes_are_required ... ok
+test an_approved_story_is_parsed_from_its_pinned_bytes_without_writes ... ok
+test retained_story_and_private_metadata_edits_refuse_without_recapture ... ok
+test resumed_feature_reviews_cannot_change_their_identity_or_input_witnesses ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.48s
+

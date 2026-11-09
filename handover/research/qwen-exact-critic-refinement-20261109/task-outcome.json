@@ -1,0 +1,10 @@
+{
+  "outcome": {
+    "hash": "46a130e257cf4836665e6149b75f5778198634ee13cb73d7d496413789d0d07c",
+    "path": ".qboot/features/STORY-001/task-proposals/20261109112139-feature_tasks-e81c.json",
+    "reviewed": true,
+    "runId": "20261109112139-feature_tasks-e81c",
+    "story": "STORY-001",
+    "type": "feature_tasks_proposed"
+  }
+}

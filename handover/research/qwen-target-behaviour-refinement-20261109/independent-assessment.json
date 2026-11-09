@@ -1,0 +1,53 @@
+{
+  "scope": "Fresh target-behaviour wording diagnostic; parent responses/usage remain historical fixtures, not fresh parent or whole-flow qualification.",
+  "source_verification": {
+    "inputs": 532,
+    "allMatch": true,
+    "elapsed_s": 49.82757608301472
+  },
+  "proxy": {
+    "replay_attempts": 15,
+    "live_http_attempts": 2,
+    "unconsumed_parent_attempts": 0,
+    "errors": []
+  },
+  "actual_call_records": [
+    {
+      "path": "project/.qboot/log/calls/20261109T113740-assurance-classifier-01M701K1373TD74GR8QFARX5Q4.json",
+      "sha256": "6e60df2e2804c9a2299e8efdc93c6cac01db752ddc6d198d0dc203921225213d",
+      "role": "assurance-classifier",
+      "status": "ok"
+    },
+    {
+      "path": "project/.qboot/log/calls/20261109T113757-assurance-classification-reviewer-01M701KJ73MVPHPBTB2KR9T8JV.json",
+      "sha256": "53112531914494d032c33e6db8044634944818952354c79e4991a75beaf89839",
+      "role": "assurance-classification-reviewer",
+      "status": "ok"
+    },
+    {
+      "path": "project/.qboot/log/calls/20261109T113811-assurance-critic-corrector-01M701KZ7FA8HG7CJY6756A4F7.json",
+      "sha256": "eeac227755aefa50c336a0079ec567b0326d304bb2ce08c31cd582c2fd536cfc",
+      "role": "assurance-critic-corrector",
+      "status": "failed"
+    }
+  ],
+  "semantic_assessment": [
+    "Author classifies both arithmetic surfaces as quality with active traces and source-bound citations. No code or verification result is produced.",
+    "Faithfulness now correctly describes both classifications as faithful; this is an observed semantic difference, not causal proof from one run.",
+    "It incorrectly places those POSITIVE observations in findings and labels analytical prose as contradiction quotations. Both excerpts/against strings are nonliteral and clipped. Correct output for no detected defect is an empty findings list.",
+    "The two invalid positive findings make the whole-response correction packet too large:6260 estimated tokens versus6000. The corrector never sends HTTP, and its raw output/usage are absent.",
+    "Remaining lenses/question units never run; the private draft stays unreviewed. No model output is manually corrected. The owned allocation is unloaded."
+  ],
+  "next_complete_input_tokens": 6260,
+  "input_cap": 6000,
+  "corrector_http_attempts": 0,
+  "reviewed": false,
+  "Qwen_helper_accepted_count": 6,
+  "whole_feature_qualified": false,
+  "M11_complete": false,
+  "next": [
+    "Make defect-only findings and verbatim evidence semantics explicit in the model prompt rather than relying on native schema annotations.",
+    "Preserve all strict constraints; omit only grammar annotations for the private native schema, backed by exact historical-wire and property-name/constant preservation controls.",
+    "Scope each correction to one invalid field and its exact current finding, with all original normative sources and the complete candidate. The engine retains the whole actual critic response and protects every other field. All actual field calls share the original output/transport budgets and replay as separate components."
+  ]
+}

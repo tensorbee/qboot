@@ -1,0 +1,14 @@
+{
+  "cleanup_count_correction": {
+    "historical_frozen_note": "handover/work-in-progress/critic-refinement/README.md",
+    "incorrect_copied_predecessor_byte_count": 26237101,
+    "actual_ordinary_file_bytes_reclaimed": 26236071,
+    "authoritative_record": "pixel-review-cleanup.json",
+    "scope": "The temporary owned environment was removed; raw/review evidence is retained. The earlier frozen README copied a predecessor environment count. Its bytes are preserved to keep the completed validation manifest exact."
+  },
+  "live_diagnostic_mode": {
+    "record": "handover/research/qwen-scoped-field-refinement-20261109",
+    "reasoning_effort": "none",
+    "scope": "Explicit diagnostic control used by feature_task_trial; production model defaults are unchanged. One valid-case trial does not establish default-mode or whole-feature reliability."
+  }
+}

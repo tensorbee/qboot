@@ -530,6 +530,107 @@ impl SemanticValidator<Value> for MaxQuestions {
 }
 
 #[tokio::test]
+async fn component_output_budgets_only_lower_the_configured_ceiling() {
+    use qboot_model::{AttemptBudget, CallLimits};
+    for (requested, expected) in [(1, 1), (255, 3)] {
+        let server = mock(vec![ScriptedCall::new("interviewer", QUESTIONS); 3]).await;
+        let logs = tempfile::tempdir().unwrap();
+        let client = client_for(&server, native(), Some(logs.path()));
+        let err = client
+            .chat_json_with_attempt_budget::<Value>(
+                request(),
+                &MaxQuestions(1),
+                &EventSink::none(),
+                CancellationToken::new(),
+                CallLimits::default(),
+                AttemptBudget {
+                    output_attempts: std::num::NonZeroU8::new(requested).unwrap(),
+                    transport_retries: usize::MAX,
+                },
+            )
+            .await
+            .unwrap_err();
+        assert!(matches!(err, ModelError::Exhausted { attempts, .. } if attempts == expected));
+        assert_eq!(server.requests().len(), usize::from(expected));
+        assert_eq!(server.remaining(), 3 - usize::from(expected));
+        assert!(server.failures().is_empty());
+        let log_path = std::fs::read_dir(logs.path())
+            .unwrap()
+            .next()
+            .unwrap()
+            .unwrap()
+            .path();
+        let log: CallLog =
+            serde_json::from_str(&std::fs::read_to_string(log_path).unwrap()).unwrap();
+        let effective = log.attempt_budget.unwrap();
+        assert_eq!(effective.output_attempts.get(), expected);
+        assert_eq!(effective.transport_retries, 2);
+    }
+}
+
+#[tokio::test]
+async fn component_transport_budgets_do_not_restart_for_the_next_call() {
+    use qboot_model::CallLimits;
+    let server = mock(vec![
+        ScriptedCall::new("interviewer", "").fault(Fault::Http500),
+        ScriptedCall::new("interviewer", QUESTIONS),
+        ScriptedCall::new("interviewer", "").fault(Fault::Http500),
+        ScriptedCall::new("interviewer", QUESTIONS),
+    ])
+    .await;
+    let logs = tempfile::tempdir().unwrap();
+    let client = client_for(&server, native(), Some(logs.path()));
+    let mut budget = client.attempt_budget();
+    budget.transport_retries = 1;
+    let first = client
+        .chat_json_with_attempt_budget::<Value>(
+            request(),
+            &NoValidation,
+            &EventSink::none(),
+            CancellationToken::new(),
+            CallLimits::default(),
+            budget,
+        )
+        .await
+        .unwrap();
+    assert_eq!(first.attempts, 1);
+    assert_eq!(first.transport_retries, 1);
+    budget.output_attempts =
+        std::num::NonZeroU8::new(budget.output_attempts.get() - first.attempts).unwrap();
+    budget.transport_retries -= first.transport_retries;
+    let second = client
+        .chat_json_with_attempt_budget::<Value>(
+            request(),
+            &NoValidation,
+            &EventSink::none(),
+            CancellationToken::new(),
+            CallLimits::default(),
+            budget,
+        )
+        .await
+        .unwrap_err();
+    assert!(matches!(second, ModelError::Http { status: 500, .. }));
+    assert_eq!(server.requests().len(), 3);
+    assert_eq!(server.remaining(), 1);
+    assert!(server.failures().is_empty());
+    let records: Vec<CallLog> = std::fs::read_dir(logs.path())
+        .unwrap()
+        .map(|entry| {
+            serde_json::from_str(&std::fs::read_to_string(entry.unwrap().path()).unwrap()).unwrap()
+        })
+        .collect();
+    assert_eq!(records.len(), 2);
+    assert_ne!(records[0].call_id, records[1].call_id);
+    assert!(records.iter().any(|log| log.status == CallStatus::Failed));
+    assert!(
+        records.iter().any(|log| log.status == CallStatus::Ok
+            && log.attempt_budget.unwrap().transport_retries == 1)
+    );
+    assert!(records.iter().any(|log| log.status == CallStatus::Failed
+        && log.attempt_budget.unwrap().transport_retries == 0));
+}
+
+#[tokio::test]
 async fn semantic_errors_retry_then_exhaust() {
     // max_retries = 2: three attempts, all too many questions.
     let server = mock(vec![

@@ -17,8 +17,10 @@ use crate::prompts::Prompt;
 use crate::runner::digest::{Diagnostic, Digest};
 use crate::validators::SemanticIssue;
 
+pub(crate) mod critic_refinement;
 mod feature_admission;
 mod feature_critic;
+pub use critic_refinement::{CriticFieldCorrection, CriticRefinement};
 pub use feature_critic::FeatureCritic;
 pub mod question_assessment;
 
@@ -161,6 +163,9 @@ pub enum Severity {
 pub struct FindingRecord {
     pub lens: String,
     pub call_id: String,
+    /// This finding belongs to a compound critic; the initial wire reply stays separate.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub refinement_call_ids: Vec<String>,
     pub severity: Severity,
     pub claim: String,
     /// `excerpt`, `contradiction`, `missing_id`, `counterexample`, `check`.
@@ -1000,10 +1005,25 @@ pub fn lens_instructions(lens: &str) -> &'static str {
 }
 
 fn stage_lens_instructions(kind: &str, lens: &str) -> &'static str {
-    if kind == "feature_assurance_classification" && lens == "scope" {
-        "Does classification cover every planned task/path without adding writes, resolving policy or claiming skill/guard coverage, proof, approval or execution? Proposed domains follow cited behaviour; registry coverage is separate."
-    } else if kind == "feature_assurance_classification" && lens == "prose" {
-        "Check clear, complete plain English and consistent terms. Preserve citations, numbers, negation, duties and exceptions. Flag changed meaning or false coverage/completion/approval claims. Style stays advisory; invent no facts or punctuation bans. Questions get named assessments."
+    if kind == "feature_assurance_classification" {
+        match lens {
+            "faithfulness" => {
+                "Do domains and reasons follow cited behaviour, using the defined domain meanings and preserving source obligations?"
+            }
+            "gaps" => {
+                "Is any planned task/path, relevant domain, trace or required linked question omitted?"
+            }
+            "scope" => {
+                "Check every planned task/path; domains follow cited behaviour, not registry coverage. Add no writes, policy decisions, skill/guard coverage, proof, approval or execution."
+            }
+            "testability" => {
+                "Can classification reasons and citations be checked? Require no implementation, executed tests, guard coverage or proof from this draft."
+            }
+            "prose" => {
+                "Check clear, complete plain English and consistent terms. Preserve cited meaning, numbers, negation and exceptions. Flag false coverage/approval claims; style is advisory."
+            }
+            _ => lens_instructions(lens),
+        }
     } else if kind == "feature_tasks" && lens == "prose" {
         "Review task prose for the implementer: clear, complete plain English and consistent project terms. Preserve signatures, test identities, citations, numbers, negation, duties and exceptions. Flag misleading completion/approval claims or changed contract meaning. Style preferences stay advisory; no invented facts or blanket punctuation rules."
     } else {
@@ -1190,29 +1210,51 @@ async fn critique_lens(
             path: question_path,
         }),
     );
-    let r = client
-        .chat_json_with_limits::<serde_json::Value>(
-            req,
-            validation.as_ref(),
-            events,
-            cancel,
-            qboot_model::CallLimits {
-                scope: Some(&spec.scope),
-                input_tokens: spec.input_limit,
-            },
-        )
-        .await
-        .map_err(|e| CoreError::Model(e.to_string(), e.code()))?;
+    let (response, call_id, retained_critic) =
+        if spec.kind == critic_refinement::KIND && question_path.is_none() {
+            let unit = critic_refinement::Unit {
+                project: spec.project,
+                scope: &spec.scope,
+                metadata: &spec.metadata_inputs,
+                frozen: &spec.frozen_inputs,
+                inputs: &spec.inputs,
+                artifact,
+                evidence,
+                lens,
+                input_limit: spec.input_limit,
+            };
+            let admitted = unit.run(client, req, events, cancel).await?;
+            (
+                admitted.logical_response,
+                admitted.call_id,
+                Some(admitted.record),
+            )
+        } else {
+            let r = client
+                .chat_json_with_limits::<serde_json::Value>(
+                    req,
+                    validation.as_ref(),
+                    events,
+                    cancel,
+                    qboot_model::CallLimits {
+                        scope: Some(&spec.scope),
+                        input_tokens: spec.input_limit,
+                    },
+                )
+                .await
+                .map_err(|e| CoreError::Model(e.to_string(), e.code()))?;
+            (r.value, r.call_id.0, None)
+        };
     let (assessment, derived) = if assessed {
         let (record, findings) = match question_path {
             Some(path) => question_assessment::derive_question(
-                &r.value,
+                &response,
                 artifact,
                 &spec.inputs,
-                &r.call_id.0,
+                &call_id,
                 path,
             ),
-            None => question_assessment::derive(&r.value, artifact, &spec.inputs, &r.call_id.0),
+            None => question_assessment::derive(&response, artifact, &spec.inputs, &call_id),
         }
         .map_err(CoreError::Refused)?;
         (Some(record), findings)
@@ -1224,15 +1266,15 @@ async fn critique_lens(
     if let Some(a) = &assessment {
         local_evidence.failing_checks = a.derived_checks.clone();
     }
-    let findings = r
-        .value
+    let findings = response
         .get("findings")
         .and_then(|f| f.as_array())
         .cloned()
         .unwrap_or_default();
     let mut found: Vec<_> = findings
         .iter()
-        .map(|f| {
+        .enumerate()
+        .map(|(index, f)| {
             let s = |k: &str| {
                 f.get(k)
                     .and_then(|v| v.as_str())
@@ -1259,7 +1301,21 @@ async fn critique_lens(
             };
             FindingRecord {
                 lens: lens.to_string(),
-                call_id: r.call_id.0.clone(),
+                call_id: call_id.clone(),
+                refinement_call_ids: retained_critic
+                    .as_ref()
+                    .and_then(|critic| critic.refinement.as_ref())
+                    .map(|record| {
+                        record
+                            .fields
+                            .iter()
+                            .filter(|field| {
+                                field.field_path.starts_with(&format!("/findings/{index}/"))
+                            })
+                            .map(|field| field.call_id.clone())
+                            .collect()
+                    })
+                    .unwrap_or_default(),
                 severity: match s("severity").as_deref() {
                     Some("blocking") => Severity::Blocking,
                     Some("major") => Severity::Major,
@@ -1289,12 +1345,14 @@ async fn critique_lens(
         })
         .collect();
     found.extend(derived);
-    let feature_critic = if feature_kind(spec.kind) && question_path.is_none() {
+    let feature_critic = if let Some(record) = retained_critic {
+        Some(record)
+    } else if feature_kind(spec.kind) && question_path.is_none() {
         Some(FeatureCritic::capture_for(
             spec.kind,
             lens,
-            &r.call_id.0,
-            &r.value,
+            &call_id,
+            &response,
             artifact,
             &local_evidence,
         )?)

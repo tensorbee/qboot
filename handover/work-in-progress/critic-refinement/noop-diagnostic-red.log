@@ -1,0 +1,22 @@
+   Compiling qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 8.17s
+     Running unittests src/lib.rs (target/debug/deps/qboot_core-42371714ff1a0ef5)
+
+running 1 test
+test review::critic_refinement::edits::tests::a_no_op_reports_identical_json_and_the_honest_refusal_route ... FAILED
+
+failures:
+
+---- review::critic_refinement::edits::tests::a_no_op_reports_identical_json_and_the_honest_refusal_route stdout ----
+
+thread 'review::critic_refinement::edits::tests::a_no_op_reports_identical_json_and_the_honest_refusal_route' (12346382) panicked at crates/qboot-core/src/review/critic_refinement/edits/tests.rs:143:5:
+critic field refinement: replacement type, value or byte bound is invalid
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    review::critic_refinement::edits::tests::a_no_op_reports_identical_json_and_the_honest_refusal_route
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 542 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `-p qboot-core --lib`

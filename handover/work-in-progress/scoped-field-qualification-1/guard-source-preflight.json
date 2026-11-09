@@ -1,0 +1,356 @@
+{
+  "proofs": 58,
+  "executed_now": 29,
+  "reused_unchanged_own_source": 29,
+  "all_original_sources_match": true,
+  "items": [
+    {
+      "source": "crates/qboot-core/src/assurance.rs",
+      "sha256": "cf4985ea1a313a4566c93e1192255078f1a9cd2e88ff800823d36867f457d9ef",
+      "report": "handover/work-in-progress/scoped-field-guard-renewal/reused-unchanged-proofs.json",
+      "label": null
+    },
+    {
+      "source": "crates/qboot-core/src/assurance/protocol.rs",
+      "sha256": "4576588ca7b7b613a97ca1c630c03fec426007c087b1e5543205be1f0194e7b6",
+      "report": "handover/work-in-progress/scoped-field-guard-renewal/reused-unchanged-proofs.json",
+      "label": null
+    },
+    {
+      "source": "crates/qboot-core/src/runner/process.rs",
+      "sha256": "d7ecdad9420641f52d88a7a442dd435c40154bb56fb1fc5297a3fffadd25702e",
+      "report": "handover/work-in-progress/scoped-field-guard-renewal/reused-unchanged-proofs.json",
+      "label": null
+    },
+    {
+      "source": "crates/qboot-check-launcher/src/main.rs",
+      "sha256": "1803f9b8b9f3e6773c97a8d438f1c1af59afe5edec6aba7f6c4e58fbfe6abc84",
+      "report": "handover/work-in-progress/scoped-field-guard-renewal/reused-unchanged-proofs.json",
+      "label": "descriptor-closure"
+    },
+    {
+      "source": "crates/qboot-core/src/runner/isolation/macos.rs",
+      "sha256": "f36a198687a5789feef9b73965754a1302dd7b1205f44df8b8fd1ae4fe2c1e4e",
+      "report": "handover/work-in-progress/scoped-field-guard-renewal/reused-unchanged-proofs.json",
+      "label": "canary-outside-read"
+    },
+    {
+      "source": "crates/qboot-core/src/assurance/proof.rs",
+      "sha256": "06bcddee829e316cc4d06cd37e57eca10ebbdda843bf0b163203cdeb894d22d5",
+      "report": "handover/work-in-progress/scoped-field-guard-renewal/reused-unchanged-proofs.json",
+      "label": "positive-case-admission"
+    },
+    {
+      "source": "crates/qboot-core/src/assurance/invocation.rs",
+      "sha256": "f1426180aef6cdf028f7bc658b95d8ee898b83c7cc53771fd31d83deb4fa5772",
+      "report": "handover/work-in-progress/scoped-field-guard-renewal/reused-unchanged-proofs.json",
+      "label": "readonly-guard-invocation"
+    },
+    {
+      "source": "crates/qboot-core/src/assurance/audit.rs",
+      "sha256": "8bcb127e6af2ee28a84db372debd3381efe11ee05e398a7b1aeeb2c99ab3eee3",
+      "report": "handover/work-in-progress/scoped-field-guard-renewal/reused-unchanged-proofs.json",
+      "label": null
+    },
+    {
+      "source": "crates/qboot-core/src/assurance/proof.rs",
+      "sha256": "06bcddee829e316cc4d06cd37e57eca10ebbdda843bf0b163203cdeb894d22d5",
+      "report": "handover/work-in-progress/scoped-field-guard-renewal/reused-unchanged-proofs.json",
+      "label": null
+    },
+    {
+      "source": "crates/qboot-core/src/feature_design/proposal/tasks.rs",
+      "sha256": "8456b52f70c6775c5954cf6ceee5ddea5130e8f1b7e890b93557dd34e3765d71",
+      "report": "handover/work-in-progress/scoped-field-guard-renewal/reused-unchanged-proofs.json",
+      "label": "task-complete-cap"
+    },
+    {
+      "source": "crates/qboot-core/src/feature_design/proposal/tasks/model_inputs.rs",
+      "sha256": "67baca8a6f85acda6f2785f4c0c74f2ef64d7b74de4d5380bb1b349da3976c8d",
+      "report": "handover/work-in-progress/scoped-field-guard-renewal/reused-unchanged-proofs.json",
+      "label": "normative-model-inputs"
+    },
+    {
+      "source": "crates/qboot-core/src/evidence.rs",
+      "sha256": "c9902b2a9384ac38bee3550ac307df72129c749151c89a56dea22e0cc467f843",
+      "report": "handover/work-in-progress/scoped-field-guard-renewal/reused-unchanged-proofs.json",
+      "label": "logical-source-lookup"
+    },
+    {
+      "source": "crates/qboot-core/src/feature_design/proposal/tasks/retained/assurance/proposal.rs",
+      "sha256": "7affaaca45eba6546a07d88c1009cf5de9bffb73577b85539db5e094752335f5",
+      "report": "handover/work-in-progress/scoped-field-guard-renewal/reused-unchanged-proofs.json",
+      "label": "surface-population"
+    },
+    {
+      "source": "crates/qboot-core/src/feature_design/proposal/tasks/retained/assurance/proposal.rs",
+      "sha256": "7affaaca45eba6546a07d88c1009cf5de9bffb73577b85539db5e094752335f5",
+      "report": "handover/work-in-progress/scoped-field-guard-renewal/reused-unchanged-proofs.json",
+      "label": "citation-hash"
+    },
+    {
+      "source": "crates/qboot-core/src/feature_design/proposal/tasks/retained/assurance/proposal.rs",
+      "sha256": "7affaaca45eba6546a07d88c1009cf5de9bffb73577b85539db5e094752335f5",
+      "report": "handover/work-in-progress/scoped-field-guard-renewal/reused-unchanged-proofs.json",
+      "label": "skill-clause"
+    },
+    {
+      "source": "crates/qboot-core/src/feature_design/proposal/tasks/retained/assurance/proposal.rs",
+      "sha256": "7affaaca45eba6546a07d88c1009cf5de9bffb73577b85539db5e094752335f5",
+      "report": "handover/work-in-progress/scoped-field-guard-renewal/reused-unchanged-proofs.json",
+      "label": "critic-population"
+    },
+    {
+      "source": "crates/qboot-core/src/feature_design/proposal/tasks/retained/assurance/proposal.rs",
+      "sha256": "7affaaca45eba6546a07d88c1009cf5de9bffb73577b85539db5e094752335f5",
+      "report": "handover/work-in-progress/scoped-field-guard-renewal/reused-unchanged-proofs.json",
+      "label": "question-population"
+    },
+    {
+      "source": "crates/qboot-core/src/feature_design/proposal/tasks/retained/assurance/proposal.rs",
+      "sha256": "7affaaca45eba6546a07d88c1009cf5de9bffb73577b85539db5e094752335f5",
+      "report": "handover/work-in-progress/scoped-field-guard-renewal/reused-unchanged-proofs.json",
+      "label": "normative-source-preservation"
+    },
+    {
+      "source": "crates/qboot-core/src/feature_design/proposal/tasks/retained/assurance/proposal.rs",
+      "sha256": "7affaaca45eba6546a07d88c1009cf5de9bffb73577b85539db5e094752335f5",
+      "report": "handover/work-in-progress/scoped-field-guard-renewal/reused-unchanged-proofs.json",
+      "label": "complete-request-cap"
+    },
+    {
+      "source": "crates/qboot-core/src/feature_design/proposal/tasks/retained/assurance.rs",
+      "sha256": "742c9edbd83154d438990899b2611807a1c285f228fb2ad1a003c43effb23b5c",
+      "report": "handover/work-in-progress/scoped-field-guard-renewal/reused-unchanged-proofs.json",
+      "label": "token-bound"
+    },
+    {
+      "source": "crates/qboot-core/src/feature_design/proposal/tasks/retained/assurance.rs",
+      "sha256": "742c9edbd83154d438990899b2611807a1c285f228fb2ad1a003c43effb23b5c",
+      "report": "handover/work-in-progress/scoped-field-guard-renewal/reused-unchanged-proofs.json",
+      "label": "source-witness"
+    },
+    {
+      "source": "crates/qboot-core/src/feature_design/proposal/tasks/retained/assurance.rs",
+      "sha256": "742c9edbd83154d438990899b2611807a1c285f228fb2ad1a003c43effb23b5c",
+      "report": "handover/work-in-progress/scoped-field-guard-renewal/reused-unchanged-proofs.json",
+      "label": "byte-population"
+    },
+    {
+      "source": "crates/qboot-core/src/review/question_assessment/split.rs",
+      "sha256": "cad4e8274cb6ede56c1de08045d232c6984bc52259a9a4fd37e64dc4c0860b1d",
+      "report": "handover/work-in-progress/scoped-field-guard-renewal/reused-unchanged-proofs.json",
+      "label": "question-pointer"
+    },
+    {
+      "source": "crates/qboot-core/src/review/question_assessment/split.rs",
+      "sha256": "cad4e8274cb6ede56c1de08045d232c6984bc52259a9a4fd37e64dc4c0860b1d",
+      "report": "handover/work-in-progress/scoped-field-guard-renewal/reused-unchanged-proofs.json",
+      "label": "unseen-projection"
+    },
+    {
+      "source": "crates/qboot-core/src/review/question_assessment/split.rs",
+      "sha256": "cad4e8274cb6ede56c1de08045d232c6984bc52259a9a4fd37e64dc4c0860b1d",
+      "report": "handover/work-in-progress/scoped-field-guard-renewal/reused-unchanged-proofs.json",
+      "label": "unseen-sibling"
+    },
+    {
+      "source": "crates/qboot-core/src/review/question_assessment/split.rs",
+      "sha256": "cad4e8274cb6ede56c1de08045d232c6984bc52259a9a4fd37e64dc4c0860b1d",
+      "report": "handover/work-in-progress/scoped-field-guard-renewal/reused-unchanged-proofs.json",
+      "label": "projection-admission"
+    },
+    {
+      "source": "crates/qboot-core/src/feature_design/proposal/tasks/retained/assurance/proposal/classification/checks.rs",
+      "sha256": "0d0b5407797ee8aeab24ac171caea39b48950bb4c96459512fa643229e4da37b",
+      "report": "handover/work-in-progress/scoped-field-guard-renewal/reused-unchanged-proofs.json",
+      "label": "whole-population"
+    },
+    {
+      "source": "crates/qboot-core/src/feature_design/proposal/tasks/retained/assurance/proposal/classification/checks.rs",
+      "sha256": "0d0b5407797ee8aeab24ac171caea39b48950bb4c96459512fa643229e4da37b",
+      "report": "handover/work-in-progress/scoped-field-guard-renewal/reused-unchanged-proofs.json",
+      "label": "citation-routing"
+    },
+    {
+      "source": "crates/qboot-core/src/engine.rs",
+      "sha256": "d682e5900b68cb3a76e9ce224dc0fdefbf4b4a4a6a49f626fe324f7dec62e0a5",
+      "report": "handover/work-in-progress/scoped-field-guard-renewal/reused-unchanged-proofs.json",
+      "label": "dispatch-inline"
+    },
+    {
+      "source": "crates/qboot-core/src/review/feature_critic.rs",
+      "sha256": "959498fbf9c21bc0634ae6dfc86060ea3d89f949d886869f51292c362a57355b",
+      "report": "handover/work-in-progress/scoped-field-guard-renewal/guard-proofs.json",
+      "label": "logical-schema-binding"
+    },
+    {
+      "source": "crates/qboot-core/src/review/feature_critic.rs",
+      "sha256": "959498fbf9c21bc0634ae6dfc86060ea3d89f949d886869f51292c362a57355b",
+      "report": "handover/work-in-progress/scoped-field-guard-renewal/guard-proofs.json",
+      "label": "logical-logical-source-binding"
+    },
+    {
+      "source": "crates/qboot-core/src/review.rs",
+      "sha256": "aba05e06366e12d1170f2664973c125b60ccbe012fed94990a555bfc557f3872",
+      "report": "handover/work-in-progress/scoped-field-guard-renewal/guard-proofs.json",
+      "label": "logical-question-pointer-scope"
+    },
+    {
+      "source": "crates/qboot-core/src/review.rs",
+      "sha256": "aba05e06366e12d1170f2664973c125b60ccbe012fed94990a555bfc557f3872",
+      "report": "handover/work-in-progress/scoped-field-guard-renewal/guard-proofs.json",
+      "label": "logical-field-separation"
+    },
+    {
+      "source": "crates/qboot-core/src/review.rs",
+      "sha256": "aba05e06366e12d1170f2664973c125b60ccbe012fed94990a555bfc557f3872",
+      "report": "handover/work-in-progress/scoped-field-guard-renewal/guard-proofs.json",
+      "label": "classification-live-cycle"
+    },
+    {
+      "source": "crates/qboot-core/src/feature_design/proposal/tasks/retained/assurance/proposal/classification/records.rs",
+      "sha256": "70726baa17d4c3c95fb30e22484b8cf980bf98572c9703088a5973c4c692b9ae",
+      "report": "handover/work-in-progress/scoped-field-guard-renewal/guard-proofs.json",
+      "label": "classification-retained-repeat"
+    },
+    {
+      "source": "crates/qboot-core/src/feature_design/proposal/tasks/retained/assurance/proposal/classification/stage.rs",
+      "sha256": "9a207f583565ead4c36db5526469da3a83d6a14e00685a39c0ad028a1335e778",
+      "report": "handover/work-in-progress/scoped-field-guard-renewal/guard-proofs.json",
+      "label": "classification-complete-cap"
+    },
+    {
+      "source": "crates/qboot-core/src/feature_design/proposal/tasks/retained/assurance/proposal/classification/records.rs",
+      "sha256": "70726baa17d4c3c95fb30e22484b8cf980bf98572c9703088a5973c4c692b9ae",
+      "report": "handover/work-in-progress/scoped-field-guard-renewal/guard-proofs.json",
+      "label": "classification-private-mode"
+    },
+    {
+      "source": "crates/qboot-core/src/feature_design/proposal/tasks/retained/assurance/proposal/classification/records.rs",
+      "sha256": "70726baa17d4c3c95fb30e22484b8cf980bf98572c9703088a5973c4c692b9ae",
+      "report": "handover/work-in-progress/scoped-field-guard-renewal/guard-proofs.json",
+      "label": "classification-producer-call"
+    },
+    {
+      "source": "crates/qboot-core/src/feature_design/proposal/tasks/retained/assurance/proposal/classification.rs",
+      "sha256": "daf2cd07a02095473e191c8fe8fcd56b399fc90751ab5d96a74456dd23db770a",
+      "report": "handover/work-in-progress/scoped-field-guard-renewal/guard-proofs.json",
+      "label": "classification-mandatory-question-lens"
+    },
+    {
+      "source": "assets/schemas/feature_assurance_findings.schema.json",
+      "sha256": "69df41387d79b6a70b5f07ce610b133c077a0eb03386037ab129265d73d0a28e",
+      "report": "handover/work-in-progress/scoped-field-guard-renewal/guard-proofs.json",
+      "label": "classification-schema-constraints"
+    },
+    {
+      "source": "crates/qboot-core/src/review/critic_refinement.rs",
+      "sha256": "1d236f483b1a3fb8cd8ed8bffc478d488d95ab49ccb8bd0dfd22197c89d345fa",
+      "report": "handover/work-in-progress/scoped-field-guard-renewal/guard-proofs.json",
+      "label": "shared-output-allowance"
+    },
+    {
+      "source": "crates/qboot-core/src/review/critic_refinement.rs",
+      "sha256": "1d236f483b1a3fb8cd8ed8bffc478d488d95ab49ccb8bd0dfd22197c89d345fa",
+      "report": "handover/work-in-progress/scoped-field-guard-renewal/guard-proofs.json",
+      "label": "shared-transport-allowance"
+    },
+    {
+      "source": "crates/qboot-core/src/review/critic_refinement.rs",
+      "sha256": "1d236f483b1a3fb8cd8ed8bffc478d488d95ab49ccb8bd0dfd22197c89d345fa",
+      "report": "handover/work-in-progress/scoped-field-guard-renewal/guard-proofs.json",
+      "label": "monotone-valid-fields"
+    },
+    {
+      "source": "crates/qboot-core/src/review/critic_refinement/records.rs",
+      "sha256": "253dce32c47fd883f0de5e9d57bd6a7461c6268d5e619483db4e7683805719e0",
+      "report": "handover/work-in-progress/scoped-field-guard-renewal/guard-proofs.json",
+      "label": "field-distinct-identities"
+    },
+    {
+      "source": "crates/qboot-core/src/review/critic_refinement/records.rs",
+      "sha256": "253dce32c47fd883f0de5e9d57bd6a7461c6268d5e619483db4e7683805719e0",
+      "report": "handover/work-in-progress/scoped-field-guard-renewal/guard-proofs.json",
+      "label": "field-pointer-binding"
+    },
+    {
+      "source": "crates/qboot-core/src/review/critic_refinement/records.rs",
+      "sha256": "253dce32c47fd883f0de5e9d57bd6a7461c6268d5e619483db4e7683805719e0",
+      "report": "handover/work-in-progress/scoped-field-guard-renewal/guard-proofs.json",
+      "label": "field-prior-response"
+    },
+    {
+      "source": "crates/qboot-core/src/review/critic_refinement/records.rs",
+      "sha256": "253dce32c47fd883f0de5e9d57bd6a7461c6268d5e619483db4e7683805719e0",
+      "report": "handover/work-in-progress/scoped-field-guard-renewal/guard-proofs.json",
+      "label": "compound-final-response"
+    },
+    {
+      "source": "crates/qboot-core/src/review/critic_refinement/edits.rs",
+      "sha256": "359a1984c32f4c0f6f0a0c9941d531a277ca30f359d59bc72a2d0d438c685f0e",
+      "report": "handover/work-in-progress/scoped-field-guard-renewal/guard-proofs.json",
+      "label": "evidence-kind-fixed"
+    },
+    {
+      "source": "crates/qboot-core/src/review/critic_refinement/edits.rs",
+      "sha256": "359a1984c32f4c0f6f0a0c9941d531a277ca30f359d59bc72a2d0d438c685f0e",
+      "report": "handover/work-in-progress/scoped-field-guard-renewal/guard-proofs.json",
+      "label": "exact-value-size"
+    },
+    {
+      "source": "crates/qboot-core/src/review/critic_refinement/edits.rs",
+      "sha256": "359a1984c32f4c0f6f0a0c9941d531a277ca30f359d59bc72a2d0d438c685f0e",
+      "report": "handover/work-in-progress/scoped-field-guard-renewal/guard-proofs.json",
+      "label": "no-op-refusal"
+    },
+    {
+      "source": "crates/qboot-core/src/review/critic_refinement/edits.rs",
+      "sha256": "359a1984c32f4c0f6f0a0c9941d531a277ca30f359d59bc72a2d0d438c685f0e",
+      "report": "handover/work-in-progress/scoped-field-guard-renewal/guard-proofs.json",
+      "label": "exact-original-response"
+    },
+    {
+      "source": "crates/qboot-core/src/review/critic_refinement/edits.rs",
+      "sha256": "359a1984c32f4c0f6f0a0c9941d531a277ca30f359d59bc72a2d0d438c685f0e",
+      "report": "handover/work-in-progress/scoped-field-guard-renewal/guard-proofs.json",
+      "label": "exact-before-field"
+    },
+    {
+      "source": "crates/qboot-model/src/schema.rs",
+      "sha256": "675e667d9aea071bf294e177d62f622eda4daaf7fe80ebba34b2350bb76f28e2",
+      "report": "handover/work-in-progress/scoped-field-guard-renewal/guard-proofs.json",
+      "label": "private-native-annotation-transport"
+    },
+    {
+      "source": "crates/qboot-model/src/schema.rs",
+      "sha256": "675e667d9aea071bf294e177d62f622eda4daaf7fe80ebba34b2350bb76f28e2",
+      "report": "handover/work-in-progress/scoped-field-guard-renewal/guard-proofs.json",
+      "label": "schema-data-preservation"
+    },
+    {
+      "source": "crates/qboot-core/src/feature_design/proposal/tasks/retained/assurance/proposal/classification/stage.rs",
+      "sha256": "9a207f583565ead4c36db5526469da3a83d6a14e00685a39c0ad028a1335e778",
+      "report": "handover/work-in-progress/scoped-field-guard-renewal/guard-proofs.json",
+      "label": "visible-defect-only-contract"
+    },
+    {
+      "source": "crates/qboot-core/src/review/feature_admission.rs",
+      "sha256": "2cd54eb9aaeb9f838b96d91312f818778aa297acee868d68fd3fef0719870553",
+      "report": "handover/work-in-progress/scoped-field-guard-renewal/guard-proofs.json",
+      "label": "aggregate-evidence-admission"
+    },
+    {
+      "source": "crates/qboot-model/src/client.rs",
+      "sha256": "5a9941ea4802065b6d9b9959acfaecc3366853c73e4323b751ffc95f69356beb",
+      "report": "handover/work-in-progress/scoped-field-guard-renewal/guard-proofs.json",
+      "label": "client-output-ceiling"
+    },
+    {
+      "source": "crates/qboot-model/src/client.rs",
+      "sha256": "5a9941ea4802065b6d9b9959acfaecc3366853c73e4323b751ffc95f69356beb",
+      "report": "handover/work-in-progress/scoped-field-guard-renewal/guard-proofs.json",
+      "label": "client-transport-ceiling"
+    }
+  ]
+}

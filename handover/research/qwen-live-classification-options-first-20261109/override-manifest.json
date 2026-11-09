@@ -1,0 +1,17 @@
+{
+  "baseline_commit": "52552c5bee9866d8808287da04863e8879f155f4",
+  "files": [
+    {
+      "path": "assets/schemas/feature_assurance_findings.schema.json",
+      "sha256": "69df41387d79b6a70b5f07ce610b133c077a0eb03386037ab129265d73d0a28e"
+    },
+    {
+      "path": "crates/qboot-model/tests/schemas.rs",
+      "sha256": "f60e25b3fdfc967d7e7ae4d4c33ae8917048f9566b0a2786f8bf5ffb6b9f0fb1"
+    },
+    {
+      "path": "spec/05-schemas/feature_assurance_findings.schema.json",
+      "sha256": "69df41387d79b6a70b5f07ce610b133c077a0eb03386037ab129265d73d0a28e"
+    }
+  ]
+}

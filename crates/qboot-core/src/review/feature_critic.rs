@@ -20,6 +20,10 @@ pub struct FeatureCritic {
     pub schema_hash: String,
     pub rule: String,
     pub response_json: String,
+    /// Keep ordinary records small; refined reviews retain actual field calls.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    #[cfg_attr(feature = "ts", ts(optional))]
+    pub refinement: Option<Box<super::CriticRefinement>>,
 }
 
 fn refused(message: impl Into<String>) -> CoreError {
@@ -89,15 +93,59 @@ impl FeatureCritic {
             lens: lens.into(),
             call_id: call_id.into(),
             artifact_hash: super::artifact_hash(artifact),
-            inputs_hash: crate::hash::sha256_hex(
-                &serde_json::to_vec(&(&context.inputs, &context.source_literals))
-                    .map_err(|e| refused(e.to_string()))?,
-            ),
+            inputs_hash: Self::input_hash(context)?,
             response_hash: super::artifact_hash(response),
             schema_hash: super::artifact_hash(schema),
             rule: RULE.into(),
             response_json,
+            refinement: None,
         })
+    }
+
+    pub(super) fn input_hash(context: &EvidenceContext) -> Result<String, CoreError> {
+        Ok(crate::hash::sha256_hex(
+            &serde_json::to_vec(&(&context.inputs, &context.source_literals))
+                .map_err(|e| refused(e.to_string()))?,
+        ))
+    }
+
+    pub(super) fn capture_refined(
+        lens: &str,
+        call_id: &str,
+        original: &Value,
+        artifact: &Value,
+        context: &EvidenceContext,
+        refinement: super::CriticRefinement,
+    ) -> Result<Self, CoreError> {
+        let logical = super::critic_refinement::logical_response(
+            lens,
+            call_id,
+            original,
+            artifact,
+            context,
+            &refinement,
+        )?;
+        let mut record = Self::capture_for(
+            super::critic_refinement::KIND,
+            lens,
+            call_id,
+            &logical,
+            artifact,
+            context,
+        )?;
+        record.rule = super::critic_refinement::RULE.into();
+        record.response_json = original.to_string();
+        record.response_hash = super::artifact_hash(original);
+        record.refinement = Some(Box::new(refinement));
+        Ok(record)
+    }
+
+    pub(crate) fn call_ids(&self) -> impl Iterator<Item = &str> {
+        std::iter::once(self.call_id.as_str()).chain(
+            self.refinement
+                .iter()
+                .flat_map(|record| record.fields.iter().map(|field| field.call_id.as_str())),
+        )
     }
 
     pub(crate) fn require_passing(
@@ -146,9 +194,34 @@ impl FeatureCritic {
         if self.response_json.len() > LIMIT {
             return Err(refused("the retained response exceeds its byte limit"));
         }
-        let response = serde_json::from_str(&self.response_json)
+        let original: Value = serde_json::from_str(&self.response_json)
             .map_err(|e| refused(format!("invalid retained JSON: {e}")))?;
-        if &Self::capture_for(kind, lens, &self.call_id, &response, artifact, context)? != self {
+        let (recreated, response) = match self.refinement.as_deref() {
+            Some(refinement) if kind == super::critic_refinement::KIND => (
+                Self::capture_refined(
+                    lens,
+                    &self.call_id,
+                    &original,
+                    artifact,
+                    context,
+                    refinement.clone(),
+                )?,
+                super::critic_refinement::logical_response(
+                    lens,
+                    &self.call_id,
+                    &original,
+                    artifact,
+                    context,
+                    refinement,
+                )?,
+            ),
+            Some(_) => return Err(refused("refinement does not apply to this stage")),
+            None => (
+                Self::capture_for(kind, lens, &self.call_id, &original, artifact, context)?,
+                original,
+            ),
+        };
+        if &recreated != self {
             return Err(refused(
                 "the recorded response or original bindings changed",
             ));

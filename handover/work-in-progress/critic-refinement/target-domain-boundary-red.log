@@ -1,0 +1,22 @@
+   Compiling qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 2.91s
+     Running tests/feature_assurance_classifications.rs (target/debug/deps/feature_assurance_classifications-bc8ed3e7f2db5415)
+
+running 1 test
+test a_custom_classification_reviewer_cannot_omit_the_required_lens_instructions ... FAILED
+
+failures:
+
+---- a_custom_classification_reviewer_cannot_omit_the_required_lens_instructions stdout ----
+
+thread 'a_custom_classification_reviewer_cannot_omit_the_required_lens_instructions' (12346852) panicked at crates/qboot-core/tests/feature_assurance_classifications.rs:482:13:
+missing domain contract: not the task's review/approval process
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    a_custom_classification_reviewer_cannot_omit_the_required_lens_instructions
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 20 filtered out; finished in 18.26s
+
+error: test failed, to rerun pass `-p qboot-core --test feature_assurance_classifications`

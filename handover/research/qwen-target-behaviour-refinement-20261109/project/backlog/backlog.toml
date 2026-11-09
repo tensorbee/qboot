@@ -1,0 +1,9 @@
+[[epic]]
+id='E-001'
+title='Skeleton'
+[[story]]
+id='STORY-001'
+epic='E-001'
+title='Connect the library'
+priority=1
+walking_skeleton=true

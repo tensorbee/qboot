@@ -97,8 +97,10 @@ impl AssuranceInputs<'_, '_, '_, '_, '_> {
         let evidence = self.classification_evidence(value, ledger)?;
         let mut calls = author_calls;
         for (record, lens) in last.feature_critics.iter().zip(LENSES) {
-            if !calls.insert(&record.call_id) {
-                return Err(fail("assurance critic reuses another unit's call identity"));
+            for call in record.call_ids() {
+                if !calls.insert(call) {
+                    return Err(fail("assurance critic reuses another unit's call identity"));
+                }
             }
             record.require_classification_passing(lens, value, &evidence)?;
         }

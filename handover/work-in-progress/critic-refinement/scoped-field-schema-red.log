@@ -1,0 +1,22 @@
+   Compiling qboot-model v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-model)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 3.32s
+     Running tests/schemas.rs (target/debug/deps/schemas-1f86b28f8a24883c)
+
+running 1 test
+test a_scoped_field_reply_cannot_choose_another_target_or_return_a_batch ... FAILED
+
+failures:
+
+---- a_scoped_field_reply_cannot_choose_another_target_or_return_a_batch stdout ----
+
+thread 'a_scoped_field_reply_cannot_choose_another_target_or_return_a_batch' (12428133) panicked at crates/qboot-model/tests/schemas.rs:78:9:
+{"replacement":"Exact offered option"}
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    a_scoped_field_reply_cannot_choose_another_target_or_return_a_batch
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 11 filtered out; finished in 0.04s
+
+error: test failed, to rerun pass `-p qboot-model --test schemas`

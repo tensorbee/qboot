@@ -394,7 +394,15 @@ questionPath?: string, splitReview?: SplitReview, };
 
 export type SplitReview = { prose: FeatureCritic, };
 
-export type FeatureCritic = { lens: string, callId: string, artifactHash: string, inputsHash: string, responseHash: string, schemaHash: string, rule: string, responseJson: string, };
+export type FeatureCritic = { lens: string, callId: string, artifactHash: string, inputsHash: string, responseHash: string, schemaHash: string, rule: string, responseJson: string,
+/**
+ * Keep ordinary records small; refined reviews retain actual field calls.
+ */
+refinement?: CriticRefinement, };
+
+export type CriticRefinement = { outputLimit: number, transportLimit: number, originalAttempts: number, originalTransportRetries: number, logicalResponseHash: string, fields: Array<CriticFieldCorrection>, };
+
+export type CriticFieldCorrection = { callId: string, role: string, fieldPath: string, priorResponseHash: string, artifactHash: string, inputsHash: string, packetHash: string, planHash: string, responseHash: string, schemaHash: string, responseJson: string, logicalResponseHash: string, attempts: number, transportRetries: number, };
 
 export type AttemptRecord = { n: number,
 /**
@@ -629,7 +637,11 @@ export type Verdict = { "verdict": "verified" } | { "verdict": "dropped", "reaso
 
 export type OperatorQuestion = { question: string, why: string, recommendation_reason: string, proposed_default: string, options: Array<string>, };
 
-export type FindingRecord = { lens: string, callId: string, severity: FindingSeverity, claim: string,
+export type FindingRecord = { lens: string, callId: string,
+/**
+ * This finding belongs to a compound critic; the initial wire reply stays separate.
+ */
+refinementCallIds?: Array<string>, severity: FindingSeverity, claim: string,
 /**
  * `excerpt`, `contradiction`, `missing_id`, `counterexample`, `check`.
  */

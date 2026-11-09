@@ -1,0 +1,35 @@
+   Compiling qboot-model v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-model)
+   Compiling qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+warning: unused variable: `used_outputs`
+   --> crates/qboot-core/src/review/critic_refinement.rs:432:5
+    |
+432 |     used_outputs: u8,
+    |     ^^^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_used_outputs`
+    |
+    = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+   Compiling qboot-testkit v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-testkit)
+warning: `qboot-core` (lib) generated 1 warning (run `cargo fix --lib -p qboot-core` to apply 1 suggestion)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 8.26s
+     Running tests/feature_assurance_classifications.rs (target/debug/deps/feature_assurance_classifications-bc8ed3e7f2db5415)
+
+running 1 test
+test two_scoped_field_calls_preserve_blockers_and_share_the_original_budget ... FAILED
+
+failures:
+
+---- two_scoped_field_calls_preserve_blockers_and_share_the_original_budget stdout ----
+
+thread 'two_scoped_field_calls_preserve_blockers_and_share_the_original_budget' (12482621) panicked at crates/qboot-core/tests/feature_assurance_classifications.rs:536:13:
+assertion `left == right` failed
+  left: Bool(true)
+ right: false
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    two_scoped_field_calls_preserve_blockers_and_share_the_original_budget
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 21 filtered out; finished in 17.28s
+
+error: test failed, to rerun pass `-p qboot-core --test feature_assurance_classifications`

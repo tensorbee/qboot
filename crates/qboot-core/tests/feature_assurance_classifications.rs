@@ -86,6 +86,34 @@ fn classification_critics() -> Vec<ScriptedCall> {
         })
         .collect()
 }
+fn unadmitted_critic() -> Value {
+    json!({"lens":"faithfulness","findings":[{
+        "severity":"minor","claim":"Use a shorter reason for this planned surface.",
+        "evidence":{"kind":"excerpt","doc":"feature assurance classifications",
+            "excerpt":"A quoted sentence absent from the candidate."},
+        "fix":"Keep the reason concise without changing its classification."
+    }]})
+}
+fn correction_for(expected: &Value) -> Value {
+    let excerpt: String = expected["surfaces"][0]["reason"]
+        .as_str()
+        .unwrap()
+        .chars()
+        .take(120)
+        .collect();
+    json!({"replacement":{
+        "kind":"excerpt","doc":"feature assurance classifications","excerpt":excerpt
+    }})
+}
+fn classification_call_logs(f: &Fixture, role: &str) -> Vec<Value> {
+    fs::read_dir(f.dir.path().join(".qboot/log/calls"))
+        .unwrap()
+        .map(|entry| {
+            serde_json::from_slice::<Value>(&fs::read(entry.unwrap().path()).unwrap()).unwrap()
+        })
+        .filter(|log| log["role"] == role)
+        .collect()
+}
 struct Fixture {
     dir: tempfile::TempDir,
     engine: Engine,
@@ -444,8 +472,549 @@ async fn a_custom_classification_reviewer_cannot_omit_the_required_lens_instruct
             system.contains(&format!("Required classification lens: {lens}")),
             "missing engine-owned lens {lens}"
         );
+        for rule in [
+            "Report defects only",
+            "not the task's review/approval process",
+            "security (data/access)",
+            "workflow (lifecycle/gates/approvals)",
+            "quality (correctness/tests/conventions)",
+            "Contract IDs are traces, not domains.",
+        ] {
+            assert!(system.contains(rule), "missing domain contract: {rule}");
+        }
     }
     assert_eq!(f.server.requests().len(), 18);
+    assert!(f.server.failures().is_empty());
+    f.unchanged();
+}
+
+#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+async fn two_scoped_field_calls_preserve_blockers_and_share_the_original_budget() {
+    for retries in [1, 2] {
+        let f = fixture(|_| {}, |_, expected| {
+        let mut candidate = expected.clone();
+        candidate["surfaces"][0]["reason"] = "This function performs network I/O.".into();
+        candidate["surfaces"][1]["reason"] = "Another public multiply function is required.".into();
+        let mut findings = Vec::new();
+        let mut corrections = Vec::new();
+        for (index, claim, against) in [
+            (0, "Network behaviour contradicts the stateless arithmetic contract.", "performs no I/O"),
+            (1, "The additional interface exceeds the approved public API.", "No additional public function is required."),
+        ] {
+            let excerpt = candidate["surfaces"][index]["reason"].clone();
+            findings.push(json!({"severity":"blocking","claim":claim,
+                "evidence":{"kind":"contradiction","excerpt":excerpt,"against":"An analytical explanation absent from every source."},
+                "fix":"Use the approved arithmetic contract."}));
+            corrections.push(json!({"replacement":{"kind":"contradiction","excerpt":excerpt,"against":against}}));
+        }
+        let mut calls = vec![call("assurance-classifier", &candidate),
+            call("assurance-classification-reviewer", &json!({"lens":"faithfulness","findings":findings})),
+            call("assurance-critic-corrector", &corrections[0]),
+            call("assurance-critic-corrector", &corrections[1])];
+        calls.extend(classification_critics().into_iter().skip(1));
+        calls.push(call("assurance-classification-repairer", &expected));
+        calls.extend(classification_critics());
+        calls
+    }).await;
+        f.engine.set_model(Some(Arc::new(
+            Client::new(
+                ModelConfig {
+                    base_url: f.server.base_url(),
+                    context_tokens: 32768,
+                    max_retries: retries,
+                    ..Default::default()
+                },
+                Capabilities::for_profile(ServerProfile::LlamaCpp),
+                Arc::new(SchemaStore::builtin().unwrap()),
+            )
+            .unwrap()
+            .with_log_dir(f.dir.path().join(".qboot/log/calls")),
+        )));
+        let outcome = f.classify().await.unwrap();
+        let record = f.record(&outcome);
+        if retries == 1 {
+            assert_eq!(outcome["reviewed"], false);
+            assert!(
+                record["ledger"]["attempts"][0]["featureCritics"]
+                    .as_array()
+                    .is_none_or(Vec::is_empty)
+            );
+            let logs = classification_call_logs(&f, "assurance-critic-corrector");
+            assert_eq!(logs.len(), 1);
+            assert_eq!(logs[0]["attempts"].as_array().unwrap().len(), 1);
+            assert_eq!(
+                f.server.requests().len(),
+                15,
+                "No second field call may restart the allowance."
+            );
+            assert_eq!(f.server.remaining(), 11);
+            assert!(f.server.failures().is_empty());
+            f.unchanged();
+            continue;
+        }
+        assert_eq!(outcome["reviewed"], true, "{}", record["ledger"]["notes"]);
+        let attempts = record["ledger"]["attempts"].as_array().unwrap();
+        assert_eq!(attempts.len(), 2);
+        let fields = attempts[0]["featureCritics"][0]["refinement"]["fields"]
+            .as_array()
+            .unwrap();
+        assert_eq!(fields.len(), 2);
+        for index in 0..2 {
+            assert_eq!(attempts[0]["findings"][index]["severity"], "blocking");
+            assert_eq!(
+                attempts[0]["findings"][index]["refinementCallIds"],
+                json!([fields[index]["callId"]])
+            );
+        }
+        assert_eq!(
+            attempts[0]["featureCritics"][0]["refinement"]["outputLimit"],
+            3
+        );
+        assert_ne!(fields[0]["callId"], fields[1]["callId"]);
+        let requests = f.server.requests();
+        assert_eq!(requests.len(), 26);
+        for (index, request) in requests[14..16].iter().enumerate() {
+            let text = request.body["messages"]
+                .as_array()
+                .unwrap()
+                .iter()
+                .filter_map(|m| m["content"].as_str())
+                .collect::<Vec<_>>()
+                .join("\n");
+            assert!(text.contains(&record["model_inputs"].to_string()));
+            let original: Value = serde_json::from_str(
+                attempts[0]["featureCritics"][0]["responseJson"]
+                    .as_str()
+                    .unwrap(),
+            )
+            .unwrap();
+            assert!(text.contains(original["findings"][index]["claim"].as_str().unwrap()));
+            assert!(!text.contains(original["findings"][1 - index]["claim"].as_str().unwrap()));
+            assert!(qboot_model::tokens::estimate(&request.body.to_string()).tokens <= 6000);
+        }
+        assert_eq!(f.server.remaining(), 0);
+        assert!(f.server.failures().is_empty());
+        f.unchanged();
+    }
+}
+
+#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+async fn invalid_critic_evidence_uses_a_small_correction_with_actual_wire_provenance() {
+    let f = fixture(
+        |_| {},
+        |_, expected| {
+            let excerpt: String = expected["surfaces"][0]["reason"]
+                .as_str()
+                .unwrap()
+                .chars()
+                .take(120)
+                .collect();
+            let bad = json!({"lens":"faithfulness","findings":[{
+                "severity":"minor","claim":"Use a shorter reason for this planned surface.",
+                "evidence":{"kind":"excerpt","doc":"feature assurance classifications",
+                    "excerpt":"A quoted sentence absent from the candidate."},
+                "fix":"Keep the reason concise without changing its classification."
+            }]});
+            let corrected = json!({"replacement":{
+                "kind":"excerpt","doc":"feature assurance classifications","excerpt":excerpt
+            }});
+            let mut calls = vec![
+                call("assurance-classifier", &expected),
+                call("assurance-classification-reviewer", &bad),
+                call("assurance-critic-corrector", &corrected),
+            ];
+            calls.extend(classification_critics().into_iter().skip(1));
+            calls
+        },
+    )
+    .await;
+    let outcome = f.classify().await.unwrap();
+    let record = f.record(&outcome);
+    assert_eq!(outcome["reviewed"], true, "{}", record["ledger"]["notes"]);
+    let attempt = &record["ledger"]["attempts"][0];
+    let critic = &attempt["featureCritics"][0];
+    let refinement = &critic["refinement"]["fields"][0];
+    assert_eq!(refinement["role"], "assurance-critic-corrector");
+    assert_ne!(critic["callId"], refinement["callId"]);
+    let original: Value = serde_json::from_str(critic["responseJson"].as_str().unwrap()).unwrap();
+    assert_eq!(
+        original["findings"][0]["evidence"]["excerpt"],
+        "A quoted sentence absent from the candidate.",
+        "The initial actual response must never be replaced by a fabricated corrected reply."
+    );
+    let patch: Value = serde_json::from_str(refinement["responseJson"].as_str().unwrap()).unwrap();
+    assert!(patch["replacement"].is_object());
+    assert_eq!(refinement["fieldPath"], "/findings/0/evidence");
+    assert_eq!(
+        refinement["responseHash"],
+        qboot_core::review::artifact_hash(&patch)
+    );
+    assert_eq!(
+        refinement["schemaHash"],
+        qboot_core::review::artifact_hash(
+            SchemaStore::builtin()
+                .unwrap()
+                .bundled("feature_critic_correction")
+                .unwrap()
+        )
+    );
+    assert_eq!(attempt["findings"][0]["severity"], "minor");
+    assert_eq!(
+        attempt["findings"][0]["refinementCallIds"],
+        json!([refinement["callId"]])
+    );
+    assert_eq!(
+        attempt["findings"][0]["claim"],
+        original["findings"][0]["claim"]
+    );
+    let requests = f.server.requests();
+    assert_eq!(requests.len(), 19);
+    for request in &requests[12..] {
+        assert!(qboot_model::tokens::estimate(&request.body.to_string()).tokens <= 6000);
+        let text = request.body["messages"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .filter_map(|message| message["content"].as_str())
+            .collect::<Vec<_>>()
+            .join("\n");
+        assert!(text.contains(&record["model_inputs"].to_string()));
+    }
+    let project = Project::load(f.dir.path()).unwrap();
+    let owner = ApprovedStory::resolve(&project, "STORY-001").unwrap();
+    let packet = owner.packet(12000).unwrap();
+    let design = packet
+        .retained_draft(&f.design_run, &f.design_hash)
+        .unwrap();
+    let tasks = design.retained_tasks(&f.tasks_run, &f.tasks_hash).unwrap();
+    let inputs = tasks.assurance_inputs(6000).unwrap();
+    inputs
+        .retained_classifications(
+            outcome["runId"].as_str().unwrap(),
+            outcome["hash"].as_str().unwrap(),
+        )
+        .unwrap()
+        .require_current()
+        .unwrap();
+    let path = f.dir.path().join(outcome["path"].as_str().unwrap());
+    let bytes = fs::read(&path).unwrap();
+    for fault in [
+        "author_call",
+        "another_critic",
+        "source",
+        "schema",
+        "logical",
+        "omit",
+    ] {
+        let mut changed = record.clone();
+        let call_id = if fault == "author_call" {
+            changed["ledger"]["attempts"][0]["callId"].clone()
+        } else {
+            changed["ledger"]["attempts"][0]["featureCritics"][1]["callId"].clone()
+        };
+        let refinement =
+            &mut changed["ledger"]["attempts"][0]["featureCritics"][0]["refinement"]["fields"][0];
+        match fault {
+            "author_call" | "another_critic" => refinement["callId"] = call_id,
+            "source" => refinement["inputsHash"] = "0".repeat(64).into(),
+            "schema" => refinement["schemaHash"] = "0".repeat(64).into(),
+            "logical" => refinement["logicalResponseHash"] = "0".repeat(64).into(),
+            "omit" => {
+                changed["ledger"]["attempts"][0]["featureCritics"][0]
+                    .as_object_mut()
+                    .unwrap()
+                    .remove("refinement");
+            }
+            _ => unreachable!(),
+        }
+        let typed: qboot_core::feature_design::AssuranceClassificationProposal =
+            serde_json::from_value(changed).unwrap();
+        let changed = serde_json::to_vec_pretty(&typed).unwrap();
+        fs::write(&path, &changed).unwrap();
+        assert!(
+            inputs
+                .retained_classifications(
+                    outcome["runId"].as_str().unwrap(),
+                    &qboot_core::hash::sha256_hex(&changed)
+                )
+                .is_err(),
+            "rehashed {fault}"
+        );
+        assert_eq!(
+            fs::read(&path).unwrap(),
+            changed,
+            "Inspection cannot repair a record."
+        );
+        fs::write(&path, &bytes).unwrap();
+    }
+    assert_eq!(f.server.remaining(), 0);
+    assert!(f.server.failures().is_empty());
+    f.unchanged();
+}
+
+#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+async fn refinement_stops_for_honest_refusal_or_exhausted_invalid_evidence() {
+    for refusal in [true, false] {
+        let f=fixture(|_| {},|_,expected| {
+            let reply=if refusal {json!({"cannot_correct":"No exact candidate wording supports this claim."})}
+                else {json!({"replacement":{"kind":"excerpt","doc":"feature assurance classifications","excerpt":"Another absent candidate sentence."}})};
+            let mut calls=vec![call("assurance-classifier",&expected),call("assurance-classification-reviewer",&unadmitted_critic()),
+                call("assurance-critic-corrector",&reply),call("assurance-critic-corrector",&correction_for(&expected))];
+            calls.extend(classification_critics().into_iter().skip(1));calls
+        }).await;
+        let outcome = f.classify().await.unwrap();
+        let record = f.record(&outcome);
+        assert_eq!(outcome["reviewed"], false);
+        let attempt = &record["ledger"]["attempts"][0];
+        assert_eq!(attempt["passed"], false);
+        assert!(attempt.get("featureCritics").is_none());
+        assert!(attempt.get("lenses").is_none());
+        assert_eq!(f.server.requests().len(), 15);
+        assert_eq!(
+            f.server.remaining(),
+            5,
+            "Do not retry an honest refusal or reset an exhausted budget."
+        );
+        assert!(f.server.failures().is_empty());
+        let logs = classification_call_logs(&f, "assurance-critic-corrector");
+        assert_eq!(logs.len(), 1);
+        assert_eq!(logs[0]["attempt_budget"]["output_attempts"], 1);
+        assert_eq!(logs[0]["attempts"].as_array().unwrap().len(), 1);
+        if refusal {
+            assert!(logs[0]["parsed"]["cannot_correct"].is_string());
+        }
+        f.unchanged();
+    }
+}
+
+#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+async fn a_valid_negative_question_survives_another_findings_evidence_correction() {
+    let f=fixture(|_| {},|_,expected| {
+        let mut bad=unadmitted_critic();
+        bad["findings"].as_array_mut().unwrap().push(json!({"severity":"major",
+            "claim":"The proposed policy choice is unresolved.","evidence":{"kind":"excerpt","doc":"feature assurance classifications","excerpt":expected["surfaces"][0]["reason"]},
+            "question_for_user":{"question":"Should the approved contract remain the boundary?","why":"Changing it would require renewed approval.",
+                "options":["Keep the approved contract","Propose a contract change"],"proposed_default":"Keep the approved contract",
+                "recommendation_reason":"The current feature can follow its approved contract."}}));
+        let mut calls=vec![call("assurance-classifier",&expected),call("assurance-classification-reviewer",&bad),
+            call("assurance-critic-corrector",&correction_for(&expected))];calls.extend(classification_critics().into_iter().skip(1));calls
+    }).await;
+    let outcome = f.classify().await.unwrap();
+    let record = f.record(&outcome);
+    assert_eq!(
+        outcome["reviewed"], false,
+        "A correction never answers an operator question."
+    );
+    let attempt = &record["ledger"]["attempts"][0];
+    let critic = &attempt["featureCritics"][0];
+    assert!(critic["refinement"].is_object());
+    let original: Value = serde_json::from_str(critic["responseJson"].as_str().unwrap()).unwrap();
+    let decision = attempt["findings"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .find(|finding| finding["questionPrompt"].is_object())
+        .unwrap();
+    assert_eq!(decision["severity"], "major");
+    assert_eq!(decision["claim"], original["findings"][1]["claim"]);
+    assert_eq!(
+        decision["questionPrompt"],
+        original["findings"][1]["question_for_user"]
+    );
+    assert_eq!(f.server.requests().len(), 19);
+    assert_eq!(f.server.remaining(), 0);
+    assert!(f.server.failures().is_empty());
+    f.unchanged();
+}
+
+#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+async fn source_changes_during_either_refinement_component_prevent_publication() {
+    for component in ["critic", "corrector"] {
+        let f = fixture(
+            |_| {},
+            |root, expected| {
+                let source = root.join("src/lib.rs");
+                let change = move || {
+                    fs::write(
+                        &source,
+                        "pub fn add(a:i32,b:i32)->i32 { a.wrapping_add(b) }\n",
+                    )
+                    .unwrap()
+                };
+                let author = call("assurance-classifier", &expected);
+                let critic = call("assurance-classification-reviewer", &unadmitted_critic());
+                if component == "critic" {
+                    vec![author, critic.before_reply(change)]
+                } else {
+                    vec![
+                        author,
+                        critic,
+                        call("assurance-critic-corrector", &correction_for(&expected))
+                            .before_reply(change),
+                    ]
+                }
+            },
+        )
+        .await;
+        assert!(f.classify().await.is_err(), "{component}");
+        assert_eq!(
+            f.server.requests().len(),
+            if component == "critic" { 14 } else { 15 }
+        );
+        assert_eq!(f.server.remaining(), 0);
+        assert!(f.server.failures().is_empty());
+        let private = f
+            .dir
+            .path()
+            .join(".qboot/features/STORY-001/assurance-classifications");
+        assert!(!private.exists() || fs::read_dir(private).unwrap().next().is_none());
+        f.unchanged();
+    }
+}
+
+#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+async fn custom_correctors_keep_full_sources_candidate_failure_table_and_binding_rules() {
+    let f=fixture(|root| {
+        fs::create_dir_all(root.join(".qboot/prompts")).unwrap();
+        fs::write(root.join(".qboot/prompts/assurance-critic-corrector.md"),"+++\nrole='assurance-critic-corrector'\nschema='feature_critic_correction'\nmax_tokens=1500\n+++\nSuggest edits.\n=== TASK ===\nReturn JSON.\n").unwrap();
+    },|_,expected| {
+        let mut calls=vec![call("assurance-classifier",&expected),call("assurance-classification-reviewer",&unadmitted_critic()),call("assurance-critic-corrector",&correction_for(&expected))];
+        calls.extend(classification_critics().into_iter().skip(1));calls
+    }).await;
+    let outcome = f.classify().await.unwrap();
+    assert_eq!(outcome["reviewed"], true);
+    let record = f.record(&outcome);
+    let requests = f.server.requests();
+    let request = &requests[14];
+    let system = request.body["messages"][0]["content"].as_str().unwrap();
+    assert!(system.contains("Keep evidence kind."));
+    assert!(system.contains("Preserve candidate, sources, claims, severity"));
+    let text = request.body["messages"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .filter_map(|message| message["content"].as_str())
+        .collect::<Vec<_>>()
+        .join("\n");
+    for complete in [
+        record["model_inputs"].to_string(),
+        f.expected.to_string(),
+        unadmitted_critic()["findings"][0].to_string(),
+        "/findings/0/evidence".into(),
+    ] {
+        assert!(
+            text.contains(&complete),
+            "Complete correction context is mandatory."
+        );
+    }
+    assert_eq!(requests.len(), 19);
+    assert_eq!(f.server.remaining(), 0);
+    assert!(f.server.failures().is_empty());
+    f.unchanged();
+}
+
+#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+async fn oversized_corrector_requests_stop_before_http_with_the_whole_packet_retained() {
+    let f=fixture(|root| {
+        fs::create_dir_all(root.join(".qboot/prompts")).unwrap();
+        fs::write(root.join(".qboot/prompts/assurance-critic-corrector.md"),format!("+++\nrole='assurance-critic-corrector'\nschema='feature_critic_correction'\nmax_tokens=1500\n+++\n{}\n=== TASK ===\nReturn JSON.\n","Keep every original source and protected value. ".repeat(400))).unwrap();
+    },|_,expected|vec![call("assurance-classifier",&expected),call("assurance-classification-reviewer",&unadmitted_critic())]).await;
+    let outcome = f.classify().await.unwrap();
+    let record = f.record(&outcome);
+    assert_eq!(outcome["reviewed"], false);
+    assert_eq!(record["ledger"]["stop"], "too_large");
+    assert_eq!(f.server.requests().len(), 14);
+    let logs = classification_call_logs(&f, "assurance-critic-corrector");
+    assert_eq!(logs.len(), 1);
+    assert_eq!(logs[0]["attempts"][0]["raw"], "");
+    assert_eq!(logs[0]["attempts"][0]["usage"], Value::Null);
+    let text = logs[0]["attempts"][0]["request"]["messages"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .filter_map(|message| message["content"].as_str())
+        .collect::<Vec<_>>()
+        .join("\n");
+    assert!(text.contains(&record["model_inputs"].to_string()));
+    assert_eq!(f.server.remaining(), 0);
+    assert!(f.server.failures().is_empty());
+    f.unchanged();
+}
+
+#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+async fn an_initial_lens_retry_consumes_the_remaining_correction_budget() {
+    let f = fixture(
+        |_| {},
+        |_, expected| {
+            vec![
+                call("assurance-classifier", &expected),
+                call(
+                    "assurance-classification-reviewer",
+                    &json!({"lens":"gaps","findings":[]}),
+                ),
+                call("assurance-classification-reviewer", &unadmitted_critic()),
+                call("assurance-critic-corrector", &correction_for(&expected)),
+            ]
+        },
+    )
+    .await;
+    let outcome = f.classify().await.unwrap();
+    let record = f.record(&outcome);
+    assert_eq!(outcome["reviewed"], false);
+    assert_eq!(record["ledger"]["attempts"].as_array().unwrap().len(), 1);
+    assert!(
+        record["ledger"]["attempts"][0]
+            .get("featureCritics")
+            .is_none()
+    );
+    assert_eq!(f.server.requests().len(), 15);
+    assert_eq!(f.server.remaining(), 1);
+    assert!(classification_call_logs(&f, "assurance-critic-corrector").is_empty());
+    let logs = classification_call_logs(&f, "assurance-classification-reviewer");
+    assert_eq!(logs.len(), 1);
+    assert_eq!(logs[0]["attempts"].as_array().unwrap().len(), 2);
+    assert!(f.server.failures().is_empty());
+    f.unchanged();
+}
+
+#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+async fn initial_transport_backoffs_do_not_restart_for_a_corrector() {
+    use qboot_testkit::mock::Fault;
+    let f = fixture(
+        |_| {},
+        |_, expected| {
+            vec![
+                call("assurance-classifier", &expected),
+                call("assurance-classification-reviewer", &json!({})).fault(Fault::Http500),
+                call("assurance-classification-reviewer", &json!({})).fault(Fault::Http500),
+                call("assurance-classification-reviewer", &unadmitted_critic()),
+                call("assurance-critic-corrector", &json!({})).fault(Fault::Http500),
+                call("assurance-critic-corrector", &correction_for(&expected)),
+            ]
+        },
+    )
+    .await;
+    let outcome = f.classify().await.unwrap();
+    assert_eq!(outcome["reviewed"], false);
+    assert_eq!(f.server.requests().len(), 17);
+    assert_eq!(f.server.remaining(), 1);
+    let logs = classification_call_logs(&f, "assurance-critic-corrector");
+    assert_eq!(logs.len(), 1);
+    assert_eq!(logs[0]["attempt_budget"]["transport_retries"], 0);
+    assert_eq!(logs[0]["attempts"].as_array().unwrap().len(), 1);
+    assert!(f.server.failures().is_empty());
+    f.unchanged();
+}
+
+#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+async fn wrong_corrector_schema_is_refused_before_classification_authoring() {
+    let f=fixture(|root| {
+        fs::create_dir_all(root.join(".qboot/prompts")).unwrap();
+        fs::write(root.join(".qboot/prompts/assurance-critic-corrector.md"),"+++\nrole='assurance-critic-corrector'\nschema='review_findings'\n+++\nReturn findings.\n").unwrap();
+    },|_,_|vec![]).await;
+    assert!(f.classify().await.is_err());
+    assert_eq!(f.server.requests().len(), 12);
+    assert_eq!(f.server.remaining(), 0);
     assert!(f.server.failures().is_empty());
     f.unchanged();
 }

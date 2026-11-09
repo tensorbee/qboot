@@ -1,0 +1,23 @@
+   Compiling qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+   Compiling qboot-testkit v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-testkit)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 8.55s
+     Running unittests src/lib.rs (target/debug/deps/qboot_core-42371714ff1a0ef5)
+
+running 1 test
+test review::logical_quote_tests::a_named_question_never_inherits_other_candidate_literal_fields ... FAILED
+
+failures:
+
+---- review::logical_quote_tests::a_named_question_never_inherits_other_candidate_literal_fields stdout ----
+
+thread 'review::logical_quote_tests::a_named_question_never_inherits_other_candidate_literal_fields' (12465905) panicked at crates/qboot-core/src/review.rs:2363:13:
+assertion failed: matches!(crate::evidence::verify(&excerpt(outside), &c), Verdict::Dropped(_))
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    review::logical_quote_tests::a_named_question_never_inherits_other_candidate_literal_fields
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 545 filtered out; finished in 0.01s
+
+error: test failed, to rerun pass `-p qboot-core --lib`

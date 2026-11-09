@@ -1,0 +1,24 @@
+   Compiling qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+   Compiling qboot-testkit v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-testkit)
+   Compiling qboot-model v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-model)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 7.32s
+     Running tests/schemas.rs (target/debug/deps/schemas-1f86b28f8a24883c)
+
+running 1 test
+test critic_field_corrections_use_closed_bounded_edits_or_an_honest_refusal ... FAILED
+
+failures:
+
+---- critic_field_corrections_use_closed_bounded_edits_or_an_honest_refusal stdout ----
+
+thread 'critic_field_corrections_use_closed_bounded_edits_or_an_honest_refusal' (12160741) panicked at crates/qboot-model/tests/schemas.rs:41:18:
+the compact correction schema is registered
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    critic_field_corrections_use_closed_bounded_edits_or_an_honest_refusal
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 9 filtered out; finished in 0.03s
+
+error: test failed, to rerun pass `-p qboot-model --test schemas`

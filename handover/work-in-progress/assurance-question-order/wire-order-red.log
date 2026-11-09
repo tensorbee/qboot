@@ -1,0 +1,22 @@
+   Compiling qboot-model v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-model)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 4.52s
+     Running tests/schemas.rs (target/debug/deps/schemas-1f86b28f8a24883c)
+
+running 1 test
+test private_assurance_questions_offer_options_before_generating_a_recommendation ... FAILED
+
+failures:
+
+---- private_assurance_questions_offer_options_before_generating_a_recommendation stdout ----
+
+thread 'private_assurance_questions_offer_options_before_generating_a_recommendation' (12045338) panicked at crates/qboot-model/tests/schemas.rs:59:9:
+Offered options must precede the exact selected wording on the native wire: {"additionalProperties":false,"properties":{"question":{"maxLength":300,"minLength":1,"type":"string"},"why":{"description":"Decision impact, in plain English.","maxLength":300,"minLength":1,"type":"string"},"proposed_default":{"description":"Exact offered option; the operator has not answered.","maxLength":300,"minLength":1,"type":"string"},"options":{"items":{"maxLength":300,"minLength":1,"type":"string"},"maxItems":6,"minItems":2,"type":"array","uniqueItems":true},"recommendation_reason":{"description":"Why this option fits this project; separate from impact.","maxLength":300,"minLength":1,"type":"string"}},"required":["question","why","proposed_default","options","recommendation_reason"],"type":"object"}
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    private_assurance_questions_offer_options_before_generating_a_recommendation
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 8 filtered out; finished in 0.04s
+
+error: test failed, to rerun pass `-p qboot-model --test schemas`

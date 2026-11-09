@@ -169,6 +169,30 @@ unchanged severity, evidence admission and 6,000-token complete-request cap appl
 A repeated candidate stops as a cycle before further critique. Reopening a reviewed
 record must reject a claimed passing regrade of unchanged work.
 
+Whole classification critics first validate their strict schema and requested
+lens. If their remaining question/evidence checks fail, a separate
+`assurance-critic-corrector` call may replace only one engine-selected invalid field. It
+receives all original sources, the complete candidate, the exact current finding
+and the selected field/value with all its failure reasons. Other unadmitted critic
+findings remain protected in the engine. The reply supplies replacement, remove:true
+or cannot_correct; the model cannot choose a path or batch. Each successful field
+must resolve its failure without opening any previously valid field. Bind edits to original values; preserve evidence kind,
+claims, severity and every protected field/finding. A conflicting fix may be
+removed while its question remains unresolved. Re-run the entire original schema
+and admission checks; applying an edit is not a passing review. A structured
+`cannot_correct` refusal stops unreviewed, without retrying until a favourable
+verdict or sending an unadmitted finding to the author.
+
+The initial call and all field corrections share the existing configured output-attempt
+and transport-backoff limits. Every complete request still enforces 6,000 tokens.
+Retain the initial actual response and the separately logged field responses,
+with distinct call IDs, fixed schemas, original source/packet/plan bindings and a
+separately named derived logical hash. Reopening recomputes the exact failure
+table and each intermediate logical result and checks all component identities and recorded shared
+limits. Never present that derived value as one actual model response or regrade
+an already admitted negative. Classification and nested question scopes require
+their original frozen witnesses; unresolved operator findings stop the review.
+
 For this smaller stage, each original question receives two blind calls: an option
 projection using `question_projection`, then an independent prose/meaning review
 using `feature_assurance_findings`. Both receive all original source text, the exact

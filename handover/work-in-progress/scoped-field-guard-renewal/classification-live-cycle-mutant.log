@@ -1,0 +1,23 @@
+   Compiling qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+   Compiling qboot-testkit v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-testkit)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 6.31s
+     Running tests/feature_assurance_classifications.rs (target/debug/deps/feature_assurance_classifications-bc8ed3e7f2db5415)
+
+running 1 test
+test an_honest_uncertain_projection_is_not_retried_into_a_pass ... FAILED
+
+failures:
+
+---- an_honest_uncertain_projection_is_not_retried_into_a_pass stdout ----
+
+thread 'an_honest_uncertain_projection_is_not_retried_into_a_pass' (12467960) panicked at crates/qboot-core/tests/feature_assurance_classifications.rs:1269:38:
+called `Result::unwrap()` on an `Err` value: Refused("feature story source: a repeated classification must stop as a cycle, not a passing regrade")
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    an_honest_uncertain_projection_is_not_retried_into_a_pass
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 21 filtered out; finished in 13.60s
+
+error: test failed, to rerun pass `-p qboot-core --test feature_assurance_classifications`

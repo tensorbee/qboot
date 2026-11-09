@@ -48,6 +48,10 @@ pub const BUILTIN: &[(&str, &str)] = &[
         include_str!("../../../assets/schemas/feature_assurance_findings.schema.json"),
     ),
     (
+        "feature_critic_correction",
+        include_str!("../../../assets/schemas/feature_critic_correction.schema.json"),
+    ),
+    (
         "feature_design",
         include_str!("../../../assets/schemas/feature_design.schema.json"),
     ),
@@ -195,7 +199,10 @@ impl SchemaStore {
                     name: name.clone(),
                     message: e.to_string(),
                 })?;
-            let server = loosen(&bundled);
+            let mut server = loosen(&bundled);
+            if name == "feature_assurance_findings" {
+                omit_transport_annotations(&mut server);
+            }
             compiled.insert(
                 name.clone(),
                 Compiled {
@@ -236,6 +243,60 @@ impl SchemaStore {
                 .map(|e| Issue::new(e.instance_path().to_string(), e.to_string()))
                 .collect(),
         )
+    }
+}
+
+/// Visit schema nodes only. Property names and annotation/example data are not
+/// schema keywords, even when their keys happen to be `title` or `description`.
+fn omit_transport_annotations(schema: &mut Value) {
+    let Some(node) = schema.as_object_mut() else {
+        return;
+    };
+    for key in ["title", "description", "$comment"] {
+        node.remove(key);
+    }
+    for key in [
+        "properties",
+        "patternProperties",
+        "$defs",
+        "definitions",
+        "dependentSchemas",
+    ] {
+        if let Some(children) = node.get_mut(key).and_then(Value::as_object_mut) {
+            for child in children.values_mut() {
+                omit_transport_annotations(child);
+            }
+        }
+    }
+    for key in [
+        "items",
+        "additionalProperties",
+        "additionalItems",
+        "unevaluatedProperties",
+        "propertyNames",
+        "contains",
+        "unevaluatedItems",
+        "not",
+        "if",
+        "then",
+        "else",
+    ] {
+        if let Some(child) = node.get_mut(key) {
+            if let Some(children) = child.as_array_mut() {
+                for child in children {
+                    omit_transport_annotations(child);
+                }
+            } else {
+                omit_transport_annotations(child);
+            }
+        }
+    }
+    for key in ["allOf", "anyOf", "oneOf", "prefixItems"] {
+        if let Some(children) = node.get_mut(key).and_then(Value::as_array_mut) {
+            for child in children {
+                omit_transport_annotations(child);
+            }
+        }
     }
 }
 
@@ -483,6 +544,49 @@ fn resolve(
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn private_native_annotation_cleanup_preserves_data_names_constants_and_examples() {
+        let raw = serde_json::json!({"title":"Schema annotation","description":"Schema explanation",
+        "type":"object","additionalProperties":false,"required":["title","description"],
+        "properties":{
+            "title":{"type":"string","const":"Literal title","description":"Field annotation"},
+            "description":{"type":"object","const":{"title":"Data title","description":"Data description"},
+                "default":{"title":"Default data","description":"Keep me"},
+                "examples":[{"title":"Example data","description":"Keep this too"}]}
+        }});
+        let schemas = SchemaStore::from_raw(BTreeMap::from([
+            ("feature_assurance_findings".into(), raw.clone()),
+            ("ordinary".into(), raw.clone()),
+        ]))
+        .unwrap_or_else(|e| panic!("{e}"));
+        let native = schemas
+            .server("feature_assurance_findings")
+            .unwrap_or_else(|| panic!("schema"));
+        assert!(native.get("title").is_none());
+        assert!(native.get("description").is_none());
+        assert_eq!(native["properties"]["title"]["const"], "Literal title");
+        assert!(native["properties"]["title"].get("description").is_none());
+        for data in ["const", "default", "examples"] {
+            assert_eq!(
+                native["properties"]["description"][data], raw["properties"]["description"][data],
+                "{data}"
+            );
+        }
+        assert!(
+            schemas
+                .server("ordinary")
+                .is_some_and(|schema| schema.get("title").is_some())
+        );
+        assert!(
+            schemas
+                .bundled("feature_assurance_findings")
+                .is_some_and(|schema| schema.get("title").is_some())
+        );
+        assert!(schemas.validate("feature_assurance_findings",&serde_json::json!({
+            "title":"Literal title","description":{"title":"Data title","description":"Data description"}
+        })).is_some_and(|issues|issues.is_empty()));
+    }
 
     fn store() -> SchemaStore {
         match SchemaStore::builtin() {

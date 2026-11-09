@@ -1,0 +1,59 @@
+   Compiling qboot-model v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-model)
+   Compiling qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+   Compiling qboot-testkit v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-testkit)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 26.20s
+     Running unittests src/lib.rs (target/debug/deps/qboot_core-42371714ff1a0ef5)
+
+running 6 tests
+test review::critic_refinement::edits::tests::plans_are_canonical_but_do_not_expand_an_issue_into_a_review_rewrite ... FAILED
+test review::critic_refinement::edits::tests::stale_response_and_forged_plan_targets_are_refused ... FAILED
+test review::critic_refinement::edits::tests::invalid_edit_batches_never_partially_modify_the_original ... FAILED
+test review::critic_refinement::edits::tests::exact_edits_preserve_every_protected_field_and_other_finding ... FAILED
+test review::critic_refinement::edits::tests::one_invalid_field_can_be_refined_without_withdrawing_an_unresolved_question ... FAILED
+test review::critic_refinement::edits::tests::recommended_wording_must_be_an_existing_offered_choice ... FAILED
+
+failures:
+
+---- review::critic_refinement::edits::tests::plans_are_canonical_but_do_not_expand_an_issue_into_a_review_rewrite stdout ----
+
+thread 'review::critic_refinement::edits::tests::plans_are_canonical_but_do_not_expand_an_issue_into_a_review_rewrite' (12142637) panicked at crates/qboot-core/src/review/critic_refinement/edits/tests.rs:51:47:
+called `Result::unwrap()` on an `Err` value: Refused("critic field refinement is not implemented")
+
+---- review::critic_refinement::edits::tests::stale_response_and_forged_plan_targets_are_refused stdout ----
+
+thread 'review::critic_refinement::edits::tests::stale_response_and_forged_plan_targets_are_refused' (12142639) panicked at crates/qboot-core/src/review/critic_refinement/edits/tests.rs:66:50:
+called `Result::unwrap()` on an `Err` value: Refused("critic field refinement is not implemented")
+
+---- review::critic_refinement::edits::tests::invalid_edit_batches_never_partially_modify_the_original stdout ----
+
+thread 'review::critic_refinement::edits::tests::invalid_edit_batches_never_partially_modify_the_original' (12142635) panicked at crates/qboot-core/src/review/critic_refinement/edits/tests.rs:87:50:
+called `Result::unwrap()` on an `Err` value: Refused("critic field refinement is not implemented")
+
+---- review::critic_refinement::edits::tests::exact_edits_preserve_every_protected_field_and_other_finding stdout ----
+
+thread 'review::critic_refinement::edits::tests::exact_edits_preserve_every_protected_field_and_other_finding' (12142634) panicked at crates/qboot-core/src/review/critic_refinement/edits/tests.rs:34:50:
+called `Result::unwrap()` on an `Err` value: Refused("critic field refinement is not implemented")
+
+---- review::critic_refinement::edits::tests::one_invalid_field_can_be_refined_without_withdrawing_an_unresolved_question stdout ----
+
+thread 'review::critic_refinement::edits::tests::one_invalid_field_can_be_refined_without_withdrawing_an_unresolved_question' (12142636) panicked at crates/qboot-core/src/review/critic_refinement/edits/tests.rs:111:50:
+called `Result::unwrap()` on an `Err` value: Refused("critic field refinement is not implemented")
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- review::critic_refinement::edits::tests::recommended_wording_must_be_an_existing_offered_choice stdout ----
+
+thread 'review::critic_refinement::edits::tests::recommended_wording_must_be_an_existing_offered_choice' (12142638) panicked at crates/qboot-core/src/review/critic_refinement/edits/tests.rs:126:9:
+called `Result::unwrap()` on an `Err` value: Refused("critic field refinement is not implemented")
+
+
+failures:
+    review::critic_refinement::edits::tests::exact_edits_preserve_every_protected_field_and_other_finding
+    review::critic_refinement::edits::tests::invalid_edit_batches_never_partially_modify_the_original
+    review::critic_refinement::edits::tests::one_invalid_field_can_be_refined_without_withdrawing_an_unresolved_question
+    review::critic_refinement::edits::tests::plans_are_canonical_but_do_not_expand_an_issue_into_a_review_rewrite
+    review::critic_refinement::edits::tests::recommended_wording_must_be_an_existing_offered_choice
+    review::critic_refinement::edits::tests::stale_response_and_forged_plan_targets_are_refused
+
+test result: FAILED. 0 passed; 6 failed; 0 ignored; 0 measured; 532 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `-p qboot-core --lib`

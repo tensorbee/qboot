@@ -5,6 +5,7 @@
 use std::collections::HashMap;
 use std::fmt;
 use std::hash::{DefaultHasher, Hash, Hasher};
+use std::num::NonZeroU8;
 use std::path::PathBuf;
 use std::sync::{Arc, Mutex};
 use std::time::{Duration, Instant};
@@ -66,6 +67,14 @@ pub struct CallLimits<'a> {
     pub input_tokens: Option<u32>,
 }
 
+/// Remaining attempts for one component of a bounded logical operation.
+/// A caller can lower, but cannot raise, this client's configured ceilings.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+pub struct AttemptBudget {
+    pub output_attempts: NonZeroU8,
+    pub transport_retries: usize,
+}
+
 #[derive(Debug, Clone, PartialEq)]
 pub struct ChatRequest {
     pub role: String,
@@ -85,6 +94,8 @@ pub struct ChatResult<T> {
     pub usage: Usage,
     /// Output attempts used (1 = valid first time).
     pub attempts: u8,
+    /// Actual transport backoffs used, separate from completed output attempts.
+    pub transport_retries: usize,
     pub call_id: CallId,
     pub log_path: Option<PathBuf>,
 }
@@ -204,6 +215,27 @@ impl Client {
         &self.cfg
     }
 
+    pub fn attempt_budget(&self) -> AttemptBudget {
+        AttemptBudget {
+            output_attempts: NonZeroU8::new(self.cfg.max_retries.saturating_add(1))
+                .unwrap_or(NonZeroU8::MIN),
+            transport_retries: self.policy.transport_backoff.len(),
+        }
+    }
+
+    pub async fn chat_json_with_attempt_budget<T: DeserializeOwned>(
+        &self,
+        req: ChatRequest,
+        validator: &dyn SemanticValidator<T>,
+        events: &EventSink,
+        cancel: CancellationToken,
+        limits: CallLimits<'_>,
+        attempt_budget: AttemptBudget,
+    ) -> Result<ChatResult<T>, ModelError> {
+        self.chat_json_with_budget(req, validator, events, cancel, limits, Some(attempt_budget))
+            .await
+    }
+
     /// One validated JSON call, with corrective retries (spec/02 §4–5).
     pub async fn chat_json<T: DeserializeOwned>(
         &self,
@@ -246,6 +278,26 @@ impl Client {
         cancel: CancellationToken,
         limits: CallLimits<'_>,
     ) -> Result<ChatResult<T>, ModelError> {
+        self.chat_json_with_budget(req, validator, events, cancel, limits, None)
+            .await
+    }
+
+    async fn chat_json_with_budget<T: DeserializeOwned>(
+        &self,
+        req: ChatRequest,
+        validator: &dyn SemanticValidator<T>,
+        events: &EventSink,
+        cancel: CancellationToken,
+        limits: CallLimits<'_>,
+        attempt_budget: Option<AttemptBudget>,
+    ) -> Result<ChatResult<T>, ModelError> {
+        let attempt_budget = attempt_budget.map(|budget| {
+            let configured = self.attempt_budget();
+            AttemptBudget {
+                output_attempts: budget.output_attempts.min(configured.output_attempts),
+                transport_retries: budget.transport_retries.min(configured.transport_retries),
+            }
+        });
         if let Some(name) = &req.schema
             && self.schemas.bundled(name).is_none()
         {
@@ -260,6 +312,7 @@ impl Client {
             call_id: call_id.0.clone(),
             scope: limits.scope.map(str::to_string),
             input_limit_tokens: input_limit,
+            attempt_budget,
             role: req.role.clone(),
             schema: req.schema.clone(),
             model: self.cfg.name.clone(),
@@ -320,7 +373,13 @@ impl Client {
                         Some(&e),
                         attempt_started,
                     ));
-                    let backoff = self.transport_backoff(&e, transport_try);
+                    let backoff = if attempt_budget
+                        .is_none_or(|budget| transport_try < budget.transport_retries)
+                    {
+                        self.transport_backoff(&e, transport_try)
+                    } else {
+                        None
+                    };
                     if let Some(wait) = backoff {
                         transport_try += 1;
                         events.send(ModelEvent::Retry {
@@ -394,6 +453,7 @@ impl Client {
                         reasoning: out.reasoning,
                         usage,
                         attempts: output_attempt,
+                        transport_retries: transport_try,
                         call_id,
                         log_path,
                     });
@@ -410,7 +470,9 @@ impl Client {
                     if matches!(e, ModelError::ReasoningExhausted { .. }) {
                         return Err(self.fail(log, started, e));
                     }
-                    if output_attempt > self.cfg.max_retries {
+                    if attempt_budget.map_or(output_attempt > self.cfg.max_retries, |budget| {
+                        output_attempt >= budget.output_attempts.get()
+                    }) {
                         let exhausted = ModelError::Exhausted {
                             attempts: output_attempt,
                             last: Box::new(e),

@@ -104,6 +104,7 @@ fn call(
         call_id: id.into(),
         scope: None,
         input_limit_tokens: None,
+        attempt_budget: None,
         role: role.into(),
         schema: Some("question_batch".into()),
         model: "qwen".into(),

@@ -1,0 +1,28 @@
+{
+  "core_units": 546,
+  "ui_units": 61,
+  "browser_checks": 242,
+  "guard_count": 58,
+  "fixture_exports": 45,
+  "guard_reports": [
+    {
+      "path": "handover/work-in-progress/scoped-field-guard-renewal/reused-unchanged-proofs.json",
+      "source_fallback": null
+    },
+    {
+      "path": "handover/work-in-progress/scoped-field-guard-renewal/guard-proofs.json",
+      "source_fallback": null
+    }
+  ],
+  "scope": "Private classification critics with visible defect-only/evidence instructions, annotation-only native schema transport, bounded sequential single-field corrections, exact compound replay and shared original output/transport limits. No plan, coverage, promotion, proof or execution authority.",
+  "limitations": [
+    "M11 remains open; production generation and typed activation off; original SMTP pilot stopped.",
+    "One classification-only live-Qwen diagnostic passed fresh author plus five blind lenses; parents remain historical replay. No live field correction or question component success is claimed.",
+    "Scoped critic corrections pass mock/pure controls; broader task repairs and assurance composition still require bounded complete-request implementation.",
+    "No independent skill/guard applicability/proposal integration, guard promotion or executable proof ownership completion.",
+    "No qualified general compiler/process-tree backend, exact feature-plan publication, serial feature execution or whole-feature success.",
+    "Typed intake/lifecycle/cited synthesis and sprint integration/review/close remain unfinished.",
+    "No native GUI, Linux/Windows desktop, notarization or distribution signing qualification."
+  ],
+  "prior_failed_run": []
+}

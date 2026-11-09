@@ -1,0 +1,8 @@
+{
+  "source": "handover/research/qwen-live-classification-options-first-20261109/project/.qboot/log/calls/20261109T093200-assurance-classification-reviewer-01M6ZTCY0FBXM6JBS9P0YP5AMV.json",
+  "source_sha256": "b6e1a0581fbd8906575511508b409da8ba2f18a513690e07484ab335c37d0791",
+  "attempt": 1,
+  "fixture": "crates/qboot-testkit/fixtures/feature_reviews/qwen-classification-invented-domain.json",
+  "fixture_sha256": "4affbdc26c85c63799731d168b9c3a7aa32a435e23524e40cd61aa7403c6d476",
+  "scope": "Exact unmodified raw live-Qwen response; negative fixture, not accepted evidence."
+}

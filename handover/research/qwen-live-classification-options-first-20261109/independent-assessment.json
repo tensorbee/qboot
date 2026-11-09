@@ -1,0 +1,46 @@
+{
+  "scope": "Independent assessment of one private-schema generation-order diagnostic; no new whole feature/code/parent-budget qualification.",
+  "source_verification": {
+    "inputs": 520,
+    "allMatch": true,
+    "elapsed_s": 97.84363795802346
+  },
+  "proxy": {
+    "replay_attempts": 15,
+    "live_http_attempts": 2,
+    "unconsumed_parent_attempts": 0,
+    "errors": []
+  },
+  "critic_log": "project/.qboot/log/calls/20261109T093200-assurance-classification-reviewer-01M6ZTCY0FBXM6JBS9P0YP5AMV.json",
+  "critic_log_sha256": "b6e1a0581fbd8906575511508b409da8ba2f18a513690e07484ab335c37d0791",
+  "observations": {
+    "live_roles": [
+      "assurance-classifier",
+      "assurance-classification-reviewer"
+    ],
+    "offered_options_precede_recommendation_in_actual_raw_response": true,
+    "recommendation_exactly_matches_an_option": true,
+    "invalid_both_fix_and_question_rejected": true,
+    "next_complete_input_estimate": 6541,
+    "input_cap": 6000,
+    "retry_sent": false,
+    "reviewed": false,
+    "remaining_lenses_and_question_units_ran": false
+  },
+  "semantic_assessment": [
+    "The critic suggests a contract domain, which is not an allowed classification domain. The approved domain set is security/workflow/quality/unknown; a contract requirement does not create another domain.",
+    "R-CON-001 is already traced on both surfaces. missing_id therefore does not establish the alleged classification defect.",
+    "The quality classification concerns arithmetic correctness/testing. The critic has not demonstrated why the source requires a different allowed domain.",
+    "The author proposes classifications only. It supplies no generated target code, actual verification result, plan authority or guard coverage."
+  ],
+  "comparison_limits": [
+    "One observed exact recommendation is not proof of causal improvement. The generated author and critic differ from the earlier trial; no randomized controlled comparison was performed.",
+    "All 15 parent response/usage attempts are historical fixtures, not fresh parent requests or measurements.",
+    "Only two live HTTP attempts ran. The trial stopped earlier than the previous compact-annotation trial and cannot be reported as improved whole-stage completion.",
+    "Model defaults are unchanged, owned allocation is unloaded; installed weight identity is not cryptographically qualified."
+  ],
+  "Qwen_helper_accepted_count": 6,
+  "whole_feature_qualified": false,
+  "M11_complete": false,
+  "next": "Decompose critic finding generation from operator-question construction; retain actual component provenance, complete sources, severity, mandatory lenses and bounded invalid-evidence admission. Do not rerun unchanged requests for a favourable stochastic result."
+}

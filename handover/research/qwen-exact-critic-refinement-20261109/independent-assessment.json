@@ -1,0 +1,89 @@
+{
+  "scope": "One fresh live classification/refinement diagnostic after explicitly historical parent replay; no fresh parent-budget, code or whole-feature qualification.",
+  "source_verification": {
+    "inputs": 532,
+    "allMatch": true,
+    "elapsed_s": 65.17109600000549
+  },
+  "proxy": {
+    "replay_attempts": 15,
+    "live_http_attempts": 5,
+    "unconsumed_parent_attempts": 0,
+    "errors": []
+  },
+  "call_records": [
+    {
+      "path": "project/.qboot/log/calls/20261109T112148-assurance-classifier-01M700NZ7RQHDZMA5BSCYDAVTC.json",
+      "sha256": "0d371fbc31786f7de2f672467cd69ba5e32281cadaa38965ef349e377223aa41",
+      "role": "assurance-classifier",
+      "status": "ok",
+      "attempts": 1
+    },
+    {
+      "path": "project/.qboot/log/calls/20261109T112208-assurance-classification-reviewer-01M700PJZW85B1153VMF5S9E73.json",
+      "sha256": "01d74bb7a0af5c67d3fef80ccf32889c90d06d85eb35bb2e36f01a04b1d8d9d8",
+      "role": "assurance-classification-reviewer",
+      "status": "ok",
+      "attempts": 1
+    },
+    {
+      "path": "project/.qboot/log/calls/20261109T112214-assurance-classification-reviewer-01M700PSCRM3AAQW0C2Z42ZTKS.json",
+      "sha256": "e1ad3552064b182b2447076f3df69bc477ede4e63898b249fc2301cce4966939",
+      "role": "assurance-classification-reviewer",
+      "status": "ok",
+      "attempts": 1
+    },
+    {
+      "path": "project/.qboot/log/calls/20261109T112224-assurance-critic-corrector-01M700Q2PTF7C47DXZ44X9KR4R.json",
+      "sha256": "051789bd0cddb2194c44111a163714a4233d39eab16b8dc23a3b382e5cb636f6",
+      "role": "assurance-critic-corrector",
+      "status": "failed",
+      "attempts": 2
+    }
+  ],
+  "observations": [
+    "Author mechanically classifies both exact paths as quality, with active traces and source-bound citations.",
+    "Faithfulness returns an admitted empty review.",
+    "Gaps confuses the development task approval process with behaviour implemented by src/lib.rs, then claims R-CON-001 is missing even though both surfaces already trace it. This evidence is inadmissible and does not prove that the target surface implements lifecycle gates.",
+    "A real separate correction call fits. Both actual correction attempts return the same invalid missing_id object, with no semantic change to the target field. Canonical JSON equality correctly rejects them as no-ops.",
+    "Both correction attempts were sent and fit the input cap. The run stops because the SHARED three-output allowance is exhausted: one initial gaps response plus two correction outputs. It does NOT stop for input size.",
+    "No complete gaps/refinement record was invented; remaining lenses/question units did not run, no author repair used the unadmitted finding, and the draft remains unreviewed.",
+    "The owned model allocation is unloaded; runtime-after.json is empty."
+  ],
+  "correction_output_budget": {
+    "output_attempts": 2,
+    "transport_retries": 2
+  },
+  "correction_attempts": [
+    {
+      "attempt": 1,
+      "reported_usage": {
+        "prompt_tokens": 4057,
+        "completion_tokens": 31,
+        "estimated": false
+      },
+      "approx_complete_request_tokens": 5628,
+      "error": "output failed semantic checks"
+    },
+    {
+      "attempt": 2,
+      "reported_usage": {
+        "prompt_tokens": 4137,
+        "completion_tokens": 31,
+        "estimated": false
+      },
+      "approx_complete_request_tokens": 5757,
+      "error": "output failed semantic checks"
+    }
+  ],
+  "communication_correction": "An intermediate commentary incorrectly inferred that the final retry hit the input cap. Raw evidence shows both retries were sent; that statement was promptly corrected. Use this evidence and the call logs.",
+  "reviewed": false,
+  "Qwen_helper_accepted_count": 6,
+  "whole_feature_qualified": false,
+  "M11_complete": false,
+  "next": [
+    "Separate no-op, wrong-type and oversized-value diagnostics so Qwen receives the exact rejection reason and can return cannot_correct.",
+    "Clarify that domains describe target behaviour, rather than every development task inheriting qboot review/approval workflow. Preserve all mandatory lens duties and the unchanged complete-request cap.",
+    "Add a nonvacuous duplicate-ID counterexample using two different replacements for the same evidence target before final source mutation proofs."
+  ]
+}

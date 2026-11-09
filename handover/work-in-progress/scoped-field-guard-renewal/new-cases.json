@@ -1,0 +1,182 @@
+[
+  {
+    "label": "shared-output-allowance",
+    "source": "crates/qboot-core/src/review/critic_refinement.rs",
+    "old": ".checked_sub(used_outputs)",
+    "new": ".checked_sub(0)",
+    "crate": "qboot-core",
+    "suite": "feature_assurance_classifications",
+    "oracle": "two_scoped_field_calls_preserve_blockers_and_share_the_original_budget",
+    "failed": 1
+  },
+  {
+    "label": "shared-transport-allowance",
+    "source": "crates/qboot-core/src/review/critic_refinement.rs",
+    "old": ".checked_sub(used_transport)",
+    "new": ".checked_sub(0)",
+    "crate": "qboot-core",
+    "suite": "feature_assurance_classifications",
+    "oracle": "initial_transport_backoffs_do_not_restart_for_a_corrector",
+    "failed": 1
+  },
+  {
+    "label": "monotone-valid-fields",
+    "source": "crates/qboot-core/src/review/critic_refinement.rs",
+    "old": "if issue.path == selected || !before.iter().any(|old| old.path == issue.path) {",
+    "new": "if false && (issue.path == selected || !before.iter().any(|old| old.path == issue.path)) {",
+    "crate": "qboot-core",
+    "suite": "lib",
+    "oracle": "review::critic_refinement::records::tests::a_field_cannot_unlock_a_previously_valid_recommendation",
+    "failed": 1
+  },
+  {
+    "label": "field-distinct-identities",
+    "source": "crates/qboot-core/src/review/critic_refinement/records.rs",
+    "old": "|| !calls.insert(&field.call_id)",
+    "new": "|| (false && !calls.insert(&field.call_id))",
+    "crate": "qboot-core",
+    "suite": "lib",
+    "oracle": "review::critic_refinement::records::tests::sequential_field_replay_rejects_missing_reordered_and_reused_components",
+    "failed": 1
+  },
+  {
+    "label": "field-pointer-binding",
+    "source": "crates/qboot-core/src/review/critic_refinement/records.rs",
+    "old": "|| field.field_path != plan.path()?",
+    "new": "|| (false && field.field_path != plan.path()?)",
+    "crate": "qboot-core",
+    "suite": "lib",
+    "oracle": "review::critic_refinement::records::tests::sequential_field_replay_rejects_missing_reordered_and_reused_components",
+    "failed": 1
+  },
+  {
+    "label": "field-prior-response",
+    "source": "crates/qboot-core/src/review/critic_refinement/records.rs",
+    "old": "|| field.prior_response_hash != super::super::artifact_hash(&logical)",
+    "new": "|| (false && field.prior_response_hash != super::super::artifact_hash(&logical))",
+    "crate": "qboot-core",
+    "suite": "lib",
+    "oracle": "review::critic_refinement::records::tests::sequential_field_replay_rejects_missing_reordered_and_reused_components",
+    "failed": 1
+  },
+  {
+    "label": "compound-final-response",
+    "source": "crates/qboot-core/src/review/critic_refinement/records.rs",
+    "old": "if record.logical_response_hash != super::super::artifact_hash(&logical)",
+    "new": "if false && record.logical_response_hash != super::super::artifact_hash(&logical)",
+    "crate": "qboot-core",
+    "suite": "lib",
+    "oracle": "review::critic_refinement::records::tests::sequential_field_replay_rejects_missing_reordered_and_reused_components",
+    "failed": 1
+  },
+  {
+    "label": "evidence-kind-fixed",
+    "source": "crates/qboot-core/src/review/critic_refinement/edits.rs",
+    "old": "if field == Field::Evidence && value[\"kind\"] != before[\"kind\"] {",
+    "new": "if false && field == Field::Evidence && value[\"kind\"] != before[\"kind\"] {",
+    "crate": "qboot-core",
+    "suite": "lib",
+    "oracle": "review::critic_refinement::edits::tests::invalid_edit_batches_never_partially_modify_the_original",
+    "failed": 1
+  },
+  {
+    "label": "exact-value-size",
+    "source": "crates/qboot-core/src/review/critic_refinement/edits.rs",
+    "old": "if value.to_string().len() > MAX_VALUE_BYTES {",
+    "new": "if false && value.to_string().len() > MAX_VALUE_BYTES {",
+    "crate": "qboot-core",
+    "suite": "lib",
+    "oracle": "review::critic_refinement::edits::tests::invalid_edit_batches_never_partially_modify_the_original",
+    "failed": 1
+  },
+  {
+    "label": "no-op-refusal",
+    "source": "crates/qboot-core/src/review/critic_refinement/edits.rs",
+    "old": "if value == before {",
+    "new": "if false && value == before {",
+    "crate": "qboot-core",
+    "suite": "lib",
+    "oracle": "review::critic_refinement::edits::tests::a_no_op_reports_identical_json_and_the_honest_refusal_route",
+    "failed": 1
+  },
+  {
+    "label": "exact-original-response",
+    "source": "crates/qboot-core/src/review/critic_refinement/edits.rs",
+    "old": "if self.response_hash != crate::review::artifact_hash(response)",
+    "new": "if false && self.response_hash != crate::review::artifact_hash(response)",
+    "crate": "qboot-core",
+    "suite": "lib",
+    "oracle": "review::critic_refinement::edits::tests::stale_response_and_forged_plan_targets_are_refused",
+    "failed": 1
+  },
+  {
+    "label": "exact-before-field",
+    "source": "crates/qboot-core/src/review/critic_refinement/edits.rs",
+    "old": "|| target.before_hash != crate::review::artifact_hash(before)",
+    "new": "|| (false && target.before_hash != crate::review::artifact_hash(before))",
+    "crate": "qboot-core",
+    "suite": "lib",
+    "oracle": "review::critic_refinement::edits::tests::stale_response_and_forged_plan_targets_are_refused",
+    "failed": 1
+  },
+  {
+    "label": "private-native-annotation-transport",
+    "source": "crates/qboot-model/src/schema.rs",
+    "old": "                omit_transport_annotations(&mut server);",
+    "new": "                // mutant omits the annotation-only transport step",
+    "crate": "qboot-model",
+    "suite": "schemas",
+    "oracle": "private_native_review_transport_preserves_every_historical_constraint",
+    "failed": 1
+  },
+  {
+    "label": "schema-data-preservation",
+    "source": "crates/qboot-model/src/schema.rs",
+    "old": "    for key in [\"title\", \"description\", \"$comment\"] {",
+    "new": "    node.remove(\"const\");\n    for key in [\"title\", \"description\", \"$comment\"] {",
+    "crate": "qboot-model",
+    "suite": "lib",
+    "oracle": "schema::tests::private_native_annotation_cleanup_preserves_data_names_constants_and_examples",
+    "failed": 1
+  },
+  {
+    "label": "visible-defect-only-contract",
+    "source": "crates/qboot-core/src/feature_design/proposal/tasks/retained/assurance/proposal/classification/stage.rs",
+    "old": "Report defects only; otherwise return findings: [].",
+    "new": "Describe observations; otherwise return findings: [].",
+    "crate": "qboot-core",
+    "suite": "feature_assurance_classifications",
+    "oracle": "a_custom_classification_reviewer_cannot_omit_the_required_lens_instructions",
+    "failed": 1
+  },
+  {
+    "label": "aggregate-evidence-admission",
+    "source": "crates/qboot-core/src/review/feature_admission.rs",
+    "old": "if self.projection.is_some() && !issues.is_empty() {",
+    "new": "if !issues.is_empty() {",
+    "crate": "qboot-core",
+    "suite": "lib",
+    "oracle": "review::feature_admission::tests::a_resolution_conflict_does_not_hide_invalid_evidence_in_the_same_critic_response",
+    "failed": 1
+  },
+  {
+    "label": "client-output-ceiling",
+    "source": "crates/qboot-model/src/client.rs",
+    "old": "output_attempts: budget.output_attempts.min(configured.output_attempts),",
+    "new": "output_attempts: configured.output_attempts,",
+    "crate": "qboot-model",
+    "suite": "client",
+    "oracle": "component_output_budgets_only_lower_the_configured_ceiling",
+    "failed": 1
+  },
+  {
+    "label": "client-transport-ceiling",
+    "source": "crates/qboot-model/src/client.rs",
+    "old": "transport_retries: budget.transport_retries.min(configured.transport_retries),",
+    "new": "transport_retries: configured.transport_retries,",
+    "crate": "qboot-model",
+    "suite": "client",
+    "oracle": "component_transport_budgets_do_not_restart_for_the_next_call",
+    "failed": 1
+  }
+]

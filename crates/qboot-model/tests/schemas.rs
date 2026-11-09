@@ -26,6 +26,178 @@ fn every_schema_compiles() {
 }
 
 #[test]
+fn private_native_review_transport_preserves_every_historical_constraint() {
+    fn strip_annotations(value: &mut Value) {
+        match value {
+            Value::Object(fields) => {
+                for annotation in ["title", "description", "$comment"] {
+                    fields.remove(annotation);
+                }
+                for child in fields.values_mut() {
+                    strip_annotations(child);
+                }
+            }
+            Value::Array(values) => values.iter_mut().for_each(strip_annotations),
+            _ => {}
+        }
+    }
+    let schemas = store();
+    let mut historical: Value = serde_json::from_str(include_str!(
+        "../../qboot-testkit/fixtures/model_wire/assurance-findings-native-with-annotations.json"
+    ))
+    .unwrap();
+    assert!(historical.get("title").is_some());
+    // This captured schema has no data property named title/description. The
+    // separate synthetic vocabulary control protects such names and constants.
+    strip_annotations(&mut historical);
+    assert_eq!(
+        schemas.server("feature_assurance_findings").unwrap(),
+        &historical,
+        "Only non-validating transport annotations may differ from the actual recorded schema."
+    );
+    assert!(
+        schemas
+            .bundled("feature_assurance_findings")
+            .unwrap()
+            .get("title")
+            .is_some(),
+        "The strict/prompt-only schema stays self-documenting."
+    );
+}
+
+#[test]
+fn a_scoped_field_reply_cannot_choose_another_target_or_return_a_batch() {
+    let schemas = store();
+    for value in [
+        serde_json::json!({"replacement":"Exact offered option"}),
+        serde_json::json!({"replacement":{"kind":"contradiction","excerpt":"Exact candidate text","against":"Exact source text"}}),
+        serde_json::json!({"replacement":["Owner","Reviewer"]}),
+        serde_json::json!({"remove":true}),
+        serde_json::json!({"cannot_correct":"No source supports this unchanged claim."}),
+    ] {
+        assert!(
+            schemas
+                .validate("feature_critic_correction", &value)
+                .unwrap()
+                .is_empty(),
+            "{value}"
+        );
+    }
+    for value in [
+        serde_json::json!({"replacement":"text","path":"/findings/1/evidence"}),
+        serde_json::json!({"replacement":"text","id":1}),
+        serde_json::json!({"edits":[{"action":"remove","id":0}]}),
+        serde_json::json!({"remove":false}),
+        serde_json::json!({"remove":true,"replacement":"text"}),
+        serde_json::json!({"replacement":null}),
+        serde_json::json!({"replacement":"x".repeat(301)}),
+        serde_json::json!({"cannot_correct":""}),
+    ] {
+        assert!(
+            !schemas
+                .validate("feature_critic_correction", &value)
+                .unwrap()
+                .is_empty(),
+            "{value}"
+        );
+    }
+}
+
+#[test]
+fn critic_field_corrections_use_closed_bounded_edits_or_an_honest_refusal() {
+    let schemas = store();
+    let valid = [
+        serde_json::json!({"replacement":"Exact offered option"}),
+        serde_json::json!({"replacement":{"kind":"excerpt","doc":"artifact","excerpt":"Exact candidate text"}}),
+        serde_json::json!({"replacement":["Owner","Reviewer"]}),
+        serde_json::json!({"remove":true}),
+        serde_json::json!({"cannot_correct":"No source supports this unchanged claim."}),
+    ];
+    for value in valid {
+        assert!(
+            schemas
+                .validate("feature_critic_correction", &value)
+                .expect("the compact correction schema is registered")
+                .is_empty(),
+            "{value}"
+        );
+    }
+    let invalid = [
+        serde_json::json!({"edits":[]}),
+        serde_json::json!({"edits":[{"action":"remove","id":32}]}),
+        serde_json::json!({"edits":[{"action":"remove","id":-1}]}),
+        serde_json::json!({"edits":[{"action":"remove","id":0,"value":null}]}),
+        serde_json::json!({"edits":[{"action":"replace","id":0}]}),
+        serde_json::json!({"edits":[{"action":"replace","id":0,"value":true}]}),
+        serde_json::json!({"edits":[{"action":"replace","id":0,"value":null}]}),
+        serde_json::json!({"edits":[{"action":"replace","id":0,"value":"x".repeat(301)}]}),
+        serde_json::json!({"edits":[{"action":"remove","id":0}],"approved":true}),
+        serde_json::json!({"cannot_correct":""}),
+        serde_json::json!({"cannot_correct":"No support.","edits":[{"action":"remove","id":0}]}),
+    ];
+    for value in invalid {
+        assert!(
+            !schemas
+                .validate("feature_critic_correction", &value)
+                .unwrap()
+                .is_empty(),
+            "{value}"
+        );
+    }
+}
+
+#[test]
+fn private_assurance_questions_offer_options_before_generating_a_recommendation() {
+    fn questions(value: &Value, found: &mut Vec<Value>) {
+        match value {
+            Value::Object(fields) => {
+                if fields.get("properties").is_some_and(|properties| {
+                    properties.get("question").is_some()
+                        && properties.get("recommendation_reason").is_some()
+                }) {
+                    found.push(value.clone());
+                }
+                for child in fields.values() {
+                    questions(child, found);
+                }
+            }
+            Value::Array(values) => values.iter().for_each(|child| questions(child, found)),
+            _ => {}
+        }
+    }
+    let schemas = store();
+    let mut native_questions = Vec::new();
+    questions(
+        schemas.server("feature_assurance_findings").unwrap(),
+        &mut native_questions,
+    );
+    assert!(!native_questions.is_empty());
+    for question in native_questions {
+        // This is the serializer used by Client::stream_once for the actual body.
+        let wire = qboot_model::schema::wire_json(&question);
+        let options = wire.find("\"options\":{").unwrap();
+        let recommendation = wire.find("\"proposed_default\":{").unwrap();
+        assert!(
+            options < recommendation,
+            "Offered options must precede the exact selected wording on the native wire: {wire}"
+        );
+        assert_eq!(serde_json::from_str::<Value>(&wire).unwrap(), question);
+    }
+    // Existing protocols keep their original generation order.
+    let legacy = schemas.bundled("review_findings").unwrap();
+    assert_eq!(
+        legacy["properties"]["findings"]["items"]["properties"]["question_for_user"]["required"],
+        serde_json::json!([
+            "question",
+            "why",
+            "proposed_default",
+            "options",
+            "recommendation_reason"
+        ])
+    );
+}
+
+#[test]
 fn compact_assurance_annotations_preserve_documentary_review_constraints() {
     fn without_annotations(value: &mut Value) {
         match value {
@@ -49,6 +221,24 @@ fn compact_assurance_annotations_preserve_documentary_review_constraints() {
         .as_array_mut()
         .unwrap()
         .retain(|kind| kind["properties"]["kind"]["const"] != "counterexample");
+    let required = &mut expected["properties"]["findings"]["items"]["properties"]["question_for_user"]
+        ["required"];
+    let generation_order = serde_json::json!([
+        "question",
+        "why",
+        "options",
+        "proposed_default",
+        "recommendation_reason"
+    ]);
+    let original_fields = required.as_array().unwrap();
+    let ordered_fields = generation_order.as_array().unwrap();
+    assert_eq!(original_fields.len(), ordered_fields.len());
+    assert!(
+        ordered_fields
+            .iter()
+            .all(|field| original_fields.contains(field))
+    );
+    *required = generation_order;
     let mut actual = schemas
         .bundled("feature_assurance_findings")
         .unwrap()
@@ -57,7 +247,7 @@ fn compact_assurance_annotations_preserve_documentary_review_constraints() {
     without_annotations(&mut actual);
     assert_eq!(
         actual, expected,
-        "Only the already-excluded code evidence and stage lenses differ; no validation constraint may be shortened away."
+        "Only excluded code evidence, stage lenses, annotations and question generation order differ; every validation constraint remains."
     );
 }
 

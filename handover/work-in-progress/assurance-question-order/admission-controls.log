@@ -1,0 +1,14 @@
+   Compiling qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+   Compiling qboot-testkit v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-testkit)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 21.73s
+     Running unittests src/lib.rs (target/debug/deps/qboot_core-42371714ff1a0ef5)
+
+running 5 tests
+test review::feature_admission::tests::another_question_cannot_supply_an_excerpt_for_this_unit ... ok
+test review::feature_admission::tests::invalid_literals_and_disallowed_evidence_are_rejected_only_for_feature_reviews ... ok
+test review::feature_admission::tests::literal_negative_evidence_is_admitted_without_rewriting_severity ... ok
+test review::feature_admission::tests::a_resolution_conflict_does_not_hide_invalid_evidence_in_the_same_critic_response ... ok
+test review::feature_admission::tests::valid_negative_projections_are_admitted_but_checks_cannot_be_borrowed ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 527 filtered out; finished in 0.04s
+

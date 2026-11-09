@@ -33,12 +33,14 @@ impl AssuranceInputs<'_, '_, '_, '_, '_> {
     }
     pub(super) fn classification_critics(
         &self,
-    ) -> Result<(Prompt, Prompt, Prompt, Prompt), CoreError> {
+    ) -> Result<(Prompt, Prompt, Prompt, Prompt, Prompt), CoreError> {
         let root = &self.tasks.design.packet.owner().project.root;
         let mut repairer = Prompt::load(root, REPAIRER)?;
         let mut reviewer = Prompt::load(root, REVIEWER)?;
         let mut questions = Prompt::load(root, "assurance-classification-question-reviewer")?;
         let mut projector = Prompt::load(root, "assurance-question-projector")?;
+        let corrector =
+            review::critic_refinement::prompt(self.tasks.design.packet.owner().project)?;
         for (prompt, role, schema) in [
             (&repairer, REPAIRER, SCHEMA),
             (&reviewer, REVIEWER, FINDINGS),
@@ -65,23 +67,27 @@ impl AssuranceInputs<'_, '_, '_, '_, '_> {
         repairer.system.push_str(GUIDANCE);
         reviewer.system.push_str(REVIEW_GUIDANCE);
         questions.system.push_str(QUESTION_GUIDANCE);
+        const FINDING_GUIDANCE: &str = "\nReport defects only; otherwise return findings: []. No praise. Evidence must quote exact candidate/source text or permitted active IDs. A contradiction must conflict, not agree. Put reasoning in claim, never in quotation fields.";
+        reviewer.system.push_str(FINDING_GUIDANCE);
+        questions.system.push_str(FINDING_GUIDANCE);
         for prompt in [&mut reviewer, &mut questions, &mut projector] {
             prompt.require_review_inputs();
             prompt.require_review_artifact();
             mandatory(prompt);
         }
-        Ok((repairer, reviewer, questions, projector))
+        Ok((repairer, reviewer, questions, projector, corrector))
     }
     pub(super) fn classification_metadata(&self) -> Result<BTreeMap<String, String>, CoreError> {
         let project = self.tasks.design.packet.owner().project;
         let (author, params, slots) = self.classification_sources()?;
-        let (repairer, reviewer, questions, projector) = self.classification_critics()?;
+        let (repairer, reviewer, questions, projector, corrector) =
+            self.classification_critics()?;
         let mut metadata = self.metadata()?;
         context::merge_inputs(
             &mut metadata,
             context::inputs_observed_with(project, &author, &params, Some(&slots))?.1,
         )?;
-        for prompt in [&repairer, &reviewer, &questions, &projector] {
+        for prompt in [&repairer, &reviewer, &questions, &projector, &corrector] {
             context::merge_inputs(
                 &mut metadata,
                 context::declared_inputs(project, prompt, &params)?,
@@ -97,7 +103,8 @@ impl AssuranceInputs<'_, '_, '_, '_, '_> {
         let owner = self.tasks.design.packet.owner();
         let project = owner.project;
         let (author, params, slots) = self.classification_sources()?;
-        let (repairer, reviewer, questions, projector) = self.classification_critics()?;
+        let (repairer, reviewer, questions, projector, _corrector) =
+            self.classification_critics()?;
         let budget = client.config().prompt_budget(author.max_tokens);
         let assembled = context::assemble(project, &author, &params, Some(&slots), budget)?;
         let mut metadata = self.classification_metadata()?;

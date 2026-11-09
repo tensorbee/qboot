@@ -138,8 +138,8 @@
             "required": [
               "question",
               "why",
-              "proposed_default",
               "options",
+              "proposed_default",
               "recommendation_reason"
             ],
             "properties": {

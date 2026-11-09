@@ -1,0 +1,23 @@
+   Compiling qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+   Compiling qboot-testkit v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-testkit)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 9.28s
+     Running unittests src/lib.rs (target/debug/deps/qboot_core-42371714ff1a0ef5)
+
+running 1 test
+test review::feature_critic::tests::retained_inputs_bind_exact_logical_source_values_without_changing_rendered_text ... FAILED
+
+failures:
+
+---- review::feature_critic::tests::retained_inputs_bind_exact_logical_source_values_without_changing_rendered_text stdout ----
+
+thread 'review::feature_critic::tests::retained_inputs_bind_exact_logical_source_values_without_changing_rendered_text' (12464777) panicked at crates/qboot-core/src/review/feature_critic.rs:297:9:
+assertion failed: record.require_passing("faithfulness", &artifact(), &context).is_err()
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    review::feature_critic::tests::retained_inputs_bind_exact_logical_source_values_without_changing_rendered_text
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 545 filtered out; finished in 0.04s
+
+error: test failed, to rerun pass `-p qboot-core --lib`

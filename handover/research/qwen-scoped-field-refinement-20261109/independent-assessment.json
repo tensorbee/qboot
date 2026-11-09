@@ -1,0 +1,76 @@
+{
+  "scope": "Independent semantic assessment of one classification-only local Qwen diagnostic; no whole-feature or code-generation qualification.",
+  "source_verification": {
+    "inputs": 533,
+    "allMatch": true,
+    "elapsed_s": 71.53164087497862
+  },
+  "actual_calls": [
+    {
+      "path": "project/.qboot/log/calls/20261109T122116-assurance-classifier-01M7042W5H7GH41P89WBQ9YMDQ.json",
+      "sha256": "122a7f18364c21e051e7ea2a9cae2d3c329d7d934270cf2000fd99df1f6b55ad",
+      "role": "assurance-classifier",
+      "call_id": "01M7042W5H7GH41P89WBQ9YMDQ",
+      "attempts": 1,
+      "status": "ok"
+    },
+    {
+      "path": "project/.qboot/log/calls/20261109T122132-assurance-classification-reviewer-01M7043BDTJKQ7RSF3N6Y8ZNC3.json",
+      "sha256": "eacb3df9c36b204ece6afd2e0a349b1957b583fe8497ab11637345b40770ba4d",
+      "role": "assurance-classification-reviewer",
+      "call_id": "01M7043BDTJKQ7RSF3N6Y8ZNC3",
+      "attempts": 1,
+      "status": "ok"
+    },
+    {
+      "path": "project/.qboot/log/calls/20261109T122138-assurance-classification-reviewer-01M7043HJPYNPKD7FXHE82NCHP.json",
+      "sha256": "199589b5da15b019d5e54a206f11ce804bd1103ed2111110ddacfad7a9e220f2",
+      "role": "assurance-classification-reviewer",
+      "call_id": "01M7043HJPYNPKD7FXHE82NCHP",
+      "attempts": 1,
+      "status": "ok"
+    },
+    {
+      "path": "project/.qboot/log/calls/20261109T122145-assurance-classification-reviewer-01M7043QZPBYX5R318YB16M9PX.json",
+      "sha256": "f5c599011735fb2f5c426759555df7a140c4a5e3516cb6115de7508a3b837eb4",
+      "role": "assurance-classification-reviewer",
+      "call_id": "01M7043QZPBYX5R318YB16M9PX",
+      "attempts": 1,
+      "status": "ok"
+    },
+    {
+      "path": "project/.qboot/log/calls/20261109T122152-assurance-classification-reviewer-01M7043YS5K2CTBFGSHZ1KF7VB.json",
+      "sha256": "176ef5633ea264c06076cbf8fa15742dc2cece6c8ce3914b43738e44477345c4",
+      "role": "assurance-classification-reviewer",
+      "call_id": "01M7043YS5K2CTBFGSHZ1KF7VB",
+      "attempts": 1,
+      "status": "ok"
+    },
+    {
+      "path": "project/.qboot/log/calls/20261109T122159-assurance-classification-reviewer-01M70445WPMZZA901P766G8AS9.json",
+      "sha256": "7267883b00dd5c703c1caa715f9d66134d840eeafa6e0e47f1b3307c6c6f15d7",
+      "role": "assurance-classification-reviewer",
+      "call_id": "01M70445WPMZZA901P766G8AS9",
+      "attempts": 1,
+      "status": "ok"
+    }
+  ],
+  "historical_parent_http_attempts": 15,
+  "live_http_attempts": 6,
+  "result": "One fresh author candidate and all five fresh blind lenses admitted on their first attempts; reviewed private draft saved.",
+  "independent_review": [
+    "Exactly src/lib.rs and tests/arithmetic.rs from the retained task are classified; both quality, with the active R-CON-001 trace.",
+    "The source function is pure arithmetic. No security or lifecycle behaviour is changed; workflow is not inferred merely from integration-test review.",
+    "Source interface/implementation and convention quotes are literal cited material with approved/observed bases retained.",
+    "Reasons concern contract correctness and tests, with no invented policy, contract domain, approval or execution claim.",
+    "No operator question is needed for the explicitly settled arithmetic contract in this diagnostic. Five empty findings responses are consistent with independent inspection of this narrow candidate."
+  ],
+  "limitations": [
+    "This is one observational result after concrete source/prompt changes, not statistical reliability evidence or a controlled attribution to any one change.",
+    "No field-corrector call or question component was exercised in this fresh live diagnostic; their new paths have mock/pure controls, not new live-Qwen success.",
+    "Parent design/task outputs and all their 15 attempts were historical exact replay; usage is original fixture data, not fresh parent measurements.",
+    "No target value was manually repaired. No plan approval, guard applicability/promotion/proof, code execution or Qwen-only whole-feature success is established.",
+    "Production generation and typed activation remain off; original SMTP pilot stopped; accepted real-Qwen coding-helper count remains six; M11 remains open."
+  ],
+  "owned_runtime_unloaded": true
+}

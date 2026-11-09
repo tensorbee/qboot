@@ -1,0 +1,71 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "qboot/feature_critic_correction.schema.json",
+  "title": "One engine-selected invalid critic field or an unresolved refusal",
+  "oneOf": [
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "replacement"
+      ],
+      "properties": {
+        "replacement": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 300
+            },
+            {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 6,
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 300
+              }
+            },
+            {
+              "type": "object",
+              "minProperties": 2,
+              "maxProperties": 4,
+              "additionalProperties": {
+                "type": "string",
+                "maxLength": 300
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "remove"
+      ],
+      "properties": {
+        "remove": {
+          "const": true
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "cannot_correct"
+      ],
+      "properties": {
+        "cannot_correct": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 300
+        }
+      }
+    }
+  ]
+}

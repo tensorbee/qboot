@@ -4,6 +4,36 @@
 use qboot_core::{feature_design::ApprovedStory, planning::StoryDoc, project::Project};
 use std::fs;
 
+#[test]
+fn classification_and_nested_question_scopes_require_original_frozen_inputs() {
+    use qboot_core::execution::requires_frozen_inputs;
+    for kind in ["feature_assurance_classification", "feature_question_unit"] {
+        assert!(
+            requires_frozen_inputs(kind, "feature-assurance-classification:STORY-001").unwrap(),
+            "{kind}"
+        );
+        for wrong in [
+            "sprint0",
+            "feature-assurance:STORY-001",
+            "feature-design:STORY-001",
+            "feature-assurance-classification:STORY-01",
+            "feature-assurance-classification:../STORY-001",
+        ] {
+            assert!(
+                requires_frozen_inputs(kind, wrong).is_err(),
+                "{kind}: {wrong}"
+            );
+        }
+    }
+    assert!(
+        requires_frozen_inputs(
+            "feature_design",
+            "feature-assurance-classification:STORY-001"
+        )
+        .is_err()
+    );
+}
+
 fn setup() -> (tempfile::TempDir, Project) {
     let dir = tempfile::tempdir().unwrap();
     qboot_testkit::sprint0::write_project(dir.path()).unwrap();

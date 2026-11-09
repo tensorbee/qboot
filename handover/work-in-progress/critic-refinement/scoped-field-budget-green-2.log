@@ -1,0 +1,22 @@
+   Compiling qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 3.16s
+     Running tests/feature_assurance_classifications.rs (target/debug/deps/feature_assurance_classifications-bc8ed3e7f2db5415)
+
+running 1 test
+test two_scoped_field_calls_preserve_blockers_and_share_the_original_budget ... FAILED
+
+failures:
+
+---- two_scoped_field_calls_preserve_blockers_and_share_the_original_budget stdout ----
+
+thread 'two_scoped_field_calls_preserve_blockers_and_share_the_original_budget' (12451829) panicked at crates/qboot-core/tests/feature_assurance_classifications.rs:540:22:
+called `Option::unwrap()` on a `None` value
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    two_scoped_field_calls_preserve_blockers_and_share_the_original_budget
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 21 filtered out; finished in 13.23s
+
+error: test failed, to rerun pass `-p qboot-core --test feature_assurance_classifications`

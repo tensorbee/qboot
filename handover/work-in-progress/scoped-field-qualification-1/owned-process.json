@@ -1,0 +1,9 @@
+{
+  "tool_session": 68462,
+  "runner": {
+    "pid": 77734,
+    "parent_pid": 2709,
+    "command": "/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/Resources/Python.app/Contents/MacOS/Python handover/work-in-progress/scoped-field-qualification-1/run-qualification.py"
+  },
+  "scope": "Serial frozen-source CI/native qualification; stop via the runner signal handler so the active child process group is cleaned up."
+}

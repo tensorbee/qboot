@@ -9,7 +9,7 @@ use std::path::{Path, PathBuf};
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
 
-use crate::client::Usage;
+use crate::client::{AttemptBudget, Usage};
 use crate::validate::Issue;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
@@ -43,6 +43,9 @@ pub struct CallLog {
     pub scope: Option<String>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub input_limit_tokens: Option<u32>,
+    /// Effective lowered ceilings, when this call is one bounded component.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub attempt_budget: Option<AttemptBudget>,
     pub role: String,
     pub schema: Option<String>,
     pub model: String,
@@ -90,6 +93,7 @@ mod tests {
             call_id: "01JB0000000000000000000000".into(),
             scope: None,
             input_limit_tokens: None,
+            attempt_budget: None,
             role: "interviewer".into(),
             schema: Some("question_batch".into()),
             model: "qwen".into(),

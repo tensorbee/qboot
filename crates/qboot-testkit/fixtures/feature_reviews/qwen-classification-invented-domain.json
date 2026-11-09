@@ -1,0 +1,24 @@
+{
+  "lens": "faithfulness",
+  "findings": [
+    {
+      "severity": "major",
+      "claim": "tests/arithmetic.rs is classified with the domain \"quality\".",
+      "evidence": {
+        "kind": "missing_id",
+        "id": "R-CON-001"
+      },
+      "fix": "Change the domain to \"contract\" and update the reason to: \"Implements integration tests to verify the approved contract behaviors: exact sum, overflow panic, and overflow wrap.\"",
+      "question_for_user": {
+        "question": "Should the domain for tests/arithmetic.rs be changed from 'quality' to 'contract' to align with the cited requirement R-CON-001?",
+        "why": "The cited requirement R-CON-001 is a contract requirement, not a quality requirement. The current domain 'quality' is not supported by the cited inputs.",
+        "options": [
+          "Change domain to 'contract'",
+          "Keep domain as 'quality' and provide a supporting requirement"
+        ],
+        "proposed_default": "Change domain to 'contract'",
+        "recommendation_reason": "The cited requirement R-CON-001 is explicitly a contract requirement. Classifying the test file under 'contract' accurately reflects the source of the requirement being verified."
+      }
+    }
+  ]
+}

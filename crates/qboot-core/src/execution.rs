@@ -121,6 +121,18 @@ impl DesignInputs {
                 "feature_critic_records",
                 include_str!("review/feature_critic.rs"),
             ),
+            (
+                "critic_field_refinement",
+                include_str!("review/critic_refinement.rs"),
+            ),
+            (
+                "critic_field_refinement_edits",
+                include_str!("review/critic_refinement/edits.rs"),
+            ),
+            (
+                "critic_field_refinement_replay",
+                include_str!("review/critic_refinement/records.rs"),
+            ),
             ("feature_design_sources", include_str!("feature_design.rs")),
             (
                 "retained_feature_tasks",
@@ -180,6 +192,10 @@ impl DesignInputs {
             (
                 "model_errors",
                 include_str!("../../qboot-model/src/error.rs"),
+            ),
+            (
+                "model_schema_transport",
+                include_str!("../../qboot-model/src/schema.rs"),
             ),
             (
                 "model_call_log",
@@ -955,6 +971,26 @@ pub fn execution_scope(scope: &str) -> bool {
 /// A feature draft needs current design/workspace witnesses without acquiring
 /// Sprint 0 plan or code-execution authority.
 pub fn requires_frozen_inputs(kind: &str, scope: &str) -> Result<bool, CoreError> {
+    if let Some(story) = scope.strip_prefix("feature-assurance-classification:") {
+        if !matches!(
+            kind,
+            "feature_assurance_classification" | "feature_question_unit"
+        ) || !crate::planning::numbered(story, "STORY-")
+        {
+            return Err(CoreError::Refused(
+                "invalid classification or nested-question review kind or scope".into(),
+            ));
+        }
+        return Ok(true);
+    }
+    if matches!(
+        kind,
+        "feature_assurance_classification" | "feature_question_unit"
+    ) {
+        return Err(CoreError::Refused(
+            "classification and nested-question reviews require a canonical story scope".into(),
+        ));
+    }
     if let Some(story) = scope.strip_prefix("feature-assurance:") {
         if kind != "feature_assurance" || !crate::planning::numbered(story, "STORY-") {
             return Err(CoreError::Refused(

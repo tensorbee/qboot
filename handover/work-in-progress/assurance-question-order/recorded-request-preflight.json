@@ -1,0 +1,41 @@
+{
+  "scope": "Offline reconstruction using one observed actual complete request, current stage instructions and unchanged normative source/candidate text. Only the task lens changes. Python ceil(chars/2.6) approximates the Rust f32 estimator; it is not fresh HTTP usage, a new candidate measurement, or full-flow qualification. Runtime cap still decides every actual request.",
+  "observed_call": "handover/research/qwen-live-classification-options-first-20261109/project/.qboot/log/calls/20261109T093200-assurance-classification-reviewer-01M6ZTCY0FBXM6JBS9P0YP5AMV.json",
+  "observed_call_sha256": "b6e1a0581fbd8906575511508b409da8ba2f18a513690e07484ab335c37d0791",
+  "current_instruction_sources": {
+    "crates/qboot-core/src/feature_design/proposal/tasks/retained/assurance/proposal/classification.rs": "804c15a77100236958ab1ba955a290d04f3b193925dc06af7e6076d176d28add",
+    "crates/qboot-core/src/review.rs": "c863af14f93cda549d182dafd3adfcc8db11767ae710358b8f6093b7043eab3d"
+  },
+  "lenses": [
+    {
+      "lens": "faithfulness",
+      "complete_json_characters": 15516,
+      "estimated_tokens": 5968,
+      "under_6000": true
+    },
+    {
+      "lens": "gaps",
+      "complete_json_characters": 15470,
+      "estimated_tokens": 5950,
+      "under_6000": true
+    },
+    {
+      "lens": "scope",
+      "complete_json_characters": 15557,
+      "estimated_tokens": 5984,
+      "under_6000": true
+    },
+    {
+      "lens": "testability",
+      "complete_json_characters": 15535,
+      "estimated_tokens": 5975,
+      "under_6000": true
+    },
+    {
+      "lens": "prose",
+      "complete_json_characters": 15558,
+      "estimated_tokens": 5984,
+      "under_6000": true
+    }
+  ]
+}

@@ -1,0 +1,112 @@
+[
+  {
+    "label": "logical-schema-binding",
+    "source": "crates/qboot-core/src/review/feature_critic.rs",
+    "old": "        if &recreated != self {",
+    "new": "        let mut recreated = recreated;\n        recreated.schema_hash = self.schema_hash.clone();\n        if &recreated != self {",
+    "crate": "qboot-core",
+    "suite": "lib",
+    "oracle": "review::feature_critic::tests::task_replay_uses_the_engine_stage_schema_not_the_recorded_schema_hash",
+    "failed": 1
+  },
+  {
+    "label": "logical-logical-source-binding",
+    "source": "crates/qboot-core/src/review/feature_critic.rs",
+    "old": "serde_json::to_vec(&(&context.inputs, &context.source_literals))",
+    "new": "serde_json::to_vec(&context.inputs)",
+    "crate": "qboot-core",
+    "suite": "lib",
+    "oracle": "review::feature_critic::tests::retained_inputs_bind_exact_logical_source_values_without_changing_rendered_text",
+    "failed": 1
+  },
+  {
+    "label": "logical-question-pointer-scope",
+    "source": "crates/qboot-core/src/review.rs",
+    "old": "            Some(path) => artifact.pointer(path),",
+    "new": "            Some(_) => Some(artifact),",
+    "crate": "qboot-core",
+    "suite": "lib",
+    "oracle": "review::logical_quote_tests::a_named_question_never_inherits_other_candidate_literal_fields",
+    "failed": 1
+  },
+  {
+    "label": "logical-field-separation",
+    "source": "crates/qboot-core/src/review.rs",
+    "old": "                context.docs.extend(\n                    strings(selected)\n                        .into_iter()\n                        .map(|text| (name.clone(), text)),\n                );",
+    "new": "                context.docs.push((name.clone(), strings(selected).join(\" \")));",
+    "crate": "qboot-core",
+    "suite": "lib",
+    "oracle": "review::logical_quote_tests::separate_candidate_and_source_fields_cannot_be_joined_into_a_quote",
+    "failed": 1
+  },
+  {
+    "label": "classification-live-cycle",
+    "source": "crates/qboot-core/src/review.rs",
+    "old": "if spec.kind == \"feature_assurance_classification\"\n                    && ledger",
+    "new": "if spec.kind == \"removed_classification_guard\"\n                    && ledger",
+    "crate": "qboot-core",
+    "suite": "feature_assurance_classifications",
+    "oracle": "an_honest_uncertain_projection_is_not_retried_into_a_pass",
+    "failed": 1
+  },
+  {
+    "label": "classification-retained-repeat",
+    "source": "crates/qboot-core/src/feature_design/proposal/tasks/retained/assurance/proposal/classification/records.rs",
+    "old": ".any(|attempt| !candidates.insert(&attempt.artifact_hash))\n        {",
+    "new": ".any(|attempt| !candidates.insert(&attempt.artifact_hash)) && false\n        {",
+    "crate": "qboot-core",
+    "suite": "feature_assurance_classifications",
+    "oracle": "a_small_classification_unit_keeps_the_complete_real_packet_and_every_surface",
+    "failed": 1
+  },
+  {
+    "label": "classification-complete-cap",
+    "source": "crates/qboot-core/src/feature_design/proposal/tasks/retained/assurance/proposal/classification/stage.rs",
+    "old": "input_limit: Some(6000),",
+    "new": "input_limit: None,",
+    "crate": "qboot-core",
+    "suite": "feature_assurance_classifications",
+    "oracle": "oversized_complete_classification_requests_stop_before_http",
+    "failed": 1
+  },
+  {
+    "label": "classification-private-mode",
+    "source": "crates/qboot-core/src/feature_design/proposal/tasks/retained/assurance/proposal/classification/records.rs",
+    "old": "if file.mode & 0o177 != 0",
+    "new": "if false",
+    "crate": "qboot-core",
+    "suite": "feature_assurance_classifications",
+    "oracle": "a_small_classification_unit_keeps_the_complete_real_packet_and_every_surface",
+    "failed": 1
+  },
+  {
+    "label": "classification-producer-call",
+    "source": "crates/qboot-core/src/feature_design/proposal/tasks/retained/assurance/proposal/classification/records.rs",
+    "old": "|| a.call_id.is_empty()",
+    "new": "|| false",
+    "crate": "qboot-core",
+    "suite": "feature_assurance_classifications",
+    "oracle": "a_small_classification_unit_keeps_the_complete_real_packet_and_every_surface",
+    "failed": 1
+  },
+  {
+    "label": "classification-mandatory-question-lens",
+    "source": "crates/qboot-core/src/feature_design/proposal/tasks/retained/assurance/proposal/classification.rs",
+    "old": "Review lens: prose. Review only this original question",
+    "new": "Review only this original question",
+    "crate": "qboot-core",
+    "suite": "feature_assurance_classifications",
+    "oracle": "custom_question_prompts_keep_complete_scope_sources_and_review_instructions",
+    "failed": 1
+  },
+  {
+    "label": "classification-schema-constraints",
+    "source": "assets/schemas/feature_assurance_findings.schema.json",
+    "old": "\"maxItems\": 20",
+    "new": "\"maxItems\": 21",
+    "crate": "qboot-model",
+    "suite": "schemas",
+    "oracle": "compact_assurance_annotations_preserve_documentary_review_constraints",
+    "failed": 1
+  }
+]

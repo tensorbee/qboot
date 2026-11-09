@@ -1,0 +1,11 @@
+   Compiling qboot-testkit v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-testkit)
+   Compiling qboot-model v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-model)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 2.88s
+     Running tests/client.rs (target/debug/deps/client-464c4adf77e5b26e)
+
+running 2 tests
+test component_transport_budgets_do_not_restart_for_the_next_call ... ok
+test component_output_budgets_only_lower_the_configured_ceiling ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 29 filtered out; finished in 0.08s
+

@@ -103,6 +103,7 @@ time to the schema and validator of the role that authored the artifact.
 | `playback.md` | Draws the layer's understanding as diagram IR | diagram_set |
 | `spec-writer.md` | Writes layer documents as traced blocks | spec_draft |
 | `assurance-planner.md` | Proposes classifications, applicable guidance and guard duties for exact retained tasks without promotion or plan/code authority | feature_assurance |
+| `assurance-critic-corrector.md` | Corrects one engine-selected invalid classification-critic field with complete original sources and shared retry limits, or reports that the unchanged claim cannot be supported | feature_critic_correction |
 | `assurance-question-reviewer.md` | Complete option projection and prose review of one unanswered assurance question, with all original sources | question_assessment |
 | `assurance-repairer.md` | Bounded correction of assurance drafts from complete sources and the exact failure digest; no policy or execution authority | feature_assurance |
 | `assurance-reviewer.md` | Blind assurance and named-question review with complete sources and literal evidence | review_findings / question_assessment |

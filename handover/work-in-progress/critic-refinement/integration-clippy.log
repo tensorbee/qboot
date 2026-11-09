@@ -1,0 +1,13 @@
+    Checking qboot-model v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-model)
+    Checking qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+error: this creates an owned instance just for comparison
+  --> crates/qboot-core/src/review/critic_refinement/records.rs:52:32
+   |
+52 |     if record.response_json != patch.to_string()
+   |                                ^^^^^^^^^^^^^^^^^ help: try: `patch`
+   |
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#cmp_owned
+   = note: `-D clippy::cmp-owned` implied by `-D warnings`
+   = help: to override `-D warnings` add `#[allow(clippy::cmp_owned)]`
+
+error: could not compile `qboot-core` (lib) due to 1 previous error

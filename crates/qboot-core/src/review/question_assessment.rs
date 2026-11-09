@@ -335,6 +335,7 @@ fn derive_scoped(
             let mut primary = BTreeSet::new();
             let mut add = |code: &str, claim: String| {
                 findings.push(FindingRecord {
+                    refinement_call_ids: Vec::new(),
                 lens: "prose".into(), call_id: call_id.into(), severity: Severity::Blocking,
                 claim, evidence_kind: "check".into(), evidence: format!("check {code}"),
                 excerpt: None, verdict: Verdict::Verified, counterexample_json: None,

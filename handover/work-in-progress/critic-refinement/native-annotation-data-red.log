@@ -1,0 +1,22 @@
+   Compiling qboot-model v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-model)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 2.62s
+     Running unittests src/lib.rs (target/debug/deps/qboot_model-2d6877bf65169c74)
+
+running 1 test
+test schema::tests::private_native_annotation_cleanup_preserves_data_names_constants_and_examples ... FAILED
+
+failures:
+
+---- schema::tests::private_native_annotation_cleanup_preserves_data_names_constants_and_examples stdout ----
+
+thread 'schema::tests::private_native_annotation_cleanup_preserves_data_names_constants_and_examples' (12404871) panicked at crates/qboot-model/src/schema.rs:505:9:
+assertion failed: native.get("title").is_none()
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    schema::tests::private_native_annotation_cleanup_preserves_data_names_constants_and_examples
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 25 filtered out; finished in 0.01s
+
+error: test failed, to rerun pass `-p qboot-model --lib`

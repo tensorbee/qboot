@@ -1,0 +1,23 @@
+   Compiling qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+   Compiling qboot-testkit v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-testkit)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 14.72s
+     Running unittests src/lib.rs (target/debug/deps/qboot_core-42371714ff1a0ef5)
+
+running 1 test
+test review::feature_admission::tests::a_resolution_conflict_does_not_hide_invalid_evidence_in_the_same_critic_response ... FAILED
+
+failures:
+
+---- review::feature_admission::tests::a_resolution_conflict_does_not_hide_invalid_evidence_in_the_same_critic_response stdout ----
+
+thread 'review::feature_admission::tests::a_resolution_conflict_does_not_hide_invalid_evidence_in_the_same_critic_response' (12504759) panicked at crates/qboot-core/src/review/feature_admission.rs:139:9:
+The same bounded retry must learn that R-CON-001 is already cited: [Issue { path: "/findings/0/fix", message: "A decision cannot authorize an automatic fix. Supply a framed question, or a fix requiring no new information, never both." }]
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    review::feature_admission::tests::a_resolution_conflict_does_not_hide_invalid_evidence_in_the_same_critic_response
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 545 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `-p qboot-core --lib`

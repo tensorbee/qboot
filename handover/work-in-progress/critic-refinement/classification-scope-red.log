@@ -1,0 +1,22 @@
+   Compiling qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 3.60s
+     Running tests/feature_design_sources.rs (target/debug/deps/feature_design_sources-1215c9fa21e35935)
+
+running 1 test
+test classification_and_nested_question_scopes_require_original_frozen_inputs ... FAILED
+
+failures:
+
+---- classification_and_nested_question_scopes_require_original_frozen_inputs stdout ----
+
+thread 'classification_and_nested_question_scopes_require_original_frozen_inputs' (12240032) panicked at crates/qboot-core/tests/feature_design_sources.rs:11:9:
+feature_assurance_classification
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    classification_and_nested_question_scopes_require_original_frozen_inputs
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 8 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `-p qboot-core --test feature_design_sources`

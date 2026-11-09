@@ -40,8 +40,8 @@ pub(super) fn wrap<'a>(
 
 impl SemanticValidator<Value> for Check<'_> {
     fn validate(&self, value: &Value) -> Vec<Issue> {
-        let issues = self.base.validate(value);
-        if !issues.is_empty() {
+        let mut issues = self.base.validate(value);
+        if self.projection.is_some() && !issues.is_empty() {
             return issues;
         }
         let mut context = self.context.clone();
@@ -63,7 +63,11 @@ impl SemanticValidator<Value> for Check<'_> {
                 Err(message) => return vec![Issue::new("/question_checks", message)],
             }
         }
-        value["findings"]
+        // Whole-feature feedback includes independent evidence defects even when
+        // a resolution field is invalid. Do not spend a bounded retry teaching
+        // only the first defect. Projection-derived checks retain their original
+        // admission boundary above; an invalid projection lends no check evidence.
+        issues.extend(value["findings"]
             .as_array()
             .into_iter()
             .flatten()
@@ -84,7 +88,8 @@ impl SemanticValidator<Value> for Check<'_> {
                     )),
                 }
             })
-            .collect()
+        );
+        issues
     }
 }
 
@@ -111,6 +116,48 @@ mod tests {
     }
     fn finding() -> Value {
         json!({"lens":"faithfulness","findings":[{"severity":"blocking","claim":"The universal claim exceeds its input.","evidence":{"kind":"contradiction","excerpt":"The library returns a sum for every input.","against":"Return the exact sum when representable."},"fix":"Bound the claim to representable results."}]})
+    }
+
+    #[test]
+    fn a_resolution_conflict_does_not_hide_invalid_evidence_in_the_same_critic_response() {
+        let value: Value = serde_json::from_str(include_str!(
+            "../../../qboot-testkit/fixtures/feature_reviews/qwen-classification-invented-domain.json"
+        ))
+        .unwrap();
+        let mut context = context();
+        context.cited.insert("R-CON-001".into());
+        let check = wrap(
+            "feature_assurance_classification",
+            Box::new(crate::review::LensCheck("faithfulness".into())),
+            &context,
+            super::super::DOCUMENT_EVIDENCE,
+            None,
+        );
+        let original = value.clone();
+        let issues = check.validate(&value);
+        assert!(issues.iter().any(|issue| issue.path == "/findings/0/fix"));
+        assert!(
+            issues
+                .iter()
+                .any(|issue| issue.path == "/findings/0/evidence"),
+            "The same bounded retry must learn that R-CON-001 is already cited: {issues:?}"
+        );
+        assert_eq!(
+            value, original,
+            "Admission never repairs or drops findings."
+        );
+        let legacy = wrap(
+            "spec_draft",
+            Box::new(crate::review::LensCheck("faithfulness".into())),
+            &context,
+            super::super::DOCUMENT_EVIDENCE,
+            None,
+        );
+        assert_eq!(
+            legacy.validate(&value).len(),
+            1,
+            "Legacy rules are unchanged."
+        );
     }
 
     #[test]

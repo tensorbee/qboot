@@ -1,0 +1,184 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "findings": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "claim": {
+            "maxLength": 300,
+            "minLength": 1,
+            "type": "string"
+          },
+          "evidence": {
+            "anyOf": [
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "doc": {
+                    "maxLength": 120,
+                    "type": "string"
+                  },
+                  "excerpt": {
+                    "description": "Exact candidate text, at least 8 characters; preserve case. For short defects include adjacent words.",
+                    "maxLength": 200,
+                    "type": "string"
+                  },
+                  "kind": {
+                    "const": "excerpt"
+                  }
+                },
+                "required": [
+                  "kind",
+                  "doc",
+                  "excerpt"
+                ],
+                "type": "object"
+              },
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "against": {
+                    "description": "Exact candidate/source text or active ID.",
+                    "maxLength": 200,
+                    "type": "string"
+                  },
+                  "excerpt": {
+                    "maxLength": 200,
+                    "type": "string"
+                  },
+                  "kind": {
+                    "const": "contradiction"
+                  }
+                },
+                "required": [
+                  "kind",
+                  "excerpt",
+                  "against"
+                ],
+                "type": "object"
+              },
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "id": {
+                    "description": "Active trace, story AC or transition ID.",
+                    "pattern": "^(R-(VIS|ARC|CON|BLG|STY)-[0-9]{3}|A-((VIS|ARC|CON|BLG|STY)-[0-9]{3}|INTAKE-I[0-9]{1,2})|ADR-[0-9]{4}|STORY-[0-9]{3}/AC[0-9]{1,2}|transition:[a-z][a-z0-9-]{0,47}/[a-z][a-z0-9_-]{0,31})$",
+                    "type": "string"
+                  },
+                  "kind": {
+                    "const": "missing_id"
+                  }
+                },
+                "required": [
+                  "kind",
+                  "id"
+                ],
+                "type": "object"
+              },
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "check": {
+                    "description": "A currently failing deterministic check ID.",
+                    "maxLength": 40,
+                    "type": "string"
+                  },
+                  "kind": {
+                    "const": "check"
+                  }
+                },
+                "required": [
+                  "kind",
+                  "check"
+                ],
+                "type": "object"
+              }
+            ]
+          },
+          "fix": {
+            "maxLength": 300,
+            "type": "string"
+          },
+          "question_for_user": {
+            "additionalProperties": false,
+            "properties": {
+              "options": {
+                "items": {
+                  "maxLength": 300,
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "maxItems": 6,
+                "minItems": 2,
+                "type": "array",
+                "uniqueItems": true
+              },
+              "proposed_default": {
+                "description": "Exact offered option; the operator has not answered.",
+                "maxLength": 300,
+                "minLength": 1,
+                "type": "string"
+              },
+              "question": {
+                "maxLength": 300,
+                "minLength": 1,
+                "type": "string"
+              },
+              "recommendation_reason": {
+                "description": "Why this option fits this project; separate from impact.",
+                "maxLength": 300,
+                "minLength": 1,
+                "type": "string"
+              },
+              "why": {
+                "description": "Decision impact, in plain English.",
+                "maxLength": 300,
+                "minLength": 1,
+                "type": "string"
+              }
+            },
+            "required": [
+              "question",
+              "why",
+              "options",
+              "proposed_default",
+              "recommendation_reason"
+            ],
+            "type": "object"
+          },
+          "severity": {
+            "enum": [
+              "blocking",
+              "major",
+              "minor"
+            ]
+          }
+        },
+        "required": [
+          "severity",
+          "claim",
+          "evidence"
+        ],
+        "type": "object"
+      },
+      "maxItems": 20,
+      "type": "array"
+    },
+    "lens": {
+      "enum": [
+        "faithfulness",
+        "gaps",
+        "scope",
+        "testability",
+        "prose"
+      ]
+    }
+  },
+  "required": [
+    "lens",
+    "findings"
+  ],
+  "title": "Documentary assurance review",
+  "type": "object"
+}

@@ -1,0 +1,9 @@
+{
+  "source": "handover/research/qwen-target-behaviour-refinement-20261109/project/.qboot/log/calls/20261109T113757-assurance-classification-reviewer-01M701KJ73MVPHPBTB2KR9T8JV.json",
+  "source_sha256": "53112531914494d032c33e6db8044634944818952354c79e4991a75beaf89839",
+  "attempt": 1,
+  "pointer": "/attempts/0/request/response_format/json_schema/schema",
+  "fixture": "crates/qboot-testkit/fixtures/model_wire/assurance-findings-native-with-annotations.json",
+  "fixture_sha256": "ca9115b658599b828bac76b6bf5677b6daefad33957a5f814e227d1aa639944c",
+  "scope": "Exact historical native schema value; no validation constraint changed or server behaviour qualified by this extraction."
+}
