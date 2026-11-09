@@ -1,21 +1,29 @@
 # Expanded M11 implementation sequence
 
-Current source checkpoint: **7e0d53c**. Read [current M11 state](CURRENT-STATE.md) first.
-[Complete CI/native qualification](work-in-progress/assurance-classification-qualification-3/qualification.json) passed on 1,077 unchanged
-inputs: both 531-test core runs, 61 UI and 242 browser checks, 40 current-source
-mutation proofs, and the locally signed 28.14 MiB macOS app with real PDF/DOCX jobs.
-Private surface classifications and two-call question assessment preserve full
-sources, fixed evidence/schema bindings and the unchanged 6,000-token cap.
+Current source checkpoint: **331fa32**. Read [current M11 state](CURRENT-STATE.md) first.
+[Complete CI/native qualification](work-in-progress/scoped-field-qualification-1/qualification.json)
+passed on 1,584 unchanged inputs: both 546-test core runs, all 22 classification
+integrations twice, 61 UI and 242 browser checks. Twenty-nine actual mutations
+failed their runtime controls; 29 prior proof records match unchanged own-source
+bytes. The locally signed 28.47 MiB macOS app passes real PDF/DOCX extraction.
 
-M11 remains open. The latest live classifier reached authoring and two critics,
-then stopped unreviewed when its invalid-evidence retry needed 6,639 tokens.
-Historical parent replay is fixture data, not fresh whole-flow qualification. Next:
-bounded critic correction, complete assurance composition, obligation preservation
-and qualified execution. Accepted Qwen code helpers remain six; whole-feature
-qualification is false; production/typed activation is off; SMTP pilot stays stopped.
+Private classification critics now use source-bound single-field corrections with
+shared original retry limits, preserved claims/severity/evidence kind and exact
+compound replay. Complete requests retain the 6,000-token cap and full normative
+sources. These drafts confer no coverage, proof, promotion, approval or execution.
 
-Older narratives below are historical. They do not supersede the current-state file
-or authorize replaying old commands. No push, merge, tag or new transfer is implied.
+M11 remains open. The fresh classification-only local-Qwen trial passed its author
+and five blind lenses on their first attempts (six live HTTP calls, 71.53s). Parent
+replay is historical fixture data; explicit diagnostic reasoning_effort:none leaves
+production defaults unchanged. No new live correction/question or whole-feature
+success is claimed. Accepted coding helpers remain six; generation/typed activation
+stays off; original SMTP pilot stays stopped.
+
+Next: a labelled live negative calibration and the [assurance composition design](research/assurance-composition-next-unit-20261109.md),
+then applicability/proof, verification modes, qualified execution, plans and sprint
+closure. Typed intake/lifecycle/cited synthesis and whole-feature/platform evidence
+remain. Older narratives below do not supersede current state or authorize replaying
+old commands. No push, merge, tag or refreshed transfer is implied.
 
 Previous verified checkpoint: private feature-assurance proposals and bounded
 command futures pass complete CI in 1666.2s on 812

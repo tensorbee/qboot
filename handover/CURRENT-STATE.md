@@ -1,7 +1,7 @@
 # M11 current state — 9 November 2026
 
-M11 is open. The source files below passed complete CI/native qualification and
-are pinned by the manifest; their local source commit is being recorded.
+M11 is open. Qualified application source: `331fa323e2a2a4cdde7c39575dbf5e0a774c0ea9` (`331fa32`).
+The manifest below pins the exact tested source/tool/evidence bytes.
 Branch: `m11-feature-design-proposals`. Previous qualified source: `7e0d53c`.
 No build, test or model process remains active. No operator question is pending.
 
