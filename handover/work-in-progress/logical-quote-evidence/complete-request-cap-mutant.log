@@ -1,0 +1,23 @@
+   Compiling qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+   Compiling qboot-testkit v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-testkit)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 4.09s
+     Running tests/feature_assurance_proposals.rs (target/debug/deps/feature_assurance_proposals-9d6d3d9aff979cfc)
+
+running 1 test
+test complete_request_budget_includes_custom_author_instructions_before_sending ... FAILED
+
+failures:
+
+---- complete_request_budget_includes_custom_author_instructions_before_sending stdout ----
+
+thread 'complete_request_budget_includes_custom_author_instructions_before_sending' (10570736) panicked at crates/qboot-core/tests/feature_assurance_proposals.rs:549:35:
+called `Result::unwrap_err()` on an `Ok` value: FeatureAssuranceProposed { story: "STORY-001", run_id: "20261109022010-feature_assurance-dfed", path: ".qboot/features/STORY-001/assurance-proposals/20261109022010-feature_assurance-dfed.json", hash: "31e217739ed186ea09ff5ed2c98a7775290a5dfbbbf0ee6db3bedf4e6ac54b27", reviewed: true }
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    complete_request_budget_includes_custom_author_instructions_before_sending
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 8 filtered out; finished in 13.40s
+
+error: test failed, to rerun pass `-p qboot-core --test feature_assurance_proposals`

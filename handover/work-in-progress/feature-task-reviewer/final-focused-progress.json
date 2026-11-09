@@ -1,0 +1,27 @@
+[
+  {
+    "log": "final-feature-controls.log",
+    "exit": 0,
+    "elapsed_seconds": 83.06860320901615
+  },
+  {
+    "log": "final-critic-record-controls.log",
+    "exit": 0,
+    "elapsed_seconds": 11.878697333973832
+  },
+  {
+    "log": "final-schema-mirrors.log",
+    "exit": 0,
+    "elapsed_seconds": 12.920887375017628
+  },
+  {
+    "log": "final-fmt.log",
+    "exit": 0,
+    "elapsed_seconds": 0.5957937499915715
+  },
+  {
+    "log": "final-clippy.log",
+    "exit": 0,
+    "elapsed_seconds": 40.83227508299751
+  }
+]

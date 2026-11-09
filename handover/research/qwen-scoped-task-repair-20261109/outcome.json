@@ -1,0 +1,8 @@
+{
+  "elapsed_ms": 247179,
+  "result": {
+    "error": "the complete request needs 7201 input tokens but this task allows 6000; split the task or its review unit"
+  },
+  "timed_out": false,
+  "workflow": "ProposeFeatureDesign then ProposeFeatureTasks only for a reviewed, question-free, current design; optional ProposeFeatureAssurance from reviewed tasks; no plan approval or code execution"
+}

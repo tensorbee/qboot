@@ -1,0 +1,11 @@
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.11s
+     Running unittests src/lib.rs (target/debug/deps/qboot_core-42371714ff1a0ef5)
+
+running 4 tests
+test review::logical_quote_tests::logical_quotes_preserve_unicode_newlines_and_literal_backslashes ... ok
+test review::logical_quote_tests::a_named_question_never_inherits_other_candidate_literal_fields ... ok
+test review::logical_quote_tests::separate_candidate_and_source_fields_cannot_be_joined_into_a_quote ... ok
+test review::logical_quote_tests::source_values_back_contradictions_but_never_candidate_excerpts ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 525 filtered out; finished in 0.00s
+

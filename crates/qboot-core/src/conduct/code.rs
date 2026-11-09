@@ -359,6 +359,7 @@ impl Engine {
         let verify_cancel = cancel.clone();
         let evidence_cancel = cancel.clone();
         let critique=Some(review::Critique {
+            literal_inputs: None,
             question_reviewer: None,
             question_review:false,
             budget:configuration::budget(client.config().prompt_budget(reviewer.max_tokens),scoped),temperature:project.config_f32("review","critic_temperature",reviewer.temperature),

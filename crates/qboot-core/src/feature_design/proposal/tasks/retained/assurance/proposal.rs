@@ -495,6 +495,7 @@ impl AssuranceInputs<'_, '_, '_, '_, '_> {
             precheck: Box::new(move |v| self.check_assurance(v)),
             verify: Box::new(|_| vec![]),
             critique: Some(Critique {
+                literal_inputs: Some(self.model_inputs()?),
                 question_reviewer: Some(question_reviewer),
                 question_review: true,
                 lenses: LENSES.iter().map(|s| (*s).into()).collect(),
@@ -560,13 +561,15 @@ impl AssuranceInputs<'_, '_, '_, '_, '_> {
         let (inputs, versions) =
             context::inputs_observed_with(project, &author, &params, Some(&slots))?;
         context::require_inputs(project, &ledger.metadata_inputs, &versions)?;
-        Ok(review::contextual_evidence(
+        let mut evidence = review::contextual_evidence(
             &render(value),
             &inputs,
             &self.tasks.design.packet.review_ids(),
             None,
             &ledger.scope,
-        ))
+        );
+        review::augment_literal_evidence(&mut evidence, value, Some(&self.model_inputs()?), None);
+        Ok(evidence)
     }
     fn validate_review(
         &self,
@@ -657,6 +660,7 @@ impl AssuranceInputs<'_, '_, '_, '_, '_> {
                 value,
                 &evidence.inputs,
                 &self.tasks.design.packet.review_ids(),
+                &evidence.source_literals,
             )?;
         }
         Ok(())

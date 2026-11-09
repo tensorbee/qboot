@@ -5,7 +5,7 @@ use serde::{Deserialize, Serialize};
 use serde_json::Value;
 use std::sync::OnceLock;
 
-const RULE: &str = "feature-critic-unit-v1";
+const RULE: &str = "feature-critic-unit-v2";
 const LIMIT: usize = 256 * 1024;
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
@@ -27,6 +27,7 @@ fn refused(message: impl Into<String>) -> CoreError {
 }
 
 impl FeatureCritic {
+    #[cfg(test)]
     pub(crate) fn capture(
         lens: &str,
         call_id: &str,
@@ -34,19 +35,36 @@ impl FeatureCritic {
         artifact: &Value,
         context: &EvidenceContext,
     ) -> Result<Self, CoreError> {
+        Self::capture_for("feature_design", lens, call_id, response, artifact, context)
+    }
+
+    pub(crate) fn capture_for(
+        kind: &str,
+        lens: &str,
+        call_id: &str,
+        response: &Value,
+        artifact: &Value,
+        context: &EvidenceContext,
+    ) -> Result<Self, CoreError> {
+        let schema_name = super::critic_schema(kind);
+        let kinds = if kind == "feature_tasks" {
+            super::LITERAL_EVIDENCE
+        } else {
+            super::DOCUMENT_EVIDENCE
+        };
         static SCHEMAS: OnceLock<Result<qboot_model::SchemaStore, String>> = OnceLock::new();
         let schemas = SCHEMAS
             .get_or_init(|| qboot_model::SchemaStore::builtin().map_err(|e| e.to_string()))
             .as_ref()
             .map_err(refused)?;
         let schema = schemas
-            .bundled("review_findings")
+            .bundled(schema_name)
             .ok_or_else(|| refused("the review schema is missing"))?;
         if call_id.is_empty()
             || call_id.len() > 160
             || response["lens"].as_str() != Some(lens)
             || schemas
-                .validate("review_findings", response)
+                .validate(schema_name, response)
                 .is_none_or(|issues| !issues.is_empty())
         {
             return Err(refused(
@@ -55,7 +73,7 @@ impl FeatureCritic {
         }
         for finding in response["findings"].as_array().into_iter().flatten() {
             let evidence = &finding["evidence"];
-            if !super::DOCUMENT_EVIDENCE.contains(&evidence["kind"].as_str().unwrap_or_default())
+            if !kinds.contains(&evidence["kind"].as_str().unwrap_or_default())
                 || crate::evidence::verify(evidence, context) != crate::evidence::Verdict::Verified
             {
                 return Err(refused(
@@ -71,7 +89,10 @@ impl FeatureCritic {
             lens: lens.into(),
             call_id: call_id.into(),
             artifact_hash: super::artifact_hash(artifact),
-            inputs_hash: crate::hash::sha256_hex(context.inputs.as_bytes()),
+            inputs_hash: crate::hash::sha256_hex(
+                &serde_json::to_vec(&(&context.inputs, &context.source_literals))
+                    .map_err(|e| refused(e.to_string()))?,
+            ),
             response_hash: super::artifact_hash(response),
             schema_hash: super::artifact_hash(schema),
             rule: RULE.into(),
@@ -85,12 +106,31 @@ impl FeatureCritic {
         artifact: &Value,
         context: &EvidenceContext,
     ) -> Result<(), CoreError> {
+        self.require_stage_passing("feature_design", lens, artifact, context)
+    }
+
+    pub(crate) fn require_task_passing(
+        &self,
+        lens: &str,
+        artifact: &Value,
+        context: &EvidenceContext,
+    ) -> Result<(), CoreError> {
+        self.require_stage_passing("feature_tasks", lens, artifact, context)
+    }
+
+    fn require_stage_passing(
+        &self,
+        kind: &str,
+        lens: &str,
+        artifact: &Value,
+        context: &EvidenceContext,
+    ) -> Result<(), CoreError> {
         if self.response_json.len() > LIMIT {
             return Err(refused("the retained response exceeds its byte limit"));
         }
         let response = serde_json::from_str(&self.response_json)
             .map_err(|e| refused(format!("invalid retained JSON: {e}")))?;
-        if &Self::capture(lens, &self.call_id, &response, artifact, context)? != self {
+        if &Self::capture_for(kind, lens, &self.call_id, &response, artifact, context)? != self {
             return Err(refused(
                 "the recorded response or original bindings changed",
             ));
@@ -127,6 +167,7 @@ mod tests {
 
     fn context() -> EvidenceContext {
         EvidenceContext {
+            source_literals: Vec::new(),
             docs: vec![(
                 "artifact".into(),
                 "The library adds two integers with checked overflow.".into(),
@@ -141,6 +182,73 @@ mod tests {
     fn artifact() -> Value {
         json!({"summary":"The library adds two integers with checked overflow."})
     }
+    #[test]
+    fn retained_inputs_bind_exact_logical_source_values_without_changing_rendered_text() {
+        let mut context = context();
+        context
+            .source_literals
+            .push("Use the \"cargo test\" invocation.".into());
+        let response = json!({"lens":"faithfulness","findings":[]});
+        let record = FeatureCritic::capture(
+            "faithfulness",
+            "logical-source-call",
+            &response,
+            &artifact(),
+            &context,
+        )
+        .unwrap();
+        record
+            .require_passing("faithfulness", &artifact(), &context)
+            .unwrap();
+        let rendered = context.inputs.clone();
+        context.source_literals[0] = "Use a different invocation.".into();
+        assert_eq!(context.inputs, rendered);
+        assert!(
+            record
+                .require_passing("faithfulness", &artifact(), &context)
+                .is_err()
+        );
+    }
+
+    #[test]
+    fn task_replay_uses_the_engine_stage_schema_not_the_recorded_schema_hash() {
+        let response = json!({"lens":"faithfulness","findings":[]});
+        let context = context();
+        let artifact = artifact();
+        let tasks = FeatureCritic::capture_for(
+            "feature_tasks",
+            "faithfulness",
+            "task-call",
+            &response,
+            &artifact,
+            &context,
+        )
+        .unwrap();
+        tasks
+            .require_task_passing("faithfulness", &artifact, &context)
+            .unwrap();
+        assert!(
+            tasks
+                .require_passing("faithfulness", &artifact, &context)
+                .is_err()
+        );
+        let generic =
+            FeatureCritic::capture("faithfulness", "task-call", &response, &artifact, &context)
+                .unwrap();
+        assert!(
+            generic
+                .require_task_passing("faithfulness", &artifact, &context)
+                .is_err()
+        );
+        let mut substituted = tasks;
+        substituted.schema_hash = generic.schema_hash;
+        assert!(
+            substituted
+                .require_task_passing("faithfulness", &artifact, &context)
+                .is_err()
+        );
+    }
+
     #[test]
     fn retained_passes_bind_the_complete_response_candidate_inputs_and_protocol() {
         let response = json!({"lens":"faithfulness","findings":[]});

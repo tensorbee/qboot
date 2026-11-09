@@ -1,0 +1,240 @@
+{
+  "comparison": "Exact RGB comparison to Git HEAD; all original bytes retained. Diagnostic crops do not change assertions, masks or tolerances.",
+  "images": [
+    {
+      "path": "app/e2e/__screenshots__/sources.spec.ts/source-docx-large.png",
+      "size": [
+        1440,
+        900
+      ],
+      "changed_bbox": [
+        273,
+        304,
+        732,
+        412
+      ],
+      "changed_row_bands": [
+        [
+          304,
+          313
+        ],
+        [
+          401,
+          411
+        ]
+      ]
+    },
+    {
+      "path": "app/e2e/__screenshots__/sources.spec.ts/source-docx-small.png",
+      "size": [
+        1024,
+        700
+      ],
+      "changed_bbox": [
+        89,
+        299,
+        548,
+        412
+      ],
+      "changed_row_bands": [
+        [
+          299,
+          317
+        ],
+        [
+          401,
+          411
+        ]
+      ]
+    },
+    {
+      "path": "app/e2e/__screenshots__/sources.spec.ts/source-managed-history-small.png",
+      "size": [
+        1024,
+        700
+      ],
+      "changed_bbox": [
+        89,
+        332,
+        548,
+        445
+      ],
+      "changed_row_bands": [
+        [
+          332,
+          350
+        ],
+        [
+          434,
+          444
+        ]
+      ]
+    },
+    {
+      "path": "app/e2e/__screenshots__/sources.spec.ts/source-partial-large.png",
+      "size": [
+        1440,
+        900
+      ],
+      "changed_bbox": [
+        272,
+        299,
+        732,
+        412
+      ],
+      "changed_row_bands": [
+        [
+          299,
+          317
+        ],
+        [
+          401,
+          411
+        ]
+      ]
+    },
+    {
+      "path": "app/e2e/__screenshots__/sources.spec.ts/source-partial-small.png",
+      "size": [
+        1024,
+        700
+      ],
+      "changed_bbox": [
+        88,
+        299,
+        548,
+        412
+      ],
+      "changed_row_bands": [
+        [
+          299,
+          317
+        ],
+        [
+          401,
+          411
+        ]
+      ]
+    },
+    {
+      "path": "app/e2e/__screenshots__/sources.spec.ts/source-pdf-large.png",
+      "size": [
+        1440,
+        900
+      ],
+      "changed_bbox": [
+        273,
+        299,
+        732,
+        412
+      ],
+      "changed_row_bands": [
+        [
+          299,
+          317
+        ],
+        [
+          401,
+          411
+        ]
+      ]
+    },
+    {
+      "path": "app/e2e/__screenshots__/sources.spec.ts/source-pdf-small.png",
+      "size": [
+        1024,
+        700
+      ],
+      "changed_bbox": [
+        89,
+        299,
+        548,
+        412
+      ],
+      "changed_row_bands": [
+        [
+          299,
+          317
+        ],
+        [
+          401,
+          411
+        ]
+      ]
+    },
+    {
+      "path": "app/e2e/__screenshots__/sources.spec.ts/source-readonly-large.png",
+      "size": [
+        1440,
+        900
+      ],
+      "changed_bbox": [
+        273,
+        408,
+        732,
+        521
+      ],
+      "changed_row_bands": [
+        [
+          408,
+          426
+        ],
+        [
+          510,
+          520
+        ]
+      ]
+    },
+    {
+      "path": "app/e2e/__screenshots__/sources.spec.ts/source-readonly-small.png",
+      "size": [
+        1024,
+        700
+      ],
+      "changed_bbox": [
+        89,
+        408,
+        548,
+        521
+      ],
+      "changed_row_bands": [
+        [
+          408,
+          426
+        ],
+        [
+          510,
+          520
+        ]
+      ]
+    },
+    {
+      "path": "app/e2e/__screenshots__/sources.spec.ts/source-scan-small.png",
+      "size": [
+        1024,
+        700
+      ],
+      "changed_bbox": [
+        88,
+        304,
+        548,
+        412
+      ],
+      "changed_row_bands": [
+        [
+          304,
+          313
+        ],
+        [
+          401,
+          411
+        ]
+      ]
+    }
+  ],
+  "visual_review": "Both contact sheets inspected: all20 changed bands across10 Sources PNGs are source-version hash glyphs in selector/metadata rows. Original expected/actual/RGB-difference images retained. Surrounding labels, extracted content, layout and controls unchanged; no masks, assertions or tolerances changed.",
+  "contact_sheet_sha256": {
+    "source-baseline-contact-1.png": "bb63c2e3aafd20a4d327b623993525b39b1c6c18c0e643dff555a97ba9aaa0b6",
+    "source-baseline-contact-2.png": "b92d71adbdbb8344b25a47363aad0d17b974b8e551d22e81c2d2adafbd66a694"
+  }
+}

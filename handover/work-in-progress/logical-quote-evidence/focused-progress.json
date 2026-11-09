@@ -1,0 +1,17 @@
+[
+  {
+    "log": "logical-unit-controls.log",
+    "exit": 0,
+    "elapsed_seconds": 16.41989979200298
+  },
+  {
+    "log": "critic-record-controls.log",
+    "exit": 0,
+    "elapsed_seconds": 0.16898099999525584
+  },
+  {
+    "log": "feature-controls.log",
+    "exit": 0,
+    "elapsed_seconds": 85.55373200000031
+  }
+]

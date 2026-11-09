@@ -215,6 +215,17 @@ not retried until they become passing. Derive any check evidence from that exact
 response/candidate/unit, never another question or an earlier response. Literal
 admission is not proof of semantic correctness or review completeness.
 
+Feature design/task/assurance reviews also locate exact logical string fields of
+the engine-owned candidate and structured source packet. JSON escaping is a
+representation, not a change to quoted field content. Keep each field as a separate
+lookup surface; never unescape arbitrary document text, join neighbouring fields,
+normalise case/Unicode or use fuzzy matching. Source values can support only the
+source side of contradiction evidence, never a candidate excerpt. Named question
+units expose only that original candidate pointer. Preserve the existing allowed
+whitespace normalisation and evidence-length checks. Retained whole-feature critic
+records bind these source views with the rendered inputs and a versioned rule;
+replay reconstructs the same original views. Request text and budgets are unchanged.
+
 ### 5.2 Lenses
 
 Each critique call applies one lens with its own short instruction block in the

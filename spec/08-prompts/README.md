@@ -107,6 +107,9 @@ time to the schema and validator of the role that authored the artifact.
 | `assurance-repairer.md` | Bounded correction of assurance drafts from complete sources and the exact failure digest; no policy or execution authority | feature_assurance |
 | `assurance-reviewer.md` | Blind assurance and named-question review with complete sources and literal evidence | review_findings / question_assessment |
 | `feature-designer.md` | Proposes a feature LLD from an exact approved-story packet, without changing approval or execution state | feature_design |
+| `feature-task-planner.md` | Plans feature microtasks from the complete retained design and source packet without duplicated legacy context slots | task_cards |
+| `feature-task-repairer.md` | Repairs bounded feature task plans with complete inputs, candidate, failures and history | task_cards |
+| `feature-task-reviewer.md` | Reviews proposed feature tasks with complete sources, exact test ownership and planning-only evidence | feature_task_findings |
 | `reviewer.md` | Reviews any artifact through one lens per call, blind, with checkable evidence (spec/15 §5) | review_findings |
 | `repairer.md` | Fixes an artifact from a failure digest or verified findings (spec/15 §3.2) | the author's schema |
 | `story-splitter.md` | Epics and stories from approved layers | story_set |

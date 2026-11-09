@@ -764,6 +764,9 @@ pub type Render<'a> = Box<dyn Fn(&serde_json::Value) -> Vec<RenderedDoc> + Send 
 /// The reviewer calls for one artifact kind (spec/15 §5).
 pub struct Critique<'a> {
     pub reviewer: Prompt,
+    /// Exact structured feature source slot, for logical (not serialization) quotes.
+    /// Legacy plain-text review does not infer or unescape structured sources.
+    pub literal_inputs: Option<serde_json::Value>,
     /// Optional complete instructions for a separately scoped question unit.
     pub question_reviewer: Option<Prompt>,
     /// Explicit packet mode requests a narrow semantic task in existing lenses.
@@ -841,6 +844,7 @@ pub fn evidence_context(
     };
     let texts: Vec<(String, String)> = docs.iter().map(|d| (d.name.clone(), d.text())).collect();
     EvidenceContext {
+        source_literals: Vec::new(),
         cited: texts.iter().flat_map(|(_, t)| ids(t)).collect(),
         docs: texts,
         active_ids: active_ids.clone(),
@@ -879,6 +883,50 @@ pub(crate) fn contextual_evidence(
     context
 }
 
+/// Add exact JSON string values without decoding arbitrary document text.
+/// Feature renderers have one named document per whole-candidate/question unit.
+/// Each value remains a separate lookup surface, preventing cross-field quotes.
+pub(crate) fn augment_literal_evidence(
+    context: &mut EvidenceContext,
+    artifact: &serde_json::Value,
+    inputs: Option<&serde_json::Value>,
+    question_path: Option<&str>,
+) {
+    fn strings(value: &serde_json::Value) -> Vec<String> {
+        let mut result = Vec::new();
+        let mut pending = vec![value];
+        while let Some(value) = pending.pop() {
+            match value {
+                serde_json::Value::String(text) => result.push(text.clone()),
+                serde_json::Value::Array(rows) => pending.extend(rows.iter().rev()),
+                serde_json::Value::Object(fields) => pending.extend(fields.values().rev()),
+                _ => {}
+            }
+        }
+        result
+    }
+    let names: std::collections::BTreeSet<_> =
+        context.docs.iter().map(|(name, _)| name.clone()).collect();
+    if names.len() == 1 {
+        let selected = match question_path {
+            Some(path) => artifact.pointer(path),
+            None => Some(artifact),
+        };
+        if let Some(selected) = selected {
+            for name in names {
+                context.docs.extend(
+                    strings(selected)
+                        .into_iter()
+                        .map(|text| (name.clone(), text)),
+                );
+            }
+        }
+    }
+    if let Some(inputs) = inputs {
+        context.source_literals = strings(inputs);
+    }
+}
+
 pub(crate) fn question_documents(
     artifact: &serde_json::Value,
     path: &str,
@@ -896,6 +944,16 @@ pub(crate) fn question_documents(
 /// Evidence kinds valid per artifact (spec/15 §5.1 "Valid for"); `check` is
 /// valid for any artifact.
 pub const DOCUMENT_EVIDENCE: &[&str] = &["excerpt", "contradiction", "missing_id", "check"];
+/// Proposed task plans have no executed checks; missing clauses use literal sources.
+pub const LITERAL_EVIDENCE: &[&str] = &["excerpt", "contradiction"];
+
+fn critic_schema(kind: &str) -> &'static str {
+    if kind == "feature_tasks" {
+        "feature_task_findings"
+    } else {
+        "review_findings"
+    }
+}
 pub const DIAGRAM_EVIDENCE: &[&str] = &["contradiction", "missing_id", "check"];
 pub const ANALYSIS_EVIDENCE: &[&str] = &["contradiction", "check"];
 
@@ -922,6 +980,14 @@ pub fn lens_instructions(lens: &str) -> &'static str {
             "Is the language clear, direct and appropriate for this document's audience? Use consistent project terminology. Cite concrete passages with vague, misleading, repetitive or unnecessarily complex prose and suggest a correction. Preserve identifiers, quotations, numbers, negation, obligations and exceptions. Distinguish proposed, implemented, verified and approved claims. Style preferences are minor/advisory; unsupported completion claims, changed meaning and ambiguous contractual behaviour can block. Do not invent project facts or universal punctuation bans. For operator questions, check plain English, one decision, useful distinct choices, an explained recommendation and the ability to write a different answer. A recommendation must preserve approved intent and must not silently resolve an ambiguity."
         }
         _ => "",
+    }
+}
+
+fn stage_lens_instructions(kind: &str, lens: &str) -> &'static str {
+    if kind == "feature_tasks" && lens == "prose" {
+        "Review task prose for the implementer: clear, complete plain English and consistent project terms. Preserve signatures, test identities, citations, numbers, negation, duties and exceptions. Flag misleading completion/approval claims or changed contract meaning. Style preferences stay advisory; no invented facts or blanket punctuation rules."
+    } else {
+        lens_instructions(lens)
     }
 }
 
@@ -1005,7 +1071,10 @@ async fn critique_lens(
     let params = Params {
         values: vec![
             ("lens", lens.to_string()),
-            ("lens_instructions", lens_instructions(lens).to_string()),
+            (
+                "lens_instructions",
+                stage_lens_instructions(spec.kind, lens).to_string(),
+            ),
             ("artifact_kind", c.artifact_kind.clone()),
             ("project_name", spec.project_name.clone()),
             ("layer", spec.scope.clone()),
@@ -1065,7 +1134,7 @@ async fn critique_lens(
             if assessed {
                 "question_assessment"
             } else {
-                "review_findings"
+                critic_schema(spec.kind)
             }
             .into(),
         ),
@@ -1195,7 +1264,8 @@ async fn critique_lens(
         .collect();
     found.extend(derived);
     let feature_critic = if feature_kind(spec.kind) && question_path.is_none() {
-        Some(FeatureCritic::capture(
+        Some(FeatureCritic::capture_for(
+            spec.kind,
             lens,
             &r.call_id.0,
             &r.value,
@@ -1543,13 +1613,21 @@ pub async fn run(
                 {
                     report(ReviewState::Critique, n + 1, 0);
                     let docs = (c.render)(&current);
-                    let ctx = contextual_evidence(
+                    let mut ctx = contextual_evidence(
                         &docs,
                         &spec.inputs,
                         &c.active_ids,
                         c.in_scope.as_ref(),
                         &spec.scope,
                     );
+                    if feature_kind(spec.kind) {
+                        augment_literal_evidence(
+                            &mut ctx,
+                            &current,
+                            c.literal_inputs.as_ref(),
+                            None,
+                        );
+                    }
                     let mut found = Vec::new();
                     let mut assessments = Vec::new();
                     let mut feature_critics = Vec::new();
@@ -1576,6 +1654,16 @@ pub async fn run(
                             .map(|docs| evidence_context(docs, &spec.inputs, &c.active_ids));
                         if let (Some(evidence), Some(scope)) = (&mut scoped_evidence, &c.in_scope) {
                             evidence.in_scope = scope.clone();
+                        }
+                        if feature_kind(spec.kind)
+                            && let Some(evidence) = &mut scoped_evidence
+                        {
+                            augment_literal_evidence(
+                                evidence,
+                                &current,
+                                c.literal_inputs.as_ref(),
+                                question_path.as_deref(),
+                            );
                         }
                         match critique_lens(
                             client,
@@ -1811,7 +1899,7 @@ pub async fn run(
         }
         let slots = ReviewSlots {
             inputs: spec.inputs.clone(),
-            artifact: if spec.kind == "feature_assurance" {
+            artifact: if matches!(spec.kind, "feature_assurance" | "feature_tasks") {
                 current.to_string()
             } else {
                 serde_json::to_string_pretty(&current).unwrap_or_default()
@@ -1896,7 +1984,13 @@ pub async fn run(
             }
             Err(e) => {
                 report(ReviewState::Escalate, n, failing);
-                ledger.stop = Some(StopReason::ModelFailure);
+                ledger.stop = Some(
+                    if matches!(e, qboot_model::ModelError::InputBudget { .. }) {
+                        StopReason::TooLarge
+                    } else {
+                        StopReason::ModelFailure
+                    },
+                );
                 ledger
                     .notes
                     .push(format!("model error: {e} ({})", e.code()));
@@ -2019,6 +2113,123 @@ mod tests {
         assert_eq!(
             text,
             "1. interviewer (failed): first draft · 2 failing · sig 01234567"
+        );
+    }
+}
+
+#[cfg(test)]
+#[allow(clippy::unwrap_used)]
+mod logical_quote_tests {
+    use super::*;
+    use serde_json::{Value, json};
+
+    fn context(artifact: &Value, inputs: &Value, path: Option<&str>) -> EvidenceContext {
+        let selected = match path {
+            Some(path) => artifact.pointer(path).cloned().unwrap_or(Value::Null),
+            None => artifact.clone(),
+        };
+        let docs = vec![RenderedDoc {
+            name: "candidate".into(),
+            head: String::new(),
+            sections: vec![selected.to_string()],
+        }];
+        let mut context = evidence_context(&docs, &inputs.to_string(), &Default::default());
+        augment_literal_evidence(&mut context, artifact, Some(inputs), path);
+        context
+    }
+    fn excerpt(text: &str) -> Value {
+        json!({"kind":"excerpt","doc":"candidate","excerpt":text})
+    }
+
+    #[test]
+    fn logical_quotes_preserve_unicode_newlines_and_literal_backslashes() {
+        let text = "Say \"café\".\nThen continue.";
+        let value = json!({"text":text,"literal":r"Keep literal \n bytes."});
+        let c = context(&value, &json!({}), None);
+        assert_eq!(
+            crate::evidence::verify(&excerpt(text), &c),
+            Verdict::Verified
+        );
+        assert_eq!(
+            crate::evidence::verify(&excerpt("Say \"café\". Then continue."), &c),
+            Verdict::Verified
+        );
+        assert_eq!(
+            crate::evidence::verify(&excerpt(r"Keep literal \n bytes."), &c),
+            Verdict::Verified
+        );
+        for invented in [
+            "Say \"cafe\". Then continue.",
+            "Say \"CAFÉ\". Then continue.",
+            "Keep literal \n bytes.",
+        ] {
+            assert!(
+                matches!(
+                    crate::evidence::verify(&excerpt(invented), &c),
+                    Verdict::Dropped(_)
+                ),
+                "{invented:?}"
+            );
+        }
+    }
+
+    #[test]
+    fn source_values_back_contradictions_but_never_candidate_excerpts() {
+        let candidate = r"Keep literal \n bytes.";
+        let source = r"Keep source \n bytes.";
+        let c = context(&json!({"text":candidate}), &json!({"text":source}), None);
+        assert!(matches!(
+            crate::evidence::verify(&excerpt(source), &c),
+            Verdict::Dropped(_)
+        ));
+        let mut pair = json!({"kind":"contradiction","excerpt":candidate,"against":source});
+        assert_eq!(crate::evidence::verify(&pair, &c), Verdict::Verified);
+        pair["against"] = "Keep source \n bytes.".into();
+        assert!(
+            matches!(crate::evidence::verify(&pair, &c), Verdict::Dropped(_)),
+            "do not unescape arbitrary source text"
+        );
+    }
+
+    #[test]
+    fn separate_candidate_and_source_fields_cannot_be_joined_into_a_quote() {
+        let c = context(
+            &json!({"a":"First field ends","b":"Second field starts"}),
+            &json!({"a":"Required clause ends","b":"Other clause starts"}),
+            None,
+        );
+        assert!(matches!(
+            crate::evidence::verify(&excerpt("First field ends Second field starts"), &c),
+            Verdict::Dropped(_)
+        ));
+        let pair = json!({"kind":"contradiction","excerpt":"First field ends","against":"Required clause ends Other clause starts"});
+        assert!(matches!(
+            crate::evidence::verify(&pair, &c),
+            Verdict::Dropped(_)
+        ));
+    }
+
+    #[test]
+    fn a_named_question_never_inherits_other_candidate_literal_fields() {
+        let value = json!({"questions":[{"question":"Use the \"first\" policy?"},{"question":"Use the \"second\" policy?"}],"summary":"Other \"unscoped\" content."});
+        let c = context(&value, &json!({}), Some("/questions/0"));
+        assert_eq!(
+            crate::evidence::verify(&excerpt("Use the \"first\" policy?"), &c),
+            Verdict::Verified
+        );
+        for outside in ["Use the \"second\" policy?", "Other \"unscoped\" content."] {
+            assert!(matches!(
+                crate::evidence::verify(&excerpt(outside), &c),
+                Verdict::Dropped(_)
+            ));
+        }
+        let unavailable = context(&value, &json!({}), Some("/questions/9"));
+        assert!(
+            matches!(
+                crate::evidence::verify(&excerpt("Use the \"first\" policy?"), &unavailable),
+                Verdict::Dropped(_)
+            ),
+            "an absent pointer must not fall back to the whole artifact"
         );
     }
 }

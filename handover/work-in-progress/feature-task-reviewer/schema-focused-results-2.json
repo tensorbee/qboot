@@ -1,0 +1,12 @@
+[
+  {
+    "log": "critic-record-controls-2.log",
+    "exit": 0,
+    "elapsed_seconds": 20.10706058400683
+  },
+  {
+    "log": "schema-feature-controls-2.log",
+    "exit": 0,
+    "elapsed_seconds": 66.94466133300739
+  }
+]

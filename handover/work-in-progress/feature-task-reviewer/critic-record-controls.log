@@ -1,0 +1,32 @@
+   Compiling qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+error[E0061]: this function takes 6 arguments but 5 arguments were supplied
+   --> crates/qboot-core/src/review/feature_critic.rs:186:21
+    |
+186 |         let tasks = FeatureCritic::capture_for(
+    |                     ^^^^^^^^^^^^^^^^^^^^^^^^^^
+...
+189 |             &response,
+    |             --------- argument #3 of type `&str` is missing
+    |
+note: associated function defined here
+   --> crates/qboot-core/src/review/feature_critic.rs:41:19
+    |
+ 41 |     pub(crate) fn capture_for(
+    |                   ^^^^^^^^^^^
+...
+ 44 |         call_id: &str,
+    |         -------------
+help: provide the argument
+    |
+186 ~         let tasks = FeatureCritic::capture_for(
+187 +             "feature_tasks",
+188 +             "task-call",
+189 +             /* &str */,
+190 +             &artifact,
+191 +             &response,
+192 +             &context,
+193 +         )
+    |
+
+For more information about this error, try `rustc --explain E0061`.
+error: could not compile `qboot-core` (lib test) due to 1 previous error

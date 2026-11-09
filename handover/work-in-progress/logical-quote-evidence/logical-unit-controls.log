@@ -1,0 +1,14 @@
+   Compiling qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+   Compiling qboot-testkit v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-testkit)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 13.92s
+     Running unittests src/lib.rs (target/debug/deps/qboot_core-42371714ff1a0ef5)
+
+running 5 tests
+test review::logical_quote_tests::logical_quotes_preserve_unicode_newlines_and_literal_backslashes ... ok
+test review::logical_quote_tests::a_named_question_never_inherits_other_candidate_literal_fields ... ok
+test review::logical_quote_tests::separate_candidate_and_source_fields_cannot_be_joined_into_a_quote ... ok
+test review::logical_quote_tests::source_values_back_contradictions_but_never_candidate_excerpts ... ok
+test review::feature_critic::tests::retained_inputs_bind_exact_logical_source_values_without_changing_rendered_text ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 524 filtered out; finished in 0.04s
+

@@ -1,0 +1,21 @@
+{
+  "scope": "Fresh synthetic actual-Engine literal-only task-review control; not whole-feature qualification",
+  "elapsed_ms": 312516,
+  "model_calls": 10,
+  "request_attempts": 13,
+  "source_inputs_checked": 487,
+  "source_unchanged": true,
+  "result": "All five LLD reviews passed at attempt1; task precheck errors repaired; faithfulness passed; gaps stopped unreviewed after three invalid source-only excerpt attempts. Assurance not reached.",
+  "independent_assessment": {
+    "design": "All three in-range, checked-overflow and unchecked-overflow test intentions remain in the initial accepted design. No harmful deletion occurred in this run. Effective verification variants are still not specified.",
+    "task_precheck": "Eight mechanical boundary errors were rejected; Qwen repaired them without manual target or task edits.",
+    "critic_schema": "Actual scoped task requests carry the engine-bound feature_task_findings schema. Qwen no longer emits missing_id in these units, but source-only excerpts fail the unchanged artifact-first verifier.",
+    "prompt_defect": "The new prompt incorrectly invited source-only excerpt evidence. Legacy admission requires an artifact excerpt, with an optional source quote as the contradiction against value. Preserve this failure; correct the prompt and schema descriptions without broadening evidence admission.",
+    "meaning": "The gaps call reports absent configuration evidence; literal admission did not complete, so no semantic acceptance or improved prose quality is established."
+  },
+  "manual_generated_artifact_edits": false,
+  "assurance_prompt_exercised": false,
+  "Qwen_helper_accepted_count": 6,
+  "Qwen_whole_feature_qualified": false,
+  "M11_complete": false
+}

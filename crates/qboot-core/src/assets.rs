@@ -28,6 +28,18 @@ pub const PROMPTS: &[(&str, &str)] = &[
         include_str!("../../../assets/prompts/feature-designer.md"),
     ),
     (
+        "feature-task-planner.md",
+        include_str!("../../../assets/prompts/feature-task-planner.md"),
+    ),
+    (
+        "feature-task-repairer.md",
+        include_str!("../../../assets/prompts/feature-task-repairer.md"),
+    ),
+    (
+        "feature-task-reviewer.md",
+        include_str!("../../../assets/prompts/feature-task-reviewer.md"),
+    ),
+    (
         "implementer.md",
         include_str!("../../../assets/prompts/implementer.md"),
     ),

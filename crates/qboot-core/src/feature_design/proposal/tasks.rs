@@ -2,10 +2,15 @@
 //! does not promote an LLD, allocate task IDs, approve a plan or execute code.
 use super::*;
 use crate::planning::artifacts::TaskCards;
+mod model_inputs;
 mod retained;
 pub use retained::{AssuranceInputs, AssuranceProposal, RetainedAssurance, RetainedTasks};
 
-const GUIDANCE: &str = "\nPlan code microtasks from the retained feature design and all supplied approved sources. The retained design is reviewed draft input, not operator approval. Assign the union of the approved story tests and the design test_intentions exactly once, retaining each name and covers array. Do not replace approved tests with newly invented names. One observable behaviour per task; at most 150 changed lines or the lower project limit. Use only earlier temporary task keys for dependencies within this proposal. No inherited TASK IDs establish completion. Declare both implementation files and the test destinations needed for red-first execution. List each existing write target in context_files; give source-bound literal edit_scope spans when a whole existing file would exceed the input budget. Never invent excerpts, source hashes, context files, approved signatures or guard passes. Security/workflow duties, skills and guard classification still need the separate plan-assurance gate. Unresolved decisions must be reported through a fully framed reviewer question; this draft cannot decide new policy. Use complete, plain-English sentences and preserve meaning and citations.";
+const GUIDANCE: &str = "\nUse all approved sources and the retained design, a reviewed draft without approval. Assign every approved-story/design test exactly once with its name and covers unchanged. One observable behaviour per task; at most 150 changed lines or the lower project limit. Depend only on earlier temporary task keys; inherited TASK IDs prove no completion. Declare implementation and test destinations. Existing writes need observed context; use literal source-bound edit_scope spans if the whole file exceeds the budget. Never invent sources, hashes, context, signatures or guard passes. Skill selection, security/workflow duties and guard classification need the separate assurance gate. Raise unresolved behaviour/policy decisions as fully framed reviewer questions. Use complete plain-English sentences, preserving meaning and citations.";
+
+const REVIEW_GUIDANCE: &str = "\nUse all original inputs; approved sources govern, draft/review/observation is not approval. One behaviour, at most 150 changed lines or the lower limit, every AC in behaviour, exact tests/covers once, code/test paths and earlier temporary dependencies. Existing writes need observed context/literal edit bounds; new: outputs are not inputs. No invented facts/hashes/signatures/guard passes, new policy or approval/execution. Frame unresolved decisions fully.";
+
+const REPAIR_GUIDANCE: &str = "\nFix reported plan defects only. Read all original inputs, candidate, failures and history; do not repeat failed changes. Preserve passing behaviour, exact contracts and every test name/covers. One behaviour per task; at most 150 changed lines or the lower project limit. Keep code and test destinations. Absent outputs need new:<path>; existing context must be observed. Use earlier temporary dependencies only. Never invent sources, hashes, context or signatures, decide new policy, or claim execution/approval. Flag unsettled decisions for the reviewer. Assurance remains a separate gate. Return the whole plan in complete plain English, preserving meaning and citations.";
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
@@ -16,6 +21,7 @@ pub struct FeatureTaskProposal {
     pub design_path: String,
     pub design_hash: String,
     pub inputs: Value,
+    pub model_inputs: Value,
     pub candidate: Option<Value>,
     pub ledger: Ledger,
     pub blockers: Vec<String>,
@@ -67,6 +73,13 @@ impl RetainedDraft<'_, '_, '_> {
             "authority":"Reviewed draft input only. No approved feature plan, skill selection, guard classification or permission to execute is established. Prior critic verdicts are deliberately excluded."
         }))
     }
+    /// Complete normative inputs with duplicate engine indexes omitted, never text.
+    pub fn task_model_inputs(&self) -> Result<Value, CoreError> {
+        let result = model_inputs::project(&self.task_inputs()?, &self.packet.owner().id)?;
+        self.require_current()?;
+        Ok(result)
+    }
+
     fn line_limit(&self) -> u32 {
         self.packet
             .owner()
@@ -84,17 +97,17 @@ impl RetainedDraft<'_, '_, '_> {
             ],
         }
         .with_project(project);
-        let mut author = Prompt::load(&project.root, "task-carder")?;
-        if author.role != "task-carder" || author.schema.as_deref() != Some("task_cards") {
+        let mut author = Prompt::load(&project.root, "feature-task-planner")?;
+        if author.role != "feature-task-planner" || author.schema.as_deref() != Some("task_cards") {
             return Err(fail(
-                "feature task planning must retain the task-carder role and task_cards schema",
+                "feature task planning must retain the feature-task-planner role and task_cards schema",
             ));
         }
         author.require_review_inputs();
         mandatory(&mut author);
         author.system.push_str(GUIDANCE);
         let slots = ReviewSlots {
-            inputs: serde_json::to_string_pretty(&self.task_inputs()?)
+            inputs: serde_json::to_string(&self.task_model_inputs()?)
                 .map_err(|e| fail(e.to_string()))?,
             ..Default::default()
         };
@@ -309,16 +322,30 @@ impl RetainedDraft<'_, '_, '_> {
         let (inputs, versions) =
             context::inputs_observed_with(project, &author, &params, Some(&slots))?;
         context::merge_inputs(&mut metadata, versions)?;
-        let mut repairer = Prompt::load(&project.root, "repairer")?;
+        let mut repairer = Prompt::load(&project.root, "feature-task-repairer")?;
+        if repairer.role != "feature-task-repairer"
+            || repairer.schema.as_deref() != Some("task_cards")
+        {
+            return Err(fail(
+                "feature task repair must retain its role and task_cards schema",
+            ));
+        }
         repairer.require_review_inputs();
         repairer.require_repair_context();
         mandatory(&mut repairer);
-        repairer.system.push_str(GUIDANCE);
-        let mut reviewer = Prompt::load(&project.root, "reviewer")?;
+        repairer.system.push_str(REPAIR_GUIDANCE);
+        let mut reviewer = Prompt::load(&project.root, "feature-task-reviewer")?;
+        if reviewer.role != "feature-task-reviewer"
+            || reviewer.schema.as_deref() != Some("feature_task_findings")
+        {
+            return Err(fail(
+                "feature task review must retain its role and findings schema",
+            ));
+        }
         reviewer.require_review_inputs();
         reviewer.require_review_artifact();
         mandatory(&mut reviewer);
-        reviewer.system.push_str(GUIDANCE);
+        reviewer.system.push_str(REVIEW_GUIDANCE);
         for prompt in [&repairer, &reviewer] {
             context::merge_inputs(
                 &mut metadata,
@@ -349,13 +376,14 @@ impl RetainedDraft<'_, '_, '_> {
             },
             budget,
             repair_budget: client.config().prompt_budget(repairer.max_tokens),
-            input_limit: None,
+            input_limit: Some(6000),
             repair_temperature: repairer.temperature,
             repairer,
             inputs,
             precheck: Box::new(move |v| self.check_tasks(v)),
             verify: Box::new(|_| vec![]),
             critique: Some(Critique {
+                literal_inputs: Some(self.task_model_inputs()?),
                 question_reviewer: None,
                 question_review: false,
                 lenses: LENSES.iter().map(|s| (*s).into()).collect(),
@@ -363,7 +391,7 @@ impl RetainedDraft<'_, '_, '_> {
                 budget: client.config().prompt_budget(reviewer.max_tokens),
                 reviewer,
                 artifact_kind: "feature microtasks with original design and source inputs".into(),
-                evidence_kinds: review::DOCUMENT_EVIDENCE,
+                evidence_kinds: review::LITERAL_EVIDENCE,
                 render: Box::new(render_tasks),
                 active_ids: self.packet.review_ids(),
                 in_scope: None,
@@ -385,6 +413,15 @@ impl RetainedDraft<'_, '_, '_> {
         let owner = self.packet.owner();
         let project = owner.project;
         if ledger.kind != "feature_tasks"
+            || ledger.author_role != "feature-task-planner"
+            || ledger.attempts.iter().enumerate().any(|(index, attempt)| {
+                attempt.role
+                    != if index == 0 {
+                        "feature-task-planner"
+                    } else {
+                        "feature-task-repairer"
+                    }
+            })
             || ledger.scope != format!("feature-tasks:{}", owner.id)
             || ledger.artifact != task_path(&owner.id, &ledger.run_id)?
             || ledger.frozen_inputs.as_ref() != Some(&owner.inputs)
@@ -425,19 +462,25 @@ impl RetainedDraft<'_, '_, '_> {
             {
                 return Err(fail("accepted task draft lacks complete checks and review"));
             }
-            let context = review::contextual_evidence(
+            let mut context = review::contextual_evidence(
                 &render_tasks(value),
                 &inputs,
                 &self.packet.review_ids(),
                 None,
                 &ledger.scope,
             );
+            review::augment_literal_evidence(
+                &mut context,
+                value,
+                Some(&self.task_model_inputs()?),
+                None,
+            );
             let mut calls = BTreeSet::from([last.call_id.as_str()]);
             for (record, lens) in last.feature_critics.iter().zip(LENSES) {
                 if !calls.insert(&record.call_id) {
                     return Err(fail("task critics must have distinct call identities"));
                 }
-                record.require_passing(lens, value, &context)?;
+                record.require_task_passing(lens, value, &context)?;
             }
         }
         Ok(())
@@ -454,12 +497,13 @@ impl RetainedDraft<'_, '_, '_> {
         let project = owner.project;
         let blockers = task_blockers(reviewed);
         let proposal = FeatureTaskProposal {
-            version: 1,
+            version: 2,
             story: owner.id.clone(),
             design_run_id: self.proposal.ledger.run_id.clone(),
             design_path: self.path().into(),
             design_hash: self.hash().into(),
             inputs: self.task_inputs()?,
+            model_inputs: self.task_model_inputs()?,
             candidate,
             ledger,
             blockers,

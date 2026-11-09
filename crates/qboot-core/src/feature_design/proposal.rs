@@ -167,13 +167,15 @@ impl FeaturePacket<'_, '_> {
         let (inputs, versions) =
             context::inputs_observed_with(self.owner().project, &author, &params, Some(&slots))?;
         context::require_inputs(self.owner().project, &ledger.metadata_inputs, &versions)?;
-        Ok(review::contextual_evidence(
+        let mut evidence = review::contextual_evidence(
             &render_feature(value),
             &inputs,
             &self.review_ids(),
             None,
             &ledger.scope,
-        ))
+        );
+        review::augment_literal_evidence(&mut evidence, value, Some(self.body()), None);
+        Ok(evidence)
     }
     /// Mechanical trace/coverage/provenance checks. Meaning still needs blind review.
     pub fn check_draft(&self, value: &Value) -> Vec<SemanticIssue> {
@@ -330,6 +332,7 @@ impl FeaturePacket<'_, '_> {
             precheck: Box::new(move |v| self.check_draft(v)),
             verify: Box::new(|_| vec![]),
             critique: Some(Critique {
+                literal_inputs: Some(self.body().clone()),
                 question_reviewer: None,
                 question_review: true,
                 lenses: LENSES.iter().map(|s| (*s).into()).collect(),
@@ -451,6 +454,7 @@ impl FeaturePacket<'_, '_> {
                     value,
                     &context.inputs,
                     &self.review_ids(),
+                    &context.source_literals,
                 )?;
             }
         }

@@ -1,0 +1,21 @@
+{
+  "scope": "Fresh actual-Engine current scoped-planner/budget source control; stopped before task stage, so task limits and new planner were not exercised by Qwen. Not whole-feature qualification.",
+  "elapsed_ms": 232260,
+  "model_calls": 11,
+  "request_attempts": 14,
+  "source_inputs_checked": 490,
+  "source_unchanged": true,
+  "result": "LLD stopped unreviewed after three rejected quotations that are actually present in its logical string field. Task/assurance stages not reached.",
+  "independent_assessment": {
+    "repair": "Qwen kept all three test intentions and added explicit overflow-check flags instead of deleting coverage.",
+    "evidence_bug": "The rejected excerpt exactly occurs in candidate /test_intentions/2/given. JSON serialization escapes its quotation marks, while the model returns the decoded string content. Existing text-only evidence matching sees the serialized form and falsely rejects all three attempts. This is a qboot representation defect; it is not invented source evidence.",
+    "next": "Add a real-Engine quoted-string regression before changing the verifier. Match exact logical string fields from the engine-owned candidate/source values, without fuzzy matching, blind unescaping of arbitrary documents, cross-field concatenation or allowing source-only excerpt evidence. Preserve scoped question projection and bind source literal views during retained replay."
+  },
+  "quote_diagnostic": "quote-representation-diagnostic.json",
+  "manual_generated_artifact_edits": false,
+  "task_stage_exercised": false,
+  "assurance_prompt_exercised": false,
+  "Qwen_helper_accepted_count": 6,
+  "Qwen_whole_feature_qualified": false,
+  "M11_complete": false
+}

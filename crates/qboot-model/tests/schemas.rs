@@ -142,6 +142,62 @@ fn audit_rulings_require_a_decision_without_requiring_one_from_a_repairer_disput
 }
 
 #[test]
+fn proposed_task_reviews_offer_only_literal_evidence_without_execution_claims() {
+    let s = store();
+    let value: Value = serde_json::from_str(
+        &fs::read_to_string(fixtures().join("feature_task_findings/literal-gap.json")).unwrap(),
+    )
+    .unwrap();
+    assert!(
+        s.validate("feature_task_findings", &value)
+            .unwrap()
+            .is_empty()
+    );
+    let mut contradiction = value.clone();
+    contradiction["findings"][0]["evidence"] = serde_json::json!({
+        "kind":"contradiction", "excerpt":"Always panic.", "against":"Wrap if overflow checks are disabled."
+    });
+    assert!(
+        s.validate("feature_task_findings", &contradiction)
+            .unwrap()
+            .is_empty()
+    );
+    for evidence in [
+        serde_json::json!({"kind":"missing_id","id":"R-CON-001"}),
+        serde_json::json!({"kind":"check","check":"planned_test"}),
+        serde_json::json!({"kind":"counterexample","test_name":"planned_test","test_code":"fn planned_test() {}"}),
+    ] {
+        let mut bad = value.clone();
+        bad["findings"][0]["evidence"] = evidence;
+        assert!(
+            !s.validate("feature_task_findings", &bad)
+                .unwrap()
+                .is_empty()
+        );
+        assert!(
+            s.validate("review_findings", &bad).unwrap().is_empty(),
+            "legacy schema remains unchanged"
+        );
+    }
+    for severity in ["blocking", "major", "minor"] {
+        let mut valid = value.clone();
+        valid["findings"][0]["severity"] = severity.into();
+        assert!(
+            s.validate("feature_task_findings", &valid)
+                .unwrap()
+                .is_empty()
+        );
+    }
+    let mut bad = value;
+    bad["findings"][0]["approved"] = true.into();
+    assert!(
+        !s.validate("feature_task_findings", &bad)
+            .unwrap()
+            .is_empty()
+    );
+}
+
+#[test]
 fn every_output_schema_has_a_valid_sample() {
     let s = store();
     let mut checked = 0;

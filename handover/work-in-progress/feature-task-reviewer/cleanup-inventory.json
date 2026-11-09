@@ -1,0 +1,81 @@
+{
+  "date": "2026-11-09",
+  "docker": [
+    {
+      "Active": "6",
+      "Reclaimable": "0B (0%)",
+      "Size": "9.935GB",
+      "TotalCount": "6",
+      "Type": "Images"
+    },
+    {
+      "Active": "6",
+      "Reclaimable": "0B (0%)",
+      "Size": "168.4MB",
+      "TotalCount": "6",
+      "Type": "Containers"
+    },
+    {
+      "Active": "31",
+      "Reclaimable": "0B (0%)",
+      "Size": "104.2GB",
+      "TotalCount": "31",
+      "Type": "Local Volumes"
+    },
+    {
+      "Active": "0",
+      "Reclaimable": "0B",
+      "Size": "0B",
+      "TotalCount": "0",
+      "Type": "Build Cache"
+    }
+  ],
+  "containers": [
+    {
+      "id": "563557c9e26b",
+      "name": "s3476-fixture-image-hold-0810a4995fc2-tools",
+      "state": "running",
+      "image": "4402d880dd4c",
+      "ownership": "Other cleanroom project; preserve"
+    },
+    {
+      "id": "3049d4a4253a",
+      "name": "s3476-fixture-image-hold-0810a4995fc2-server",
+      "state": "running",
+      "image": "1dcc88d2d9e5",
+      "ownership": "Other cleanroom project; preserve"
+    },
+    {
+      "id": "7daec1d1944c",
+      "name": "lx-s3476-codex-recovery-proof--1fcb0dbf-pg-1",
+      "state": "running",
+      "image": "postgres:16",
+      "ownership": "Other cleanroom project; preserve"
+    },
+    {
+      "id": "83ac97f3fda5",
+      "name": "lx-s3476-codex-recovery-proof--1fcb0dbf-mailpit-1",
+      "state": "running",
+      "image": "axllent/mailpit:v1.20.7",
+      "ownership": "Unclassified; preserve"
+    },
+    {
+      "id": "3b3812ed9cec",
+      "name": "lx-s3476-codex-recovery-proof--1fcb0dbf-minio-1",
+      "state": "running",
+      "image": "ghcr.io/swat-source/minio:2024.1.16",
+      "ownership": "Unclassified; preserve"
+    },
+    {
+      "id": "d2d1431778e4",
+      "name": "lx-s3476-codex-recovery-proof--1fcb0dbf-dev-1",
+      "state": "running",
+      "image": "aml-cleanroom-lx:dev",
+      "ownership": "Other cleanroom project; preserve"
+    }
+  ],
+  "worktrees": "worktree /Users/atulsharma/Documents/projects/tensorbee/qboot\nHEAD c532ea67662b88e09cf14bdfce83ee2e99b4d42a\nbranch refs/heads/m11-feature-design-proposals\n\n",
+  "confirmed_obsolete_qboot_resources": [],
+  "deleted": [],
+  "reason": "All six containers are running and belong to the other cleanroom work. Docker reports all images and volumes active and zero reclaimable cache. Only the current qboot worktree exists. Preserve installed Qwen weights, stopped pilot, transfer bundle, active cache and immutable evidence."
+}

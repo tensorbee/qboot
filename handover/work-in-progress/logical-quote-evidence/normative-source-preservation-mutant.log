@@ -1,0 +1,23 @@
+   Compiling qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+   Compiling qboot-testkit v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-testkit)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 4.10s
+     Running tests/feature_assurance_proposals.rs (target/debug/deps/feature_assurance_proposals-9d6d3d9aff979cfc)
+
+running 1 test
+test assurance_is_a_reviewed_private_proposal_bound_to_the_exact_retained_tasks ... FAILED
+
+failures:
+
+---- assurance_is_a_reviewed_private_proposal_bound_to_the_exact_retained_tasks stdout ----
+
+thread 'assurance_is_a_reviewed_private_proposal_bound_to_the_exact_retained_tasks' (10569405) panicked at crates/qboot-core/tests/feature_assurance_proposals.rs:731:77:
+called `Option::unwrap()` on a `None` value
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    assurance_is_a_reviewed_private_proposal_bound_to_the_exact_retained_tasks
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 8 filtered out; finished in 15.49s
+
+error: test failed, to rerun pass `-p qboot-core --test feature_assurance_proposals`

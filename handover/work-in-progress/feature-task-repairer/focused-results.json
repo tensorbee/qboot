@@ -1,0 +1,37 @@
+[
+  {
+    "stage": "feature-controls",
+    "exit": 0,
+    "elapsed_s": 98.57188287499594
+  },
+  {
+    "stage": "logical-controls",
+    "exit": 0,
+    "elapsed_s": 8.687806667003315
+  },
+  {
+    "stage": "critic-controls",
+    "exit": 0,
+    "elapsed_s": 0.19677245800266974
+  },
+  {
+    "stage": "legacy-evidence-controls",
+    "exit": 0,
+    "elapsed_s": 0.19574899997678585
+  },
+  {
+    "stage": "schema-mirrors",
+    "exit": 0,
+    "elapsed_s": 9.064084999990882
+  },
+  {
+    "stage": "fmt",
+    "exit": 0,
+    "elapsed_s": 0.6048364159942139
+  },
+  {
+    "stage": "clippy",
+    "exit": 0,
+    "elapsed_s": 32.58288345800247
+  }
+]

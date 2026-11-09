@@ -22,6 +22,9 @@ pub struct EvidenceContext {
     /// excerpt of a contradiction may quote it ("a statement and an input
     /// conflict", spec/15 §5.2).
     pub inputs: String,
+    /// Exact decoded string values from an engine-owned structured input packet.
+    /// Separate values are never joined; only contradiction `against` may quote them.
+    pub source_literals: Vec<String>,
     /// Deterministic checks failing now (gate ids such as `G5`, or check codes such as `spec_draft.unknown_trace`).
     pub failing_checks: Vec<String>,
 }
@@ -109,6 +112,7 @@ fn verify_contradiction(evidence: &Value, ctx: &EvidenceContext) -> Verdict {
     }
     let mut texts = texts_for(ctx, None);
     texts.push(ctx.inputs.as_str());
+    texts.extend(ctx.source_literals.iter().map(String::as_str));
     match locate_reason(against, &texts) {
         Some(reason) => Verdict::Dropped(reason),
         None => Verdict::Verified,
@@ -312,6 +316,7 @@ mod tests {
     ) -> EvidenceContext {
         let set = |items: &[&str]| items.iter().map(|item| (*item).to_string()).collect();
         EvidenceContext {
+            source_literals: Vec::new(),
             docs: docs
                 .iter()
                 .map(|(name, text)| ((*name).to_string(), (*text).to_string()))

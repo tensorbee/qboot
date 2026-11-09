@@ -1,0 +1,22 @@
+   Compiling qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1.01s
+     Running tests/feature_task_repairer.rs (target/debug/deps/feature_task_repairer-c401440f0d8aa5dc)
+
+running 1 test
+test the_real_small_card_can_be_repaired_with_full_inputs_and_no_budget_increase ... FAILED
+
+failures:
+
+---- the_real_small_card_can_be_repaired_with_full_inputs_and_no_budget_increase stdout ----
+
+thread 'the_real_small_card_can_be_repaired_with_full_inputs_and_no_budget_increase' (10777185) panicked at crates/qboot-core/tests/feature_task_repairer.rs:130:5:
+["model error: the complete request needs 6971 input tokens but this task allows 6000; split the task or its review unit (model.input_budget)"]; mock failures []
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    the_real_small_card_can_be_repaired_with_full_inputs_and_no_budget_increase
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.39s
+
+error: test failed, to rerun pass `-p qboot-core --test feature_task_repairer`

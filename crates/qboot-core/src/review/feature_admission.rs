@@ -97,6 +97,7 @@ mod tests {
 
     fn context() -> EvidenceContext {
         EvidenceContext {
+            source_literals: Vec::new(),
             docs: vec![(
                 "artifact".into(),
                 "The library returns a sum for every input.".into(),

@@ -25,6 +25,18 @@ fn critics() -> Vec<ScriptedCall> {
     .map(|lens| call("reviewer", &json!({"lens":lens,"findings":[]})))
     .collect()
 }
+fn task_critics() -> Vec<ScriptedCall> {
+    [
+        "faithfulness",
+        "gaps",
+        "interface_consistency",
+        "testability",
+        "prose",
+    ]
+    .iter()
+    .map(|lens| call("feature-task-reviewer", &json!({"lens":lens,"findings":[]})))
+    .collect()
+}
 fn design(root: &Path) -> Value {
     let mut v: Value = serde_json::from_str(include_str!(
         "../../qboot-testkit/fixtures/schemas/feature_design/library.json"
@@ -127,8 +139,8 @@ async fn fixture(
     setup(dir.path());
     let mut calls = vec![call("feature-designer", &design(dir.path()))];
     calls.extend(critics());
-    calls.push(call("task-carder", &cards()));
-    calls.extend(critics());
+    calls.push(call("feature-task-planner", &cards()));
+    calls.extend(task_critics());
     calls.extend(extra(dir.path()));
     let server = MockServer::start(Scenario::new(calls)).await.unwrap();
     let engine = Engine::open(dir.path(), false).unwrap();
@@ -595,8 +607,8 @@ async fn assurance_is_a_reviewed_private_proposal_bound_to_the_exact_retained_ta
     let expected = assurance(dir.path());
     let mut calls = vec![call("feature-designer", &design(dir.path()))];
     calls.extend(critics());
-    calls.push(call("task-carder", &cards()));
-    calls.extend(critics());
+    calls.push(call("feature-task-planner", &cards()));
+    calls.extend(task_critics());
     calls.push(call("assurance-planner", &expected));
     calls.extend(assurance_critics());
     let server = MockServer::start(Scenario::new(calls)).await.unwrap();

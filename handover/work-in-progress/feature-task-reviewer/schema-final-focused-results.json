@@ -1,0 +1,22 @@
+[
+  {
+    "log": "restored-critic-controls.log",
+    "exit": 0,
+    "elapsed_seconds": 8.563074333011173
+  },
+  {
+    "log": "schema-fmt.log",
+    "exit": 0,
+    "elapsed_seconds": 0.5957253329979721
+  },
+  {
+    "log": "schema-mirrors.log",
+    "exit": 0,
+    "elapsed_seconds": 7.991680624996661
+  },
+  {
+    "log": "schema-clippy.log",
+    "exit": 0,
+    "elapsed_seconds": 28.218683208993752
+  }
+]

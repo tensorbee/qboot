@@ -108,7 +108,14 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
     let project = Project::load(&root)?;
     let owner = ApprovedStory::resolve(&project, "STORY-001")?;
     let packet = owner.packet(12_000)?;
-    let mut roles = vec!["feature-designer", "repairer", "reviewer", "task-carder"];
+    let mut roles = vec![
+        "feature-designer",
+        "repairer",
+        "reviewer",
+        "feature-task-planner",
+        "feature-task-repairer",
+        "feature-task-reviewer",
+    ];
     if assurance {
         roles.extend([
             "assurance-planner",

@@ -1,0 +1,23 @@
+{
+  "scope": "Fresh actual Engine synthetic settled-story control; dedicated task reviewer only changed; no whole-feature qualification",
+  "source_inputs_checked": 484,
+  "source_unchanged": true,
+  "elapsed_ms": 488156,
+  "model_calls": 22,
+  "request_attempts": 26,
+  "reasoning_chars": 0,
+  "result": "Design accepted at attempt 3 after a harmful required-test deletion; tasks stopped unreviewed when gaps evidence retry exhausted. Assurance not reached.",
+  "dedicated_reviewer_calls": 2,
+  "independent_assessment": {
+    "design_repair": "Required wrapping-overflow test intention was deleted to address missing execution setup. The approved contract still requires wrapping with checks disabled. All five design critics accepted the reduced design; this is a semantic review failure.",
+    "task_precheck": "Duplicate test ownership, missing test destinations/new prefixes and code/test split were rejected; Qwen repair merged the card without manual edits.",
+    "task_critic": "Faithfulness passed despite the lost contract test coverage. Gaps critic repeatedly used missing_id R-CON-001 although the ID was cited; bounded invalid-evidence handling stopped it as unreviewed. Prompt instructions alone did not prevent repeated misuse.",
+    "prose": "A generic LLD critic fix was truncated at the field limit. The new task critic did not complete enough units to establish improved prose quality."
+  },
+  "manual_generated_artifact_edits": false,
+  "assurance_prompt_exercised": false,
+  "Qwen_helper_accepted_count": 6,
+  "Qwen_whole_feature_qualified": false,
+  "M11_complete": false,
+  "next": "Give task-plan critics an engine-bound literal-evidence-only schema and replay the same schema; independently address preservation of required design obligations and complete 6000-token task call budgets."
+}

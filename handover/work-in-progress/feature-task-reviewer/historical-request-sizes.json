@@ -1,0 +1,143 @@
+{
+  "basis": "Conservative compact JSON character estimate ceil(chars/2.6), not server exact tokenizer; original requests are unchanged. Historical bodies were not capped at 6000.",
+  "rows": [
+    {
+      "role": "feature-designer",
+      "attempt": 1,
+      "estimated_serialized_input_tokens": 5432,
+      "scope": "feature-design:STORY-001"
+    },
+    {
+      "role": "reviewer",
+      "attempt": 1,
+      "estimated_serialized_input_tokens": 8129,
+      "scope": "feature-design:STORY-001"
+    },
+    {
+      "role": "reviewer",
+      "attempt": 1,
+      "estimated_serialized_input_tokens": 8107,
+      "scope": "feature-design:STORY-001"
+    },
+    {
+      "role": "reviewer",
+      "attempt": 1,
+      "estimated_serialized_input_tokens": 8125,
+      "scope": "feature-design:STORY-001"
+    },
+    {
+      "role": "reviewer",
+      "attempt": 1,
+      "estimated_serialized_input_tokens": 8110,
+      "scope": "feature-design:STORY-001"
+    },
+    {
+      "role": "reviewer",
+      "attempt": 1,
+      "estimated_serialized_input_tokens": 8401,
+      "scope": "feature-design:STORY-001"
+    },
+    {
+      "role": "task-carder",
+      "attempt": 1,
+      "estimated_serialized_input_tokens": 7850,
+      "scope": "feature-tasks:STORY-001"
+    },
+    {
+      "role": "repairer",
+      "attempt": 1,
+      "estimated_serialized_input_tokens": 8912,
+      "scope": "feature-tasks:STORY-001"
+    },
+    {
+      "role": "reviewer",
+      "attempt": 1,
+      "estimated_serialized_input_tokens": 9550,
+      "scope": "feature-tasks:STORY-001"
+    },
+    {
+      "role": "reviewer",
+      "attempt": 2,
+      "estimated_serialized_input_tokens": 9888,
+      "scope": "feature-tasks:STORY-001"
+    },
+    {
+      "role": "reviewer",
+      "attempt": 1,
+      "estimated_serialized_input_tokens": 9529,
+      "scope": "feature-tasks:STORY-001"
+    },
+    {
+      "role": "reviewer",
+      "attempt": 1,
+      "estimated_serialized_input_tokens": 9546,
+      "scope": "feature-tasks:STORY-001"
+    },
+    {
+      "role": "reviewer",
+      "attempt": 1,
+      "estimated_serialized_input_tokens": 9532,
+      "scope": "feature-tasks:STORY-001"
+    },
+    {
+      "role": "reviewer",
+      "attempt": 2,
+      "estimated_serialized_input_tokens": 10036,
+      "scope": "feature-tasks:STORY-001"
+    },
+    {
+      "role": "reviewer",
+      "attempt": 3,
+      "estimated_serialized_input_tokens": 10032,
+      "scope": "feature-tasks:STORY-001"
+    },
+    {
+      "role": "reviewer",
+      "attempt": 1,
+      "estimated_serialized_input_tokens": 9822,
+      "scope": "feature-tasks:STORY-001"
+    },
+    {
+      "role": "repairer",
+      "attempt": 1,
+      "estimated_serialized_input_tokens": 9124,
+      "scope": "feature-tasks:STORY-001"
+    },
+    {
+      "role": "reviewer",
+      "attempt": 1,
+      "estimated_serialized_input_tokens": 9550,
+      "scope": "feature-tasks:STORY-001"
+    },
+    {
+      "role": "reviewer",
+      "attempt": 1,
+      "estimated_serialized_input_tokens": 9529,
+      "scope": "feature-tasks:STORY-001"
+    },
+    {
+      "role": "reviewer",
+      "attempt": 2,
+      "estimated_serialized_input_tokens": 9926,
+      "scope": "feature-tasks:STORY-001"
+    },
+    {
+      "role": "reviewer",
+      "attempt": 1,
+      "estimated_serialized_input_tokens": 9546,
+      "scope": "feature-tasks:STORY-001"
+    },
+    {
+      "role": "reviewer",
+      "attempt": 1,
+      "estimated_serialized_input_tokens": 9532,
+      "scope": "feature-tasks:STORY-001"
+    },
+    {
+      "role": "reviewer",
+      "attempt": 1,
+      "estimated_serialized_input_tokens": 9822,
+      "scope": "feature-tasks:STORY-001"
+    }
+  ]
+}

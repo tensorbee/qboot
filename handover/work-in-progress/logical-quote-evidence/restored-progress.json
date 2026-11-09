@@ -1,0 +1,37 @@
+[
+  {
+    "log": "restored-evidence-controls.log",
+    "exit": 0,
+    "elapsed_seconds": 13.277980417013168
+  },
+  {
+    "log": "restored-logical-controls.log",
+    "exit": 0,
+    "elapsed_seconds": 0.14533437497448176
+  },
+  {
+    "log": "restored-critic-controls.log",
+    "exit": 0,
+    "elapsed_seconds": 0.1544457499985583
+  },
+  {
+    "log": "restored-feature-controls.log",
+    "exit": 0,
+    "elapsed_seconds": 85.3056045830017
+  },
+  {
+    "log": "schema-mirrors.log",
+    "exit": 0,
+    "elapsed_seconds": 11.834705542016309
+  },
+  {
+    "log": "fmt.log",
+    "exit": 0,
+    "elapsed_seconds": 0.6027986250119284
+  },
+  {
+    "log": "clippy.log",
+    "exit": 0,
+    "elapsed_seconds": 28.3201272499864
+  }
+]

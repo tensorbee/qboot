@@ -240,6 +240,7 @@ pub(crate) fn require_passing_unit(
     artifact: &Value,
     inputs: &str,
     active_ids: &BTreeSet<String>,
+    source_literals: &[String],
 ) -> Result<(), crate::error::CoreError> {
     let refused = |message: String| {
         crate::error::CoreError::Refused(format!("feature question evidence: {message}"))
@@ -268,7 +269,9 @@ pub(crate) fn require_passing_unit(
         ));
     }
     let docs = super::question_documents(artifact, path)?;
-    let context = super::evidence_context(&docs, inputs, active_ids);
+    let mut context = super::evidence_context(&docs, inputs, active_ids);
+    context.source_literals = source_literals.to_vec();
+    super::augment_literal_evidence(&mut context, artifact, None, Some(path));
     let check = super::feature_admission::wrap(
         "feature_design",
         Box::new(ScopedCheck(artifact, path)),
@@ -543,6 +546,7 @@ mod tests {
         assert_eq!(findings.len(), 2);
         assert!(findings.iter().all(FindingRecord::blocks));
         let context = crate::evidence::EvidenceContext {
+            source_literals: Vec::new(),
             docs: vec![],
             active_ids: BTreeSet::new(),
             in_scope: BTreeSet::new(),

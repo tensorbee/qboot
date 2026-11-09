@@ -1,0 +1,219 @@
+{
+  "provenance": {
+    "scope": "Unmodified real-Qwen design and faulty card from a synthetic developer diagnostic, reused only as controlled Engine regression inputs. Repaired expected output in the test is not a real-Qwen success.",
+    "trial": "qwen-logical-quotes-and-bounded-planning-20261109",
+    "design_call": "01M6Z2RQKD1E47HJKTS6ZV8ARV",
+    "design_call_file_sha256": "66c329643e190d30fefa80e301e6e471cab359f15a1b59690e1071fa35f5d022",
+    "design_value_sha256": "14e5aec369213a52d49e3b10a34a011b1a319def1a4b3177bd064ebc9e0974c0",
+    "task_call": "01M6Z2VV2K91HJHN37B6Y5EXCC",
+    "task_call_file_sha256": "417fe6a7c761e043246ba4973bebafb6161404a63c28af1e3189eb314482802a",
+    "task_value_sha256": "b3007fb1f517a3125cebe5bcaffe3ea9dc50bc268efb6c4d8b50de755ecbd9e4"
+  },
+  "design": {
+    "assurance_notes": "The assurance registries at `.qboot/skills/registry.toml` and `.qboot/guards/registry.toml` are unclassified and contain empty lists. No guard or skill execution is established. Testing is performed via Rust integration tests using the exact contract signatures, as specified in `CONVENTIONS.md`. The check script `scripts/check.sh` runs `cargo test` to verify the implementation.",
+    "behaviour": [
+      {
+        "covers": [
+          "AC1"
+        ],
+        "text": "The library exposes a public function `add` with the exact signature `pub fn add(a: i32, b: i32) -> i32`.",
+        "traces": [
+          "R-CON-001"
+        ]
+      },
+      {
+        "covers": [
+          "AC1"
+        ],
+        "text": "Calling `add(a, b)` returns the exact mathematical sum when the result fits in `i32`.",
+        "traces": [
+          "R-CON-001"
+        ]
+      },
+      {
+        "covers": [
+          "AC1"
+        ],
+        "text": "When the sum is outside the `i32` range, the function panics if Rust overflow checks are enabled and wraps if they are disabled.",
+        "traces": [
+          "R-CON-001"
+        ]
+      },
+      {
+        "covers": [
+          "AC1"
+        ],
+        "text": "The function is stateless, performs no I/O, and returns no error value.",
+        "traces": [
+          "R-CON-001"
+        ]
+      }
+    ],
+    "boundaries": "The function operates within the `i32` range. Inputs outside this range are not accepted because the signature restricts arguments to `i32`. Overflow behavior is defined by the Rust compiler's overflow-check settings, not by explicit boundary checks in the function body.",
+    "citations": [
+      {
+        "basis": "approved",
+        "path": "docs/contracts/arithmetic.md",
+        "quote": "pub fn add(a: i32, b: i32) -> i32;",
+        "sha256": "baf4e67848dab54eae4a1e788c8b9438b581eadec970bf5fc3f442ad4c27fdcb"
+      },
+      {
+        "basis": "approved",
+        "path": "docs/contracts/arithmetic.md",
+        "quote": "Return the exact mathematical sum when it fits in i32. When the sum is outside that range, panic if Rust overflow checks are enabled and wrap if they are disabled.",
+        "sha256": "baf4e67848dab54eae4a1e788c8b9438b581eadec970bf5fc3f442ad4c27fdcb"
+      },
+      {
+        "basis": "approved",
+        "path": "docs/architecture.md",
+        "quote": "One library exposes an arithmetic path. [R-CON-001]",
+        "sha256": "b99ec513bf32cd690e002be995ce4c0993fb49568790736703369071349004c8"
+      },
+      {
+        "basis": "observed",
+        "path": "CONVENTIONS.md",
+        "quote": "Use Rust integration tests and the exact contract signatures.",
+        "sha256": "9c2f9fdcd03594c3c480e741c7b0311d8d172f46e92523fc91de53fdc6611c65"
+      },
+      {
+        "basis": "observed",
+        "path": "scripts/check.sh",
+        "quote": "cargo test",
+        "sha256": "c34927a1ef2fe87b446aba740916715a11db2444b799d30f84ecef7d91b6b117"
+      },
+      {
+        "basis": "observed",
+        "path": "src/lib.rs",
+        "quote": "pub fn add(a: i32, b: i32) -> i32 { a + b }",
+        "sha256": "a33db20869249b28af01c8e0cde00b70a603f5aa4bb715aae2044b84dbdd9c8e"
+      }
+    ],
+    "dependency_notes": "The library depends only on the Rust standard library. No external crates are required. The `Cargo.toml` manifest declares the package name `sample`, version `0.1.0`, and edition `2024`. No additional dependencies are needed for this story.",
+    "errors": "The function does not return an error value. Overflow behavior is governed by Rust's overflow-check policy: it panics when overflow checks are enabled and wraps when they are disabled. No custom error types or error handling logic are introduced.",
+    "interfaces": "The public interface is the single function `pub fn add(a: i32, b: i32) -> i32` defined in `src/lib.rs`. No additional public functions are required. The function takes two `i32` arguments and returns an `i32`. It does not return an error type, perform I/O, or maintain state.",
+    "questions": [],
+    "state_data": "No persistent state or data structures are required. The function is stateless and operates solely on its input arguments. No external storage, configuration, or runtime state is involved.",
+    "story_id": "STORY-001",
+    "summary": "Expose the approved `add` function from the `sample` library crate so it is callable by downstream consumers, satisfying AC1.",
+    "test_intentions": [
+      {
+        "covers": [
+          "AC1"
+        ],
+        "given": "Two `i32` values whose sum fits in `i32`.",
+        "name": "add_returns_sum_when_fits_in_i32",
+        "then": "The function returns the exact mathematical sum.",
+        "when": "`add(a, b)` is called."
+      },
+      {
+        "covers": [
+          "AC1"
+        ],
+        "given": "Two `i32` values whose sum exceeds the `i32` range, and Rust overflow checks are enabled.",
+        "name": "add_panics_on_overflow_when_checks_enabled",
+        "then": "The function panics.",
+        "when": "`add(a, b)` is called."
+      },
+      {
+        "covers": [
+          "AC1"
+        ],
+        "given": "Two `i32` values whose sum exceeds the `i32` range, and Rust overflow checks are disabled.",
+        "name": "add_wraps_on_overflow_when_checks_disabled",
+        "then": "The function returns the wrapped result.",
+        "when": "`add(a, b)` is called."
+      },
+      {
+        "covers": [
+          "AC1"
+        ],
+        "given": "Any two `i32` values.",
+        "name": "add_is_stateless_and_performs_no_io",
+        "then": "Each call returns the same result for the same inputs, and no I/O or state changes occur.",
+        "when": "`add(a, b)` is called multiple times."
+      }
+    ],
+    "upstream_changes": []
+  },
+  "task": {
+    "tasks": [
+      {
+        "behaviour": [
+          {
+            "text": "The library exposes a public function add with the exact signature pub fn add(a: i32, b: i32) -> i32.",
+            "traces": [
+              "R-CON-001"
+            ]
+          },
+          {
+            "text": "Calling add(a, b) returns the exact mathematical sum when the result fits in i32.",
+            "traces": [
+              "R-CON-001"
+            ]
+          },
+          {
+            "text": "When the sum is outside the i32 range, the function panics if Rust overflow checks are enabled and wraps if they are disabled.",
+            "traces": [
+              "R-CON-001"
+            ]
+          },
+          {
+            "text": "The function is stateless, performs no I/O, and returns no error value.",
+            "traces": [
+              "R-CON-001"
+            ]
+          }
+        ],
+        "context_files": [
+          "src/lib.rs",
+          "CONVENTIONS.md",
+          "docs/contracts/arithmetic.md",
+          "scripts/check.sh",
+          "Cargo.toml"
+        ],
+        "contract": {
+          "code": "pub fn add(a: i32, b: i32) -> i32;",
+          "language": "rust"
+        },
+        "depends_on": [],
+        "edge_cases": [
+          "Overflow behavior depends on Rust compiler overflow-check settings, not explicit boundary checks in the function body."
+        ],
+        "est_lines": 20,
+        "files": [
+          "src/lib.rs",
+          "tests/arithmetic.rs"
+        ],
+        "key": "tmp:001",
+        "story": "STORY-001",
+        "tests": [
+          {
+            "covers": [
+              "AC1"
+            ],
+            "name": "add_returns_sum_when_fits_in_i32"
+          },
+          {
+            "covers": [
+              "AC1"
+            ],
+            "name": "add_panics_on_overflow_when_checks_enabled"
+          },
+          {
+            "covers": [
+              "AC1"
+            ],
+            "name": "add_wraps_on_overflow_when_checks_disabled"
+          },
+          {
+            "covers": [
+              "AC1"
+            ],
+            "name": "add_is_stateless_and_performs_no_io"
+          }
+        ],
+        "title": "Implement add and integration tests"
+      }
+    ]
+  }
+}

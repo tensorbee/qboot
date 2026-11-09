@@ -74,6 +74,138 @@ fn invalid_evidence(value: &Value) -> Value {
 }
 
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+async fn logical_candidate_quotes_with_json_escapes_are_admitted_and_replayed_exactly() {
+    let dir = tempfile::tempdir().unwrap();
+    qboot_testkit::sprint0::write_project(dir.path()).unwrap();
+    let before = canonical(dir.path());
+    let mut value = draft(dir.path());
+    let quote = "with Rust overflow checks disabled (`RUSTFLAGS=\"-C overflow-checks=off\"`)";
+    value["test_intentions"][0]["given"] = format!("Two integers {quote}.").into();
+    assert!(
+        value["test_intentions"][0]["given"]
+            .as_str()
+            .unwrap()
+            .contains(quote)
+    );
+    assert!(
+        !value.to_string().contains(quote),
+        "the serialized and logical quotation really differ"
+    );
+    let finding = json!({"lens":"faithfulness","findings":[{"severity":"minor","claim":"Name the exact invocation for this mode.","evidence":{"kind":"excerpt","doc":"feature LLD proposal","excerpt":quote},"fix":"Keep the condition and name its invocation."}]});
+    let mut calls = vec![call("feature-designer", &value), call("reviewer", &finding)];
+    calls.extend(critics().into_iter().skip(1));
+    let server = MockServer::start(Scenario::new(calls)).await.unwrap();
+    let engine = Engine::open(dir.path(), false).unwrap();
+    engine.set_model(Some(Arc::new(limited_client(
+        &server,
+        dir.path(),
+        32768,
+        1,
+    ))));
+    let Outcome::FeatureDesignProposed {
+        path,
+        run_id,
+        hash,
+        reviewed,
+        ..
+    } = engine
+        .run(Command::ProposeFeatureDesign {
+            story: "STORY-001".into(),
+        })
+        .await
+        .unwrap()
+    else {
+        panic!("feature draft")
+    };
+    let proposal: FeatureProposal =
+        serde_json::from_slice(&fs::read(dir.path().join(path)).unwrap()).unwrap();
+    assert!(reviewed, "{:?}", proposal.ledger.notes);
+    assert_eq!(
+        server.requests().len(),
+        6,
+        "valid literal evidence must not consume output retries"
+    );
+    assert_eq!(server.remaining(), 0);
+    assert!(server.failures().is_empty());
+    let record = &proposal.ledger.attempts[0].findings[0];
+    assert_eq!(record.severity, qboot_core::review::Severity::Minor);
+    assert!(matches!(
+        record.verdict,
+        qboot_core::evidence::Verdict::Verified
+    ));
+    assert_eq!(
+        proposal.ledger.attempts[0].feature_critics[0].response_json,
+        finding.to_string()
+    );
+    assert_eq!(canonical(dir.path()), before);
+    let project = Project::load(dir.path()).unwrap();
+    let owner = ApprovedStory::resolve(&project, "STORY-001").unwrap();
+    let packet = owner.packet(12000).unwrap();
+    packet
+        .retained_draft(&run_id, &hash)
+        .unwrap()
+        .require_current()
+        .unwrap();
+}
+
+#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+async fn logical_source_quotes_support_contradictions_and_retained_replay() {
+    let dir = tempfile::tempdir().unwrap();
+    qboot_testkit::sprint0::write_project(dir.path()).unwrap();
+    let source = "Use the \"cargo test\" invocation and preserve café.";
+    fs::write(dir.path().join("CONVENTIONS.md"), source).unwrap();
+    let before = canonical(dir.path());
+    let mut value = draft(dir.path());
+    let statement = "The proposed invocation is still undecided.";
+    value["summary"] = statement.into();
+    let finding = json!({"lens":"faithfulness","findings":[{"severity":"minor","claim":"Use the recorded invocation as guidance.","evidence":{"kind":"contradiction","excerpt":statement,"against":source},"fix":"Preserve the observed invocation and its terminology."}]});
+    let mut calls = vec![call("feature-designer", &value), call("reviewer", &finding)];
+    calls.extend(critics().into_iter().skip(1));
+    let server = MockServer::start(Scenario::new(calls)).await.unwrap();
+    let engine = Engine::open(dir.path(), false).unwrap();
+    engine.set_model(Some(Arc::new(limited_client(
+        &server,
+        dir.path(),
+        32768,
+        1,
+    ))));
+    let Outcome::FeatureDesignProposed {
+        run_id,
+        hash,
+        path,
+        reviewed,
+        ..
+    } = engine
+        .run(Command::ProposeFeatureDesign {
+            story: "STORY-001".into(),
+        })
+        .await
+        .unwrap()
+    else {
+        panic!("feature draft")
+    };
+    let proposal: FeatureProposal =
+        serde_json::from_slice(&fs::read(dir.path().join(path)).unwrap()).unwrap();
+    assert!(reviewed, "{:?}", proposal.ledger.notes);
+    assert_eq!(server.requests().len(), 6);
+    assert_eq!(server.remaining(), 0);
+    assert!(server.failures().is_empty());
+    assert_eq!(
+        proposal.ledger.attempts[0].feature_critics[0].response_json,
+        finding.to_string()
+    );
+    assert_eq!(canonical(dir.path()), before);
+    let project = Project::load(dir.path()).unwrap();
+    let owner = ApprovedStory::resolve(&project, "STORY-001").unwrap();
+    let packet = owner.packet(12000).unwrap();
+    packet
+        .retained_draft(&run_id, &hash)
+        .unwrap()
+        .require_current()
+        .unwrap();
+}
+
+#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
 async fn invalid_feature_critic_evidence_retries_the_same_unit_before_acceptance() {
     let dir = tempfile::tempdir().unwrap();
     qboot_testkit::sprint0::write_project(dir.path()).unwrap();

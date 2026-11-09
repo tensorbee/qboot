@@ -1,0 +1,37 @@
+   Compiling qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+   Compiling qboot-testkit v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-testkit)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 5.37s
+     Running tests/feature_task_proposals.rs (target/debug/deps/feature_task_proposals-6304509e6d6f7263)
+
+running 3 tests
+test complete_task_call_limits_include_custom_author_instructions ... FAILED
+test complete_task_call_limits_include_custom_critic_instructions ... FAILED
+test complete_task_call_limits_include_custom_repair_instructions ... FAILED
+
+failures:
+
+---- complete_task_call_limits_include_custom_author_instructions stdout ----
+
+thread 'complete_task_call_limits_include_custom_author_instructions' (10833200) panicked at crates/qboot-core/tests/feature_task_proposals.rs:1240:28:
+called `Result::unwrap_err()` on an `Ok` value: FeatureTasksProposed { story: "STORY-001", run_id: "20261109032323-feature_tasks-04d8", path: ".qboot/features/STORY-001/task-proposals/20261109032323-feature_tasks-04d8.json", hash: "ab37fec103614ff739cdafd56e65743a36f274ee77e1e81fa29d378da437c257", reviewed: true }
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- complete_task_call_limits_include_custom_critic_instructions stdout ----
+
+thread 'complete_task_call_limits_include_custom_critic_instructions' (10833201) panicked at crates/qboot-core/tests/feature_task_proposals.rs:1252:9:
+oversized critic must not approve a draft
+
+---- complete_task_call_limits_include_custom_repair_instructions stdout ----
+
+thread 'complete_task_call_limits_include_custom_repair_instructions' (10833202) panicked at crates/qboot-core/tests/feature_task_proposals.rs:1252:9:
+oversized repair must not approve a draft
+
+
+failures:
+    complete_task_call_limits_include_custom_author_instructions
+    complete_task_call_limits_include_custom_critic_instructions
+    complete_task_call_limits_include_custom_repair_instructions
+
+test result: FAILED. 0 passed; 3 failed; 0 ignored; 0 measured; 16 filtered out; finished in 3.06s
+
+error: test failed, to rerun pass `-p qboot-core --test feature_task_proposals`

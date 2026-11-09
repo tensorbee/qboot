@@ -1,0 +1,72 @@
+   Compiling qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+   Compiling qboot-testkit v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-testkit)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 4.12s
+     Running tests/feature_task_proposals.rs (target/debug/deps/feature_task_proposals-6304509e6d6f7263)
+
+running 16 tests
+test an_outside_edit_during_task_authoring_cannot_be_adopted_as_a_new_baseline ... ok
+test a_planned_test_name_cannot_be_admitted_as_a_failing_task_check ... ok
+test a_task_critic_retry_cannot_cross_the_complete_request_limit ... ok
+test assurance_inputs_preserve_missing_registries_and_refuse_oversized_complete_skill_text ... FAILED
+test complete_task_call_limits_include_custom_author_instructions ... ok
+test complete_task_call_limits_include_custom_repair_instructions ... ok
+test complete_task_call_limits_include_custom_critic_instructions ... ok
+test custom_feature_task_reviewers_cannot_drop_inputs_or_the_candidate ... ok
+test exhausted_task_critic_evidence_is_retained_as_unreviewed ... FAILED
+test feature_task_reviews_use_their_own_role_and_keep_the_complete_inputs ... FAILED
+test custom_feature_task_reviewers_must_keep_the_stage_role_and_schema ... ok
+test framework_generates_reviewed_private_tasks_from_the_exact_retained_design ... FAILED
+test pending_upstream_changes_stop_task_generation_before_any_new_call ... ok
+test task_boundaries_refuse_limits_invalid_traces_graphs_and_invented_context ... ok
+test literal_task_findings_keep_their_severity_and_require_a_fresh_repair_review ... FAILED
+test task_critic_questions_stop_without_changing_their_recorded_severity ... FAILED
+
+failures:
+
+---- assurance_inputs_preserve_missing_registries_and_refuse_oversized_complete_skill_text stdout ----
+
+thread 'assurance_inputs_preserve_missing_registries_and_refuse_oversized_complete_skill_text' (10415054) panicked at crates/qboot-core/tests/feature_task_proposals.rs:640:13:
+reviewed tasks
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- exhausted_task_critic_evidence_is_retained_as_unreviewed stdout ----
+
+thread 'exhausted_task_critic_evidence_is_retained_as_unreviewed' (10415204) panicked at crates/qboot-core/tests/feature_task_proposals.rs:855:5:
+assertion `left == right` failed
+  left: Some(TooLarge)
+ right: Some(ModelFailure)
+
+---- feature_task_reviews_use_their_own_role_and_keep_the_complete_inputs stdout ----
+
+thread 'feature_task_reviews_use_their_own_role_and_keep_the_complete_inputs' (10415207) panicked at crates/qboot-core/tests/feature_task_proposals.rs:320:5:
+["model error (prose review): the complete request needs 6013 input tokens but this task allows 6000; split the task or its review unit (model.input_budget)"]; mock failures: []
+
+---- framework_generates_reviewed_private_tasks_from_the_exact_retained_design stdout ----
+
+thread 'framework_generates_reviewed_private_tasks_from_the_exact_retained_design' (10415245) panicked at crates/qboot-core/tests/feature_task_proposals.rs:419:9:
+reviewed private tasks
+
+---- literal_task_findings_keep_their_severity_and_require_a_fresh_repair_review stdout ----
+
+thread 'literal_task_findings_keep_their_severity_and_require_a_fresh_repair_review' (10415295) panicked at crates/qboot-core/tests/feature_task_proposals.rs:213:5:
+assertion failed: reviewed
+
+---- task_critic_questions_stop_without_changing_their_recorded_severity stdout ----
+
+thread 'task_critic_questions_stop_without_changing_their_recorded_severity' (10415313) panicked at crates/qboot-core/tests/feature_task_proposals.rs:810:5:
+assertion `left == right` failed
+  left: Some(TooLarge)
+ right: Some(OperatorDecision)
+
+
+failures:
+    assurance_inputs_preserve_missing_registries_and_refuse_oversized_complete_skill_text
+    exhausted_task_critic_evidence_is_retained_as_unreviewed
+    feature_task_reviews_use_their_own_role_and_keep_the_complete_inputs
+    framework_generates_reviewed_private_tasks_from_the_exact_retained_design
+    literal_task_findings_keep_their_severity_and_require_a_fresh_repair_review
+    task_critic_questions_stop_without_changing_their_recorded_severity
+
+test result: FAILED. 10 passed; 6 failed; 0 ignored; 0 measured; 0 filtered out; finished in 8.30s
+
+error: test failed, to rerun pass `-p qboot-core --test feature_task_proposals`

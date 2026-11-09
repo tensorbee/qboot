@@ -1,0 +1,30 @@
+{
+  "scope": "Fresh actual-Engine synthetic approved-story diagnostic, not ordinary-intent or whole-feature qualification",
+  "elapsed_ms": 247179,
+  "model_call_records": 14,
+  "request_attempts_logged": 16,
+  "HTTP_attempts_with_output": 15,
+  "source_inputs_checked": 494,
+  "source_unchanged": true,
+  "result": "LLD reviewed. Qwen task planner and dedicated repairer produced a mechanically passing private task draft, reviewed by all five lenses with two retained major advisories. Assurance author request refused before HTTP at7201 estimated tokens, cap6000. No assurance output or code execution.",
+  "independent_assessment": {
+    "design": "All three contract branches remain explicit; three exact test intentions cover in-range/panic/wrap. Setup for required compiler settings remains unspecified. Passing five LLD lenses does not establish semantic completeness.",
+    "repair": "Actual Qwen dedicated repair request completed. It corrected the missing new: test destination; both related deterministic path faults cleared. Full source/candidate/failure/history context retained and no input cap increase.",
+    "reviews": "Gaps quotation failed twice, then verified on third attempt; original rejected evidence remains in raw attempts. Gaps and testability found the real missing overflow-check execution settings. Both labelled major, so existing blocking-only repair policy kept them as advisories and accepted the private draft. This is not implementation readiness or frontier-level correctness. The testability doc label design.test_intentions is not a candidate document name; existing evidence rules fall back to all candidate documents, and this exact quoted phrase also occurs in the candidate behaviour. It is not a source-only quote admission.",
+    "assurance": "Complete schema+messages need7201 estimated tokens; no HTTP request was sent and no generated assurance exists. Existing guard works; current whole-feature assurance composition does not fit this small real packet.",
+    "next": "Preserve required verification obligations and model-selected severity risks in the execution-ready boundary; continue smaller complete assurance units without increasing caps, dropping normative source text, weakening schema/evidence or manually repairing generated target work."
+  },
+  "manual_generated_artifact_edits": false,
+  "scoped_task_planner_exercised": true,
+  "scoped_task_repairer_HTTP_exercised": true,
+  "task_critics_exercised": true,
+  "task_draft_reviewed": true,
+  "task_draft_advisory_count": 2,
+  "assurance_HTTP_sent": false,
+  "assurance_pre_send_request_chars": 18721,
+  "runtime_unloaded": true,
+  "Qwen_helper_accepted_count": 6,
+  "Qwen_whole_feature_qualified": false,
+  "production_generation_and_typed_activation": false,
+  "M11_complete": false
+}

@@ -84,6 +84,7 @@ impl DesignInputs {
             ),
             ("plan_authority", include_str!("execution/plan.rs")),
             ("review", include_str!("review.rs")),
+            ("literal_evidence", include_str!("evidence.rs")),
             (
                 "retained_feature_drafts",
                 include_str!("feature_design/proposal/retained.rs"),
@@ -118,6 +119,10 @@ impl DesignInputs {
             (
                 "feature_design_proposal",
                 include_str!("feature_design/proposal.rs"),
+            ),
+            (
+                "feature_task_model_inputs",
+                include_str!("feature_design/proposal/tasks/model_inputs.rs"),
             ),
             ("feature_design_conduct", include_str!("conduct/feature.rs")),
             (
@@ -415,6 +420,9 @@ impl DesignInputs {
         }
         for role in [
             "feature-designer",
+            "feature-task-planner",
+            "feature-task-repairer",
+            "feature-task-reviewer",
             "assurance-planner",
             "assurance-reviewer",
             "assurance-question-reviewer",

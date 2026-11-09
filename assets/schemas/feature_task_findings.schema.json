@@ -1,0 +1,104 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "qboot/feature_task_findings.schema.json",
+  "title": "Blind proposed-task findings with candidate excerpts or candidate/source contradictions; no execution claims",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "lens",
+    "findings"
+  ],
+  "properties": {
+    "lens": {
+      "enum": [
+        "faithfulness",
+        "gaps",
+        "interface_consistency",
+        "testability",
+        "prose"
+      ]
+    },
+    "findings": {
+      "type": "array",
+      "maxItems": 20,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "severity",
+          "claim",
+          "evidence"
+        ],
+        "properties": {
+          "severity": {
+            "enum": [
+              "blocking",
+              "major",
+              "minor"
+            ]
+          },
+          "claim": {
+            "$ref": "common.schema.json#/$defs/short_text"
+          },
+          "evidence": {
+            "oneOf": [
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "kind",
+                  "doc",
+                  "excerpt"
+                ],
+                "properties": {
+                  "kind": {
+                    "const": "excerpt"
+                  },
+                  "doc": {
+                    "type": "string",
+                    "maxLength": 120
+                  },
+                  "excerpt": {
+                    "type": "string",
+                    "maxLength": 200,
+                    "description": "Exact words from the proposed task, never a source-only quote; explain the gap in claim."
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "kind",
+                  "excerpt",
+                  "against"
+                ],
+                "properties": {
+                  "kind": {
+                    "const": "contradiction"
+                  },
+                  "excerpt": {
+                    "type": "string",
+                    "maxLength": 200
+                  },
+                  "against": {
+                    "description": "A second exact excerpt from the artifact, or an ID it conflicts with.",
+                    "type": "string",
+                    "maxLength": 200
+                  }
+                }
+              }
+            ]
+          },
+          "fix": {
+            "type": "string",
+            "maxLength": 300
+          },
+          "question_for_user": {
+            "$ref": "common.schema.json#/$defs/operator_question"
+          }
+        }
+      }
+    }
+  }
+}

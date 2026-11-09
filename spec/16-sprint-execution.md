@@ -95,6 +95,35 @@ backlog/design files, sprint plan or execution state. A reviewed draft may still
 contain unanswered questions and proposed upstream changes. Neither its review
 status nor this private record grants feature-plan approval or permission to code.
 
+## Private task-plan review boundary
+
+Feature task proposals use `feature-task-planner` with one complete source/design
+slot, `feature-task-repairer` with complete original inputs, current candidate,
+actual failures and earlier attempts, and `feature-task-reviewer` with the engine-bound
+`feature_task_findings` schema. Legacy `task-carder` use is unchanged. The task prose
+lens reviews the implementer's task text; critic questions retain complete framing. All five mandatory blind lenses,
+complete original inputs, exact candidate, severity, question framing and bounded
+repair remain required. Only literal candidate excerpts or contradiction pairs are
+offered. For a missing obligation, quote the relevant incomplete task text and the
+required source clause as the contradiction pair, then explain the gap in claim.
+A source-only quote cannot be admitted as an artifact excerpt.
+No generated tests have executed, and an already cited ID cannot establish that
+a clause is missing. The same stage-specific schema and literal-evidence admission
+are required when reopening a retained task proposal; stored hashes cannot select
+a different validator. Custom prompts retain the role, schema and mandatory inputs.
+Every complete serialized task author, critic, repair and output-retry request,
+including schema and history, must fit 6,000 estimated input tokens and the model's
+hard limit. Oversized requests stop before sending; observed excess server usage
+also refuses acceptance. Nothing is truncated. Model text omits only duplicate
+engine source/approval indexes and carries original-corpus SHA plus each visible
+source's exact hash and approved/observed basis. All normative text and domain rows
+remain intact. Private task records use version 2, retaining full originals and the
+exact model representation. Reopening compares both with the original held design
+and requires the planner role on the first attempt and the task repairer on every
+later attempt; rehashed substitutions cannot choose a new
+baseline. Older private records do not gain authority through migration.
+A draft pass still grants no plan approval or execution authority.
+
 ## Private feature-assurance proposal boundary
 
 `ProposeFeatureAssurance` consumes the exact retained, reviewed feature design and

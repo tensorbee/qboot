@@ -1,0 +1,36 @@
+{
+  "scope": "Fresh actual-Engine synthetic source/control after logical quote fix; no whole-feature qualification",
+  "elapsed_ms": 139902,
+  "model_calls": 8,
+  "request_attempts_logged": 8,
+  "source_inputs_checked": 490,
+  "source_unchanged": true,
+  "result": "LLD passed all five reviews. Scoped task planner emitted one small code/test card. Three mechanical prechecks failed; generic repair request was refused before HTTP at6983 estimated input tokens, cap6000. Task critics and assurance not reached.",
+  "independent_assessment": {
+    "design": "Current exact logical-field handling did not falsely reject quoted values. All five LLD critics passed this run; no universal semantic validation is established.",
+    "planner": "One20-line-estimate code/test card, correct planned test names/covers and no duplicate test ownership. It omitted new: for an absent test file and AC1 from behaviour traces; deterministic checks caught all three related faults.",
+    "repair": "Generic repair instructions and pretty candidate serialization push the complete request over6000. No repair request reached Qwen, no sources were trimmed, and the draft remains unreviewed TooLarge.",
+    "next": "Use a small dedicated task-plan repair role and lossless compact repair candidate, retaining full sources, candidate, actual failures and bounded history. Improve general AC/new-output instructions; do not manually fix this generated card."
+  },
+  "failed_repair_sizes": {
+    "messages": [
+      [
+        "system",
+        2748
+      ],
+      [
+        "user",
+        11649
+      ]
+    ],
+    "serialized_chars": 18155
+  },
+  "manual_generated_artifact_edits": false,
+  "scoped_task_planner_exercised": true,
+  "task_repair_http_sent": false,
+  "task_critics_exercised": false,
+  "assurance_prompt_exercised": false,
+  "Qwen_helper_accepted_count": 6,
+  "Qwen_whole_feature_qualified": false,
+  "M11_complete": false
+}

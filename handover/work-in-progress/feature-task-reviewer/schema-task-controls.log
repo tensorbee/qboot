@@ -1,0 +1,34 @@
+   Compiling qboot-model v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-model)
+   Compiling qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+   Compiling qboot-testkit v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-testkit)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 7.08s
+     Running tests/feature_task_proposals.rs (target/debug/deps/feature_task_proposals-6304509e6d6f7263)
+
+running 11 tests
+test an_outside_edit_during_task_authoring_cannot_be_adopted_as_a_new_baseline ... ok
+test a_planned_test_name_cannot_be_admitted_as_a_failing_task_check ... ok
+test custom_feature_task_reviewers_cannot_drop_inputs_or_the_candidate ... ok
+test exhausted_task_critic_evidence_is_retained_as_unreviewed ... ok
+test feature_task_reviews_use_their_own_role_and_keep_the_complete_inputs ... FAILED
+test custom_feature_task_reviewers_must_keep_the_stage_role_and_schema ... ok
+test pending_upstream_changes_stop_task_generation_before_any_new_call ... ok
+test task_boundaries_refuse_limits_invalid_traces_graphs_and_invented_context ... ok
+test task_critic_questions_stop_without_changing_their_recorded_severity ... ok
+test assurance_inputs_preserve_missing_registries_and_refuse_oversized_complete_skill_text ... ok
+test framework_generates_reviewed_private_tasks_from_the_exact_retained_design ... ok
+
+failures:
+
+---- feature_task_reviews_use_their_own_role_and_keep_the_complete_inputs stdout ----
+
+thread 'feature_task_reviews_use_their_own_role_and_keep_the_complete_inputs' (10366696) panicked at crates/qboot-core/tests/feature_task_proposals.rs:287:18:
+called `Option::unwrap()` on a `None` value
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    feature_task_reviews_use_their_own_role_and_keep_the_complete_inputs
+
+test result: FAILED. 10 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 16.60s
+
+error: test failed, to rerun pass `-p qboot-core --test feature_task_proposals`

@@ -1,0 +1,13 @@
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.11s
+     Running unittests src/lib.rs (target/debug/deps/qboot_core-42371714ff1a0ef5)
+
+running 6 tests
+test review::feature_critic::tests::rehashing_a_response_cannot_admit_an_invented_source_quote ... ok
+test review::feature_critic::tests::a_retained_operator_question_cannot_be_hidden_by_a_pass_label ... ok
+test review::feature_critic::tests::retained_inputs_bind_exact_logical_source_values_without_changing_rendered_text ... ok
+test review::feature_critic::tests::valid_negative_responses_are_retained_but_cannot_become_passes ... ok
+test review::feature_critic::tests::task_replay_uses_the_engine_stage_schema_not_the_recorded_schema_hash ... ok
+test review::feature_critic::tests::retained_passes_bind_the_complete_response_candidate_inputs_and_protocol ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 523 filtered out; finished in 0.03s
+

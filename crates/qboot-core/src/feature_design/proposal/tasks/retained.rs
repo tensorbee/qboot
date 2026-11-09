@@ -34,13 +34,14 @@ impl<'packet, 'story, 'project> RetainedDraft<'packet, 'story, 'project> {
         }
         let proposal: FeatureTaskProposal =
             serde_json::from_slice(&file.bytes).map_err(|e| fail(e.to_string()))?;
-        if proposal.version != 1
+        if proposal.version != 2
             || proposal.story != owner.id
             || proposal.design_run_id != self.proposal.ledger.run_id
             || proposal.design_path != self.path()
             || proposal.design_hash != self.hash()
             || proposal.ledger.run_id != run
             || proposal.inputs != self.task_inputs()?
+            || proposal.model_inputs != self.task_model_inputs()?
             || proposal.blockers != task_blockers(true)
             || serde_json::to_vec_pretty(&proposal).map_err(|e| fail(e.to_string()))? != file.bytes
         {

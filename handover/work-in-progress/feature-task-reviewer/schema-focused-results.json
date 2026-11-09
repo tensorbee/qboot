@@ -1,0 +1,12 @@
+[
+  {
+    "log": "schema-all-focused.log",
+    "exit": 0,
+    "elapsed_seconds": 9.111179833009373
+  },
+  {
+    "log": "critic-record-controls.log",
+    "exit": 101,
+    "elapsed_seconds": 9.011390875006327
+  }
+]

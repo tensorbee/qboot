@@ -1,0 +1,29 @@
+[
+  {
+    "call": "01M6YZRDBVM7V89M7HZC6ZJNF1",
+    "attempt": 1,
+    "excerpt": "with Rust overflow checks disabled (`RUSTFLAGS=\"-C overflow-checks=off\"`)",
+    "matching_actual_candidate_fields": [
+      "/test_intentions/2/given"
+    ],
+    "present_in_compact_json_serialization": false
+  },
+  {
+    "call": "01M6YZRDBVM7V89M7HZC6ZJNF1",
+    "attempt": 2,
+    "excerpt": "with Rust overflow checks disabled (`RUSTFLAGS=\"-C overflow-checks=off\"`)",
+    "matching_actual_candidate_fields": [
+      "/test_intentions/2/given"
+    ],
+    "present_in_compact_json_serialization": false
+  },
+  {
+    "call": "01M6YZRDBVM7V89M7HZC6ZJNF1",
+    "attempt": 3,
+    "excerpt": "with Rust overflow checks disabled (`RUSTFLAGS=\"-C overflow-checks=off\"`)",
+    "matching_actual_candidate_fields": [
+      "/test_intentions/2/given"
+    ],
+    "present_in_compact_json_serialization": false
+  }
+]

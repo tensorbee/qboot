@@ -1,0 +1,34 @@
+   Compiling qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 3.55s
+     Running `target/debug/examples/feature_task_trial handover/research/qwen-logical-quotes-and-bounded-planning-20261109/project settled assurance none 4`
+event {"type":"review","progress":{"runId":"20261109023901-feature_design-773d","artifact":".qboot/features/STORY-001/proposals/20261109023901-feature_design-773d.json","state":"author","attempt":1,"maxAttempts":4,"failing":0,"lens":null}}
+event {"type":"model","activity":{"type":"started","callId":"01M6Z2RQKD1E47HJKTS6ZV8ARV","role":"feature-designer","estPromptTokens":3001,"budget":13660}}
+event {"type":"review","progress":{"runId":"20261109023901-feature_design-773d","artifact":".qboot/features/STORY-001/proposals/20261109023901-feature_design-773d.json","state":"precheck","attempt":1,"maxAttempts":4,"failing":0,"lens":null}}
+event {"type":"model","activity":{"type":"finished","callId":"01M6Z2RQKD1E47HJKTS6ZV8ARV","promptTokens":3397,"completionTokens":1848,"estimated":false,"elapsedMs":38698}}
+event {"type":"review","progress":{"runId":"20261109023901-feature_design-773d","artifact":".qboot/features/STORY-001/proposals/20261109023901-feature_design-773d.json","state":"critique","attempt":1,"maxAttempts":4,"failing":0,"lens":null}}
+event {"type":"review","progress":{"runId":"20261109023901-feature_design-773d","artifact":".qboot/features/STORY-001/proposals/20261109023901-feature_design-773d.json","state":"critique","attempt":1,"maxAttempts":4,"failing":0,"lens":"faithfulness"}}
+event {"type":"model","activity":{"type":"started","callId":"01M6Z2SXHYEC106XJN46E9BGPK","role":"reviewer","estPromptTokens":5391,"budget":15660}}
+event {"type":"review","progress":{"runId":"20261109023901-feature_design-773d","artifact":".qboot/features/STORY-001/proposals/20261109023901-feature_design-773d.json","state":"critique","attempt":1,"maxAttempts":4,"failing":0,"lens":"gaps"}}
+event {"type":"model","activity":{"type":"finished","callId":"01M6Z2SXHYEC106XJN46E9BGPK","promptTokens":5379,"completionTokens":21,"estimated":false,"elapsedMs":11064}}
+event {"type":"model","activity":{"type":"started","callId":"01M6Z2T8DX3FEAZ8Y33KW3F6N0","role":"reviewer","estPromptTokens":5374,"budget":15660}}
+event {"type":"review","progress":{"runId":"20261109023901-feature_design-773d","artifact":".qboot/features/STORY-001/proposals/20261109023901-feature_design-773d.json","state":"critique","attempt":1,"maxAttempts":4,"failing":0,"lens":"interface_consistency"}}
+event {"type":"model","activity":{"type":"finished","callId":"01M6Z2T8DX3FEAZ8Y33KW3F6N0","promptTokens":5371,"completionTokens":21,"estimated":false,"elapsedMs":10725}}
+event {"type":"model","activity":{"type":"started","callId":"01M6Z2TJYBNXY0H6QGF4Q2Q86P","role":"reviewer","estPromptTokens":5388,"budget":15660}}
+event {"type":"review","progress":{"runId":"20261109023901-feature_design-773d","artifact":".qboot/features/STORY-001/proposals/20261109023901-feature_design-773d.json","state":"critique","attempt":1,"maxAttempts":4,"failing":0,"lens":"testability"}}
+event {"type":"model","activity":{"type":"finished","callId":"01M6Z2TJYBNXY0H6QGF4Q2Q86P","promptTokens":5375,"completionTokens":22,"estimated":false,"elapsedMs":11294}}
+event {"type":"model","activity":{"type":"started","callId":"01M6Z2TY0E3TA2KCDFBK73RZNQ","role":"reviewer","estPromptTokens":5377,"budget":15660}}
+event {"type":"review","progress":{"runId":"20261109023901-feature_design-773d","artifact":".qboot/features/STORY-001/proposals/20261109023901-feature_design-773d.json","state":"critique","attempt":1,"maxAttempts":4,"failing":0,"lens":"prose"}}
+event {"type":"model","activity":{"type":"finished","callId":"01M6Z2TY0E3TA2KCDFBK73RZNQ","promptTokens":5372,"completionTokens":21,"estimated":false,"elapsedMs":12454}}
+event {"type":"model","activity":{"type":"started","callId":"01M6Z2VA74HX6E57VXPRJRESXC","role":"reviewer","estPromptTokens":5613,"budget":15660}}
+event {"type":"review","progress":{"runId":"20261109023901-feature_design-773d","artifact":".qboot/features/STORY-001/proposals/20261109023901-feature_design-773d.json","state":"accept","attempt":1,"maxAttempts":4,"failing":0,"lens":null}}
+event {"type":"model","activity":{"type":"finished","callId":"01M6Z2VA74HX6E57VXPRJRESXC","promptTokens":5495,"completionTokens":21,"estimated":false,"elapsedMs":16115}}
+event {"type":"notice","level":"info","text":"Reviewed feature LLD draft saved. Resolve its recorded blockers before implementation."}
+event {"type":"review","progress":{"runId":"20261109024042-feature_tasks-c242","artifact":".qboot/features/STORY-001/task-proposals/20261109024042-feature_tasks-c242.json","state":"author","attempt":1,"maxAttempts":4,"failing":0,"lens":null}}
+event {"type":"model","activity":{"type":"started","callId":"01M6Z2VV2K91HJHN37B6Y5EXCC","role":"feature-task-planner","estPromptTokens":3546,"budget":13660}}
+event {"type":"review","progress":{"runId":"20261109024042-feature_tasks-c242","artifact":".qboot/features/STORY-001/task-proposals/20261109024042-feature_tasks-c242.json","state":"precheck","attempt":1,"maxAttempts":4,"failing":0,"lens":null}}
+event {"type":"model","activity":{"type":"finished","callId":"01M6Z2VV2K91HJHN37B6Y5EXCC","promptTokens":3515,"completionTokens":421,"estimated":false,"elapsedMs":36590}}
+event {"type":"review","progress":{"runId":"20261109024042-feature_tasks-c242","artifact":".qboot/features/STORY-001/task-proposals/20261109024042-feature_tasks-c242.json","state":"repair","attempt":2,"maxAttempts":4,"failing":3,"lens":null}}
+event {"type":"review","progress":{"runId":"20261109024042-feature_tasks-c242","artifact":".qboot/features/STORY-001/task-proposals/20261109024042-feature_tasks-c242.json","state":"escalate","attempt":1,"maxAttempts":4,"failing":3,"lens":null}}
+event {"type":"model","activity":{"type":"started","callId":"01M6Z2WYY1RTX58AMRZ31X2Y90","role":"repairer","estPromptTokens":4500,"budget":11660}}
+event {"type":"notice","level":"warning","text":"Feature task draft needs attention before plan approval."}
+outcome {"ok":{"hash":"3ff377a80e6a477eed5563fbf6683bbf1e0bdf0a1414e382b5a6314d367041e9","path":".qboot/features/STORY-001/task-proposals/20261109024042-feature_tasks-c242.json","reviewed":false,"runId":"20261109024042-feature_tasks-c242","story":"STORY-001","type":"feature_tasks_proposed"}}

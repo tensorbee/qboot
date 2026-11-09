@@ -1,0 +1,25 @@
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.11s
+     Running unittests src/lib.rs (target/debug/deps/qboot_core-42371714ff1a0ef5)
+
+running 18 tests
+test evidence::tests::check_matches_failing_prefix_or_not ... ok
+test evidence::tests::contradiction_with_second_excerpt ... ok
+test evidence::tests::contradiction_may_quote_the_inputs_but_an_excerpt_may_not ... ok
+test evidence::tests::counterexample_is_dropped ... ok
+test evidence::tests::excerpt_found_despite_whitespace ... ok
+test evidence::tests::excerpt_is_case_sensitive ... ok
+test evidence::tests::excerpt_not_found ... ok
+test evidence::tests::excerpt_too_short ... ok
+test evidence::tests::excerpt_doc_name_matches_file_name ... ok
+test evidence::tests::contradiction_with_active_and_inactive_id ... ok
+test evidence::tests::excerpt_unknown_doc_searches_every_doc ... ok
+test evidence::tests::missing_id_cases ... ok
+test evidence::tests::normalise_collapses_whitespace ... ok
+test evidence::tests::malformed_evidence_is_dropped ... ok
+test knowledge::input::evidence::tests::independent_rejects_invalid_required_and_optional_digests ... ok
+test knowledge::input::evidence::tests::independent_accepts_full_lowercase_hex_alphabet ... ok
+test knowledge::input::evidence::tests::independent_known_sha256_json_tuple_vectors ... ok
+test knowledge::input::evidence::tests::independent_binds_each_field_and_optional_presence ... ok
+
+test result: ok. 18 passed; 0 failed; 0 ignored; 0 measured; 511 filtered out; finished in 0.00s
+

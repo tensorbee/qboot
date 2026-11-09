@@ -2783,6 +2783,7 @@ fn critique_for<'a>(
             ids
         });
     Ok(Some(review::Critique {
+        literal_inputs: None,
         question_reviewer: None,
         question_review: false,
         budget: client.config().prompt_budget(reviewer.max_tokens),

@@ -1,0 +1,12 @@
+{
+  "stage": "complete",
+  "completed": [
+    "ci",
+    "native-build",
+    "native-sign",
+    "native-sign-verify",
+    "native-smoke",
+    "admit"
+  ],
+  "elapsed_s": 2180.3880552499904
+}

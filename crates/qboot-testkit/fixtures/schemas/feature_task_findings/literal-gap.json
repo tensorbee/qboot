@@ -1,0 +1,15 @@
+{
+  "lens": "gaps",
+  "findings": [
+    {
+      "severity": "blocking",
+      "claim": "The proposed tasks omit the required unchecked-mode test setup.",
+      "evidence": {
+        "kind": "contradiction",
+        "excerpt": "Run the overflow test only with checks enabled.",
+        "against": "Wrap if overflow checks are disabled."
+      },
+      "fix": "Preserve the test and specify an explicit unchecked-mode invocation."
+    }
+  ]
+}
