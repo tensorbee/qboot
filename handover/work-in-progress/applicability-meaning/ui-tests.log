@@ -1,0 +1,10 @@
+$ vitest run
+
+ RUN  v5.0.5 /Users/atulsharma/Documents/projects/tensorbee/qboot/app
+
+
+ Test Files  8 passed (8)
+      Tests  61 passed (61)
+   Start at  18:50:42
+   Duration  1.25s (environment 55%, transform 20%, setup 12%, import 7%, tests 5%)
+

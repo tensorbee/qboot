@@ -1,0 +1,42 @@
+[
+  {
+    "label": "mandatory-field-gate",
+    "source": "crates/qboot-core/src/review.rs",
+    "old": "if spec.kind == \"feature_skill_applicability\" && issues.is_empty() {",
+    "new": "if false && spec.kind == \"feature_skill_applicability\" && issues.is_empty() {",
+    "oracle": "skill_controls::independent_meaning_uncertainty_cannot_be_accepted_after_empty_blind_reviews",
+    "crate": "qboot-core",
+    "suite": "feature_assurance_classifications",
+    "failed": 1
+  },
+  {
+    "label": "retained-field-population",
+    "source": "crates/qboot-core/src/feature_design/proposal/tasks/retained/assurance/proposal/classification/surface/skill/records.rs",
+    "old": "        if last.meaning_assessments.len() != review::applicability_meaning::FIELDS.len() {\n            return Err(fail(\"Complete independent meaning checks required.\"));\n        }\n",
+    "new": "",
+    "oracle": "one_skill_applicability_proposal_keeps_complete_sources_and_separate_actual_reviews",
+    "crate": "qboot-core",
+    "suite": "feature_assurance_classifications",
+    "failed": 1
+  },
+  {
+    "label": "uncertain-stops-without-repair",
+    "source": "crates/qboot-core/src/review.rs",
+    "old": "                } else if issues.iter().any(|i| i.code == \"applicability.uncertain\") {\n                    ledger\n                        .notes\n                        .push(\"Meaning is uncertain; no policy or owner answer inferred.\".into());\n                    Some(StopReason::MeaningUncertain)\n",
+    "new": "",
+    "oracle": "skill_controls::independent_meaning_uncertainty_cannot_be_accepted_after_empty_blind_reviews",
+    "crate": "qboot-core",
+    "suite": "feature_assurance_classifications",
+    "failed": 1
+  },
+  {
+    "label": "custom-prompt-keeps-sources",
+    "source": "crates/qboot-core/src/feature_design/proposal/tasks/retained/assurance/proposal/classification/surface/skill/stage.rs",
+    "old": "        prompt.require_review_inputs();\n        prompt.require_review_artifact();\n        mandatory(&mut prompt);",
+    "new": "        prompt.require_review_artifact();\n        mandatory(&mut prompt);",
+    "oracle": "skill_controls::custom_meaning_prompt_retains_each_fixed_field_and_complete_inputs",
+    "crate": "qboot-core",
+    "suite": "feature_assurance_classifications",
+    "failed": 1
+  }
+]

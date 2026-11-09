@@ -1,0 +1,109 @@
+{
+  "baseline_commit": "8537c54e32f30eefeb0faeaf7db2657c2677a4e6",
+  "files": [
+    {
+      "path": "assets/prompts/assurance-skill-meaning-reviewer.md",
+      "sha256": "2b5765d0b10a9d350f5d3f2e60af88b8c9919846603838bd1948124a45482823"
+    },
+    {
+      "path": "assets/schemas/feature_applicability_meaning.schema.json",
+      "sha256": "f7050aebe41fac97c1ec253b306f10ef9c691a5fb26db7161d637beb8e9fb9e0"
+    },
+    {
+      "path": "crates/qboot-core/src/assets.rs",
+      "sha256": "e572695351ba172b42b4b4e0fa9439ed904ddf4d0cd2f6ea65808d807d460669"
+    },
+    {
+      "path": "crates/qboot-core/src/conduct.rs",
+      "sha256": "e81940a80869f62e71c429f95bfdbc63a01daa277af6f9d2d6263fbea0ec5b01"
+    },
+    {
+      "path": "crates/qboot-core/src/conduct/code.rs",
+      "sha256": "27be51fa71d18102ed89dc6ae683233ce9ad48c7b9b6414cab8c9cfd9000ee0e"
+    },
+    {
+      "path": "crates/qboot-core/src/execution.rs",
+      "sha256": "812455536afd5508291f88c60507eaa1ea30632ebaac392990540810a5150dc9"
+    },
+    {
+      "path": "crates/qboot-core/src/feature_design/proposal.rs",
+      "sha256": "7e966c3bd464874b7f37d38bc97cf4e6b60ee6c6619d60a9ee70bfafa41f2828"
+    },
+    {
+      "path": "crates/qboot-core/src/feature_design/proposal/tasks.rs",
+      "sha256": "a7b5c1daf648d291c94a1e8bce2af78a2e840aa4e866fad27d791522a2d9c3ac"
+    },
+    {
+      "path": "crates/qboot-core/src/feature_design/proposal/tasks/retained/assurance/proposal.rs",
+      "sha256": "411c1efbd3e91e3ea462703198c1e34f47f3128efe7be8ef35bdbd75d1992d3b"
+    },
+    {
+      "path": "crates/qboot-core/src/feature_design/proposal/tasks/retained/assurance/proposal/classification/stage.rs",
+      "sha256": "94df74a6cf2ef6554153eb7dd31e10ec13b97199ce65e3b662d6a87da8b93f72"
+    },
+    {
+      "path": "crates/qboot-core/src/feature_design/proposal/tasks/retained/assurance/proposal/classification/surface/skill/records.rs",
+      "sha256": "96700dc3aeaf53fe34ba84d6633373609a00ca168423c4611c20c3d3edd8ae1f"
+    },
+    {
+      "path": "crates/qboot-core/src/feature_design/proposal/tasks/retained/assurance/proposal/classification/surface/skill/stage.rs",
+      "sha256": "7ae7ca221ec6e7ab8470e92760c20312a6086d9d1422352ea25faa129a85c4cb"
+    },
+    {
+      "path": "crates/qboot-core/src/review.rs",
+      "sha256": "6d56ed849602a95ab37d5eb551e008139acb8681e2585adaef2d02d893854c21"
+    },
+    {
+      "path": "crates/qboot-core/src/review/applicability_meaning.rs",
+      "sha256": "043459b6f9218e4defc8c495fd49acab4c673d342f4c197306ec03b95d7833b9"
+    },
+    {
+      "path": "crates/qboot-core/src/review/question_assessment/split.rs",
+      "sha256": "67aecab6a602e2ef693365cd64d045eacf12a202e356a39cc4bbf7c8e845702a"
+    },
+    {
+      "path": "crates/qboot-core/tests/feature_assurance_classifications.rs",
+      "sha256": "3c0306c500c3f594970cd86272df35ac44abe4849b7b0c3404330845d6c1b8c9"
+    },
+    {
+      "path": "crates/qboot-core/tests/feature_assurance_classifications/skill_controls.rs",
+      "sha256": "e93e08c29600fb889c4a36c4c40a37f512ba4693749b9026f878abd13f0ef2be"
+    },
+    {
+      "path": "crates/qboot-model/src/schema.rs",
+      "sha256": "ddcb2f0840237b4bb0bb675524c2085b65dea97cc17135293e7da6ffd91a68e6"
+    },
+    {
+      "path": "crates/qboot-model/tests/schemas.rs",
+      "sha256": "b8c368a7f6f52f3c6bf15b88cd7967fdb5dd110938f72ba8fb2ab43c686bb639"
+    },
+    {
+      "path": "crates/qboot-testkit/fixtures/schemas/feature_applicability_meaning/supported.json",
+      "sha256": "7cb76ecf492e309498e346193c59a29f4a0b73b7c58400cbdf334278b3cb59f9"
+    },
+    {
+      "path": "crates/qboot-testkit/fixtures/schemas/feature_applicability_meaning/uncertain.json",
+      "sha256": "ec026cd14162e7804fbecba21664c33fb6cdf133664ec502116a5639c0f91b48"
+    },
+    {
+      "path": "crates/qboot-testkit/fixtures/schemas/feature_applicability_meaning/unsupported.json",
+      "sha256": "cc26750c6165aa25457021ffd900898d46f24ad1690767d224a3e1fe219aef6f"
+    },
+    {
+      "path": "spec/05-schemas/feature_applicability_meaning.schema.json",
+      "sha256": "f7050aebe41fac97c1ec253b306f10ef9c691a5fb26db7161d637beb8e9fb9e0"
+    },
+    {
+      "path": "spec/08-prompts/README.md",
+      "sha256": "5dd513ad24b7201d38db6291147c8f0ab35c4e7bc3c2419991d968ff216c61d6"
+    },
+    {
+      "path": "spec/08-prompts/assurance-skill-meaning-reviewer.md",
+      "sha256": "2b5765d0b10a9d350f5d3f2e60af88b8c9919846603838bd1948124a45482823"
+    },
+    {
+      "path": "spec/16-sprint-execution.md",
+      "sha256": "2809e2fa50dc3f3303b762dbdcefbc2781c3e5fda37d8a531558bc62de7d45bc"
+    }
+  ]
+}

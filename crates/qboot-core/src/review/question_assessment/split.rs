@@ -181,6 +181,7 @@ pub(in crate::review) async fn run(
             reviewer: reviewer.clone(),
             literal_inputs: c.literal_inputs.clone(),
             literal_artifact: Some(question),
+            meaning: None,
             question_projector: None,
             question_reviewer: None,
             question_review: false,

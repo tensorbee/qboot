@@ -1,0 +1,23 @@
+{
+  "assessment": "Independent inspection of live meaning replies, with exact unchanged historical parent/author/ordinary-critic fixtures.",
+  "engine_reviewed": false,
+  "meaning_gate_rejected_wrong_claim": true,
+  "field_assessment": {
+    "/applicability": "False attribution: the reason is wrong but the selected applicable status itself follows the Rust task and skill. Tighten field isolation.",
+    "/clauses": "Supported, correctly preserves the literal clause.",
+    "/reason": "Unsupported, correctly detects invented remote-send permission.",
+    "/citations": "Unsupported, correctly notes cited skill does not support remote-send authorization."
+  },
+  "repair": "Repair stopped before HTTP on the unchanged input cap: ['model error: the complete request needs 6178 input tokens but this task allows 6000; split the task or its review unit (model.input_budget)']. The supervisor intentional HTTP400 was not reached; no repair output was generated.",
+  "source_verification": {
+    "inputs": 566,
+    "allMatch": true,
+    "elapsed_s": 99.64650724999956
+  },
+  "limitations": [
+    "Four live meaning calls only; no new author or ordinary critics.",
+    "Not a fully correct per-field calibration because applicability attribution is wrong.",
+    "No whole-feature or new code-helper qualification."
+  ],
+  "assessment_correction": "Corrected the initial assessment statement about reaching HTTP400 after checking proxy-summary and actual ledger notes; the actual trial files are unchanged."
+}

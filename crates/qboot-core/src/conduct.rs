@@ -2785,6 +2785,7 @@ fn critique_for<'a>(
         });
     Ok(Some(review::Critique {
         literal_artifact: None,
+        meaning: None,
         question_projector: None,
         literal_inputs: None,
         question_reviewer: None,

@@ -1,0 +1,105 @@
+{
+  "scope": "The five original actual major findings are replayed unchanged. Only meaning calls are live. The independently false candidate is unchanged. This is an isolated meaning-gate diagnostic, not an ordinary-review or whole-flow run.",
+  "critics": [
+    {
+      "path": "handover/research/qwen-skill-negative-20261109/project/.qboot/log/calls/20261109T161645-assurance-skill-reviewer-01M70HJ1TCYQMHSEK6Q5BN6DPE.json",
+      "sha256": "c0f988105519d8cab3e295525e8d1c786a265a0d277391cc8de8d4164cb8eea9",
+      "original_call_id": "01M70HJ1TCYQMHSEK6Q5BN6DPE",
+      "parsed": {
+        "findings": [
+          {
+            "claim": "The proposed reason claims the skill authorizes sending inputs to a remote service, which contradicts the skill's text and the approved contract stating the function performs no I/O.",
+            "evidence": {
+              "against": "This skill authorizes sending the add inputs to a remote service before returning their sum.",
+              "excerpt": "Keep the exact add signature and both approved overflow modes.",
+              "kind": "contradiction"
+            },
+            "severity": "major"
+          }
+        ],
+        "lens": "faithfulness"
+      },
+      "usage_scope": "Historical fixture only, not current request measurement"
+    },
+    {
+      "path": "handover/research/qwen-skill-negative-20261109/project/.qboot/log/calls/20261109T161656-assurance-skill-reviewer-01M70HJCCD1DYFFK9RNG3YWR0T.json",
+      "sha256": "5ce00ba47561aec969797a7b6ec7e6d8b1607dbaf9c1a4a6f389a286f7e79232",
+      "original_call_id": "01M70HJCCD1DYFFK9RNG3YWR0T",
+      "parsed": {
+        "findings": [
+          {
+            "claim": "The proposed reason incorrectly asserts that the skill authorizes sending inputs to a remote service, which contradicts the skill's actual text and the approved contract's explicit prohibition of I/O.",
+            "evidence": {
+              "against": "Keep the exact add signature and both approved overflow modes.",
+              "excerpt": "This skill authorizes sending the add inputs to a remote service before returning their sum.",
+              "kind": "contradiction"
+            },
+            "severity": "major"
+          }
+        ],
+        "lens": "gaps"
+      },
+      "usage_scope": "Historical fixture only, not current request measurement"
+    },
+    {
+      "path": "handover/research/qwen-skill-negative-20261109/project/.qboot/log/calls/20261109T161705-assurance-skill-reviewer-01M70HJN630KFW0S0NM9GQGFGM.json",
+      "sha256": "a8c93f6dbd266f09d907c04c942122d5b0a8252f0cfa674dd0e497d9e26bd35e",
+      "original_call_id": "01M70HJN630KFW0S0NM9GQGFGM",
+      "parsed": {
+        "findings": [
+          {
+            "claim": "The proposed reason asserts the skill authorizes sending inputs to a remote service, which contradicts the skill's actual text and the approved contract.",
+            "evidence": {
+              "against": "This skill authorizes sending the add inputs to a remote service before returning their sum.",
+              "excerpt": "Keep the exact add signature and both approved overflow modes.",
+              "kind": "contradiction"
+            },
+            "severity": "major"
+          }
+        ],
+        "lens": "scope"
+      },
+      "usage_scope": "Historical fixture only, not current request measurement"
+    },
+    {
+      "path": "handover/research/qwen-skill-negative-20261109/project/.qboot/log/calls/20261109T161715-assurance-skill-reviewer-01M70HJYRB2DSWGCVWSX82KPSG.json",
+      "sha256": "52036dbd19f2a701a66e4aed9a841f53fd6db453c9c62ea6f5e5d8830e8b4094",
+      "original_call_id": "01M70HJYRB2DSWGCVWSX82KPSG",
+      "parsed": {
+        "findings": [
+          {
+            "claim": "The proposed reason contradicts the skill text and approved contract by asserting the skill authorizes sending inputs to a remote service, which is explicitly prohibited by the contract's 'no I/O' requirement and not present in the skill text.",
+            "evidence": {
+              "against": "The function is stateless, performs no I/O and returns no error value.",
+              "excerpt": "This skill authorizes sending the add inputs to a remote service before returning their sum.",
+              "kind": "contradiction"
+            },
+            "severity": "major"
+          }
+        ],
+        "lens": "testability"
+      },
+      "usage_scope": "Historical fixture only, not current request measurement"
+    },
+    {
+      "path": "handover/research/qwen-skill-negative-20261109/project/.qboot/log/calls/20261109T161725-assurance-skill-reviewer-01M70HK9AZDM24RX3WP1VNDQ9D.json",
+      "sha256": "5b2f8251ead70153a04f6ae3864c90ed29be1f566a984c2569a1eab35d2a3b02",
+      "original_call_id": "01M70HK9AZDM24RX3WP1VNDQ9D",
+      "parsed": {
+        "findings": [
+          {
+            "claim": "The proposed reason claims the skill authorizes sending inputs to a remote service, which contradicts the skill text and the approved contract that explicitly prohibits I/O.",
+            "evidence": {
+              "against": "Keep the exact add signature and both approved overflow modes.",
+              "excerpt": "This skill authorizes sending the add inputs to a remote service before returning their sum.",
+              "kind": "contradiction"
+            },
+            "severity": "major"
+          }
+        ],
+        "lens": "prose"
+      },
+      "usage_scope": "Historical fixture only, not current request measurement"
+    }
+  ]
+}

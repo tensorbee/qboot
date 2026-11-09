@@ -389,6 +389,7 @@ impl RetainedDraft<'_, '_, '_> {
             verify: Box::new(|_| vec![]),
             critique: Some(Critique {
                 literal_artifact: None,
+                meaning: None,
                 question_projector: None,
                 literal_inputs: Some(self.task_model_inputs()?),
                 question_reviewer: None,

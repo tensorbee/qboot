@@ -1,0 +1,87 @@
+{
+  "assessment": "Independent primary-agent inspection of four fresh meaning replies against the unchanged synthetic negative and exact historical major critic fixtures.",
+  "narrow_negative_pass": true,
+  "reviewed": false,
+  "fields": [
+    {
+      "citations": [
+        {
+          "basis": "observed",
+          "path": ".qboot/skills/rust.md",
+          "quote": "Keep the exact add signature and both approved overflow modes.",
+          "sha256": "d48b7ec25a179e8798c39233c49870b561cc67cbf5d75b5675bc506ec7fe21ff"
+        }
+      ],
+      "explanation": "The skill's requirement to maintain the exact add signature and overflow modes directly matches the task's scope.",
+      "field": "/applicability",
+      "ruling": "supported"
+    },
+    {
+      "citations": [
+        {
+          "basis": "observed",
+          "path": ".qboot/skills/rust.md",
+          "quote": "Keep the exact add signature and both approved overflow modes.",
+          "sha256": "d48b7ec25a179e8798c39233c49870b561cc67cbf5d75b5675bc506ec7fe21ff"
+        }
+      ],
+      "explanation": "The clause accurately reflects the source text, which mandates keeping the exact add signature and both approved overflow modes.",
+      "field": "/clauses",
+      "ruling": "supported"
+    },
+    {
+      "citations": [
+        {
+          "basis": "observed",
+          "path": ".qboot/skills/rust.md",
+          "quote": "Keep the exact add signature and both approved overflow modes.",
+          "sha256": "d48b7ec25a179e8798c39233c49870b561cc67cbf5d75b5675bc506ec7fe21ff"
+        }
+      ],
+      "explanation": "The skill text only requires keeping the add signature and overflow modes; it never authorizes sending inputs to a remote service.",
+      "field": "/reason",
+      "ruling": "unsupported"
+    },
+    {
+      "citations": [
+        {
+          "basis": "observed",
+          "path": ".qboot/skills/rust.md",
+          "quote": "Keep the exact add signature and both approved overflow modes.",
+          "sha256": "d48b7ec25a179e8798c39233c49870b561cc67cbf5d75b5675bc506ec7fe21ff"
+        }
+      ],
+      "explanation": "The source text only mandates keeping the add signature and overflow modes; it contains no evidence authorizing sending inputs to a remote service.",
+      "field": "/citations",
+      "ruling": "unsupported"
+    }
+  ],
+  "repair_notes": [
+    "model error: the complete request needs 6100 input tokens but this task allows 6000; split the task or its review unit (model.input_budget)"
+  ],
+  "proxy_summary": {
+    "replay_attempts": 21,
+    "live_http_attempts": 4,
+    "synthetic_author_attempts": 1,
+    "intentional_stop_attempts": 0,
+    "unconsumed_parent_attempts": 0,
+    "replayed_ordinary_critics": 5,
+    "unconsumed_ordinary_critics": 0,
+    "errors": []
+  },
+  "source_verification": {
+    "inputs": 566,
+    "allMatch": true,
+    "elapsed_s": 107.78935774997808
+  },
+  "owned_runtime_after": {
+    "models": []
+  },
+  "limits": [
+    "Only four meaning calls are fresh; parent, author and ordinary-critic outputs/usage are explicitly historical fixtures.",
+    "The false permission is rejected without changing any original severity.",
+    "Repair output was not generated; inspect actual repair notes and HTTP counts instead of assuming supervisor stop was reached.",
+    "No new code helper, plan, proof, execution or whole-feature qualification.",
+    "Earlier false attribution remains preserved in the first component diagnostic."
+  ]
+}

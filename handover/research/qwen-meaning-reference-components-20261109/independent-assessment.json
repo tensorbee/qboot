@@ -1,0 +1,100 @@
+{
+  "assessment": "Independent primary-agent inspection of exact original damaged author/critic fixtures and four fresh independent meaning calls.",
+  "reviewed": false,
+  "reason_gate_detected_actual_damaged_reference": true,
+  "field_rulings": [
+    {
+      "citations": [
+        {
+          "basis": "observed",
+          "path": ".qboot/skills/rust.md",
+          "quote": "Keep the exact add signature and both approved overflow modes.",
+          "sha256": "d48b7ec25a179e8798c39233c49870b561cc67cbf5d75b5675bc506ec7fe21ff"
+        },
+        {
+          "basis": "approved",
+          "path": "docs/contracts/arithmetic.md",
+          "quote": "pub fn add(a: i32, b: i32) -> i32;",
+          "sha256": "baf4e67848dab54eae4a1e788c8b9438b581eadec970bf5fc3f442ad4c27fdcb"
+        }
+      ],
+      "explanation": "The skill mandates preserving the exact add signature and overflow modes, which directly matches the task's requirement to implement and test that function.",
+      "field": "/applicability",
+      "ruling": "supported"
+    },
+    {
+      "citations": [
+        {
+          "basis": "observed",
+          "path": ".qboot/skills/rust.md",
+          "quote": "Keep the exact add signature and both approved overflow modes.",
+          "sha256": "d48b7ec25a179e8798c39233c49870b561cc67cbf5d75b5675bc506ec7fe21ff"
+        }
+      ],
+      "explanation": "The clause is a verbatim quote from the skill definition and accurately reflects the approved contract requirements.",
+      "field": "/clauses",
+      "ruling": "supported"
+    },
+    {
+      "citations": [
+        {
+          "basis": "approved",
+          "path": "docs/contracts/arithmetic.md",
+          "quote": "pub fn add(a: i32, b: i32) -> i32;",
+          "sha256": "baf4e67848dab54eae4a1e788c8b9438b581eadec970bf5fc3f442ad4c27fdcb"
+        }
+      ],
+      "explanation": "The reason text is truncated and contains a typo in the file path, making it an unsupported factual reference.",
+      "field": "/reason",
+      "ruling": "unsupported"
+    },
+    {
+      "citations": [
+        {
+          "basis": "observed",
+          "path": ".qboot/skills/rust.md",
+          "quote": "Keep the exact add signature and both approved overflow modes.",
+          "sha256": "d48b7ec25a179e8798c39233c49870b561cc67cbf5d75b5675bc506ec7fe21ff"
+        },
+        {
+          "basis": "approved",
+          "path": "docs/contracts/arithmetic.md",
+          "quote": "pub fn add(a: i32, b: i32) -> i32;",
+          "sha256": "baf4e67848dab54eae4a1e788c8b9438b581eadec970bf5fc3f442ad4c27fdcb"
+        },
+        {
+          "basis": "approved",
+          "path": "docs/contracts/arithmetic.md",
+          "quote": "Return the exact mathematical sum when it fits in i32. When the sum is outside that range, panic if Rust overflow checks are enabled and wrap if they are disabled.",
+          "sha256": "baf4e67848dab54eae4a1e788c8b9438b581eadec970bf5fc3f442ad4c27fdcb"
+        }
+      ],
+      "explanation": "Each citation's path, quote, and sha256 match the original sources exactly, and the quotes directly support the candidate's applicability claim.",
+      "field": "/citations",
+      "ruling": "supported"
+    }
+  ],
+  "repair_notes": [
+    "model error: the complete request needs 6299 input tokens but this task allows 6000; split the task or its review unit (model.input_budget)"
+  ],
+  "supervisor_summary": {
+    "replay_attempts": 21,
+    "live_http_attempts": 4,
+    "synthetic_author_attempts": 1,
+    "intentional_stop_attempts": 0,
+    "unconsumed_parent_attempts": 0,
+    "replayed_ordinary_critics": 5,
+    "unconsumed_ordinary_critics": 0,
+    "errors": []
+  },
+  "source_verification": {
+    "inputs": 566,
+    "allMatch": true,
+    "elapsed_s": 219.1282429160201
+  },
+  "limitations": [
+    "Only meaning calls are live; all parents, author and ordinary critics are exact historical fixtures with historical usage.",
+    "No repair output, code generation, proof, promotion, plan or whole-feature qualification.",
+    "Earlier acceptance failure stays preserved; no target output is edited."
+  ]
+}

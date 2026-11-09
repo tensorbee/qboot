@@ -17,6 +17,7 @@ use crate::prompts::Prompt;
 use crate::runner::digest::{Diagnostic, Digest};
 use crate::validators::SemanticIssue;
 
+pub mod applicability_meaning;
 pub(crate) mod critic_refinement;
 mod feature_admission;
 mod feature_critic;
@@ -77,6 +78,8 @@ pub enum StopReason {
     NoProgress,
     /// The model failed (output still invalid after its own retries).
     ModelFailure,
+    /// An independent applicability assessment could not establish meaning.
+    MeaningUncertain,
     /// The fixed project namespace cannot allocate this output.
     IdCapacity,
     /// The artifact no longer fits a repair or review call's context budget.
@@ -96,6 +99,7 @@ impl StopReason {
             StopReason::Cycle => "a repair returned an artifact it had already produced",
             StopReason::NoProgress => "the number of failing checks stopped going down",
             StopReason::ModelFailure => "the model did not return valid output",
+            StopReason::MeaningUncertain => "the meaning of an applicability decision needs review",
             StopReason::IdCapacity => "the supported ID range has no room for this output",
             StopReason::TooLarge => {
                 "the artifact is too large for a repair or review within the context budget"
@@ -148,6 +152,8 @@ pub struct AttemptRecord {
     /// Admitted whole-feature critic responses, including passing calls.
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub feature_critics: Vec<FeatureCritic>,
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub meaning_assessments: Vec<applicability_meaning::Record>,
 }
 
 /// A finding's severity (`review_findings`).
@@ -788,6 +794,7 @@ pub struct Critique<'a> {
     pub literal_inputs: Option<serde_json::Value>,
     /// Explicit question-only candidate view for a nested projection/prose unit.
     pub literal_artifact: Option<serde_json::Value>,
+    pub meaning: Option<applicability_meaning::Config<'a>>,
     /// A separate projection producer; None preserves combined legacy assessment.
     pub question_projector: Option<Prompt>,
     /// Optional complete instructions for a separately scoped question unit.
@@ -1497,6 +1504,7 @@ fn record_attempt(
         findings: Vec::new(),
         question_assessments: Vec::new(),
         feature_critics: Vec::new(),
+        meaning_assessments: Vec::new(),
     }
 }
 
@@ -1939,6 +1947,86 @@ pub async fn run(
                         )
                     };
                 }
+                if spec.kind == "feature_skill_applicability" && issues.is_empty() {
+                    let config = spec
+                        .critique
+                        .as_ref()
+                        .and_then(|c| c.meaning.as_ref())
+                        .ok_or_else(|| {
+                            CoreError::Refused("Independent meaning checks are required.".into())
+                        })?;
+                    match applicability_meaning::run(
+                        client,
+                        &spec,
+                        &ledger,
+                        config,
+                        &current,
+                        events,
+                        cancel.clone(),
+                    )
+                    .await
+                    {
+                        Ok(records) => {
+                            for record in &records {
+                                let response = record.response()?;
+                                if response["ruling"] != "supported" {
+                                    issues.push(crate::code_loop::issue(
+                                        if response["ruling"] == "uncertain" {
+                                            "applicability.uncertain"
+                                        } else {
+                                            "applicability.unsupported"
+                                        },
+                                        &record.field,
+                                        response["explanation"]
+                                            .as_str()
+                                            .unwrap_or("Meaning not established."),
+                                    ));
+                                }
+                            }
+                            rec = AttemptRecord {
+                                lenses: rec.lenses,
+                                findings: rec.findings,
+                                question_assessments: rec.question_assessments,
+                                feature_critics: rec.feature_critics,
+                                meaning_assessments: records,
+                                ..record_attempt(
+                                    n + 1,
+                                    &made,
+                                    &current,
+                                    "meaning",
+                                    &spec.artifact,
+                                    &issues,
+                                )
+                            };
+                        }
+                        Err(e) => {
+                            if matches!(&e, CoreError::Model(_, "model.cancelled")) {
+                                return Err(e);
+                            }
+                            rec.passed = false;
+                            ledger.attempts.push(rec);
+                            ledger.stop = Some(
+                                if matches!(
+                                    &e,
+                                    CoreError::Model(_, "model.input_budget")
+                                        | CoreError::OverBudget { .. }
+                                ) {
+                                    StopReason::TooLarge
+                                } else {
+                                    StopReason::ModelFailure
+                                },
+                            );
+                            ledger
+                                .notes
+                                .push(format!("Independent meaning check did not complete: {e}"));
+                            ledger.finished_at = Some(crate::engine::now_rfc3339());
+                            return Ok(End::Escalated {
+                                value: Some(current),
+                                ledger,
+                            });
+                        }
+                    }
+                }
                 if crate::execution::require_current(&ledger, &spec.project.root).is_err() {
                     issues.push(crate::code_loop::issue(
                         "code.frozen_input",
@@ -1950,6 +2038,7 @@ pub async fn run(
                         findings: rec.findings,
                         question_assessments: rec.question_assessments,
                         feature_critics: rec.feature_critics,
+                        meaning_assessments: rec.meaning_assessments,
                         ..record_attempt(
                             n + 1,
                             &made,
@@ -1969,6 +2058,11 @@ pub async fn run(
                     Some(StopReason::IdCapacity)
                 } else if issues.iter().any(|i| i.code == "code.frozen_input") {
                     Some(StopReason::FrozenInput)
+                } else if issues.iter().any(|i| i.code == "applicability.uncertain") {
+                    ledger
+                        .notes
+                        .push("Meaning is uncertain; no policy or owner answer inferred.".into());
+                    Some(StopReason::MeaningUncertain)
                 } else if issues.iter().any(|i| i.code == "code.dispute") {
                     Some(StopReason::TestDispute)
                 } else if decision_must_stop && awaiting_operator_decision(&ledger) {
@@ -2204,6 +2298,7 @@ mod tests {
             findings: Vec::new(),
             question_assessments: Vec::new(),
             feature_critics: Vec::new(),
+            meaning_assessments: Vec::new(),
         }
     }
 

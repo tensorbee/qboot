@@ -67,6 +67,7 @@ async fn uncertain_skill_has_two_independent_question_reviews_and_no_inferred_an
             "assurance-skill-question-reviewer",
             &json!({"lens":"prose","findings":[]}),
         ));
+        calls.extend(skill_meaning_calls());
         calls
     })
     .await;
@@ -98,7 +99,7 @@ async fn uncertain_skill_has_two_independent_question_reviews_and_no_inferred_an
         projection()
     );
     let requests = f.server.requests();
-    assert_eq!(requests.len(), 26);
+    assert_eq!(requests.len(), 30);
     let prose = &requests[25].body;
     let text = prose["messages"]
         .as_array()
@@ -130,7 +131,7 @@ async fn custom_skill_critics_receive_exact_lenses_and_original_sources() {
         fs::write(root.join(".qboot/prompts/assurance-skill-reviewer.md"),"+++\nrole='assurance-skill-reviewer'\nschema='feature_skill_findings'\nmax_tokens=1800\n+++\nReview carefully.\n=== TASK ===\nReturn JSON.\n").unwrap();
     },|_,expected| {
         let mut calls=vec![call("assurance-classifier",&expected)];calls.extend(classification_critics());
-        calls.push(call("assurance-skill-planner",&candidate));calls.extend(whole_reviews());calls
+        calls.push(call("assurance-skill-planner",&candidate));calls.extend(whole_reviews());calls.extend(skill_meaning_calls());calls
     }).await;
     let classified = f.classify().await.unwrap();
     let result =
@@ -152,7 +153,7 @@ async fn custom_skill_critics_receive_exact_lenses_and_original_sources() {
         assert!(text.contains("whole task"));
         assert!(qboot_model::tokens::estimate(&request.body.to_string()).tokens <= 6000);
     }
-    assert_eq!(requests.len(), 24);
+    assert_eq!(requests.len(), 28);
     assert_eq!(f.server.remaining(), 0);
     assert!(f.server.failures().is_empty());
     f.unchanged();
@@ -291,4 +292,258 @@ fn skill_scopes_require_original_witnesses_without_granting_execution() {
         !qboot_core::execution::execution_scope(&valid),
         "Review scope must not become execution permission."
     );
+}
+
+#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+async fn independent_meaning_uncertainty_cannot_be_accepted_after_empty_blind_reviews() {
+    let f = fixture(setup, |_, expected| {
+        let mut calls = vec![call("assurance-classifier", &expected)];
+        calls.extend(classification_critics());
+        calls.push(call("assurance-skill-planner", &choice()));
+        calls.extend(whole_reviews());
+        calls.push(call("assurance-skill-meaning-reviewer", &json!({
+            "field":"/applicability","ruling":"uncertain",
+            "explanation":"The supplied sources do not establish whether this proposed choice is justified.",
+            "citations":[]
+        })));
+        calls
+    }).await;
+    let classified = f.classify().await.unwrap();
+    let result =
+        serde_json::to_value(f.engine.run(command(&f, &classified)).await.unwrap()).unwrap();
+    assert_eq!(
+        result["reviewed"], false,
+        "Empty blind reviews cannot replace the independent meaning gate."
+    );
+    assert_eq!(f.record(&result)["candidate"], choice());
+    assert_eq!(f.record(&result)["ledger"]["stop"], "meaning_uncertain");
+    assert!(
+        classification_call_logs(&f, "assurance-skill-repairer").is_empty(),
+        "Uncertainty must stop, not invite a policy guess."
+    );
+    assert_eq!(f.server.requests().len(), 25);
+    assert_eq!(f.server.remaining(), 0);
+    assert!(f.server.failures().is_empty());
+    f.unchanged();
+}
+
+#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+async fn unsupported_meaning_repairs_without_regrading_major_findings() {
+    let good = choice();
+    let mut bad = good.clone();
+    bad["reason"] = "The skill authorizes sending add inputs to a remote service.".into();
+    let f=fixture(setup,|_,expected| {
+        let mut calls=vec![call("assurance-classifier",&expected)];calls.extend(classification_critics());
+        calls.push(call("assurance-skill-planner",&bad));
+        calls.push(call("assurance-skill-reviewer",&json!({"lens":"faithfulness","findings":[{
+            "severity":"major","claim":"The proposed permission contradicts the approved no-I/O contract.",
+            "evidence":{"kind":"excerpt","doc":"skill applicability proposal","excerpt":bad["reason"]}
+        }]})));
+        calls.extend(whole_reviews().into_iter().skip(1));
+        for field in ["/applicability","/clauses","/reason","/citations"] {
+            calls.push(call("assurance-skill-meaning-reviewer",&json!({"field":field,
+                "ruling":if field=="/reason" {"unsupported"}else{"supported"},
+                "explanation":"The original no-I/O contract determines whether this field is justified.",
+                "citations":[input_fixture()["design"]["citations"][0]]})));
+        }
+        calls.push(call("assurance-skill-repairer",&good));calls.extend(whole_reviews());calls.extend(skill_meaning_calls());calls
+    }).await;
+    let classified = f.classify().await.unwrap();
+    let result =
+        serde_json::to_value(f.engine.run(command(&f, &classified)).await.unwrap()).unwrap();
+    let record = f.record(&result);
+    assert_eq!(
+        result["reviewed"],
+        true,
+        "{}; {:?}",
+        record["ledger"]["notes"],
+        f.server.failures()
+    );
+    assert_eq!(record["candidate"], good);
+    let attempts = record["ledger"]["attempts"].as_array().unwrap();
+    assert_eq!(attempts.len(), 2);
+    assert_eq!(attempts[0]["findings"][0]["severity"], "major");
+    assert_eq!(attempts[0]["passed"], false);
+    assert!(
+        attempts[0]["digest"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .any(|v| v.as_str().unwrap().contains("applicability.unsupported"))
+    );
+    assert_eq!(
+        attempts[0]["meaningAssessments"].as_array().unwrap().len(),
+        4
+    );
+    assert_eq!(
+        attempts[1]["meaningAssessments"].as_array().unwrap().len(),
+        4
+    );
+    assert_eq!(f.server.requests().len(), 38);
+    assert_eq!(f.server.remaining(), 0);
+    assert!(f.server.failures().is_empty());
+    f.unchanged();
+}
+
+#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+async fn invalid_meaning_field_or_evidence_exhausts_without_author_repair() {
+    for fault in [
+        "field",
+        "hash",
+        "basis",
+        "missing_citation",
+        "blank_explanation",
+        "pass_flag",
+    ] {
+        let f=fixture(setup,|_,expected| {
+            let mut calls=vec![call("assurance-classifier",&expected)];calls.extend(classification_critics());
+            calls.push(call("assurance-skill-planner",&choice()));calls.extend(whole_reviews());
+            let mut value=json!({"field":"/applicability","ruling":"supported","explanation":"The approved source supports this decision.","citations":[input_fixture()["design"]["citations"][0]]});
+            match fault {
+                "field"=>value["field"]="/reason".into(),
+                "hash"=>value["citations"][0]["sha256"]="0".repeat(64).into(),
+                "basis"=>value["citations"][0]["basis"]="observed".into(),
+                "missing_citation"=>value["citations"]=json!([]),
+                "blank_explanation"=>value["explanation"]="   ".into(),
+                "pass_flag"=>value["passed"]=true.into(),
+                _=>unreachable!(),
+            }
+            calls.extend([call("assurance-skill-meaning-reviewer",&value),call("assurance-skill-meaning-reviewer",&value)]);calls
+        }).await;
+        let classified = f.classify().await.unwrap();
+        let result =
+            serde_json::to_value(f.engine.run(command(&f, &classified)).await.unwrap()).unwrap();
+        assert_eq!(result["reviewed"], false, "{fault}");
+        assert_eq!(
+            f.record(&result)["ledger"]["stop"],
+            "model_failure",
+            "{fault}"
+        );
+        assert!(classification_call_logs(&f, "assurance-skill-repairer").is_empty());
+        assert_eq!(f.server.requests().len(), 26, "{fault}");
+        assert_eq!(f.server.remaining(), 0);
+        assert!(f.server.failures().is_empty());
+        f.unchanged();
+    }
+}
+
+#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+async fn changing_a_source_during_meaning_review_prevents_publication() {
+    let f = fixture(setup, |root, expected| {
+        let mut calls = vec![call("assurance-classifier", &expected)];
+        calls.extend(classification_critics());
+        calls.push(call("assurance-skill-planner", &choice()));
+        calls.extend(whole_reviews());
+        let target = root.join(".qboot/skills/rust.md");
+        calls.push(
+            skill_meaning_calls()
+                .remove(0)
+                .before_reply(move || fs::write(&target, "Outside source edit.\n").unwrap()),
+        );
+        calls
+    })
+    .await;
+    let classified = f.classify().await.unwrap();
+    assert!(f.engine.run(command(&f, &classified)).await.is_err());
+    let private = f
+        .dir
+        .path()
+        .join(".qboot/features/STORY-001/skill-applicability");
+    assert!(!private.exists() || fs::read_dir(private).unwrap().next().is_none());
+    assert_eq!(f.server.requests().len(), 25);
+    assert_eq!(f.server.remaining(), 0);
+    assert!(f.server.failures().is_empty());
+    f.unchanged();
+}
+
+#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+async fn custom_meaning_prompt_retains_each_fixed_field_and_complete_inputs() {
+    let f=fixture(|root| {
+        setup(root);fs::create_dir_all(root.join(".qboot/prompts")).unwrap();
+        fs::write(root.join(".qboot/prompts/assurance-skill-meaning-reviewer.md"),"+++\nrole='assurance-skill-meaning-reviewer'\nschema='feature_applicability_meaning'\nmax_tokens=1800\n+++\nAssess carefully.\n=== TASK ===\nReturn JSON.\n").unwrap();
+    },|_,expected| {
+        let mut calls=vec![call("assurance-classifier",&expected)];calls.extend(classification_critics());
+        calls.push(call("assurance-skill-planner",&choice()));calls.extend(whole_reviews());calls.extend(skill_meaning_calls());calls
+    }).await;
+    let classified = f.classify().await.unwrap();
+    let result =
+        serde_json::to_value(f.engine.run(command(&f, &classified)).await.unwrap()).unwrap();
+    let record = f.record(&result);
+    assert_eq!(result["reviewed"], true, "{}", record["ledger"]["notes"]);
+    let requests = f.server.requests();
+    for (request, field) in
+        requests[24..]
+            .iter()
+            .zip(["/applicability", "/clauses", "/reason", "/citations"])
+    {
+        let text = request_text(&request.body);
+        assert!(text.contains(&format!("Assess only {field}.")));
+        assert!(text.contains(&record["model_inputs"].to_string()));
+        assert!(text.contains(&record["candidate"].to_string()));
+        assert!(text.contains("not style or reviewer severity"));
+        assert!(text.contains("never guess policy or an owner answer"));
+        assert!(text.contains("complete sentence under 180 characters"));
+        if field == "/reason" {
+            assert!(text.contains("Check every factual file reference"));
+            assert!(text.contains("damaged or clipped reference"));
+        }
+        assert!(qboot_model::tokens::estimate(&request.body.to_string()).tokens <= 6000);
+    }
+    assert_eq!(requests.len(), 28);
+    assert_eq!(f.server.remaining(), 0);
+    assert!(f.server.failures().is_empty());
+    f.unchanged();
+}
+
+#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+async fn oversized_meaning_prompt_stops_before_http_without_truncation() {
+    let f = fixture(|root| {
+        setup(root);
+        fs::create_dir_all(root.join(".qboot/prompts")).unwrap();
+        fs::write(root.join(".qboot/prompts/assurance-skill-meaning-reviewer.md"),
+            format!("+++\nrole='assurance-skill-meaning-reviewer'\nschema='feature_applicability_meaning'\nmax_tokens=1800\n+++\n{}\n=== TASK ===\nReturn JSON.\n", "Required additional meaning guidance. ".repeat(650))).unwrap();
+    }, |_, expected| {
+        let mut calls = vec![call("assurance-classifier", &expected)];
+        calls.extend(classification_critics());
+        calls.push(call("assurance-skill-planner", &choice()));
+        calls.extend(whole_reviews());
+        calls
+    }).await;
+    let classified = f.classify().await.unwrap();
+    let result =
+        serde_json::to_value(f.engine.run(command(&f, &classified)).await.unwrap()).unwrap();
+    assert_eq!(result["reviewed"], false);
+    let record = f.record(&result);
+    assert!(record["ledger"]["notes"].to_string().contains("6000"));
+    assert_eq!(record["candidate"], choice());
+    let refused = classification_call_logs(&f, "assurance-skill-meaning-reviewer");
+    assert_eq!(
+        refused.len(),
+        1,
+        "Keep the refused request in the audit log."
+    );
+    assert_eq!(refused[0]["status"], "failed");
+    assert_eq!(refused[0]["error_code"], "model.input_budget");
+    let attempt = &refused[0]["attempts"][0];
+    assert_eq!(attempt["raw"], "");
+    assert_eq!(attempt["usage"], Value::Null);
+    assert!(qboot_model::tokens::estimate(&attempt["request"].to_string()).tokens > 6000);
+    let rejected_text = request_text(&attempt["request"]);
+    assert_eq!(
+        rejected_text
+            .matches("Required additional meaning guidance.")
+            .count(),
+        650
+    );
+    assert!(rejected_text.contains(&record["model_inputs"].to_string()));
+    assert!(rejected_text.contains(&record["candidate"].to_string()));
+    assert!(classification_call_logs(&f, "assurance-skill-repairer").is_empty());
+    assert_eq!(
+        f.server.requests().len(),
+        24,
+        "No oversized request reaches HTTP."
+    );
+    assert_eq!(f.server.remaining(), 0);
+    assert!(f.server.failures().is_empty());
+    f.unchanged();
 }

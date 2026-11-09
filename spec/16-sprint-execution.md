@@ -341,3 +341,20 @@ proof and exact plan approval. An uncertain choice also retains its owner-decisi
 blocker. No task IDs, approved artifacts, registries or code-execution authority are
 created by this stage. Complete historical review replay remains a prerequisite
 before later execution/closure relies on those audit histories.
+
+The approved correctness-admission extension requires four independent meaning
+verdicts for /applicability, /clauses, /reason and /citations before a skill proposal
+is usable. Bind each actual response to the complete original candidate, field,
+source inputs, fixed schema and distinct actual call identity. Supported and
+unsupported verdicts need exact versioned source citations; uncertain may explicitly
+lack support. Check citations against the original approved/observed sources.
+Unsupported creates repair issues within existing limits, without rescaling critic
+severity. Uncertainty stops as meaning_uncertain, never a guessed policy answer.
+Passing wording preferences remain advisory; all ordinary blind reviews still run.
+Version-2 private records require all four supported components. Retain original
+candidate snapshots separately from actual responses and replay historical meaning
+components when present; do not represent those snapshots as new model outputs.
+Old records without the gate cannot be silently upgraded into usable decisions.
+This adds no code, promotion, plan or execution authority and changes no legacy
+artifact-kind review thresholds. Apply the same principle when guard applicability
+production is implemented; no placeholder guard producer is introduced here.

@@ -1,0 +1,17 @@
+{
+  "classification_stage": true,
+  "elapsed_ms": 247315,
+  "result": {
+    "ok": {
+      "hash": "3671b1e4511e586fa4f3f95a9fd34891c18952b1103d463bc210bd028911693c",
+      "path": ".qboot/features/STORY-001/skill-applicability/f3d67550f55b46da60d4b8fdee2b5ec051c1781e0e0ee5e212ddd14a5bf291fe/rust-boundary/20261109175030-feature_skill_applicability-7b6b.json",
+      "reviewed": true,
+      "runId": "20261109175030-feature_skill_applicability-7b6b",
+      "story": "STORY-001",
+      "type": "feature_skill_applicability_proposed"
+    }
+  },
+  "skill_applicability_stage": true,
+  "timed_out": false,
+  "workflow": "ProposeFeatureDesign then ProposeFeatureTasks only for a reviewed, question-free, current design; optional assurance/classification and one-skill proposal from checked retained parents; no plan approval or code execution"
+}

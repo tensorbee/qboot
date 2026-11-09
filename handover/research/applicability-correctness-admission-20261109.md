@@ -54,3 +54,7 @@ permission to revise existing review thresholds, approve policy changes, run cod
 promote guards, bypass frozen tests or restart the stopped pilot. Once chosen, add
 runtime reds, implement the chosen gate, calibrate it, and renew current-source checks.
 No choice is assumed while awaiting the operator.
+
+## Operator decision
+
+Option 1 was explicitly selected with reply “1” after the choices were presented again. Independent meaning checks are approved; the earlier alternatives remain historical. No legacy severity-policy change is authorized.

@@ -169,3 +169,5 @@ reaching ordinary assembly refuses, including disabled mode, other scopes and
 secondary roles; it must never silently become `(none)`. Repair/review prompts
 receive the bound packet as mandatory `review:inputs`. Exact-question prose
 assessments and their limitations are specified in spec/15.
+
+`assurance-skill-meaning-reviewer.md` independently checks one fixed applicability field using `feature_applicability_meaning`. It receives all original sources and the complete candidate, never other reviewers’ verdicts. Unsupported meaning requires bounded repair; uncertain meaning stops. Style remains advisory.

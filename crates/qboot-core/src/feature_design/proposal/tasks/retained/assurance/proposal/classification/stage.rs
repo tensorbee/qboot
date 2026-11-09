@@ -145,6 +145,7 @@ impl AssuranceInputs<'_, '_, '_, '_, '_> {
             verify: Box::new(|_| vec![]),
             critique: Some(Critique {
                 literal_artifact: None,
+                meaning: None,
                 question_projector: Some(projector),
                 literal_inputs: Some(self.model_inputs()?),
                 question_reviewer: Some(questions),

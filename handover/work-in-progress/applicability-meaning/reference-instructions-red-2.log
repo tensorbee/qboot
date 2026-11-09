@@ -1,0 +1,21 @@
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.15s
+     Running tests/feature_assurance_classifications.rs (target/debug/deps/feature_assurance_classifications-bc8ed3e7f2db5415)
+
+running 1 test
+test skill_controls::custom_meaning_prompt_retains_each_fixed_field_and_complete_inputs ... FAILED
+
+failures:
+
+---- skill_controls::custom_meaning_prompt_retains_each_fixed_field_and_complete_inputs stdout ----
+
+thread 'skill_controls::custom_meaning_prompt_retains_each_fixed_field_and_complete_inputs' (14101217) panicked at crates/qboot-core/tests/feature_assurance_classifications/skill_controls.rs:485:9:
+assertion failed: text.contains("complete sentence under 180 characters")
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    skill_controls::custom_meaning_prompt_retains_each_fixed_field_and_complete_inputs
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 35 filtered out; finished in 39.21s
+
+error: test failed, to rerun pass `-p qboot-core --test feature_assurance_classifications`

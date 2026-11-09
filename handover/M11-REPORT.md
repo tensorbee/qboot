@@ -2,7 +2,7 @@
 
 Latest unqualified continuation: read [current M11 state](CURRENT-STATE.md) first. The new
 skill-applicability negative calibration detects a real acceptance-policy gap;
-the operator choice in the correctness-admission proposal is pending. The separate
+option 1 (independent meaning checks) is approved and implementation is active. The separate
 unknown-schema fix passes frozen, lint and affected-suite checks. No newer full
 CI/native or whole-feature qualification is claimed; M11 remains open.
 

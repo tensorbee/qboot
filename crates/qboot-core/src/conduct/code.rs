@@ -360,6 +360,7 @@ impl Engine {
         let evidence_cancel = cancel.clone();
         let critique=Some(review::Critique {
             literal_artifact: None,
+            meaning: None,
             question_projector: None,
             literal_inputs: None,
             question_reviewer: None,
@@ -1056,7 +1057,7 @@ impl Engine {
                             let at = now_rfc3339();
                             let tests_ledger=Ledger{ source_authority: None, publication_inputs: Default::default(), written_outputs: Default::default(), removed_outputs: Default::default(),
                                 run_id:tests_run,artifact:code_key(&task.id,true),kind:"code_change".into(),author_role:"reviewer".into(),scope:format!("code:{}:tests",task.id),metadata_inputs:tests_metadata,plan_ids:None,
-                                started_at:at.clone(),max_attempts:1,attempts:vec![review::AttemptRecord{n:1,role:"reviewer".into(),call_id:finding.call_id.clone(),artifact_hash:review::artifact_hash(&candidate_tests),summary:"Independently audited counterexample passed red-first and joined the frozen tests".into(),failing_checks:0,signature:None,passed:true,digest:Vec::new(),lenses:Vec::new(),findings:Vec::new(),question_assessments:Vec::new(),feature_critics:Vec::new()}],status:ReviewStatus::Accepted,stop:None,notes:vec![format!("Independent auditor run {audit}; exact original tests preserved and counterexample appended")],finished_at:Some(at),frozen_hashes:Default::default(),frozen_inputs:Some(tests_inputs),frozen_outputs:Default::default(),
+                                started_at:at.clone(),max_attempts:1,attempts:vec![review::AttemptRecord{n:1,role:"reviewer".into(),call_id:finding.call_id.clone(),artifact_hash:review::artifact_hash(&candidate_tests),summary:"Independently audited counterexample passed red-first and joined the frozen tests".into(),failing_checks:0,signature:None,passed:true,digest:Vec::new(),lenses:Vec::new(),findings:Vec::new(),question_assessments:Vec::new(),feature_critics:Vec::new(),meaning_assessments:Vec::new()}],status:ReviewStatus::Accepted,stop:None,notes:vec![format!("Independent auditor run {audit}; exact original tests preserved and counterexample appended")],finished_at:Some(at),frozen_hashes:Default::default(),frozen_inputs:Some(tests_inputs),frozen_outputs:Default::default(),
                             };
                             self.accept_code_tests(&mut state, candidate_tests, tests_ledger)?;
                         }

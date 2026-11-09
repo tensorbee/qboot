@@ -1,0 +1,67 @@
+   Compiling qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+error[E0560]: struct `review::Critique<'_>` has no field named `meaning`
+   --> crates/qboot-core/src/review/question_assessment/split.rs:184:13
+    |
+184 |             meaning: None,
+    |             ^^^^^^^ `review::Critique<'_>` does not have this field
+    |
+    = note: all struct fields are already assigned
+
+error[E0560]: struct `review::Critique<'_>` has no field named `meaning`
+   --> crates/qboot-core/src/conduct/code.rs:363:13
+    |
+363 |             meaning: None,
+    |             ^^^^^^^ `review::Critique<'_>` does not have this field
+    |
+    = note: all struct fields are already assigned
+
+error[E0560]: struct `review::Critique<'_>` has no field named `meaning`
+    --> crates/qboot-core/src/conduct.rs:2788:9
+     |
+2788 |         meaning: None,
+     |         ^^^^^^^ `review::Critique<'_>` does not have this field
+     |
+     = note: all struct fields are already assigned
+
+error[E0560]: struct `review::Critique<'_>` has no field named `meaning`
+   --> crates/qboot-core/src/feature_design/proposal/tasks/retained/assurance/proposal/classification/stage.rs:148:17
+    |
+148 |                 meaning: None,
+    |                 ^^^^^^^ `review::Critique<'_>` does not have this field
+    |
+    = note: all struct fields are already assigned
+
+error[E0560]: struct `review::Critique<'_>` has no field named `meaning`
+   --> crates/qboot-core/src/feature_design/proposal/tasks/retained/assurance/proposal/classification/surface/skill/stage.rs:144:17
+    |
+144 |                 meaning: None,
+    |                 ^^^^^^^ `review::Critique<'_>` does not have this field
+    |
+    = note: all struct fields are already assigned
+
+error[E0560]: struct `review::Critique<'_>` has no field named `meaning`
+   --> crates/qboot-core/src/feature_design/proposal/tasks/retained/assurance/proposal.rs:505:17
+    |
+505 |                 meaning: None,
+    |                 ^^^^^^^ `review::Critique<'_>` does not have this field
+    |
+    = note: all struct fields are already assigned
+
+error[E0560]: struct `review::Critique<'_>` has no field named `meaning`
+   --> crates/qboot-core/src/feature_design/proposal/tasks.rs:392:17
+    |
+392 |                 meaning: None,
+    |                 ^^^^^^^ `review::Critique<'_>` does not have this field
+    |
+    = note: all struct fields are already assigned
+
+error[E0560]: struct `review::Critique<'_>` has no field named `meaning`
+   --> crates/qboot-core/src/feature_design/proposal.rs:341:17
+    |
+341 |                 meaning: None,
+    |                 ^^^^^^^ `review::Critique<'_>` does not have this field
+    |
+    = note: all struct fields are already assigned
+
+For more information about this error, try `rustc --explain E0560`.
+error: could not compile `qboot-core` (lib) due to 8 previous errors

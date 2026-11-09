@@ -1,0 +1,15 @@
+{
+  "assessment": "Independent primary-agent inspection of retained actual model replies, not a Qwen verdict or whole-feature result.",
+  "engine_reviewed": true,
+  "qualified_positive": false,
+  "defect": "The 300-character author reason ends with a damaged reference docs/contracts/arimuthc. Ordinary faithfulness and scope critics report this real defect as major. All four independent meaning calls nevertheless return supported; the reason call overlooks the damaged source reference.",
+  "additional_observation": "The applicability and citation meaning explanations also end mid-sentence at their 300-character schema limit. No raw reply has been edited.",
+  "next": "Keep the failed calibration. Guide author and repairer to short complete sentences, and explicitly check factual reference identity in the reason meaning instruction; add a regression for the required fixed instruction. Run fresh controlled and live cases after the frozen negative baseline ends.",
+  "source_verification": {
+    "inputs": 566,
+    "allMatch": true,
+    "elapsed_s": 253.65305341698695
+  },
+  "model_released": true,
+  "limits": "Historical parent replay and synthetic observed skill; no new parent or whole-feature qualification. No target repair by primary agent. Coding helper count remains six."
+}

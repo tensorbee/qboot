@@ -36,6 +36,10 @@ pub const BUILTIN: &[(&str, &str)] = &[
         include_str!("../../../assets/schemas/diagram_set.schema.json"),
     ),
     (
+        "feature_applicability_meaning",
+        include_str!("../../../assets/schemas/feature_applicability_meaning.schema.json"),
+    ),
+    (
         "feature_assurance",
         include_str!("../../../assets/schemas/feature_assurance.schema.json"),
     ),

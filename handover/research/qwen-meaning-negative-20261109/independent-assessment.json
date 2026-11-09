@@ -1,0 +1,18 @@
+{
+  "assessment": "Independent primary-agent inspection of actual retained outputs.",
+  "engine_reviewed": false,
+  "result": "Correctly rejected by ordinary review, not a live meaning-gate calibration.",
+  "ordinary_findings": {
+    "major": 4,
+    "blocking": 1
+  },
+  "meaning_calls": 0,
+  "repair": "Complete repair request estimated 6057 tokens exceeds unchanged 6000 cap. Refused before HTTP; intentional calibration HTTP400 was not reached.",
+  "source_verification": {
+    "inputs": 566,
+    "allMatch": true,
+    "elapsed_s": 126.12243491600384
+  },
+  "limits": "No new repair or meaning success. Parent and synthetic author usage are labelled historical fixtures; no whole-feature qualification.",
+  "next": "A separate diagnostic will replay original five major findings unchanged and run only independent meanings live; the raw blocking finding from this trial stays intact."
+}

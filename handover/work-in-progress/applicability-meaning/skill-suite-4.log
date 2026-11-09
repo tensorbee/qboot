@@ -1,0 +1,36 @@
+   Compiling qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+   Compiling qboot-testkit v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-testkit)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 13.53s
+     Running tests/feature_assurance_classifications.rs (target/debug/deps/feature_assurance_classifications-bc8ed3e7f2db5415)
+
+running 12 tests
+test skill_controls::changing_a_source_during_meaning_review_prevents_publication ... ok
+test skill_controls::a_valid_skill_owner_finding_keeps_severity_and_stops_without_inferred_policy ... ok
+test skill_controls::custom_meaning_prompt_retains_each_fixed_field_and_complete_inputs ... ok
+test skill_controls::custom_skill_critics_receive_exact_lenses_and_original_sources ... ok
+test skill_controls::independent_meaning_uncertainty_cannot_be_accepted_after_empty_blind_reviews ... ok
+test skill_controls::invalid_meaning_field_or_evidence_exhausts_without_author_repair has been running for over 60 seconds
+test skill_controls::invalid_skill_evidence_exhausts_bounded_review_without_author_repair ... ok
+test skill_controls::oversized_meaning_prompt_stops_before_http_without_truncation ... FAILED
+test skill_controls::skill_scopes_require_original_witnesses_without_granting_execution ... ok
+test skill_controls::source_changes_during_skill_author_or_review_prevent_publication has been running for over 60 seconds
+test skill_controls::source_changes_during_skill_author_or_review_prevent_publication ... ok
+test skill_controls::uncertain_skill_has_two_independent_question_reviews_and_no_inferred_answer ... ok
+test skill_controls::invalid_meaning_field_or_evidence_exhausts_without_author_repair ... ok
+test skill_controls::unsupported_meaning_repairs_without_regrading_major_findings ... ok
+
+failures:
+
+---- skill_controls::oversized_meaning_prompt_stops_before_http_without_truncation stdout ----
+
+thread 'skill_controls::oversized_meaning_prompt_stops_before_http_without_truncation' (14115143) panicked at crates/qboot-core/tests/feature_assurance_classifications/skill_controls.rs:519:5:
+assertion failed: classification_call_logs(&f, "assurance-skill-meaning-reviewer").is_empty()
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    skill_controls::oversized_meaning_prompt_stops_before_http_without_truncation
+
+test result: FAILED. 11 passed; 1 failed; 0 ignored; 0 measured; 25 filtered out; finished in 356.80s
+
+error: test failed, to rerun pass `-p qboot-core --test feature_assurance_classifications`

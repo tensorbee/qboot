@@ -1,8 +1,43 @@
 # M11 current state — 9 November 2026
 
-Saved unqualified source/evidence checkpoint: `efdde89fd82a15a1959e554e9addc7816b44675e`. All work is committed locally; no push, merge, tag or new transfer bundle. No owned build/test/model remains active. The correctness-admission choice is pending; the full earlier qualification still applies only to `331fa32`.
+The independent skill meaning gate passes focused validation. Source/evidence is
+being saved as a local checkpoint; the last full CI/native qualified source remains
+`331fa32`. M11 stays open. No model/build/test is active and no operator question is
+pending. Local commits are authorized; no push, merge, tag or new transfer bundle.
 
-Active unqualified continuation: [per-surface assurance inputs](work-in-progress/assurance-surface-inputs/README.md) and [one-skill applicability](work-in-progress/skill-applicability/README.md). Read-only packet controls and strict lint pass. The complete one-skill Engine scenario, candidate admission and canonical rehashed-record controls pass. Stage-specific lens and question-role fixes follow genuine runtime reds. All eight skill-matching controls pass, including question components, bounded invalid-evidence retry and canonical-record tampering. A smaller v2 model view keeps opaque witnesses engine-held while preserving every original normative input and the full selected classification row. Strict lint, four surface guards, 13 schema checks, bindings, TypeScript, generated formatting and both 45-export fixture audits pass. The first live one-skill trial has a fresh author plus five fresh blind reviews, all first-attempt; independent review agrees with this narrow result. Its 19 parent calls / 21 HTTP attempts are historical fixture replay, not new measurements. All 556 application inputs stayed unchanged and the model was released. The negative calibration found a real acceptance gap: all five critics detected the false permission claim as major, but existing advisory rules still saved the wrong draft as reviewed. No execution authority was granted. The operator choice in [correctness-admission proposal](research/applicability-correctness-admission-20261109.md) is pending; do not change that policy until answered. Independent inspection-guard renewal continues. Broader CI/native and whole-feature qualification remain pending. The6000-token cap and all original normative sources remain. The qualification below applies to committed source `331fa32`, not these working-tree changes.
+[Focused validation](work-in-progress/applicability-meaning/focused-validation.json)
+pins 894 current source/configuration/fixture files. All 37 classification
+integrations pass (445.71s), including legacy severity, questions, correction/retry
+budgets and saved-record/source tampering. Strict workspace/all-target lint passes
+with warnings denied (5m15s). Bindings, TypeScript, the 45-export fixture audit and
+61 UI units pass. Eight selected units pass (three shared review controls and five
+preview controls). All 20 Sources browser checks pass. Eleven changed images / 22
+RGB bands were inspected as hash text only; assertions, masks and tolerances stay
+unchanged. Four actual mutations fail independent runtime controls and restore
+exact source bytes. These are development proofs, not managed-project promotion.
+The owned screenshot-QA environment was removed (26,372,023 ordinary bytes;
+physical reclaim unmeasured). Full CI/native and broader source-proof renewal are
+not claimed for this checkpoint.
+
+The fresh positive passes one author, five blind reviews and four meaning calls.
+Independent inspection agrees. Its 566 source inputs still match this working
+source. Exact damaged-reference and false-permission cases are rejected through
+fresh meanings; the final negative isolates applicability from a defective reason.
+Historical parent/negative-author/ordinary-critic fixtures and usage are labelled.
+Earlier false acceptance and attribution remain preserved. Some complete repair
+requests exceed 6,000 and correctly stop before HTTP; no live repair success is
+claimed. All owned model allocations were released. See the
+[implementation record](work-in-progress/applicability-meaning/README.md) and
+[calibration notes](work-in-progress/applicability-meaning/calibration-notes.md).
+
+Option 1 is settled: mandatory independent source-bound meanings, unsupported
+repair and explicit uncertain stop, with legacy severities unchanged. No gate pass
+grants coverage, promotion, proof, plan approval or execution. Next implement guard
+applicability and complete per-task assurance composition, then exact plan approval
+and qualified execution. Accepted Qwen coding helpers remain six; whole-feature
+qualification false; generation/typed activation off; original SMTP pilot stopped.
+
+Active unqualified continuation: [per-surface assurance inputs](work-in-progress/assurance-surface-inputs/README.md) and [one-skill applicability](work-in-progress/skill-applicability/README.md). Read-only packet controls and strict lint pass. The complete one-skill Engine scenario, candidate admission and canonical rehashed-record controls pass. Stage-specific lens and question-role fixes follow genuine runtime reds. All eight skill-matching controls pass, including question components, bounded invalid-evidence retry and canonical-record tampering. A smaller v2 model view keeps opaque witnesses engine-held while preserving every original normative input and the full selected classification row. Strict lint, four surface guards, 13 schema checks, bindings, TypeScript, generated formatting and both 45-export fixture audits pass. The first live one-skill trial has a fresh author plus five fresh blind reviews, all first-attempt; independent review agrees with this narrow result. Its 19 parent calls / 21 HTTP attempts are historical fixture replay, not new measurements. All 556 application inputs stayed unchanged and the model was released. The negative calibration found a real acceptance gap: all five critics detected the false permission claim as major, but existing advisory rules still saved the wrong draft as reviewed. No execution authority was granted. The operator approved option 1 in the [correctness-admission proposal](research/applicability-correctness-admission-20261109.md). Implement independent meaning checks; do not change legacy severity rules. See [active meaning work](work-in-progress/applicability-meaning/README.md). Inspection-guard renewal is complete. Broader CI/native and whole-feature qualification remain pending. The6000-token cap and all original normative sources remain. The qualification below applies to committed source `331fa32`, not these working-tree changes.
 
 Independent unqualified fix: [unknown planning schema admission](work-in-progress/planning-schema-admission/README.md). Unknown schemas now fail closed. Qwen supplied the unmodified function edit, adopted after primary literal-source review; the original coding probe remains a protocol failure, not an automatic success. Both frozen controls, strict lint, 28 code-loop tests and 15 planning tests pass. The inspection guard is renewed against current Engine bytes and all 61 UI unit checks pass. No owned build/test/model remains active. The planner fix changes the runtime fingerprint: regenerate extractor/bindings/receipt hashes before new full CI/native qualification. Qualified source remains `331fa32`; coding-helper count remains six.
 

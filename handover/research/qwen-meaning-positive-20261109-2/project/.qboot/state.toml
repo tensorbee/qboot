@@ -1,0 +1,63 @@
+schema_version = 1
+
+[project]
+phase = "backlog"
+sprint0_ready = false
+
+[layer.architecture]
+state = "approved"
+rounds = 1
+review_attempts = 0
+approved_at = "2026-11-05T10:00:00Z"
+approved_hash = "sha256:b328445dfa494fb4ca4a2215c39fb50fefa92196e55a8ec5d4ee5af82b96ac2d"
+artifacts = ["docs/architecture.md", "docs/assumptions.toml#ARC", "docs/requirements.toml#ARC"]
+open_questions = 0
+
+[layer.architecture.artifact_hashes]
+"docs/architecture.md" = "b99ec513bf32cd690e002be995ce4c0993fb49568790736703369071349004c8"
+"docs/assumptions.toml#ARC" = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+"docs/requirements.toml#ARC" = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+
+[layer.backlog]
+state = "approved"
+rounds = 1
+review_attempts = 0
+approved_at = "2026-11-05T10:00:00Z"
+approved_hash = "sha256:a158a5a0d464c0dba9d9b2bdc84f76bd48c1f567f7f21b49e88d10a90b8d6303"
+artifacts = ["backlog/backlog.toml", "backlog/stories/STORY-001.md", "docs/assumptions.toml#BLG", "docs/assumptions.toml#STY", "docs/requirements.toml#BLG", "docs/requirements.toml#STY"]
+open_questions = 0
+
+[layer.backlog.artifact_hashes]
+"backlog/backlog.toml" = "3bfcc561283e15597635efbb8b64ccaef80f0fba959fad115a7c7533a90a6e7f"
+"backlog/stories/STORY-001.md" = "f83ef827f2738667286e8433cf1b5abede11478e1425361422894bd55b6a2bbd"
+"docs/assumptions.toml#BLG" = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+"docs/assumptions.toml#STY" = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+"docs/requirements.toml#BLG" = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+"docs/requirements.toml#STY" = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+
+[layer.contracts]
+state = "approved"
+rounds = 1
+review_attempts = 0
+approved_at = "2026-11-05T10:00:00Z"
+approved_hash = "sha256:e55eb57b4c97b5441ace68510d462f1b9ce314ffdaf8ca83ec3c4833e06bd1a2"
+artifacts = ["docs/assumptions.toml#CON", "docs/contracts/arithmetic.md", "docs/requirements.toml#CON"]
+open_questions = 0
+
+[layer.contracts.artifact_hashes]
+"docs/assumptions.toml#CON" = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+"docs/contracts/arithmetic.md" = "baf4e67848dab54eae4a1e788c8b9438b581eadec970bf5fc3f442ad4c27fdcb"
+"docs/requirements.toml#CON" = "b13c55cfa992a65facf88c69991a2347f6f0f493c14fa71c046785d90325fd4f"
+
+[layer.vision]
+state = "approved"
+rounds = 1
+review_attempts = 0
+approved_at = "2026-11-05T10:00:00Z"
+approved_hash = "sha256:ee1f372065b43b7b41ec7a4139da3e2047120fdd6145600984686bc6e9ed7a01"
+artifacts = ["docs/assumptions.toml#VIS", "docs/requirements.toml#VIS"]
+open_questions = 0
+
+[layer.vision.artifact_hashes]
+"docs/assumptions.toml#VIS" = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+"docs/requirements.toml#VIS" = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"

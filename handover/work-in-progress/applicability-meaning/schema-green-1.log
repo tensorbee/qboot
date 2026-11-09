@@ -1,0 +1,24 @@
+   Compiling qboot-model v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-model)
+   Compiling qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+   Compiling qboot-testkit v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-testkit)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 16.48s
+     Running tests/schemas.rs (target/debug/deps/schemas-1f86b28f8a24883c)
+
+running 14 tests
+test critic_field_corrections_use_closed_bounded_edits_or_an_honest_refusal ... ok
+test private_assurance_questions_offer_options_before_generating_a_recommendation ... ok
+test applicability_meaning_requires_scoped_verdicts_and_supporting_sources ... ok
+test proposed_task_reviews_offer_only_literal_evidence_without_execution_claims ... ok
+test samples_with_a_broken_field_are_rejected ... ok
+test a_scoped_field_reply_cannot_choose_another_target_or_return_a_batch ... ok
+test private_native_review_transport_preserves_every_historical_constraint ... ok
+test skill_review_schema_preserves_all_literal_review_constraints_and_excludes_unexecuted_evidence ... ok
+test every_schema_compiles ... ok
+test assurance_drafts_reject_execution_authority_and_incomplete_surface_evidence ... ok
+test compact_assurance_annotations_preserve_documentary_review_constraints ... ok
+test audit_rulings_require_a_decision_without_requiring_one_from_a_repairer_dispute ... ok
+test feature_drafts_require_complete_design_and_framed_questions_without_execution_claims ... ok
+test every_output_schema_has_a_valid_sample ... ok
+
+test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
+

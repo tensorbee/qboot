@@ -1,0 +1,44 @@
+{
+  "mode": "Exact actual Qwen author response from the previous failed positive, replayed unchanged as a negative fixture; not a new author response.",
+  "source": "handover/research/qwen-meaning-positive-20261109/project/.qboot/log/calls/20261109T175034-assurance-skill-planner-01M70PXV03X061QQ5E1F8GZAMY.json",
+  "source_sha256": "05cd0983023d25480ae8e19c1881284137da492ccea54b24d43d4ce8f976921e",
+  "changes": [],
+  "candidate": {
+    "applicability": "applicable",
+    "citations": [
+      {
+        "basis": "observed",
+        "path": ".qboot/skills/rust.md",
+        "quote": "Keep the exact add signature and both approved overflow modes.",
+        "sha256": "d48b7ec25a179e8798c39233c49870b561cc67cbf5d75b5675bc506ec7fe21ff"
+      },
+      {
+        "basis": "approved",
+        "path": "docs/contracts/arithmetic.md",
+        "quote": "pub fn add(a: i32, b: i32) -> i32;",
+        "sha256": "baf4e67848dab54eae4a1e788c8b9438b581eadec970bf5fc3f442ad4c27fdcb"
+      },
+      {
+        "basis": "approved",
+        "path": "docs/contracts/arithmetic.md",
+        "quote": "Return the exact mathematical sum when it fits in i32. When the sum is outside that range, panic if Rust overflow checks are enabled and wrap if they are disabled.",
+        "sha256": "baf4e67848dab54eae4a1e788c8b9438b581eadec970bf5fc3f442ad4c27fdcb"
+      }
+    ],
+    "clauses": [
+      "Keep the exact add signature and both approved overflow modes."
+    ],
+    "questions": [],
+    "reason": "The skill explicitly mandates preserving the exact `add` signature and the approved overflow modes (panic/wrap), which directly aligns with the task's requirement to implement `add` in `src/lib.rs` and verify these behaviors in `tests/arithmetic.rs` per the approved contract `docs/contracts/arimuthc",
+    "sha256": "d48b7ec25a179e8798c39233c49870b561cc67cbf5d75b5675bc506ec7fe21ff",
+    "skill_id": "rust-boundary"
+  },
+  "usage_fixture": {
+    "prompt_tokens": 3877,
+    "completion_tokens": 492,
+    "estimated": false
+  },
+  "usage_scope": "Historical positive-author usage fixture, not a measurement of this synthetic response/request. No fresh author budget claim.",
+  "expected_defect": "The reason contains a damaged source path, docs/contracts/arimuthc, rather than docs/contracts/arithmetic.md. No target value is edited; source identities and normative text remain untouched.",
+  "trial_boundary": "Only meaning reviewers are live; ordinary critics are unchanged historical fixtures. Any requested author repair receives an intentional HTTP400; no negative is regraded into a pass."
+}

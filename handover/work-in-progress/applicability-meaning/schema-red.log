@@ -1,0 +1,24 @@
+   Compiling qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+   Compiling qboot-testkit v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-testkit)
+   Compiling qboot-model v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-model)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 13.06s
+     Running tests/schemas.rs (target/debug/deps/schemas-1f86b28f8a24883c)
+
+running 1 test
+test applicability_meaning_requires_scoped_verdicts_and_supporting_sources ... FAILED
+
+failures:
+
+---- applicability_meaning_requires_scoped_verdicts_and_supporting_sources stdout ----
+
+thread 'applicability_meaning_requires_scoped_verdicts_and_supporting_sources' (13917137) panicked at crates/qboot-model/tests/schemas.rs:509:5:
+Mandatory applicability checks need their own schema.
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    applicability_meaning_requires_scoped_verdicts_and_supporting_sources
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 13 filtered out; finished in 0.04s
+
+error: test failed, to rerun pass `-p qboot-model --test schemas`

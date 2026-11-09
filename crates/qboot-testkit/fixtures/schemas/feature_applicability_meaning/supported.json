@@ -1,0 +1,13 @@
+{
+  "field": "/reason",
+  "ruling": "supported",
+  "explanation": "The original source determines whether the reason preserves the contract.",
+  "citations": [
+    {
+      "path": "docs/contracts/arithmetic.md",
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "basis": "approved",
+      "quote": "The function performs no I/O."
+    }
+  ]
+}

@@ -102,6 +102,67 @@ impl SkillApplicabilityInputs<'_, '_, '_, '_, '_, '_, '_, '_> {
                 "skill proposal lacks its complete admitted mandatory review",
             ));
         }
+        let original_meaning = self.meaning_config()?;
+        let original_inputs = self.review_inputs_for_meaning()?;
+        for previous in ledger
+            .attempts
+            .iter()
+            .take(ledger.attempts.len().saturating_sub(1))
+        {
+            for critic in &previous.feature_critics {
+                for call in critic.call_ids() {
+                    if !calls.insert(call) {
+                        return Err(fail("Historical critic reuses an actual call."));
+                    }
+                }
+            }
+            for question in &previous.question_assessments {
+                if !calls.insert(&question.call_id) {
+                    return Err(fail("Historical question reuses an actual call."));
+                }
+                if let Some(parts) = &question.split_review
+                    && !calls.insert(&parts.prose.call_id)
+                {
+                    return Err(fail("Historical prose check reuses an actual call."));
+                }
+            }
+            if !previous.meaning_assessments.is_empty()
+                && previous.meaning_assessments.len() != review::applicability_meaning::FIELDS.len()
+            {
+                return Err(fail("Historical meaning population is incomplete."));
+            }
+            for (record, field) in previous
+                .meaning_assessments
+                .iter()
+                .zip(review::applicability_meaning::FIELDS)
+            {
+                if !calls.insert(record.call_id.as_str()) {
+                    return Err(fail("Historical meaning check reuses an actual call."));
+                }
+                let original =
+                    record.require_admitted(field, &original_inputs, &original_meaning)?;
+                if review::artifact_hash(&original) != previous.artifact_hash {
+                    return Err(fail(
+                        "Historical meaning candidate differs from its attempt.",
+                    ));
+                }
+            }
+        }
+        if last.meaning_assessments.len() != review::applicability_meaning::FIELDS.len() {
+            return Err(fail("Complete independent meaning checks required."));
+        }
+        let meaning = self.meaning_config()?;
+        let meaning_inputs = self.review_inputs_for_meaning()?;
+        for (record, field) in last
+            .meaning_assessments
+            .iter()
+            .zip(review::applicability_meaning::FIELDS)
+        {
+            if !calls.insert(record.call_id.as_str()) {
+                return Err(fail("Meaning check reused another actual call."));
+            }
+            record.require_supported(field, value, &meaning_inputs, &meaning)?;
+        }
         let evidence = self.evidence(value, ledger)?;
         for (critic, lens) in last.feature_critics.iter().zip(LENSES) {
             for call in critic.call_ids() {
@@ -155,7 +216,7 @@ impl SkillApplicabilityInputs<'_, '_, '_, '_, '_, '_, '_, '_> {
         let path = ledger.artifact.clone();
         let blockers = self.blockers(candidate.as_ref(), reviewed);
         let record = SkillApplicabilityProposal {
-            version: 1,
+            version: 2,
             story: self.story().into(),
             classification_path: self.surface.parent.path().into(),
             classification_hash: self.surface.parent.hash().into(),
@@ -248,7 +309,7 @@ impl<'surface, 'classified, 'inputs, 'tasks, 'design, 'packet, 'story, 'project>
         }
         let proposal: SkillApplicabilityProposal =
             serde_json::from_slice(&file.bytes).map_err(|e| fail(e.to_string()))?;
-        if proposal.version != 1
+        if proposal.version != 2
             || proposal.story != self.story()
             || proposal.skill_id != self.id()
             || proposal.classification_path != self.surface.parent.path()

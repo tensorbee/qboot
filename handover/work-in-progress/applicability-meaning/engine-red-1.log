@@ -1,0 +1,26 @@
+   Compiling qboot-model v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-model)
+   Compiling qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+   Compiling qboot-testkit v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-testkit)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 17.24s
+     Running tests/feature_assurance_classifications.rs (target/debug/deps/feature_assurance_classifications-bc8ed3e7f2db5415)
+
+running 1 test
+test skill_controls::independent_meaning_uncertainty_cannot_be_accepted_after_empty_blind_reviews ... FAILED
+
+failures:
+
+---- skill_controls::independent_meaning_uncertainty_cannot_be_accepted_after_empty_blind_reviews stdout ----
+
+thread 'skill_controls::independent_meaning_uncertainty_cannot_be_accepted_after_empty_blind_reviews' (13933056) panicked at crates/qboot-core/tests/feature_assurance_classifications/skill_controls.rs:313:5:
+assertion `left == right` failed: Empty blind reviews cannot replace the independent meaning gate.
+  left: Bool(true)
+ right: false
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    skill_controls::independent_meaning_uncertainty_cannot_be_accepted_after_empty_blind_reviews
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 31 filtered out; finished in 37.94s
+
+error: test failed, to rerun pass `-p qboot-core --test feature_assurance_classifications`

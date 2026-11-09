@@ -75,6 +75,13 @@ fn expected_classifications() -> Value {
         {"task_key":"tmp:001","path":"tests/arithmetic.rs","domains":["quality"],"traces":["R-CON-001"],"reason":"This test surface checks the approved arithmetic behaviour.","question_refs":[],"citations":[citation]}
     ],"questions":[]})
 }
+fn skill_meaning_calls() -> Vec<ScriptedCall> {
+    ["/applicability","/clauses","/reason","/citations"].iter().map(|field|call("assurance-skill-meaning-reviewer",&json!({
+        "field":field,"ruling":"supported","explanation":"The original approved contract supports this field.",
+        "citations":[input_fixture()["design"]["citations"][0]]
+    }))).collect()
+}
+
 fn classification_critics() -> Vec<ScriptedCall> {
     ["faithfulness", "gaps", "scope", "testability", "prose"]
         .iter()
@@ -449,7 +456,7 @@ async fn one_skill_applicability_proposal_keeps_complete_sources_and_separate_ac
         let mut calls=vec![call("assurance-classifier",&expected)];calls.extend(classification_critics());
         calls.push(call("assurance-skill-planner",&choice));
         calls.extend(["faithfulness","gaps","scope","testability","prose"].iter().map(|lens|
-            call("assurance-skill-reviewer",&json!({"lens":lens,"findings":[]}))));calls
+            call("assurance-skill-reviewer",&json!({"lens":lens,"findings":[]}))));calls.extend(skill_meaning_calls());calls
     }).await;
     let classification = f.classify().await.unwrap();
     assert_eq!(classification["reviewed"], true);
@@ -625,9 +632,35 @@ async fn one_skill_applicability_proposal_keeps_complete_sources_and_separate_ac
         "blockers",
         "unfinished",
         "candidate_cycle",
+        "missing_meaning",
+        "borrowed_meaning",
+        "wrong_meaning_field",
+        "unsupported_meaning",
     ] {
         let mut changed = record.clone();
         match fault {
+            "missing_meaning" => {
+                changed["ledger"]["attempts"][0]["meaningAssessments"]
+                    .as_array_mut()
+                    .unwrap()
+                    .pop();
+            }
+            "borrowed_meaning" => {
+                changed["ledger"]["attempts"][0]["meaningAssessments"][0]["callId"] =
+                    changed["ledger"]["attempts"][0]["callId"].clone()
+            }
+            "wrong_meaning_field" => {
+                changed["ledger"]["attempts"][0]["meaningAssessments"][0]["field"] =
+                    "/reason".into()
+            }
+            "unsupported_meaning" => {
+                let record = &mut changed["ledger"]["attempts"][0]["meaningAssessments"][0];
+                let mut response: Value =
+                    serde_json::from_str(record["responseJson"].as_str().unwrap()).unwrap();
+                response["ruling"] = "unsupported".into();
+                record["responseJson"] = response.to_string().into();
+                record["responseHash"] = qboot_core::review::artifact_hash(&response).into();
+            }
             "parent" => changed["classification_hash"] = "0".repeat(64).into(),
             "inputs" => {
                 changed["inputs"]["inputs"]["design"]["summary"] = "An outside change.".into()
@@ -698,7 +731,7 @@ async fn one_skill_applicability_proposal_keeps_complete_sources_and_separate_ac
         fs::write(&path, &bytes).unwrap();
         held.require_current().unwrap();
     }
-    assert_eq!(f.server.requests().len(), 24);
+    assert_eq!(f.server.requests().len(), 28);
     assert_eq!(f.server.remaining(), 0);
     assert!(f.server.failures().is_empty());
     f.unchanged();

@@ -377,7 +377,7 @@ contradictions: Array<SummaryItem>, };
 
 export type ReviewState = "author" | "precheck" | "verify" | "critique" | "repair" | "accept" | "escalate";
 
-export type StopReason = "max_attempts" | "same_signature" | "cycle" | "no_progress" | "model_failure" | "id_capacity" | "too_large" | "frozen_input" | "test_dispute" | "counterexample" | "operator_decision";
+export type StopReason = "max_attempts" | "same_signature" | "cycle" | "no_progress" | "model_failure" | "meaning_uncertain" | "id_capacity" | "too_large" | "frozen_input" | "test_dispute" | "counterexample" | "operator_decision";
 
 export type ReviewStatus = "accepted" | "needs_human" | "overridden" | "discarded";
 
@@ -403,6 +403,12 @@ refinement?: CriticRefinement, };
 export type CriticRefinement = { outputLimit: number, transportLimit: number, originalAttempts: number, originalTransportRetries: number, logicalResponseHash: string, fields: Array<CriticFieldCorrection>, };
 
 export type CriticFieldCorrection = { callId: string, role: string, fieldPath: string, priorResponseHash: string, artifactHash: string, inputsHash: string, packetHash: string, planHash: string, responseHash: string, schemaHash: string, responseJson: string, logicalResponseHash: string, attempts: number, transportRetries: number, };
+
+export type ApplicabilityMeaningRecord = { field: string, callId: string, artifactHash: string,
+/**
+ * Engine-held candidate snapshot, never presented as a model response.
+ */
+candidateJson: string, fieldHash: string, inputsHash: string, schemaHash: string, responseHash: string, responseJson: string, rule: string, };
 
 export type AttemptRecord = { n: number,
 /**
@@ -432,7 +438,7 @@ questionAssessments?: Array<AssessmentRecord>,
 /**
  * Admitted whole-feature critic responses, including passing calls.
  */
-featureCritics?: Array<FeatureCritic>, };
+featureCritics?: Array<FeatureCritic>, meaningAssessments?: Array<ApplicabilityMeaningRecord>, };
 
 export type Escalation = { runId: string, artifact: string, kind: string, scope: string, stop: StopReason | null, stopText: string, attempts: Array<AttemptRecord>,
 /**

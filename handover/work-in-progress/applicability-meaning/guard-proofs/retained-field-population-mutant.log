@@ -1,0 +1,25 @@
+   Compiling qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+   Compiling qboot-testkit v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-testkit)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 13.46s
+     Running tests/feature_assurance_classifications.rs (target/debug/deps/feature_assurance_classifications-bc8ed3e7f2db5415)
+
+running 1 test
+test one_skill_applicability_proposal_keeps_complete_sources_and_separate_actual_reviews has been running for over 60 seconds
+test one_skill_applicability_proposal_keeps_complete_sources_and_separate_actual_reviews ... FAILED
+
+failures:
+
+---- one_skill_applicability_proposal_keeps_complete_sources_and_separate_actual_reviews stdout ----
+Controlled surface packet: 4669 estimated input tokens, 12138 serialized bytes; this is not a complete request or measured Qwen usage.
+
+thread 'one_skill_applicability_proposal_keeps_complete_sources_and_separate_actual_reviews' (14240536) panicked at crates/qboot-core/tests/feature_assurance_classifications.rs:720:9:
+rehashed missing_meaning
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    one_skill_applicability_proposal_keeps_complete_sources_and_separate_actual_reviews
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 36 filtered out; finished in 141.28s
+
+error: test failed, to rerun pass `-p qboot-core --test feature_assurance_classifications`

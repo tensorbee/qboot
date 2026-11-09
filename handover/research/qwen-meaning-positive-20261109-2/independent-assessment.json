@@ -1,0 +1,31 @@
+{
+  "assessment": "Independent primary-agent inspection of the fresh live author, five ordinary blind reviews and four independent meaning replies.",
+  "narrow_positive_pass": true,
+  "reason_characters": 132,
+  "checks": [
+    "Exact skill identity/hash and whole literal clause retained.",
+    "Reason matches the approved signature and conditional overflow policy without clipped references or extra permission.",
+    "All source path/hash/basis/quotes match the original observed skill and approved contract.",
+    "Five actual ordinary blind reviews return no findings; four actual meaning calls independently return supported with complete explanations."
+  ],
+  "source_verification": {
+    "inputs": 566,
+    "allMatch": true,
+    "elapsed_s": 187.86579887502012
+  },
+  "proxy_summary": {
+    "replay_attempts": 21,
+    "live_http_attempts": 10,
+    "unconsumed_parent_attempts": 0,
+    "errors": []
+  },
+  "owned_runtime_after": {
+    "models": []
+  },
+  "limitations": [
+    "This is one synthetic arithmetic skill relevance case; no statistical reliability claim.",
+    "Nineteen logical parent calls/21 HTTP attempts are historical fixtures with historical usage; the observed skill is a developer control.",
+    "No repair/question/guard promotion/plan/code execution or whole-feature success.",
+    "Earlier failed positive remains preserved; no generated target was manually repaired."
+  ]
+}

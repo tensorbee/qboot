@@ -414,6 +414,10 @@ impl DesignInputs {
             ("interview", include_str!("interview.rs")),
             ("planning_gates", include_str!("planning/gates.rs")),
             ("planning_artifacts", include_str!("planning/artifacts.rs")),
+            (
+                "applicability_meaning",
+                include_str!("review/applicability_meaning.rs"),
+            ),
             ("validators", include_str!("validators.rs")),
             ("contract_stubs", include_str!("contracts_check.rs")),
             ("evidence", include_str!("evidence.rs")),

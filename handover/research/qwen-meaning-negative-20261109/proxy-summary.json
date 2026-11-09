@@ -1,0 +1,8 @@
+{
+  "replay_attempts": 21,
+  "live_http_attempts": 5,
+  "synthetic_author_attempts": 1,
+  "intentional_stop_attempts": 0,
+  "unconsumed_parent_attempts": 0,
+  "errors": []
+}

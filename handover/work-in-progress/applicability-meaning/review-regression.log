@@ -1,0 +1,16 @@
+   Compiling qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 15.87s
+     Running unittests src/lib.rs (target/debug/deps/qboot_core-42371714ff1a0ef5)
+
+running 8 tests
+test knowledge::preview::tests::independent_character_boundaries_do_not_expand_to_graphemes ... ok
+test knowledge::preview::tests::independent_fixed_multibyte_boundaries_and_maximum_limit ... ok
+test knowledge::preview::tests::independent_empty_zero_whitespace_nul_bom_and_crlf_are_exact ... ok
+test knowledge::preview::tests::the_disputed_five_byte_example_preserves_the_accent ... ok
+test knowledge::preview::tests::independent_scalar_boundary_oracle_for_every_short_input_limit ... ok
+test review::tests::stop_rules ... ok
+test review::tests::ledger_lines_never_include_artifact_text ... ok
+test review::tests::legacy_attempt_wire_bytes_do_not_gain_empty_feature_critic_fields ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 543 filtered out; finished in 0.00s
+

@@ -1,0 +1,9 @@
+   Compiling qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+error[E0063]: missing field `meaning_assessments` in initializer of `AttemptRecord`
+    --> crates/qboot-core/src/conduct/code.rs:1060:84
+     |
+1060 | ...   started_at:at.clone(),max_attempts:1,attempts:vec![review::AttemptRecord{n:1,role:"reviewer".into(),call_id:finding.call_id....
+     |                                                          ^^^^^^^^^^^^^^^^^^^^^ missing `meaning_assessments`
+
+For more information about this error, try `rustc --explain E0063`.
+error: could not compile `qboot-core` (lib) due to 1 previous error

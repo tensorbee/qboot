@@ -502,3 +502,57 @@ fn samples_with_a_broken_field_are_rejected() {
     assert!(paths.contains(&"/questions/0/priority"), "{issues:?}");
     assert!(paths.contains(&"/questions/1/key"), "{issues:?}");
 }
+
+#[test]
+fn applicability_meaning_requires_scoped_verdicts_and_supporting_sources() {
+    let schemas = store();
+    assert!(
+        schemas.bundled("feature_applicability_meaning").is_some(),
+        "Mandatory applicability checks need their own schema."
+    );
+    let citation = serde_json::json!({"path":"docs/contracts/arithmetic.md","sha256":"0".repeat(64),"basis":"approved","quote":"The function performs no I/O."});
+    for field in ["/applicability", "/clauses", "/reason", "/citations"] {
+        for ruling in ["supported", "unsupported", "uncertain"] {
+            let citations = if ruling == "uncertain" {
+                serde_json::json!([])
+            } else {
+                serde_json::json!([citation.clone()])
+            };
+            let value = serde_json::json!({"field":field,"ruling":ruling,"explanation":"The exact contract determines whether this claim is supported.","citations":citations});
+            assert!(
+                schemas
+                    .validate("feature_applicability_meaning", &value)
+                    .unwrap()
+                    .is_empty(),
+                "{value}"
+            );
+        }
+    }
+    let base = serde_json::json!({"field":"/reason","ruling":"unsupported","explanation":"The claim contradicts the approved contract.","citations":[citation]});
+    for fault in [
+        "root",
+        "unknown_field",
+        "pass_flag",
+        "severity",
+        "no_support",
+        "unknown_ruling",
+    ] {
+        let mut bad = base.clone();
+        match fault {
+            "root" => bad["field"] = "/".into(),
+            "unknown_field" => bad["field"] = "/policy".into(),
+            "pass_flag" => bad["passed"] = true.into(),
+            "severity" => bad["severity"] = "minor".into(),
+            "no_support" => bad["citations"] = serde_json::json!([]),
+            "unknown_ruling" => bad["ruling"] = "looks_fine".into(),
+            _ => unreachable!(),
+        }
+        assert!(
+            !schemas
+                .validate("feature_applicability_meaning", &bad)
+                .unwrap()
+                .is_empty(),
+            "{fault}"
+        );
+    }
+}

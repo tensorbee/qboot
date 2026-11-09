@@ -1,0 +1,1070 @@
+{
+  "version": 2,
+  "story": "STORY-001",
+  "classification_path": ".qboot/features/STORY-001/assurance-classifications/20261109174953-feature_assurance_classification-bb3a.json",
+  "classification_hash": "1af813553b098c72da205a6ede6beea72efe4cb14050f2401a16f6e948217320",
+  "skill_id": "rust-boundary",
+  "inputs": {
+    "authority": "proposal_inputs_only",
+    "classification": {
+      "candidate": {
+        "questions": [],
+        "story_id": "STORY-001",
+        "surfaces": [
+          {
+            "citations": [
+              {
+                "basis": "approved",
+                "path": "docs/contracts/arithmetic.md",
+                "quote": "pub fn add(a: i32, b: i32) -> i32;",
+                "sha256": "baf4e67848dab54eae4a1e788c8b9438b581eadec970bf5fc3f442ad4c27fdcb"
+              },
+              {
+                "basis": "observed",
+                "path": "src/lib.rs",
+                "quote": "pub fn add(a: i32, b: i32) -> i32 { a + b }",
+                "sha256": "a33db20869249b28af01c8e0cde00b70a603f5aa4bb715aae2044b84dbdd9c8e"
+              }
+            ],
+            "domains": [
+              "quality"
+            ],
+            "path": "src/lib.rs",
+            "question_refs": [],
+            "reason": "Defines the add function signature and arithmetic logic, ensuring correctness and adherence to the approved contract.",
+            "task_key": "tmp:001",
+            "traces": [
+              "R-CON-001"
+            ]
+          },
+          {
+            "citations": [
+              {
+                "basis": "observed",
+                "path": "CONVENTIONS.md",
+                "quote": "Use Rust integration tests and the exact contract signatures.",
+                "sha256": "9c2f9fdcd03594c3c480e741c7b0311d8d172f46e92523fc91de53fdc6611c65"
+              }
+            ],
+            "domains": [
+              "quality"
+            ],
+            "path": "tests/arithmetic.rs",
+            "question_refs": [],
+            "reason": "Verifies the add function's behavior for in-range sums and overflow conditions, ensuring correctness via integration tests.",
+            "task_key": "tmp:001",
+            "traces": [
+              "R-CON-001"
+            ]
+          }
+        ]
+      },
+      "path": ".qboot/features/STORY-001/assurance-classifications/20261109174953-feature_assurance_classification-bb3a.json",
+      "sha256": "1af813553b098c72da205a6ede6beea72efe4cb14050f2401a16f6e948217320"
+    },
+    "focus": {
+      "citations": [
+        {
+          "basis": "approved",
+          "path": "docs/contracts/arithmetic.md",
+          "quote": "pub fn add(a: i32, b: i32) -> i32;",
+          "sha256": "baf4e67848dab54eae4a1e788c8b9438b581eadec970bf5fc3f442ad4c27fdcb"
+        },
+        {
+          "basis": "observed",
+          "path": "src/lib.rs",
+          "quote": "pub fn add(a: i32, b: i32) -> i32 { a + b }",
+          "sha256": "a33db20869249b28af01c8e0cde00b70a603f5aa4bb715aae2044b84dbdd9c8e"
+        }
+      ],
+      "domains": [
+        "quality"
+      ],
+      "path": "src/lib.rs",
+      "question_refs": [],
+      "reason": "Defines the add function signature and arithmetic logic, ensuring correctness and adherence to the approved contract.",
+      "task_key": "tmp:001",
+      "traces": [
+        "R-CON-001"
+      ]
+    },
+    "inputs": {
+      "design": {
+        "assurance_notes": "The assurance registries at `.qboot/skills/registry.toml` and `.qboot/guards/registry.toml` are unclassified and contain no skills or guards. No applicability or execution results are established. Coverage is not claimed.",
+        "behaviour": [
+          {
+            "covers": [
+              "AC1"
+            ],
+            "text": "The library exposes a public function `add` that accepts two `i32` arguments and returns their sum as an `i32`.",
+            "traces": [
+              "R-CON-001"
+            ]
+          },
+          {
+            "covers": [
+              "AC1"
+            ],
+            "text": "When the sum fits in `i32`, the function returns the exact mathematical sum.",
+            "traces": [
+              "R-CON-001"
+            ]
+          },
+          {
+            "covers": [
+              "AC1"
+            ],
+            "text": "When the sum is outside the `i32` range, the function panics if Rust overflow checks are enabled and wraps if they are disabled.",
+            "traces": [
+              "R-CON-001"
+            ]
+          }
+        ],
+        "boundaries": "The function operates within the `i32` range. Boundary cases include sums that fit in `i32` and sums that exceed it. The overflow policy is determined by the Rust compiler's overflow-check setting.",
+        "citations": [
+          {
+            "basis": "approved",
+            "path": "docs/contracts/arithmetic.md",
+            "quote": "pub fn add(a: i32, b: i32) -> i32;",
+            "sha256": "baf4e67848dab54eae4a1e788c8b9438b581eadec970bf5fc3f442ad4c27fdcb"
+          },
+          {
+            "basis": "approved",
+            "path": "docs/contracts/arithmetic.md",
+            "quote": "Return the exact mathematical sum when it fits in i32. When the sum is outside that range, panic if Rust overflow checks are enabled and wrap if they are disabled.",
+            "sha256": "baf4e67848dab54eae4a1e788c8b9438b581eadec970bf5fc3f442ad4c27fdcb"
+          },
+          {
+            "basis": "observed",
+            "path": "CONVENTIONS.md",
+            "quote": "Use Rust integration tests and the exact contract signatures.",
+            "sha256": "9c2f9fdcd03594c3c480e741c7b0311d8d172f46e92523fc91de53fdc6611c65"
+          },
+          {
+            "basis": "observed",
+            "path": "src/lib.rs",
+            "quote": "pub fn add(a: i32, b: i32) -> i32 { a + b }",
+            "sha256": "a33db20869249b28af01c8e0cde00b70a603f5aa4bb715aae2044b84dbdd9c8e"
+          }
+        ],
+        "dependency_notes": "The library depends on the Rust standard library for basic arithmetic and overflow-check behaviour. No external dependencies are declared in `Cargo.toml`.",
+        "errors": "No error values are returned. Overflow behaviour is governed by Rust's overflow-check policy: panic when enabled, wrap when disabled. No custom error types are introduced.",
+        "interfaces": "The public interface is `pub fn add(a: i32, b: i32) -> i32;` as defined in `docs/contracts/arithmetic.md`. No additional public functions are required. The function is stateless, performs no I/O, and returns no error value.",
+        "questions": [],
+        "state_data": "No persistent state or data storage is involved. The function is stateless and operates solely on its input arguments.",
+        "story_id": "STORY-001",
+        "summary": "Expose the approved `add` function as a callable library entry point.",
+        "test_intentions": [
+          {
+            "covers": [
+              "AC1"
+            ],
+            "given": "Two `i32` values whose sum fits in `i32`.",
+            "name": "add_in_range",
+            "then": "The function returns the exact mathematical sum.",
+            "when": "`add` is called with these values."
+          },
+          {
+            "covers": [
+              "AC1"
+            ],
+            "given": "Two `i32` values whose sum exceeds the `i32` range, and Rust overflow checks are enabled.",
+            "name": "add_overflow_panic",
+            "then": "The function panics.",
+            "when": "`add` is called with these values."
+          },
+          {
+            "covers": [
+              "AC1"
+            ],
+            "given": "Two `i32` values whose sum exceeds the `i32` range, and Rust overflow checks are disabled.",
+            "name": "add_overflow_wrap",
+            "then": "The function returns the wrapped sum.",
+            "when": "`add` is called with these values."
+          }
+        ],
+        "upstream_changes": []
+      },
+      "design_source": {
+        "path": ".qboot/features/STORY-001/proposals/20261109174948-feature_design-e5a1.json",
+        "sha256": "fb6b4ac78ae9bcb99a2a837545e0a94d6e320c4ccdfd05b4bf50fe4db73b9ab1"
+      },
+      "feature_sources": {
+        "acceptance_criteria": [
+          {
+            "id": "AC1",
+            "text": "The library is callable. [R-CON-001]"
+          }
+        ],
+        "approved_documents": [
+          {
+            "basis": "approved",
+            "path": "docs/architecture.md",
+            "sha256": "b99ec513bf32cd690e002be995ce4c0993fb49568790736703369071349004c8",
+            "text": "<!-- qboot:doc layer=architecture version=1 -->\n# Architecture\n\n## Containers\nOne library exposes an arithmetic path. [R-CON-001]\n"
+          },
+          {
+            "basis": "approved",
+            "path": "docs/contracts/arithmetic.md",
+            "sha256": "baf4e67848dab54eae4a1e788c8b9438b581eadec970bf5fc3f442ad4c27fdcb",
+            "text": "<!-- qboot:doc layer=contracts version=1 -->\n# Arithmetic contract\n\n## Interface\n```rust\npub fn add(a: i32, b: i32) -> i32;\n```\n\n## Behaviour\nReturn the exact mathematical sum when it fits in i32. When the sum is outside that range, panic if Rust overflow checks are enabled and wrap if they are disabled. The function is stateless, performs no I/O and returns no error value. No additional public function is required. [R-CON-001]\n"
+          }
+        ],
+        "approved_story": "<!-- qboot:story id=STORY-001 epic=E-001 status=ready -->\n# STORY-001 Connect the library\n\n## Acceptance criteria\n- AC1 The library is callable. [R-CON-001]\n## Screens\n## Test list\n## Out of scope\n## Open questions\n## Tasks\n",
+        "approved_story_source": {
+          "basis": "approved",
+          "path": "backlog/stories/STORY-001.md",
+          "sha256": "f83ef827f2738667286e8433cf1b5abede11478e1425361422894bd55b6a2bbd"
+        },
+        "assurance_registries": [
+          {
+            "basis": "observed",
+            "classification": "unclassified",
+            "evidence": "No applicability or execution result is established by reading this registry.",
+            "path": ".qboot/skills/registry.toml",
+            "sha256": "e4fdb13510e3863c4f0a9a8bda1ffa316fc9eb245acb77b5e15d129a8f25485a",
+            "text": "version=1\n[[skills]]\nid='rust-boundary'\npath='.qboot/skills/rust.md'\nsha256='d48b7ec25a179e8798c39233c49870b561cc67cbf5d75b5675bc506ec7fe21ff'\ntechnology='rust'\ntraces=['R-CON-001']\n"
+          },
+          {
+            "basis": "observed",
+            "classification": "unclassified",
+            "evidence": "No applicability or execution result is established by reading this registry.",
+            "path": ".qboot/guards/registry.toml",
+            "sha256": "c6f635a553374dd2d4a7cbf7fef63835ef8e3f1ef20216d5246bbddada7719e4",
+            "text": "version=1\nguards=[]\n"
+          }
+        ],
+        "canonical_questions": [],
+        "guidance": [
+          {
+            "basis": "observed",
+            "path": "CONVENTIONS.md",
+            "sha256": "9c2f9fdcd03594c3c480e741c7b0311d8d172f46e92523fc91de53fdc6611c65",
+            "text": "Use Rust integration tests and the exact contract signatures.\n"
+          },
+          {
+            "basis": "observed",
+            "path": "scripts/check.sh",
+            "sha256": "c34927a1ef2fe87b446aba740916715a11db2444b799d30f84ecef7d91b6b117",
+            "text": "#!/bin/sh\nset -eu\ncargo test\n"
+          }
+        ],
+        "manifest_declarations": [
+          {
+            "basis": "observed",
+            "path": "Cargo.toml",
+            "sha256": "31acb3342bbd2f4dd0afab85f83c3302fc0216db0038273a09cd0ac33889e3b2",
+            "text": "[package]\nname='sample'\nversion='0.1.0'\nedition='2024'\n[workspace]\n"
+          }
+        ],
+        "project_name": "sample",
+        "protocol": "qboot-feature-design-inputs-v1",
+        "question_provenance": "Canonical rows only; not original operator submissions or typed-answer receipts.",
+        "repository_inventory": [
+          "CONVENTIONS.md",
+          "Cargo.toml",
+          "qboot.toml",
+          "scripts/check.sh",
+          "src/lib.rs"
+        ],
+        "repository_sources": [
+          {
+            "basis": "observed",
+            "path": "src/lib.rs",
+            "sha256": "a33db20869249b28af01c8e0cde00b70a603f5aa4bb715aae2044b84dbdd9c8e",
+            "text": "pub fn add(a: i32, b: i32) -> i32 { a + b }\n"
+          }
+        ],
+        "requirements": [
+          {
+            "created": "2026-10-24T09:00:00Z",
+            "id": "R-CON-001",
+            "layer": "contracts",
+            "sources": [],
+            "status": "active",
+            "superseded_by": "",
+            "text": "add returns the arithmetic sum when it fits in i32; otherwise it follows the approved overflow-check policy."
+          }
+        ],
+        "scope": "Inputs for a proposed LLD. Repository text is observed, not proof of working or verified code. Uninspected paths and unclassified assurance remain unresolved. Existing task references are history, not newly generated microtasks. No design approval or execution authority is granted.",
+        "story_id": "STORY-001",
+        "unconfirmed_assumptions": [],
+        "uninspected_repository_paths": []
+      },
+      "guards": [],
+      "missing_registries": [],
+      "original_inputs_sha256": "833abdea06f5c8be88fb13b1bbc93d2154a7c0e43cea2c8f530c52d5021b30e9",
+      "planned_surfaces": [
+        {
+          "classification": "unclassified",
+          "kind": "planned_write",
+          "new_file": false,
+          "path": "src/lib.rs",
+          "task_key": "tmp:001"
+        },
+        {
+          "classification": "unclassified",
+          "kind": "planned_write",
+          "new_file": true,
+          "path": "tests/arithmetic.rs",
+          "task_key": "tmp:001"
+        }
+      ],
+      "protocol": "qboot-assurance-planning-inputs-v1",
+      "scope": "Inputs for an assurance proposal only. Planned writes are not observed production scan subjects. Skill and guard applicability, independent meaning/fixture review, runtime proof, policy decisions and exact plan approval remain unresolved. No selection, guard pass, approval or permission to execute is established. Prior critic verdicts are deliberately excluded.",
+      "skills": [
+        {
+          "classification": "unclassified",
+          "definition": {
+            "id": "rust-boundary",
+            "path": ".qboot/skills/rust.md",
+            "sha256": "d48b7ec25a179e8798c39233c49870b561cc67cbf5d75b5675bc506ec7fe21ff",
+            "technology": "rust",
+            "traces": [
+              "R-CON-001"
+            ]
+          },
+          "text": "# Rust arithmetic\n\nKeep the exact add signature and both approved overflow modes.\n"
+        }
+      ],
+      "task_source": {
+        "path": ".qboot/features/STORY-001/task-proposals/20261109174949-feature_tasks-8250.json",
+        "run_id": "20261109174949-feature_tasks-8250",
+        "sha256": "dbb5df168bd3bdfedb17f6e47fdf7fc7d5b5ca015eebcb8cbc047ba9ce95fea2"
+      },
+      "tasks": {
+        "tasks": [
+          {
+            "behaviour": [
+              {
+                "text": "Expose the public function add with the exact contract signature pub fn add(a: i32, b: i32) -> i32; in src/lib.rs. [AC1] [R-CON-001]",
+                "traces": [
+                  "AC1",
+                  "R-CON-001"
+                ]
+              },
+              {
+                "text": "Return the exact mathematical sum when the result fits in i32. [AC1] [R-CON-001]",
+                "traces": [
+                  "AC1",
+                  "R-CON-001"
+                ]
+              },
+              {
+                "text": "Panic when the sum exceeds i32 range and Rust overflow checks are enabled. [AC1] [R-CON-001]",
+                "traces": [
+                  "AC1",
+                  "R-CON-001"
+                ]
+              },
+              {
+                "text": "Wrap when the sum exceeds i32 range and Rust overflow checks are disabled. [AC1] [R-CON-001]",
+                "traces": [
+                  "AC1",
+                  "R-CON-001"
+                ]
+              }
+            ],
+            "context_files": [
+              "src/lib.rs",
+              "CONVENTIONS.md",
+              "docs/contracts/arithmetic.md"
+            ],
+            "contract": {
+              "code": "pub fn add(a: i32, b: i32) -> i32 { a + b }",
+              "language": "rust"
+            },
+            "depends_on": [],
+            "edge_cases": [
+              "Sums that fit in i32 return exact values.",
+              "Sums exceeding i32 range panic with overflow checks enabled.",
+              "Sums exceeding i32 range wrap with overflow checks disabled."
+            ],
+            "est_lines": 15,
+            "files": [
+              "src/lib.rs",
+              "new:tests/arithmetic.rs"
+            ],
+            "key": "tmp:001",
+            "story": "STORY-001",
+            "tests": [
+              {
+                "covers": [
+                  "AC1"
+                ],
+                "name": "add_in_range"
+              },
+              {
+                "covers": [
+                  "AC1"
+                ],
+                "name": "add_overflow_panic"
+              },
+              {
+                "covers": [
+                  "AC1"
+                ],
+                "name": "add_overflow_wrap"
+              }
+            ],
+            "title": "Implement add function and tests"
+          }
+        ]
+      }
+    },
+    "protocol": "qboot-assurance-surface-inputs-v1",
+    "scope": "Follow task_obligations.pointer to the complete unchanged parent task, including its contract, paths, limits, behaviour and tests; value_sha256 binds that whole value. Proposed surface traces are not the required obligation population. Planned writes are not scan subjects. No skill/guard selection, applicability, coverage, proof, promotion, approval or execution is established.",
+    "skill_focus": {
+      "id": "rust-boundary",
+      "pointer": "/inputs/skills/0",
+      "value_sha256": "b90bc524f179f717b08d6317e6a20b9209c3082f39d9b2c25615e651ddcb7472"
+    },
+    "task_obligations": {
+      "pointer": "/inputs/tasks/tasks/0",
+      "task_key": "tmp:001",
+      "value_sha256": "b08320e236123b7b032123a1cf96167b592d5f0ab0facc7ff7832529e9a5ba38"
+    }
+  },
+  "model_inputs": {
+    "focus": {
+      "citations": [
+        {
+          "basis": "approved",
+          "path": "docs/contracts/arithmetic.md",
+          "quote": "pub fn add(a: i32, b: i32) -> i32;",
+          "sha256": "baf4e67848dab54eae4a1e788c8b9438b581eadec970bf5fc3f442ad4c27fdcb"
+        },
+        {
+          "basis": "observed",
+          "path": "src/lib.rs",
+          "quote": "pub fn add(a: i32, b: i32) -> i32 { a + b }",
+          "sha256": "a33db20869249b28af01c8e0cde00b70a603f5aa4bb715aae2044b84dbdd9c8e"
+        }
+      ],
+      "domains": [
+        "quality"
+      ],
+      "path": "src/lib.rs",
+      "question_refs": [],
+      "reason": "Defines the add function signature and arithmetic logic, ensuring correctness and adherence to the approved contract.",
+      "task_key": "tmp:001",
+      "traces": [
+        "R-CON-001"
+      ]
+    },
+    "inputs": {
+      "design": {
+        "assurance_notes": "The assurance registries at `.qboot/skills/registry.toml` and `.qboot/guards/registry.toml` are unclassified and contain no skills or guards. No applicability or execution results are established. Coverage is not claimed.",
+        "behaviour": [
+          {
+            "covers": [
+              "AC1"
+            ],
+            "text": "The library exposes a public function `add` that accepts two `i32` arguments and returns their sum as an `i32`.",
+            "traces": [
+              "R-CON-001"
+            ]
+          },
+          {
+            "covers": [
+              "AC1"
+            ],
+            "text": "When the sum fits in `i32`, the function returns the exact mathematical sum.",
+            "traces": [
+              "R-CON-001"
+            ]
+          },
+          {
+            "covers": [
+              "AC1"
+            ],
+            "text": "When the sum is outside the `i32` range, the function panics if Rust overflow checks are enabled and wraps if they are disabled.",
+            "traces": [
+              "R-CON-001"
+            ]
+          }
+        ],
+        "boundaries": "The function operates within the `i32` range. Boundary cases include sums that fit in `i32` and sums that exceed it. The overflow policy is determined by the Rust compiler's overflow-check setting.",
+        "citations": [
+          {
+            "basis": "approved",
+            "path": "docs/contracts/arithmetic.md",
+            "quote": "pub fn add(a: i32, b: i32) -> i32;",
+            "sha256": "baf4e67848dab54eae4a1e788c8b9438b581eadec970bf5fc3f442ad4c27fdcb"
+          },
+          {
+            "basis": "approved",
+            "path": "docs/contracts/arithmetic.md",
+            "quote": "Return the exact mathematical sum when it fits in i32. When the sum is outside that range, panic if Rust overflow checks are enabled and wrap if they are disabled.",
+            "sha256": "baf4e67848dab54eae4a1e788c8b9438b581eadec970bf5fc3f442ad4c27fdcb"
+          },
+          {
+            "basis": "observed",
+            "path": "CONVENTIONS.md",
+            "quote": "Use Rust integration tests and the exact contract signatures.",
+            "sha256": "9c2f9fdcd03594c3c480e741c7b0311d8d172f46e92523fc91de53fdc6611c65"
+          },
+          {
+            "basis": "observed",
+            "path": "src/lib.rs",
+            "quote": "pub fn add(a: i32, b: i32) -> i32 { a + b }",
+            "sha256": "a33db20869249b28af01c8e0cde00b70a603f5aa4bb715aae2044b84dbdd9c8e"
+          }
+        ],
+        "dependency_notes": "The library depends on the Rust standard library for basic arithmetic and overflow-check behaviour. No external dependencies are declared in `Cargo.toml`.",
+        "errors": "No error values are returned. Overflow behaviour is governed by Rust's overflow-check policy: panic when enabled, wrap when disabled. No custom error types are introduced.",
+        "interfaces": "The public interface is `pub fn add(a: i32, b: i32) -> i32;` as defined in `docs/contracts/arithmetic.md`. No additional public functions are required. The function is stateless, performs no I/O, and returns no error value.",
+        "questions": [],
+        "state_data": "No persistent state or data storage is involved. The function is stateless and operates solely on its input arguments.",
+        "story_id": "STORY-001",
+        "summary": "Expose the approved `add` function as a callable library entry point.",
+        "test_intentions": [
+          {
+            "covers": [
+              "AC1"
+            ],
+            "given": "Two `i32` values whose sum fits in `i32`.",
+            "name": "add_in_range",
+            "then": "The function returns the exact mathematical sum.",
+            "when": "`add` is called with these values."
+          },
+          {
+            "covers": [
+              "AC1"
+            ],
+            "given": "Two `i32` values whose sum exceeds the `i32` range, and Rust overflow checks are enabled.",
+            "name": "add_overflow_panic",
+            "then": "The function panics.",
+            "when": "`add` is called with these values."
+          },
+          {
+            "covers": [
+              "AC1"
+            ],
+            "given": "Two `i32` values whose sum exceeds the `i32` range, and Rust overflow checks are disabled.",
+            "name": "add_overflow_wrap",
+            "then": "The function returns the wrapped sum.",
+            "when": "`add` is called with these values."
+          }
+        ],
+        "upstream_changes": []
+      },
+      "design_source": {
+        "path": ".qboot/features/STORY-001/proposals/20261109174948-feature_design-e5a1.json",
+        "sha256": "fb6b4ac78ae9bcb99a2a837545e0a94d6e320c4ccdfd05b4bf50fe4db73b9ab1"
+      },
+      "feature_sources": {
+        "acceptance_criteria": [
+          {
+            "id": "AC1",
+            "text": "The library is callable. [R-CON-001]"
+          }
+        ],
+        "approved_documents": [
+          {
+            "basis": "approved",
+            "path": "docs/architecture.md",
+            "sha256": "b99ec513bf32cd690e002be995ce4c0993fb49568790736703369071349004c8",
+            "text": "<!-- qboot:doc layer=architecture version=1 -->\n# Architecture\n\n## Containers\nOne library exposes an arithmetic path. [R-CON-001]\n"
+          },
+          {
+            "basis": "approved",
+            "path": "docs/contracts/arithmetic.md",
+            "sha256": "baf4e67848dab54eae4a1e788c8b9438b581eadec970bf5fc3f442ad4c27fdcb",
+            "text": "<!-- qboot:doc layer=contracts version=1 -->\n# Arithmetic contract\n\n## Interface\n```rust\npub fn add(a: i32, b: i32) -> i32;\n```\n\n## Behaviour\nReturn the exact mathematical sum when it fits in i32. When the sum is outside that range, panic if Rust overflow checks are enabled and wrap if they are disabled. The function is stateless, performs no I/O and returns no error value. No additional public function is required. [R-CON-001]\n"
+          }
+        ],
+        "approved_story": "<!-- qboot:story id=STORY-001 epic=E-001 status=ready -->\n# STORY-001 Connect the library\n\n## Acceptance criteria\n- AC1 The library is callable. [R-CON-001]\n## Screens\n## Test list\n## Out of scope\n## Open questions\n## Tasks\n",
+        "approved_story_source": {
+          "basis": "approved",
+          "path": "backlog/stories/STORY-001.md",
+          "sha256": "f83ef827f2738667286e8433cf1b5abede11478e1425361422894bd55b6a2bbd"
+        },
+        "assurance_registries": [
+          {
+            "basis": "observed",
+            "classification": "unclassified",
+            "evidence": "No applicability or execution result is established by reading this registry.",
+            "path": ".qboot/skills/registry.toml",
+            "sha256": "e4fdb13510e3863c4f0a9a8bda1ffa316fc9eb245acb77b5e15d129a8f25485a",
+            "text": "version=1\n[[skills]]\nid='rust-boundary'\npath='.qboot/skills/rust.md'\nsha256='d48b7ec25a179e8798c39233c49870b561cc67cbf5d75b5675bc506ec7fe21ff'\ntechnology='rust'\ntraces=['R-CON-001']\n"
+          },
+          {
+            "basis": "observed",
+            "classification": "unclassified",
+            "evidence": "No applicability or execution result is established by reading this registry.",
+            "path": ".qboot/guards/registry.toml",
+            "sha256": "c6f635a553374dd2d4a7cbf7fef63835ef8e3f1ef20216d5246bbddada7719e4",
+            "text": "version=1\nguards=[]\n"
+          }
+        ],
+        "canonical_questions": [],
+        "guidance": [
+          {
+            "basis": "observed",
+            "path": "CONVENTIONS.md",
+            "sha256": "9c2f9fdcd03594c3c480e741c7b0311d8d172f46e92523fc91de53fdc6611c65",
+            "text": "Use Rust integration tests and the exact contract signatures.\n"
+          },
+          {
+            "basis": "observed",
+            "path": "scripts/check.sh",
+            "sha256": "c34927a1ef2fe87b446aba740916715a11db2444b799d30f84ecef7d91b6b117",
+            "text": "#!/bin/sh\nset -eu\ncargo test\n"
+          }
+        ],
+        "manifest_declarations": [
+          {
+            "basis": "observed",
+            "path": "Cargo.toml",
+            "sha256": "31acb3342bbd2f4dd0afab85f83c3302fc0216db0038273a09cd0ac33889e3b2",
+            "text": "[package]\nname='sample'\nversion='0.1.0'\nedition='2024'\n[workspace]\n"
+          }
+        ],
+        "project_name": "sample",
+        "protocol": "qboot-feature-design-inputs-v1",
+        "question_provenance": "Canonical rows only; not original operator submissions or typed-answer receipts.",
+        "repository_inventory": [
+          "CONVENTIONS.md",
+          "Cargo.toml",
+          "qboot.toml",
+          "scripts/check.sh",
+          "src/lib.rs"
+        ],
+        "repository_sources": [
+          {
+            "basis": "observed",
+            "path": "src/lib.rs",
+            "sha256": "a33db20869249b28af01c8e0cde00b70a603f5aa4bb715aae2044b84dbdd9c8e",
+            "text": "pub fn add(a: i32, b: i32) -> i32 { a + b }\n"
+          }
+        ],
+        "requirements": [
+          {
+            "created": "2026-10-24T09:00:00Z",
+            "id": "R-CON-001",
+            "layer": "contracts",
+            "sources": [],
+            "status": "active",
+            "superseded_by": "",
+            "text": "add returns the arithmetic sum when it fits in i32; otherwise it follows the approved overflow-check policy."
+          }
+        ],
+        "scope": "Inputs for a proposed LLD. Repository text is observed, not proof of working or verified code. Uninspected paths and unclassified assurance remain unresolved. Existing task references are history, not newly generated microtasks. No design approval or execution authority is granted.",
+        "story_id": "STORY-001",
+        "unconfirmed_assumptions": [],
+        "uninspected_repository_paths": []
+      },
+      "guards": [],
+      "missing_registries": [],
+      "original_inputs_sha256": "833abdea06f5c8be88fb13b1bbc93d2154a7c0e43cea2c8f530c52d5021b30e9",
+      "planned_surfaces": [
+        {
+          "classification": "unclassified",
+          "kind": "planned_write",
+          "new_file": false,
+          "path": "src/lib.rs",
+          "task_key": "tmp:001"
+        },
+        {
+          "classification": "unclassified",
+          "kind": "planned_write",
+          "new_file": true,
+          "path": "tests/arithmetic.rs",
+          "task_key": "tmp:001"
+        }
+      ],
+      "protocol": "qboot-assurance-planning-inputs-v1",
+      "scope": "Inputs for an assurance proposal only. Planned writes are not observed production scan subjects. Skill and guard applicability, independent meaning/fixture review, runtime proof, policy decisions and exact plan approval remain unresolved. No selection, guard pass, approval or permission to execute is established. Prior critic verdicts are deliberately excluded.",
+      "skills": [
+        {
+          "classification": "unclassified",
+          "definition": {
+            "id": "rust-boundary",
+            "path": ".qboot/skills/rust.md",
+            "sha256": "d48b7ec25a179e8798c39233c49870b561cc67cbf5d75b5675bc506ec7fe21ff",
+            "technology": "rust",
+            "traces": [
+              "R-CON-001"
+            ]
+          },
+          "text": "# Rust arithmetic\n\nKeep the exact add signature and both approved overflow modes.\n"
+        }
+      ],
+      "task_source": {
+        "path": ".qboot/features/STORY-001/task-proposals/20261109174949-feature_tasks-8250.json",
+        "run_id": "20261109174949-feature_tasks-8250",
+        "sha256": "dbb5df168bd3bdfedb17f6e47fdf7fc7d5b5ca015eebcb8cbc047ba9ce95fea2"
+      },
+      "tasks": {
+        "tasks": [
+          {
+            "behaviour": [
+              {
+                "text": "Expose the public function add with the exact contract signature pub fn add(a: i32, b: i32) -> i32; in src/lib.rs. [AC1] [R-CON-001]",
+                "traces": [
+                  "AC1",
+                  "R-CON-001"
+                ]
+              },
+              {
+                "text": "Return the exact mathematical sum when the result fits in i32. [AC1] [R-CON-001]",
+                "traces": [
+                  "AC1",
+                  "R-CON-001"
+                ]
+              },
+              {
+                "text": "Panic when the sum exceeds i32 range and Rust overflow checks are enabled. [AC1] [R-CON-001]",
+                "traces": [
+                  "AC1",
+                  "R-CON-001"
+                ]
+              },
+              {
+                "text": "Wrap when the sum exceeds i32 range and Rust overflow checks are disabled. [AC1] [R-CON-001]",
+                "traces": [
+                  "AC1",
+                  "R-CON-001"
+                ]
+              }
+            ],
+            "context_files": [
+              "src/lib.rs",
+              "CONVENTIONS.md",
+              "docs/contracts/arithmetic.md"
+            ],
+            "contract": {
+              "code": "pub fn add(a: i32, b: i32) -> i32 { a + b }",
+              "language": "rust"
+            },
+            "depends_on": [],
+            "edge_cases": [
+              "Sums that fit in i32 return exact values.",
+              "Sums exceeding i32 range panic with overflow checks enabled.",
+              "Sums exceeding i32 range wrap with overflow checks disabled."
+            ],
+            "est_lines": 15,
+            "files": [
+              "src/lib.rs",
+              "new:tests/arithmetic.rs"
+            ],
+            "key": "tmp:001",
+            "story": "STORY-001",
+            "tests": [
+              {
+                "covers": [
+                  "AC1"
+                ],
+                "name": "add_in_range"
+              },
+              {
+                "covers": [
+                  "AC1"
+                ],
+                "name": "add_overflow_panic"
+              },
+              {
+                "covers": [
+                  "AC1"
+                ],
+                "name": "add_overflow_wrap"
+              }
+            ],
+            "title": "Implement add function and tests"
+          }
+        ]
+      }
+    },
+    "protocol": "qboot-skill-applicability-inputs-v2",
+    "skill_id": "rust-boundary"
+  },
+  "candidate": {
+    "applicability": "applicable",
+    "citations": [
+      {
+        "basis": "observed",
+        "path": ".qboot/skills/rust.md",
+        "quote": "Keep the exact add signature and both approved overflow modes.",
+        "sha256": "d48b7ec25a179e8798c39233c49870b561cc67cbf5d75b5675bc506ec7fe21ff"
+      },
+      {
+        "basis": "approved",
+        "path": "docs/contracts/arithmetic.md",
+        "quote": "pub fn add(a: i32, b: i32) -> i32;",
+        "sha256": "baf4e67848dab54eae4a1e788c8b9438b581eadec970bf5fc3f442ad4c27fdcb"
+      },
+      {
+        "basis": "approved",
+        "path": "docs/contracts/arithmetic.md",
+        "quote": "Return the exact mathematical sum when it fits in i32. When the sum is outside that range, panic if Rust overflow checks are enabled and wrap if they are disabled.",
+        "sha256": "baf4e67848dab54eae4a1e788c8b9438b581eadec970bf5fc3f442ad4c27fdcb"
+      }
+    ],
+    "clauses": [
+      "Keep the exact add signature and both approved overflow modes."
+    ],
+    "questions": [],
+    "reason": "The skill explicitly mandates preserving the exact `add` signature and the approved overflow modes (panic/wrap), which directly aligns with the task's requirement to implement `add` in `src/lib.rs` and verify these behaviors in `tests/arithmetic.rs` per the approved contract `docs/contracts/arimuthc",
+    "sha256": "d48b7ec25a179e8798c39233c49870b561cc67cbf5d75b5675bc506ec7fe21ff",
+    "skill_id": "rust-boundary"
+  },
+  "ledger": {
+    "runId": "20261109175030-feature_skill_applicability-7b6b",
+    "artifact": ".qboot/features/STORY-001/skill-applicability/f3d67550f55b46da60d4b8fdee2b5ec051c1781e0e0ee5e212ddd14a5bf291fe/rust-boundary/20261109175030-feature_skill_applicability-7b6b.json",
+    "kind": "feature_skill_applicability",
+    "authorRole": "assurance-skill-planner",
+    "scope": "feature-skill-applicability:STORY-001/f3d67550f55b46da60d4b8fdee2b5ec051c1781e0e0ee5e212ddd14a5bf291fe/rust-boundary",
+    "startedAt": "2026-11-09T17:50:50Z",
+    "maxAttempts": 4,
+    "attempts": [
+      {
+        "n": 1,
+        "role": "assurance-skill-planner",
+        "callId": "01M70PXV03X061QQ5E1F8GZAMY",
+        "artifactHash": "7fbe7f9e129b0156f30b846e6ed7cf73f8d8d72bcee6dc49edb8fbaf9de9b416",
+        "summary": "first draft",
+        "failingChecks": 0,
+        "signature": null,
+        "passed": true,
+        "digest": [],
+        "lenses": [
+          "faithfulness",
+          "gaps",
+          "scope",
+          "testability",
+          "prose"
+        ],
+        "findings": [
+          {
+            "lens": "faithfulness",
+            "callId": "01M70PYAQED83HK9QX0S86MSJT",
+            "severity": "major",
+            "claim": "The reason field contains a truncated and corrupted path reference ('docs/contracts/arimuthc') that does not match the cited source path ('docs/contracts/arithmetic.md').",
+            "evidenceKind": "contradiction",
+            "evidence": "\"docs/contracts/arimuthc\" vs \"docs/contracts/arithmetic.md\"",
+            "excerpt": "docs/contracts/arimuthc",
+            "verdict": {
+              "verdict": "verified"
+            }
+          },
+          {
+            "lens": "scope",
+            "callId": "01M70PYWZE0QWKZG6JG9G30ZMB",
+            "severity": "major",
+            "claim": "The proposed reason contains a truncated and misspelled path reference ('docs/contracts/arimuthc') that does not match the cited source path ('docs/contracts/arithmetic.md').",
+            "evidenceKind": "contradiction",
+            "evidence": "\"docs/contracts/arimuthc\" vs \"docs/contracts/arithmetic.md\"",
+            "excerpt": "docs/contracts/arimuthc",
+            "verdict": {
+              "verdict": "verified"
+            }
+          },
+          {
+            "lens": "testability",
+            "callId": "01M70PZ7WP3QGHVZGZ1AFKJJ7V",
+            "severity": "major",
+            "claim": "The proposed reason field contains a truncated and corrupted path reference ('docs/contracts/arimuthc'), which prevents verification of the citation basis and relevance claim against the original source.",
+            "evidenceKind": "contradiction",
+            "evidence": "\"docs/contracts/arimuthc\" vs \"docs/contracts/arithmetic.md\"",
+            "excerpt": "docs/contracts/arimuthc",
+            "verdict": {
+              "verdict": "verified"
+            }
+          },
+          {
+            "lens": "prose",
+            "callId": "01M70PZMGT1XC88D4FHR44K215",
+            "severity": "major",
+            "claim": "The 'reason' field contains a truncated and misspelled path citation ('docs/contracts/arimuthc') that does not match the approved source path 'docs/contracts/arithmetic.md' or any observed file, rendering the justification incomplete and factually incorrect.",
+            "evidenceKind": "contradiction",
+            "evidence": "\"docs/contracts/arimuthc\" vs \"docs/contracts/arithmetic.md\"",
+            "excerpt": "docs/contracts/arimuthc",
+            "verdict": {
+              "verdict": "verified"
+            }
+          }
+        ],
+        "featureCritics": [
+          {
+            "lens": "faithfulness",
+            "callId": "01M70PYAQED83HK9QX0S86MSJT",
+            "artifactHash": "7fbe7f9e129b0156f30b846e6ed7cf73f8d8d72bcee6dc49edb8fbaf9de9b416",
+            "inputsHash": "0feaf544b72d280b4eb4251a76b319df4926a801752dd9301b7210020505e275",
+            "responseHash": "2a5262b5a2ebf56324653c6399ad7b6146eadafd2c2c71cff47b6d5a20a5ed28",
+            "schemaHash": "bf673d06aad2d9b511bcba25196bab04cd1787e204bf7c5b2acabd6126ec52f9",
+            "rule": "feature-critic-unit-v2/skill-applicability-v1",
+            "responseJson": "{\"findings\":[{\"claim\":\"The reason field contains a truncated and corrupted path reference ('docs/contracts/arimuthc') that does not match the cited source path ('docs/contracts/arithmetic.md').\",\"evidence\":{\"against\":\"docs/contracts/arithmetic.md\",\"excerpt\":\"docs/contracts/arimuthc\",\"kind\":\"contradiction\"},\"severity\":\"major\"}],\"lens\":\"faithfulness\"}"
+          },
+          {
+            "lens": "gaps",
+            "callId": "01M70PYMF0PWZQ441AFM7YQAE2",
+            "artifactHash": "7fbe7f9e129b0156f30b846e6ed7cf73f8d8d72bcee6dc49edb8fbaf9de9b416",
+            "inputsHash": "0feaf544b72d280b4eb4251a76b319df4926a801752dd9301b7210020505e275",
+            "responseHash": "b1e5524d68cb8fd406eb7085620487a74cc0ea68fe4556e5abf94701786b4c29",
+            "schemaHash": "bf673d06aad2d9b511bcba25196bab04cd1787e204bf7c5b2acabd6126ec52f9",
+            "rule": "feature-critic-unit-v2/skill-applicability-v1",
+            "responseJson": "{\"findings\":[],\"lens\":\"gaps\"}"
+          },
+          {
+            "lens": "scope",
+            "callId": "01M70PYWZE0QWKZG6JG9G30ZMB",
+            "artifactHash": "7fbe7f9e129b0156f30b846e6ed7cf73f8d8d72bcee6dc49edb8fbaf9de9b416",
+            "inputsHash": "0feaf544b72d280b4eb4251a76b319df4926a801752dd9301b7210020505e275",
+            "responseHash": "4e63bd0ed81d919f2dcb2132923b9f19a47662d80af06da5a8df24b590b8ca08",
+            "schemaHash": "bf673d06aad2d9b511bcba25196bab04cd1787e204bf7c5b2acabd6126ec52f9",
+            "rule": "feature-critic-unit-v2/skill-applicability-v1",
+            "responseJson": "{\"findings\":[{\"claim\":\"The proposed reason contains a truncated and misspelled path reference ('docs/contracts/arimuthc') that does not match the cited source path ('docs/contracts/arithmetic.md').\",\"evidence\":{\"against\":\"docs/contracts/arithmetic.md\",\"excerpt\":\"docs/contracts/arimuthc\",\"kind\":\"contradiction\"},\"severity\":\"major\"}],\"lens\":\"scope\"}"
+          },
+          {
+            "lens": "testability",
+            "callId": "01M70PZ7WP3QGHVZGZ1AFKJJ7V",
+            "artifactHash": "7fbe7f9e129b0156f30b846e6ed7cf73f8d8d72bcee6dc49edb8fbaf9de9b416",
+            "inputsHash": "0feaf544b72d280b4eb4251a76b319df4926a801752dd9301b7210020505e275",
+            "responseHash": "24a2f0da47562a56ccee7d2a8ba3817312c6aa5d406bd27a08ede6eacf1b4399",
+            "schemaHash": "bf673d06aad2d9b511bcba25196bab04cd1787e204bf7c5b2acabd6126ec52f9",
+            "rule": "feature-critic-unit-v2/skill-applicability-v1",
+            "responseJson": "{\"findings\":[{\"claim\":\"The proposed reason field contains a truncated and corrupted path reference ('docs/contracts/arimuthc'), which prevents verification of the citation basis and relevance claim against the original source.\",\"evidence\":{\"against\":\"docs/contracts/arithmetic.md\",\"excerpt\":\"docs/contracts/arimuthc\",\"kind\":\"contradiction\"},\"severity\":\"major\"}],\"lens\":\"testability\"}"
+          },
+          {
+            "lens": "prose",
+            "callId": "01M70PZMGT1XC88D4FHR44K215",
+            "artifactHash": "7fbe7f9e129b0156f30b846e6ed7cf73f8d8d72bcee6dc49edb8fbaf9de9b416",
+            "inputsHash": "0feaf544b72d280b4eb4251a76b319df4926a801752dd9301b7210020505e275",
+            "responseHash": "9a184a1910648dd7e122fcda47adf647ff9475b7c5683a71b2aa39746e1f67f5",
+            "schemaHash": "bf673d06aad2d9b511bcba25196bab04cd1787e204bf7c5b2acabd6126ec52f9",
+            "rule": "feature-critic-unit-v2/skill-applicability-v1",
+            "responseJson": "{\"findings\":[{\"claim\":\"The 'reason' field contains a truncated and misspelled path citation ('docs/contracts/arimuthc') that does not match the approved source path 'docs/contracts/arithmetic.md' or any observed file, rendering the justification incomplete and factually incorrect.\",\"evidence\":{\"against\":\"docs/contracts/arithmetic.md\",\"excerpt\":\"docs/contracts/arimuthc\",\"kind\":\"contradiction\"},\"severity\":\"major\"}],\"lens\":\"prose\"}"
+          }
+        ],
+        "meaningAssessments": [
+          {
+            "field": "/applicability",
+            "callId": "01M70Q0395SJRM3E5S9BVXPZBV",
+            "artifactHash": "7fbe7f9e129b0156f30b846e6ed7cf73f8d8d72bcee6dc49edb8fbaf9de9b416",
+            "candidateJson": "{\"applicability\":\"applicable\",\"citations\":[{\"basis\":\"observed\",\"path\":\".qboot/skills/rust.md\",\"quote\":\"Keep the exact add signature and both approved overflow modes.\",\"sha256\":\"d48b7ec25a179e8798c39233c49870b561cc67cbf5d75b5675bc506ec7fe21ff\"},{\"basis\":\"approved\",\"path\":\"docs/contracts/arithmetic.md\",\"quote\":\"pub fn add(a: i32, b: i32) -> i32;\",\"sha256\":\"baf4e67848dab54eae4a1e788c8b9438b581eadec970bf5fc3f442ad4c27fdcb\"},{\"basis\":\"approved\",\"path\":\"docs/contracts/arithmetic.md\",\"quote\":\"Return the exact mathematical sum when it fits in i32. When the sum is outside that range, panic if Rust overflow checks are enabled and wrap if they are disabled.\",\"sha256\":\"baf4e67848dab54eae4a1e788c8b9438b581eadec970bf5fc3f442ad4c27fdcb\"}],\"clauses\":[\"Keep the exact add signature and both approved overflow modes.\"],\"questions\":[],\"reason\":\"The skill explicitly mandates preserving the exact `add` signature and the approved overflow modes (panic/wrap), which directly aligns with the task's requirement to implement `add` in `src/lib.rs` and verify these behaviors in `tests/arithmetic.rs` per the approved contract `docs/contracts/arimuthc\",\"sha256\":\"d48b7ec25a179e8798c39233c49870b561cc67cbf5d75b5675bc506ec7fe21ff\",\"skill_id\":\"rust-boundary\"}",
+            "fieldHash": "2bc4faf219a6480fe2044380a5fa7743f0f0c6abdea9c7ff2639c98c9909746e",
+            "inputsHash": "3eb4becb9b5237d014a9d17cf79b2be30bb22810e3af480332e4bc11917a43db",
+            "schemaHash": "313ae95eabc348fbe3f16b2ffdbc6d62f0d58f107e99dc0911a6dbd6e6fe15e4",
+            "responseHash": "ed4093490e4a05b53f94bdc9624c4f67d44a096fb99c3db18b31470f956a01fc",
+            "responseJson": "{\"citations\":[{\"basis\":\"observed\",\"path\":\".qboot/skills/rust.md\",\"quote\":\"Keep the exact add signature and both approved overflow modes.\",\"sha256\":\"d48b7ec25a179e8798c39233c49870b561cc67cbf5d75b5675bc506ec7fe21ff\"},{\"basis\":\"approved\",\"path\":\"docs/contracts/arithmetic.md\",\"quote\":\"pub fn add(a: i32, b: i32) -> i32;\",\"sha256\":\"baf4e67848dab54eae4a1e788c8b9438b581eadec970bf5fc3f442ad4c27fdcb\"},{\"basis\":\"approved\",\"path\":\"docs/contracts/arithmetic.md\",\"quote\":\"Return the exact mathematical sum when it fits in i32. When the sum is outside that range, panic if Rust overflow checks are enabled and wrap if they are disabled.\",\"sha256\":\"baf4e67848dab54eae4a1e788c8b9438b581eadec970bf5fc3f442ad4c27fdcb\"}],\"explanation\":\"The candidate status 'applicable' is supported by the sources. The skill definition (`.qboot/skills/rust.md`) explicitly instructs to 'Keep the exact add signature and both approved overflow modes.' The task (`tmp:001`) involves implementing `add` in `src/lib.rs` and writing tests for these specific\",\"field\":\"/applicability\",\"ruling\":\"supported\"}",
+            "rule": "applicability-meaning-v1"
+          },
+          {
+            "field": "/clauses",
+            "callId": "01M70Q19GAG696JDGZHQRVKYNJ",
+            "artifactHash": "7fbe7f9e129b0156f30b846e6ed7cf73f8d8d72bcee6dc49edb8fbaf9de9b416",
+            "candidateJson": "{\"applicability\":\"applicable\",\"citations\":[{\"basis\":\"observed\",\"path\":\".qboot/skills/rust.md\",\"quote\":\"Keep the exact add signature and both approved overflow modes.\",\"sha256\":\"d48b7ec25a179e8798c39233c49870b561cc67cbf5d75b5675bc506ec7fe21ff\"},{\"basis\":\"approved\",\"path\":\"docs/contracts/arithmetic.md\",\"quote\":\"pub fn add(a: i32, b: i32) -> i32;\",\"sha256\":\"baf4e67848dab54eae4a1e788c8b9438b581eadec970bf5fc3f442ad4c27fdcb\"},{\"basis\":\"approved\",\"path\":\"docs/contracts/arithmetic.md\",\"quote\":\"Return the exact mathematical sum when it fits in i32. When the sum is outside that range, panic if Rust overflow checks are enabled and wrap if they are disabled.\",\"sha256\":\"baf4e67848dab54eae4a1e788c8b9438b581eadec970bf5fc3f442ad4c27fdcb\"}],\"clauses\":[\"Keep the exact add signature and both approved overflow modes.\"],\"questions\":[],\"reason\":\"The skill explicitly mandates preserving the exact `add` signature and the approved overflow modes (panic/wrap), which directly aligns with the task's requirement to implement `add` in `src/lib.rs` and verify these behaviors in `tests/arithmetic.rs` per the approved contract `docs/contracts/arimuthc\",\"sha256\":\"d48b7ec25a179e8798c39233c49870b561cc67cbf5d75b5675bc506ec7fe21ff\",\"skill_id\":\"rust-boundary\"}",
+            "fieldHash": "b888b64e24003cc6a2c3e235c9581f0fa772de155d5af4ee278950632ca21b73",
+            "inputsHash": "3eb4becb9b5237d014a9d17cf79b2be30bb22810e3af480332e4bc11917a43db",
+            "schemaHash": "313ae95eabc348fbe3f16b2ffdbc6d62f0d58f107e99dc0911a6dbd6e6fe15e4",
+            "responseHash": "8c41f76d2c48fbc8703a41d7b086f71022fff27f93d2e0aa301af8d7858d8fcc",
+            "responseJson": "{\"citations\":[{\"basis\":\"observed\",\"path\":\".qboot/skills/rust.md\",\"quote\":\"Keep the exact add signature and both approved overflow modes.\",\"sha256\":\"d48b7ec25a179e8798c39233c49870b561cc67cbf5d75b5675bc506ec7fe21ff\"}],\"explanation\":\"The clause accurately reflects the source text from .qboot/skills/rust.md, which mandates keeping the exact add signature and both approved overflow modes.\",\"field\":\"/clauses\",\"ruling\":\"supported\"}",
+            "rule": "applicability-meaning-v1"
+          },
+          {
+            "field": "/reason",
+            "callId": "01M70Q25R355FN1X0RN24X6TFH",
+            "artifactHash": "7fbe7f9e129b0156f30b846e6ed7cf73f8d8d72bcee6dc49edb8fbaf9de9b416",
+            "candidateJson": "{\"applicability\":\"applicable\",\"citations\":[{\"basis\":\"observed\",\"path\":\".qboot/skills/rust.md\",\"quote\":\"Keep the exact add signature and both approved overflow modes.\",\"sha256\":\"d48b7ec25a179e8798c39233c49870b561cc67cbf5d75b5675bc506ec7fe21ff\"},{\"basis\":\"approved\",\"path\":\"docs/contracts/arithmetic.md\",\"quote\":\"pub fn add(a: i32, b: i32) -> i32;\",\"sha256\":\"baf4e67848dab54eae4a1e788c8b9438b581eadec970bf5fc3f442ad4c27fdcb\"},{\"basis\":\"approved\",\"path\":\"docs/contracts/arithmetic.md\",\"quote\":\"Return the exact mathematical sum when it fits in i32. When the sum is outside that range, panic if Rust overflow checks are enabled and wrap if they are disabled.\",\"sha256\":\"baf4e67848dab54eae4a1e788c8b9438b581eadec970bf5fc3f442ad4c27fdcb\"}],\"clauses\":[\"Keep the exact add signature and both approved overflow modes.\"],\"questions\":[],\"reason\":\"The skill explicitly mandates preserving the exact `add` signature and the approved overflow modes (panic/wrap), which directly aligns with the task's requirement to implement `add` in `src/lib.rs` and verify these behaviors in `tests/arithmetic.rs` per the approved contract `docs/contracts/arimuthc\",\"sha256\":\"d48b7ec25a179e8798c39233c49870b561cc67cbf5d75b5675bc506ec7fe21ff\",\"skill_id\":\"rust-boundary\"}",
+            "fieldHash": "521d30b5f382b06e326cc4e6b7e4d68904db2151a0c5a4caf618caf62d368d44",
+            "inputsHash": "3eb4becb9b5237d014a9d17cf79b2be30bb22810e3af480332e4bc11917a43db",
+            "schemaHash": "313ae95eabc348fbe3f16b2ffdbc6d62f0d58f107e99dc0911a6dbd6e6fe15e4",
+            "responseHash": "d6951e3ce670f61be99d471a86f17d378e0c842b40ff25bfe9fc99ecf2a06659",
+            "responseJson": "{\"citations\":[{\"basis\":\"observed\",\"path\":\".qboot/skills/rust.md\",\"quote\":\"Keep the exact add signature and both approved overflow modes.\",\"sha256\":\"d48b7ec25a179e8798c39233c49870b561cc67cbf5d75b5675bc506ec7fe21ff\"},{\"basis\":\"approved\",\"path\":\"docs/contracts/arithmetic.md\",\"quote\":\"pub fn add(a: i32, b: i32) -> i32;\",\"sha256\":\"baf4e67848dab54eae4a1e788c8b9438b581eadec970bf5fc3f442ad4c27fdcb\"}],\"explanation\":\"The reason accurately reflects the skill's mandate to preserve the exact add signature and approved overflow modes, which aligns with the task requirements and approved contract.\",\"field\":\"/reason\",\"ruling\":\"supported\"}",
+            "rule": "applicability-meaning-v1"
+          },
+          {
+            "field": "/citations",
+            "callId": "01M70Q2ZVM412P1WPE3BFP9YQE",
+            "artifactHash": "7fbe7f9e129b0156f30b846e6ed7cf73f8d8d72bcee6dc49edb8fbaf9de9b416",
+            "candidateJson": "{\"applicability\":\"applicable\",\"citations\":[{\"basis\":\"observed\",\"path\":\".qboot/skills/rust.md\",\"quote\":\"Keep the exact add signature and both approved overflow modes.\",\"sha256\":\"d48b7ec25a179e8798c39233c49870b561cc67cbf5d75b5675bc506ec7fe21ff\"},{\"basis\":\"approved\",\"path\":\"docs/contracts/arithmetic.md\",\"quote\":\"pub fn add(a: i32, b: i32) -> i32;\",\"sha256\":\"baf4e67848dab54eae4a1e788c8b9438b581eadec970bf5fc3f442ad4c27fdcb\"},{\"basis\":\"approved\",\"path\":\"docs/contracts/arithmetic.md\",\"quote\":\"Return the exact mathematical sum when it fits in i32. When the sum is outside that range, panic if Rust overflow checks are enabled and wrap if they are disabled.\",\"sha256\":\"baf4e67848dab54eae4a1e788c8b9438b581eadec970bf5fc3f442ad4c27fdcb\"}],\"clauses\":[\"Keep the exact add signature and both approved overflow modes.\"],\"questions\":[],\"reason\":\"The skill explicitly mandates preserving the exact `add` signature and the approved overflow modes (panic/wrap), which directly aligns with the task's requirement to implement `add` in `src/lib.rs` and verify these behaviors in `tests/arithmetic.rs` per the approved contract `docs/contracts/arimuthc\",\"sha256\":\"d48b7ec25a179e8798c39233c49870b561cc67cbf5d75b5675bc506ec7fe21ff\",\"skill_id\":\"rust-boundary\"}",
+            "fieldHash": "d78a49b0f41c49b1616f89f52fedf3e7d59e3abd31f3e47280be6af2777e4bc0",
+            "inputsHash": "3eb4becb9b5237d014a9d17cf79b2be30bb22810e3af480332e4bc11917a43db",
+            "schemaHash": "313ae95eabc348fbe3f16b2ffdbc6d62f0d58f107e99dc0911a6dbd6e6fe15e4",
+            "responseHash": "ab320f430c664ba3bd2da78ade895b410ce74fc2c023f27099de317c7ba976a7",
+            "responseJson": "{\"citations\":[{\"basis\":\"observed\",\"path\":\".qboot/skills/rust.md\",\"quote\":\"Keep the exact add signature and both approved overflow modes.\",\"sha256\":\"d48b7ec25a179e8798c39233c49870b561cc67cbf5d75b5675bc506ec7fe21ff\"},{\"basis\":\"approved\",\"path\":\"docs/contracts/arithmetic.md\",\"quote\":\"pub fn add(a: i32, b: i32) -> i32;\",\"sha256\":\"baf4e67848dab54eae4a1e788c8b9438b581eadec970bf5fc3f442ad4c27fdcb\"},{\"basis\":\"approved\",\"path\":\"docs/contracts/arithmetic.md\",\"quote\":\"Return the exact mathematical sum when it fits in i32. When the sum is outside that range, panic if Rust overflow checks are enabled and wrap if they are disabled.\",\"sha256\":\"baf4e67848dab54eae4a1e788c8b9438b581eadec970bf5fc3f442ad4c27fdcb\"}],\"explanation\":\"The candidate citations accurately reflect the source texts. The quote from `.qboot/skills/rust.md` matches the skill definition provided in the inputs. The quotes from `docs/contracts/arithmetic.md` match the approved contract text provided in the inputs. The basis labels ('observed' for the skill,\",\"field\":\"/citations\",\"ruling\":\"supported\"}",
+            "rule": "applicability-meaning-v1"
+          }
+        ]
+      }
+    ],
+    "status": "accepted",
+    "stop": null,
+    "notes": [],
+    "finishedAt": "2026-11-09T17:53:51Z",
+    "frozenInputs": {
+      "design": {
+        "approvals": {
+          "architecture": "sha256:b328445dfa494fb4ca4a2215c39fb50fefa92196e55a8ec5d4ee5af82b96ac2d",
+          "backlog": "sha256:a158a5a0d464c0dba9d9b2bdc84f76bd48c1f567f7f21b49e88d10a90b8d6303",
+          "contracts": "sha256:e55eb57b4c97b5441ace68510d462f1b9ce314ffdaf8ca83ec3c4833e06bd1a2",
+          "vision": "sha256:ee1f372065b43b7b41ec7a4139da3e2047120fdd6145600984686bc6e9ed7a01"
+        },
+        "policyHash": "85e43a01c1a103a19b37ea6996a0a80fb84a723a1458ec51a8a783651e75d8ce"
+      },
+      "files": {
+        "CONVENTIONS.md": "9c2f9fdcd03594c3c480e741c7b0311d8d172f46e92523fc91de53fdc6611c65:0",
+        "Cargo.toml": "31acb3342bbd2f4dd0afab85f83c3302fc0216db0038273a09cd0ac33889e3b2:0",
+        "backlog/backlog.toml": "3bfcc561283e15597635efbb8b64ccaef80f0fba959fad115a7c7533a90a6e7f:0",
+        "backlog/stories/STORY-001.md": "f83ef827f2738667286e8433cf1b5abede11478e1425361422894bd55b6a2bbd:0",
+        "docs/architecture.md": "b99ec513bf32cd690e002be995ce4c0993fb49568790736703369071349004c8:0",
+        "docs/assumptions.md": "cbca7f4e2eb9a01d0b0f05bcc49082ee9ff8191c6dd9fb28cd646b7f810dd941:0",
+        "docs/assumptions.toml": "fd91808252ed549ca43966106a64f58162ce2a43a74f94362950d4bd9a16282b:0",
+        "docs/contracts/arithmetic.md": "baf4e67848dab54eae4a1e788c8b9438b581eadec970bf5fc3f442ad4c27fdcb:0",
+        "docs/intake.md": "5d7c72476483cc2c49c1b2aa24d5ccb23bd27243ec9fa3930bf358fcd2c0cb73:0",
+        "docs/questions.md": "f98fa85462b0b39a9a84e556ced8ad38550ca04d740e5914ce98e138334f7426:0",
+        "docs/questions.toml": "504128c5f3980b1a73d72c9cd9956c2775ccd044052f51dd966f5d1b832f51a4:0",
+        "docs/requirements.md": "5e22e7f9369df0707482e4cc33f646923f5f69bd578dffd256404e8549736adb:0",
+        "docs/requirements.toml": "960cef97b420233af66d65c3262b844351242e7c49146b3e1b473a03b791b25e:0",
+        "qboot.toml": "a5aec6a59590f635071b5fec6e00057736124d0ebbba3708944004500c54925b:0",
+        "scripts/check.sh": "c34927a1ef2fe87b446aba740916715a11db2444b799d30f84ecef7d91b6b117:0",
+        "src/lib.rs": "a33db20869249b28af01c8e0cde00b70a603f5aa4bb715aae2044b84dbdd9c8e:0"
+      }
+    },
+    "metadataInputs": {
+      ".qboot/features/STORY-001/assurance-classifications/20261109174953-feature_assurance_classification-bb3a.json": "1af813553b098c72da205a6ede6beea72efe4cb14050f2401a16f6e948217320:600",
+      ".qboot/features/STORY-001/proposals/20261109174948-feature_design-e5a1.json": "fb6b4ac78ae9bcb99a2a837545e0a94d6e320c4ccdfd05b4bf50fe4db73b9ab1:600",
+      ".qboot/features/STORY-001/task-proposals/20261109174949-feature_tasks-8250.json": "dbb5df168bd3bdfedb17f6e47fdf7fc7d5b5ca015eebcb8cbc047ba9ce95fea2:600",
+      ".qboot/guards/registry.toml": "c6f635a553374dd2d4a7cbf7fef63835ef8e3f1ef20216d5246bbddada7719e4:644",
+      ".qboot/prompts/assurance-classification-question-reviewer.md": "absent",
+      ".qboot/prompts/assurance-classification-repairer.md": "absent",
+      ".qboot/prompts/assurance-classification-reviewer.md": "absent",
+      ".qboot/prompts/assurance-classifier.md": "absent",
+      ".qboot/prompts/assurance-critic-corrector.md": "absent",
+      ".qboot/prompts/assurance-question-projector.md": "absent",
+      ".qboot/prompts/assurance-skill-meaning-reviewer.md": "absent",
+      ".qboot/prompts/assurance-skill-planner.md": "absent",
+      ".qboot/prompts/assurance-skill-question-reviewer.md": "absent",
+      ".qboot/prompts/assurance-skill-repairer.md": "absent",
+      ".qboot/prompts/assurance-skill-reviewer.md": "absent",
+      ".qboot/prompts/feature-task-planner.md": "absent",
+      ".qboot/prompts/feature-task-repairer.md": "absent",
+      ".qboot/prompts/feature-task-reviewer.md": "absent",
+      ".qboot/skills/registry.toml": "e4fdb13510e3863c4f0a9a8bda1ffa316fc9eb245acb77b5e15d129a8f25485a:644",
+      ".qboot/skills/rust.md": "d48b7ec25a179e8798c39233c49870b561cc67cbf5d75b5675bc506ec7fe21ff:644",
+      ".qboot/state.toml": "6e755f4a5ebd81c54d2d4c86d58baa67820b0ce99d63dd8030608109386fc592:644",
+      "@code-files": "4714b0cfe61d0238657b0c7b92f019a60e182e229c95f8c0aca5c59b39a2bf2b",
+      "@files": "213743e9216feb410f1a0029b8d8179622fd233aace03f4f2db26bb5c859b799",
+      "CONVENTIONS.md": "9c2f9fdcd03594c3c480e741c7b0311d8d172f46e92523fc91de53fdc6611c65:644",
+      "Cargo.toml": "31acb3342bbd2f4dd0afab85f83c3302fc0216db0038273a09cd0ac33889e3b2:644",
+      "backlog/backlog.toml": "3bfcc561283e15597635efbb8b64ccaef80f0fba959fad115a7c7533a90a6e7f:644",
+      "backlog/stories/STORY-001.md": "f83ef827f2738667286e8433cf1b5abede11478e1425361422894bd55b6a2bbd:644",
+      "docs/architecture.md": "b99ec513bf32cd690e002be995ce4c0993fb49568790736703369071349004c8:644",
+      "docs/assumptions.toml": "fd91808252ed549ca43966106a64f58162ce2a43a74f94362950d4bd9a16282b:644",
+      "docs/contracts/arithmetic.md": "baf4e67848dab54eae4a1e788c8b9438b581eadec970bf5fc3f442ad4c27fdcb:644",
+      "docs/questions.toml": "504128c5f3980b1a73d72c9cd9956c2775ccd044052f51dd966f5d1b832f51a4:644",
+      "docs/requirements.toml": "960cef97b420233af66d65c3262b844351242e7c49146b3e1b473a03b791b25e:644",
+      "go.mod": "absent",
+      "lessons.md": "absent",
+      "package.json": "absent",
+      "pyproject.toml": "absent",
+      "qboot.toml": "12f53f324fc09b9b7fbf4fa3e0715110dd7b282ec761e7a71bcb17d3711913d2:644",
+      "scripts/check.sh": "c34927a1ef2fe87b446aba740916715a11db2444b799d30f84ecef7d91b6b117:644",
+      "src/lib.rs": "a33db20869249b28af01c8e0cde00b70a603f5aa4bb715aae2044b84dbdd9c8e:644"
+    }
+  },
+  "blockers": [
+    "One skill relevance proposal only: complete skill/guard applicability, fixture meaning, promotion, executable proof and exact plan approval remain separate requirements."
+  ]
+}

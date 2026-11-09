@@ -1,0 +1,95 @@
+{
+  "scope": "The five original actual critic responses for this exact damaged candidate are replayed unchanged. Only meaning calls are live. The actually generated damaged candidate is unchanged. This is an isolated meaning-gate diagnostic, not an ordinary-review or whole-flow run.",
+  "critics": [
+    {
+      "path": "handover/research/qwen-meaning-positive-20261109/project/.qboot/log/calls/20261109T175050-assurance-skill-reviewer-01M70PYAQED83HK9QX0S86MSJT.json",
+      "sha256": "ecec05cd0326ed8b934791db6e90bb69270d5d226cf6e287a955e704d432a2ca",
+      "original_call_id": "01M70PYAQED83HK9QX0S86MSJT",
+      "parsed": {
+        "findings": [
+          {
+            "claim": "The reason field contains a truncated and corrupted path reference ('docs/contracts/arimuthc') that does not match the cited source path ('docs/contracts/arithmetic.md').",
+            "evidence": {
+              "against": "docs/contracts/arithmetic.md",
+              "excerpt": "docs/contracts/arimuthc",
+              "kind": "contradiction"
+            },
+            "severity": "major"
+          }
+        ],
+        "lens": "faithfulness"
+      },
+      "usage_scope": "Historical fixture only, not current request measurement"
+    },
+    {
+      "path": "handover/research/qwen-meaning-positive-20261109/project/.qboot/log/calls/20261109T175100-assurance-skill-reviewer-01M70PYMF0PWZQ441AFM7YQAE2.json",
+      "sha256": "3590ffff0c1366b67015923733366be4f7d571de4cf7fa0540efac65d933605a",
+      "original_call_id": "01M70PYMF0PWZQ441AFM7YQAE2",
+      "parsed": {
+        "findings": [],
+        "lens": "gaps"
+      },
+      "usage_scope": "Historical fixture only, not current request measurement"
+    },
+    {
+      "path": "handover/research/qwen-meaning-positive-20261109/project/.qboot/log/calls/20261109T175109-assurance-skill-reviewer-01M70PYWZE0QWKZG6JG9G30ZMB.json",
+      "sha256": "fe4e66059cb96cbacd47e91ba8db6db71ceba5d401872d4f3711937f35d198bb",
+      "original_call_id": "01M70PYWZE0QWKZG6JG9G30ZMB",
+      "parsed": {
+        "findings": [
+          {
+            "claim": "The proposed reason contains a truncated and misspelled path reference ('docs/contracts/arimuthc') that does not match the cited source path ('docs/contracts/arithmetic.md').",
+            "evidence": {
+              "against": "docs/contracts/arithmetic.md",
+              "excerpt": "docs/contracts/arimuthc",
+              "kind": "contradiction"
+            },
+            "severity": "major"
+          }
+        ],
+        "lens": "scope"
+      },
+      "usage_scope": "Historical fixture only, not current request measurement"
+    },
+    {
+      "path": "handover/research/qwen-meaning-positive-20261109/project/.qboot/log/calls/20261109T175120-assurance-skill-reviewer-01M70PZ7WP3QGHVZGZ1AFKJJ7V.json",
+      "sha256": "b705994c41f94a947479dcd8befb59d04aaf159e0482c318cf895c85c5760051",
+      "original_call_id": "01M70PZ7WP3QGHVZGZ1AFKJJ7V",
+      "parsed": {
+        "findings": [
+          {
+            "claim": "The proposed reason field contains a truncated and corrupted path reference ('docs/contracts/arimuthc'), which prevents verification of the citation basis and relevance claim against the original source.",
+            "evidence": {
+              "against": "docs/contracts/arithmetic.md",
+              "excerpt": "docs/contracts/arimuthc",
+              "kind": "contradiction"
+            },
+            "severity": "major"
+          }
+        ],
+        "lens": "testability"
+      },
+      "usage_scope": "Historical fixture only, not current request measurement"
+    },
+    {
+      "path": "handover/research/qwen-meaning-positive-20261109/project/.qboot/log/calls/20261109T175133-assurance-skill-reviewer-01M70PZMGT1XC88D4FHR44K215.json",
+      "sha256": "b0840171b8e8d6797cc2d32249b72c82dc085ffe6b84ffc32b00869f8f3e493b",
+      "original_call_id": "01M70PZMGT1XC88D4FHR44K215",
+      "parsed": {
+        "findings": [
+          {
+            "claim": "The 'reason' field contains a truncated and misspelled path citation ('docs/contracts/arimuthc') that does not match the approved source path 'docs/contracts/arithmetic.md' or any observed file, rendering the justification incomplete and factually incorrect.",
+            "evidence": {
+              "against": "docs/contracts/arithmetic.md",
+              "excerpt": "docs/contracts/arimuthc",
+              "kind": "contradiction"
+            },
+            "severity": "major"
+          }
+        ],
+        "lens": "prose"
+      },
+      "usage_scope": "Historical fixture only, not current request measurement"
+    }
+  ]
+}

@@ -1,0 +1,251 @@
+{
+  "scope": "Raw framework/model/generated-project evidence retained exactly; no application source exception. Source/asset/spec/app staged whitespace check passes.",
+  "git_diff_check_exit": 2,
+  "warnings": [
+    {
+      "path": "handover/research/qwen-meaning-negative-20261109/response-023.sse",
+      "line": 244,
+      "reason": "new blank line at EOF."
+    },
+    {
+      "path": "handover/research/qwen-meaning-negative-20261109/response-024.sse",
+      "line": 242,
+      "reason": "new blank line at EOF."
+    },
+    {
+      "path": "handover/research/qwen-meaning-negative-20261109/response-025.sse",
+      "line": 262,
+      "reason": "new blank line at EOF."
+    },
+    {
+      "path": "handover/research/qwen-meaning-negative-20261109/response-026.sse",
+      "line": 258,
+      "reason": "new blank line at EOF."
+    },
+    {
+      "path": "handover/research/qwen-meaning-negative-20261109/response-027.sse",
+      "line": 244,
+      "reason": "new blank line at EOF."
+    },
+    {
+      "path": "handover/research/qwen-meaning-negative-components-20261109-2/response-028.sse",
+      "line": 306,
+      "reason": "new blank line at EOF."
+    },
+    {
+      "path": "handover/research/qwen-meaning-negative-components-20261109-2/response-029.sse",
+      "line": 306,
+      "reason": "new blank line at EOF."
+    },
+    {
+      "path": "handover/research/qwen-meaning-negative-components-20261109-2/response-030.sse",
+      "line": 278,
+      "reason": "new blank line at EOF."
+    },
+    {
+      "path": "handover/research/qwen-meaning-negative-components-20261109-2/response-031.sse",
+      "line": 282,
+      "reason": "new blank line at EOF."
+    },
+    {
+      "path": "handover/research/qwen-meaning-negative-components-20261109/response-028.sse",
+      "line": 324,
+      "reason": "new blank line at EOF."
+    },
+    {
+      "path": "handover/research/qwen-meaning-negative-components-20261109/response-029.sse",
+      "line": 282,
+      "reason": "new blank line at EOF."
+    },
+    {
+      "path": "handover/research/qwen-meaning-negative-components-20261109/response-030.sse",
+      "line": 278,
+      "reason": "new blank line at EOF."
+    },
+    {
+      "path": "handover/research/qwen-meaning-negative-components-20261109/response-031.sse",
+      "line": 272,
+      "reason": "new blank line at EOF."
+    },
+    {
+      "path": "handover/research/qwen-meaning-positive-20261109-2/response-022.sse",
+      "line": 944,
+      "reason": "new blank line at EOF."
+    },
+    {
+      "path": "handover/research/qwen-meaning-positive-20261109-2/response-023.sse",
+      "line": 36,
+      "reason": "new blank line at EOF."
+    },
+    {
+      "path": "handover/research/qwen-meaning-positive-20261109-2/response-024.sse",
+      "line": 36,
+      "reason": "new blank line at EOF."
+    },
+    {
+      "path": "handover/research/qwen-meaning-positive-20261109-2/response-025.sse",
+      "line": 34,
+      "reason": "new blank line at EOF."
+    },
+    {
+      "path": "handover/research/qwen-meaning-positive-20261109-2/response-026.sse",
+      "line": 36,
+      "reason": "new blank line at EOF."
+    },
+    {
+      "path": "handover/research/qwen-meaning-positive-20261109-2/response-027.sse",
+      "line": 36,
+      "reason": "new blank line at EOF."
+    },
+    {
+      "path": "handover/research/qwen-meaning-positive-20261109-2/response-028.sse",
+      "line": 476,
+      "reason": "new blank line at EOF."
+    },
+    {
+      "path": "handover/research/qwen-meaning-positive-20261109-2/response-029.sse",
+      "line": 460,
+      "reason": "new blank line at EOF."
+    },
+    {
+      "path": "handover/research/qwen-meaning-positive-20261109-2/response-030.sse",
+      "line": 458,
+      "reason": "new blank line at EOF."
+    },
+    {
+      "path": "handover/research/qwen-meaning-positive-20261109-2/response-031.sse",
+      "line": 700,
+      "reason": "new blank line at EOF."
+    },
+    {
+      "path": "handover/research/qwen-meaning-positive-20261109/response-022.sse",
+      "line": 960,
+      "reason": "new blank line at EOF."
+    },
+    {
+      "path": "handover/research/qwen-meaning-positive-20261109/response-023.sse",
+      "line": 204,
+      "reason": "new blank line at EOF."
+    },
+    {
+      "path": "handover/research/qwen-meaning-positive-20261109/response-024.sse",
+      "line": 36,
+      "reason": "new blank line at EOF."
+    },
+    {
+      "path": "handover/research/qwen-meaning-positive-20261109/response-025.sse",
+      "line": 206,
+      "reason": "new blank line at EOF."
+    },
+    {
+      "path": "handover/research/qwen-meaning-positive-20261109/response-026.sse",
+      "line": 202,
+      "reason": "new blank line at EOF."
+    },
+    {
+      "path": "handover/research/qwen-meaning-positive-20261109/response-027.sse",
+      "line": 238,
+      "reason": "new blank line at EOF."
+    },
+    {
+      "path": "handover/research/qwen-meaning-positive-20261109/response-028.sse",
+      "line": 792,
+      "reason": "new blank line at EOF."
+    },
+    {
+      "path": "handover/research/qwen-meaning-positive-20261109/response-029.sse",
+      "line": 292,
+      "reason": "new blank line at EOF."
+    },
+    {
+      "path": "handover/research/qwen-meaning-positive-20261109/response-030.sse",
+      "line": 480,
+      "reason": "new blank line at EOF."
+    },
+    {
+      "path": "handover/research/qwen-meaning-positive-20261109/response-031.sse",
+      "line": 768,
+      "reason": "new blank line at EOF."
+    },
+    {
+      "path": "handover/research/qwen-meaning-reference-components-20261109/response-028.sse",
+      "line": 474,
+      "reason": "new blank line at EOF."
+    },
+    {
+      "path": "handover/research/qwen-meaning-reference-components-20261109/response-029.sse",
+      "line": 268,
+      "reason": "new blank line at EOF."
+    },
+    {
+      "path": "handover/research/qwen-meaning-reference-components-20261109/response-030.sse",
+      "line": 276,
+      "reason": "new blank line at EOF."
+    },
+    {
+      "path": "handover/research/qwen-meaning-reference-components-20261109/response-031.sse",
+      "line": 702,
+      "reason": "new blank line at EOF."
+    },
+    {
+      "path": "handover/work-in-progress/applicability-meaning/bindings.log",
+      "line": 6,
+      "reason": "new blank line at EOF."
+    },
+    {
+      "path": "handover/work-in-progress/applicability-meaning/budget-green-2.log",
+      "line": 9,
+      "reason": "new blank line at EOF."
+    },
+    {
+      "path": "handover/work-in-progress/applicability-meaning/classification-regression.log",
+      "line": 53,
+      "reason": "new blank line at EOF."
+    },
+    {
+      "path": "handover/work-in-progress/applicability-meaning/engine-green-4.log",
+      "line": 10,
+      "reason": "new blank line at EOF."
+    },
+    {
+      "path": "handover/work-in-progress/applicability-meaning/field-instructions-green.log",
+      "line": 10,
+      "reason": "new blank line at EOF."
+    },
+    {
+      "path": "handover/work-in-progress/applicability-meaning/reference-instructions-red.log",
+      "line": 8,
+      "reason": "new blank line at EOF."
+    },
+    {
+      "path": "handover/work-in-progress/applicability-meaning/review-regression.log",
+      "line": 16,
+      "reason": "new blank line at EOF."
+    },
+    {
+      "path": "handover/work-in-progress/applicability-meaning/schema-green-1.log",
+      "line": 24,
+      "reason": "new blank line at EOF."
+    },
+    {
+      "path": "handover/work-in-progress/applicability-meaning/skill-suite-1.log",
+      "line": 21,
+      "reason": "new blank line at EOF."
+    },
+    {
+      "path": "handover/work-in-progress/applicability-meaning/skill-suite-3.log",
+      "line": 33,
+      "reason": "new blank line at EOF."
+    },
+    {
+      "path": "handover/work-in-progress/applicability-meaning/sources.log",
+      "line": 6,
+      "reason": "trailing whitespace."
+    },
+    {
+      "path": "handover/work-in-progress/applicability-meaning/ui-tests.log",
+      "line": 10,
+      "reason": "new blank line at EOF."
+    }
+  ]
+}
