@@ -4,7 +4,7 @@ M11 is **open**. Generation/typed activation is **off** and the original SMTP
 pilot remains **stopped**. No operator decision is pending. Local commits are
 authorized; no push, merge, tag or new transfer bundle is implied.
 
-The guard-focus/critic-generation checkpoint is ready to commit. Internal guard
+Guard-focus/critic-generation source/evidence checkpoint: **6f2a41f36e1ef704529f8fcbbcdb7d632a1372f8**. Internal guard
 inspection binds one exact observed guard to a retained task/path, preserves whole
 sources/task obligations and refuses stale bytes or modes. Read-only and writable
 inspection perform no models, recovery, ID allocation, writes or permission repair.

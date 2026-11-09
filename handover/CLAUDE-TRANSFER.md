@@ -1,36 +1,29 @@
 # Continue qboot on another machine with Claude
 
-Latest focused source/evidence checkpoint: **fb2d14e**. Independent skill meaning
-checks pass focused runtime, Qwen positive/negative, mutation, binding and UI
-validation. Read [current M11 state](CURRENT-STATE.md) first. This is not a new
-full CI/native or whole-feature qualification; that source remains **331fa32**.
-M11 is open. Next are guard applicability and complete per-task assurance.
+Latest focused source/evidence checkpoint: **6f2a41f36e1ef704529f8fcbbcdb7d632a1372f8**.
+Read [current M11 state](CURRENT-STATE.md) first. Guard focus inspection and bounded
+critic generation views pass focused validation on 922 unchanged source/config/
+fixture inputs, with reviewed hash-only UI baselines. All 47 classification, nine
+assurance, 19 task, 87 model, 20 refinement, nine test-kit, 61 UI and 20 Sources
+browser checks pass. Strict workspace lint, schema/binding audit, dispatcher guard
+and 11 actual killing mutations pass; earlier non-killing trials are retained.
 
-Latest fully qualified source checkpoint: **331fa32**. Read [current M11 state](CURRENT-STATE.md) first.
-[Complete CI/native qualification](work-in-progress/scoped-field-qualification-1/qualification.json)
-passed on 1,584 unchanged inputs: both 546-test core runs, all 22 classification
-integrations twice, 61 UI and 242 browser checks. Twenty-nine actual mutations
-failed their runtime controls; 29 prior proof records match unchanged own-source
-bytes. The locally signed 28.47 MiB macOS app passes real PDF/DOCX extraction.
+Accepted Qwen coding helpers total eight. The failed eligible-ID helper contributes
+no code. Fresh Qwen classifier/review reliability remains insufficient; its latest
+trial stops unreviewed. A grammar-forced honest refusal is not a passing review or
+independent discovery. No fresh whole-feature or current full CI/native
+qualification is claimed. The last full CI/native source remains **331fa32**.
 
-Private classification critics now use source-bound single-field corrections with
-shared original retry limits, preserved claims/severity/evidence kind and exact
-compound replay. Complete requests retain the 6,000-token cap and full normative
-sources. These drafts confer no coverage, proof, promotion, approval or execution.
+M11 is open, generation/typed activation off, original SMTP pilot stopped. No
+operator choice is pending. Continue the [guard applicability contract](work-in-progress/guard-applicability-contract/README.md),
+then actual author/review/meaning/records, complete assurance composition, proof,
+verification modes, confined general execution, exact plans and sprint closure.
+Typed knowledge synthesis and whole-feature/platform qualification remain. The
+next guard schema/tests are prepared outside production source, not installed by
+this checkpoint. Local commits are authorized; no push, merge, tag or new transfer
+bundle. The active worktree and other-project Docker resources are preserved.
 
-M11 remains open. The fresh classification-only local-Qwen trial passed its author
-and five blind lenses on their first attempts (six live HTTP calls, 71.53s). Parent
-replay is historical fixture data; explicit diagnostic reasoning_effort:none leaves
-production defaults unchanged. No new live correction/question or whole-feature
-success is claimed. Accepted coding helpers remain six; generation/typed activation
-stays off; original SMTP pilot stays stopped.
-
-The [negative calibration](research/qwen-negative-classification-20261109-2/independent-assessment.json) detected the planted contradiction but stopped unreviewed on extra invalid findings. No clean negative-completion or blocking-detection result is claimed.
-Next: the [assurance composition design](research/assurance-composition-next-unit-20261109.md),
-then applicability/proof, verification modes, qualified execution, plans and sprint
-closure. Typed intake/lifecycle/cited synthesis and whole-feature/platform evidence
-remain. Older narratives below do not supersede current state or authorize replaying
-old commands. No push, merge, tag or refreshed transfer is implied.
+## Historical qualification notes
 
 Previous verified checkpoint: private feature-assurance proposals and bounded
 command futures pass complete CI in 1666.2s on 812
