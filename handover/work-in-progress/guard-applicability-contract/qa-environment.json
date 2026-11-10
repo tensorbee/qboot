@@ -1,0 +1,5 @@
+{
+  "owned_temporary_environment": "/private/tmp/qboot-guard-qa-20261110.tetjcsni",
+  "dependency": "Pillow==12.0.0",
+  "purpose": "Independent exact RGB screenshot comparison; remove after QA."
+}

@@ -1,7 +1,9 @@
 //! Independent field meaning, not a reviewer severity or execution permission.
 use super::*;
+mod stage;
 use qboot_model::{CallLimits, Issue, SemanticValidator};
 use serde_json::Value;
+pub use stage::Stage;
 use std::sync::OnceLock;
 
 pub const ROLE: &str = "assurance-skill-meaning-reviewer";
@@ -9,6 +11,7 @@ pub const SCHEMA: &str = "feature_applicability_meaning";
 pub const FIELDS: &[&str] = &["/applicability", "/clauses", "/reason", "/citations"];
 const RULE: &str = "applicability-meaning-v1";
 pub struct Config<'a> {
+    pub stage: Stage,
     pub prompt: Prompt,
     pub check: Check<'a>,
 }
@@ -78,9 +81,9 @@ impl Record {
     ) -> Result<Self, CoreError> {
         if call.is_empty()
             || call.len() > 160
-            || !FIELDS.contains(&field)
+            || !config.stage.fields().contains(&field)
             || schemas()?
-                .validate(SCHEMA, response)
+                .validate(config.stage.schema(), response)
                 .is_none_or(|v| !v.is_empty())
             || !(Admission { field, config }).validate(response).is_empty()
         {
@@ -98,12 +101,12 @@ impl Record {
             inputs_hash: artifact_hash(&Value::String(inputs.into())),
             schema_hash: artifact_hash(
                 schemas()?
-                    .bundled(SCHEMA)
+                    .bundled(config.stage.schema())
                     .ok_or_else(|| refused("schema absent"))?,
             ),
             response_hash: artifact_hash(response),
             response_json: response.to_string(),
-            rule: RULE.into(),
+            rule: config.stage.rule().into(),
         })
     }
     pub fn response(&self) -> Result<Value, CoreError> {
@@ -152,28 +155,17 @@ pub async fn run(
     events: &EventSink,
     cancel: CancellationToken,
 ) -> Result<Vec<Record>, CoreError> {
-    if spec.kind != "feature_skill_applicability" {
+    if spec.kind != config.stage.kind()
+        || config.prompt.role != config.stage.role()
+        || config.prompt.schema.as_deref() != Some(config.stage.schema())
+    {
         return Err(refused("this stage is not enabled for legacy artifacts"));
     }
     let mut records = Vec::new();
-    for field in FIELDS {
+    for field in config.stage.fields() {
         crate::execution::require_current(ledger, &spec.project.root)?;
         let mut prompt = config.prompt.clone();
-        let criterion = match *field {
-            "/applicability" => {
-                "Decide whether the selected applicability status itself follows the whole task and actual skill scope. Evaluate that status independently: a defective reason or citation does not make an otherwise matching skill irrelevant. Do not reject this status merely because another field needs repair. An appropriately uncertain candidate status may be faithful when it asks the unresolved owner question; never choose that answer."
-            }
-            "/clauses" => {
-                "Check these selected clauses for relevance, literal completeness and preservation of qualifications, numbers, negation and exceptions. Do not fail an otherwise faithful clause merely because another candidate field has a defect."
-            }
-            "/reason" => {
-                "Check whether this reason follows the original sources and whole task. Reject invented facts, permissions, approvals or changed obligations. The observed skill cannot authorize behaviour forbidden by the approved contract. Check every factual file reference against the original source identity. A damaged or clipped reference is unsupported factual content, not merely a wording preference; cite the exact original source that disproves it."
-            }
-            "/citations" => {
-                "Check citation identity, source version/basis, literal quotations and support for the actual candidate claims. An observed source does not by itself approve a policy change."
-            }
-            _ => return Err(refused("unknown engine-selected field")),
-        };
+        let criterion = config.stage.criterion(field)?;
         prompt.system.push_str(&format!("\nAssess only {field}. {criterion} Use every original source and the complete candidate. Independently check meaning, not style or reviewer severity. Supported requires source support for this field. Unsupported requires exact source evidence of the defect. Uncertain means support cannot be established: stop, never guess policy or an owner answer. Give a brief plain-English explanation as one complete sentence under 180 characters; never clip a word, path or claim to fit. Your verdict grants no coverage, promotion, approval or execution."));
         let params = Params {
             values: vec![
@@ -181,7 +173,7 @@ pub async fn run(
                 (
                     "story_id",
                     spec.scope
-                        .strip_prefix("feature-skill-applicability:")
+                        .strip_prefix(config.stage.scope_prefix())
                         .and_then(|s| s.split('/').next())
                         .unwrap_or("")
                         .into(),
@@ -211,10 +203,10 @@ pub async fn run(
         let result = client
             .chat_json_with_limits::<Value>(
                 ChatRequest {
-                    role: ROLE.into(),
+                    role: config.stage.role().into(),
                     system: assembled.system,
                     user: assembled.user,
-                    schema: Some(SCHEMA.into()),
+                    schema: Some(config.stage.schema().into()),
                     temperature: prompt.temperature,
                     max_tokens: prompt.max_tokens,
                 },

@@ -1,0 +1,23 @@
+   Compiling qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+   Compiling qboot-testkit v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-testkit)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 19.13s
+     Running tests/feature_assurance_classifications.rs (target/debug/deps/feature_assurance_classifications-bc8ed3e7f2db5415)
+
+running 1 test
+test guard_applicability_contract::guard_relevance_binds_the_selected_definition_sources_and_status ... FAILED
+
+failures:
+
+---- guard_applicability_contract::guard_relevance_binds_the_selected_definition_sources_and_status stdout ----
+
+thread 'guard_applicability_contract::guard_relevance_binds_the_selected_definition_sources_and_status' (15366959) panicked at crates/qboot-core/tests/feature_assurance_classifications/guard_applicability_contract.rs:80:9:
+Refuse the changed binding at /citations/0/sha256.
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    guard_applicability_contract::guard_relevance_binds_the_selected_definition_sources_and_status
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 47 filtered out; finished in 35.04s
+
+error: test failed, to rerun pass `-p qboot-core --test feature_assurance_classifications`

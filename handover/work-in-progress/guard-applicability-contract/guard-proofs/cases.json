@@ -1,0 +1,82 @@
+[
+  {
+    "label": "selected-guard-identity",
+    "source": "crates/qboot-core/src/feature_design/proposal/tasks/retained/assurance/proposal/classification/surface/guard/applicability/selection.rs",
+    "old": "if text(value, \"guard_id\") != text(definition, \"id\") {",
+    "new": "if false && text(value, \"guard_id\") != text(definition, \"id\") {",
+    "oracle": "feature_design::proposal::tasks::retained::assurance::proposal::classification::surface::guard::applicability::selection::tests::selected_guard_fields_cannot_borrow_identity_scope_or_status",
+    "suite": "lib",
+    "crate": "qboot-core",
+    "failed": 1
+  },
+  {
+    "label": "canonical-definition-hash",
+    "source": "crates/qboot-core/src/feature_design/proposal/tasks/retained/assurance/proposal/classification/surface/guard/applicability/selection.rs",
+    "old": "if value[\"definition_sha256\"] != *definition_hash {",
+    "new": "if false && value[\"definition_sha256\"] != *definition_hash {",
+    "oracle": "feature_design::proposal::tasks::retained::assurance::proposal::classification::surface::guard::applicability::selection::tests::selected_guard_fields_cannot_borrow_identity_scope_or_status",
+    "suite": "lib",
+    "crate": "qboot-core",
+    "failed": 1
+  },
+  {
+    "label": "declared-trace-membership",
+    "source": "crates/qboot-core/src/feature_design/proposal/tasks/retained/assurance/proposal/classification/surface/guard/applicability/selection.rs",
+    "old": "if !definition_traces.iter().any(|t| t == trace) {",
+    "new": "if false && !definition_traces.iter().any(|t| t == trace) {",
+    "oracle": "feature_design::proposal::tasks::retained::assurance::proposal::classification::surface::guard::applicability::selection::tests::selected_guard_fields_cannot_borrow_identity_scope_or_status",
+    "suite": "lib",
+    "crate": "qboot-core",
+    "failed": 1
+  },
+  {
+    "label": "uncertain-question-count",
+    "source": "crates/qboot-core/src/feature_design/proposal/tasks/retained/assurance/proposal/classification/surface/guard/applicability/selection.rs",
+    "old": "if questions.len() != 1 {",
+    "new": "if false && questions.len() != 1 {",
+    "oracle": "feature_design::proposal::tasks::retained::assurance::proposal::classification::surface::guard::applicability::selection::tests::selected_guard_fields_cannot_borrow_identity_scope_or_status",
+    "suite": "lib",
+    "crate": "qboot-core",
+    "failed": 1
+  },
+  {
+    "label": "nonblank-reason",
+    "source": "crates/qboot-core/src/feature_design/proposal/tasks/retained/assurance/proposal/classification/surface/guard/applicability/selection.rs",
+    "old": "if reason.trim().is_empty() {",
+    "new": "if reason.is_empty() {",
+    "oracle": "feature_design::proposal::tasks::retained::assurance::proposal::classification::surface::guard::applicability::selection::tests::selected_guard_fields_cannot_borrow_identity_scope_or_status",
+    "suite": "lib",
+    "crate": "qboot-core",
+    "failed": 1
+  },
+  {
+    "label": "candidate-json-pointer",
+    "source": "crates/qboot-core/src/feature_design/proposal/tasks/retained/assurance/proposal/classification/surface/guard/applicability/selection.rs",
+    "old": "issue(\"/guard_id\",",
+    "new": "issue(\"guard_id\",",
+    "oracle": "feature_design::proposal::tasks::retained::assurance::proposal::classification::surface::guard::applicability::diagnostics::guard_selection_diagnostics_locate_the_failed_candidate_field",
+    "suite": "lib",
+    "crate": "qboot-core",
+    "failed": 1
+  },
+  {
+    "label": "exact-source-citation",
+    "source": "crates/qboot-core/src/feature_design/proposal/tasks/retained/assurance/proposal/classification/surface/guard/applicability.rs",
+    "old": "        self.assurance()\n            .citations(array(value, \"citations\"), \"/citations\", &mut issues);",
+    "new": "        let _ = array(value, \"citations\");",
+    "oracle": "guard_applicability_contract::guard_relevance_binds_the_selected_definition_sources_and_status",
+    "suite": "feature_assurance_classifications",
+    "crate": "qboot-core",
+    "failed": 1
+  },
+  {
+    "label": "offered-owner-recommendation",
+    "source": "crates/qboot-core/src/feature_design/proposal/tasks/retained/assurance/proposal/classification/surface/guard/applicability.rs",
+    "old": "        issues.extend(crate::operator_question::check_array(value, \"questions\"));",
+    "new": "        let _ = crate::operator_question::check_array(value, \"questions\");",
+    "oracle": "guard_applicability_contract::guard_relevance_binds_the_selected_definition_sources_and_status",
+    "suite": "feature_assurance_classifications",
+    "crate": "qboot-core",
+    "failed": 1
+  }
+]

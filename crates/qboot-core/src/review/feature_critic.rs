@@ -51,7 +51,10 @@ impl FeatureCritic {
         context: &EvidenceContext,
     ) -> Result<Self, CoreError> {
         let schema_name = super::critic_schema(kind);
-        let kinds = if matches!(kind, "feature_tasks" | "feature_skill_applicability") {
+        let kinds = if matches!(
+            kind,
+            "feature_tasks" | "feature_skill_applicability" | "feature_guard_applicability"
+        ) {
             super::LITERAL_EVIDENCE
         } else {
             super::DOCUMENT_EVIDENCE
@@ -98,6 +101,8 @@ impl FeatureCritic {
             schema_hash: super::artifact_hash(schema),
             rule: if kind == "feature_skill_applicability" {
                 format!("{RULE}/skill-applicability-v1")
+            } else if kind == "feature_guard_applicability" {
+                format!("{RULE}/guard-applicability-v1")
             } else {
                 RULE.into()
             },
@@ -186,6 +191,15 @@ impl FeatureCritic {
         context: &EvidenceContext,
     ) -> Result<(), CoreError> {
         self.require_stage_passing("feature_skill_applicability", lens, artifact, context)
+    }
+
+    pub(crate) fn require_guard_applicability_passing(
+        &self,
+        lens: &str,
+        artifact: &Value,
+        context: &EvidenceContext,
+    ) -> Result<(), CoreError> {
+        self.require_stage_passing("feature_guard_applicability", lens, artifact, context)
     }
 
     pub(crate) fn require_question_unit_passing(

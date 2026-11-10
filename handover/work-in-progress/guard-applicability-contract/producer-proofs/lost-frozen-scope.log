@@ -1,0 +1,23 @@
+   Compiling qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+   Compiling qboot-testkit v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-testkit)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 14.61s
+     Running tests/feature_assurance_classifications.rs (target/debug/deps/feature_assurance_classifications-bc8ed3e7f2db5415)
+
+running 1 test
+test guard_producer::guard_review_scopes_require_frozen_sources_without_execution_authority ... FAILED
+
+failures:
+
+---- guard_producer::guard_review_scopes_require_frozen_sources_without_execution_authority stdout ----
+
+thread 'guard_producer::guard_review_scopes_require_frozen_sources_without_execution_authority' (15695307) panicked at crates/qboot-core/tests/feature_assurance_classifications/guard_producer.rs:259:9:
+assertion failed: qboot_core::execution::requires_frozen_inputs(kind, &valid).unwrap()
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    guard_producer::guard_review_scopes_require_frozen_sources_without_execution_authority
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 54 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `-p qboot-core --test feature_assurance_classifications`

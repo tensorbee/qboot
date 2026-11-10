@@ -1,0 +1,23 @@
+   Compiling qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+   Compiling qboot-testkit v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-testkit)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 22.12s
+     Running unittests src/lib.rs (target/debug/deps/qboot_core-42371714ff1a0ef5)
+
+running 1 test
+test feature_design::proposal::tasks::retained::assurance::proposal::classification::surface::guard::applicability::selection::tests::selected_guard_fields_cannot_borrow_identity_scope_or_status ... FAILED
+
+failures:
+
+---- feature_design::proposal::tasks::retained::assurance::proposal::classification::surface::guard::applicability::selection::tests::selected_guard_fields_cannot_borrow_identity_scope_or_status stdout ----
+
+thread 'feature_design::proposal::tasks::retained::assurance::proposal::classification::surface::guard::applicability::selection::tests::selected_guard_fields_cannot_borrow_identity_scope_or_status' (15357328) panicked at crates/qboot-core/src/feature_design/proposal/tasks/retained/assurance/proposal/classification/surface/guard/applicability/selection_tests.rs:35:9:
+Reject invalid traces.
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    feature_design::proposal::tasks::retained::assurance::proposal::classification::surface::guard::applicability::selection::tests::selected_guard_fields_cannot_borrow_identity_scope_or_status
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 561 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `-p qboot-core --lib`

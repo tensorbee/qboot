@@ -33,6 +33,7 @@ pub(crate) fn feature_kind(kind: &str) -> bool {
             | "feature_assurance"
             | "feature_assurance_classification"
             | "feature_skill_applicability"
+            | "feature_guard_applicability"
             | "feature_question_unit"
     )
 }
@@ -44,6 +45,7 @@ fn feature_questions(kind: &str) -> bool {
             | "feature_assurance"
             | "feature_assurance_classification"
             | "feature_skill_applicability"
+            | "feature_guard_applicability"
     )
 }
 
@@ -984,6 +986,7 @@ fn critic_schema(kind: &str) -> &'static str {
             "feature_assurance_findings"
         }
         "feature_skill_applicability" => "feature_skill_findings",
+        "feature_guard_applicability" => "feature_guard_findings",
         _ => "review_findings",
     }
 }
@@ -1017,7 +1020,26 @@ pub fn lens_instructions(lens: &str) -> &'static str {
 }
 
 fn stage_lens_instructions(kind: &str, lens: &str) -> &'static str {
-    if kind == "feature_skill_applicability" {
+    if kind == "feature_guard_applicability" {
+        match lens {
+            "faithfulness" => {
+                "Does relevance follow original sources, the whole task and the declared guard purpose, subjects and triggers?"
+            }
+            "gaps" => {
+                "Is a relevant declared requirement, qualification or owner decision missing? Fixture/proof qualification is a later gate."
+            }
+            "scope" => {
+                "Invent no policy, sources or paths. Relevance cannot waive duties or grant coverage, fixture meaning, promotion, proof, approval or execution."
+            }
+            "testability" => {
+                "Can relevance, traces and exact source references be checked? A declaration or labelled fixture is not execution evidence."
+            }
+            "prose" => {
+                "Use clear complete plain English. Preserve meaning, numbers, negation and exceptions; style stays advisory."
+            }
+            _ => lens_instructions(lens),
+        }
+    } else if kind == "feature_skill_applicability" {
         match lens {
             "faithfulness" => {
                 "Does relevance follow all original sources and the whole task, preserving literal clauses and qualifications?"
@@ -1198,9 +1220,18 @@ async fn critique_lens(
             stage_lens_instructions(spec.kind, lens)
         ));
     }
-    if spec.kind == "feature_skill_applicability" && question_path.is_none() {
+    if matches!(
+        spec.kind,
+        "feature_skill_applicability" | "feature_guard_applicability"
+    ) && question_path.is_none()
+    {
+        let subject = if spec.kind == "feature_guard_applicability" {
+            "guard"
+        } else {
+            "skill"
+        };
         reviewer.system.push_str(&format!(
-            "\nRequired skill applicability lens: {lens}\n{}",
+            "\nRequired {subject} applicability lens: {lens}\n{}",
             stage_lens_instructions(spec.kind, lens)
         ));
     }
@@ -1740,7 +1771,9 @@ pub async fn run(
                 // inventing a new critique or discarding earlier negative evidence.
                 if matches!(
                     spec.kind,
-                    "feature_assurance_classification" | "feature_skill_applicability"
+                    "feature_assurance_classification"
+                        | "feature_skill_applicability"
+                        | "feature_guard_applicability"
                 ) && ledger
                     .attempts
                     .iter()
@@ -1947,7 +1980,11 @@ pub async fn run(
                         )
                     };
                 }
-                if spec.kind == "feature_skill_applicability" && issues.is_empty() {
+                if matches!(
+                    spec.kind,
+                    "feature_skill_applicability" | "feature_guard_applicability"
+                ) && issues.is_empty()
+                {
                     let config = spec
                         .critique
                         .as_ref()
@@ -2170,6 +2207,7 @@ pub async fn run(
                     | "feature_tasks"
                     | "feature_assurance_classification"
                     | "feature_skill_applicability"
+                    | "feature_guard_applicability"
             ) {
                 current.to_string()
             } else {

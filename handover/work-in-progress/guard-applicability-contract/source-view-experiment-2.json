@@ -1,0 +1,73 @@
+{
+  "scope": "OFFLINE experiment only; no production source changed, no model calls, no semantic qualification. Exact complete request estimates include unchanged actor/schema/candidate.",
+  "whole_packet_roundtrip_equal": true,
+  "original_file_texts": 9,
+  "UTF8_CRLF_tab_fake_marker_roundtrip_equal": true,
+  "source_text_bytes": 1452,
+  "render_bytes": 11243,
+  "max_complete_estimate": 6014,
+  "all_under_6000": false,
+  "calls": [
+    {
+      "role": "assurance-guard-planner",
+      "original_complete_estimate": 5714,
+      "experimental_complete_estimate": 5844,
+      "delta": 130
+    },
+    {
+      "role": "assurance-guard-reviewer",
+      "original_complete_estimate": 5874,
+      "experimental_complete_estimate": 6004,
+      "delta": 130
+    },
+    {
+      "role": "assurance-guard-reviewer",
+      "original_complete_estimate": 5876,
+      "experimental_complete_estimate": 6006,
+      "delta": 130
+    },
+    {
+      "role": "assurance-guard-reviewer",
+      "original_complete_estimate": 5884,
+      "experimental_complete_estimate": 6014,
+      "delta": 130
+    },
+    {
+      "role": "assurance-guard-reviewer",
+      "original_complete_estimate": 5879,
+      "experimental_complete_estimate": 6009,
+      "delta": 130
+    },
+    {
+      "role": "assurance-guard-reviewer",
+      "original_complete_estimate": 5871,
+      "experimental_complete_estimate": 6001,
+      "delta": 130
+    },
+    {
+      "role": "assurance-guard-meaning-reviewer",
+      "original_complete_estimate": 5719,
+      "experimental_complete_estimate": 5849,
+      "delta": 130
+    },
+    {
+      "role": "assurance-guard-meaning-reviewer",
+      "original_complete_estimate": 5716,
+      "experimental_complete_estimate": 5846,
+      "delta": 130
+    },
+    {
+      "role": "assurance-guard-meaning-reviewer",
+      "original_complete_estimate": 5729,
+      "experimental_complete_estimate": 5859,
+      "delta": 130
+    },
+    {
+      "role": "assurance-guard-meaning-reviewer",
+      "original_complete_estimate": 5665,
+      "experimental_complete_estimate": 5795,
+      "delta": 130
+    }
+  ],
+  "render_sha256": "470071a87dac6c4851a26f9833900a166e18955a36e1d63b4b9fe80c5c1a3355"
+}

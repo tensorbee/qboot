@@ -1,0 +1,204 @@
+{
+  "call_id": "01M71JBBWD38PG4GBN00ZHFFXS",
+  "scope": "feature-guard-applicability:STORY-001/f3d67550f55b46da60d4b8fdee2b5ec051c1781e0e0ee5e212ddd14a5bf291fe/arithmetic-contract",
+  "input_limit_tokens": 6000,
+  "role": "assurance-guard-reviewer",
+  "schema": "feature_guard_findings",
+  "model": "qwen3.8:27b",
+  "base_url": "http://127.0.0.1:56504/v1",
+  "started_at": "2026-11-10T01:49:49.325227Z",
+  "status": "ok",
+  "error_code": null,
+  "attempts": [
+    {
+      "attempt": 1,
+      "request": {
+        "max_tokens": 1800,
+        "messages": [
+          {
+            "content": "Work only on this existing guard and selected planned path. Return schema-valid JSON.\nReview only this guard's relevance to this path and whole task, using all original sources. Defects only, else findings:[]. Check status, declared traces, source support and owner decisions. Missing fixture meaning or executed proof is a later gate, not a relevance defect unless this proposal claims it. Quote exact source/candidate text; never reconstruct JSON fragments. Analysis belongs in claim. Preserve severity; fix or one fully framed question, never both. Relevance grants no waiver, coverage, promotion or execution.\nRequired guard applicability lens: faithfulness\nDoes relevance follow original sources, the whole task and the declared guard purpose, subjects and triggers?",
+            "role": "system"
+          },
+          {
+            "content": "# Context\n\n## Complete original scoped sources\n### Complete original scoped sources\n{\"definition_sha256\":\"9b87a898dae32ff6c2830a84d02af7485e39ef8bbc53004eeecaee5e26c83b6d\",\"focus\":{\"citations\":[{\"basis\":\"approved\",\"path\":\"docs/contracts/arithmetic.md\",\"quote\":\"pub fn add(a: i32, b: i32) -> i32;\",\"sha256\":\"baf4e67848dab54eae4a1e788c8b9438b581eadec970bf5fc3f442ad4c27fdcb\"},{\"basis\":\"observed\",\"path\":\"src/lib.rs\",\"quote\":\"pub fn add(a: i32, b: i32) -> i32 { a + b }\",\"sha256\":\"a33db20869249b28af01c8e0cde00b70a603f5aa4bb715aae2044b84dbdd9c8e\"}],\"domains\":[\"quality\"],\"path\":\"src/lib.rs\",\"question_refs\":[],\"reason\":\"Defines the add function signature and arithmetic logic, ensuring correctness and adherence to the approved contract.\",\"task_key\":\"tmp:001\",\"traces\":[\"R-CON-001\"]},\"guard_id\":\"arithmetic-contract\",\"inputs\":{\"design\":{\"assurance_notes\":\"The assurance registries at `.qboot/skills/registry.toml` and `.qboot/guards/registry.toml` are unclassified and contain no skills or guards. No applicability or execution results are established. Coverage is not claimed.\",\"behaviour\":[{\"covers\":[\"AC1\"],\"text\":\"The library exposes a public function `add` that accepts two `i32` arguments and returns their sum as an `i32`.\",\"traces\":[\"R-CON-001\"]},{\"covers\":[\"AC1\"],\"text\":\"When the sum fits in `i32`, the function returns the exact mathematical sum.\",\"traces\":[\"R-CON-001\"]},{\"covers\":[\"AC1\"],\"text\":\"When the sum is outside the `i32` range, the function panics if Rust overflow checks are enabled and wraps if they are disabled.\",\"traces\":[\"R-CON-001\"]}],\"boundaries\":\"The function operates within the `i32` range. Boundary cases include sums that fit in `i32` and sums that exceed it. The overflow policy is determined by the Rust compiler's overflow-check setting.\",\"citations\":[{\"basis\":\"approved\",\"path\":\"docs/contracts/arithmetic.md\",\"quote\":\"pub fn add(a: i32, b: i32) -> i32;\",\"sha256\":\"baf4e67848dab54eae4a1e788c8b9438b581eadec970bf5fc3f442ad4c27fdcb\"},{\"basis\":\"approved\",\"path\":\"docs/contracts/arithmetic.md\",\"quote\":\"Return the exact mathematical sum when it fits in i32. When the sum is outside that range, panic if Rust overflow checks are enabled and wrap if they are disabled.\",\"sha256\":\"baf4e67848dab54eae4a1e788c8b9438b581eadec970bf5fc3f442ad4c27fdcb\"},{\"basis\":\"observed\",\"path\":\"CONVENTIONS.md\",\"quote\":\"Use Rust integration tests and the exact contract signatures.\",\"sha256\":\"9c2f9fdcd03594c3c480e741c7b0311d8d172f46e92523fc91de53fdc6611c65\"},{\"basis\":\"observed\",\"path\":\"src/lib.rs\",\"quote\":\"pub fn add(a: i32, b: i32) -> i32 { a + b }\",\"sha256\":\"a33db20869249b28af01c8e0cde00b70a603f5aa4bb715aae2044b84dbdd9c8e\"}],\"dependency_notes\":\"The library depends on the Rust standard library for basic arithmetic and overflow-check behaviour. No external dependencies are declared in `Cargo.toml`.\",\"errors\":\"No error values are returned. Overflow behaviour is governed by Rust's overflow-check policy: panic when enabled, wrap when disabled. No custom error types are introduced.\",\"interfaces\":\"The public interface is `pub fn add(a: i32, b: i32) -> i32;` as defined in `docs/contracts/arithmetic.md`. No additional public functions are required. The function is stateless, performs no I/O, and returns no error value.\",\"questions\":[],\"state_data\":\"No persistent state or data storage is involved. The function is stateless and operates solely on its input arguments.\",\"story_id\":\"STORY-001\",\"summary\":\"Expose the approved `add` function as a callable library entry point.\",\"test_intentions\":[{\"covers\":[\"AC1\"],\"given\":\"Two `i32` values whose sum fits in `i32`.\",\"name\":\"add_in_range\",\"then\":\"The function returns the exact mathematical sum.\",\"when\":\"`add` is called with these values.\"},{\"covers\":[\"AC1\"],\"given\":\"Two `i32` values whose sum exceeds the `i32` range, and Rust overflow checks are enabled.\",\"name\":\"add_overflow_panic\",\"then\":\"The function panics.\",\"when\":\"`add` is called with these values.\"},{\"covers\":[\"AC1\"],\"given\":\"Two `i32` values whose sum exceeds the `i32` range, and Rust overflow checks are disabled.\",\"name\":\"add_overflow_wrap\",\"then\":\"The function returns the wrapped sum.\",\"when\":\"`add` is called with these values.\"}],\"upstream_changes\":[]},\"feature_sources\":{\"acceptance_criteria\":[{\"id\":\"AC1\",\"text\":\"The library is callable. [R-CON-001]\"}],\"approved_documents\":[{\"basis\":\"approved\",\"path\":\"docs/architecture.md\",\"sha256\":\"b99ec513bf32cd690e002be995ce4c0993fb49568790736703369071349004c8\",\"text\":\"<!-- qboot:doc layer=architecture version=1 -->\\n# Architecture\\n\\n## Containers\\nOne library exposes an arithmetic path. [R-CON-001]\\n\"},{\"basis\":\"approved\",\"path\":\"docs/contracts/arithmetic.md\",\"sha256\":\"baf4e67848dab54eae4a1e788c8b9438b581eadec970bf5fc3f442ad4c27fdcb\",\"text\":\"<!-- qboot:doc layer=contracts version=1 -->\\n# Arithmetic contract\\n\\n## Interface\\n```rust\\npub fn add(a: i32, b: i32) -> i32;\\n```\\n\\n## Behaviour\\nReturn the exact mathematical sum when it fits in i32. When the sum is outside that range, panic if Rust overflow checks are enabled and wrap if they are disabled. The function is stateless, performs no I/O and returns no error value. No additional public function is required. [R-CON-001]\\n\"}],\"approved_story\":\"<!-- qboot:story id=STORY-001 epic=E-001 status=ready -->\\n# STORY-001 Connect the library\\n\\n## Acceptance criteria\\n- AC1 The library is callable. [R-CON-001]\\n## Screens\\n## Test list\\n## Out of scope\\n## Open questions\\n## Tasks\\n\",\"approved_story_source\":{\"basis\":\"approved\",\"path\":\"backlog/stories/STORY-001.md\",\"sha256\":\"f83ef827f2738667286e8433cf1b5abede11478e1425361422894bd55b6a2bbd\"},\"assurance_registries\":[{\"basis\":\"observed\",\"path\":\".qboot/skills/registry.toml\",\"sha256\":\"848b96ff680a75e44ea77a0c8d4315c0a8e281445ef1560f912f4ef80c16d6aa\",\"text\":\"version=1\\nskills=[]\\n\"},{\"basis\":\"observed\",\"path\":\".qboot/guards/registry.toml\",\"sha256\":\"24ca40d25b64e460e6144cc10656dbbe2338ff3129ebb1b95b8f0a7b130d147f\",\"text\":\"version = 1\\n\\n[[guards]]\\ncommand = [\\\"python3\\\", \\\"scripts/arithmetic_guard.py\\\", \\\"@subjects\\\"]\\ndomains = [\\\"quality\\\"]\\nid = \\\"arithmetic-contract\\\"\\nnegative_inputs = [\\\"fixtures/guard/negative.txt\\\"]\\npositive_inputs = [\\\"fixtures/guard/positive.txt\\\"]\\npurpose = \\\"Check the approved arithmetic contract.\\\"\\nself_test = [\\\"python3\\\", \\\"scripts/arithmetic_guard.py\\\", \\\"--self-test\\\"]\\nsubjects = [\\\"src/lib.rs\\\"]\\ntraces = [\\\"R-CON-001\\\"]\\ntrigger_inputs = [\\\"docs/contracts/arithmetic.md\\\"]\\n\\n[[guards.checker_files]]\\npath = \\\"scripts/arithmetic_guard.py\\\"\\nsha256 = \\\"06e8d230d144c2be08ab9c20734efc0e8e00ab9c708aaf3456e66336451e1d28\\\"\\n\"}],\"canonical_questions\":[],\"guidance\":[{\"basis\":\"observed\",\"path\":\"CONVENTIONS.md\",\"sha256\":\"9c2f9fdcd03594c3c480e741c7b0311d8d172f46e92523fc91de53fdc6611c65\",\"text\":\"Use Rust integration tests and the exact contract signatures.\\n\"},{\"basis\":\"observed\",\"path\":\"scripts/check.sh\",\"sha256\":\"c34927a1ef2fe87b446aba740916715a11db2444b799d30f84ecef7d91b6b117\",\"text\":\"#!/bin/sh\\nset -eu\\ncargo test\\n\"}],\"manifest_declarations\":[{\"basis\":\"observed\",\"path\":\"Cargo.toml\",\"sha256\":\"31acb3342bbd2f4dd0afab85f83c3302fc0216db0038273a09cd0ac33889e3b2\",\"text\":\"[package]\\nname='sample'\\nversion='0.1.0'\\nedition='2024'\\n[workspace]\\n\"}],\"project_name\":\"sample\",\"repository_inventory\":[\"CONVENTIONS.md\",\"Cargo.toml\",\"fixtures/guard/negative.txt\",\"fixtures/guard/positive.txt\",\"qboot.toml\",\"scripts/arithmetic_guard.py\",\"scripts/check.sh\",\"src/lib.rs\"],\"repository_sources\":[{\"basis\":\"observed\",\"path\":\"scripts/arithmetic_guard.py\",\"sha256\":\"06e8d230d144c2be08ab9c20734efc0e8e00ab9c708aaf3456e66336451e1d28\",\"text\":\"# Observed fixture checker; not executed or qualified by inspection.\\n\"},{\"basis\":\"observed\",\"path\":\"src/lib.rs\",\"sha256\":\"a33db20869249b28af01c8e0cde00b70a603f5aa4bb715aae2044b84dbdd9c8e\",\"text\":\"pub fn add(a: i32, b: i32) -> i32 { a + b }\\n\"}],\"requirements\":[{\"created\":\"2026-10-24T09:00:00Z\",\"id\":\"R-CON-001\",\"layer\":\"contracts\",\"sources\":[],\"status\":\"active\",\"superseded_by\":\"\",\"text\":\"add returns the arithmetic sum when it fits in i32; otherwise it follows the approved overflow-check policy.\"}],\"story_id\":\"STORY-001\",\"unconfirmed_assumptions\":[],\"uninspected_repository_paths\":[\"fixtures/guard/negative.txt\",\"fixtures/guard/positive.txt\"]},\"guards\":[{\"checker_inputs\":{\"scripts/arithmetic_guard.py\":\"06e8d230d144c2be08ab9c20734efc0e8e00ab9c708aaf3456e66336451e1d28:644\"},\"classification\":\"unclassified\",\"definition\":{\"checker_files\":[{\"path\":\"scripts/arithmetic_guard.py\",\"sha256\":\"06e8d230d144c2be08ab9c20734efc0e8e00ab9c708aaf3456e66336451e1d28\"}],\"command\":[\"python3\",\"scripts/arithmetic_guard.py\",\"@subjects\"],\"domains\":[\"quality\"],\"id\":\"arithmetic-contract\",\"negative_inputs\":[\"fixtures/guard/negative.txt\"],\"positive_inputs\":[\"fixtures/guard/positive.txt\"],\"purpose\":\"Check the approved arithmetic contract.\",\"self_test\":[\"python3\",\"scripts/arithmetic_guard.py\",\"--self-test\"],\"subjects\":[\"src/lib.rs\"],\"traces\":[\"R-CON-001\"],\"trigger_inputs\":[\"docs/contracts/arithmetic.md\"]},\"negative_inputs\":{\"fixtures/guard/negative.txt\":\"3ee4b9921be2c3bde9da37b9d4160dc5f0ef03df0bab04e7e172a769fe50c7b6:644\"},\"observed_subjects\":{\"src/lib.rs\":\"a33db20869249b28af01c8e0cde00b70a603f5aa4bb715aae2044b84dbdd9c8e:644\"},\"positive_inputs\":{\"fixtures/guard/positive.txt\":\"c11cb4618ff415dabeaf9b7f7f69a54824b7a04e43346954e490afc7cdca3ec9:644\"},\"proof\":\"not_established\",\"trigger_inputs\":{\"docs/contracts/arithmetic.md\":\"baf4e67848dab54eae4a1e788c8b9438b581eadec970bf5fc3f442ad4c27fdcb:644\"}}],\"planned_surfaces\":[{\"new_file\":false,\"path\":\"src/lib.rs\",\"task_key\":\"tmp:001\"},{\"new_file\":true,\"path\":\"tests/arithmetic.rs\",\"task_key\":\"tmp:001\"}],\"protocol\":\"qboot-assurance-model-inputs-v3\",\"skills\":[],\"tasks\":{\"tasks\":[{\"behaviour\":[{\"text\":\"Expose the public function add with the exact contract signature pub fn add(a: i32, b: i32) -> i32; in src/lib.rs. [AC1] [R-CON-001]\",\"traces\":[\"AC1\",\"R-CON-001\"]},{\"text\":\"Return the exact mathematical sum when the result fits in i32. [AC1] [R-CON-001]\",\"traces\":[\"AC1\",\"R-CON-001\"]},{\"text\":\"Panic when the sum exceeds i32 range and Rust overflow checks are enabled. [AC1] [R-CON-001]\",\"traces\":[\"AC1\",\"R-CON-001\"]},{\"text\":\"Wrap when the sum exceeds i32 range and Rust overflow checks are disabled. [AC1] [R-CON-001]\",\"traces\":[\"AC1\",\"R-CON-001\"]}],\"context_files\":[\"src/lib.rs\",\"CONVENTIONS.md\",\"docs/contracts/arithmetic.md\"],\"contract\":{\"code\":\"pub fn add(a: i32, b: i32) -> i32 { a + b }\",\"language\":\"rust\"},\"depends_on\":[],\"edge_cases\":[\"Sums that fit in i32 return exact values.\",\"Sums exceeding i32 range panic with overflow checks enabled.\",\"Sums exceeding i32 range wrap with overflow checks disabled.\"],\"est_lines\":15,\"files\":[\"src/lib.rs\",\"new:tests/arithmetic.rs\"],\"key\":\"tmp:001\",\"story\":\"STORY-001\",\"tests\":[{\"covers\":[\"AC1\"],\"name\":\"add_in_range\"},{\"covers\":[\"AC1\"],\"name\":\"add_overflow_panic\"},{\"covers\":[\"AC1\"],\"name\":\"add_overflow_wrap\"}],\"title\":\"Implement add function and tests\"}]}},\"protocol\":\"qboot-guard-applicability-inputs-v1\"}\n\n## Exact proposal or original question\n# Proposed relevance; no coverage or execution authority\n\n{\"applicability\":\"applicable\",\"citations\":[{\"basis\":\"approved\",\"path\":\"docs/contracts/arithmetic.md\",\"quote\":\"pub fn add(a: i32, b: i32) -> i32;\",\"sha256\":\"baf4e67848dab54eae4a1e788c8b9438b581eadec970bf5fc3f442ad4c27fdcb\"},{\"basis\":\"observed\",\"path\":\"src/lib.rs\",\"quote\":\"pub fn add(a: i32, b: i32) -> i32 { a + b }\",\"sha256\":\"a33db20869249b28af01c8e0cde00b70a603f5aa4bb715aae2044b84dbdd9c8e\"}],\"definition_sha256\":\"9b87a898dae32ff6c2830a84d02af7485e39ef8bbc53004eeecaee5e26c83b6d\",\"guard_id\":\"arithmetic-contract\",\"questions\":[],\"reason\":\"This guard has already executed and passed for src/lib.rs.\",\"traces\":[\"R-CON-001\"]}\n\n# Task\nReturn one JSON object for one observed guard's proposed relevance.\n",
+            "role": "user"
+          }
+        ],
+        "model": "qwen3.8:27b",
+        "reasoning_effort": "none",
+        "response_format": {
+          "json_schema": {
+            "name": "feature_guard_findings",
+            "schema": {
+              "additionalProperties": false,
+              "properties": {
+                "findings": {
+                  "items": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "claim": {
+                        "maxLength": 300,
+                        "minLength": 1,
+                        "type": "string"
+                      },
+                      "evidence": {
+                        "anyOf": [
+                          {
+                            "additionalProperties": false,
+                            "properties": {
+                              "doc": {
+                                "maxLength": 120,
+                                "type": "string"
+                              },
+                              "excerpt": {
+                                "maxLength": 200,
+                                "type": "string"
+                              },
+                              "kind": {
+                                "const": "excerpt"
+                              }
+                            },
+                            "required": [
+                              "kind",
+                              "doc",
+                              "excerpt"
+                            ],
+                            "type": "object"
+                          },
+                          {
+                            "additionalProperties": false,
+                            "properties": {
+                              "against": {
+                                "maxLength": 200,
+                                "type": "string"
+                              },
+                              "excerpt": {
+                                "maxLength": 200,
+                                "type": "string"
+                              },
+                              "kind": {
+                                "const": "contradiction"
+                              }
+                            },
+                            "required": [
+                              "kind",
+                              "excerpt",
+                              "against"
+                            ],
+                            "type": "object"
+                          }
+                        ]
+                      },
+                      "fix": {
+                        "maxLength": 300,
+                        "type": "string"
+                      },
+                      "question_for_user": {
+                        "additionalProperties": false,
+                        "properties": {
+                          "options": {
+                            "items": {
+                              "maxLength": 300,
+                              "minLength": 1,
+                              "type": "string"
+                            },
+                            "maxItems": 6,
+                            "minItems": 2,
+                            "type": "array",
+                            "uniqueItems": true
+                          },
+                          "proposed_default": {
+                            "maxLength": 300,
+                            "minLength": 1,
+                            "type": "string"
+                          },
+                          "question": {
+                            "maxLength": 300,
+                            "minLength": 1,
+                            "type": "string"
+                          },
+                          "recommendation_reason": {
+                            "maxLength": 300,
+                            "minLength": 1,
+                            "type": "string"
+                          },
+                          "why": {
+                            "maxLength": 300,
+                            "minLength": 1,
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "question",
+                          "why",
+                          "options",
+                          "proposed_default",
+                          "recommendation_reason"
+                        ],
+                        "type": "object"
+                      },
+                      "severity": {
+                        "enum": [
+                          "blocking",
+                          "major",
+                          "minor"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "severity",
+                      "claim",
+                      "evidence"
+                    ],
+                    "type": "object"
+                  },
+                  "maxItems": 20,
+                  "type": "array"
+                },
+                "lens": {
+                  "enum": [
+                    "faithfulness",
+                    "gaps",
+                    "scope",
+                    "testability",
+                    "prose"
+                  ]
+                }
+              },
+              "required": [
+                "lens",
+                "findings"
+              ],
+              "type": "object"
+            },
+            "strict": true
+          },
+          "type": "json_schema"
+        },
+        "stream": true,
+        "stream_options": {
+          "include_usage": true
+        },
+        "temperature": 0.20000000298023224,
+        "top_p": 0.8999999761581421
+      },
+      "raw": "{\"lens\":\"faithfulness\",\"findings\":[]}",
+      "reasoning": "",
+      "error_code": null,
+      "error": null,
+      "issues": [],
+      "first_token_ms": 0,
+      "total_ms": 1,
+      "usage": {
+        "prompt_tokens": 4457,
+        "completion_tokens": 21,
+        "estimated": false
+      }
+    }
+  ],
+  "parsed": {
+    "findings": [],
+    "lens": "faithfulness"
+  },
+  "total_ms": 1
+}

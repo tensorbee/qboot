@@ -1,0 +1,27 @@
+{
+  "guard_id": "arithmetic-contract",
+  "definition_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+  "applicability": "uncertain",
+  "traces": [],
+  "reason": "This declared guard is relevant to the planned arithmetic path.",
+  "citations": [
+    {
+      "path": ".qboot/guards/registry.toml",
+      "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "basis": "observed",
+      "quote": "Check the approved arithmetic contract."
+    }
+  ],
+  "questions": [
+    {
+      "question": "Should this guard cover the planned test-only path?",
+      "options": [
+        "Keep the declared scope",
+        "Propose a reviewed scope change"
+      ],
+      "proposed_default": "Keep the declared scope",
+      "recommendation_reason": "Preserve the declaration until a scope change is reviewed.",
+      "why": "The declaration lists production subjects only."
+    }
+  ]
+}

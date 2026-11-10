@@ -1,0 +1,22 @@
+{
+  "review": "Inspected both original-resolution expected/actual/RGB-difference contact sheets. All differences are source/version hash labels and natural glyph/adjacent dropdown placement from those labels. No changed layout, content claims, clipping, masks, assertions or screenshot tolerance. Full original PNGs and exact RGB differences retained.",
+  "images": 10,
+  "row_bands": 20,
+  "assertion_and_configuration_files_unchanged": true,
+  "review_sheets": [
+    "source-baseline-contact-1.png",
+    "source-baseline-contact-2.png"
+  ],
+  "changed_paths": [
+    "app/e2e/__screenshots__/sources.spec.ts/source-docx-large.png",
+    "app/e2e/__screenshots__/sources.spec.ts/source-docx-small.png",
+    "app/e2e/__screenshots__/sources.spec.ts/source-managed-history-small.png",
+    "app/e2e/__screenshots__/sources.spec.ts/source-partial-small.png",
+    "app/e2e/__screenshots__/sources.spec.ts/source-pdf-large.png",
+    "app/e2e/__screenshots__/sources.spec.ts/source-pdf-small.png",
+    "app/e2e/__screenshots__/sources.spec.ts/source-readonly-large.png",
+    "app/e2e/__screenshots__/sources.spec.ts/source-readonly-small.png",
+    "app/e2e/__screenshots__/sources.spec.ts/source-scan-large.png",
+    "app/e2e/__screenshots__/sources.spec.ts/source-scan-small.png"
+  ]
+}

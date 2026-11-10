@@ -456,3 +456,66 @@ missing-ID evidence correction receives the refusal view only when its exact
 `eligible_ids` array is empty. The engine still makes a real model call; it must not
 manufacture a refusal. A grammar-constrained refusal is not independent discovery,
 a passing review, approval, guard proof or execution authority.
+
+
+### Mechanical guard applicability proposal contract
+
+For one existing borrowed guard focus, a guard relevance candidate identifies the
+exact selected guard_id and its canonical definition_sha256. This definition hash
+is distinct from registry-file or checker-file hashes. Candidate fields are only
+identity, applicability, traces, reason, citations and questions; proof, coverage,
+promotion, approval and execution fields are forbidden. The captured original
+sources and selected guard remain immutable; freshness checks are separate and
+mandatory before any later model call or publication.
+
+Applicable requires nonempty distinct active requirement traces declared by this
+exact guard, with no question. Not applicable requires no selected traces or
+question. Uncertain requires no selected traces and exactly one complete operator
+question with useful options, an exact proposed recommendation and its reason;
+free-text answers remain available and no answer is chosen. The reason must contain
+non-whitespace text. Citations use exact visible source versions, approved/observed
+bases and literal quotations. Unknown identities, substituted definition/checker
+hashes, inactive/undeclared traces and malformed questions fail admission.
+
+A mechanical check against captured inputs is not a reviewed applicability result.
+It grants no skill/guard selection, mandatory-duty waiver, coverage, fixture
+meaning, executable proof, promotion, plan approval or execution. Independent
+meaning/review, complete obligation composition and original-source freshness
+remain required by the surrounding workflow.
+
+
+### Private guard applicability producer
+
+`ProposeFeatureGuardApplicability` resolves an exact reviewed classification and
+one existing task/path, then borrows the original guard focus. Its bounded v1 model
+view retains all original normative inputs, the complete selected classification,
+guard identity and canonical definition hash. Full engine witnesses remain in the
+private record; no source text, guard definition, whole task or question is clipped.
+Every complete actor, retry, question and meaning request keeps the 6,000-token cap
+or the lower configured limit. An oversized retry stops before HTTP as unreviewed.
+
+Use fixed guard author/repairer roles with `feature_guard_applicability`, five blind
+guard reviewers with literal-only `feature_guard_findings`, and four independent
+`feature_guard_applicability_meaning` verdicts for /applicability, /traces, /reason
+and /citations. The engine selects this protocol; saved data cannot select the
+legacy skill validator, schema, fields or rules. Skill retains its existing protocol
+and wording. Custom prompts must keep each stage's roles, schemas and mandatory
+instructions. Invalid evidence consumes existing bounded retries, then stops
+unreviewed; uncertainty never becomes an inferred operator answer.
+
+An uncertain proposal receives separate exact-question option projection and blind
+prose calls. Its guard-only projection guide may consolidate duplicate engine
+instructions while retaining every projection rule and the complete original
+question, options and inputs. A recommendation is not an answer. All owner decisions
+retain their blockers and allow free-text entry through the canonical conversation.
+
+Store canonical mode-0600 records under
+`.qboot/features/STORY-NNN/guard-applicability/<pair-hash>/<guard-id>/<run>.json`.
+Reopening checks exact original sources and modes, classification identity, model
+view, stage identities, mandatory final critics/questions/meanings and distinct
+call identities. Outside source changes during author, critic or meaning review
+prevent publication. The operation changes no approved artefact, ID counter,
+registry, plan or code. These private drafts confer no coverage, fixture meaning,
+promotion, duty waiver, approval or execution authority. Complete independent
+obligation composition and actual-call/historical audit authentication remain
+required before execution or sprint closure can rely on them.

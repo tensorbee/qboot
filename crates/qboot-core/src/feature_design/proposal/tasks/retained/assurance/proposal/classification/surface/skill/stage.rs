@@ -61,6 +61,7 @@ impl SkillApplicabilityInputs<'_, '_, '_, '_, '_, '_, '_, '_> {
         prompt.require_review_artifact();
         mandatory(&mut prompt);
         Ok(review::applicability_meaning::Config {
+            stage: review::applicability_meaning::Stage::Skill,
             prompt,
             check: Box::new(move |value| {
                 let mut issues = Vec::new();

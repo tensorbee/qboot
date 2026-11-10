@@ -1,0 +1,14 @@
+{
+  "status": "Adopt exact model repair for frozen validation; final helper acceptance pending.",
+  "change": "Only issue(...) path literals gain the required / prefix. Exact comparison preserves all lookups, messages, checks and control flow.",
+  "raw_replacement_sha256": "fc28a8fb59bf6841fc40f7a9dcf43ba8a5fb6db5d5d0b5deb30b1889900c7b49",
+  "original_output_limit": 2,
+  "outputs_used_total": 2,
+  "remaining_outputs": 0,
+  "transport_retries_total": 0,
+  "no_budget_reset": true,
+  "first_output_call": "01M71BZSBKS5J0WDYG12Z526FE",
+  "repair_call": "01M71CPAAMPZ08MTJEGE5R2GWM",
+  "source_manifest_match": true,
+  "limits": "Developer helper only, not project-generated plan execution or whole-feature qualification."
+}

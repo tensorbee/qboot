@@ -1,0 +1,21 @@
+   Compiling qboot-model v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-model)
+   Compiling qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+   Compiling qboot-testkit v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-testkit)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 17.37s
+     Running tests/guard_applicability.rs (target/debug/deps/guard_applicability-eeed03c2fcd67975)
+
+running 1 test
+
+thread 'guard_applicability_has_a_strict_shape_without_proof_or_approval_fields' (15248670) panicked at crates/qboot-model/tests/guard_applicability.rs:22:10:
+The guard applicability contract must be registered.
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+test guard_applicability_has_a_strict_shape_without_proof_or_approval_fields ... FAILED
+
+failures:
+
+failures:
+    guard_applicability_has_a_strict_shape_without_proof_or_approval_fields
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+error: test failed, to rerun pass `-p qboot-model --test guard_applicability`

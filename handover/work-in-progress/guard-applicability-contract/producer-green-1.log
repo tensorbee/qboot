@@ -1,0 +1,75 @@
+   Compiling qboot-model v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-model)
+   Compiling qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+error[E0432]: unresolved imports `proposal::GuardApplicabilityInputs`, `proposal::GuardApplicabilityProposal`, `proposal::RetainedGuardApplicability`
+   --> crates/qboot-core/src/feature_design/proposal/tasks/retained/assurance.rs:7:38
+    |
+  7 |     AssuranceClassificationProposal, GuardApplicabilityInputs, GuardApplicabilityProposal,
+    |                                      ^^^^^^^^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^^^^^^^^^^ no `GuardApplicabilityProposal` in `feature_design::proposal::tasks::retained::assurance::proposal`
+    |                                      |
+    |                                      no `GuardApplicabilityInputs` in `feature_design::proposal::tasks::retained::assurance::proposal`
+  8 |     GuardFocusInputs, RetainedClassifications, RetainedGuardApplicability,
+    |                                                ^^^^^^^^^^^^^^^^^^^^^^^^^^ no `RetainedGuardApplicability` in `feature_design::proposal::tasks::retained::assurance::proposal`
+    |
+note: struct `crate::feature_design::proposal::tasks::retained::assurance::proposal::classification::GuardApplicabilityInputs` exists but is inaccessible
+   --> crates/qboot-core/src/feature_design/proposal/tasks/retained/assurance/proposal/classification/surface/guard/proposal.rs:25:1
+    |
+ 25 | / pub struct GuardApplicabilityInputs<
+ 26 | |     'surface,
+ 27 | |     'classified,
+ 28 | |     'inputs,
+...   |
+ 55 | |     tokens: u32,
+ 56 | | }
+    | |_^ not accessible
+note: struct `crate::feature_design::proposal::tasks::retained::assurance::proposal::classification::GuardApplicabilityProposal` exists but is inaccessible
+   --> crates/qboot-core/src/feature_design/proposal/tasks/retained/assurance/proposal/classification/surface/guard/proposal/records.rs:6:1
+    |
+  6 | pub struct GuardApplicabilityProposal {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ not accessible
+note: struct `crate::feature_design::proposal::tasks::retained::assurance::proposal::classification::RetainedGuardApplicability` exists but is inaccessible
+   --> crates/qboot-core/src/feature_design/proposal/tasks/retained/assurance/proposal/classification/surface/guard/proposal/records.rs:244:1
+    |
+244 | / pub struct RetainedGuardApplicability<
+245 | |     'held,
+246 | |     'surface,
+247 | |     'classified,
+...   |
+268 | |     mode: u32,
+269 | | }
+    | |_^ not accessible
+help: a similar name exists in the module
+    |
+  7 -     AssuranceClassificationProposal, GuardApplicabilityInputs, GuardApplicabilityProposal,
+  7 +     AssuranceClassificationProposal, SkillApplicabilityInputs, GuardApplicabilityProposal,
+    |
+help: a similar name exists in the module
+    |
+  7 -     AssuranceClassificationProposal, GuardApplicabilityInputs, GuardApplicabilityProposal,
+  7 +     AssuranceClassificationProposal, GuardApplicabilityInputs, SkillApplicabilityProposal,
+    |
+help: a similar name exists in the module
+    |
+  8 -     GuardFocusInputs, RetainedClassifications, RetainedGuardApplicability,
+  8 +     GuardFocusInputs, RetainedClassifications, RetainedSkillApplicability,
+    |
+
+warning: unused imports: `GuardApplicabilityInputs`, `GuardApplicabilityProposal`, and `RetainedGuardApplicability`
+  --> crates/qboot-core/src/feature_design/proposal/tasks/retained/assurance/proposal/classification.rs:9:5
+   |
+ 9 |     GuardApplicabilityInputs, GuardApplicabilityProposal, GuardFocusInputs,
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^^^^^^^^^^
+10 |     RetainedGuardApplicability, RetainedSkillApplicability, SkillApplicabilityInputs,
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+error[E0609]: no field `token` on type `guard::proposal::GuardApplicabilityInputs<'_, '_, '_, '_, '_, '_, '_, '_>`
+  --> crates/qboot-core/src/conduct/feature/guard_applicability.rs:58:63
+   |
+58 |             let end = review::run(&client, spec, &sink, guard.token.clone(), &progress).await;
+   |                                                               ^^^^^ unknown field
+
+Some errors have detailed explanations: E0432, E0609.
+For more information about an error, try `rustc --explain E0432`.
+warning: `qboot-core` (lib) generated 1 warning
+error: could not compile `qboot-core` (lib) due to 2 previous errors; 1 warning emitted

@@ -15,7 +15,8 @@ mod retained;
 mod tasks;
 pub use retained::RetainedDraft;
 pub use tasks::{
-    AssuranceClassificationProposal, GuardFocusInputs, RetainedClassifications,
+    AssuranceClassificationProposal, GuardApplicabilityInputs, GuardApplicabilityProposal,
+    GuardFocusInputs, RetainedClassifications, RetainedGuardApplicability,
     RetainedSkillApplicability, SkillApplicabilityInputs, SkillApplicabilityProposal,
     SurfaceAssuranceInputs,
 };

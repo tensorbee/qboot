@@ -1,0 +1,17 @@
+{
+  "scope": "First source-frozen producer validation; stopped at the first failing guard control and retained intact. No final-current full CI/native claim.",
+  "unchanged_inputs": 955,
+  "source_verification": "producer-coherent-source-verification.json",
+  "format": true,
+  "bindings": true,
+  "fixture_exports_audited": 45,
+  "strict_workspace_all_target_lint": true,
+  "model_suite_tests": 89,
+  "guard_controls": {
+    "passed": 6,
+    "failed": 1
+  },
+  "failure": "The uncertain guard question first blind-review request grew to 6007 tokens after relevance/proof guidance clarification; original complete request captured in question-budget-capture-3.",
+  "correction": "Two engine-only guard guide literals consolidated, including reduction 531 to 414 source characters. No source/candidate/question/schema/assertion/limit changes. All seven original guard controls pass afterward, complete uncertain-question max5972 tokens.",
+  "later_logs": "guard-producer-compact-guide-green.log and question-budget-capture-4. Second complete validation pending; first results are not silently relabelled as that epoch."
+}

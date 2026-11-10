@@ -1,0 +1,32 @@
+[
+  {
+    "step": "format",
+    "exit": 0,
+    "elapsed_s": 0.7434901249944232
+  },
+  {
+    "step": "bindings",
+    "exit": 0,
+    "elapsed_s": 298.3095001670008
+  },
+  {
+    "step": "fixture-audit",
+    "exit": 0,
+    "elapsed_s": 0.3177549999963958
+  },
+  {
+    "step": "workspace-strict-lint",
+    "exit": 0,
+    "elapsed_s": 530.5081711669918
+  },
+  {
+    "step": "model-regressions",
+    "exit": 0,
+    "elapsed_s": 176.68188495800132
+  },
+  {
+    "step": "guard-producer-controls",
+    "exit": 101,
+    "elapsed_s": 187.64055695798015
+  }
+]

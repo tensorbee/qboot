@@ -4,7 +4,8 @@ use super::*;
 use crate::assurance::ObservedAssurance;
 mod proposal;
 pub use proposal::{
-    AssuranceClassificationProposal, GuardFocusInputs, RetainedClassifications,
+    AssuranceClassificationProposal, GuardApplicabilityInputs, GuardApplicabilityProposal,
+    GuardFocusInputs, RetainedClassifications, RetainedGuardApplicability,
     RetainedSkillApplicability, SkillApplicabilityInputs, SkillApplicabilityProposal,
     SurfaceAssuranceInputs,
 };

@@ -1,0 +1,135 @@
+   Compiling qboot-model v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-model)
+   Compiling qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+   Compiling qboot-testkit v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-testkit)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 35.98s
+     Running unittests src/lib.rs (target/debug/deps/qboot_model-954306bf7dd18b9a)
+
+running 26 tests
+test client::tests::retry_message_format ... ok
+test client::tests::truncates_by_chars ... ok
+test config::tests::budget_matches_spec ... ok
+test config::tests::profiles_round_trip ... ok
+test extract::tests::fenced_block ... ok
+test config::tests::root_url_strips_v1 ... ok
+test extract::tests::prose_around_json_and_braces_in_strings ... ok
+test probe::tests::formats ... ok
+test extract::tests::errors ... ok
+test schema::tests::builtin_list_matches_assets ... ok
+test calllog::tests::file_name_and_round_trip ... ok
+test schema::tests::private_native_annotation_cleanup_preserves_data_names_constants_and_examples ... ok
+test schema::tests::cross_file_refs_are_inlined ... ok
+test schema::tests::reports_at_most_ten_issues_with_paths ... ok
+test schema::tests::bundled_schemas_have_no_refs_or_ids ... ok
+test sse::tests::finish_flushes_unterminated_event ... ok
+test sse::tests::parses_events_split_anywhere ... ok
+test schema::tests::server_schemas_use_only_complete_any_of_alternatives ... ok
+test think::tests::any_chunking ... ok
+test think::tests::keeps_partial_tags_that_never_complete ... ok
+test think::tests::orphan_close_moves_head_to_reasoning ... ok
+test think::tests::strips_think_block ... ok
+test tokens::tests::prose_and_code_rates ... ok
+test schema::tests::unknown_schema_is_none ... ok
+test schema::tests::wire_json_lists_required_properties_first ... ok
+test think::tests::any_two_way_split ... ok
+
+test result: ok. 26 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.10s
+
+     Running tests/client.rs (target/debug/deps/client-51a6b8caac661ef0)
+
+running 31 tests
+test bounded_calls_charge_the_schema_against_a_lower_configured_model_budget ... ok
+test bounded_calls_preserve_valid_measured_results_and_their_limits ... ok
+test bounded_call_cannot_accept_missing_usage_but_legacy_calls_keep_estimates ... ok
+test bounded_calls_recheck_corrective_retry_messages ... ok
+test bounded_calls_refuse_complete_schema_and_retry_context_before_sending ... ok
+test bounded_reported_usage_must_fit_the_lower_configured_model_budget ... ok
+test client_errors_do_not_retry ... ok
+test component_transport_budgets_do_not_restart_for_the_next_call ... ok
+test bounded_calls_reject_reported_overflow_or_over_budget_usage_without_retry ... ok
+test cancellation_closes_the_stream_quickly ... ok
+test component_output_budgets_only_lower_the_configured_ceiling ... ok
+test extra_body_and_role_temperature_are_sent ... ok
+test http_500_retries_with_backoff ... ok
+test inline_think_block_is_reasoning_not_output ... ok
+test malformed_json_retry_carries_errors_and_previous_output ... ok
+test no_json_then_valid_retries_once ... ok
+test prompt_only_mode_appends_the_schema ... ok
+test mid_stream_disconnect_retries_on_a_new_request ... ok
+test prose_and_fences_around_json_are_stripped ... ok
+test reasoning_that_uses_up_the_allowance_is_not_retried ... ok
+test rate_limit_429_backs_off ... ok
+test schema_invalid_retry_lists_paths ... ok
+test separate_reasoning_content_is_captured ... ok
+test repeated_500_fails_after_two_backoffs ... ok
+test semantic_errors_retry_then_exhaust ... ok
+test token_count_uses_tokenize_when_available ... ok
+test token_events_are_coalesced_and_usage_estimated_when_missing ... ok
+test valid_output_first_time ... ok
+test server_extras_cannot_replace_the_bound_prompt_model_schema_or_output_limits ... ok
+test unreachable_server_after_retries ... ok
+test first_token_timeout ... ok
+
+test result: ok. 31 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.18s
+
+     Running tests/guard_applicability.rs (target/debug/deps/guard_applicability-1fe858843e153ab1)
+
+running 2 tests
+test guard_review_keeps_literal_evidence_and_skill_meaning_remains_separate ... ok
+test guard_applicability_has_a_strict_shape_without_proof_or_approval_fields ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+     Running tests/probe.rs (target/debug/deps/probe-bce83980a5b41412)
+
+running 9 tests
+test no_reasoning ... ok
+test ollama_native_with_separate_reasoning_and_served_context ... ok
+test llama_cpp_inline_reasoning_tokenize_and_recall ... ok
+test configured_profile_that_does_not_match_warns ... ok
+test prompt_only_when_the_server_rejects_schemas ... ok
+test unlisted_model_suggests_one_and_skips_model_checks ... ok
+test ollama_serving_less_context_than_configured_fails_with_fix ... ok
+test truncating_context_fails_the_recall_test ... ok
+test unreachable_server_fails_first_and_skips_the_rest ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.16s
+
+     Running tests/schema_views.rs (target/debug/deps/schema_views-13e2fc9c07b23f22)
+
+running 5 tests
+test a_loose_custom_generation_view_cannot_relax_the_base_schema ... ok
+test mismatched_and_unavailable_views_refuse_before_http ... ok
+test prompt_only_views_keep_sources_and_show_the_selected_generation_schema ... ok
+test native_views_are_per_call_and_canonical_validation_remains_authoritative ... ok
+test views_preserve_lower_input_and_output_ceilings ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
+
+     Running tests/schemas.rs (target/debug/deps/schemas-8fbaba8aafa4f6fb)
+
+running 16 tests
+test audit_rulings_require_a_decision_without_requiring_one_from_a_repairer_dispute ... ok
+test assurance_drafts_reject_execution_authority_and_incomplete_surface_evidence ... ok
+test applicability_meaning_requires_scoped_verdicts_and_supporting_sources ... ok
+test a_scoped_field_reply_cannot_choose_another_target_or_return_a_batch ... ok
+test compact_assurance_annotations_preserve_documentary_review_constraints ... ok
+test critic_field_corrections_use_closed_bounded_edits_or_an_honest_refusal ... ok
+test every_schema_compiles ... ok
+test every_output_schema_has_a_valid_sample ... ok
+test generation_views_are_strict_subsets_of_their_canonical_shapes ... ok
+test generation_view_negative_samples_are_rejected ... ok
+test feature_drafts_require_complete_design_and_framed_questions_without_execution_claims ... ok
+test private_assurance_questions_offer_options_before_generating_a_recommendation ... ok
+test proposed_task_reviews_offer_only_literal_evidence_without_execution_claims ... ok
+test private_native_review_transport_preserves_every_historical_constraint ... ok
+test samples_with_a_broken_field_are_rejected ... ok
+test skill_review_schema_preserves_all_literal_review_constraints_and_excludes_unexecuted_evidence ... ok
+
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.13s
+
+   Doc-tests qboot_model
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

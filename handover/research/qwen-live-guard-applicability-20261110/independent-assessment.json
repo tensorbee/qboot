@@ -1,0 +1,13 @@
+{
+  "result": "Stopped unreviewed; no whole-feature or guard-stage success.",
+  "historical_setup_http_attempts": 19,
+  "fresh_guard_http_attempts": 3,
+  "fresh_author": "Deterministic admission passed, one output.",
+  "faithfulness_critic": "One empty findings response admitted.",
+  "gaps_critic": "Invented a nonliteral JSON contradiction and conflated later fixture qualification with relevance. Preserve original major severity, raw clipped claim and both original evidence fragments.",
+  "retry": "Complete request 6448 estimated input tokens; blocked before HTTP at unchanged 6000 cap. Zero second output; no budget reset.",
+  "meaning_checks_reached": 0,
+  "all_621_sources_match": true,
+  "model_allocation_released": true,
+  "next": "Clarify relevance versus fixture/proof review in the fixed guard-only guide. Do not alter the failed record or manually fix its candidate/findings."
+}

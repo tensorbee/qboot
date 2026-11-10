@@ -1,0 +1,150 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "qboot/feature_guard_findings.schema.json",
+  "title": "Guard relevance review",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "lens",
+    "findings"
+  ],
+  "properties": {
+    "lens": {
+      "enum": [
+        "faithfulness",
+        "gaps",
+        "scope",
+        "testability",
+        "prose"
+      ]
+    },
+    "findings": {
+      "type": "array",
+      "maxItems": 20,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "severity",
+          "claim",
+          "evidence"
+        ],
+        "properties": {
+          "severity": {
+            "enum": [
+              "blocking",
+              "major",
+              "minor"
+            ]
+          },
+          "claim": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 300
+          },
+          "evidence": {
+            "oneOf": [
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "kind",
+                  "doc",
+                  "excerpt"
+                ],
+                "properties": {
+                  "kind": {
+                    "const": "excerpt"
+                  },
+                  "doc": {
+                    "type": "string",
+                    "maxLength": 120
+                  },
+                  "excerpt": {
+                    "type": "string",
+                    "maxLength": 200,
+                    "description": "Exact candidate text, at least 8 characters; preserve case. For short defects include adjacent words."
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "kind",
+                  "excerpt",
+                  "against"
+                ],
+                "properties": {
+                  "kind": {
+                    "const": "contradiction"
+                  },
+                  "excerpt": {
+                    "type": "string",
+                    "maxLength": 200
+                  },
+                  "against": {
+                    "description": "Exact candidate/source text or active ID.",
+                    "type": "string",
+                    "maxLength": 200
+                  }
+                }
+              }
+            ]
+          },
+          "fix": {
+            "type": "string",
+            "maxLength": 300
+          },
+          "question_for_user": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "question",
+              "why",
+              "options",
+              "proposed_default",
+              "recommendation_reason"
+            ],
+            "properties": {
+              "question": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 300
+              },
+              "why": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 300,
+                "description": "Decision impact, in plain English."
+              },
+              "proposed_default": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 300,
+                "description": "Exact offered option; the operator has not answered."
+              },
+              "options": {
+                "type": "array",
+                "minItems": 2,
+                "maxItems": 6,
+                "uniqueItems": true,
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 300
+                }
+              },
+              "recommendation_reason": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 300,
+                "description": "Why this option fits this project; separate from impact."
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

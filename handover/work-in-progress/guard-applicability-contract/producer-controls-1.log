@@ -1,0 +1,36 @@
+   Compiling qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+error[E0599]: no method named `retained_guard_applicability` found for struct `GuardApplicabilityInputs<'surface, 'classified, 'inputs, 'tasks, 'design, 'packet, 'story, 'project>` in the current scope
+   --> crates/qboot-core/tests/feature_assurance_classifications/guard_producer.rs:156:10
+    |
+155 | /     guard
+156 | |         .retained_guard_applicability(run, hash)
+    | |         -^^^^^^^^^^^^^^^^^^^^^^^^^^^^ method not found in `GuardApplicabilityInputs<'_, '_, '_, '_, '_, '_, '_, '_>`
+    | |_________|
+    |
+
+error[E0599]: no method named `retained_guard_applicability` found for struct `GuardApplicabilityInputs<'surface, 'classified, 'inputs, 'tasks, 'design, 'packet, 'story, 'project>` in the current scope
+   --> crates/qboot-core/tests/feature_assurance_classifications/guard_producer.rs:178:18
+    |
+177 | /             guard
+178 | |                 .retained_guard_applicability(run, &changed_hash)
+    | |                 -^^^^^^^^^^^^^^^^^^^^^^^^^^^^ method not found in `GuardApplicabilityInputs<'_, '_, '_, '_, '_, '_, '_, '_>`
+    | |_________________|
+    |
+
+error[E0599]: no method named `retained_guard_applicability` found for struct `GuardApplicabilityInputs<'surface, 'classified, 'inputs, 'tasks, 'design, 'packet, 'story, 'project>` in the current scope
+   --> crates/qboot-core/tests/feature_assurance_classifications/guard_producer.rs:186:19
+    |
+186 |     assert!(guard.retained_guard_applicability(run, hash).is_err());
+    |                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ method not found in `GuardApplicabilityInputs<'_, '_, '_, '_, '_, '_, '_, '_>`
+
+error[E0599]: no method named `retained_guard_applicability` found for struct `GuardApplicabilityInputs<'surface, 'classified, 'inputs, 'tasks, 'design, 'packet, 'story, 'project>` in the current scope
+   --> crates/qboot-core/tests/feature_assurance_classifications/guard_producer.rs:193:10
+    |
+192 | /     guard
+193 | |         .retained_guard_applicability(run, hash)
+    | |         -^^^^^^^^^^^^^^^^^^^^^^^^^^^^ method not found in `GuardApplicabilityInputs<'_, '_, '_, '_, '_, '_, '_, '_>`
+    | |_________|
+    |
+
+For more information about this error, try `rustc --explain E0599`.
+error: could not compile `qboot-core` (test "feature_assurance_classifications") due to 4 previous errors

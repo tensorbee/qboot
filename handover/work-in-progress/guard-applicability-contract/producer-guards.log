@@ -1,0 +1,34 @@
+   Compiling qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+   Compiling qboot-testkit v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-testkit)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 13.97s
+     Running tests/feature_assurance_classifications.rs (target/debug/deps/feature_assurance_classifications-bc8ed3e7f2db5415)
+
+running 7 tests
+test guard_producer::guard_review_scopes_require_frozen_sources_without_execution_authority ... ok
+
+thread 'guard_producer::invalid_guard_review_evidence_exhausts_without_author_repair_or_acceptance' (15499773) panicked at crates/qboot-core/tests/feature_assurance_classifications/guard_producer.rs:339:5:
+assertion `left == right` failed
+  left: 20
+ right: 21
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+test guard_producer::invalid_guard_review_evidence_exhausts_without_author_repair_or_acceptance ... FAILED
+test guard_producer::guard_meaning_uncertainty_cannot_pass_empty_blind_reviews ... ok
+test guard_producer::one_guard_proposal_has_complete_sources_blind_reviews_and_field_meanings ... ok
+test guard_producer::guard_source_mode_changes_during_author_critic_or_meaning_stop_publication has been running for over 60 seconds
+
+thread 'guard_producer::uncertain_guard_question_has_separate_option_and_prose_reviews_without_an_answer' (15501414) panicked at crates/qboot-core/tests/feature_assurance_classifications/guard_producer.rs:384:75:
+called `Result::unwrap()` on an `Err` value: Refused("split question review must retain both stage roles and schemas")
+test guard_producer::uncertain_guard_question_has_separate_option_and_prose_reviews_without_an_answer ... FAILED
+test guard_producer::retained_guard_records_reject_rehashed_meaning_source_and_call_substitutions has been running for over 60 seconds
+test guard_producer::guard_source_mode_changes_during_author_critic_or_meaning_stop_publication ... ok
+test guard_producer::retained_guard_records_reject_rehashed_meaning_source_and_call_substitutions ... ok
+
+failures:
+
+failures:
+    guard_producer::invalid_guard_review_evidence_exhausts_without_author_repair_or_acceptance
+    guard_producer::uncertain_guard_question_has_separate_option_and_prose_reviews_without_an_answer
+
+test result: FAILED. 5 passed; 2 failed; 0 ignored; 0 measured; 48 filtered out; finished in 147.64s
+
+error: test failed, to rerun pass `-p qboot-core --test feature_assurance_classifications`

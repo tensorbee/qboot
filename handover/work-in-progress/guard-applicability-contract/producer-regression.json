@@ -1,0 +1,14 @@
+{
+  "scope": "Schema and classification regression before developer guard trial-mode/spec addition and cargo fmt. No complete app/native or whole-feature qualification.",
+  "schema_controls": 2,
+  "schema_regressions": 16,
+  "classification_integrations": 55,
+  "classification_elapsed_s": 559.525717875018,
+  "classification_log_sha256": "950b2b70603b6a1c8507ffdfa36be4f3fed3f1d83bcd0569d8e95e66a958ba7d",
+  "failures": 0,
+  "preserved_invalid_retry_capture": "question-budget-capture-1",
+  "corrected_question_control": "question-budget-capture-2.log",
+  "full_current_source_ci_native": false,
+  "live_guard_stage": "running; not yet assessed",
+  "M11_complete": false
+}

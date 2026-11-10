@@ -1,4 +1,38 @@
-# M11 current state — 9 November 2026
+# M11 current state — 10 November 2026
+
+The private guard applicability producer passes [focused validation](work-in-progress/guard-applicability-contract/producer-focused-validation.json)
+on 955 source/config/fixture inputs. It implements a borrowed original guard focus,
+one author, five mandatory blind lenses, four independent meanings, separate option/
+prose review for each owner question, bounded retries and strict private reopening.
+No guard executes or gains coverage/promotion/plan authority. Three actual source
+faults fail runtime controls and restore exact bytes; seven restored controls pass.
+
+The final current-source pass includes 89 model tests, seven guard controls, nine
+legacy assurance and 19 task integrations, nine test-kit tests, strict workspace
+lint, dispatcher bound, schema/binding audit, TypeScript/lint/format and 61 UI tests.
+All 20 Sources browser checks pass after ten images / twenty RGB bands were
+independently reviewed as hash-label changes; assertions/masks/tolerances stay fixed.
+The earlier full 55-classification pass predates the final guard-only guide compaction.
+Its seven affected guard controls were renewed. Prior failed runs are preserved.
+
+Nine Qwen coding helpers are accepted. One final compact-guide relevance case passes
+ten actual Qwen calls without repair (5,884 estimated / 4,477 actual prompt maximum),
+with 621 unchanged source inputs. Nineteen historical parent/classification responses
+are labelled setup fixtures, not fresh review or whole-feature/budget qualification.
+The separate false-proof negative remains a failed semantic calibration: Qwen blames
+a reason defect on status and invents registry text from engine metadata. Citation
+admission rejects it and the 6,042-token retry stops before HTTP. No finding,
+severity or candidate is manually fixed. See the [next meaning unit](work-in-progress/guard-applicability-contract/meaning-followup.md).
+
+M11 remains open, generation/typed activation off, original SMTP pilot stopped.
+No operator decision is pending. Full current CI/native/whole-feature qualification
+is not claimed; last full CI/native source remains 331fa32. Continue with source
+attribution and field independence, then complete applicability composition,
+fixture meaning/promotion/proof, verification variants, confined general compilation,
+exact plans/execution/sprint review/close, typed knowledge and whole-feature/platform
+qualification. Local commits are authorized; no push, merge, tag or new transfer
+bundle. The owned QA environment is removed (26,235,041 ordinary bytes; physical
+reclaim unmeasured). No confirmed obsolete qboot Docker/worktree candidate exists.
 
 M11 is **open**. Generation/typed activation is **off** and the original SMTP
 pilot remains **stopped**. No operator decision is pending. Local commits are
@@ -27,7 +61,7 @@ remain unchanged. Eleven actual mutations are caught with exact source restorati
 three earlier non-killing replay trials remain preserved and are not counted.
 
 Two Qwen coding contributions match their raw responses with formatting only and
-now pass focused qualification; accepted helpers total **eight**. The eligible-ID
+passed that focused qualification; that historical checkpoint counted **eight** helpers. The eligible-ID
 helper failed its original two attempts and contributed no code. Live Qwen review
 reliability remains insufficient: a grammar-constrained refusal correctly leaves
 the original draft unreviewed; the separate fresh classifier trial stops on
@@ -35,10 +69,9 @@ nonliteral evidence and an oversized correction retry. No complete five-review,
 fresh-parent, successful repair or whole-feature result is claimed for that trial.
 Raw calls, source archives, failures and independent assessments are retained.
 
-Next: [guard applicability contract](work-in-progress/guard-applicability-contract/README.md),
-then actual author/review/meaning/retained-record production and complete per-task
-assurance composition. The next schema/tests are prepared outside production
-source, not installed. Fixture meaning/promotion, documentary verification,
+Next: finish private guard producer validation, then refine source authority and
+field independence against the preserved meaning counterexamples. Complete per-task
+assurance composition, fixture meaning/promotion, documentary verification,
 confined general execution, exact plan approval, sprint execution/review/closure,
 typed knowledge synthesis and whole-feature/platform qualification remain.
 

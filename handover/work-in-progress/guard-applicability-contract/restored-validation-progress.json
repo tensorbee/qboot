@@ -1,0 +1,12 @@
+[
+  {
+    "step": "restored-selection-green",
+    "exit": 0,
+    "elapsed_s": 33.49461641701055
+  },
+  {
+    "step": "restored-guard-engine-green",
+    "exit": 0,
+    "elapsed_s": 155.42699904102483
+  }
+]

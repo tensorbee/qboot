@@ -1,0 +1,25 @@
+{
+  "call_id": "01M71BZSBKS5J0WDYG12Z526FE",
+  "candidate": {
+    "edits": [
+      {
+        "path": "crates/qboot-core/src/feature_design/proposal/tasks/retained/assurance/proposal/classification/surface/guard/applicability/selection.rs",
+        "replacements": [
+          {
+            "new": "pub(super) fn check_selection(\n    value: &Value,\n    definition: &Value,\n    definition_hash: &Value,\n) -> Vec<SemanticIssue> {\n    let mut issues = Vec::new();\n    if text(value, \"guard_id\") != text(definition, \"id\") {\n        issues.push(issue(\"guard_id\", \"guard_id must match the definition id.\"));\n    }\n    if value[\"definition_sha256\"] != *definition_hash {\n        issues.push(issue(\n            \"definition_sha256\",\n            \"definition_sha256 must match the supplied canonical definition hash.\",\n        ));\n    }\n    let status = text(value, \"applicability\");\n    let traces = array(value, \"traces\");\n    let questions = array(value, \"questions\");\n    let reason = text(value, \"reason\");\n    if reason.trim().is_empty() {\n        issues.push(issue(\"reason\", \"reason must contain non-whitespace text.\"));\n    }\n    let definition_traces = array(definition, \"traces\");\n    for trace in traces {\n        if !definition_traces.iter().any(|t| t == trace) {\n            issues.push(issue(\n                \"traces\",\n                \"every candidate trace must appear in the definition traces.\",\n            ));\n            break;\n        }\n    }\n    match status {\n        \"applicable\" => {\n            if traces.is_empty() {\n                issues.push(issue(\n                    \"traces\",\n                    \"applicable requires nonempty traces.\",\n                ));\n            }\n            if !questions.is_empty() {\n                issues.push(issue(\n                    \"questions\",\n                    \"applicable requires zero questions.\",\n                ));\n            }\n        }\n        \"not_applicable\" => {\n            if !traces.is_empty() {\n                issues.push(issue(\n                    \"traces\",\n                    \"not_applicable requires zero traces.\",\n                ));\n            }\n            if !questions.is_empty() {\n                issues.push(issue(\n                    \"questions\",\n                    \"not_applicable requires zero questions.\",\n                ));\n            }\n        }\n        \"uncertain\" => {\n            if !traces.is_empty() {\n                issues.push(issue(\n                    \"traces\",\n                    \"uncertain requires zero traces.\",\n                ));\n            }\n            if questions.len() != 1 {\n                issues.push(issue(\n                    \"questions\",\n                    \"uncertain requires exactly one question.\",\n                ));\n            }\n        }\n        _ => {\n            issues.push(issue(\n                \"applicability\",\n                \"applicability must be applicable, not_applicable or uncertain.\",\n            ));\n        }\n    }\n    issues\n}",
+            "old": "pub(super) fn check_selection(\n    _value: &Value,\n    _definition: &Value,\n    _definition_hash: &Value,\n) -> Vec<SemanticIssue> {\n    Vec::new()\n}"
+          }
+        ],
+        "source_sha256": "ffc95df92c2cb4e62f218aa177b29d314c74207df17bd3c9d444baa2235508ed"
+      }
+    ]
+  },
+  "output_attempts": 1,
+  "scope": "Developer-scoped JSON coding response only. Not Engine plan execution, reviewed acceptance or authority. Primary review and frozen tests still required.",
+  "transport_retries": 0,
+  "usage": {
+    "completion_tokens": 845,
+    "estimated": false,
+    "prompt_tokens": 2175
+  }
+}

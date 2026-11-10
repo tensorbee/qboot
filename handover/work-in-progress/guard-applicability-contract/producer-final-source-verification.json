@@ -1,0 +1,17 @@
+{
+  "inputs": 955,
+  "all_code_config_and_nonbaseline_fixtures_match": true,
+  "only_deltas": [
+    "app/e2e/__screenshots__/sources.spec.ts/source-docx-large.png",
+    "app/e2e/__screenshots__/sources.spec.ts/source-docx-small.png",
+    "app/e2e/__screenshots__/sources.spec.ts/source-managed-history-small.png",
+    "app/e2e/__screenshots__/sources.spec.ts/source-partial-small.png",
+    "app/e2e/__screenshots__/sources.spec.ts/source-pdf-large.png",
+    "app/e2e/__screenshots__/sources.spec.ts/source-pdf-small.png",
+    "app/e2e/__screenshots__/sources.spec.ts/source-readonly-large.png",
+    "app/e2e/__screenshots__/sources.spec.ts/source-readonly-small.png",
+    "app/e2e/__screenshots__/sources.spec.ts/source-scan-large.png",
+    "app/e2e/__screenshots__/sources.spec.ts/source-scan-small.png"
+  ],
+  "delta_basis": "Ten independently reviewed hash-label PNGs, followed by clean 20-check browser pass. All application assertions/masks/tolerances unchanged."
+}

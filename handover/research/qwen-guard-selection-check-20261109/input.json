@@ -1,0 +1,46 @@
+{
+  "scope_id": "developer-guard-selection-check-only",
+  "system": "You implement one small task so that its frozen tests pass and the project's checks\nstay green.\n\n- Implement exactly the contract; do not change signatures.\n- Never edit test files. They are fixed. Omit frozen test files from the output\n  entirely, even if you would return their contents unchanged.\n- Handle the error cases the contract names; no `unwrap`, `TODO` or placeholder code.\n- Only touch files listed in the task card.\n- Return complete contents only for implementation files you are authorised to\n  change, not patches, and a one-line `summary`.\n- `files` is a JSON array of objects with `path` and `content`, never a map keyed\n  by filename. Do not echo read-only files from the input.\n\nOutput one JSON object matching the schema. No other text.\nDeveloper-scoped control: use the production exact-edit protocol below, without qboot plan or execution authority.\n\nThe engine selected the approved exact-edit protocol for this task. This overrides the default whole-file-only output instruction for scoped existing files: use edits with path, source_sha256 and exact old/new replacements. Full-file outputs remain available for declared new files. Follow the pinned literal scope and schema; never return a scoped file in files.",
+  "scope": {
+    "path": "crates/qboot-core/src/feature_design/proposal/tasks/retained/assurance/proposal/classification/surface/guard/applicability/selection.rs",
+    "source_sha256": "ffc95df92c2cb4e62f218aa177b29d314c74207df17bd3c9d444baa2235508ed",
+    "old": "pub(super) fn check_selection(\n    _value: &Value,\n    _definition: &Value,\n    _definition_hash: &Value,\n) -> Vec<SemanticIssue> {\n    Vec::new()\n}",
+    "utf8_byte_offset": 86
+  },
+  "task": {
+    "id": "developer-guard-selection-check-only",
+    "goal": "Implement only check_selection for captured guard fields; caller retains full schema/provenance/question validation and freshness.",
+    "contract": [
+      "Replace only the supplied function with one exact edits/replacements entry, no files/dispute or other code. Retain function name, visibility and argument/return types; leading underscores on argument bindings may be removed.",
+      "Candidate guard_id must equal definition.id; candidate definition_sha256 must equal the supplied canonical definition_hash Value. Every candidate trace must appear exactly in definition.traces. Do not compute a checker/registry hash or select new IDs.",
+      "applicable requires nonempty traces and zero questions; not_applicable requires zero traces/questions; uncertain requires zero traces and exactly one question; unknown statuses fail. Reject a blank/whitespace reason. Return clear issues for every detected defect, else empty Vec.",
+      "Use existing issue, array and text helpers shown below. No new imports/dependencies/unwrap/expect, I/O, model calls, mutations, authority or source rebasing. The caller validates the full schema, active requirement IDs, source citations and question framing separately; do not inspect citation/question subfields here."
+    ],
+    "scope": {
+      "path": "crates/qboot-core/src/feature_design/proposal/tasks/retained/assurance/proposal/classification/surface/guard/applicability/selection.rs",
+      "source_sha256": "ffc95df92c2cb4e62f218aa177b29d314c74207df17bd3c9d444baa2235508ed",
+      "old": "pub(super) fn check_selection(\n    _value: &Value,\n    _definition: &Value,\n    _definition_hash: &Value,\n) -> Vec<SemanticIssue> {\n    Vec::new()\n}",
+      "utf8_byte_offset": 86
+    },
+    "module": "use super::* supplies serde_json::Value, SemanticIssue and the shown helpers. Three inputs are immutable Value references.",
+    "frozen_tests": {
+      "path": "crates/qboot-core/src/feature_design/proposal/tasks/retained/assurance/proposal/classification/surface/guard/applicability/selection_tests.rs",
+      "sha256": "caf5765bb0331778328314507808b827e69bc4aa4d2343c98d6868ac59c0413d",
+      "source": "//! Synthetic field controls; real source/provenance bindings are checked by Engine integration.\nuse super::*;\n#[test]\nfn selected_guard_fields_cannot_borrow_identity_scope_or_status() {\n    let definition = serde_json::json!({\"id\":\"arithmetic-contract\",\"traces\":[\"R-CON-001\"]});\n    let hash = serde_json::json!(\"b\".repeat(64));\n    let base = serde_json::json!({\"guard_id\":\"arithmetic-contract\",\"definition_sha256\":hash,\n        \"applicability\":\"applicable\",\"traces\":[\"R-CON-001\"],\"reason\":\"The declared guard covers this path.\",\"questions\":[]});\n    let check = |value: &Value| check_selection(value, &definition, &hash);\n    assert!(check(&base).is_empty());\n    let mut wrong = base.clone();\n    wrong[\"guard_id\"] = serde_json::json!(\"another-guard\");\n    assert!(\n        !check(&wrong).is_empty(),\n        \"Do not borrow another selected guard.\"\n    );\n    let mut no = base.clone();\n    no[\"applicability\"] = serde_json::json!(\"not_applicable\");\n    no[\"traces\"] = serde_json::json!([]);\n    assert!(check(&no).is_empty());\n    let mut uncertain = no.clone();\n    uncertain[\"applicability\"] = serde_json::json!(\"uncertain\");\n    uncertain[\"questions\"] =\n        serde_json::json!([{\"question\":\"A framed question is validated by the caller.\"}]);\n    assert!(check(&uncertain).is_empty());\n    for (field, value) in [\n        (\"definition_sha256\", serde_json::json!(\"a\".repeat(64))),\n        (\"traces\", serde_json::json!([])),\n        (\"traces\", serde_json::json!([\"R-CON-999\"])),\n        (\"reason\", serde_json::json!(\"   \")),\n        (\"questions\", serde_json::json!([{}])),\n    ] {\n        let mut invalid = base.clone();\n        invalid[field] = value;\n        assert!(!check(&invalid).is_empty(), \"Reject invalid {field}.\");\n    }\n    for status in [\"not_applicable\", \"uncertain\", \"invented\"] {\n        let mut invalid = base.clone();\n        invalid[\"applicability\"] = serde_json::json!(status);\n        assert!(!check(&invalid).is_empty(), \"Reject incompatible {status}.\");\n    }\n    let mut no_question = uncertain.clone();\n    no_question[\"questions\"] = serde_json::json!([]);\n    assert!(!check(&no_question).is_empty());\n    let mut extra = uncertain;\n    extra[\"questions\"] = serde_json::json!([{}, {}]);\n    assert!(!check(&extra).is_empty());\n}\n"
+    },
+    "read_only_witnesses": [
+      {
+        "path": "crates/qboot-core/src/feature_design/proposal.rs",
+        "sha256": "8f4bf0fa3e79700e167405995e9138e0154384a3951b183e93f59b160d6b57ed",
+        "text": "fn issue(path: impl Into<String>, message: impl Into<String>) -> SemanticIssue {\n    SemanticIssue {\n        code: \"feature_design.invalid\".into(),\n        path: path.into(),\n        message: message.into(),\n    }\n}\nfn array<'a>(v: &'a Value, field: &str) -> &'a [Value] {\n    v[field].as_array().map_or(&[], Vec::as_slice)\n}\nfn text<'a>(v: &'a Value, field: &str) -> &'a str {\n    v[field].as_str().unwrap_or_default()\n}\n"
+      },
+      {
+        "path": "spec/16-sprint-execution.md",
+        "sha256": "2f16d21328a5c07dfb1e2966e6393a6976fef6bf17afa9834891820795168975",
+        "text": "### Mechanical guard applicability proposal contract\n\nFor one existing borrowed guard focus, a guard relevance candidate identifies the\nexact selected guard_id and its canonical definition_sha256. This definition hash\nis distinct from registry-file or checker-file hashes. Candidate fields are only\nidentity, applicability, traces, reason, citations and questions; proof, coverage,\npromotion, approval and execution fields are forbidden. The captured original\nsources and selected guard remain immutable; freshness checks are separate and\nmandatory before any later model call or publication.\n\nApplicable requires nonempty distinct active requirement traces declared by this\nexact guard, with no question. Not applicable requires no selected traces or\nquestion. Uncertain requires no selected traces and exactly one complete operator\nquestion with useful options, an exact proposed recommendation and its reason;\nfree-text answers remain available and no answer is chosen. The reason must contain\nnon-whitespace text. Citations use exact visible source versions, approved/observed\nbases and literal quotations. Unknown identities, substituted definition/checker\nhashes, inactive/undeclared traces and malformed questions fail admission.\n\nA mechanical check against captured inputs is not a reviewed applicability result.\nIt grants no skill/guard selection, mandatory-duty waiver, coverage, fixture\nmeaning, executable proof, promotion, plan approval or execution. Independent\nmeaning/review, complete obligation composition and original-source freshness\nremain required by the surrounding workflow.\n"
+      }
+    ],
+    "red": "selection-runtime-red.log: the stub permits another guard identity. Original full Engine binding test is also frozen; the narrower unit is synthetic field control, not provenance acceptance.",
+    "qualification": "Developer-scoped helper, not qboot-generated task/plan execution. Two original output attempts; previous oversized whole-checker packet produced zero model outputs."
+  }
+}

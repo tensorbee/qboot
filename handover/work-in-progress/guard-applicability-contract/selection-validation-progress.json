@@ -1,0 +1,17 @@
+[
+  {
+    "step": "selection-green",
+    "exit": 0,
+    "elapsed_s": 31.839333166979486
+  },
+  {
+    "step": "guard-engine-green",
+    "exit": 0,
+    "elapsed_s": 201.4710355839925
+  },
+  {
+    "step": "core-model-strict-lint",
+    "exit": 0,
+    "elapsed_s": 77.65023670799565
+  }
+]

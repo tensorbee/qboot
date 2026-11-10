@@ -5,7 +5,8 @@ use crate::planning::artifacts::TaskCards;
 mod model_inputs;
 mod retained;
 pub use retained::{
-    AssuranceClassificationProposal, GuardFocusInputs, RetainedClassifications,
+    AssuranceClassificationProposal, GuardApplicabilityInputs, GuardApplicabilityProposal,
+    GuardFocusInputs, RetainedClassifications, RetainedGuardApplicability,
     RetainedSkillApplicability, SkillApplicabilityInputs, SkillApplicabilityProposal,
     SurfaceAssuranceInputs,
 };

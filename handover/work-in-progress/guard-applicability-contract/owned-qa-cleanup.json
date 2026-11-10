@@ -1,0 +1,6 @@
+{
+  "removed": "/private/tmp/qboot-guard-qa-20261110.tetjcsni",
+  "ordinary_file_bytes_removed": 26235041,
+  "physical_reclaim_measured": false,
+  "preserved": "All original/raw evidence, source archives, active worktree/build, stopped pilot, transfer bundle and other-project Docker resources."
+}

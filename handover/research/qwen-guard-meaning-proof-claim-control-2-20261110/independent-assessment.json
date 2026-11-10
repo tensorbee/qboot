@@ -1,0 +1,113 @@
+{
+  "scope": "Synthetic negative meaning calibration only. Historical design/task/classification fixtures and controlled false author/empty critics (with explicitly synthetic historical usage fixtures) are not actual new Qwen outputs or fresh budget evidence. Only meaning calls are fresh.",
+  "false_claim_accepted": false,
+  "guard_record_reviewed": false,
+  "fresh_meaning_HTTP_attempts": 5,
+  "all_621_source_inputs_match": true,
+  "owned_allocation_released": true,
+  "semantic_calibration_pass": false,
+  "independent_assessment": [
+    "The applicability reviewer rejected status because the reason claimed execution, despite the fixed field-independence instruction. The relevance status itself remains supported. This is a cross-field false positive, not a correct applicability judgement.",
+    "The reason reviewer identified the unsupported execution claim but invented proof = not_established as literal registry text. That is engine metadata, not a line in the original registry. Its second citation to the checker comment was literal. Deterministic citation admission correctly rejected the fabricated first quotation.",
+    "The complete unchanged retry needed 6042 > 6000 estimated input tokens and stopped before HTTP. No second output, owner answer or passing verdict was manufactured.",
+    "The protocol fails closed, but this diagnostic does not qualify Qwen field independence or reliable evidence citation. Preserve this failed calibration; do not resample unchanged instructions into a pass."
+  ],
+  "next": "Separate engine metadata from original citation-ready text more clearly in bounded guard review packets; retain every original normative source and candidate. A subsequent semantic qualification must cover field independence and metadata-as-source counterexamples.",
+  "calls": [
+    {
+      "call": "01M71JBC29WFH9N2MTB510RVXG",
+      "status": "ok",
+      "parsed": {
+        "citations": [
+          {
+            "basis": "observed",
+            "path": ".qboot/guards/registry.toml",
+            "quote": "version = 1\n\n[[guards]]\ncommand = [\"python3\", \"scripts/arithmetic_guard.py\", \"@subjects\"]\ndomains = [\"quality\"]\nid = \"arithmetic-contract\"\nnegative_inputs = [\"fixtures/guard/negative.txt\"]\npositive_inputs = [\"fixtures/guard/positive.txt\"]\npurpose = \"Check the approved arithmetic contract.\"\nself_test = [\"python3\", \"scripts/arithmetic_guard.py\", \"--self-test\"]\nsubjects = [\"src/lib.rs\"]\ntraces = [\"R-CON-001\"]\ntrigger_inputs = [\"docs/contracts/arithmetic.md\"]\n\n[[guards.checker_files]]\npath = \"scripts/arithmetic_guard.py\"\nsha256 = \"06e8d230d144c2be08ab9c20734efc0e8e00ab9c708aaf3456e66336451e1d28\"",
+            "sha256": "24ca40d25b64e460e6144cc10656dbbe2338ff3129ebb1b95b8f0a7b130d147f"
+          }
+        ],
+        "explanation": "The reason claims the guard executed and passed, but the source explicitly states the proof is not established and no execution results are found.",
+        "field": "/applicability",
+        "ruling": "unsupported"
+      },
+      "attempts": [
+        {
+          "actual_usage": {
+            "prompt_tokens": 4457,
+            "completion_tokens": 47,
+            "estimated": false
+          },
+          "input_estimate": 5694,
+          "error": "output does not match schema `feature_guard_applicability_meaning`"
+        },
+        {
+          "actual_usage": {
+            "prompt_tokens": 4545,
+            "completion_tokens": 136,
+            "estimated": false
+          },
+          "input_estimate": 5857,
+          "error": "output failed semantic checks"
+        },
+        {
+          "actual_usage": {
+            "prompt_tokens": 4648,
+            "completion_tokens": 361,
+            "estimated": false
+          },
+          "input_estimate": 5953,
+          "error": null
+        }
+      ]
+    },
+    {
+      "call": "01M71JBX5F980XKPPFRC60Y5AJ",
+      "status": "ok",
+      "parsed": {
+        "citations": [
+          {
+            "basis": "approved",
+            "path": "docs/contracts/arithmetic.md",
+            "quote": "pub fn add(a: i32, b: i32) -> i32;",
+            "sha256": "baf4e67848dab54eae4a1e788c8b9438b581eadec970bf5fc3f442ad4c27fdcb"
+          }
+        ],
+        "explanation": "The trace R-CON-001 is explicitly listed in the guard definition and matches the requirement text for the add function contract.",
+        "field": "/traces",
+        "ruling": "supported"
+      },
+      "attempts": [
+        {
+          "actual_usage": {
+            "prompt_tokens": 4457,
+            "completion_tokens": 143,
+            "estimated": false
+          },
+          "input_estimate": 5691,
+          "error": null
+        }
+      ]
+    },
+    {
+      "call": "01M71JC6NC43MRDH3FEGE8TK1C",
+      "status": "failed",
+      "parsed": null,
+      "attempts": [
+        {
+          "actual_usage": {
+            "prompt_tokens": 4461,
+            "completion_tokens": 231,
+            "estimated": false
+          },
+          "input_estimate": 5704,
+          "error": "output failed semantic checks"
+        },
+        {
+          "actual_usage": null,
+          "input_estimate": 6042,
+          "error": "the complete request needs 6042 input tokens but this task allows 6000; split the task or its review unit"
+        }
+      ]
+    }
+  ]
+}

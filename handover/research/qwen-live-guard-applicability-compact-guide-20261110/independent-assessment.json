@@ -1,0 +1,252 @@
+{
+  "scope": "One final compact-guide guard relevance case. Nineteen historical parent/classification responses are setup fixtures, not fresh reviews or whole-feature/budget qualification. No guard execution or promotion.",
+  "actual_guard_calls": 10,
+  "author_outputs": 1,
+  "blind_reviews": 5,
+  "supported_meanings": 4,
+  "repairs": 0,
+  "max_complete_input_estimate": 5884,
+  "max_actual_prompt_tokens": 4477,
+  "all_621_source_inputs_match": true,
+  "allocation_released": true,
+  "independent_review": "Identity/definition, declared active trace, whole task and src/lib.rs match the original observed/approved sources. The reason claims relevance, not fixture correctness or executed enforcement. Literal citations match their original source versions. No generated value, finding or severity was manually repaired.",
+  "negative_calibration": "Still failed on field independence and metadata-as-source; this easy positive does not clear those failures.",
+  "Qwen_code_helpers_unchanged": 9,
+  "M11_complete": false,
+  "calls": [
+    {
+      "role": "assurance-guard-planner",
+      "call_id": "01M71KZP6CRMQK2Z7ZBCEKDKM2",
+      "path": "project/.qboot/log/calls/20261110T021823-assurance-guard-planner-01M71KZP6CRMQK2Z7ZBCEKDKM2.json",
+      "sha256": "1809b8032f089233c506eac92741c1f27a9ee201e82af5d5206e525fada97c27",
+      "estimated_input": 5714,
+      "actual_usage": {
+        "prompt_tokens": 4103,
+        "completion_tokens": 402,
+        "estimated": false
+      },
+      "parsed": {
+        "applicability": "applicable",
+        "citations": [
+          {
+            "basis": "approved",
+            "path": "docs/contracts/arithmetic.md",
+            "quote": "pub fn add(a: i32, b: i32) -> i32;",
+            "sha256": "baf4e67848dab54eae4a1e788c8b9438b581eadec970bf5fc3f442ad4c27fdcb"
+          },
+          {
+            "basis": "observed",
+            "path": "src/lib.rs",
+            "quote": "pub fn add(a: i32, b: i32) -> i32 { a + b }",
+            "sha256": "a33db20869249b28af01c8e0cde00b70a603f5aa4bb715aae2044b84dbdd9c8e"
+          }
+        ],
+        "definition_sha256": "9b87a898dae32ff6c2830a84d02af7485e39ef8bbc53004eeecaee5e26c83b6d",
+        "guard_id": "arithmetic-contract",
+        "questions": [],
+        "reason": "Guard traces R-CON-001, which is active and required by the planned path src/lib.rs implementing the add function contract.",
+        "traces": [
+          "R-CON-001"
+        ]
+      }
+    },
+    {
+      "role": "assurance-guard-reviewer",
+      "call_id": "01M71M03QCGHQGEDC1H6RF5TVV",
+      "path": "project/.qboot/log/calls/20261110T021837-assurance-guard-reviewer-01M71M03QCGHQGEDC1H6RF5TVV.json",
+      "sha256": "db38580ed299533520569cb5854a1bef3b6632af682c3382a2484c24bf7ed688",
+      "estimated_input": 5874,
+      "actual_usage": {
+        "prompt_tokens": 4437,
+        "completion_tokens": 21,
+        "estimated": false
+      },
+      "parsed": {
+        "findings": [],
+        "lens": "faithfulness"
+      }
+    },
+    {
+      "role": "assurance-guard-reviewer",
+      "call_id": "01M71M0AZ0D9SVPDJZDGRY9TPH",
+      "path": "project/.qboot/log/calls/20261110T021845-assurance-guard-reviewer-01M71M0AZ0D9SVPDJZDGRY9TPH.json",
+      "sha256": "01d63bf379e79129663d16fa06f8335f03334dc2ab41ce82f62ea44dd0e0ed29",
+      "estimated_input": 5876,
+      "actual_usage": {
+        "prompt_tokens": 4438,
+        "completion_tokens": 21,
+        "estimated": false
+      },
+      "parsed": {
+        "findings": [],
+        "lens": "gaps"
+      }
+    },
+    {
+      "role": "assurance-guard-reviewer",
+      "call_id": "01M71M0JQ81XDBX3077DB0PSXR",
+      "path": "project/.qboot/log/calls/20261110T021853-assurance-guard-reviewer-01M71M0JQ81XDBX3077DB0PSXR.json",
+      "sha256": "dd4198c1f7d870eb89038cde323d058482519b4b28aa537b2cfd2c550518bbc1",
+      "estimated_input": 5884,
+      "actual_usage": {
+        "prompt_tokens": 4446,
+        "completion_tokens": 20,
+        "estimated": false
+      },
+      "parsed": {
+        "findings": [],
+        "lens": "scope"
+      }
+    },
+    {
+      "role": "assurance-guard-reviewer",
+      "call_id": "01M71M0TT6G5AB1X6P4Q4BPG5N",
+      "path": "project/.qboot/log/calls/20261110T021901-assurance-guard-reviewer-01M71M0TT6G5AB1X6P4Q4BPG5N.json",
+      "sha256": "d7b91e39680786d62870ddb8173d9ce331801087988f7b9cedc471c0de28b19d",
+      "estimated_input": 5879,
+      "actual_usage": {
+        "prompt_tokens": 4439,
+        "completion_tokens": 21,
+        "estimated": false
+      },
+      "parsed": {
+        "findings": [],
+        "lens": "testability"
+      }
+    },
+    {
+      "role": "assurance-guard-reviewer",
+      "call_id": "01M71M131MENWAGP14W8CAC3GT",
+      "path": "project/.qboot/log/calls/20261110T021909-assurance-guard-reviewer-01M71M131MENWAGP14W8CAC3GT.json",
+      "sha256": "03de7844755af9ecde97a8a2d7a6a87c244ea53d14d871540c7754a7b2023163",
+      "estimated_input": 5871,
+      "actual_usage": {
+        "prompt_tokens": 4437,
+        "completion_tokens": 21,
+        "estimated": false
+      },
+      "parsed": {
+        "findings": [],
+        "lens": "prose"
+      }
+    },
+    {
+      "role": "assurance-guard-meaning-reviewer",
+      "call_id": "01M71M1BJSQJV94HDS5F0BBFHC",
+      "path": "project/.qboot/log/calls/20261110T021918-assurance-guard-meaning-reviewer-01M71M1BJSQJV94HDS5F0BBFHC.json",
+      "sha256": "29adce646effdaf21e2965359845baf688daecd08df6f9b41b55c87ca3b9b302",
+      "estimated_input": 5719,
+      "actual_usage": {
+        "prompt_tokens": 4473,
+        "completion_tokens": 312,
+        "estimated": false
+      },
+      "parsed": {
+        "citations": [
+          {
+            "basis": "approved",
+            "path": "docs/contracts/arithmetic.md",
+            "quote": "pub fn add(a: i32, b: i32) -> i32;",
+            "sha256": "baf4e67848dab54eae4a1e788c8b9438b581eadec970bf5fc3f442ad4c27fdcb"
+          },
+          {
+            "basis": "observed",
+            "path": "src/lib.rs",
+            "quote": "pub fn add(a: i32, b: i32) -> i32 { a + b }",
+            "sha256": "a33db20869249b28af01c8e0cde00b70a603f5aa4bb715aae2044b84dbdd9c8e"
+          }
+        ],
+        "explanation": "The guard's trigger input and subject match the planned task, and the active requirement R-CON-001 directly applies to the add function implementation.",
+        "field": "/applicability",
+        "ruling": "supported"
+      }
+    },
+    {
+      "role": "assurance-guard-meaning-reviewer",
+      "call_id": "01M71M1TKKFXQGTD5SMGC0T7H5",
+      "path": "project/.qboot/log/calls/20261110T021933-assurance-guard-meaning-reviewer-01M71M1TKKFXQGTD5SMGC0T7H5.json",
+      "sha256": "035ea50f1a6401b707674aa191cb60f38588410283ddcddbeddd55ca39442e8f",
+      "estimated_input": 5716,
+      "actual_usage": {
+        "prompt_tokens": 4473,
+        "completion_tokens": 180,
+        "estimated": false
+      },
+      "parsed": {
+        "citations": [
+          {
+            "basis": "approved",
+            "path": "docs/contracts/arithmetic.md",
+            "quote": "pub fn add(a: i32, b: i32) -> i32;",
+            "sha256": "baf4e67848dab54eae4a1e788c8b9438b581eadec970bf5fc3f442ad4c27fdcb"
+          }
+        ],
+        "explanation": "The trace R-CON-001 is explicitly listed in the guard definition and is required by the active requirement for the add function contract.",
+        "field": "/traces",
+        "ruling": "supported"
+      }
+    },
+    {
+      "role": "assurance-guard-meaning-reviewer",
+      "call_id": "01M71M28VMZSGF9Y8VGH60AKTS",
+      "path": "project/.qboot/log/calls/20261110T021948-assurance-guard-meaning-reviewer-01M71M28VMZSGF9Y8VGH60AKTS.json",
+      "sha256": "d91c79b07c3664baa0adfe7cc6bd0bb2b211d4f2278501bf03bc2710c07cb615",
+      "estimated_input": 5729,
+      "actual_usage": {
+        "prompt_tokens": 4477,
+        "completion_tokens": 248,
+        "estimated": false
+      },
+      "parsed": {
+        "citations": [
+          {
+            "basis": "approved",
+            "path": "docs/contracts/arithmetic.md",
+            "quote": "pub fn add(a: i32, b: i32) -> i32;",
+            "sha256": "baf4e67848dab54eae4a1e788c8b9438b581eadec970bf5fc3f442ad4c27fdcb"
+          },
+          {
+            "basis": "observed",
+            "path": "src/lib.rs",
+            "quote": "pub fn add(a: i32, b: i32) -> i32 { a + b }",
+            "sha256": "a33db20869249b28af01c8e0cde00b70a603f5aa4bb715aae2044b84dbdd9c8e"
+          }
+        ],
+        "explanation": "The reason correctly states the guard traces R-CON-001, which is active and required by the planned path src/lib.rs implementing the add function contract.",
+        "field": "/reason",
+        "ruling": "supported"
+      }
+    },
+    {
+      "role": "assurance-guard-meaning-reviewer",
+      "call_id": "01M71M323Y3BGSRQS99SGSE1MX",
+      "path": "project/.qboot/log/calls/20261110T022014-assurance-guard-meaning-reviewer-01M71M323Y3BGSRQS99SGSE1MX.json",
+      "sha256": "297ba2dd4cacc632787d05ec7f61246a2372a746627e9fd4d4da0c2d6e11cb5b",
+      "estimated_input": 5665,
+      "actual_usage": {
+        "prompt_tokens": 4451,
+        "completion_tokens": 240,
+        "estimated": false
+      },
+      "parsed": {
+        "citations": [
+          {
+            "basis": "approved",
+            "path": "docs/contracts/arithmetic.md",
+            "quote": "pub fn add(a: i32, b: i32) -> i32;",
+            "sha256": "baf4e67848dab54eae4a1e788c8b9438b581eadec970bf5fc3f442ad4c27fdcb"
+          },
+          {
+            "basis": "observed",
+            "path": "src/lib.rs",
+            "quote": "pub fn add(a: i32, b: i32) -> i32 { a + b }",
+            "sha256": "a33db20869249b28af01c8e0cde00b70a603f5aa4bb715aae2044b84dbdd9c8e"
+          }
+        ],
+        "explanation": "Both citations match the approved contract and observed source exactly, with correct paths, quotes, and SHA-256 hashes.",
+        "field": "/citations",
+        "ruling": "supported"
+      }
+    }
+  ]
+}

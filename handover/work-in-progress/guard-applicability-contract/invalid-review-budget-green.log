@@ -1,0 +1,21 @@
+   Compiling qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 4.42s
+     Running tests/feature_assurance_classifications.rs (target/debug/deps/feature_assurance_classifications-bc8ed3e7f2db5415)
+
+running 1 test
+
+thread 'guard_producer::complete_invalid_guard_review_retry_stops_before_http_without_truncation' (15519932) panicked at crates/qboot-core/tests/feature_assurance_classifications/guard_producer.rs:362:5:
+assertion `left == right` failed
+  left: 1
+ right: 0
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+test guard_producer::complete_invalid_guard_review_retry_stops_before_http_without_truncation ... FAILED
+
+failures:
+
+failures:
+    guard_producer::complete_invalid_guard_review_retry_stops_before_http_without_truncation
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 54 filtered out; finished in 44.43s
+
+error: test failed, to rerun pass `-p qboot-core --test feature_assurance_classifications`

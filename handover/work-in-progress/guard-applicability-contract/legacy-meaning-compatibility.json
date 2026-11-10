@@ -1,0 +1,26 @@
+{
+  "legacy_skill_field_criteria_preserved_exactly": 4,
+  "legacy_assets": [
+    {
+      "path": "assets/schemas/feature_applicability_meaning.schema.json",
+      "sha256": "f7050aebe41fac97c1ec253b306f10ef9c691a5fb26db7161d637beb8e9fb9e0",
+      "unchanged_from_HEAD": true
+    },
+    {
+      "path": "assets/schemas/feature_skill_findings.schema.json",
+      "sha256": "965e93aa0da9e84289549dfee34ded541f5c18ea0bb9a40305bd02b6ec9eef17",
+      "unchanged_from_HEAD": true
+    },
+    {
+      "path": "assets/prompts/assurance-skill-meaning-reviewer.md",
+      "sha256": "2b5765d0b10a9d350f5d3f2e60af88b8c9919846603838bd1948124a45482823",
+      "unchanged_from_HEAD": true
+    },
+    {
+      "path": "assets/prompts/assurance-skill-reviewer.md",
+      "sha256": "a2ef1ffac3b311c3672bae8c88967ae376b3728812f196b9eacf59e9277efe91",
+      "unchanged_from_HEAD": true
+    }
+  ],
+  "scope": "Static compatibility check only; runtime legacy regressions recorded separately."
+}

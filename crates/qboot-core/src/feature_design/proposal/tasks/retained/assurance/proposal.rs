@@ -5,7 +5,8 @@ use super::*;
 mod classification;
 mod retained;
 pub use classification::{
-    AssuranceClassificationProposal, GuardFocusInputs, RetainedClassifications,
+    AssuranceClassificationProposal, GuardApplicabilityInputs, GuardApplicabilityProposal,
+    GuardFocusInputs, RetainedClassifications, RetainedGuardApplicability,
     RetainedSkillApplicability, SkillApplicabilityInputs, SkillApplicabilityProposal,
     SurfaceAssuranceInputs,
 };

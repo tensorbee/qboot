@@ -1,0 +1,20 @@
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.15s
+     Running unittests src/lib.rs (target/debug/deps/qboot_core-42371714ff1a0ef5)
+
+running 1 test
+
+thread 'feature_design::proposal::tasks::retained::assurance::proposal::classification::surface::guard::applicability::diagnostics::guard_selection_diagnostics_locate_the_failed_candidate_field' (15309127) panicked at crates/qboot-core/src/feature_design/proposal/tasks/retained/assurance/proposal/classification/surface/guard/applicability/diagnostics.rs:22:13:
+assertion `left == right` failed: Use the existing candidate JSON-pointer protocol.
+  left: "guard_id"
+ right: "/guard_id"
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+test feature_design::proposal::tasks::retained::assurance::proposal::classification::surface::guard::applicability::diagnostics::guard_selection_diagnostics_locate_the_failed_candidate_field ... FAILED
+
+failures:
+
+failures:
+    feature_design::proposal::tasks::retained::assurance::proposal::classification::surface::guard::applicability::diagnostics::guard_selection_diagnostics_locate_the_failed_candidate_field
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 561 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `-p qboot-core --lib`

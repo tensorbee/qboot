@@ -1,0 +1,20 @@
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.15s
+     Running tests/feature_assurance_classifications.rs (target/debug/deps/feature_assurance_classifications-bc8ed3e7f2db5415)
+
+running 1 test
+
+thread 'guard_producer::uncertain_guard_question_has_separate_option_and_prose_reviews_without_an_answer' (15521479) panicked at crates/qboot-core/tests/feature_assurance_classifications/guard_producer.rs:426:5:
+assertion `left == right` failed
+  left: Bool(false)
+ right: true
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+test guard_producer::uncertain_guard_question_has_separate_option_and_prose_reviews_without_an_answer ... FAILED
+
+failures:
+
+failures:
+    guard_producer::uncertain_guard_question_has_separate_option_and_prose_reviews_without_an_answer
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 54 filtered out; finished in 44.82s
+
+error: test failed, to rerun pass `-p qboot-core --test feature_assurance_classifications`

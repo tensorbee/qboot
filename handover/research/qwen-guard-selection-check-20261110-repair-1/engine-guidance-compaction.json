@@ -1,0 +1,10 @@
+{
+  "omitted_engine_checklist_restatements": [
+    "Candidate guard_id must equal definition.id; candidate definition_sha256 must equal the supplied canonical definition_hash Value. Every candidate trace must appear exactly in definition.traces. Do not compute a checker/registry hash or select new IDs.",
+    "applicable requires nonempty traces and zero questions; not_applicable requires zero traces/questions; uncertain requires zero traces and exactly one question; unknown statuses fail. Reject a blank/whitespace reason. Return clear issues for every detected defect, else empty Vec."
+  ],
+  "reason": "The complete original selected specification, original frozen test source, API witnesses and actual current candidate remain. Only duplicate engine checklist text and old diagnostic/qualification captions are omitted from the wire.",
+  "original_task_source": "handover/research/qwen-guard-selection-check-20261109/input.json",
+  "original_task_sha256": "eb0ef3b9159245fb3324ad93ece8bc4ee6a765669ff56dc88b0c68013e9dc94f",
+  "frozen_test_unchanged": true
+}

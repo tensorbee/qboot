@@ -1,0 +1,6 @@
+{
+  "result": "Control stopped before meaning review: controlled author response omitted usage and Engine correctly refused acceptance without measured input usage.",
+  "fresh_Qwen_meaning_calls": 0,
+  "scope": "This is a protocol/fixture failure, not evidence that Qwen rejected the false proof claim. Preserve unchanged.",
+  "next": "Use explicitly labelled historical usage fixtures for synthetic setup calls, as for existing historical parent fixtures. Only fresh meaning-call server usage counts as new model measurement."
+}

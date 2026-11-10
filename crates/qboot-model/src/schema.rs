@@ -68,6 +68,18 @@ pub const BUILTIN: &[(&str, &str)] = &[
         include_str!("../../../assets/schemas/feature_design.schema.json"),
     ),
     (
+        "feature_guard_applicability",
+        include_str!("../../../assets/schemas/feature_guard_applicability.schema.json"),
+    ),
+    (
+        "feature_guard_applicability_meaning",
+        include_str!("../../../assets/schemas/feature_guard_applicability_meaning.schema.json"),
+    ),
+    (
+        "feature_guard_findings",
+        include_str!("../../../assets/schemas/feature_guard_findings.schema.json"),
+    ),
+    (
         "feature_skill_applicability",
         include_str!("../../../assets/schemas/feature_skill_applicability.schema.json"),
     ),
@@ -224,6 +236,7 @@ impl SchemaStore {
                 name.as_str(),
                 "feature_assurance_findings"
                     | "feature_skill_findings"
+                    | "feature_guard_findings"
                     | "feature_classification_literal_findings"
             ) {
                 omit_transport_annotations(&mut server);

@@ -1,0 +1,12 @@
+{
+  "path": "crates/qboot-core/src/feature_design/proposal/tasks/retained/assurance/proposal/classification/surface/guard/applicability/selection.rs",
+  "sha256": "ffc95df92c2cb4e62f218aa177b29d314c74207df17bd3c9d444baa2235508ed",
+  "bytes": 290,
+  "frozen_test_path": "crates/qboot-core/src/feature_design/proposal/tasks/retained/assurance/proposal/classification/surface/guard/applicability/selection_tests.rs",
+  "frozen_test_sha256": "caf5765bb0331778328314507808b827e69bc4aa4d2343c98d6868ac59c0413d",
+  "prompt_path": "assets/prompts/implementer.md",
+  "prompt_sha256": "a908d5cb52532fc4a05a7ae250a413e89c90526dac98e7b595ba93748f6ed778",
+  "protocol_source": "crates/qboot-core/src/conduct/code.rs",
+  "protocol_source_sha256": "27be51fa71d18102ed89dc6ae683233ce9ad48c7b9b6414cab8c9cfd9000ee0e",
+  "supervisor_sha256": "f36d478d8059640030ae4bdf2500faa99abae2a2e42ceae571418af319fcd1bd"
+}

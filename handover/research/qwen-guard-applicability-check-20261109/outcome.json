@@ -1,0 +1,4 @@
+{
+  "code": "model.input_budget",
+  "error": "the complete request needs 8570 input tokens but this task allows 6000; split the task or its review unit"
+}

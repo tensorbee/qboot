@@ -1,0 +1,23 @@
+{
+  "scope": "Mechanical guard applicability schema and captured-source checker only; actor/review/meaning/records not implemented. Backend-focused, not complete app/CI/native qualification.",
+  "source_inputs": 599,
+  "source_manifest_sha256": "7a7e7395164348ee733aed2ec47ed0b118639e53c18c7be25d449115a6c129cd",
+  "schema_tests": 17,
+  "selection_and_diagnostic_units": 2,
+  "affected_guard_engine_tests": 6,
+  "restored_engine_contract_pass": true,
+  "strict_core_model_all_target_lint": true,
+  "actual_killing_mutations": 8,
+  "Qwen_helper_accepted_count": 9,
+  "Qwen_outputs_used_for_this_helper": 2,
+  "original_output_limit": 2,
+  "frontier_rewrite_substituted": false,
+  "raw_final_replacement_matches_source": true,
+  "UI_binding_fixture_refresh_pending_for_new_schema": true,
+  "full_current_source_CI_native_qualification": false,
+  "Qwen_whole_feature_qualified": false,
+  "production_generation_and_typed_activation": false,
+  "original_SMTP_pilot": "STOPPED",
+  "M11_complete": false,
+  "next": "Private guard relevance author/five critics/four field meanings/question reviews and exact retained records."
+}

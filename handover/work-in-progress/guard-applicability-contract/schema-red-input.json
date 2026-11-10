@@ -1,0 +1,5 @@
+{
+  "test": "crates/qboot-model/tests/guard_applicability.rs",
+  "test_sha256": "e945eff5340895cd33935decf9476195fc79cb52f9ff7ba0ecc01bd5ee63d17a",
+  "expected": "Runtime missing-schema rejection before production registration; no policy/guard proof or model qualification."
+}

@@ -1,0 +1,13 @@
+{
+  "field": "/traces",
+  "ruling": "supported",
+  "explanation": "The declared trace matches the approved contract.",
+  "citations": [
+    {
+      "path": "docs/contracts/arithmetic.md",
+      "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "basis": "approved",
+      "quote": "Return the exact mathematical sum."
+    }
+  ]
+}

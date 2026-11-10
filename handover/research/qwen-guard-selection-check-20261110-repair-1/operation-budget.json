@@ -1,0 +1,10 @@
+{
+  "original_output_limit": 2,
+  "original_transport_limit": 2,
+  "outputs_used": 1,
+  "transport_retries_used": 0,
+  "remaining_outputs": 1,
+  "remaining_transport_retries": 2,
+  "first_call": "01M71BZSBKS5J0WDYG12Z526FE",
+  "no_budget_reset": true
+}

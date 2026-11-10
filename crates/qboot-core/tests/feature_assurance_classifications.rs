@@ -2174,3 +2174,9 @@ mod trace_scope_replay;
 
 #[path = "feature_assurance_classifications/schema_views.rs"]
 mod schema_views;
+
+#[path = "feature_assurance_classifications/guard_applicability_contract.rs"]
+mod guard_applicability_contract;
+
+#[path = "feature_assurance_classifications/guard_producer.rs"]
+mod guard_producer;

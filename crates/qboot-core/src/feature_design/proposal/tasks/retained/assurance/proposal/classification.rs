@@ -6,7 +6,8 @@ mod stage;
 mod surface;
 pub use records::RetainedClassifications;
 pub use surface::{
-    GuardFocusInputs, RetainedSkillApplicability, SkillApplicabilityInputs,
+    GuardApplicabilityInputs, GuardApplicabilityProposal, GuardFocusInputs,
+    RetainedGuardApplicability, RetainedSkillApplicability, SkillApplicabilityInputs,
     SkillApplicabilityProposal, SurfaceAssuranceInputs,
 };
 

@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "qboot/feature_guard_applicability_meaning.schema.json",
+  "title": "One independently assessed guard relevance field",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "field",
+    "ruling",
+    "explanation",
+    "citations"
+  ],
+  "properties": {
+    "field": {
+      "enum": [
+        "/applicability",
+        "/traces",
+        "/reason",
+        "/citations"
+      ]
+    },
+    "ruling": {
+      "enum": [
+        "supported",
+        "unsupported",
+        "uncertain"
+      ]
+    },
+    "explanation": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 300
+    },
+    "citations": {
+      "type": "array",
+      "maxItems": 4,
+      "items": {
+        "$ref": "feature_skill_applicability.schema.json#/$defs/citation"
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "ruling": {
+            "enum": [
+              "supported",
+              "unsupported"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "citations": {
+            "minItems": 1
+          }
+        }
+      }
+    }
+  ]
+}

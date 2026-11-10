@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/Users/atulsharma/Documents/projects/tensorbee/qboot/handover/work-in-progress/guard-applicability-contract/run-qwen-selection-repair.py", line 41, in <module>
+    assert estimate<=6000,('No call; do not truncate original specification/tests/candidate',estimate)
+           ^^^^^^^^^^^^^^
+AssertionError: ('No call; do not truncate original specification/tests/candidate', 6005)

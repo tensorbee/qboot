@@ -1,0 +1,15 @@
+{"step": "format", "exit": 0, "elapsed_s": 0.6834621659945697}
+{"step": "bindings", "exit": 0, "elapsed_s": 105.81968404201325}
+{"step": "fixture-audit", "exit": 0, "elapsed_s": 0.27068012501695193}
+{"step": "workspace-strict-lint", "exit": 0, "elapsed_s": 260.3203279580048}
+{"step": "engine-dispatch", "exit": 0, "elapsed_s": 34.80573362499126}
+{"step": "model-regressions", "exit": 0, "elapsed_s": 122.24564733399893}
+{"step": "guard-producer-controls", "exit": 0, "elapsed_s": 167.97100720801973}
+{"step": "assurance-regressions", "exit": 0, "elapsed_s": 157.83096620900324}
+{"step": "task-regressions", "exit": 0, "elapsed_s": 84.6222255830071}
+{"step": "testkit-regressions", "exit": 0, "elapsed_s": 136.13583487499272}
+{"step": "schema-sync", "exit": 0, "elapsed_s": 1.0422849169990513}
+{"step": "ui-typecheck", "exit": 0, "elapsed_s": 2.1661155829788186}
+{"step": "ui-lint", "exit": 0, "elapsed_s": 3.38155791698955}
+{"step": "ui-format", "exit": 0, "elapsed_s": 0.9443224999995437}
+{"step": "ui-tests", "exit": 0, "elapsed_s": 1.555197457986651}

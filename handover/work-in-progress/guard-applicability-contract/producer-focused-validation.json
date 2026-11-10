@@ -1,0 +1,130 @@
+{
+  "scope": "Private source-bound guard relevance actor and mechanical admission; focused current-source qualification only.",
+  "source_inputs": 955,
+  "source_manifest": "producer-final-source-manifest.json",
+  "source_manifest_sha256": "0c902682ee322262e1c288799370950e5639d66014e1b961075b56654e936a2e",
+  "coherent_code_config_nonbaseline_fixtures_unchanged": true,
+  "coherent_checks": [
+    {
+      "step": "format",
+      "exit": 0,
+      "elapsed_s": 0.6834621659945697
+    },
+    {
+      "step": "bindings",
+      "exit": 0,
+      "elapsed_s": 105.81968404201325
+    },
+    {
+      "step": "fixture-audit",
+      "exit": 0,
+      "elapsed_s": 0.27068012501695193
+    },
+    {
+      "step": "workspace-strict-lint",
+      "exit": 0,
+      "elapsed_s": 260.3203279580048
+    },
+    {
+      "step": "engine-dispatch",
+      "exit": 0,
+      "elapsed_s": 34.80573362499126
+    },
+    {
+      "step": "model-regressions",
+      "exit": 0,
+      "elapsed_s": 122.24564733399893
+    },
+    {
+      "step": "guard-producer-controls",
+      "exit": 0,
+      "elapsed_s": 167.97100720801973
+    },
+    {
+      "step": "assurance-regressions",
+      "exit": 0,
+      "elapsed_s": 157.83096620900324
+    },
+    {
+      "step": "task-regressions",
+      "exit": 0,
+      "elapsed_s": 84.6222255830071
+    },
+    {
+      "step": "testkit-regressions",
+      "exit": 0,
+      "elapsed_s": 136.13583487499272
+    },
+    {
+      "step": "schema-sync",
+      "exit": 0,
+      "elapsed_s": 1.0422849169990513
+    },
+    {
+      "step": "ui-typecheck",
+      "exit": 0,
+      "elapsed_s": 2.1661155829788186
+    },
+    {
+      "step": "ui-lint",
+      "exit": 0,
+      "elapsed_s": 3.38155791698955
+    },
+    {
+      "step": "ui-format",
+      "exit": 0,
+      "elapsed_s": 0.9443224999995437
+    },
+    {
+      "step": "ui-tests",
+      "exit": 0,
+      "elapsed_s": 1.555197457986651
+    }
+  ],
+  "test_counts": {
+    "model-regressions": 89,
+    "guard-producer-controls": 7,
+    "assurance-regressions": 9,
+    "task-regressions": 19,
+    "testkit-regressions": 9,
+    "engine-dispatch": 1
+  },
+  "full_classification_regression_before_final_guard_only_guide_compaction": 55,
+  "final_guard_controls": 7,
+  "fixture_exports_audited": 45,
+  "new_prompt_roles": 5,
+  "new_init_paths": 8,
+  "ui_unit_tests": 61,
+  "source_browser_tests": 20,
+  "browser_update_and_clean_pass": true,
+  "reviewed_pngs": 10,
+  "reviewed_rgb_bands": 20,
+  "assertions_masks_tolerances_unchanged": true,
+  "producer_actual_killing_mutations": 3,
+  "producer_source_exactly_restored": true,
+  "restored_guard_controls": 7,
+  "mechanical_checker_preceding_killing_mutations": 8,
+  "Qwen_code_helpers_accepted": 9,
+  "selection_helper_source_sha256": "6b313e8034ba812bc089a3a09d7384f0be54feb9cd2978a705d935ea1ea4c7fb",
+  "final_fresh_Qwen_guard_case": {
+    "author": 1,
+    "blind_reviews": 5,
+    "field_meanings": 4,
+    "repairs": 0,
+    "max_complete_input_estimate": 5884,
+    "max_actual_prompt_tokens": 4477,
+    "unchanged_source_inputs": 621,
+    "historical_parents_and_classifications": "19 setup fixtures, not fresh reviews or new budget qualification",
+    "independent_assessment": "../../research/qwen-live-guard-applicability-compact-guide-20261110/independent-assessment.json"
+  },
+  "Qwen_negative_semantic_calibration_pass": false,
+  "negative_calibration_limitation": "Unreviewed false proof claim: applicability reviewer wrongly blames reason; reason reviewer invents registry text from engine metadata. Literal citation admission rejects; full 6042-token retry stops before HTTP. No unchanged-guide resampling or manual output/severity repair.",
+  "research_only": "Three offline source-framing variants round-trip exact packets; not installed or semantic qualification. Source authority and field independence remain next.",
+  "production_generation_and_typed_activation": false,
+  "original_SMTP_pilot": "STOPPED",
+  "whole_feature_Qwen_qualified": false,
+  "full_current_source_CI_native_qualification": false,
+  "last_full_CI_native_source": "331fa32",
+  "M11_complete": false,
+  "next": "Guard-only meaning source authority/field independence, complete applicability population/composition, fixture meaning/promotion/proof, documentary verification, confined general compilation, exact plans/execution/sprint review/close, typed knowledge and whole-feature/platform qualification."
+}

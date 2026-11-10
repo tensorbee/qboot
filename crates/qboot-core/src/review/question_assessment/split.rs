@@ -11,6 +11,7 @@ use tokio_util::sync::CancellationToken;
 pub const KIND: &str = "feature_question_unit";
 pub const SCHEMA: &str = "question_projection";
 const SPLIT_RULE: &str = "question-projection-v2/split-question-unit-v1";
+const GUARD_INSTRUCTIONS: &str = "Return question_projection JSON: one check at the exact question pointer, every option once by index. Copy the exact question into primary_axis; never broaden or reinterpret it. primary_answer contains short literal labels from that SAME option (case-insensitive), on that axis only; reuse identical labels for identical answers. For Who questions, labels name only responsible people/groups/roles, not actions, capabilities, interaction or login/viewing conditions. Several actor labels/conjunction alone add no decision. In extra_commitments quote exact option-local text for each additional unsettled permission, mechanism or policy and explain it; settled input context adds no decision. Same primary answer with different extra decisions needs repair. Proposed tradeoffs are not settled owner intent. Give pass/repair/uncertain and a short complete plain-English explanation. Honest negatives/uncertainty are valid; never regrade for pass, choose an owner answer or invent defects.";
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
 #[cfg_attr(feature = "ts", derive(ts_rs::TS))]
@@ -78,6 +79,8 @@ pub(in crate::review) async fn run(
         .ok_or_else(|| CoreError::Refused("missing question prose reviewer".into()))?;
     let question_role = if spec.kind == "feature_skill_applicability" {
         "assurance-skill-question-reviewer"
+    } else if spec.kind == "feature_guard_applicability" {
+        "assurance-guard-question-reviewer"
     } else {
         "assurance-classification-question-reviewer"
     };
@@ -110,10 +113,14 @@ pub(in crate::review) async fn run(
         slot.priority = 1;
         slot.truncate = None;
     }
-    let guide = INSTRUCTIONS.replace(
-        "Return question_assessment JSON for the prose lens.",
-        "Return question_projection JSON containing only question_checks.",
-    );
+    let guide = if spec.kind == "feature_guard_applicability" {
+        GUARD_INSTRUCTIONS.to_string()
+    } else {
+        INSTRUCTIONS.replace(
+            "Return question_assessment JSON for the prose lens.",
+            "Return question_projection JSON containing only question_checks.",
+        )
+    };
     author.system.push_str(&format!("\n{guide}\nOnly original question {path} is in this unit. Return one check covering every option."));
     let params = Params {
         values: vec![

@@ -1,0 +1,211 @@
+{
+  "estimated_tokens": 5987,
+  "limit": 6000,
+  "method": "Exact prior native envelope with new system/user messages. Offline complete-JSON estimate, not server usage; client rechecks unchanged cap.",
+  "request": {
+    "max_tokens": 1800,
+    "messages": [
+      {
+        "content": "You implement one small task so that its frozen tests pass and the project's checks\nstay green.\n\n- Implement exactly the contract; do not change signatures.\n- Never edit test files. They are fixed. Omit frozen test files from the output\n  entirely, even if you would return their contents unchanged.\n- Handle the error cases the contract names; no `unwrap`, `TODO` or placeholder code.\n- Only touch files listed in the task card.\n- Return complete contents only for implementation files you are authorised to\n  change, not patches, and a one-line `summary`.\n- `files` is a JSON array of objects with `path` and `content`, never a map keyed\n  by filename. Do not echo read-only files from the input.\n\nOutput one JSON object matching the schema. No other text.\nDeveloper-scoped control: use the production exact-edit protocol below, without qboot plan or execution authority.\n\nThe engine selected the approved exact-edit protocol for this task. This overrides the default whole-file-only output instruction for scoped existing files: use edits with path, source_sha256 and exact old/new replacements. Full-file outputs remain available for declared new files. Follow the pinned literal scope and schema; never return a scoped file in files.",
+        "role": "system"
+      },
+      {
+        "content": "{\"contract\":[\"Replace only the supplied function with one exact edits/replacements entry, no files/dispute or other code. Retain function name, visibility and argument/return types; leading underscores on argument bindings may be removed.\",\"Use existing issue, array and text helpers shown below. No new imports/dependencies/unwrap/expect, I/O, model calls, mutations, authority or source rebasing. The caller validates the full schema, active requirement IDs, source citations and question framing separately; do not inspect citation/question subfields here.\"],\"frozen_tests\":{\"path\":\"crates/qboot-core/src/feature_design/proposal/tasks/retained/assurance/proposal/classification/surface/guard/applicability/selection_tests.rs\",\"sha256\":\"caf5765bb0331778328314507808b827e69bc4aa4d2343c98d6868ac59c0413d\",\"source\":\"//! Synthetic field controls; real source/provenance bindings are checked by Engine integration.\\nuse super::*;\\n#[test]\\nfn selected_guard_fields_cannot_borrow_identity_scope_or_status() {\\n    let definition = serde_json::json!({\\\"id\\\":\\\"arithmetic-contract\\\",\\\"traces\\\":[\\\"R-CON-001\\\"]});\\n    let hash = serde_json::json!(\\\"b\\\".repeat(64));\\n    let base = serde_json::json!({\\\"guard_id\\\":\\\"arithmetic-contract\\\",\\\"definition_sha256\\\":hash,\\n        \\\"applicability\\\":\\\"applicable\\\",\\\"traces\\\":[\\\"R-CON-001\\\"],\\\"reason\\\":\\\"The declared guard covers this path.\\\",\\\"questions\\\":[]});\\n    let check = |value: &Value| check_selection(value, &definition, &hash);\\n    assert!(check(&base).is_empty());\\n    let mut wrong = base.clone();\\n    wrong[\\\"guard_id\\\"] = serde_json::json!(\\\"another-guard\\\");\\n    assert!(\\n        !check(&wrong).is_empty(),\\n        \\\"Do not borrow another selected guard.\\\"\\n    );\\n    let mut no = base.clone();\\n    no[\\\"applicability\\\"] = serde_json::json!(\\\"not_applicable\\\");\\n    no[\\\"traces\\\"] = serde_json::json!([]);\\n    assert!(check(&no).is_empty());\\n    let mut uncertain = no.clone();\\n    uncertain[\\\"applicability\\\"] = serde_json::json!(\\\"uncertain\\\");\\n    uncertain[\\\"questions\\\"] =\\n        serde_json::json!([{\\\"question\\\":\\\"A framed question is validated by the caller.\\\"}]);\\n    assert!(check(&uncertain).is_empty());\\n    for (field, value) in [\\n        (\\\"definition_sha256\\\", serde_json::json!(\\\"a\\\".repeat(64))),\\n        (\\\"traces\\\", serde_json::json!([])),\\n        (\\\"traces\\\", serde_json::json!([\\\"R-CON-999\\\"])),\\n        (\\\"reason\\\", serde_json::json!(\\\"   \\\")),\\n        (\\\"questions\\\", serde_json::json!([{}])),\\n    ] {\\n        let mut invalid = base.clone();\\n        invalid[field] = value;\\n        assert!(!check(&invalid).is_empty(), \\\"Reject invalid {field}.\\\");\\n    }\\n    for status in [\\\"not_applicable\\\", \\\"uncertain\\\", \\\"invented\\\"] {\\n        let mut invalid = base.clone();\\n        invalid[\\\"applicability\\\"] = serde_json::json!(status);\\n        assert!(!check(&invalid).is_empty(), \\\"Reject incompatible {status}.\\\");\\n    }\\n    let mut no_question = uncertain.clone();\\n    no_question[\\\"questions\\\"] = serde_json::json!([]);\\n    assert!(!check(&no_question).is_empty());\\n    let mut extra = uncertain;\\n    extra[\\\"questions\\\"] = serde_json::json!([{}, {}]);\\n    assert!(!check(&extra).is_empty());\\n}\\n\"},\"goal\":\"Implement only check_selection for captured guard fields; caller retains full schema/provenance/question validation and freshness.\",\"module\":\"use super::* supplies serde_json::Value, SemanticIssue and the shown helpers. Three inputs are immutable Value references.\",\"read_only_witnesses\":[{\"path\":\"crates/qboot-core/src/feature_design/proposal.rs\",\"sha256\":\"8f4bf0fa3e79700e167405995e9138e0154384a3951b183e93f59b160d6b57ed\",\"text\":\"fn issue(path: impl Into<String>, message: impl Into<String>) -> SemanticIssue {\\n    SemanticIssue {\\n        code: \\\"feature_design.invalid\\\".into(),\\n        path: path.into(),\\n        message: message.into(),\\n    }\\n}\\nfn array<'a>(v: &'a Value, field: &str) -> &'a [Value] {\\n    v[field].as_array().map_or(&[], Vec::as_slice)\\n}\\nfn text<'a>(v: &'a Value, field: &str) -> &'a str {\\n    v[field].as_str().unwrap_or_default()\\n}\\n\"},{\"path\":\"spec/16-sprint-execution.md\",\"sha256\":\"2f16d21328a5c07dfb1e2966e6393a6976fef6bf17afa9834891820795168975\",\"text\":\"### Mechanical guard applicability proposal contract\\n\\nFor one existing borrowed guard focus, a guard relevance candidate identifies the\\nexact selected guard_id and its canonical definition_sha256. This definition hash\\nis distinct from registry-file or checker-file hashes. Candidate fields are only\\nidentity, applicability, traces, reason, citations and questions; proof, coverage,\\npromotion, approval and execution fields are forbidden. The captured original\\nsources and selected guard remain immutable; freshness checks are separate and\\nmandatory before any later model call or publication.\\n\\nApplicable requires nonempty distinct active requirement traces declared by this\\nexact guard, with no question. Not applicable requires no selected traces or\\nquestion. Uncertain requires no selected traces and exactly one complete operator\\nquestion with useful options, an exact proposed recommendation and its reason;\\nfree-text answers remain available and no answer is chosen. The reason must contain\\nnon-whitespace text. Citations use exact visible source versions, approved/observed\\nbases and literal quotations. Unknown identities, substituted definition/checker\\nhashes, inactive/undeclared traces and malformed questions fail admission.\\n\\nA mechanical check against captured inputs is not a reviewed applicability result.\\nIt grants no skill/guard selection, mandatory-duty waiver, coverage, fixture\\nmeaning, executable proof, promotion, plan approval or execution. Independent\\nmeaning/review, complete obligation composition and original-source freshness\\nremain required by the surrounding workflow.\\n\"},{\"path\":\"crates/qboot-core/src/validators.rs\",\"sha256\":\"60f6ae4dee7c8c8d95980d7246dabe25812ea38c246c3a3311bae57135bebfbe\",\"text\":\"/// One semantic problem, located by a JSON pointer into the output.\\n#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]\\n#[serde(rename_all = \\\"camelCase\\\")]\\n#[cfg_attr(feature = \\\"ts\\\", derive(ts_rs::TS))]\\npub struct SemanticIssue {\\n    /// Stable check code, e.g. `question_batch.duplicate_question`.\\n    pub code: String,\\n    /// JSON pointer, e.g. `/questions/2/question`; empty for the root.\\n    pub path: String,\\n    pub message: String,\\n}\\n\\n\"}],\"repair_feedback\":{\"actual_diagnostic\":\"thread 'feature_design::proposal::tasks::retained::assurance::proposal::classification::surface::guard::applicability::diagnostics::guard_selection_diagnostics_locate_the_failed_candidate_field' (15309127) panicked at crates/qboot-core/src/feature_design/proposal/tasks/retained/assurance/proposal/classification/surface/guard/applicability/diagnostics.rs:22:13:\\nassertion `left == right` failed: Use the existing candidate JSON-pointer protocol.\\n  left: \\\"guard_id\\\"\\n right: \\\"/guard_id\\\"\\n\",\"change\":\"Change only issue(...) first-argument field-path string literals to /field JSON pointers. Preserve all object lookup keys, messages, checks and control flow; formatting only otherwise. The entire current candidate is the supplied old function. Do not change tests or add normalization outside this function.\",\"raw_log_sha256\":\"8ca1504a5ec39d8bcb8e44620d4607db38236d6de5f4daed652554a5696fb98c\",\"validation\":\"The original frozen behavior control and strict core/library lint pass. Independent holdout fails the existing SemanticIssue JSON-pointer protocol.\"},\"scope\":{\"old\":\"pub(super) fn check_selection(\\n    value: &Value,\\n    definition: &Value,\\n    definition_hash: &Value,\\n) -> Vec<SemanticIssue> {\\n    let mut issues = Vec::new();\\n    if text(value, \\\"guard_id\\\") != text(definition, \\\"id\\\") {\\n        issues.push(issue(\\\"guard_id\\\", \\\"guard_id must match the definition id.\\\"));\\n    }\\n    if value[\\\"definition_sha256\\\"] != *definition_hash {\\n        issues.push(issue(\\n            \\\"definition_sha256\\\",\\n            \\\"definition_sha256 must match the supplied canonical definition hash.\\\",\\n        ));\\n    }\\n    let status = text(value, \\\"applicability\\\");\\n    let traces = array(value, \\\"traces\\\");\\n    let questions = array(value, \\\"questions\\\");\\n    let reason = text(value, \\\"reason\\\");\\n    if reason.trim().is_empty() {\\n        issues.push(issue(\\\"reason\\\", \\\"reason must contain non-whitespace text.\\\"));\\n    }\\n    let definition_traces = array(definition, \\\"traces\\\");\\n    for trace in traces {\\n        if !definition_traces.iter().any(|t| t == trace) {\\n            issues.push(issue(\\n                \\\"traces\\\",\\n                \\\"every candidate trace must appear in the definition traces.\\\",\\n            ));\\n            break;\\n        }\\n    }\\n    match status {\\n        \\\"applicable\\\" => {\\n            if traces.is_empty() {\\n                issues.push(issue(\\\"traces\\\", \\\"applicable requires nonempty traces.\\\"));\\n            }\\n            if !questions.is_empty() {\\n                issues.push(issue(\\\"questions\\\", \\\"applicable requires zero questions.\\\"));\\n            }\\n        }\\n        \\\"not_applicable\\\" => {\\n            if !traces.is_empty() {\\n                issues.push(issue(\\\"traces\\\", \\\"not_applicable requires zero traces.\\\"));\\n            }\\n            if !questions.is_empty() {\\n                issues.push(issue(\\n                    \\\"questions\\\",\\n                    \\\"not_applicable requires zero questions.\\\",\\n                ));\\n            }\\n        }\\n        \\\"uncertain\\\" => {\\n            if !traces.is_empty() {\\n                issues.push(issue(\\\"traces\\\", \\\"uncertain requires zero traces.\\\"));\\n            }\\n            if questions.len() != 1 {\\n                issues.push(issue(\\n                    \\\"questions\\\",\\n                    \\\"uncertain requires exactly one question.\\\",\\n                ));\\n            }\\n        }\\n        _ => {\\n            issues.push(issue(\\n                \\\"applicability\\\",\\n                \\\"applicability must be applicable, not_applicable or uncertain.\\\",\\n            ));\\n        }\\n    }\\n    issues\\n}\",\"path\":\"crates/qboot-core/src/feature_design/proposal/tasks/retained/assurance/proposal/classification/surface/guard/applicability/selection.rs\",\"source_sha256\":\"23a9a89997e996cd4715ce9bc318f3f8efa2ac91426b34b5126a77ff5f066927\",\"utf8_byte_offset\":86}}",
+        "role": "user"
+      }
+    ],
+    "model": "qwen3.8:27b",
+    "reasoning_effort": "none",
+    "response_format": {
+      "json_schema": {
+        "name": "code_change_exact",
+        "schema": {
+          "anyOf": [
+            {
+              "additionalProperties": false,
+              "anyOf": [
+                {
+                  "properties": {
+                    "files": {
+                      "minItems": 1
+                    }
+                  },
+                  "required": [
+                    "files"
+                  ]
+                },
+                {
+                  "properties": {
+                    "edits": {
+                      "minItems": 1
+                    }
+                  },
+                  "required": [
+                    "edits"
+                  ]
+                }
+              ],
+              "not": {
+                "required": [
+                  "dispute"
+                ]
+              },
+              "properties": {
+                "edits": {
+                  "items": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "path": {
+                        "description": "Relative to the project root; must be in the task card's files or declared new.",
+                        "maxLength": 200,
+                        "pattern": "^[^/][^:*?\"<>|]*$",
+                        "type": "string"
+                      },
+                      "replacements": {
+                        "items": {
+                          "additionalProperties": false,
+                          "properties": {
+                            "new": {
+                              "maxLength": 6000,
+                              "type": "string"
+                            },
+                            "old": {
+                              "maxLength": 6000,
+                              "minLength": 1,
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "old",
+                            "new"
+                          ],
+                          "type": "object"
+                        },
+                        "maxItems": 32,
+                        "minItems": 1,
+                        "type": "array"
+                      },
+                      "source_sha256": {
+                        "pattern": "^[0-9a-f]{64}$",
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "path",
+                      "source_sha256",
+                      "replacements"
+                    ],
+                    "type": "object"
+                  },
+                  "maxItems": 8,
+                  "type": "array"
+                },
+                "files": {
+                  "items": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "content": {
+                        "description": "The whole file, not a patch.",
+                        "maxLength": 60000,
+                        "type": "string"
+                      },
+                      "path": {
+                        "description": "Relative to the project root; must be in the task card's files or declared new.",
+                        "maxLength": 200,
+                        "pattern": "^[^/][^:*?\"<>|]*$",
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "path",
+                      "content"
+                    ],
+                    "type": "object"
+                  },
+                  "maxItems": 12,
+                  "type": "array"
+                },
+                "summary": {
+                  "description": "One line for the attempt ledger: what changed and why.",
+                  "maxLength": 300,
+                  "type": "string"
+                }
+              },
+              "title": "Code change with explicitly approved exact edit scope; compatible full-file and dispute results",
+              "type": "object"
+            },
+            {
+              "additionalProperties": false,
+              "properties": {
+                "dispute": {
+                  "additionalProperties": false,
+                  "description": "Repairer only: instead of changing code, dispute one frozen test.",
+                  "properties": {
+                    "reason": {
+                      "maxLength": 300,
+                      "minLength": 1,
+                      "type": "string"
+                    },
+                    "ruling": {
+                      "description": "Set only by the test auditor.",
+                      "enum": [
+                        "upheld",
+                        "rejected"
+                      ]
+                    },
+                    "spec_excerpt": {
+                      "description": "Exact words of the AC or contract the test misreads.",
+                      "maxLength": 300,
+                      "type": "string"
+                    },
+                    "spec_ref": {
+                      "description": "What review evidence may cite (spec/15 \u00a75): a trace id, a story acceptance criterion (STORY-NNN/AC1), or a state transition (transition:<diagram>/<id>).",
+                      "pattern": "^(R-(VIS|ARC|CON|BLG|STY)-[0-9]{3}|A-((VIS|ARC|CON|BLG|STY)-[0-9]{3}|INTAKE-I[0-9]{1,2})|ADR-[0-9]{4}|STORY-[0-9]{3}/AC[0-9]{1,2}|transition:[a-z][a-z0-9-]{0,47}/[a-z][a-z0-9_-]{0,31})$",
+                      "type": "string"
+                    },
+                    "test_name": {
+                      "maxLength": 100,
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "test_name",
+                    "spec_ref",
+                    "reason"
+                  ],
+                  "title": "Repairer output when a frozen test is believed wrong (spec/15 \u00a74.3); also the test auditor's ruling",
+                  "type": "object"
+                },
+                "edits": {
+                  "maxItems": 0
+                },
+                "files": {
+                  "maxItems": 0
+                },
+                "summary": {
+                  "description": "One line for the attempt ledger: what changed and why.",
+                  "maxLength": 300,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "dispute"
+              ],
+              "title": "Code change with explicitly approved exact edit scope; compatible full-file and dispute results",
+              "type": "object"
+            }
+          ],
+          "title": "Code change with explicitly approved exact edit scope; compatible full-file and dispute results"
+        },
+        "strict": true
+      },
+      "type": "json_schema"
+    },
+    "stream": true,
+    "stream_options": {
+      "include_usage": true
+    },
+    "temperature": 0.20000000298023224,
+    "top_p": 0.8999999761581421
+  }
+}

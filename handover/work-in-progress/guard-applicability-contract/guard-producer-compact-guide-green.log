@@ -1,0 +1,18 @@
+   Compiling qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+   Compiling qboot-testkit v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-testkit)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 14.14s
+     Running tests/feature_assurance_classifications.rs (target/debug/deps/feature_assurance_classifications-bc8ed3e7f2db5415)
+
+running 7 tests
+test guard_producer::guard_review_scopes_require_frozen_sources_without_execution_authority ... ok
+test guard_producer::complete_invalid_guard_review_retry_stops_before_http_without_truncation ... ok
+test guard_producer::guard_meaning_uncertainty_cannot_pass_empty_blind_reviews ... ok
+test guard_producer::one_guard_proposal_has_complete_sources_blind_reviews_and_field_meanings ... ok
+test guard_producer::guard_source_mode_changes_during_author_critic_or_meaning_stop_publication has been running for over 60 seconds
+test guard_producer::uncertain_guard_question_has_separate_option_and_prose_reviews_without_an_answer ... ok
+test guard_producer::retained_guard_records_reject_rehashed_meaning_source_and_call_substitutions has been running for over 60 seconds
+test guard_producer::guard_source_mode_changes_during_author_critic_or_meaning_stop_publication ... ok
+test guard_producer::retained_guard_records_reject_rehashed_meaning_source_and_call_substitutions ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 48 filtered out; finished in 147.49s
+

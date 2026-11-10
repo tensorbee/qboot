@@ -27,13 +27,14 @@ fn save(path: &Path, value: &Value) -> Result<(), Box<dyn std::error::Error>> {
 
 // Developer diagnostic selection from checked retained data, never a task card
 // or plan. All remaining path/skill choices remain unresolved by this trial.
-fn first_skill_command(
+fn first_applicability_command(
     root: &Path,
     design_run: &str,
     design_hash: &str,
     tasks_run: &str,
     tasks_hash: &str,
     classified: &qboot_core::engine::Outcome,
+    guard: bool,
 ) -> Result<Option<Command>, qboot_core::error::CoreError> {
     let qboot_core::engine::Outcome::FeatureAssuranceClassificationsProposed {
         run_id,
@@ -63,6 +64,21 @@ fn first_skill_command(
     let task_key = pair["task_key"].as_str().unwrap_or_default();
     let path = pair["path"].as_str().unwrap_or_default();
     let surface = parent.surface_inputs(task_key, path, 6000)?;
+    if guard {
+        let _guard = surface.guard_applicability_inputs("arithmetic-contract", 6000)?;
+        return Ok(Some(Command::ProposeFeatureGuardApplicability {
+            story: "STORY-001".into(),
+            design_run_id: design_run.into(),
+            design_hash: design_hash.into(),
+            tasks_run_id: tasks_run.into(),
+            tasks_hash: tasks_hash.into(),
+            classifications_run_id: run_id.clone(),
+            classifications_hash: hash.clone(),
+            task_key: task_key.into(),
+            path: path.into(),
+            guard_id: "arithmetic-contract".into(),
+        }));
+    }
     let _skill = surface.skill_applicability_inputs("rust-boundary", 6000)?;
     Ok(Some(Command::ProposeFeatureSkillApplicability {
         story: "STORY-001".into(),
@@ -87,17 +103,18 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
     let case = args.next().unwrap_or_else(|| "sparse".into());
     let stage = args.next();
     let skill_applicability = stage.as_deref() == Some("skill");
-    let observed_guard = stage.as_deref() == Some("guard-classifications");
+    let guard_applicability = stage.as_deref() == Some("guard");
+    let observed_guard = matches!(stage.as_deref(), Some("guard-classifications" | "guard"));
     let classifications = matches!(
         stage.as_deref(),
-        Some("classifications" | "guard-classifications" | "skill")
+        Some("classifications" | "guard-classifications" | "skill" | "guard")
     );
     let assurance = match stage.as_deref() {
         None => false,
-        Some("assurance" | "classifications" | "guard-classifications" | "skill") => true,
+        Some("assurance" | "classifications" | "guard-classifications" | "skill" | "guard") => true,
         _ => {
             return Err(
-                "optional third argument must be assurance, classifications, guard-classifications or skill".into(),
+                "optional third argument must be assurance, classifications, guard-classifications, skill or guard".into(),
             );
         }
     };
@@ -112,7 +129,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
     };
     if !matches!(case.as_str(), "sparse" | "settled") || args.next().is_some() {
         return Err(
-            "case must be sparse or settled, followed optionally by assurance/classifications/guard-classifications/skill and low or none"
+            "case must be sparse or settled, followed optionally by assurance/classifications/guard-classifications/skill/guard and low or none"
                 .into(),
         );
     }
@@ -356,7 +373,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
                             }
                         };
                         let classified = worker.run(command).await?;
-                        if skill_applicability {
+                        if skill_applicability || guard_applicability {
                             save(
                                 &root_for_task
                                     .parent()
@@ -369,13 +386,14 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
                                 &json!({"outcome":classified}),
                             )
                             .map_err(|e| qboot_core::error::CoreError::Refused(e.to_string()))?;
-                            if let Some(command) = first_skill_command(
+                            if let Some(command) = first_applicability_command(
                                 &root_for_task,
                                 &run_id,
                                 &hash,
                                 tasks_run_id,
                                 tasks_hash,
                                 &classified,
+                                guard_applicability,
                             )? {
                                 return worker.run(command).await;
                             }

@@ -1,0 +1,11 @@
+{
+  "status": "Not accepted. Apply exact candidate temporarily for independent runtime/lint counterexamples.",
+  "review": "Identity/hash, declared traces, status counts and reason logic follow the selected contract, with no I/O or source mutation. Every issue path is a bare field name, contrary to SemanticIssue.path JSON-pointer contract. Independently verify runtime/lint before the one remaining output attempt.",
+  "original_output_attempts": 2,
+  "actual_outputs_used": 1,
+  "remaining_outputs": 1,
+  "new_read_only_API_witness": "crates/qboot-core/src/validators.rs SemanticIssue declaration and path documentation",
+  "raw_replacement_sha256": "96860a2d3023cec8de3b77924105b3abdcbbcf4e4b8bd6d87c11ad5cb272ff94",
+  "frozen_original_test_unchanged": true,
+  "scope": "Development helper only; no managed-project acceptance or execution."
+}

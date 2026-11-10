@@ -1,0 +1,53 @@
+   Compiling qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+error[E0599]: no method named `retained_guard` found for struct `GuardApplicabilityInputs<'surface, 'classified, 'inputs, 'tasks, 'design, 'packet, 'story, 'project>` in the current scope
+   --> crates/qboot-core/tests/feature_assurance_classifications/guard_producer.rs:156:10
+    |
+155 | /     guard
+156 | |         .retained_guard(run, hash)
+    | |_________-^^^^^^^^^^^^^^
+    |
+help: there is a method `retained` with a similar name
+    |
+156 -         .retained_guard(run, hash)
+156 +         .retained(run, hash)
+    |
+
+error[E0599]: no method named `retained_guard` found for struct `GuardApplicabilityInputs<'surface, 'classified, 'inputs, 'tasks, 'design, 'packet, 'story, 'project>` in the current scope
+   --> crates/qboot-core/tests/feature_assurance_classifications/guard_producer.rs:177:19
+    |
+177 |             guard.retained_guard(run, &changed_hash).is_err(),
+    |                   ^^^^^^^^^^^^^^
+    |
+help: there is a method `retained` with a similar name
+    |
+177 -             guard.retained_guard(run, &changed_hash).is_err(),
+177 +             guard.retained(run, &changed_hash).is_err(),
+    |
+
+error[E0599]: no method named `retained_guard` found for struct `GuardApplicabilityInputs<'surface, 'classified, 'inputs, 'tasks, 'design, 'packet, 'story, 'project>` in the current scope
+   --> crates/qboot-core/tests/feature_assurance_classifications/guard_producer.rs:184:19
+    |
+184 |     assert!(guard.retained_guard(run, hash).is_err());
+    |                   ^^^^^^^^^^^^^^
+    |
+help: there is a method `retained` with a similar name
+    |
+184 -     assert!(guard.retained_guard(run, hash).is_err());
+184 +     assert!(guard.retained(run, hash).is_err());
+    |
+
+error[E0599]: no method named `retained_guard` found for struct `GuardApplicabilityInputs<'surface, 'classified, 'inputs, 'tasks, 'design, 'packet, 'story, 'project>` in the current scope
+   --> crates/qboot-core/tests/feature_assurance_classifications/guard_producer.rs:191:10
+    |
+190 | /     guard
+191 | |         .retained_guard(run, hash)
+    | |_________-^^^^^^^^^^^^^^
+    |
+help: there is a method `retained` with a similar name
+    |
+191 -         .retained_guard(run, hash)
+191 +         .retained(run, hash)
+    |
+
+For more information about this error, try `rustc --explain E0599`.
+error: could not compile `qboot-core` (test "feature_assurance_classifications") due to 4 previous errors

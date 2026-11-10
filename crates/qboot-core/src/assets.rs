@@ -28,6 +28,26 @@ pub const PROMPTS: &[(&str, &str)] = &[
         include_str!("../../../assets/prompts/assurance-critic-corrector.md"),
     ),
     (
+        "assurance-guard-meaning-reviewer.md",
+        include_str!("../../../assets/prompts/assurance-guard-meaning-reviewer.md"),
+    ),
+    (
+        "assurance-guard-planner.md",
+        include_str!("../../../assets/prompts/assurance-guard-planner.md"),
+    ),
+    (
+        "assurance-guard-question-reviewer.md",
+        include_str!("../../../assets/prompts/assurance-guard-question-reviewer.md"),
+    ),
+    (
+        "assurance-guard-repairer.md",
+        include_str!("../../../assets/prompts/assurance-guard-repairer.md"),
+    ),
+    (
+        "assurance-guard-reviewer.md",
+        include_str!("../../../assets/prompts/assurance-guard-reviewer.md"),
+    ),
+    (
         "assurance-planner.md",
         include_str!("../../../assets/prompts/assurance-planner.md"),
     ),

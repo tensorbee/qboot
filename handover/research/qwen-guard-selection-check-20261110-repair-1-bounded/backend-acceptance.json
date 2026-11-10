@@ -1,0 +1,9 @@
+{
+  "accepted_backend_coding_helper": true,
+  "qualification": "../../work-in-progress/guard-applicability-contract/backend-validation.json",
+  "raw_replacement_sha256": "fc28a8fb59bf6841fc40f7a9dcf43ba8a5fb6db5d5d0b5deb30b1889900c7b49",
+  "source_sha256": "6b313e8034ba812bc089a3a09d7384f0be54feb9cd2978a705d935ea1ea4c7fb",
+  "outputs_used_total": 2,
+  "no_frontier_code_fix": true,
+  "limits": "Mechanical guard applicability schema and captured-source checker only; actor/review/meaning/records not implemented. Backend-focused, not complete app/CI/native qualification."
+}

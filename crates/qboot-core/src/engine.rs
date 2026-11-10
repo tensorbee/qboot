@@ -195,6 +195,18 @@ pub enum Command {
         path: String,
         skill_id: String,
     },
+    ProposeFeatureGuardApplicability {
+        story: String,
+        design_run_id: String,
+        design_hash: String,
+        tasks_run_id: String,
+        tasks_hash: String,
+        classifications_run_id: String,
+        classifications_hash: String,
+        task_key: String,
+        path: String,
+        guard_id: String,
+    },
     ApproveSprint0 {
         run_id: String,
         hash: String,
@@ -281,6 +293,13 @@ pub enum Command {
 #[cfg_attr(feature = "ts", derive(ts_rs::TS))]
 pub enum Outcome {
     FeatureSkillApplicabilityProposed {
+        story: String,
+        run_id: String,
+        path: String,
+        hash: String,
+        reviewed: bool,
+    },
+    FeatureGuardApplicabilityProposed {
         story: String,
         run_id: String,
         path: String,
@@ -731,6 +750,9 @@ impl Engine {
         match cmd {
             command @ Command::ProposeFeatureSkillApplicability { .. } => {
                 self.propose_feature_skill_applicability(&command).await
+            }
+            command @ Command::ProposeFeatureGuardApplicability { .. } => {
+                self.propose_feature_guard_applicability(&command).await
             }
             command @ Command::PrepareFeatureGuardInputs { .. } => {
                 self.prepare_feature_guard_inputs(&command)

@@ -2,7 +2,10 @@
 use super::*;
 use std::io::{self, Write};
 mod guard;
-pub use guard::GuardFocusInputs;
+pub use guard::{
+    GuardApplicabilityInputs, GuardApplicabilityProposal, GuardFocusInputs,
+    RetainedGuardApplicability,
+};
 mod skill;
 pub use skill::{RetainedSkillApplicability, SkillApplicabilityInputs, SkillApplicabilityProposal};
 

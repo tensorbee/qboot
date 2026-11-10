@@ -1,0 +1,11 @@
+{
+  "classification_stage": true,
+  "elapsed_ms": 57289,
+  "observed_guard_fixture": true,
+  "result": {
+    "error": "the server did not report a valid input-token count; this bounded task cannot be accepted without measured usage"
+  },
+  "skill_applicability_stage": false,
+  "timed_out": false,
+  "workflow": "ProposeFeatureDesign then ProposeFeatureTasks only for a reviewed, question-free, current design; optional assurance/classification and one-skill proposal from checked retained parents; no plan approval or code execution"
+}

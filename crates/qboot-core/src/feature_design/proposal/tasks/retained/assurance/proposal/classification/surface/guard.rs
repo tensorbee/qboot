@@ -1,5 +1,10 @@
 //! Borrowed, read-only guard focus. Source identity is not applicability or proof.
 use super::*;
+mod applicability;
+mod proposal;
+pub use proposal::{
+    GuardApplicabilityInputs, GuardApplicabilityProposal, RetainedGuardApplicability,
+};
 
 #[derive(Serialize)]
 struct Focus<'a> {
@@ -37,6 +42,7 @@ pub struct GuardFocusInputs<
         'project,
     >,
     body: Value,
+    guard_index: usize,
     tokens: u32,
 }
 impl<'classified, 'inputs, 'tasks, 'design, 'packet, 'story, 'project>
@@ -88,6 +94,7 @@ impl<'classified, 'inputs, 'tasks, 'design, 'packet, 'story, 'project>
         Ok(GuardFocusInputs {
             parent: self,
             body,
+            guard_index: index,
             tokens,
         })
     }

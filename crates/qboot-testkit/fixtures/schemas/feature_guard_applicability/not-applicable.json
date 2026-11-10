@@ -1,0 +1,16 @@
+{
+  "guard_id": "arithmetic-contract",
+  "definition_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+  "applicability": "not_applicable",
+  "traces": [],
+  "reason": "This declared guard is relevant to the planned arithmetic path.",
+  "citations": [
+    {
+      "path": ".qboot/guards/registry.toml",
+      "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "basis": "observed",
+      "quote": "Check the approved arithmetic contract."
+    }
+  ],
+  "questions": []
+}
