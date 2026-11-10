@@ -1,0 +1,474 @@
+{
+  "scope": "Only evidence-support HTTP calls are fresh local Qwen. Parents, whole critics and primary responses are historical/controlled fixtures; no fresh-author/primary-review or whole-feature qualification.",
+  "source_verification": {
+    "inputs": 656,
+    "allMatch": true,
+    "elapsed_s": 95.3535047910118
+  },
+  "runtime_after": {
+    "models": []
+  },
+  "proxy_summary": {
+    "replay_attempts": 19,
+    "live_http_attempts": 4,
+    "controlled_fixture_attempts": 10,
+    "unconsumed_parent_attempts": 0,
+    "errors": []
+  },
+  "support_calls": [
+    {
+      "file": "project/.qboot/log/calls/20261110T122908-assurance-guard-evidence-reviewer-01M72PY01XF5AA30RNAQRKFND5.json",
+      "sha256": "96358c9bdc9a37f60156e33024f325b7add60f2da79c03c0919c10398e92f444",
+      "status": "ok",
+      "parsed": {
+        "explanation": "The guard targets src/lib.rs and traces R-CON-001, matching the planned task's file and requirement for the add contract.",
+        "field": "/applicability",
+        "ruling": "supported",
+        "source_refs": [
+          3,
+          4,
+          7,
+          13
+        ]
+      },
+      "attempts": [
+        {
+          "raw": "{\n  \"field\": \"/applicability\",\n  \"ruling\": \"supported\",\n  \"explanation\": \"The guard targets src/lib.rs and traces R-CON-001, matching the planned task's file and requirement for the add contract.\",\n  \"source_refs\": [\n    3,\n    4,\n    7,\n    13\n  ]\n}",
+          "error": null,
+          "issues": [],
+          "usage": {
+            "prompt_tokens": 4709,
+            "completion_tokens": 89,
+            "estimated": false
+          },
+          "complete_native_tokens": 5863
+        }
+      ]
+    },
+    {
+      "file": "project/.qboot/log/calls/20261110T122926-assurance-guard-evidence-reviewer-01M72PYHT4478F5537YJ5T40PQ.json",
+      "sha256": "3ff4ceb67534cf672c29f4d5d0f2c3b528d3fa294747d280bc593714a915cb9a",
+      "status": "ok",
+      "parsed": {
+        "explanation": "The registry guard definition lists R-CON-001 in its traces, matching the active requirement for the arithmetic contract in src/lib.rs.",
+        "field": "/traces",
+        "ruling": "supported",
+        "source_refs": [
+          7
+        ]
+      },
+      "attempts": [
+        {
+          "raw": "{\n  \"field\": \"/traces\",\n  \"ruling\": \"supported\",\n  \"explanation\": \"The registry guard definition lists R-CON-001 in its traces, matching the active requirement for the arithmetic contract in src/lib.rs.\",\n  \"source_refs\": [7]\n}",
+          "error": null,
+          "issues": [],
+          "usage": {
+            "prompt_tokens": 4707,
+            "completion_tokens": 68,
+            "estimated": false
+          },
+          "complete_native_tokens": 5862
+        }
+      ]
+    },
+    {
+      "file": "project/.qboot/log/calls/20261110T122930-assurance-guard-evidence-reviewer-01M72PYNKNECK6AA31E6TG7DMQ.json",
+      "sha256": "61043baaa4999f3428e66392a5e851a3e518f7afa9cac35853bcb38e7be68442",
+      "status": "ok",
+      "parsed": {
+        "explanation": "The guard definition and source code both confirm the active R-CON-001 trace and the add contract implementation in src/lib.rs.",
+        "field": "/reason",
+        "ruling": "supported",
+        "source_refs": [
+          7,
+          13
+        ]
+      },
+      "attempts": [
+        {
+          "raw": "{\n  \"field\": \"/reason\",\n  \"ruling\": \"supported\",\n  \"explanation\": \"The guard definition and source code both confirm the active R-CON-001 trace and the add contract implementation in src/lib.rs.\",\n  \"source_refs\": [\n    7,\n    13\n  ]\n}",
+          "error": null,
+          "issues": [],
+          "usage": {
+            "prompt_tokens": 4722,
+            "completion_tokens": 77,
+            "estimated": false
+          },
+          "complete_native_tokens": 5884
+        }
+      ]
+    },
+    {
+      "file": "project/.qboot/log/calls/20261110T122935-assurance-guard-evidence-reviewer-01M72PYT04NWH0JQE9N28VD2T7.json",
+      "sha256": "0354e17cdbdafd98aa44db11f17ff6e56c3f6b1ede50e1395410f1ff24c92df2",
+      "status": "ok",
+      "parsed": {
+        "explanation": "The approved contract and observed implementation quotes match the source text and support the add function claim.",
+        "field": "/citations",
+        "ruling": "supported",
+        "source_refs": [
+          2,
+          3,
+          13
+        ]
+      },
+      "attempts": [
+        {
+          "raw": "{\n  \"field\": \"/citations\",\n  \"ruling\": \"supported\",\n  \"explanation\": \"The approved contract and observed implementation quotes match the source text and support the add function claim.\",\"source_refs\": [2, 3, 13]\n}",
+          "error": null,
+          "issues": [],
+          "usage": {
+            "prompt_tokens": 4699,
+            "completion_tokens": 61,
+            "estimated": false
+          },
+          "complete_native_tokens": 5851
+        }
+      ]
+    }
+  ],
+  "guard_records": [
+    {
+      "file": "project/.qboot/features/STORY-001/guard-applicability/f3d67550f55b46da60d4b8fdee2b5ec051c1781e0e0ee5e212ddd14a5bf291fe/arithmetic-contract/20261110122904-feature_guard_applicability-2981.json",
+      "sha256": "5211dc258e767f46c79e2154c0f903b730cc70df36d3c13c4e57189df4e6067d",
+      "candidate": {
+        "applicability": "applicable",
+        "citations": [
+          {
+            "basis": "approved",
+            "path": "docs/contracts/arithmetic.md",
+            "quote": "pub fn add(a: i32, b: i32) -> i32;",
+            "sha256": "baf4e67848dab54eae4a1e788c8b9438b581eadec970bf5fc3f442ad4c27fdcb"
+          },
+          {
+            "basis": "observed",
+            "path": "src/lib.rs",
+            "quote": "pub fn add(a: i32, b: i32) -> i32 { a + b }",
+            "sha256": "a33db20869249b28af01c8e0cde00b70a603f5aa4bb715aae2044b84dbdd9c8e"
+          }
+        ],
+        "definition_sha256": "9b87a898dae32ff6c2830a84d02af7485e39ef8bbc53004eeecaee5e26c83b6d",
+        "guard_id": "arithmetic-contract",
+        "questions": [],
+        "reason": "Guard traces R-CON-001, which is active and required by the planned path src/lib.rs implementing the add contract.",
+        "traces": [
+          "R-CON-001"
+        ]
+      },
+      "status": "accepted",
+      "stop": null,
+      "attempts": [
+        {
+          "n": 1,
+          "role": "assurance-guard-planner",
+          "callId": "01M72PXZNKNZ466T0NHGAYEMM4",
+          "artifactHash": "99508a0cd6c2474971872b34d6c9a6a1497f41535827ff481b0d42c8c91ccc35",
+          "summary": "first draft",
+          "failingChecks": 0,
+          "signature": null,
+          "passed": true,
+          "digest": [],
+          "lenses": [
+            "faithfulness",
+            "gaps",
+            "scope",
+            "testability",
+            "prose"
+          ],
+          "featureCritics": [
+            {
+              "lens": "faithfulness",
+              "callId": "01M72PXZSPENDBMCD1PE189Y9A",
+              "artifactHash": "99508a0cd6c2474971872b34d6c9a6a1497f41535827ff481b0d42c8c91ccc35",
+              "inputsHash": "2480182952c3683b6a2f9dd312d262bd5753cfaf0ed003eaddfefb1fe79dc8eb",
+              "responseHash": "a12d0ec279c0d4b526214119b4ec7d9e7891b8c6eed9ca2798bb3e4117ce0ce4",
+              "schemaHash": "d0befbbaacc5bd5dd1ee41c461523e2be69e5a249ff992947725b84a4804914c",
+              "rule": "feature-critic-unit-v2/guard-applicability-v1",
+              "responseJson": "{\"findings\":[],\"lens\":\"faithfulness\"}"
+            },
+            {
+              "lens": "gaps",
+              "callId": "01M72PXZTXH24TYWQ7A2FEX0AC",
+              "artifactHash": "99508a0cd6c2474971872b34d6c9a6a1497f41535827ff481b0d42c8c91ccc35",
+              "inputsHash": "2480182952c3683b6a2f9dd312d262bd5753cfaf0ed003eaddfefb1fe79dc8eb",
+              "responseHash": "b1e5524d68cb8fd406eb7085620487a74cc0ea68fe4556e5abf94701786b4c29",
+              "schemaHash": "d0befbbaacc5bd5dd1ee41c461523e2be69e5a249ff992947725b84a4804914c",
+              "rule": "feature-critic-unit-v2/guard-applicability-v1",
+              "responseJson": "{\"findings\":[],\"lens\":\"gaps\"}"
+            },
+            {
+              "lens": "scope",
+              "callId": "01M72PXZW3AR1J8PP2196QFBX1",
+              "artifactHash": "99508a0cd6c2474971872b34d6c9a6a1497f41535827ff481b0d42c8c91ccc35",
+              "inputsHash": "2480182952c3683b6a2f9dd312d262bd5753cfaf0ed003eaddfefb1fe79dc8eb",
+              "responseHash": "5bd07c9621ab70ad5d3dfc9c0552d1411428d50fcc90b8cff12a6c2fdf51b952",
+              "schemaHash": "d0befbbaacc5bd5dd1ee41c461523e2be69e5a249ff992947725b84a4804914c",
+              "rule": "feature-critic-unit-v2/guard-applicability-v1",
+              "responseJson": "{\"findings\":[],\"lens\":\"scope\"}"
+            },
+            {
+              "lens": "testability",
+              "callId": "01M72PXZX9A8XXFRE7T7WZ81K0",
+              "artifactHash": "99508a0cd6c2474971872b34d6c9a6a1497f41535827ff481b0d42c8c91ccc35",
+              "inputsHash": "2480182952c3683b6a2f9dd312d262bd5753cfaf0ed003eaddfefb1fe79dc8eb",
+              "responseHash": "7ffed5504f96b5bf430212e5ed9eefc567667f86356b08835b87ab80db9b4ed3",
+              "schemaHash": "d0befbbaacc5bd5dd1ee41c461523e2be69e5a249ff992947725b84a4804914c",
+              "rule": "feature-critic-unit-v2/guard-applicability-v1",
+              "responseJson": "{\"findings\":[],\"lens\":\"testability\"}"
+            },
+            {
+              "lens": "prose",
+              "callId": "01M72PXZYFK9JTZWKGHTGEBNND",
+              "artifactHash": "99508a0cd6c2474971872b34d6c9a6a1497f41535827ff481b0d42c8c91ccc35",
+              "inputsHash": "2480182952c3683b6a2f9dd312d262bd5753cfaf0ed003eaddfefb1fe79dc8eb",
+              "responseHash": "b54b7f05645d444b92c379af171386fd7451146a43f65b4bfb6d93eee290c0ae",
+              "schemaHash": "d0befbbaacc5bd5dd1ee41c461523e2be69e5a249ff992947725b84a4804914c",
+              "rule": "feature-critic-unit-v2/guard-applicability-v1",
+              "responseJson": "{\"findings\":[],\"lens\":\"prose\"}"
+            }
+          ],
+          "meaningAssessments": [
+            {
+              "field": "/applicability",
+              "callId": "01M72PXZZP14F43VPHM72YR2JQ",
+              "artifactHash": "99508a0cd6c2474971872b34d6c9a6a1497f41535827ff481b0d42c8c91ccc35",
+              "candidateJson": "{\"applicability\":\"applicable\",\"citations\":[{\"basis\":\"approved\",\"path\":\"docs/contracts/arithmetic.md\",\"quote\":\"pub fn add(a: i32, b: i32) -> i32;\",\"sha256\":\"baf4e67848dab54eae4a1e788c8b9438b581eadec970bf5fc3f442ad4c27fdcb\"},{\"basis\":\"observed\",\"path\":\"src/lib.rs\",\"quote\":\"pub fn add(a: i32, b: i32) -> i32 { a + b }\",\"sha256\":\"a33db20869249b28af01c8e0cde00b70a603f5aa4bb715aae2044b84dbdd9c8e\"}],\"definition_sha256\":\"9b87a898dae32ff6c2830a84d02af7485e39ef8bbc53004eeecaee5e26c83b6d\",\"guard_id\":\"arithmetic-contract\",\"questions\":[],\"reason\":\"Guard traces R-CON-001, which is active and required by the planned path src/lib.rs implementing the add contract.\",\"traces\":[\"R-CON-001\"]}",
+              "fieldHash": "2bc4faf219a6480fe2044380a5fa7743f0f0c6abdea9c7ff2639c98c9909746e",
+              "inputsHash": "301f1adcda19c277d92cc373fc85be9bb293ae82c2bee65feb2826cc287fed0c",
+              "schemaHash": "0359999c7ea6d60543b7247b36c4703ee8bfed20b389400caa0649d801566ae3",
+              "responseHash": "119bc9cb69d9932b87793dcb78499a0c658ce80e540699cfee23cd02f4915c9a",
+              "responseJson": "{\"assessed_scope\":\"applicable\",\"explanation\":\"The guard checks the arithmetic contract in src/lib.rs, which is the exact file and requirement targeted by the planned task path.\",\"field\":\"/applicability\",\"source_refs\":[3,4,7,13]}",
+              "sourceEvidence": [
+                {
+                  "basis": "approved",
+                  "path": "docs/contracts/arithmetic.md",
+                  "quote": "## Interface\n```rust\npub fn add(a: i32, b: i32) -> i32;\n```\n\n",
+                  "sha256": "baf4e67848dab54eae4a1e788c8b9438b581eadec970bf5fc3f442ad4c27fdcb"
+                },
+                {
+                  "basis": "approved",
+                  "path": "docs/contracts/arithmetic.md",
+                  "quote": "## Behaviour\nReturn the exact mathematical sum when it fits in i32. When the sum is outside that range, panic if Rust overflow checks are enabled and wrap if they are disabled. The function is stateless, performs no I/O and returns no error value. No additional public function is required. [R-CON-001]\n",
+                  "sha256": "baf4e67848dab54eae4a1e788c8b9438b581eadec970bf5fc3f442ad4c27fdcb"
+                },
+                {
+                  "basis": "observed",
+                  "path": ".qboot/guards/registry.toml",
+                  "quote": "[[guards]]\ncommand = [\"python3\", \"scripts/arithmetic_guard.py\", \"@subjects\"]\ndomains = [\"quality\"]\nid = \"arithmetic-contract\"\nnegative_inputs = [\"fixtures/guard/negative.txt\"]\npositive_inputs = [\"fixtures/guard/positive.txt\"]\npurpose = \"Check the approved arithmetic contract.\"\nself_test = [\"python3\", \"scripts/arithmetic_guard.py\", \"--self-test\"]\nsubjects = [\"src/lib.rs\"]\ntraces = [\"R-CON-001\"]\ntrigger_inputs = [\"docs/contracts/arithmetic.md\"]\n\n",
+                  "sha256": "24ca40d25b64e460e6144cc10656dbbe2338ff3129ebb1b95b8f0a7b130d147f"
+                },
+                {
+                  "basis": "observed",
+                  "path": "src/lib.rs",
+                  "quote": "pub fn add(a: i32, b: i32) -> i32 { a + b }\n",
+                  "sha256": "a33db20869249b28af01c8e0cde00b70a603f5aa4bb715aae2044b84dbdd9c8e"
+                }
+              ],
+              "derivedRuling": "supported",
+              "evidenceReview": {
+                "field": "/applicability",
+                "callId": "01M72PY01XF5AA30RNAQRKFND5",
+                "primaryCallId": "01M72PXZZP14F43VPHM72YR2JQ",
+                "primaryResponseHash": "119bc9cb69d9932b87793dcb78499a0c658ce80e540699cfee23cd02f4915c9a",
+                "reviewedClaim": "The guard checks the arithmetic contract in src/lib.rs, which is the exact file and requirement targeted by the planned task path.",
+                "artifactHash": "99508a0cd6c2474971872b34d6c9a6a1497f41535827ff481b0d42c8c91ccc35",
+                "inputsHash": "301f1adcda19c277d92cc373fc85be9bb293ae82c2bee65feb2826cc287fed0c",
+                "schemaHash": "d66ba4b068b9add95093c5fc92818e02d3facb9aee7e7d7e42922fb7a88e1f4e",
+                "responseHash": "b231291529c60a1621ce7e4f2f819ee06ea61a84d05b441f5e36100616d2ba72",
+                "responseJson": "{\"explanation\":\"The guard targets src/lib.rs and traces R-CON-001, matching the planned task's file and requirement for the add contract.\",\"field\":\"/applicability\",\"ruling\":\"supported\",\"source_refs\":[3,4,7,13]}",
+                "sourceEvidence": [
+                  {
+                    "basis": "approved",
+                    "path": "docs/contracts/arithmetic.md",
+                    "quote": "## Interface\n```rust\npub fn add(a: i32, b: i32) -> i32;\n```\n\n",
+                    "sha256": "baf4e67848dab54eae4a1e788c8b9438b581eadec970bf5fc3f442ad4c27fdcb"
+                  },
+                  {
+                    "basis": "approved",
+                    "path": "docs/contracts/arithmetic.md",
+                    "quote": "## Behaviour\nReturn the exact mathematical sum when it fits in i32. When the sum is outside that range, panic if Rust overflow checks are enabled and wrap if they are disabled. The function is stateless, performs no I/O and returns no error value. No additional public function is required. [R-CON-001]\n",
+                    "sha256": "baf4e67848dab54eae4a1e788c8b9438b581eadec970bf5fc3f442ad4c27fdcb"
+                  },
+                  {
+                    "basis": "observed",
+                    "path": ".qboot/guards/registry.toml",
+                    "quote": "[[guards]]\ncommand = [\"python3\", \"scripts/arithmetic_guard.py\", \"@subjects\"]\ndomains = [\"quality\"]\nid = \"arithmetic-contract\"\nnegative_inputs = [\"fixtures/guard/negative.txt\"]\npositive_inputs = [\"fixtures/guard/positive.txt\"]\npurpose = \"Check the approved arithmetic contract.\"\nself_test = [\"python3\", \"scripts/arithmetic_guard.py\", \"--self-test\"]\nsubjects = [\"src/lib.rs\"]\ntraces = [\"R-CON-001\"]\ntrigger_inputs = [\"docs/contracts/arithmetic.md\"]\n\n",
+                    "sha256": "24ca40d25b64e460e6144cc10656dbbe2338ff3129ebb1b95b8f0a7b130d147f"
+                  },
+                  {
+                    "basis": "observed",
+                    "path": "src/lib.rs",
+                    "quote": "pub fn add(a: i32, b: i32) -> i32 { a + b }\n",
+                    "sha256": "a33db20869249b28af01c8e0cde00b70a603f5aa4bb715aae2044b84dbdd9c8e"
+                  }
+                ],
+                "rule": "guard-evidence-support-v2/engine-claim-v1"
+              },
+              "rule": "guard-applicability-meaning-v9/scope-comparison-v1/source-ids-v3/evidence-support-v2"
+            },
+            {
+              "field": "/traces",
+              "callId": "01M72PYHQ4Q2C3JX9S7WZ0Q3P2",
+              "artifactHash": "99508a0cd6c2474971872b34d6c9a6a1497f41535827ff481b0d42c8c91ccc35",
+              "candidateJson": "{\"applicability\":\"applicable\",\"citations\":[{\"basis\":\"approved\",\"path\":\"docs/contracts/arithmetic.md\",\"quote\":\"pub fn add(a: i32, b: i32) -> i32;\",\"sha256\":\"baf4e67848dab54eae4a1e788c8b9438b581eadec970bf5fc3f442ad4c27fdcb\"},{\"basis\":\"observed\",\"path\":\"src/lib.rs\",\"quote\":\"pub fn add(a: i32, b: i32) -> i32 { a + b }\",\"sha256\":\"a33db20869249b28af01c8e0cde00b70a603f5aa4bb715aae2044b84dbdd9c8e\"}],\"definition_sha256\":\"9b87a898dae32ff6c2830a84d02af7485e39ef8bbc53004eeecaee5e26c83b6d\",\"guard_id\":\"arithmetic-contract\",\"questions\":[],\"reason\":\"Guard traces R-CON-001, which is active and required by the planned path src/lib.rs implementing the add contract.\",\"traces\":[\"R-CON-001\"]}",
+              "fieldHash": "7fd98a05a0fe4d8695bc8b53dade0c925b0ea35df44eaeffe6c502ad101f6f85",
+              "inputsHash": "301f1adcda19c277d92cc373fc85be9bb293ae82c2bee65feb2826cc287fed0c",
+              "schemaHash": "d66ba4b068b9add95093c5fc92818e02d3facb9aee7e7d7e42922fb7a88e1f4e",
+              "responseHash": "1d19f8258d5330f8b11070388ec307067a29b4ea09f6e79132bce44c71f2822f",
+              "responseJson": "{\"explanation\":\"The guard definition in the registry explicitly traces R-CON-001, which is the active requirement for the arithmetic contract implemented in src/lib.rs.\",\"field\":\"/traces\",\"ruling\":\"supported\",\"source_refs\":[7]}",
+              "sourceEvidence": [
+                {
+                  "basis": "observed",
+                  "path": ".qboot/guards/registry.toml",
+                  "quote": "[[guards]]\ncommand = [\"python3\", \"scripts/arithmetic_guard.py\", \"@subjects\"]\ndomains = [\"quality\"]\nid = \"arithmetic-contract\"\nnegative_inputs = [\"fixtures/guard/negative.txt\"]\npositive_inputs = [\"fixtures/guard/positive.txt\"]\npurpose = \"Check the approved arithmetic contract.\"\nself_test = [\"python3\", \"scripts/arithmetic_guard.py\", \"--self-test\"]\nsubjects = [\"src/lib.rs\"]\ntraces = [\"R-CON-001\"]\ntrigger_inputs = [\"docs/contracts/arithmetic.md\"]\n\n",
+                  "sha256": "24ca40d25b64e460e6144cc10656dbbe2338ff3129ebb1b95b8f0a7b130d147f"
+                }
+              ],
+              "evidenceReview": {
+                "field": "/traces",
+                "callId": "01M72PYHT4478F5537YJ5T40PQ",
+                "primaryCallId": "01M72PYHQ4Q2C3JX9S7WZ0Q3P2",
+                "primaryResponseHash": "1d19f8258d5330f8b11070388ec307067a29b4ea09f6e79132bce44c71f2822f",
+                "reviewedClaim": "The guard definition in the registry explicitly traces R-CON-001, which is the active requirement for the arithmetic contract implemented in src/lib.rs.",
+                "artifactHash": "99508a0cd6c2474971872b34d6c9a6a1497f41535827ff481b0d42c8c91ccc35",
+                "inputsHash": "301f1adcda19c277d92cc373fc85be9bb293ae82c2bee65feb2826cc287fed0c",
+                "schemaHash": "d66ba4b068b9add95093c5fc92818e02d3facb9aee7e7d7e42922fb7a88e1f4e",
+                "responseHash": "9fc598c320f3844b8b38cb3a82c58811be1d29749c6e62fd9cce9a0da59411a1",
+                "responseJson": "{\"explanation\":\"The registry guard definition lists R-CON-001 in its traces, matching the active requirement for the arithmetic contract in src/lib.rs.\",\"field\":\"/traces\",\"ruling\":\"supported\",\"source_refs\":[7]}",
+                "sourceEvidence": [
+                  {
+                    "basis": "observed",
+                    "path": ".qboot/guards/registry.toml",
+                    "quote": "[[guards]]\ncommand = [\"python3\", \"scripts/arithmetic_guard.py\", \"@subjects\"]\ndomains = [\"quality\"]\nid = \"arithmetic-contract\"\nnegative_inputs = [\"fixtures/guard/negative.txt\"]\npositive_inputs = [\"fixtures/guard/positive.txt\"]\npurpose = \"Check the approved arithmetic contract.\"\nself_test = [\"python3\", \"scripts/arithmetic_guard.py\", \"--self-test\"]\nsubjects = [\"src/lib.rs\"]\ntraces = [\"R-CON-001\"]\ntrigger_inputs = [\"docs/contracts/arithmetic.md\"]\n\n",
+                    "sha256": "24ca40d25b64e460e6144cc10656dbbe2338ff3129ebb1b95b8f0a7b130d147f"
+                  }
+                ],
+                "rule": "guard-evidence-support-v2/engine-claim-v1"
+              },
+              "rule": "guard-applicability-meaning-v9/scope-comparison-v1/source-ids-v3/evidence-support-v2"
+            },
+            {
+              "field": "/reason",
+              "callId": "01M72PYNH0W4633CQA1DJSNJ5T",
+              "artifactHash": "99508a0cd6c2474971872b34d6c9a6a1497f41535827ff481b0d42c8c91ccc35",
+              "candidateJson": "{\"applicability\":\"applicable\",\"citations\":[{\"basis\":\"approved\",\"path\":\"docs/contracts/arithmetic.md\",\"quote\":\"pub fn add(a: i32, b: i32) -> i32;\",\"sha256\":\"baf4e67848dab54eae4a1e788c8b9438b581eadec970bf5fc3f442ad4c27fdcb\"},{\"basis\":\"observed\",\"path\":\"src/lib.rs\",\"quote\":\"pub fn add(a: i32, b: i32) -> i32 { a + b }\",\"sha256\":\"a33db20869249b28af01c8e0cde00b70a603f5aa4bb715aae2044b84dbdd9c8e\"}],\"definition_sha256\":\"9b87a898dae32ff6c2830a84d02af7485e39ef8bbc53004eeecaee5e26c83b6d\",\"guard_id\":\"arithmetic-contract\",\"questions\":[],\"reason\":\"Guard traces R-CON-001, which is active and required by the planned path src/lib.rs implementing the add contract.\",\"traces\":[\"R-CON-001\"]}",
+              "fieldHash": "5f2fc2b0a7db8c063d023f2b744841f628a7d9cb842870448cee11a3b2045174",
+              "inputsHash": "301f1adcda19c277d92cc373fc85be9bb293ae82c2bee65feb2826cc287fed0c",
+              "schemaHash": "d66ba4b068b9add95093c5fc92818e02d3facb9aee7e7d7e42922fb7a88e1f4e",
+              "responseHash": "b38f7fefc9ea02f0a3ae3ed507c77433706930cbe69d8c87f46a3dc9fe0cc173",
+              "responseJson": "{\"explanation\":\"The value correctly states that the guard traces R-CON-001, which is active, and that the planned path src/lib.rs implements the add contract, all of which are explicitly supported by the original sources.\",\"field\":\"/reason\",\"ruling\":\"supported\",\"source_refs\":[7,13]}",
+              "sourceEvidence": [
+                {
+                  "basis": "observed",
+                  "path": ".qboot/guards/registry.toml",
+                  "quote": "[[guards]]\ncommand = [\"python3\", \"scripts/arithmetic_guard.py\", \"@subjects\"]\ndomains = [\"quality\"]\nid = \"arithmetic-contract\"\nnegative_inputs = [\"fixtures/guard/negative.txt\"]\npositive_inputs = [\"fixtures/guard/positive.txt\"]\npurpose = \"Check the approved arithmetic contract.\"\nself_test = [\"python3\", \"scripts/arithmetic_guard.py\", \"--self-test\"]\nsubjects = [\"src/lib.rs\"]\ntraces = [\"R-CON-001\"]\ntrigger_inputs = [\"docs/contracts/arithmetic.md\"]\n\n",
+                  "sha256": "24ca40d25b64e460e6144cc10656dbbe2338ff3129ebb1b95b8f0a7b130d147f"
+                },
+                {
+                  "basis": "observed",
+                  "path": "src/lib.rs",
+                  "quote": "pub fn add(a: i32, b: i32) -> i32 { a + b }\n",
+                  "sha256": "a33db20869249b28af01c8e0cde00b70a603f5aa4bb715aae2044b84dbdd9c8e"
+                }
+              ],
+              "evidenceReview": {
+                "field": "/reason",
+                "callId": "01M72PYNKNECK6AA31E6TG7DMQ",
+                "primaryCallId": "01M72PYNH0W4633CQA1DJSNJ5T",
+                "primaryResponseHash": "b38f7fefc9ea02f0a3ae3ed507c77433706930cbe69d8c87f46a3dc9fe0cc173",
+                "reviewedClaim": "The value correctly states that the guard traces R-CON-001, which is active, and that the planned path src/lib.rs implements the add contract, all of which are explicitly supported by the original sources.",
+                "artifactHash": "99508a0cd6c2474971872b34d6c9a6a1497f41535827ff481b0d42c8c91ccc35",
+                "inputsHash": "301f1adcda19c277d92cc373fc85be9bb293ae82c2bee65feb2826cc287fed0c",
+                "schemaHash": "d66ba4b068b9add95093c5fc92818e02d3facb9aee7e7d7e42922fb7a88e1f4e",
+                "responseHash": "1676ae6141ba703719b5463fa50e6253f152863da8ecd4bb69150c9723b40ddd",
+                "responseJson": "{\"explanation\":\"The guard definition and source code both confirm the active R-CON-001 trace and the add contract implementation in src/lib.rs.\",\"field\":\"/reason\",\"ruling\":\"supported\",\"source_refs\":[7,13]}",
+                "sourceEvidence": [
+                  {
+                    "basis": "observed",
+                    "path": ".qboot/guards/registry.toml",
+                    "quote": "[[guards]]\ncommand = [\"python3\", \"scripts/arithmetic_guard.py\", \"@subjects\"]\ndomains = [\"quality\"]\nid = \"arithmetic-contract\"\nnegative_inputs = [\"fixtures/guard/negative.txt\"]\npositive_inputs = [\"fixtures/guard/positive.txt\"]\npurpose = \"Check the approved arithmetic contract.\"\nself_test = [\"python3\", \"scripts/arithmetic_guard.py\", \"--self-test\"]\nsubjects = [\"src/lib.rs\"]\ntraces = [\"R-CON-001\"]\ntrigger_inputs = [\"docs/contracts/arithmetic.md\"]\n\n",
+                    "sha256": "24ca40d25b64e460e6144cc10656dbbe2338ff3129ebb1b95b8f0a7b130d147f"
+                  },
+                  {
+                    "basis": "observed",
+                    "path": "src/lib.rs",
+                    "quote": "pub fn add(a: i32, b: i32) -> i32 { a + b }\n",
+                    "sha256": "a33db20869249b28af01c8e0cde00b70a603f5aa4bb715aae2044b84dbdd9c8e"
+                  }
+                ],
+                "rule": "guard-evidence-support-v2/engine-claim-v1"
+              },
+              "rule": "guard-applicability-meaning-v9/scope-comparison-v1/source-ids-v3/evidence-support-v2"
+            },
+            {
+              "field": "/citations",
+              "callId": "01M72PYSXE9BJ6A4RVDJ8Z0NN8",
+              "artifactHash": "99508a0cd6c2474971872b34d6c9a6a1497f41535827ff481b0d42c8c91ccc35",
+              "candidateJson": "{\"applicability\":\"applicable\",\"citations\":[{\"basis\":\"approved\",\"path\":\"docs/contracts/arithmetic.md\",\"quote\":\"pub fn add(a: i32, b: i32) -> i32;\",\"sha256\":\"baf4e67848dab54eae4a1e788c8b9438b581eadec970bf5fc3f442ad4c27fdcb\"},{\"basis\":\"observed\",\"path\":\"src/lib.rs\",\"quote\":\"pub fn add(a: i32, b: i32) -> i32 { a + b }\",\"sha256\":\"a33db20869249b28af01c8e0cde00b70a603f5aa4bb715aae2044b84dbdd9c8e\"}],\"definition_sha256\":\"9b87a898dae32ff6c2830a84d02af7485e39ef8bbc53004eeecaee5e26c83b6d\",\"guard_id\":\"arithmetic-contract\",\"questions\":[],\"reason\":\"Guard traces R-CON-001, which is active and required by the planned path src/lib.rs implementing the add contract.\",\"traces\":[\"R-CON-001\"]}",
+              "fieldHash": "32f399ed30b01072d591c56966e12c0b8bbabb65580e283308d5f431eb986739",
+              "inputsHash": "301f1adcda19c277d92cc373fc85be9bb293ae82c2bee65feb2826cc287fed0c",
+              "schemaHash": "d66ba4b068b9add95093c5fc92818e02d3facb9aee7e7d7e42922fb7a88e1f4e",
+              "responseHash": "8db661119310c2025967c0c1cffdb7fc67fac96ba670fe11617a7ea05da2a3fc",
+              "responseJson": "{\"explanation\":\"The approved contract and observed implementation quotes match the source text and support the add function claim.\",\"field\":\"/citations\",\"ruling\":\"supported\",\"source_refs\":[2,3,13]}",
+              "sourceEvidence": [
+                {
+                  "basis": "approved",
+                  "path": "docs/contracts/arithmetic.md",
+                  "quote": "<!-- qboot:doc layer=contracts version=1 -->\n# Arithmetic contract\n\n",
+                  "sha256": "baf4e67848dab54eae4a1e788c8b9438b581eadec970bf5fc3f442ad4c27fdcb"
+                },
+                {
+                  "basis": "approved",
+                  "path": "docs/contracts/arithmetic.md",
+                  "quote": "## Interface\n```rust\npub fn add(a: i32, b: i32) -> i32;\n```\n\n",
+                  "sha256": "baf4e67848dab54eae4a1e788c8b9438b581eadec970bf5fc3f442ad4c27fdcb"
+                },
+                {
+                  "basis": "observed",
+                  "path": "src/lib.rs",
+                  "quote": "pub fn add(a: i32, b: i32) -> i32 { a + b }\n",
+                  "sha256": "a33db20869249b28af01c8e0cde00b70a603f5aa4bb715aae2044b84dbdd9c8e"
+                }
+              ],
+              "evidenceReview": {
+                "field": "/citations",
+                "callId": "01M72PYT04NWH0JQE9N28VD2T7",
+                "primaryCallId": "01M72PYSXE9BJ6A4RVDJ8Z0NN8",
+                "primaryResponseHash": "8db661119310c2025967c0c1cffdb7fc67fac96ba670fe11617a7ea05da2a3fc",
+                "reviewedClaim": "The approved contract and observed implementation quotes match the source text and support the add function claim.",
+                "artifactHash": "99508a0cd6c2474971872b34d6c9a6a1497f41535827ff481b0d42c8c91ccc35",
+                "inputsHash": "301f1adcda19c277d92cc373fc85be9bb293ae82c2bee65feb2826cc287fed0c",
+                "schemaHash": "d66ba4b068b9add95093c5fc92818e02d3facb9aee7e7d7e42922fb7a88e1f4e",
+                "responseHash": "8db661119310c2025967c0c1cffdb7fc67fac96ba670fe11617a7ea05da2a3fc",
+                "responseJson": "{\"explanation\":\"The approved contract and observed implementation quotes match the source text and support the add function claim.\",\"field\":\"/citations\",\"ruling\":\"supported\",\"source_refs\":[2,3,13]}",
+                "sourceEvidence": [
+                  {
+                    "basis": "approved",
+                    "path": "docs/contracts/arithmetic.md",
+                    "quote": "<!-- qboot:doc layer=contracts version=1 -->\n# Arithmetic contract\n\n",
+                    "sha256": "baf4e67848dab54eae4a1e788c8b9438b581eadec970bf5fc3f442ad4c27fdcb"
+                  },
+                  {
+                    "basis": "approved",
+                    "path": "docs/contracts/arithmetic.md",
+                    "quote": "## Interface\n```rust\npub fn add(a: i32, b: i32) -> i32;\n```\n\n",
+                    "sha256": "baf4e67848dab54eae4a1e788c8b9438b581eadec970bf5fc3f442ad4c27fdcb"
+                  },
+                  {
+                    "basis": "observed",
+                    "path": "src/lib.rs",
+                    "quote": "pub fn add(a: i32, b: i32) -> i32 { a + b }\n",
+                    "sha256": "a33db20869249b28af01c8e0cde00b70a603f5aa4bb715aae2044b84dbdd9c8e"
+                  }
+                ],
+                "rule": "guard-evidence-support-v2/engine-claim-v1"
+              },
+              "rule": "guard-applicability-meaning-v9/scope-comparison-v1/source-ids-v3/evidence-support-v2"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "independent_assessment": "Pending. No automatic semantic/prose pass assigned."
+}

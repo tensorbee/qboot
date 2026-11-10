@@ -1,5 +1,31 @@
 # M11 current state — 10 November 2026
 
+## Evidence-support checkpoint — 10 November
+
+The v9 source-ID and independent support implementation passes focused checks:
+21 Guard controls, 36 retained substitution cases, 93 model tests, strict workspace
+lint plus the final app-only export renewal, dispatcher/task/test-kit regressions,
+schema/binding audits, TypeScript/lint/format and 61 UI tests. All 20 Sources
+browser checks pass after nine PNGs /18 hash-text bands were independently reviewed;
+assertions, masks and tolerances are unchanged. A real TypeScript missing-export
+failure was fixed in the Rust registry, with its original log preserved.
+
+Fresh support-only negative/positive controls pass. The subsequent fresh
+primary/support composition returns eight first-attempt supported assessments and
+is mechanically accepted, but independent review finds an auxiliary explanation
+falsely says both registry and code reference the requirement ID. That combined
+case fails prose qualification; raw outputs and the faithful candidate stay intact.
+The next fix is structured auxiliary verdicts with Engine-derived fixed explanation,
+followed by renewed actual Qwen checks. This grants no whole-feature qualification.
+
+See [active evidence and chronology](work-in-progress/guard-evidence-support/README.md).
+M11 remains open, production generation/typed activation is off and the SMTP pilot
+is stopped. No owner decision is pending. Last full CI/native source remains
+331fa32. Local commits are authorized; no push, merge, tag or refreshed bundle.
+Owned screenshot QA removed 26,235,041 ordinary bytes; physical reclaim unmeasured.
+Other-project and unknown Docker resources remain preserved.
+
+
 ## Current continuation — 10 November
 
 The guard source-frame/scope-comparison continuation passes focused checkpoint validation.

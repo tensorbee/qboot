@@ -536,23 +536,24 @@ The frame's text rule applies inside its frame; separately declared original inp
 slots retain their meaning and freshness checks. Keep every complete native request,
 including schema and retry material, within 6,000 tokens or its lower effective cap.
 
-The engine fixes Guard's meaning inputs and v6/scope-comparison-v1/source-refs-v2 rule. Skill retains
+The engine fixes Guard's meaning inputs and v9/scope-comparison-v1/source-ids-v3/evidence-support-v2 rule. Skill retains
 its legacy inputs, schema, fields, rule and criteria. Guard applicability status is
 assessed independently: a defective reason or citation does not make an otherwise
 relevant guard irrelevant. Candidate assertions are not original source facts.
-Version-6 guard private records retain and reconstruct the exact actual meaning
+Version-9 guard private records retain and reconstruct the exact actual meaning
 inputs as well as the full original packet. Earlier records, altered source views
 and old meaning rules cannot silently become usable current decisions. This view
 adds no source approval, guard coverage, fixture meaning, promotion, execution or
 actual-call/historical receipt authentication.
 
-Guard meaning responses select at most four original source spans by `first`/`last`
-block IDs. The response cannot supply citation paths, hashes, bases or quotations.
+Guard meaning responses select at most four distinct individual original source
+block IDs as integers. Legacy range objects are refused, never expanded or repaired. The response cannot supply citation paths, hashes, bases or quotations.
 The engine partitions full original text into ordered paragraphs (splitting long
 paragraphs into spans of at most 600 Unicode characters without dropping bytes),
 and derives exact citation identity and literal text from the checked current
-corpus. Every original byte remains present. Reject unknown, reversed, cross-file,
-empty-only and over-600-character selections. Supported/unsupported requires an
+corpus. Every original byte remains present. Each selected block has exactly one
+file identity; it cannot include an intervening block or cross a file boundary.
+Reject unknown, duplicate, noninteger, legacy-range and empty-only selections. Supported/unsupported requires an
 admitted source reference; uncertainty may have none and remains a blocker.
 Retain raw model JSON separately from derived source evidence; reconstruct both
 on reopening. A literal span's existence does not establish semantic support:
@@ -585,3 +586,64 @@ its reviewed owner question and blocker, never an inferred answer. Store the
 derived ruling separately and reconstruct it on reopening. Old v5 records cannot
 inherit this interpretation. Other fields retain independent meaning reviews;
 Skill retains its original protocol. This adds no execution or proof authority.
+
+Version-6 guard records cannot silently gain individual-ID interpretation. Raw
+model outputs and failed range trials remain unchanged historical evidence.
+
+
+### Independent Guard evidence support
+
+A supported/unsupported primary Guard meaning or known scope comparison requires a
+separate fixed assurance-guard-evidence-reviewer call. Give it every original source
+and parsed observation, the whole original candidate with the selected value visible,
+and the exact actual primary assessment. It checks whether the primary selected
+quotations, read in full original context, justify all factual clauses and the judgment.
+An unrelated literal quotation cannot support a clean assessment, and alternative
+citations supplied by the support reviewer cannot repair inadequate primary evidence.
+For applicability it checks support for actual assessed_scope independently of the
+proposed enum; the engine retains responsibility for that comparison. Parsed engine
+observations are not original-file quotations. Proof not established does not establish
+nonexecution. Preserve qualifiers, negation, numbers, conditions and source authority.
+
+Use the closed feature_guard_evidence_support schema for judgment, explanation and
+source references. The Engine derives reviewedClaim from the exact complete original
+primary explanation, separately from the actual model response. Do not ask Qwen to
+copy known claim text; forbid model-supplied claim_quote or derived-value replacements.
+Mechanically check the derived claim, field, original source IDs, call identity and
+complete native request before admission. Enforce the existing
+6,000-token or lower cap with schema/retry context, preserving all mandatory inputs;
+oversized checks stop before HTTP, without truncation or an unrestricted fallback.
+Every auxiliary call keeps its own original bounded output/transport limits. A valid
+inconvenient judgment cannot be repeatedly sampled until it changes.
+
+Retain actual primary and support JSON/call identities separately, binding the exact
+candidate, primary response/call, full input/source versions, schemas and fixed rules.
+Derive original-file evidence separately and reconstruct all bindings on reopening.
+Call identities must be distinct across historical/current author, critic, question,
+primary and support records. Freshness checks surround every auxiliary model boundary.
+Version-7 records without this mandatory gate cannot silently become current decisions.
+A primary uncertain result that already stops needs no redundant auxiliary call;
+faithfully equal uncertain enums yielding supported comparison still require support
+and retain their owner question/blocker. Unsupported/uncertain support leaves the
+meaning unreviewed and stops; it does not rewrite the primary, assert a candidate
+fact is false, or start a candidate repair based on unadmitted evidence. No evidence-only
+compound correction protocol is enabled by this change. Skill's original protocol,
+all five mandatory blind critics, owner-question reviews and severity rules remain.
+This gate grants no source approval, coverage, fixture meaning, promotion, proof,
+plan approval or execution authority.
+
+
+Guard primary and evidence-support explanations must be complete, not clipped by
+schema output bounds. Before admission and during replay, reject missing final
+sentence punctuation, trailing ellipses and unclosed inline code. This is a narrow
+obvious-clipping guard, not a general grammar or meaning proof. It does not rewrite
+source quotations or claim echoes, alter numbers/negation, or change legacy Skill
+review rules. Support explanations should briefly describe the evidence link rather
+than repeat the full claim or list paths; the exact original claim remains separate.
+Invalid explanations consume the existing call's bounded output/transport limits;
+retry or budget exhaustion stops unreviewed without editing actual model output.
+
+Version-8 model-echo records cannot silently gain the Engine-derived claim protocol.
+Reconstruct reviewedClaim from the bound primary on reopening, never from saved or
+model-chosen text. Keep actual primary/support responses unchanged and separate from
+that derived field. This removes a copying task, not the complete-claim support duty.

@@ -404,6 +404,12 @@ export type CriticRefinement = { outputLimit: number, transportLimit: number, or
 
 export type CriticFieldCorrection = { callId: string, role: string, fieldPath: string, priorResponseHash: string, artifactHash: string, inputsHash: string, packetHash: string, planHash: string, responseHash: string, schemaHash: string, responseJson: string, logicalResponseHash: string, attempts: number, transportRetries: number, };
 
+export type EvidenceSupportRecord = { field: string, callId: string, primaryCallId: string, primaryResponseHash: string,
+/**
+ * Exact Engine copy from the bound primary, never a model-selected excerpt.
+ */
+reviewedClaim: string, artifactHash: string, inputsHash: string, schemaHash: string, responseHash: string, responseJson: string, sourceEvidence: Array<{ path: string; sha256: string; basis: 'approved' | 'observed'; quote: string }>, rule: string, };
+
 export type ApplicabilityMeaningRecord = { field: string, callId: string, artifactHash: string,
 /**
  * Engine-held candidate snapshot, never presented as a model response.
@@ -412,7 +418,7 @@ candidateJson: string, fieldHash: string, inputsHash: string, schemaHash: string
 /**
  * Engine comparison only; response_json remains the actual scope assessment.
  */
-derivedRuling?: string, rule: string, };
+derivedRuling?: string, evidenceReview?: EvidenceSupportRecord, rule: string, };
 
 export type AttemptRecord = { n: number,
 /**

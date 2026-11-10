@@ -1,0 +1,16 @@
+{
+  "source_inputs": 990,
+  "changes_since_final_frozen_checks": [
+    "app/e2e/__screenshots__/sources.spec.ts/source-docx-large.png",
+    "app/e2e/__screenshots__/sources.spec.ts/source-docx-small.png",
+    "app/e2e/__screenshots__/sources.spec.ts/source-managed-history-small.png",
+    "app/e2e/__screenshots__/sources.spec.ts/source-partial-large.png",
+    "app/e2e/__screenshots__/sources.spec.ts/source-partial-small.png",
+    "app/e2e/__screenshots__/sources.spec.ts/source-pdf-small.png",
+    "app/e2e/__screenshots__/sources.spec.ts/source-readonly-small.png",
+    "app/e2e/__screenshots__/sources.spec.ts/source-scan-large.png",
+    "app/e2e/__screenshots__/sources.spec.ts/source-scan-small.png"
+  ],
+  "all_changes_exactly_reviewed_pngs": true,
+  "assertions_masks_tolerances_changed": false
+}

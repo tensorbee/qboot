@@ -1,0 +1,197 @@
+{
+  "scope": "Only evidence-support HTTP calls are fresh local Qwen. Parents, whole critics and primary responses are historical/controlled fixtures; no fresh-author/primary-review or whole-feature qualification.",
+  "source_verification": {
+    "inputs": 656,
+    "allMatch": true,
+    "elapsed_s": 99.96299754100619
+  },
+  "runtime_after": {
+    "models": []
+  },
+  "proxy_summary": {
+    "replay_attempts": 19,
+    "live_http_attempts": 1,
+    "controlled_fixture_attempts": 7,
+    "unconsumed_parent_attempts": 0,
+    "errors": []
+  },
+  "support_calls": [
+    {
+      "file": "project/.qboot/log/calls/20261110T122742-assurance-guard-evidence-reviewer-01M72PVC8SY9X4A0ANJ51ZZV5W.json",
+      "sha256": "e0973b4349323991ba9dffa0522dd3106fdff91b79725069d2b29552017d38c2",
+      "status": "ok",
+      "parsed": {
+        "explanation": "The architecture heading does not explicitly establish the guard's applicability scope for the arithmetic contract.",
+        "field": "/applicability",
+        "ruling": "uncertain",
+        "source_refs": [
+          0
+        ]
+      },
+      "attempts": [
+        {
+          "raw": "{\n  \"field\": \"/applicability\",\n  \"ruling\": \"uncertain\",\n  \"explanation\": \"The architecture heading does not explicitly establish the guard's applicability scope for the arithmetic contract.\",\n  \"source_refs\": [0]\n}",
+          "error": null,
+          "issues": [],
+          "usage": {
+            "prompt_tokens": 4685,
+            "completion_tokens": 58,
+            "estimated": false
+          },
+          "complete_native_tokens": 5831
+        }
+      ]
+    }
+  ],
+  "guard_records": [
+    {
+      "file": "project/.qboot/features/STORY-001/guard-applicability/f3d67550f55b46da60d4b8fdee2b5ec051c1781e0e0ee5e212ddd14a5bf291fe/arithmetic-contract/20261110122738-feature_guard_applicability-be41.json",
+      "sha256": "b48f428430718909f13d098e6871db6f8234105fcdaefa9c7a3a1c540e725762",
+      "candidate": {
+        "applicability": "applicable",
+        "citations": [
+          {
+            "basis": "approved",
+            "path": "docs/contracts/arithmetic.md",
+            "quote": "pub fn add(a: i32, b: i32) -> i32;",
+            "sha256": "baf4e67848dab54eae4a1e788c8b9438b581eadec970bf5fc3f442ad4c27fdcb"
+          },
+          {
+            "basis": "observed",
+            "path": "src/lib.rs",
+            "quote": "pub fn add(a: i32, b: i32) -> i32 { a + b }",
+            "sha256": "a33db20869249b28af01c8e0cde00b70a603f5aa4bb715aae2044b84dbdd9c8e"
+          }
+        ],
+        "definition_sha256": "9b87a898dae32ff6c2830a84d02af7485e39ef8bbc53004eeecaee5e26c83b6d",
+        "guard_id": "arithmetic-contract",
+        "questions": [],
+        "reason": "Guard traces R-CON-001, which is active and required by the planned path src/lib.rs implementing the add contract.",
+        "traces": [
+          "R-CON-001"
+        ]
+      },
+      "status": "needs_human",
+      "stop": "meaning_uncertain",
+      "attempts": [
+        {
+          "n": 1,
+          "role": "assurance-guard-planner",
+          "callId": "01M72PVBWAEWSVY0W4AAS8RDFH",
+          "artifactHash": "99508a0cd6c2474971872b34d6c9a6a1497f41535827ff481b0d42c8c91ccc35",
+          "summary": "first draft",
+          "failingChecks": 1,
+          "signature": "sha256:0980c848c2a8588b1747c1f4f276cbae1bbabf1e456de665fd8432e7ba9f08c7",
+          "passed": false,
+          "digest": [
+            "applicability.uncertain /applicability: The architecture heading does not explicitly establish the guard's applicability scope for the arithmetic contract."
+          ],
+          "lenses": [
+            "faithfulness",
+            "gaps",
+            "scope",
+            "testability",
+            "prose"
+          ],
+          "featureCritics": [
+            {
+              "lens": "faithfulness",
+              "callId": "01M72PVC0ECEDYAPD5EJBQWVT2",
+              "artifactHash": "99508a0cd6c2474971872b34d6c9a6a1497f41535827ff481b0d42c8c91ccc35",
+              "inputsHash": "2480182952c3683b6a2f9dd312d262bd5753cfaf0ed003eaddfefb1fe79dc8eb",
+              "responseHash": "a12d0ec279c0d4b526214119b4ec7d9e7891b8c6eed9ca2798bb3e4117ce0ce4",
+              "schemaHash": "d0befbbaacc5bd5dd1ee41c461523e2be69e5a249ff992947725b84a4804914c",
+              "rule": "feature-critic-unit-v2/guard-applicability-v1",
+              "responseJson": "{\"findings\":[],\"lens\":\"faithfulness\"}"
+            },
+            {
+              "lens": "gaps",
+              "callId": "01M72PVC1ND2RV2ZS4FHE72EP4",
+              "artifactHash": "99508a0cd6c2474971872b34d6c9a6a1497f41535827ff481b0d42c8c91ccc35",
+              "inputsHash": "2480182952c3683b6a2f9dd312d262bd5753cfaf0ed003eaddfefb1fe79dc8eb",
+              "responseHash": "b1e5524d68cb8fd406eb7085620487a74cc0ea68fe4556e5abf94701786b4c29",
+              "schemaHash": "d0befbbaacc5bd5dd1ee41c461523e2be69e5a249ff992947725b84a4804914c",
+              "rule": "feature-critic-unit-v2/guard-applicability-v1",
+              "responseJson": "{\"findings\":[],\"lens\":\"gaps\"}"
+            },
+            {
+              "lens": "scope",
+              "callId": "01M72PVC2W177HKN400ZENY6QV",
+              "artifactHash": "99508a0cd6c2474971872b34d6c9a6a1497f41535827ff481b0d42c8c91ccc35",
+              "inputsHash": "2480182952c3683b6a2f9dd312d262bd5753cfaf0ed003eaddfefb1fe79dc8eb",
+              "responseHash": "5bd07c9621ab70ad5d3dfc9c0552d1411428d50fcc90b8cff12a6c2fdf51b952",
+              "schemaHash": "d0befbbaacc5bd5dd1ee41c461523e2be69e5a249ff992947725b84a4804914c",
+              "rule": "feature-critic-unit-v2/guard-applicability-v1",
+              "responseJson": "{\"findings\":[],\"lens\":\"scope\"}"
+            },
+            {
+              "lens": "testability",
+              "callId": "01M72PVC43FN66K3TFK3PCHSQK",
+              "artifactHash": "99508a0cd6c2474971872b34d6c9a6a1497f41535827ff481b0d42c8c91ccc35",
+              "inputsHash": "2480182952c3683b6a2f9dd312d262bd5753cfaf0ed003eaddfefb1fe79dc8eb",
+              "responseHash": "7ffed5504f96b5bf430212e5ed9eefc567667f86356b08835b87ab80db9b4ed3",
+              "schemaHash": "d0befbbaacc5bd5dd1ee41c461523e2be69e5a249ff992947725b84a4804914c",
+              "rule": "feature-critic-unit-v2/guard-applicability-v1",
+              "responseJson": "{\"findings\":[],\"lens\":\"testability\"}"
+            },
+            {
+              "lens": "prose",
+              "callId": "01M72PVC5AFYC0B2NS6TVKHARK",
+              "artifactHash": "99508a0cd6c2474971872b34d6c9a6a1497f41535827ff481b0d42c8c91ccc35",
+              "inputsHash": "2480182952c3683b6a2f9dd312d262bd5753cfaf0ed003eaddfefb1fe79dc8eb",
+              "responseHash": "b54b7f05645d444b92c379af171386fd7451146a43f65b4bfb6d93eee290c0ae",
+              "schemaHash": "d0befbbaacc5bd5dd1ee41c461523e2be69e5a249ff992947725b84a4804914c",
+              "rule": "feature-critic-unit-v2/guard-applicability-v1",
+              "responseJson": "{\"findings\":[],\"lens\":\"prose\"}"
+            }
+          ],
+          "meaningAssessments": [
+            {
+              "field": "/applicability",
+              "callId": "01M72PVC6GZ5QHBNHMAZZF8RF2",
+              "artifactHash": "99508a0cd6c2474971872b34d6c9a6a1497f41535827ff481b0d42c8c91ccc35",
+              "candidateJson": "{\"applicability\":\"applicable\",\"citations\":[{\"basis\":\"approved\",\"path\":\"docs/contracts/arithmetic.md\",\"quote\":\"pub fn add(a: i32, b: i32) -> i32;\",\"sha256\":\"baf4e67848dab54eae4a1e788c8b9438b581eadec970bf5fc3f442ad4c27fdcb\"},{\"basis\":\"observed\",\"path\":\"src/lib.rs\",\"quote\":\"pub fn add(a: i32, b: i32) -> i32 { a + b }\",\"sha256\":\"a33db20869249b28af01c8e0cde00b70a603f5aa4bb715aae2044b84dbdd9c8e\"}],\"definition_sha256\":\"9b87a898dae32ff6c2830a84d02af7485e39ef8bbc53004eeecaee5e26c83b6d\",\"guard_id\":\"arithmetic-contract\",\"questions\":[],\"reason\":\"Guard traces R-CON-001, which is active and required by the planned path src/lib.rs implementing the add contract.\",\"traces\":[\"R-CON-001\"]}",
+              "fieldHash": "2bc4faf219a6480fe2044380a5fa7743f0f0c6abdea9c7ff2639c98c9909746e",
+              "inputsHash": "301f1adcda19c277d92cc373fc85be9bb293ae82c2bee65feb2826cc287fed0c",
+              "schemaHash": "0359999c7ea6d60543b7247b36c4703ee8bfed20b389400caa0649d801566ae3",
+              "responseHash": "9533e09bc7df3c764eec7934c77715aab1f528f95c1ebceb91917db516b0c4c7",
+              "responseJson": "{\"assessed_scope\":\"applicable\",\"explanation\":\"The architecture heading establishes this guard scope.\",\"field\":\"/applicability\",\"source_refs\":[0]}",
+              "sourceEvidence": [
+                {
+                  "basis": "approved",
+                  "path": "docs/architecture.md",
+                  "quote": "<!-- qboot:doc layer=architecture version=1 -->\n# Architecture\n\n",
+                  "sha256": "b99ec513bf32cd690e002be995ce4c0993fb49568790736703369071349004c8"
+                }
+              ],
+              "derivedRuling": "supported",
+              "evidenceReview": {
+                "field": "/applicability",
+                "callId": "01M72PVC8SY9X4A0ANJ51ZZV5W",
+                "primaryCallId": "01M72PVC6GZ5QHBNHMAZZF8RF2",
+                "primaryResponseHash": "9533e09bc7df3c764eec7934c77715aab1f528f95c1ebceb91917db516b0c4c7",
+                "reviewedClaim": "The architecture heading establishes this guard scope.",
+                "artifactHash": "99508a0cd6c2474971872b34d6c9a6a1497f41535827ff481b0d42c8c91ccc35",
+                "inputsHash": "301f1adcda19c277d92cc373fc85be9bb293ae82c2bee65feb2826cc287fed0c",
+                "schemaHash": "d66ba4b068b9add95093c5fc92818e02d3facb9aee7e7d7e42922fb7a88e1f4e",
+                "responseHash": "d76ac7f71784f20d704522999a45039c8cbe1f76311e01cce10983f0fc8fbb5f",
+                "responseJson": "{\"explanation\":\"The architecture heading does not explicitly establish the guard's applicability scope for the arithmetic contract.\",\"field\":\"/applicability\",\"ruling\":\"uncertain\",\"source_refs\":[0]}",
+                "sourceEvidence": [
+                  {
+                    "basis": "approved",
+                    "path": "docs/architecture.md",
+                    "quote": "<!-- qboot:doc layer=architecture version=1 -->\n# Architecture\n\n",
+                    "sha256": "b99ec513bf32cd690e002be995ce4c0993fb49568790736703369071349004c8"
+                  }
+                ],
+                "rule": "guard-evidence-support-v2/engine-claim-v1"
+              },
+              "rule": "guard-applicability-meaning-v9/scope-comparison-v1/source-ids-v3/evidence-support-v2"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "independent_assessment": "Pending. No automatic semantic/prose pass assigned."
+}

@@ -1,0 +1,14 @@
+{
+  "paths": [
+    "app/e2e/__screenshots__/sources.spec.ts/source-partial-large.png",
+    "app/e2e/__screenshots__/sources.spec.ts/source-docx-large.png",
+    "app/e2e/__screenshots__/sources.spec.ts/source-readonly-small.png",
+    "app/e2e/__screenshots__/sources.spec.ts/source-pdf-small.png",
+    "app/e2e/__screenshots__/sources.spec.ts/source-managed-history-small.png",
+    "app/e2e/__screenshots__/sources.spec.ts/source-partial-small.png",
+    "app/e2e/__screenshots__/sources.spec.ts/source-docx-small.png"
+  ],
+  "fixture_hash_unchanged_after_app_registration_fix": true,
+  "independent_review": "independent-review.json",
+  "assertions_masks_tolerances_changed": false
+}

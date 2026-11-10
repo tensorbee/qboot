@@ -1,0 +1,16 @@
+{
+  "compile_only_failures": [
+    "schema-runtime-red.log",
+    "engine-runtime-red.log"
+  ],
+  "genuine_runtime_reds": [
+    "schema-runtime-red-2.log",
+    "engine-runtime-red-2.log"
+  ],
+  "controls_after_compile_setup_fixes": {
+    "crates/qboot-core/tests/feature_assurance_classifications/guard_evidence_support.rs": "5966f8533af6e34dcc920ccbdec6e3302b483fb53966591506e0f13c07f18091",
+    "crates/qboot-model/tests/guard_evidence_support.rs": "17da9e98a6219f817708f15b94730b6266aa4463ed1f27e486daa6fe99e25010"
+  },
+  "assertions_changed_after_runtime_red": false,
+  "shared_fixture_protocol_update": "Existing supported_meanings now interleaves actual separate support-role responses; all original expectations remain, plus the required support bindings."
+}

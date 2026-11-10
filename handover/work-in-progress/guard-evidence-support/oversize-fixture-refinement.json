@@ -1,0 +1,6 @@
+{
+  "retained_failed_log": "focused/oversize-support.log",
+  "first_setup_failure": "engine-evidence-controls.log: the project fixture has no project override for the new role; create the custom prompt from the shipped asset.",
+  "refinement": "900 extra lines reach the general 18,460-token context-assembly bound before the model client creates its call log. Use 200 complete extra lines to isolate the stricter 6,000-token native task cap. All original assertions remain, including full extra text, zero HTTP, an exact failed client attempt and a request >6,000.",
+  "production_code_changed": false
+}

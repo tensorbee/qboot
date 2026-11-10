@@ -1,0 +1,12 @@
+[
+  {
+    "path": "crates/qboot-core/src/review/applicability_meaning/support.rs",
+    "backup": "mutations/original-source/support.rs",
+    "sha256": "d3a7f9d45d42a7584652764b8def5180b0b99e055219e1eb1e38e9ecfafe1405"
+  },
+  {
+    "path": "crates/qboot-core/src/review/applicability_meaning.rs",
+    "backup": "mutations/original-source/applicability_meaning.rs",
+    "sha256": "84e32445e9d1cf1ce835c0365cf3012f1983f3eb368e58036546b8f7322b55af"
+  }
+]

@@ -1,0 +1,46 @@
+{
+  "scope": "Controlled Engine requests; estimated complete native token counts, not actual Qwen usage.",
+  "outcome": {
+    "hash": "ee946b19102548ccadd91e8fbc9d324b660a9aec15bcda445484de5e6f5a1799",
+    "path": ".qboot/features/STORY-001/guard-applicability/f3d67550f55b46da60d4b8fdee2b5ec051c1781e0e0ee5e212ddd14a5bf291fe/arithmetic-contract/20261110101209-feature_guard_applicability-767a.json",
+    "reviewed": true,
+    "runId": "20261110101209-feature_guard_applicability-767a",
+    "story": "STORY-001",
+    "type": "feature_guard_applicability_proposed"
+  },
+  "support_calls": [
+    {
+      "role": "assurance-guard-evidence-reviewer",
+      "call_id": "01M72F3AEQF7TYBPMTJBWTWA8P",
+      "field": "/applicability",
+      "complete_native_tokens": 5883,
+      "status": "ok",
+      "error": null
+    },
+    {
+      "role": "assurance-guard-evidence-reviewer",
+      "call_id": "01M72F3AKXFZZZHHYT3MNRKQSG",
+      "field": "/traces",
+      "complete_native_tokens": 5874,
+      "status": "ok",
+      "error": null
+    },
+    {
+      "role": "assurance-guard-evidence-reviewer",
+      "call_id": "01M72F3ASDCCMAK25YM6QEKWVK",
+      "field": "/reason",
+      "complete_native_tokens": 5874,
+      "status": "ok",
+      "error": null
+    },
+    {
+      "role": "assurance-guard-evidence-reviewer",
+      "call_id": "01M72F3AYQ8R6XMBFPVM60NJV1",
+      "field": "/citations",
+      "complete_native_tokens": 5875,
+      "status": "ok",
+      "error": null
+    }
+  ],
+  "owner_question_and_option_prose_assertions": "unchanged and pass"
+}

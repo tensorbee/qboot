@@ -76,6 +76,10 @@ pub const BUILTIN: &[(&str, &str)] = &[
         include_str!("../../../assets/schemas/feature_guard_applicability_meaning.schema.json"),
     ),
     (
+        "feature_guard_evidence_support",
+        include_str!("../../../assets/schemas/feature_guard_evidence_support.schema.json"),
+    ),
+    (
         "feature_guard_findings",
         include_str!("../../../assets/schemas/feature_guard_findings.schema.json"),
     ),

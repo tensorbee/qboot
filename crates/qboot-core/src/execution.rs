@@ -185,6 +185,14 @@ impl DesignInputs {
                 include_str!("conduct/feature/guard_applicability.rs"),
             ),
             (
+                "guard_evidence_support",
+                include_str!("review/applicability_meaning/support.rs"),
+            ),
+            (
+                "guard_meaning_prose",
+                include_str!("review/applicability_meaning/prose.rs"),
+            ),
+            (
                 "guard_scope_comparison",
                 include_str!("review/applicability_meaning/scope_compare.rs"),
             ),

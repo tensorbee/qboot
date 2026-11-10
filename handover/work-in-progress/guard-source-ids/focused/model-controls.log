@@ -1,0 +1,25 @@
+   Compiling qboot-model v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-model)
+   Compiling qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+   Compiling qboot-testkit v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-testkit)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 42.99s
+     Running tests/guard_meaning_refs.rs (target/debug/deps/guard_meaning_refs-a4cf8cc476ff1565)
+
+running 1 test
+test guard_meaning_references_cannot_invent_source_identity_or_quotation ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+
+     Running tests/guard_scope_assessment.rs (target/debug/deps/guard_scope_assessment-f34ce515c7b56ea5)
+
+running 1 test
+test scope_assessment_is_a_fact_not_a_model_verdict ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+
+     Running tests/guard_source_ids.rs (target/debug/deps/guard_source_ids-4f8af2eceb4bdb71)
+
+running 1 test
+test guard_wire_selects_individual_ids_and_refuses_legacy_ranges ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+

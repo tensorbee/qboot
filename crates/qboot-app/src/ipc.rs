@@ -339,6 +339,7 @@ pub fn typescript_declarations() -> Vec<String> {
         qboot_core::review::FeatureCritic::decl(&cfg),
         qboot_core::review::CriticRefinement::decl(&cfg),
         qboot_core::review::CriticFieldCorrection::decl(&cfg),
+        qboot_core::review::applicability_meaning::EvidenceSupportRecord::decl(&cfg),
         qboot_core::review::applicability_meaning::Record::decl(&cfg),
         qboot_core::review::AttemptRecord::decl(&cfg),
         qboot_core::review::Escalation::decl(&cfg),

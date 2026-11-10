@@ -1,0 +1,8 @@
+{
+  "run": "checkpoint-validation",
+  "completed": [
+    "prepare-debug-extractor",
+    "workspace-strict-lint"
+  ],
+  "bindings_generation": "Owned sleeping compiler terminated; exact retry, not a pass."
+}

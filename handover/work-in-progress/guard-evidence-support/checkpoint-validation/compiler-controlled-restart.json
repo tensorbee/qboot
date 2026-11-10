@@ -1,0 +1,7 @@
+{
+  "at": 1794314806.669527,
+  "pid": 46646,
+  "reason": "Unchanged sleeping rustc for nearly five minutes with zero CPU and no emitted bindings output; three sleeping threads. Preserve failed stage; retry exact remaining validation on identical source. Not a test pass.",
+  "signal": "SIGKILL",
+  "source_changed": false
+}

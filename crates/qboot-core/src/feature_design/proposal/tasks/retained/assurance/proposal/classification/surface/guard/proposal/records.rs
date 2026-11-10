@@ -138,8 +138,10 @@ impl GuardApplicabilityInputs<'_, '_, '_, '_, '_, '_, '_, '_> {
                 .iter()
                 .zip(review::applicability_meaning::Stage::Guard.fields())
             {
-                if !calls.insert(record.call_id.as_str()) {
-                    return Err(fail("Historical meaning check reuses an actual call."));
+                for call in record.call_ids() {
+                    if !calls.insert(call) {
+                        return Err(fail("Historical meaning check reuses an actual call."));
+                    }
                 }
                 let original =
                     record.require_admitted(field, &original_inputs, &original_meaning)?;
@@ -162,8 +164,10 @@ impl GuardApplicabilityInputs<'_, '_, '_, '_, '_, '_, '_, '_> {
             .iter()
             .zip(review::applicability_meaning::Stage::Guard.fields())
         {
-            if !calls.insert(record.call_id.as_str()) {
-                return Err(fail("Meaning check reused another actual call."));
+            for call in record.call_ids() {
+                if !calls.insert(call) {
+                    return Err(fail("Meaning check reused another actual call."));
+                }
             }
             record.require_supported(field, value, &meaning_inputs, &meaning)?;
         }
@@ -220,7 +224,7 @@ impl GuardApplicabilityInputs<'_, '_, '_, '_, '_, '_, '_, '_> {
         let path = ledger.artifact.clone();
         let blockers = self.blockers(candidate.as_ref(), reviewed);
         let record = GuardApplicabilityProposal {
-            version: 6,
+            version: 9,
             story: self.story().into(),
             classification_path: self.surface.parent.path().into(),
             classification_hash: self.surface.parent.hash().into(),
@@ -314,7 +318,7 @@ impl<'surface, 'classified, 'inputs, 'tasks, 'design, 'packet, 'story, 'project>
         }
         let proposal: GuardApplicabilityProposal =
             serde_json::from_slice(&file.bytes).map_err(|e| fail(e.to_string()))?;
-        if proposal.version != 6
+        if proposal.version != 9
             || proposal.story != self.story()
             || proposal.guard_id != self.id()
             || proposal.classification_path != self.surface.parent.path()

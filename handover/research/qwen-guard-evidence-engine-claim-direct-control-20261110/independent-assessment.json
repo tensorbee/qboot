@@ -1,0 +1,18 @@
+{
+  "scope": "Only evidence-support HTTP calls are fresh local Qwen. Parents, whole critics and primary responses are historical/controlled fixtures; no fresh-author/primary-review or whole-feature qualification.",
+  "component_calibration_pass": true,
+  "whole_feature_qualification": false,
+  "source_verification": {
+    "inputs": 656,
+    "allMatch": true,
+    "elapsed_s": 95.3535047910118
+  },
+  "owned_model_released": true,
+  "actual_support_calls": 4,
+  "actual_output_attempts": 4,
+  "semantic_review": "Selected registry/contract/implementation evidence supports the actual scope, declared trace and implementation claims; active requirement identity is also retained in parsed requirement context. No execution proof is claimed.",
+  "prose_review": "All explanations are complete, concise sentences under160 characters; no damaged paths or copied primary claim; raw outputs unchanged.",
+  "engine_claim_binding": "Every retained reviewedClaim equals the entire actual primary explanation; response/call and candidate/source/schema bindings remain separate and exact.",
+  "native_input_maximum": 5884,
+  "provenance_limit": "Only support calls are fresh; candidate/parents/critics/primary responses are controlled or historical fixtures. No author/primary/whole-feature pass inferred."
+}

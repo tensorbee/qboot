@@ -1,0 +1,22 @@
+[
+  {
+    "step": "prose-guards",
+    "exit": 0,
+    "elapsed_s": 67.36366062500747
+  },
+  {
+    "step": "guard-controls",
+    "exit": 0,
+    "elapsed_s": 407.9991854580003
+  },
+  {
+    "step": "legacy-skill-controls",
+    "exit": 0,
+    "elapsed_s": 386.4010150419781
+  },
+  {
+    "step": "core-model-strict-lint",
+    "exit": 101,
+    "elapsed_s": 113.11206166699412
+  }
+]

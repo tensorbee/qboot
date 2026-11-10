@@ -1,0 +1,14 @@
+   Compiling qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 9.39s
+     Running tests/feature_assurance_classifications.rs (target/debug/deps/feature_assurance_classifications-aa26a41288462929)
+
+running 5 tests
+test guard_evidence_rejection::negative_support_blocks_acceptance_even_with_remaining_valid_replies ... ok
+test guard_evidence_rejection::clipped_support_explanation_uses_original_retry_budget_without_output_rewriting ... ok
+test guard_evidence_rejection::oversized_support_request_stops_before_http_without_truncating_its_prompt ... ok
+test guard_evidence_rejection::unrelated_literal_evidence_or_unknown_support_cannot_admit_a_clean_meaning has been running for over 60 seconds
+test guard_evidence_rejection::unrelated_literal_evidence_or_unknown_support_cannot_admit_a_clean_meaning ... ok
+test guard_evidence_support::clean_guard_meanings_require_separate_source_bound_evidence_reviews ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 57 filtered out; finished in 100.53s
+

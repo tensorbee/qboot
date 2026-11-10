@@ -1,0 +1,8 @@
+{
+  "observed_failure": "focused-renewed/conditional-question-capture/calls/*assurance-guard-evidence-reviewer*.json",
+  "complete_native_tokens": 6029,
+  "cap_unchanged": 6000,
+  "raw_model_output": "empty; refused before HTTP, no usage",
+  "proposed_action": "Shorten only duplicate default support/task instructions and equivalent engine guide wording. Keep all full original sources, complete candidate, actual primary response, exact whole-claim echo, field independence, evidence sufficiency, scoped observations, qualifiers, plain prose and authority restrictions. Preserve owner option/prose reviews and every source binding.",
+  "wait_for_active_freeze": "Do not modify source until session 65628 exits."
+}

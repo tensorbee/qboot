@@ -1,0 +1,12 @@
+[
+  {
+    "step": "core-model-strict-lint",
+    "exit": 0,
+    "elapsed_s": 88.91007983300369
+  },
+  {
+    "step": "schema-sync",
+    "exit": 0,
+    "elapsed_s": 1.0076810420141555
+  }
+]

@@ -1,0 +1,42 @@
+[
+  {
+    "step": "bindings-generate",
+    "exit": 0,
+    "elapsed_s": 211.13388958398718
+  },
+  {
+    "step": "fixture-audit",
+    "exit": 0,
+    "elapsed_s": 0.3122766249871347
+  },
+  {
+    "step": "engine-dispatch",
+    "exit": 0,
+    "elapsed_s": 26.125779708992923
+  },
+  {
+    "step": "task-regressions",
+    "exit": 0,
+    "elapsed_s": 60.35512441699393
+  },
+  {
+    "step": "testkit-regressions",
+    "exit": 0,
+    "elapsed_s": 153.01181491700117
+  },
+  {
+    "step": "schema-sync",
+    "exit": 0,
+    "elapsed_s": 48.4243268330174
+  },
+  {
+    "step": "bindings-check",
+    "exit": 0,
+    "elapsed_s": 34.06761391699547
+  },
+  {
+    "step": "ui-typecheck",
+    "exit": 2,
+    "elapsed_s": 2.1781193329952657
+  }
+]

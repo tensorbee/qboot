@@ -1,0 +1,10 @@
+{
+  "outcome": {
+    "hash": "91d5c80405bf5f68de0ef2636c8d386f3e320acf85ea4c6ee5b4dc06a50277c6",
+    "path": ".qboot/features/STORY-001/assurance-classifications/20261110122816-feature_assurance_classification-4641.json",
+    "reviewed": true,
+    "runId": "20261110122816-feature_assurance_classification-4641",
+    "story": "STORY-001",
+    "type": "feature_assurance_classifications_proposed"
+  }
+}

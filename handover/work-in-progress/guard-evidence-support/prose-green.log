@@ -1,0 +1,12 @@
+   Compiling qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+   Compiling qboot-testkit v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-testkit)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 31.70s
+     Running unittests src/lib.rs (target/debug/deps/qboot_core-42371714ff1a0ef5)
+
+running 3 tests
+test review::applicability_meaning::prose::tests::actual_qwen_clipped_review_explanations_are_refused ... ok
+test review::applicability_meaning::prose::tests::obvious_unfinished_explanations_are_refused ... ok
+test review::applicability_meaning::prose::tests::complete_review_sentences_keep_numbers_negation_quotes_and_paths ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 580 filtered out; finished in 0.00s
+

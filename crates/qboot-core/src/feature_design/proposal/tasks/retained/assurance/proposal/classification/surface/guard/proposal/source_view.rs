@@ -6,6 +6,8 @@ mod catalogue;
 mod framing;
 use catalogue::Catalogue;
 #[cfg(test)]
+mod id_tests;
+#[cfg(test)]
 mod reference_tests;
 #[cfg(test)]
 mod tests;

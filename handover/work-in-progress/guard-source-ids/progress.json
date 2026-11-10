@@ -1,0 +1,55 @@
+{
+  "checkpoint": "c968f9995443164aeded46e4d4753a4ad40798c6",
+  "active": "All v7 checks/calibrations complete. Next: red-first independent evidence-support gate.",
+  "schema_controls_passed": 3,
+  "source_controls_passed": 14,
+  "guard_integration_controls_passed": 15,
+  "original_runtime_reds": [
+    "schema-runtime-red.log",
+    "core-runtime-red.log"
+  ],
+  "retained_failed_renewal": "focused/source-controls.log: whole-story oracle expected concatenated spans; adjusted to exact concatenation of all individual blocks with all identities checked",
+  "record_version": 7,
+  "rule": "guard-applicability-meaning-v7/scope-comparison-v1/source-ids-v3",
+  "next": [
+    "Implement fixed Guard evidence-support gate with runtime reds and exact source/call binding",
+    "Add explicit evidence-support negative/positive actual-Qwen controls",
+    "Bindings/UI/whole-source qualification and local checkpoint"
+  ],
+  "M11_complete": false,
+  "production_generation_and_typed_activation": false,
+  "original_SMTP_pilot": "STOPPED",
+  "owner_decision_pending": false,
+  "strict_core_model_all_targets_lint": true,
+  "schema_sync": true,
+  "focused_source_verification": {
+    "inputs": 979,
+    "allMatch": true
+  },
+  "runtime_source_faults_killed": 3,
+  "exact_fault_restoration": true,
+  "restored_source_controls_passed": 14,
+  "actual_model_cases": {
+    "proof-control": {
+      "calls": 4,
+      "attempts": 4,
+      "source_inputs_unchanged": 645,
+      "model_allocation_released": true,
+      "assessment": "../../research/qwen-guard-meaning-individual-ids-proof-control-20261110/independent-assessment.json"
+    },
+    "status-contrast": {
+      "calls": 4,
+      "attempts": 4,
+      "source_inputs_unchanged": 645,
+      "model_allocation_released": true,
+      "assessment": "../../research/qwen-guard-meaning-individual-ids-status-contrast-20261110/independent-assessment.json"
+    },
+    "positive-control": {
+      "calls": 4,
+      "attempts": 4,
+      "source_inputs_unchanged": 645,
+      "model_allocation_released": true,
+      "assessment": "../../research/qwen-guard-meaning-individual-ids-positive-control-20261110/independent-assessment.json"
+    }
+  }
+}

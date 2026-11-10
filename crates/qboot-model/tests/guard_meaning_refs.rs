@@ -5,7 +5,7 @@ use serde_json::{Value, json};
 #[test]
 fn guard_meaning_references_cannot_invent_source_identity_or_quotation() {
     let schemas = SchemaStore::builtin().unwrap();
-    let good = json!({"field":"/reason","ruling":"unsupported","explanation":"The original source does not support executed proof.","source_refs":[{"first":0,"last":0}]});
+    let good = json!({"field":"/reason","ruling":"unsupported","explanation":"The original source does not support executed proof.","source_refs":[0]});
     let check = |v: &Value| {
         schemas
             .validate("feature_guard_meaning_refs", v)
@@ -25,7 +25,7 @@ fn guard_meaning_references_cannot_invent_source_identity_or_quotation() {
         bad[field] = json!("invented");
         assert!(!check(&bad).is_empty(), "{field}");
         let mut bad = good.clone();
-        bad["source_refs"][0][field] = json!("invented");
+        bad["source_refs"] = json!([{ "id": 0, field: "invented" }]);
         assert!(!check(&bad).is_empty(), "{field}");
     }
     for refs in [
@@ -43,7 +43,7 @@ fn guard_meaning_references_cannot_invent_source_identity_or_quotation() {
     uncertain["source_refs"] = json!([]);
     assert!(check(&uncertain).is_empty());
     let mut unresolved = good;
-    unresolved["source_refs"] = json!([{"first":4095,"last":4095}]);
+    unresolved["source_refs"] = json!([4095]);
     assert!(
         check(&unresolved).is_empty(),
         "Source membership is independently checked against the original corpus."

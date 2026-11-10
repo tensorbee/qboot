@@ -1,0 +1,50 @@
+   Compiling qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+warning: field `document` is never read
+  --> crates/qboot-core/src/feature_design/proposal/tasks/retained/assurance/proposal/classification/surface/guard/proposal/source_view/catalogue.rs:11:9
+   |
+10 | pub(super) struct Part {
+   |                   ---- field in this struct
+11 |     pub document: usize,
+   |         ^^^^^^^^
+   |
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: `qboot-core` (lib) generated 1 warning
+   Compiling qboot-testkit v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-testkit)
+warning: `qboot-core` (lib test) generated 1 warning (1 duplicate)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 21.69s
+     Running unittests src/lib.rs (target/debug/deps/qboot_core-42371714ff1a0ef5)
+
+running 14 tests
+test feature_design::proposal::tasks::retained::assurance::proposal::classification::surface::guard::proposal::source_view::binding_tests::observed_skill_and_unicode_sources_are_original_text_not_packet_metadata ... ok
+test feature_design::proposal::tasks::retained::assurance::proposal::classification::surface::guard::proposal::source_view::binding_tests::entire_actual_corpus_roundtrips_with_unknown_values_unchanged ... ok
+test feature_design::proposal::tasks::retained::assurance::proposal::classification::surface::guard::proposal::source_view::binding_tests::approved_story_is_literal_selectable_source_with_exact_identity ... FAILED
+test feature_design::proposal::tasks::retained::assurance::proposal::classification::surface::guard::proposal::source_view::binding_tests::approved_story_source_mismatch_cannot_render_as_metadata ... ok
+test feature_design::proposal::tasks::retained::assurance::proposal::classification::surface::guard::proposal::source_view::reference_tests::empty_only_original_source_is_not_supporting_evidence ... ok
+test feature_design::proposal::tasks::retained::assurance::proposal::classification::surface::guard::proposal::source_view::id_tests::individual_ids_derive_original_quotes_without_including_intervening_blocks ... ok
+test feature_design::proposal::tasks::retained::assurance::proposal::classification::surface::guard::proposal::source_view::reference_tests::references_derive_exact_original_identity_and_literal_span ... ok
+test feature_design::proposal::tasks::retained::assurance::proposal::classification::surface::guard::proposal::source_view::reference_tests::long_unicode_paragraphs_keep_every_byte_and_bound_selected_quotes ... ok
+test feature_design::proposal::tasks::retained::assurance::proposal::classification::surface::guard::proposal::source_view::reference_tests::selected_evidence_preserves_the_existing_citation_path_bound ... ok
+test feature_design::proposal::tasks::retained::assurance::proposal::classification::surface::guard::proposal::source_view::tests::empty_source_population_has_no_phantom_block ... ok
+test feature_design::proposal::tasks::retained::assurance::proposal::classification::surface::guard::proposal::source_view::tests::opaque_segments_preserve_every_utf8_byte_and_boundary ... ok
+test feature_design::proposal::tasks::retained::assurance::proposal::classification::surface::guard::proposal::source_view::binding_tests::oversized_original_is_refused_without_truncation_or_mutation ... ok
+test feature_design::proposal::tasks::retained::assurance::proposal::classification::surface::guard::proposal::source_view::binding_tests::source_mismatches_reserved_collisions_and_unknown_citable_shapes_refuse ... ok
+test feature_design::proposal::tasks::retained::assurance::proposal::classification::surface::guard::proposal::source_view::reference_tests::source_spans_refuse_unknown_reversed_cross_file_and_forged_identity ... ok
+
+failures:
+
+---- feature_design::proposal::tasks::retained::assurance::proposal::classification::surface::guard::proposal::source_view::binding_tests::approved_story_is_literal_selectable_source_with_exact_identity stdout ----
+
+thread 'feature_design::proposal::tasks::retained::assurance::proposal::classification::surface::guard::proposal::source_view::binding_tests::approved_story_is_literal_selectable_source_with_exact_identity' (16877105) panicked at crates/qboot-core/src/feature_design/proposal/tasks/retained/assurance/proposal/classification/surface/guard/proposal/source_view/binding_tests.rs:197:9:
+assertion `left == right` failed
+  left: String("docs/architecture.md")
+ right: String("backlog/stories/STORY-001.md")
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    feature_design::proposal::tasks::retained::assurance::proposal::classification::surface::guard::proposal::source_view::binding_tests::approved_story_is_literal_selectable_source_with_exact_identity
+
+test result: FAILED. 13 passed; 1 failed; 0 ignored; 0 measured; 566 filtered out; finished in 0.02s
+
+error: test failed, to rerun pass `-p qboot-core --lib`

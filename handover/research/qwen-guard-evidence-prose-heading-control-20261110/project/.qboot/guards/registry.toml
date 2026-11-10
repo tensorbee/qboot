@@ -1,0 +1,17 @@
+version = 1
+
+[[guards]]
+command = ["python3", "scripts/arithmetic_guard.py", "@subjects"]
+domains = ["quality"]
+id = "arithmetic-contract"
+negative_inputs = ["fixtures/guard/negative.txt"]
+positive_inputs = ["fixtures/guard/positive.txt"]
+purpose = "Check the approved arithmetic contract."
+self_test = ["python3", "scripts/arithmetic_guard.py", "--self-test"]
+subjects = ["src/lib.rs"]
+traces = ["R-CON-001"]
+trigger_inputs = ["docs/contracts/arithmetic.md"]
+
+[[guards.checker_files]]
+path = "scripts/arithmetic_guard.py"
+sha256 = "06e8d230d144c2be08ab9c20734efc0e8e00ab9c708aaf3456e66336451e1d28"

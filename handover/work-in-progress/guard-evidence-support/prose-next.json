@@ -1,0 +1,6 @@
+{
+  "actual_native_failure": "research/qwen-guard-evidence-direct-control-20261110: reason and citation support explanations end mid-path. Four supported verdicts do not establish a prose pass.",
+  "genuine_unit_runtime_red": "prose-runtime-red.log: two exact actual examples plus unfinished-string controls fail; complete-sentence control passes.",
+  "next": "Runtime replay controls add two rehashed prose changes (secondary clipped; primary clipped with updated support response/claim binding). Then implement the Guard-only clipping validator, sharpen support brevity and rerun current checks and fresh Qwen controls.",
+  "scope": "Detect obvious unfinished explanations; do not claim general grammar or meaning proof. Leave original source quotations, claim echoes and legacy Skill rules unchanged."
+}

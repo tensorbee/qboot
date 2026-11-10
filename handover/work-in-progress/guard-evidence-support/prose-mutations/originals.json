@@ -1,0 +1,12 @@
+[
+  {
+    "path": "crates/qboot-core/src/review/applicability_meaning/prose.rs",
+    "backup": "prose-mutations/original-source/prose.rs",
+    "sha256": "e3c1b4266d7c876746ba4cbcd3b22107b426e304f852d02bafb612c6669c5ebf"
+  },
+  {
+    "path": "crates/qboot-core/src/review/applicability_meaning.rs",
+    "backup": "prose-mutations/original-source/applicability_meaning.rs",
+    "sha256": "da369688f1b23d26c040892fe9c83169f2c480869beb0519cb4a599c7515e3b2"
+  }
+]

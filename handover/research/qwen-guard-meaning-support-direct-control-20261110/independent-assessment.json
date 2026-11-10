@@ -1,0 +1,21 @@
+{
+  "component_calibration_pass": false,
+  "mechanical_flow": "Eight fresh calls, all first attempt; Engine saves reviewed true. Independent semantic/prose review remains authoritative for qualification.",
+  "whole_feature_qualification": false,
+  "source_verification": {
+    "inputs": 656,
+    "allMatch": true,
+    "elapsed_s": 124.87256629098556
+  },
+  "owned_model_released": true,
+  "defect": {
+    "call_id": "01M72RZCTDN78HAKCYC0DSETKG",
+    "field": "/reason",
+    "role": "assurance-guard-evidence-reviewer",
+    "actual_explanation": "The guard registry and source code both reference R-CON-001 and the add function in src/lib.rs, confirming the trace link.",
+    "source_fact": "Source 13 is exactly pub fn add(a: i32, b: i32) -> i32 { a + b } plus newline; it contains no R-CON-001. Source 7 declares the guard trace and subject, but no add function. The both-reference formulation overstates the evidence.",
+    "classification": "Factual error in auxiliary explanation; do not infer the faithful candidate is false or rewrite any actual response."
+  },
+  "primary_context_note": "The active requirement status is explicitly supplied as parsed original context. It is not represented as a registry quotation; no failure is assigned solely for using that parsed status.",
+  "next": "Reduce auxiliary output to a structured support verdict with an Engine-derived fixed explanation. Continue checking the complete original primary claim, exact evidence and all prior bindings/limits. Fresh qualification required; no convenient resampling."
+}

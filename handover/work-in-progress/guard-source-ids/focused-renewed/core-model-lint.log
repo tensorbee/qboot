@@ -1,0 +1,5 @@
+    Checking qboot-model v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-model)
+    Checking qboot-diagram v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-diagram)
+    Checking qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+    Checking qboot-testkit v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-testkit)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 4m 19s

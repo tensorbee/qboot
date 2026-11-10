@@ -3,7 +3,7 @@
 use super::{binding_tests::original, resolve};
 use serde_json::{Value, json};
 fn response(first: usize, last: usize) -> Value {
-    json!({"field":"/reason","ruling":"unsupported","explanation":"The selected original source supports this assessment.","source_refs":[{"first":first,"last":last}]})
+    json!({"field":"/reason","ruling":"unsupported","explanation":"The selected original source supports this assessment.","source_refs": if first == last { json!([first]) } else { json!([{ "first":first,"last":last }]) }})
 }
 #[test]
 fn references_derive_exact_original_identity_and_literal_span() {
@@ -20,8 +20,17 @@ fn references_derive_exact_original_identity_and_literal_span() {
             .clone()
     );
     let n = text.split_inclusive("\n\n").count().max(1);
-    let all = resolve(&input, &response(0, n - 1)).unwrap();
-    assert_eq!(all[0]["quote"], text);
+    let all = resolve(
+        &input,
+        &json!({"ruling":"supported","source_refs":(0..n).collect::<Vec<_>>()}),
+    )
+    .unwrap();
+    assert_eq!(
+        all.iter()
+            .map(|r| r["quote"].as_str().unwrap())
+            .collect::<String>(),
+        text
+    );
 }
 #[test]
 fn source_spans_refuse_unknown_reversed_cross_file_and_forged_identity() {

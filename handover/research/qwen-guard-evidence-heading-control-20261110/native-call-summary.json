@@ -1,0 +1,39 @@
+{
+  "scope": "Only evidence-support calls are fresh local Qwen; parents, whole critics and primary assessments are controlled/historical fixtures. No fresh-author/primary-review/whole-feature qualification.",
+  "source_verification": {
+    "inputs": 654,
+    "allMatch": true,
+    "elapsed_s": 377.6414259170124
+  },
+  "runtime_after": {
+    "models": []
+  },
+  "calls": [
+    {
+      "file": "project/.qboot/log/calls/20261110T105359-assurance-guard-evidence-reviewer-01M72HFRHDKVS6HTWXHPZKX21Y.json",
+      "sha256": "268c3352b0afaea9800d245adb113fec2b5cc1895ec52945317d0c94815ed490",
+      "status": "ok",
+      "parsed": {
+        "claim_quote": "The architecture heading establishes this guard scope.",
+        "explanation": "The primary explanation claims the architecture heading establishes the guard scope, but the cited source (source 0) only contains the document title and metadata, not the specific scope definition or guard applicability logic required to support the claim.",
+        "field": "/applicability",
+        "ruling": "uncertain",
+        "source_refs": [
+          0
+        ]
+      },
+      "attempts": [
+        {
+          "raw": "{\n  \"field\": \"/applicability\",\n  \"ruling\": \"uncertain\",\n  \"explanation\": \"The primary explanation claims the architecture heading establishes the guard scope, but the cited source (source 0) only contains the document title and metadata, not the specific scope definition or guard applicability logic required to support the claim.\",\n  \"source_refs\": [0],\n  \"claim_quote\": \"The architecture heading establishes this guard scope.\"\n}",
+          "error": null,
+          "usage": {
+            "prompt_tokens": 4647,
+            "completion_tokens": 99,
+            "estimated": false
+          },
+          "complete_native_tokens": 5792
+        }
+      ]
+    }
+  ]
+}

@@ -3,17 +3,22 @@ use super::*;
 mod guard_view;
 #[cfg(test)]
 mod guard_view_tests;
+mod prose;
 mod scope_compare;
 mod stage;
+mod support;
 use qboot_model::{CallLimits, Issue, SemanticValidator};
 use serde_json::Value;
 pub use stage::Stage;
 use std::sync::OnceLock;
+pub use support::EvidenceSupportRecord;
 
 pub const ROLE: &str = "assurance-skill-meaning-reviewer";
 pub const SCHEMA: &str = "feature_applicability_meaning";
 pub const FIELDS: &[&str] = &["/applicability", "/clauses", "/reason", "/citations"];
 const RULE: &str = "applicability-meaning-v1";
+pub const EVIDENCE_ROLE: &str = "assurance-guard-evidence-reviewer";
+pub const EVIDENCE_SCHEMA: &str = "feature_guard_evidence_support";
 pub type SourceEvidence<'a> = Box<dyn Fn(&Value) -> Result<Vec<Value>, String> + Send + Sync + 'a>;
 pub struct Config<'a> {
     pub stage: Stage,
@@ -21,6 +26,8 @@ pub struct Config<'a> {
     pub input_view: Option<String>,
     /// Fixed additional Guard scope actor, never chosen by saved data.
     pub scope_prompt: Option<Prompt>,
+    /// Guard-only independent support actor, never chosen by saved data.
+    pub evidence_prompt: Option<Prompt>,
     /// Engine-derived original evidence, separate from the raw model response.
     pub source_evidence: Option<SourceEvidence<'a>>,
     pub prompt: Prompt,
@@ -54,6 +61,9 @@ pub struct Record {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     #[cfg_attr(feature = "ts", ts(optional))]
     pub derived_ruling: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    #[cfg_attr(feature = "ts", ts(optional))]
+    pub evidence_review: Option<EvidenceSupportRecord>,
     pub rule: String,
 }
 fn refused(s: impl Into<String>) -> CoreError {
@@ -91,6 +101,14 @@ impl SemanticValidator<Value> for Admission<'_, '_> {
                 "Explain the source-based meaning verdict.",
             ));
         }
+        if self.config.stage == Stage::Guard
+            && let Some(text) = value["explanation"]
+                .as_str()
+                .filter(|s| !s.trim().is_empty())
+            && let Some(message) = prose::issue(text)
+        {
+            result.push(Issue::new("/explanation", message));
+        }
         result
     }
 }
@@ -102,6 +120,7 @@ impl Record {
         artifact: &Value,
         inputs: &str,
         config: &Config<'_>,
+        evidence_review: Option<&EvidenceSupportRecord>,
     ) -> Result<Self, CoreError> {
         if call.is_empty()
             || call.len() > 160
@@ -116,6 +135,23 @@ impl Record {
         let selected = artifact
             .pointer(field)
             .ok_or_else(|| refused("candidate field missing"))?;
+        let primary_ruling = primary_ruling(config.stage, field, artifact, response)?;
+        match (config.stage, primary_ruling.as_str(), evidence_review) {
+            (Stage::Skill, _, None) | (Stage::Guard, "uncertain", None) => {}
+            (Stage::Guard, "supported" | "unsupported", Some(record)) => {
+                record.require_admitted(
+                    support::Subject {
+                        field,
+                        primary_call: call,
+                        primary: response,
+                        artifact,
+                        inputs,
+                    },
+                    config,
+                )?;
+            }
+            _ => return Err(refused("mandatory independent evidence support differs")),
+        }
         Ok(Self {
             field: field.into(),
             call_id: call.into(),
@@ -153,9 +189,15 @@ impl Record {
                 None
             },
             rule: config.stage.rule().into(),
+            evidence_review: evidence_review.cloned(),
         })
     }
     pub fn ruling(&self) -> Result<String, CoreError> {
+        if let Some(support) = &self.evidence_review
+            && !support.supported()?
+        {
+            return Ok("uncertain".into());
+        }
         if let Some(ruling) = &self.derived_ruling {
             return Ok(ruling.clone());
         }
@@ -163,6 +205,23 @@ impl Record {
             .as_str()
             .map(str::to_owned)
             .ok_or_else(|| refused("meaning ruling is missing"))
+    }
+    pub fn explanation(&self) -> Result<String, CoreError> {
+        let value = if let Some(support) = &self.evidence_review
+            && !support.supported()?
+        {
+            support.response()?
+        } else {
+            self.response()?
+        };
+        Ok(value["explanation"]
+            .as_str()
+            .unwrap_or("Meaning not established.")
+            .into())
+    }
+    pub(crate) fn call_ids(&self) -> impl Iterator<Item = &str> {
+        std::iter::once(self.call_id.as_str())
+            .chain(self.evidence_review.iter().map(|r| r.call_id.as_str()))
     }
     pub fn response(&self) -> Result<Value, CoreError> {
         serde_json::from_str(&self.response_json).map_err(|_| refused("invalid retained JSON"))
@@ -176,7 +235,16 @@ impl Record {
         let candidate: Value = serde_json::from_str(&self.candidate_json)
             .map_err(|_| refused("invalid original candidate snapshot"))?;
         let response = self.response()?;
-        if &Self::capture(field, &self.call_id, &response, &candidate, inputs, config)? != self {
+        if &Self::capture(
+            field,
+            &self.call_id,
+            &response,
+            &candidate,
+            inputs,
+            config,
+            self.evidence_review.as_ref(),
+        )? != self
+        {
             return Err(refused(
                 "original candidate, response or source bindings changed",
             ));
@@ -191,7 +259,15 @@ impl Record {
         config: &Config<'_>,
     ) -> Result<(), CoreError> {
         let value = self.response()?;
-        if &Self::capture(field, &self.call_id, &value, artifact, inputs, config)? != self
+        if &Self::capture(
+            field,
+            &self.call_id,
+            &value,
+            artifact,
+            inputs,
+            config,
+            self.evidence_review.as_ref(),
+        )? != self
             || self.ruling()? != "supported"
         {
             return Err(refused(
@@ -199,6 +275,31 @@ impl Record {
             ));
         }
         Ok(())
+    }
+}
+fn primary_ruling(
+    stage: Stage,
+    field: &str,
+    artifact: &Value,
+    response: &Value,
+) -> Result<String, CoreError> {
+    if stage == Stage::Guard && field == "/applicability" {
+        scope_compare::compare(
+            artifact
+                .pointer(field)
+                .and_then(Value::as_str)
+                .ok_or_else(|| refused("proposed enum missing"))?,
+            response["assessed_scope"]
+                .as_str()
+                .ok_or_else(|| refused("scope assessment missing"))?,
+        )
+        .map(str::to_owned)
+        .map_err(refused)
+    } else {
+        response["ruling"]
+            .as_str()
+            .map(str::to_owned)
+            .ok_or_else(|| refused("primary ruling missing"))
     }
 }
 pub async fn run(
@@ -223,6 +324,13 @@ pub async fn run(
                 && prompt.schema.as_deref() == Some(config.stage.schema_for("/applicability")) => {}
         _ => return Err(refused("fixed scope assessment protocol differs")),
     }
+    match (config.stage, config.evidence_prompt.as_ref()) {
+        (Stage::Skill, None) => {}
+        (Stage::Guard, Some(prompt))
+            if prompt.role == EVIDENCE_ROLE
+                && prompt.schema.as_deref() == Some(EVIDENCE_SCHEMA) => {}
+        _ => return Err(refused("fixed independent evidence actor differs")),
+    }
     let inputs = match (
         config.stage,
         config.input_view.as_deref(),
@@ -246,7 +354,7 @@ pub async fn run(
         };
         let criterion = config.stage.criterion(field)?;
         if config.stage == Stage::Guard {
-            prompt.system.push_str("\nsource_refs uses @source IDs: first=last for one block; spans <=600 characters within one file. Separate refs across files. Frame text rule is local; preserve other slots.");
+            prompt.system.push_str("\nsource_refs is an array of distinct integer @source IDs, one block per ID; never ranges or metadata lengths. Frame text rule is local; preserve other slots.");
             if *field == "/applicability" {
                 prompt.system.push_str(&format!("\n{criterion} Use every original source and the whole task. Return assessed_scope, never a supported/unsupported verdict; the engine compares actual scope with the proposed value. Explain in one complete plain-English sentence under 180 characters without clipping. No coverage, promotion, approval or execution authority."));
             } else {
@@ -323,6 +431,30 @@ pub async fn run(
             .await
             .map_err(|e| CoreError::Model(e.to_string(), e.code()))?;
         crate::execution::require_current(ledger, &spec.project.root)?;
+        let evidence_review = if config.stage == Stage::Guard
+            && primary_ruling(config.stage, field, artifact, &result.value)? != "uncertain"
+        {
+            Some(
+                support::run(
+                    client,
+                    spec,
+                    ledger,
+                    config,
+                    support::Subject {
+                        field,
+                        primary_call: &result.call_id.0,
+                        primary: &result.value,
+                        artifact,
+                        inputs,
+                    },
+                    events,
+                    cancel.clone(),
+                )
+                .await?,
+            )
+        } else {
+            None
+        };
         let record = Record::capture(
             field,
             &result.call_id.0,
@@ -330,6 +462,7 @@ pub async fn run(
             artifact,
             inputs,
             config,
+            evidence_review.as_ref(),
         )?;
         let uncertain = record.ruling()? == "uncertain";
         records.push(record);

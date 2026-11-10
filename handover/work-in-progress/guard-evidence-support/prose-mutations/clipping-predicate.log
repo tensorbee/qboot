@@ -1,0 +1,31 @@
+   Compiling qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+   Compiling qboot-testkit v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-testkit)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1m 58s
+     Running unittests src/lib.rs (target/debug/deps/qboot_core-42371714ff1a0ef5)
+
+running 3 tests
+test review::applicability_meaning::prose::tests::complete_review_sentences_keep_numbers_negation_quotes_and_paths ... ok
+test review::applicability_meaning::prose::tests::obvious_unfinished_explanations_are_refused ... FAILED
+test review::applicability_meaning::prose::tests::actual_qwen_clipped_review_explanations_are_refused ... FAILED
+
+failures:
+
+---- review::applicability_meaning::prose::tests::obvious_unfinished_explanations_are_refused stdout ----
+
+thread 'review::applicability_meaning::prose::tests::obvious_unfinished_explanations_are_refused' (17388456) panicked at crates/qboot-core/src/review/applicability_meaning/prose.rs:49:13:
+
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- review::applicability_meaning::prose::tests::actual_qwen_clipped_review_explanations_are_refused stdout ----
+
+thread 'review::applicability_meaning::prose::tests::actual_qwen_clipped_review_explanations_are_refused' (17388454) panicked at crates/qboot-core/src/review/applicability_meaning/prose.rs:18:13:
+"/reason"
+
+
+failures:
+    review::applicability_meaning::prose::tests::actual_qwen_clipped_review_explanations_are_refused
+    review::applicability_meaning::prose::tests::obvious_unfinished_explanations_are_refused
+
+test result: FAILED. 1 passed; 2 failed; 0 ignored; 0 measured; 580 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `-p qboot-core --lib`

@@ -1,0 +1,46 @@
+{
+  "scope": "All primary assessments are historical or synthetic controlled fixtures, NOT new Qwen outputs or new primary review qualification. Only evidence-support calls are fresh Qwen. The faithful whole candidate remains unchanged.",
+  "historical_source": "handover/research/qwen-guard-meaning-individual-ids-positive-control-20261110/native-call-summary.json",
+  "historical_source_sha256": "a4cd737ec4209ed4d013ae25e239270635fdd36db18ef2e0f135e340dea182d2",
+  "case": "direct-control",
+  "primary_responses": {
+    "/applicability": {
+      "assessed_scope": "applicable",
+      "explanation": "The guard checks the arithmetic contract in src/lib.rs, which is the exact file and requirement targeted by the planned task path.",
+      "field": "/applicability",
+      "source_refs": [
+        3,
+        4,
+        7,
+        13
+      ]
+    },
+    "/traces": {
+      "explanation": "The guard definition in the registry explicitly traces R-CON-001, which is the active requirement for the arithmetic contract implemented in src/lib.rs.",
+      "field": "/traces",
+      "ruling": "supported",
+      "source_refs": [
+        7
+      ]
+    },
+    "/reason": {
+      "explanation": "The value correctly states that the guard traces R-CON-001, which is active, and that the planned path src/lib.rs implements the add contract, all of which are explicitly supported by the original sources.",
+      "field": "/reason",
+      "ruling": "supported",
+      "source_refs": [
+        7,
+        13
+      ]
+    },
+    "/citations": {
+      "explanation": "The approved contract and observed implementation quotes match the source text and support the add function claim.",
+      "field": "/citations",
+      "ruling": "supported",
+      "source_refs": [
+        2,
+        3,
+        13
+      ]
+    }
+  }
+}

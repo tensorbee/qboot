@@ -1,0 +1,10 @@
+{
+  "scope": "Only evidence-support HTTP calls are fresh local Qwen. Parents, whole critics and primary responses are historical/controlled fixtures; no fresh-author/primary-review or whole-feature qualification.",
+  "source_unchanged": true,
+  "model_allocation_released": true,
+  "actual_support_http_calls": 2,
+  "raw_outputs_unchanged": true,
+  "full_calibration_pass": false,
+  "result": "Applicability support succeeds first-attempt. Trace support explains the source correctly but returns a source quotation as claim_quote instead of the full primary explanation. Admission rejects it; the 6084-token retry stops before HTTP. The direct positive remains FAILED, with no edited output or widened budget.",
+  "next": "Move the already known whole-claim copy into an explicitly derived Engine field; retain actual primary and support response hashes/call bindings and forbid model-supplied claim replacements."
+}

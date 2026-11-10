@@ -1,0 +1,10 @@
+{
+  "outcome": {
+    "hash": "c872669bc8a2a21c80b6c72ccabf257392e911a0c2b330a88b588e306b331fe6",
+    "path": ".qboot/features/STORY-001/task-proposals/20261110105301-feature_tasks-deb7.json",
+    "reviewed": true,
+    "runId": "20261110105301-feature_tasks-deb7",
+    "story": "STORY-001",
+    "type": "feature_tasks_proposed"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "genuine_reds": [
+    "prose-runtime-red.log",
+    "prose-replay-runtime-red.log"
+  ],
+  "real_regression_fixture": "crates/qboot-testkit/fixtures/feature_tasks/guard-support-clipped-explanations.json",
+  "scope": "Guard-only primary and support explanation admission plus replay; source quotations and claim echoes are never rewritten; Skill unchanged.",
+  "predicate": "Final sentence punctuation after closing quotes/brackets, no trailing ellipsis, balanced inline-code backticks. Not full grammar or semantic proof.",
+  "positive_boundary_correction": "The synthetic docs/. case can be a valid directory followed by punctuation. Preserve it as an accepted directory sentence and retain docs/ without sentence punctuation as a rejected fragment. The two exact actual-Qwen regression strings are unchanged.",
+  "guidance_before": "Give one brief complete plain-English explanation.",
+  "guidance_after": "Explain only the evidence link in one complete plain-English sentence under 160 characters, without repeating claim_quote or copying paths. Never clip a word, path or thought; finish the sentence.",
+  "schema_lengths_and_input_limits": "unchanged; explanation 300-character hard cap, claim echo max300, complete native input <=6000 or lower"
+}

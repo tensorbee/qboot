@@ -1,0 +1,39 @@
+   Compiling qboot-model v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-model)
+   Compiling qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+   Compiling qboot-testkit v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-testkit)
+error[E0597]: `bad` does not live long enough
+  --> crates/qboot-model/tests/guard_evidence_support.rs:23:24
+   |
+21 |         let mut bad = good.clone();
+   |             ------- binding `bad` declared here
+22 |         bad[key] = value;
+23 |         assert!(!check(&bad).is_empty());
+   |                  ----- ^^^^ borrowed value does not live long enough
+   |                  |
+   |                  borrow later used here
+24 |     }
+   |     - `bad` dropped here while still borrowed
+
+error[E0505]: cannot move out of `good` because it is borrowed
+  --> crates/qboot-model/tests/guard_evidence_support.rs:28:25
+   |
+ 7 |     let good = json!({"field":"/reason","ruling":"supported","explanation":"The selected clause establishes the stated fact.","claim...
+   |         ---- binding `good` declared here
+...
+13 |     assert!(check(&good).is_empty());
+   |                   ----- borrow of `good` occurs here
+...
+28 |     let mut uncertain = good;
+   |                         ^^^^ move out of `good` occurs here
+...
+31 |     assert!(check(&uncertain).is_empty());
+   |             ----- borrow later used here
+   |
+help: consider cloning the value if the performance cost is acceptable
+   |
+13 |     assert!(check(&good.clone()).is_empty());
+   |                        ++++++++
+
+Some errors have detailed explanations: E0505, E0597.
+For more information about an error, try `rustc --explain E0505`.
+error: could not compile `qboot-model` (test "guard_evidence_support") due to 2 previous errors

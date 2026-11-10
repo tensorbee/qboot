@@ -1,0 +1,3 @@
+$ tsc --noEmit
+src/ipc/bindings.gen.ts(415,42): error TS2304: Cannot find name 'EvidenceSupportRecord'.
+[ELIFECYCLE] Command failed with exit code 2.

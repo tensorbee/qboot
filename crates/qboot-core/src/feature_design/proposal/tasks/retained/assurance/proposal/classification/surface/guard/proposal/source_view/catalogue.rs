@@ -1,7 +1,7 @@
 //! Engine-owned exact original spans; response IDs confer no source authority.
 use super::{Value, invalid};
-use serde::Deserialize;
 use serde_json::json;
+use std::collections::BTreeSet;
 #[derive(Default)]
 pub(super) struct Catalogue {
     pub identities: Vec<Value>,
@@ -10,12 +10,6 @@ pub(super) struct Catalogue {
 pub(super) struct Part {
     pub document: usize,
     pub text: String,
-}
-#[derive(Deserialize)]
-#[serde(deny_unknown_fields)]
-struct Reference {
-    first: usize,
-    last: usize,
 }
 impl Catalogue {
     pub fn add(&mut self, identity: Value, text: String) -> Result<Vec<usize>, String> {
@@ -54,7 +48,7 @@ impl Catalogue {
         Ok(ids)
     }
     pub fn resolve(&self, response: &Value) -> Result<Vec<Value>, String> {
-        let refs: Vec<Reference> = serde_json::from_value(
+        let refs: Vec<usize> = serde_json::from_value(
             response
                 .get("source_refs")
                 .cloned()
@@ -74,19 +68,19 @@ impl Catalogue {
                 ));
             }
         };
-        if refs.len() > 4 || (refs.is_empty() && needs_refs) {
+        if refs.len() > 4
+            || (refs.is_empty() && needs_refs)
+            || refs.iter().collect::<BTreeSet<_>>().len() != refs.len()
+        {
             return Err(invalid(
                 "meaning assessment requires bounded original references",
             ));
         }
-        refs.into_iter().map(|r| {
-            if r.first > r.last { return Err(invalid("source span is reversed")); }
-            let selected = self.parts.get(r.first..=r.last).ok_or_else(|| invalid("source span ID is outside the original corpus"))?;
-            let first = selected.first().ok_or_else(|| invalid("source span is empty"))?;
-            if selected.iter().any(|p| p.document != first.document) { return Err(invalid("a source span cannot cross original files")); }
-            let quote: String = selected.iter().map(|p| p.text.as_str()).collect();
+        refs.into_iter().map(|id| {
+            let selected = self.parts.get(id).ok_or_else(|| invalid("source block ID is outside the original corpus"))?;
+            let quote = &selected.text;
             if quote.trim().is_empty() || quote.chars().count() > 600 { return Err(invalid("choose a nonempty original source span of at most 600 characters")); }
-            let identity = &self.identities[first.document];
+            let identity = &self.identities[selected.document];
             if identity["path"].as_str().is_none_or(|path| path.chars().count() > 512) { return Err(invalid("selected source path exceeds the existing citation bound")); }
             Ok(json!({"path":identity["path"],"sha256":identity["sha256"],"basis":identity["basis"],"quote":quote}))
         }).collect()

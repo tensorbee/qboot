@@ -1,0 +1,25 @@
+   Compiling qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 5.49s
+     Running tests/feature_assurance_classifications.rs (target/debug/deps/feature_assurance_classifications-bc8ed3e7f2db5415)
+
+running 3 tests
+test guard_evidence_rejection::oversized_support_request_stops_before_http_without_truncating_its_prompt ... FAILED
+test guard_evidence_support::clean_guard_meanings_require_separate_source_bound_evidence_reviews ... ok
+test guard_evidence_rejection::unrelated_literal_evidence_or_unknown_support_cannot_admit_a_clean_meaning has been running for over 60 seconds
+test guard_evidence_rejection::unrelated_literal_evidence_or_unknown_support_cannot_admit_a_clean_meaning ... ok
+
+failures:
+
+---- guard_evidence_rejection::oversized_support_request_stops_before_http_without_truncating_its_prompt stdout ----
+
+thread 'guard_evidence_rejection::oversized_support_request_stops_before_http_without_truncating_its_prompt' (16982445) panicked at crates/qboot-core/tests/feature_assurance_classifications/guard_evidence_rejection.rs:71:50:
+called `Result::unwrap()` on an `Err` value: Os { code: 2, kind: NotFound, message: "No such file or directory" }
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    guard_evidence_rejection::oversized_support_request_stops_before_http_without_truncating_its_prompt
+
+test result: FAILED. 2 passed; 1 failed; 0 ignored; 0 measured; 57 filtered out; finished in 94.33s
+
+error: test failed, to rerun pass `-p qboot-core --test feature_assurance_classifications`

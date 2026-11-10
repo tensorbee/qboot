@@ -1,0 +1,12 @@
+[
+  {
+    "case": "heading-control",
+    "exit": 0,
+    "elapsed_s": 101.45699483301723
+  },
+  {
+    "case": "direct-control",
+    "exit": 0,
+    "elapsed_s": 97.6765517500171
+  }
+]

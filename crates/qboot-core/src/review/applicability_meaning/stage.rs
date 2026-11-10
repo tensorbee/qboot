@@ -47,7 +47,9 @@ impl Stage {
     pub const fn rule(self) -> &'static str {
         match self {
             Self::Skill => RULE,
-            Self::Guard => "guard-applicability-meaning-v6/scope-comparison-v1/source-refs-v2",
+            Self::Guard => {
+                "guard-applicability-meaning-v9/scope-comparison-v1/source-ids-v3/evidence-support-v2"
+            }
         }
     }
     pub const fn scope_prefix(self) -> &'static str {
@@ -82,7 +84,7 @@ impl Stage {
                 "Check that selected requirements are relevant and complete for this guard/path. Membership is already mechanically checked. The whole task and approved sources define obligations; selected labels cannot narrow them. Not-applicable or uncertain status needs no selected traces. Relevance is not coverage or proof."
             }
             "/reason" => {
-                "Check all facts against original sources and the whole task. Declarations prove no executed enforcement, approval or duty waiver. Reject clipped/damaged factual paths; cite the exact original that disproves them. Preserve numbers, negation, conditions and exceptions."
+                "Check all facts against original sources and the whole task. Declarations establish no execution proof, approval or duty waiver. Unestablished proof does not establish nonexecution. Reject clipped/damaged factual paths; cite the exact original that disproves them. Preserve numbers, negation, conditions and exceptions."
             }
             "/citations" => {
                 "Check citation identity, source version/basis, literal quotations and support for the actual candidate claims. An observed source does not by itself approve a policy change."

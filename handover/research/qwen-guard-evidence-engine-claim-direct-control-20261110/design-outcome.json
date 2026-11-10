@@ -1,0 +1,10 @@
+{
+  "outcome": {
+    "hash": "ef90afc3020d8e858b525e38c3d22bb174d9df31dddc1bbab3618663f87a39cf",
+    "path": ".qboot/features/STORY-001/proposals/20261110122810-feature_design-bc2a.json",
+    "reviewed": true,
+    "runId": "20261110122810-feature_design-bc2a",
+    "story": "STORY-001",
+    "type": "feature_design_proposed"
+  }
+}

@@ -1,0 +1,17 @@
+[
+  {
+    "step": "prose-guards",
+    "exit": 0,
+    "elapsed_s": 235.7680854999926
+  },
+  {
+    "step": "core-model-strict-lint",
+    "exit": 0,
+    "elapsed_s": 260.0565545830177
+  },
+  {
+    "step": "schema-sync",
+    "exit": 0,
+    "elapsed_s": 48.08239374999539
+  }
+]

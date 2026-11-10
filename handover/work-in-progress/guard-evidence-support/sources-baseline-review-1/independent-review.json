@@ -1,0 +1,50 @@
+{
+  "images": [
+    {
+      "path": "app/e2e/__screenshots__/sources.spec.ts/source-partial-large.png",
+      "before_sha256": "35154898c2393aa3cf0aec267eebca0169f8ae5868d23915ec1ce622458c6b3b",
+      "after_sha256": "9541fe03faf4907765908bb114d79b936c2b2d15907421e86594633165b883a1",
+      "review": "Viewed expected/actual/exact RGB contact; changes confined to abbreviated selector hash and full hash text. No layout, prose, state, control or provenance change."
+    },
+    {
+      "path": "app/e2e/__screenshots__/sources.spec.ts/source-docx-large.png",
+      "before_sha256": "e5bdffa00114eda5a7df1841704bfc7e142a413f9ed13399a1e5c8edc34ce440",
+      "after_sha256": "9b8e7800ef6e5216a0e97f2c590d53139160c279e1f27fdebbbdd1538051e325",
+      "review": "Viewed expected/actual/exact RGB contact; changes confined to abbreviated selector hash and full hash text. No layout, prose, state, control or provenance change."
+    },
+    {
+      "path": "app/e2e/__screenshots__/sources.spec.ts/source-readonly-small.png",
+      "before_sha256": "7d690da3effc716d6b356cbadae18848ea68b65e357e7b6869ca00df7e8f9fc3",
+      "after_sha256": "e219f2b2602c06f45fc0d08878d9877e5d09c615c25d1f827ca00c5855ccce40",
+      "review": "Viewed expected/actual/exact RGB contact; changes confined to abbreviated selector hash and full hash text. No layout, prose, state, control or provenance change."
+    },
+    {
+      "path": "app/e2e/__screenshots__/sources.spec.ts/source-pdf-small.png",
+      "before_sha256": "224a5da3e86536dfbb8c946acfbd2cd5b481a00915223e6a129947290b140b44",
+      "after_sha256": "173398a5890a7528a8efdab8355a94b51d1ad09e9c0c81760b33e5a7a6dd93c2",
+      "review": "Viewed expected/actual/exact RGB contact; changes confined to abbreviated selector hash and full hash text. No layout, prose, state, control or provenance change."
+    },
+    {
+      "path": "app/e2e/__screenshots__/sources.spec.ts/source-managed-history-small.png",
+      "before_sha256": "29992541dc0b83517dd768b652ebab423bd072ef6b2b468ce12a0fbc7faf30c4",
+      "after_sha256": "2f4d9f2a957a45346a2464aa8c582445eeb36c2590525f2fe10922e2eaa63494",
+      "review": "Viewed expected/actual/exact RGB contact; changes confined to abbreviated selector hash and full hash text. No layout, prose, state, control or provenance change."
+    },
+    {
+      "path": "app/e2e/__screenshots__/sources.spec.ts/source-partial-small.png",
+      "before_sha256": "cc2b82ed31831a6287f2e9afd5848f1bc1c73bf8bb71c6a2734b8425976e1bf4",
+      "after_sha256": "f0c9755a846d5d58aa19003a25293df4a5df604b547bddbb3e5c9fefc9c5511a",
+      "review": "Viewed expected/actual/exact RGB contact; changes confined to abbreviated selector hash and full hash text. No layout, prose, state, control or provenance change."
+    },
+    {
+      "path": "app/e2e/__screenshots__/sources.spec.ts/source-docx-small.png",
+      "before_sha256": "a2d023442b96ad87cbdb7ad32d6c28068edfec8ab87e1d37f65007a3da33fc4b",
+      "after_sha256": "e485dc23f7c578984ac08fc02c7fac4799c0db60cac8b2c086498391055ade68",
+      "review": "Viewed expected/actual/exact RGB contact; changes confined to abbreviated selector hash and full hash text. No layout, prose, state, control or provenance change."
+    }
+  ],
+  "changed_images": 7,
+  "changed_row_bands": 14,
+  "assertions_masks_tolerances_changed": false,
+  "baseline_copy": "Pending completion of frozen-source checks."
+}

@@ -1,0 +1,15 @@
+{
+  "allMatch": true,
+  "files": [
+    {
+      "path": "crates/qboot-core/src/review/applicability_meaning/prose.rs",
+      "original_sha256": "e3c1b4266d7c876746ba4cbcd3b22107b426e304f852d02bafb612c6669c5ebf",
+      "final_sha256": "e3c1b4266d7c876746ba4cbcd3b22107b426e304f852d02bafb612c6669c5ebf"
+    },
+    {
+      "path": "crates/qboot-core/src/review/applicability_meaning.rs",
+      "original_sha256": "da369688f1b23d26c040892fe9c83169f2c480869beb0519cb4a599c7515e3b2",
+      "final_sha256": "da369688f1b23d26c040892fe9c83169f2c480869beb0519cb4a599c7515e3b2"
+    }
+  ]
+}

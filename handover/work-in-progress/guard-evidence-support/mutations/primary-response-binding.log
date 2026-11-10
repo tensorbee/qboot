@@ -1,0 +1,25 @@
+   Compiling qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+   Compiling qboot-testkit v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-testkit)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 28.10s
+     Running tests/feature_assurance_classifications.rs (target/debug/deps/feature_assurance_classifications-bc8ed3e7f2db5415)
+
+running 1 test
+test guard_evidence_support::clean_guard_meanings_require_separate_source_bound_evidence_reviews ... FAILED
+
+failures:
+
+---- guard_evidence_support::clean_guard_meanings_require_separate_source_bound_evidence_reviews stdout ----
+
+thread 'guard_evidence_support::clean_guard_meanings_require_separate_source_bound_evidence_reviews' (17169460) panicked at crates/qboot-core/tests/feature_assurance_classifications/guard_evidence_support.rs:29:9:
+assertion `left == right` failed
+  left: String("c432304603518414830614ae8c2636bf2cc48eee611dfb8499f85c9965b37ee6")
+ right: String("beacacdccabf600ef2715cce6b09aae730e109dc4da6e3d9e33f139d2d9f8f82")
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    guard_evidence_support::clean_guard_meanings_require_separate_source_bound_evidence_reviews
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 60 filtered out; finished in 46.13s
+
+error: test failed, to rerun pass `-p qboot-core --test feature_assurance_classifications`

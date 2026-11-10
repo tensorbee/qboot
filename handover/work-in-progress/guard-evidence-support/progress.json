@@ -1,0 +1,125 @@
+{
+  "active": "Checkpoint validation in exec session 98420: source-bound debug worker prepared; workspace strict lint running before bindings generation/audit and Rust/UI checks. No source/fixture edits during the frozen sequence.",
+  "last_commit": "c968f9995443164aeded46e4d4753a4ad40798c6",
+  "record_version": 9,
+  "schema_green": true,
+  "engine_positive_green": true,
+  "unsupported_and_uncertain_support_stop_without_repair": true,
+  "native_oversized_support_cap_green": true,
+  "all_classifications_before_compaction": {
+    "passed": 59,
+    "failed": 1,
+    "unchanged_source_inputs": 988,
+    "failure": "Conditional owner-question support request 6029 > 6000; captured before HTTP."
+  },
+  "current_delta": "Only equivalent support guide/default task text compacted and an additional complete-reply negative oracle added; all sources, candidates, limits, question reviews and existing assertions retained.",
+  "next": "Commit this source/evidence checkpoint, then implement structured auxiliary verdict / Engine explanation and renew actual Qwen controls.",
+  "M11_complete": false,
+  "production_generation_and_typed_activation": false,
+  "original_SMTP_pilot": "STOPPED",
+  "operator_decision_pending": false,
+  "current_guard_controls_passed": 19,
+  "current_source_controls_passed": 14,
+  "conditional_support_maximum_native_tokens": 5883,
+  "remaining_integration_fix": "Alphabetic built-in schema tuple order corrected; no schema or validation content changed. Renewal running.",
+  "all_model_controls_passed": 93,
+  "legacy_assurance_passed": 9,
+  "strict_core_model_all_targets_lint": true,
+  "schema_sync": true,
+  "validated_registry_delta": "Only alphabetic schema tuple order changed after the 19-guard/14-source pass; schema bytes and runtime schema map are unchanged.",
+  "latest_frozen_source_verification": {
+    "inputs": 990,
+    "allMatch": true
+  },
+  "source_faults_runtime_killed": 4,
+  "exact_source_restoration": true,
+  "guard_controls_with_prose_passed": 20,
+  "prose_guards_passed": 3,
+  "retained_substitution_cases": 34,
+  "actual_native_support_trials": {
+    "heading": "one fresh first-attempt uncertain response; correct unrelated-title rejection; 654 unchanged inputs; model released",
+    "direct": "four fresh first-attempt supported responses; two 300-character explanations cut mid-path; positive prose qualification FAIL; raw outputs preserved"
+  },
+  "new_genuine_runtime_reds": [
+    "prose-runtime-red.log",
+    "prose-replay-runtime-red.log"
+  ],
+  "prose_guard_scope": "Guard primary/support explanation admission and replay only; original quotes and claim echoes unchanged; not general grammar/meaning proof.",
+  "prose_unit_guards_passed": 3,
+  "guard_controls_passed": 20,
+  "legacy_skill_controls_passed": 14,
+  "strict_core_model_lint_after_equivalent_parity_fix": true,
+  "latest_source_verification": {
+    "inputs": 990,
+    "allMatch": true
+  },
+  "prose_actual_source_faults_killed": 2,
+  "prose_exact_restoration": true,
+  "prose_faults_runtime_killed": 2,
+  "restored_prose_predicate_passed": 3,
+  "restored_admission_controls_passed": 5,
+  "rule": "guard-applicability-meaning-v9/scope-comparison-v1/source-ids-v3/evidence-support-v2",
+  "actual_prose_native_trials": {
+    "heading": "First attempt uncertain, complete concise prose; correct rejection; 656 unchanged inputs; model released.",
+    "direct": "AP supported with complete concise prose. Trace response correctly explains evidence but puts a source quote in claim_quote; admission rejects; retry6084 exceeds6000 beforeHTTP. Positive FAIL, raw output preserved."
+  },
+  "current_solution": "Engine derives reviewedClaim from the exact original primary explanation; Qwen cannot submit a claim replacement. Whole primary response/call and source/candidate/schema bindings remain; v8 records refused.",
+  "known_test_only_lint_warning": "Resolved by equivalent unused-mut removal before current-source strict lint; workspace strict all-target lint now passes.",
+  "v9_guard_controls_passed": 21,
+  "v9_model_controls_passed": 93,
+  "v9_replay_cases": 36,
+  "latest_real_runtime_red": "engine-derived-claim-runtime-red.log: reviewedClaim missing (Null != full primary explanation).",
+  "v9_engine_claim_source_fault_killed": true,
+  "v9_engine_claim_exact_restoration": true,
+  "strict_core_model_lint": true,
+  "v9_wrong_claim_source_fault_killed": true,
+  "v9_exact_source_restoration": true,
+  "restored_v9_admission_controls_passed": 6,
+  "native_v9_component_cases": {
+    "heading": {
+      "fresh_calls": 1,
+      "attempts": 1,
+      "result": "uncertain; correct refusal; complete prose"
+    },
+    "direct": {
+      "fresh_calls": 4,
+      "attempts": 4,
+      "result": "supported; four complete concise explanations"
+    }
+  },
+  "native_v9_source_inputs_unchanged": 656,
+  "native_v9_models_released": true,
+  "whole_feature_qualified": false,
+  "v9_native_component_qualified": true,
+  "v9_native_heading_calls": 1,
+  "v9_native_direct_calls": 4,
+  "v9_native_all_first_attempt": true,
+  "v9_native_complete_concise_prose": true,
+  "v9_native_source_inputs_unchanged": 656,
+  "v9_native_allocations_released": true,
+  "resource_cleanup": "Fresh inventory: six active other-project containers, zero qboot images, 31 other/unknown volumes, only the active worktree. Preserve; no confirmed obsolete qboot resource. Earlier owned QA venv removal 26,234,526 ordinary bytes; physical reclaim unmeasured.",
+  "active_checkpoint": "Focused checkpoint checks completed, including app registration repair, TypeScript and 61 UI tests. All 20 Sources checks pass after 9 independently reviewed PNGs /18 hash bands.",
+  "next_native_diagnostic": "Fresh primary+support composition supervisor prepared, not yet run; historical parents/author and controlled empty ordinary critics remain explicit fixtures.",
+  "combined_fresh_primary_support": {
+    "component_calibration_pass": false,
+    "mechanical_flow": "Eight fresh calls, all first attempt; Engine saves reviewed true. Independent semantic/prose review remains authoritative for qualification.",
+    "whole_feature_qualification": false,
+    "source_verification": {
+      "inputs": 656,
+      "allMatch": true,
+      "elapsed_s": 124.87256629098556
+    },
+    "owned_model_released": true,
+    "defect": {
+      "call_id": "01M72RZCTDN78HAKCYC0DSETKG",
+      "field": "/reason",
+      "role": "assurance-guard-evidence-reviewer",
+      "actual_explanation": "The guard registry and source code both reference R-CON-001 and the add function in src/lib.rs, confirming the trace link.",
+      "source_fact": "Source 13 is exactly pub fn add(a: i32, b: i32) -> i32 { a + b } plus newline; it contains no R-CON-001. Source 7 declares the guard trace and subject, but no add function. The both-reference formulation overstates the evidence.",
+      "classification": "Factual error in auxiliary explanation; do not infer the faithful candidate is false or rewrite any actual response."
+    },
+    "primary_context_note": "The active requirement status is explicitly supplied as parsed original context. It is not represented as a registry quotation; no failure is assigned solely for using that parsed status.",
+    "next": "Reduce auxiliary output to a structured support verdict with an Engine-derived fixed explanation. Continue checking the complete original primary claim, exact evidence and all prior bindings/limits. Fresh qualification required; no convenient resampling."
+  },
+  "screenshot_environment_removed": true
+}

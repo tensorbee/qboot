@@ -1,0 +1,4 @@
+{
+  "crates/qboot-core/tests/feature_assurance_classifications/guard_evidence_support.rs": "5966f8533af6e34dcc920ccbdec6e3302b483fb53966591506e0f13c07f18091",
+  "crates/qboot-model/tests/guard_evidence_support.rs": "44119520f82ca9c3acf916661ec9ca8694242938378804f45d4385fac81c719b"
+}

@@ -1,0 +1,9 @@
+{
+  "runtime_red": "checkpoint-validation-resumed/ui-typecheck.log: Cannot find name EvidenceSupportRecord",
+  "source_delta": [
+    "crates/qboot-app/src/ipc.rs"
+  ],
+  "fix": "Register the real EvidenceSupportRecord Rust declaration before its referring Record. Generated output remains Rust-derived; no TypeScript hand edit.",
+  "core_model_assets_specs_tests_unchanged": true,
+  "renewal": "Target app lint, binding regeneration/audit/check, UI type/lint/format/tests; existing unchanged-source Rust integrations remain valid."
+}

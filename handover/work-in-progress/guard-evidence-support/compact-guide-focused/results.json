@@ -1,0 +1,17 @@
+[
+  {
+    "step": "guard-controls",
+    "exit": 0,
+    "elapsed_s": 569.8523097089783
+  },
+  {
+    "step": "source-controls",
+    "exit": 0,
+    "elapsed_s": 40.48389758399571
+  },
+  {
+    "step": "all-model-controls",
+    "exit": 101,
+    "elapsed_s": 114.6289974579995
+  }
+]

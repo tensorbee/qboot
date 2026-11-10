@@ -1,0 +1,22 @@
+   Compiling qboot-model v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-model)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 4.28s
+     Running tests/guard_evidence_support.rs (target/debug/deps/guard_evidence_support-afd5666d322d3075)
+
+running 1 test
+test evidence_support_shape_keeps_the_primary_claim_literal_and_closed ... FAILED
+
+failures:
+
+---- evidence_support_shape_keeps_the_primary_claim_literal_and_closed stdout ----
+
+thread 'evidence_support_shape_keeps_the_primary_claim_literal_and_closed' (16925630) panicked at crates/qboot-model/tests/guard_evidence_support.rs:11:14:
+The fixed evidence-support schema must exist.
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    evidence_support_shape_keeps_the_primary_claim_literal_and_closed
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+error: test failed, to rerun pass `-p qboot-model --test guard_evidence_support`

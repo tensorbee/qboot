@@ -1,0 +1,26 @@
+[
+  {
+    "fault": "wrong-block-quotation",
+    "exit": 101,
+    "runtime_killed": true,
+    "elapsed_s": 65.20963570798631,
+    "mutant_sha256": "567ea7067d66dd9c0acd14dffceffba3ab83e394757eed1917fec640d89a65b0",
+    "restored_sha256": "27102b08f9ccd07c14688a7569fe750d4b5fb22bdb182a3b4496e16164c80296"
+  },
+  {
+    "fault": "duplicate-admission",
+    "exit": 101,
+    "runtime_killed": true,
+    "elapsed_s": 45.58141116600018,
+    "mutant_sha256": "9f3fed0c5581bc93d6de45484a39f717ae7eff4e46e8622d9cfb9e91442aff77",
+    "restored_sha256": "27102b08f9ccd07c14688a7569fe750d4b5fb22bdb182a3b4496e16164c80296"
+  },
+  {
+    "fault": "wrong-source-identity",
+    "exit": 101,
+    "runtime_killed": true,
+    "elapsed_s": 37.523795458022505,
+    "mutant_sha256": "a44eaf9c8539b0128ab6610ad579aa00dc1054c3f977c84d1cf014ec8f6bddb6",
+    "restored_sha256": "27102b08f9ccd07c14688a7569fe750d4b5fb22bdb182a3b4496e16164c80296"
+  }
+]

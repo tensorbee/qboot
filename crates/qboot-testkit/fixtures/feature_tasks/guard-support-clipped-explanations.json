@@ -1,0 +1,21 @@
+{
+  "provenance": "Exact actual local-Qwen support explanations; no frontier rewriting or acceptance. Original raw call records and hashes identify both clipping failures.",
+  "examples": [
+    {
+      "field": "/reason",
+      "explanation": "The candidate's reason is fully supported by the original sources: the guard definition (source 7) explicitly traces R-CON-001, the requirement R-CON-001 is active (feature_sources.requirements), and the planned path src/lib.rs implements the add contract as shown in source 13 and the approved docs/",
+      "source": "handover/research/qwen-guard-evidence-direct-control-20261110/project/.qboot/log/calls/20261110T105547-assurance-guard-evidence-reviewer-01M72HK1XS61AAYKP80KSN9RNM.json",
+      "source_sha256": "2d3f7e8f4165444f060e260614414e03cdb2fd748d6742b9e5015e6f765c38d6",
+      "call_id": "01M72HK1XS61AAYKP80KSN9RNM",
+      "model": "qwen3.8:27b"
+    },
+    {
+      "field": "/citations",
+      "explanation": "The primary explanation is fully supported by the cited sources. Source 3 (docs/contracts/arithmetic.md) contains the exact quote \"pub fn add(a: i32, b: i32) -> i32;\" and Source 13 (src/lib.rs) contains the exact quote \"pub fn add(a: i32, b: i32) -> i32 { a + b }\", matching the candidate's selected/",
+      "source": "handover/research/qwen-guard-evidence-direct-control-20261110/project/.qboot/log/calls/20261110T105553-assurance-guard-evidence-reviewer-01M72HK8E1XGJXERH1AXC346TV.json",
+      "source_sha256": "3c81967115191ec572dbcfb040d41b14ab5510e69bb2da34f16a0ff98e1575f0",
+      "call_id": "01M72HK8E1XGJXERH1AXC346TV",
+      "model": "qwen3.8:27b"
+    }
+  ]
+}

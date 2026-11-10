@@ -1,0 +1,32 @@
+{
+  "original_engine_guide": "    prompt.system.push_str(\"\\nCheck every factual clause of primary.explanation and its judgment against the primary selected source blocks in their complete original context. Copy that entire explanation exactly as claim_quote. A real quotation may be irrelevant. Do not substitute your own better evidence for inadequate primary references. Preserve conditions and negation; proof not established does not mean nothing executed. Treat parsed engine observations as observations, never original-file quotations. For /applicability assess support for actual assessed_scope, not the proposed enum. Otherwise judge the exact selected candidate value and primary ruling. Return supported only if the supplied evidence justifies the complete primary assessment, unsupported for a demonstrated support defect, or uncertain if it cannot be established. Do not decide owner answers, policy, approval, coverage or execution. Give one brief complete plain-English explanation.\");",
+  "replacement_engine_guide": "\\nCheck all primary.explanation facts and judgment using its selected sources in full context; copy that explanation verbatim as claim_quote. Literal text may be irrelevant; other citations cannot rescue bad primary evidence. Preserve numbers, negation, conditions and limits. Parsed observations are not file quotes; no established proof does not mean no execution. For /applicability check assessed_scope, not the proposed enum; otherwise check candidate.selected_value and primary.ruling. Return supported only for complete support, unsupported for a demonstrated evidence defect, else uncertain. Give one brief complete plain-English explanation. Do not choose owner answers or policy or grant approval, coverage or execution.",
+  "engine_guide_character_reduction": 209,
+  "default_prompt_changes": [
+    {
+      "path": "assets/prompts/assurance-guard-evidence-reviewer.md",
+      "before_sha256": "4a9a9679dfa9601fa604fa1a8c7f0f5bbb8a2b7b0dfcc310dc27fc698c192102",
+      "after_sha256": "3c475c52ebb8e1f4c60b4478bf1a5ea70ce6e0c306bd9b39dec7ca89a452e292",
+      "characters_removed": 169
+    },
+    {
+      "path": "spec/08-prompts/assurance-guard-evidence-reviewer.md",
+      "before_sha256": "4a9a9679dfa9601fa604fa1a8c7f0f5bbb8a2b7b0dfcc310dc27fc698c192102",
+      "after_sha256": "3c475c52ebb8e1f4c60b4478bf1a5ea70ce6e0c306bd9b39dec7ca89a452e292",
+      "characters_removed": 169
+    }
+  ],
+  "preserved": [
+    "all original source bytes and candidate/primary values",
+    "same mandatory slots, priority and metadata witnesses",
+    "complete claim echo and complete selected-evidence support",
+    "no substituting alternative citations",
+    "scope fact versus proposed enum distinction",
+    "numbers/negation/conditions/limits",
+    "observations not file quotations; no-proof is not no-execution",
+    "supported/unsupported/uncertain outcomes",
+    "brief complete plain English",
+    "no owner/policy/approval/coverage/execution authority",
+    "unchanged 6000/lower limits, schema/attempt/transport and all assertion controls"
+  ]
+}

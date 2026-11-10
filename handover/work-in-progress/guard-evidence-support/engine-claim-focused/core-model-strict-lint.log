@@ -1,0 +1,15 @@
+    Checking qboot-model v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-model)
+    Checking qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+    Checking qboot-testkit v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-testkit)
+error: variable does not need to be mutable
+   --> crates/qboot-core/tests/feature_assurance_classifications/guard_producer.rs:333:21
+    |
+333 |                 let mut raw: Value = serde_json::from_str(&support.response_json).unwrap();
+    |                     ----^^^
+    |                     |
+    |                     help: remove this `mut`
+    |
+    = note: `-D unused-mut` implied by `-D warnings`
+    = help: to override `-D warnings` add `#[allow(unused_mut)]`
+
+error: could not compile `qboot-core` (test "feature_assurance_classifications") due to 1 previous error

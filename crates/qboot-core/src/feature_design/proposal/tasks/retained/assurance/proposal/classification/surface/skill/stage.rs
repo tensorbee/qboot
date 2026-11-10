@@ -64,6 +64,7 @@ impl SkillApplicabilityInputs<'_, '_, '_, '_, '_, '_, '_, '_> {
             stage: review::applicability_meaning::Stage::Skill,
             input_view: None,
             scope_prompt: None,
+            evidence_prompt: None,
             source_evidence: None,
             prompt,
             check: Box::new(move |value| {

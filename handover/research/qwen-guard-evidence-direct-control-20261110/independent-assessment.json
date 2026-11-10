@@ -1,0 +1,12 @@
+{
+  "scope": "Only evidence-support calls are fresh local Qwen; parents, whole critics and primary assessments are controlled/historical fixtures. No fresh-author/primary-review/whole-feature qualification.",
+  "source_unchanged": true,
+  "model_allocation_released": true,
+  "actual_support_calls": 4,
+  "actual_output_attempts": 4,
+  "raw_outputs_unchanged": true,
+  "semantic_evidence_control_pass": true,
+  "full_calibration_pass": false,
+  "result": "Four original first-attempt supported verdicts use relevant evidence and exact complete claim echoes. Two explanations end mid-path at docs/ and selected/, violating complete-prose guidance; this positive is NOT fully qualified.",
+  "next": "Add a deterministic obvious-clipping check, sharpen brevity guidance and retain the original failure; do not edit model prose or resample unchanged inputs."
+}

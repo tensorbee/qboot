@@ -75,10 +75,24 @@ impl GuardApplicabilityInputs<'_, '_, '_, '_, '_, '_, '_, '_> {
         scope_prompt.require_review_inputs();
         scope_prompt.require_review_artifact();
         mandatory(&mut scope_prompt);
+        let mut evidence_prompt = Prompt::load(
+            &self.project().root,
+            review::applicability_meaning::EVIDENCE_ROLE,
+        )?;
+        if evidence_prompt.role != review::applicability_meaning::EVIDENCE_ROLE
+            || evidence_prompt.schema.as_deref()
+                != Some(review::applicability_meaning::EVIDENCE_SCHEMA)
+        {
+            return Err(fail("Evidence support requires its fixed role/schema."));
+        }
+        evidence_prompt.require_review_inputs();
+        evidence_prompt.require_review_artifact();
+        mandatory(&mut evidence_prompt);
         Ok(review::applicability_meaning::Config {
             stage: review::applicability_meaning::Stage::Guard,
             input_view: Some(self.review_inputs_for_meaning()?),
             scope_prompt: Some(scope_prompt),
+            evidence_prompt: Some(evidence_prompt),
             source_evidence: Some(Box::new(move |value| {
                 super::source_view::resolve(&self.model_inputs, value)
             })),
@@ -155,6 +169,14 @@ impl GuardApplicabilityInputs<'_, '_, '_, '_, '_, '_, '_, '_> {
         context::merge_inputs(
             &mut metadata,
             context::declared_inputs(self.project(), scope_prompt, &params)?,
+        )?;
+        let evidence_prompt = meaning
+            .evidence_prompt
+            .as_ref()
+            .ok_or_else(|| fail("Evidence support actor missing"))?;
+        context::merge_inputs(
+            &mut metadata,
+            context::declared_inputs(self.project(), evidence_prompt, &params)?,
         )?;
         self.require_current()?;
         publication::require_metadata(&self.project().root, &metadata)?;

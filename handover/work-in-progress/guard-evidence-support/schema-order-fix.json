@@ -1,0 +1,6 @@
+{
+  "failure_log": "compact-guide-focused/all-model-controls.log",
+  "fix": "Move the new built-in schema tuple before feature_guard_findings to preserve the existing alphabetic inventory invariant. No schema bytes, canonical validation, guard protocol, assertions or limits change.",
+  "before_source_sha256": "4f5d086b8a37144c6a58ea9aaea4aaeba5b2fa5d604fe94e2a6de36d5ff9de61",
+  "after_source_sha256": "670ef2176971be8bae973c00aaf6ad7f24eeeb6e8d01a996a37f96607c664bd5"
+}

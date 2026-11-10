@@ -1,0 +1,123 @@
+{
+  "scope": "Only evidence-support calls are fresh local Qwen; parents, whole critics and primary assessments are controlled/historical fixtures. No fresh-author/primary-review/whole-feature qualification.",
+  "source_verification": {
+    "inputs": 654,
+    "allMatch": true,
+    "elapsed_s": 100.92841758299619
+  },
+  "runtime_after": {
+    "models": []
+  },
+  "calls": [
+    {
+      "file": "project/.qboot/log/calls/20261110T105524-assurance-guard-evidence-reviewer-01M72HJBF1RPJHP4CVVCMQ5FDF.json",
+      "sha256": "aae68000730bb971f1a80429f0bf6c0f68e855bc0db189e987a67d3c3c6f1542",
+      "status": "ok",
+      "parsed": {
+        "claim_quote": "The guard checks the arithmetic contract in src/lib.rs, which is the exact file and requirement targeted by the planned task path.",
+        "explanation": "The guard definition in source 7 explicitly lists `src/lib.rs` as a subject and traces `R-CON-001`, which is the active requirement for the `add` function implemented in that file (source 13) according to the contract in sources 3 and 4. Therefore, the guard is applicable to the planned task.",
+        "field": "/applicability",
+        "ruling": "supported",
+        "source_refs": [
+          3,
+          4,
+          7,
+          13
+        ]
+      },
+      "attempts": [
+        {
+          "raw": "{\n  \"field\": \"/applicability\",\n  \"ruling\": \"supported\",\n  \"explanation\": \"The guard definition in source 7 explicitly lists `src/lib.rs` as a subject and traces `R-CON-001`, which is the active requirement for the `add` function implemented in that file (source 13) according to the contract in sources 3 and 4. Therefore, the guard is applicable to the planned task.\",\n  \"source_refs\": [3, 4, 7, 13],\n  \"claim_quote\": \"The guard checks the arithmetic contract in src/lib.rs, which is the exact file and requirement targeted by the planned task path.\"\n}",
+          "error": null,
+          "usage": {
+            "prompt_tokens": 4671,
+            "completion_tokens": 152,
+            "estimated": false
+          },
+          "complete_native_tokens": 5824
+        }
+      ]
+    },
+    {
+      "file": "project/.qboot/log/calls/20261110T105542-assurance-guard-evidence-reviewer-01M72HJXP1VWN5ETFSM2EWVHM0.json",
+      "sha256": "a13b14a1eb0ef9bd1ea959d103781140f709b4ae2cc50440630181640b107ca4",
+      "status": "ok",
+      "parsed": {
+        "claim_quote": "The guard definition in the registry explicitly traces R-CON-001, which is the active requirement for the arithmetic contract implemented in src/lib.rs.",
+        "explanation": "The guard definition in the registry explicitly traces R-CON-001, which is the active requirement for the arithmetic contract implemented in src/lib.rs.",
+        "field": "/traces",
+        "ruling": "supported",
+        "source_refs": [
+          7
+        ]
+      },
+      "attempts": [
+        {
+          "raw": "{\n  \"field\": \"/traces\",\n  \"ruling\": \"supported\",\n  \"explanation\": \"The guard definition in the registry explicitly traces R-CON-001, which is the active requirement for the arithmetic contract implemented in src/lib.rs.\",\n  \"source_refs\": [7],\n  \"claim_quote\": \"The guard definition in the registry explicitly traces R-CON-001, which is the active requirement for the arithmetic contract implemented in src/lib.rs.\"\n}",
+          "error": null,
+          "usage": {
+            "prompt_tokens": 4669,
+            "completion_tokens": 107,
+            "estimated": false
+          },
+          "complete_native_tokens": 5823
+        }
+      ]
+    },
+    {
+      "file": "project/.qboot/log/calls/20261110T105547-assurance-guard-evidence-reviewer-01M72HK1XS61AAYKP80KSN9RNM.json",
+      "sha256": "2d3f7e8f4165444f060e260614414e03cdb2fd748d6742b9e5015e6f765c38d6",
+      "status": "ok",
+      "parsed": {
+        "claim_quote": "The value correctly states that the guard traces R-CON-001, which is active, and that the planned path src/lib.rs implements the add contract, all of which are explicitly supported by the original sources.",
+        "explanation": "The candidate's reason is fully supported by the original sources: the guard definition (source 7) explicitly traces R-CON-001, the requirement R-CON-001 is active (feature_sources.requirements), and the planned path src/lib.rs implements the add contract as shown in source 13 and the approved docs/",
+        "field": "/reason",
+        "ruling": "supported",
+        "source_refs": [
+          7,
+          13
+        ]
+      },
+      "attempts": [
+        {
+          "raw": "{\n  \"field\": \"/reason\",\n  \"ruling\": \"supported\",\n  \"explanation\": \"The candidate's reason is fully supported by the original sources: the guard definition (source 7) explicitly traces R-CON-001, the requirement R-CON-001 is active (feature_sources.requirements), and the planned path src/lib.rs implements the add contract as shown in source 13 and the approved docs/\",\"source_refs\":[7,13],\"claim_quote\":\"The value correctly states that the guard traces R-CON-001, which is active, and that the planned path src/lib.rs implements the add contract, all of which are explicitly supported by the original sources.\"}",
+          "error": null,
+          "usage": {
+            "prompt_tokens": 4684,
+            "completion_tokens": 154,
+            "estimated": false
+          },
+          "complete_native_tokens": 5845
+        }
+      ]
+    },
+    {
+      "file": "project/.qboot/log/calls/20261110T105553-assurance-guard-evidence-reviewer-01M72HK8E1XGJXERH1AXC346TV.json",
+      "sha256": "3c81967115191ec572dbcfb040d41b14ab5510e69bb2da34f16a0ff98e1575f0",
+      "status": "ok",
+      "parsed": {
+        "claim_quote": "The approved contract and observed implementation quotes match the source text and support the add function claim.",
+        "explanation": "The primary explanation is fully supported by the cited sources. Source 3 (docs/contracts/arithmetic.md) contains the exact quote \"pub fn add(a: i32, b: i32) -> i32;\" and Source 13 (src/lib.rs) contains the exact quote \"pub fn add(a: i32, b: i32) -> i32 { a + b }\", matching the candidate's selected/",
+        "field": "/citations",
+        "ruling": "supported",
+        "source_refs": [
+          2,
+          3,
+          13
+        ]
+      },
+      "attempts": [
+        {
+          "raw": "{\n  \"field\": \"/citations\",\n  \"ruling\": \"supported\",\n  \"explanation\": \"The primary explanation is fully supported by the cited sources. Source 3 (docs/contracts/arithmetic.md) contains the exact quote \\\"pub fn add(a: i32, b: i32) -> i32;\\\" and Source 13 (src/lib.rs) contains the exact quote \\\"pub fn add(a: i32, b: i32) -> i32 { a + b }\\\", matching the candidate's selected/\",\"source_refs\": [2, 3, 13],\"claim_quote\": \"The approved contract and observed implementation quotes match the source text and support the add function claim.\"}",
+          "error": null,
+          "usage": {
+            "prompt_tokens": 4661,
+            "completion_tokens": 159,
+            "estimated": false
+          },
+          "complete_native_tokens": 5812
+        }
+      ]
+    }
+  ]
+}

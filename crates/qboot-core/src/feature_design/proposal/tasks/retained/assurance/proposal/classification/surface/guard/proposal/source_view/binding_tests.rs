@@ -189,18 +189,22 @@ fn approved_story_is_literal_selectable_source_with_exact_identity() {
     let ids = sources["approved_story_source"]["engine_source_blocks"]
         .as_array()
         .unwrap();
-    let evidence = super::resolve(&input, &json!({"ruling":"supported","source_refs":[{"first":ids.first().unwrap(),"last":ids.last().unwrap()}]})).unwrap();
+    let evidence =
+        super::resolve(&input, &json!({"ruling":"supported","source_refs":ids})).unwrap();
     let original = &input["inputs"]["feature_sources"];
+    assert_eq!(evidence.len(), ids.len());
+    for row in &evidence {
+        assert_eq!(row["path"], original["approved_story_source"]["path"]);
+        assert_eq!(row["sha256"], original["approved_story_source"]["sha256"]);
+        assert_eq!(row["basis"], "approved");
+    }
     assert_eq!(
-        evidence[0]["path"],
-        original["approved_story_source"]["path"]
+        evidence
+            .iter()
+            .map(|row| row["quote"].as_str().unwrap())
+            .collect::<String>(),
+        original["approved_story"].as_str().unwrap()
     );
-    assert_eq!(
-        evidence[0]["sha256"],
-        original["approved_story_source"]["sha256"]
-    );
-    assert_eq!(evidence[0]["basis"], "approved");
-    assert_eq!(evidence[0]["quote"], original["approved_story"]);
     assert_eq!(inverse(&frame), input);
 }
 

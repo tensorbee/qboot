@@ -1,0 +1,42 @@
+[
+  {
+    "step": "app-strict-lint",
+    "exit": 0,
+    "elapsed_s": 198.06188979098806
+  },
+  {
+    "step": "bindings-generate",
+    "exit": 0,
+    "elapsed_s": 74.87985566598945
+  },
+  {
+    "step": "fixture-audit",
+    "exit": 0,
+    "elapsed_s": 0.31353508299798705
+  },
+  {
+    "step": "bindings-check",
+    "exit": 0,
+    "elapsed_s": 39.28362083301181
+  },
+  {
+    "step": "ui-typecheck",
+    "exit": 0,
+    "elapsed_s": 2.080478707997827
+  },
+  {
+    "step": "ui-lint",
+    "exit": 0,
+    "elapsed_s": 3.437549374997616
+  },
+  {
+    "step": "ui-format",
+    "exit": 0,
+    "elapsed_s": 0.9723037090152502
+  },
+  {
+    "step": "ui-tests",
+    "exit": 0,
+    "elapsed_s": 1.5931886250036769
+  }
+]

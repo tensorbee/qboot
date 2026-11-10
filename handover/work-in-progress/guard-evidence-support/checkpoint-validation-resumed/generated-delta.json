@@ -1,0 +1,7 @@
+{
+  "paths": [
+    "app/src/ipc/bindings.gen.ts",
+    "app/src/ipc/fixtures.gen.ts"
+  ],
+  "fixture_audit_passed": true
+}

@@ -1,0 +1,20 @@
+{
+  "kind": "Focused source/evidence checkpoint; M11 open",
+  "source_manifest": "checkpoint-source-final.json",
+  "passing_frozen_runs": [
+    "checkpoint-validation (extractor and workspace strict lint only; stalled binding failure retained)",
+    "checkpoint-validation-resumed (through schema/binding checks; actual missing TS export failure retained)",
+    "binding-registration-validation (all eight affected app/binding/UI steps)"
+  ],
+  "source_delta_audit": "post-checkpoint-source-delta.json",
+  "guard_controls": 21,
+  "replay_substitutions": 36,
+  "model_controls": 93,
+  "sources_browser_passed": 20,
+  "ui_tests_passed": 61,
+  "native_support_only_component_pass": true,
+  "fresh_primary_support_prose_pass": false,
+  "whole_feature_qualified": false,
+  "full_current_ci_native_qualified": false,
+  "next": "Structured auxiliary verdict and Engine-derived fixed explanation; renew native controls before population composition."
+}

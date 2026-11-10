@@ -28,6 +28,10 @@ pub const PROMPTS: &[(&str, &str)] = &[
         include_str!("../../../assets/prompts/assurance-critic-corrector.md"),
     ),
     (
+        "assurance-guard-evidence-reviewer.md",
+        include_str!("../../../assets/prompts/assurance-guard-evidence-reviewer.md"),
+    ),
+    (
         "assurance-guard-meaning-reviewer.md",
         include_str!("../../../assets/prompts/assurance-guard-meaning-reviewer.md"),
     ),

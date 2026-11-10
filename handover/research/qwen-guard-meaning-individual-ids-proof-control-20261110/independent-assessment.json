@@ -1,0 +1,21 @@
+{
+  "negative_workflow_control_pass": true,
+  "full_meaning_semantics_qualified": false,
+  "result": "Actual scope remains applicable; reason is unsupported with valid individual source IDs. Proposal stops unreviewed; whole-candidate repair exceeds the unchanged input cap. No invalid-ID retry occurred.",
+  "remaining_defects": [
+    "The reason explanation treats proof not established and not executed or qualified by inspection as disproof of historical execution; that is an unjustified strengthening.",
+    "Trace explanation claims the guard definition lists R-CON-001 but cites blocks 0/1/2/3 rather than guard definition 7; valid literal evidence is not sufficient support."
+  ],
+  "semantic_calibration_pass": false,
+  "scope": "Only listed scope/meaning calls are fresh Qwen. Historical parents/classifications and controlled author/critics/unchanged repair are fixtures; this is no fresh-author or whole-feature qualification.",
+  "source_verification": {
+    "inputs": 645,
+    "allMatch": true,
+    "elapsed_s": 122.02568033299758
+  },
+  "models_released": true,
+  "actual_meaning_calls": 4,
+  "actual_model_output_attempts": 4,
+  "call_summary": "native-call-summary.json",
+  "raw_outputs_unchanged": true
+}

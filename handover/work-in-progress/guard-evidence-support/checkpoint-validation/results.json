@@ -1,0 +1,17 @@
+[
+  {
+    "step": "prepare-debug-extractor",
+    "exit": 0,
+    "elapsed_s": 48.093464250006946
+  },
+  {
+    "step": "workspace-strict-lint",
+    "exit": 0,
+    "elapsed_s": 621.0100846250134
+  },
+  {
+    "step": "bindings-generate",
+    "exit": 1,
+    "elapsed_s": 304.07509870798094
+  }
+]

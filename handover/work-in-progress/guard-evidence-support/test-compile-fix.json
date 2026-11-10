@@ -1,0 +1,7 @@
+{
+  "compile_only_log": "schema-runtime-red.log",
+  "not_a_runtime_red": true,
+  "fix": "Annotate closure input as &serde_json::Value to avoid inference tying all calls to one borrowed lifetime. No assertion changed.",
+  "path": "crates/qboot-model/tests/guard_evidence_support.rs",
+  "sha256_after_fix": "17da9e98a6219f817708f15b94730b6266aa4463ed1f27e486daa6fe99e25010"
+}

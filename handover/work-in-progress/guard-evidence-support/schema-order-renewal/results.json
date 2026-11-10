@@ -1,0 +1,22 @@
+[
+  {
+    "step": "all-model-controls",
+    "exit": 0,
+    "elapsed_s": 294.51330029100063
+  },
+  {
+    "step": "legacy-assurance",
+    "exit": 0,
+    "elapsed_s": 102.58832983401953
+  },
+  {
+    "step": "core-model-strict-lint",
+    "exit": 0,
+    "elapsed_s": 427.74921220800024
+  },
+  {
+    "step": "schema-sync",
+    "exit": 0,
+    "elapsed_s": 1.157871041999897
+  }
+]

@@ -1,0 +1,65 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "qboot/feature_guard_evidence_support.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "field",
+    "ruling",
+    "explanation",
+    "source_refs"
+  ],
+  "properties": {
+    "field": {
+      "enum": [
+        "/applicability",
+        "/traces",
+        "/reason",
+        "/citations"
+      ]
+    },
+    "ruling": {
+      "enum": [
+        "supported",
+        "unsupported",
+        "uncertain"
+      ]
+    },
+    "explanation": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 300
+    },
+    "source_refs": {
+      "type": "array",
+      "maxItems": 4,
+      "items": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 4095
+      },
+      "uniqueItems": true
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "ruling": {
+            "enum": [
+              "supported",
+              "unsupported"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "source_refs": {
+            "minItems": 1
+          }
+        }
+      }
+    }
+  ]
+}

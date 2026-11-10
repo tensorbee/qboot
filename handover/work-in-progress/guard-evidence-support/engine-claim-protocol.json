@@ -1,0 +1,11 @@
+{
+  "motivation": "Fresh prose direct trial copied source text instead of the primary explanation; original retry6084 >6000 stopped. Do not delegate known copying.",
+  "runtime_red": "engine-derived-claim-runtime-red.log",
+  "record_version": 9,
+  "rule": "guard-applicability-meaning-v9/scope-comparison-v1/source-ids-v3/evidence-support-v2",
+  "model_response": "field, ruling, complete explanation, individual source_refs only; claim_quote and derived values forbidden.",
+  "engine_derived": "reviewedClaim is an exact copy of the complete bound primary explanation, stored separately from actual responseJson and reconstructed on reopen.",
+  "bindings_unchanged": "actual primary/support responses and distinct call IDs; full candidate/input/source versions/schema hashes; source evidence and prose admission; whole-claim sufficiency; no alternative-citation rescue; no owner/approval/execution authority.",
+  "new_controls": "Engine-derived full claim equality; forbidden model claim replacement; forged derived claim; legacy version8; primary prose rehash updates derived claim to isolate actual prose predicate.",
+  "tests_updated_for_deliberate_protocol_change": "Initial support control now checks v2 fixed rule and exact derived equality, rather than a model echo. No source, limit or review threshold is weakened."
+}

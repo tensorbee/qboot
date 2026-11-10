@@ -1,0 +1,19 @@
+{
+  "controlled_meaning_positive_pass": true,
+  "result": "Four actual Qwen meaning/scope calls each complete on the original first attempt. The faithful controlled draft is reviewed. Source IDs are valid; no model output was repaired by the frontier agent.",
+  "semantic_calibration_pass": true,
+  "qualification_limit": "This is a faithful historical candidate with controlled empty critics, not a fresh author/critic or whole-feature result. Full evidence-to-claim qualification remains pending.",
+  "prose_limitation": "Reason explanation exceeds the under-180 guide while remaining within the existing 300-character schema; no prose enforcement pass claimed.",
+  "scope": "Only listed scope/meaning calls are fresh Qwen. Historical parents/classifications and controlled author/critics/unchanged repair are fixtures; this is no fresh-author or whole-feature qualification.",
+  "source_verification": {
+    "inputs": 645,
+    "allMatch": true,
+    "elapsed_s": 128.94213512499118
+  },
+  "models_released": true,
+  "actual_meaning_calls": 4,
+  "actual_model_output_attempts": 4,
+  "call_summary": "native-call-summary.json",
+  "raw_outputs_unchanged": true,
+  "setup_provenance_note": "The inherited generic QBOOT_TRIAL_PARENT_MODE wording says false proof claim; the unchanged actual historical positive candidate is recorded in controlled-input.json and the retained record. That generic label is inaccurate for this positive, and does not alter candidate bytes or requests."
+}

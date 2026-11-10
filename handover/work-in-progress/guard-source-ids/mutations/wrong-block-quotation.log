@@ -1,0 +1,63 @@
+   Compiling qboot-model v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-model)
+   Compiling qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+   Compiling qboot-testkit v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-testkit)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 49.47s
+     Running unittests src/lib.rs (target/debug/deps/qboot_core-42371714ff1a0ef5)
+
+running 14 tests
+test feature_design::proposal::tasks::retained::assurance::proposal::classification::surface::guard::proposal::source_view::binding_tests::observed_skill_and_unicode_sources_are_original_text_not_packet_metadata ... ok
+test feature_design::proposal::tasks::retained::assurance::proposal::classification::surface::guard::proposal::source_view::binding_tests::entire_actual_corpus_roundtrips_with_unknown_values_unchanged ... ok
+test feature_design::proposal::tasks::retained::assurance::proposal::classification::surface::guard::proposal::source_view::binding_tests::approved_story_is_literal_selectable_source_with_exact_identity ... FAILED
+test feature_design::proposal::tasks::retained::assurance::proposal::classification::surface::guard::proposal::source_view::id_tests::individual_ids_derive_original_quotes_without_including_intervening_blocks ... FAILED
+test feature_design::proposal::tasks::retained::assurance::proposal::classification::surface::guard::proposal::source_view::binding_tests::approved_story_source_mismatch_cannot_render_as_metadata ... ok
+test feature_design::proposal::tasks::retained::assurance::proposal::classification::surface::guard::proposal::source_view::reference_tests::empty_only_original_source_is_not_supporting_evidence ... ok
+test feature_design::proposal::tasks::retained::assurance::proposal::classification::surface::guard::proposal::source_view::reference_tests::references_derive_exact_original_identity_and_literal_span ... FAILED
+test feature_design::proposal::tasks::retained::assurance::proposal::classification::surface::guard::proposal::source_view::reference_tests::long_unicode_paragraphs_keep_every_byte_and_bound_selected_quotes ... FAILED
+test feature_design::proposal::tasks::retained::assurance::proposal::classification::surface::guard::proposal::source_view::reference_tests::selected_evidence_preserves_the_existing_citation_path_bound ... ok
+test feature_design::proposal::tasks::retained::assurance::proposal::classification::surface::guard::proposal::source_view::tests::empty_source_population_has_no_phantom_block ... ok
+test feature_design::proposal::tasks::retained::assurance::proposal::classification::surface::guard::proposal::source_view::tests::opaque_segments_preserve_every_utf8_byte_and_boundary ... ok
+test feature_design::proposal::tasks::retained::assurance::proposal::classification::surface::guard::proposal::source_view::binding_tests::oversized_original_is_refused_without_truncation_or_mutation ... ok
+test feature_design::proposal::tasks::retained::assurance::proposal::classification::surface::guard::proposal::source_view::reference_tests::source_spans_refuse_unknown_reversed_cross_file_and_forged_identity ... ok
+test feature_design::proposal::tasks::retained::assurance::proposal::classification::surface::guard::proposal::source_view::binding_tests::source_mismatches_reserved_collisions_and_unknown_citable_shapes_refuse ... ok
+
+failures:
+
+---- feature_design::proposal::tasks::retained::assurance::proposal::classification::surface::guard::proposal::source_view::binding_tests::approved_story_is_literal_selectable_source_with_exact_identity stdout ----
+
+thread 'feature_design::proposal::tasks::retained::assurance::proposal::classification::surface::guard::proposal::source_view::binding_tests::approved_story_is_literal_selectable_source_with_exact_identity' (16870750) panicked at crates/qboot-core/src/feature_design/proposal/tasks/retained/assurance/proposal/classification/surface/guard/proposal/source_view/binding_tests.rs:201:5:
+assertion `left == right` failed
+  left: "<!-- qboot:doc layer=architecture version=1 -->\n# Architecture\n\n<!-- qboot:doc layer=architecture version=1 -->\n# Architecture\n\n"
+ right: "<!-- qboot:story id=STORY-001 epic=E-001 status=ready -->\n# STORY-001 Connect the library\n\n## Acceptance criteria\n- AC1 The library is callable. [R-CON-001]\n## Screens\n## Test list\n## Out of scope\n## Open questions\n## Tasks\n"
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- feature_design::proposal::tasks::retained::assurance::proposal::classification::surface::guard::proposal::source_view::id_tests::individual_ids_derive_original_quotes_without_including_intervening_blocks stdout ----
+
+thread 'feature_design::proposal::tasks::retained::assurance::proposal::classification::surface::guard::proposal::source_view::id_tests::individual_ids_derive_original_quotes_without_including_intervening_blocks' (16870756) panicked at crates/qboot-core/src/feature_design/proposal/tasks/retained/assurance/proposal/classification/surface/guard/proposal/source_view/id_tests.rs:15:5:
+assertion `left == right` failed
+  left: [Object {"basis": String("approved"), "path": String("docs/architecture.md"), "quote": String("First original clause.\n\n"), "sha256": String("7528745a4c5d01124b13096ebc24e9077eb191d27196387ac57abc2cc86527a1")}, Object {"basis": String("approved"), "path": String("docs/architecture.md"), "quote": String("First original clause.\n\n"), "sha256": String("7528745a4c5d01124b13096ebc24e9077eb191d27196387ac57abc2cc86527a1")}]
+ right: [Object {"basis": String("approved"), "path": String("docs/architecture.md"), "quote": String("Last original clause.\r\n"), "sha256": String("7528745a4c5d01124b13096ebc24e9077eb191d27196387ac57abc2cc86527a1")}, Object {"basis": String("approved"), "path": String("docs/architecture.md"), "quote": String("First original clause.\n\n"), "sha256": String("7528745a4c5d01124b13096ebc24e9077eb191d27196387ac57abc2cc86527a1")}]
+
+---- feature_design::proposal::tasks::retained::assurance::proposal::classification::surface::guard::proposal::source_view::reference_tests::references_derive_exact_original_identity_and_literal_span stdout ----
+
+thread 'feature_design::proposal::tasks::retained::assurance::proposal::classification::surface::guard::proposal::source_view::reference_tests::references_derive_exact_original_identity_and_literal_span' (16870759) panicked at crates/qboot-core/src/feature_design/proposal/tasks/retained/assurance/proposal/classification/surface/guard/proposal/source_view/reference_tests.rs:28:5:
+assertion `left == right` failed
+  left: "<!-- qboot:doc layer=architecture version=1 -->\n# Architecture\n\n<!-- qboot:doc layer=architecture version=1 -->\n# Architecture\n\n"
+ right: "<!-- qboot:doc layer=architecture version=1 -->\n# Architecture\n\n## Containers\nOne library exposes an arithmetic path. [R-CON-001]\n"
+
+---- feature_design::proposal::tasks::retained::assurance::proposal::classification::surface::guard::proposal::source_view::reference_tests::long_unicode_paragraphs_keep_every_byte_and_bound_selected_quotes stdout ----
+
+thread 'feature_design::proposal::tasks::retained::assurance::proposal::classification::surface::guard::proposal::source_view::reference_tests::long_unicode_paragraphs_keep_every_byte_and_bound_selected_quotes' (16870758) panicked at crates/qboot-core/src/feature_design/proposal/tasks/retained/assurance/proposal/classification/surface/guard/proposal/source_view/reference_tests.rs:78:5:
+assertion `left == right` failed
+  left: "界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界"
+ right: "界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界\r\n@source:0 3\nend"
+
+
+failures:
+    feature_design::proposal::tasks::retained::assurance::proposal::classification::surface::guard::proposal::source_view::binding_tests::approved_story_is_literal_selectable_source_with_exact_identity
+    feature_design::proposal::tasks::retained::assurance::proposal::classification::surface::guard::proposal::source_view::id_tests::individual_ids_derive_original_quotes_without_including_intervening_blocks
+    feature_design::proposal::tasks::retained::assurance::proposal::classification::surface::guard::proposal::source_view::reference_tests::long_unicode_paragraphs_keep_every_byte_and_bound_selected_quotes
+    feature_design::proposal::tasks::retained::assurance::proposal::classification::surface::guard::proposal::source_view::reference_tests::references_derive_exact_original_identity_and_literal_span
+
+test result: FAILED. 10 passed; 4 failed; 0 ignored; 0 measured; 566 filtered out; finished in 0.02s
+
+error: test failed, to rerun pass `-p qboot-core --lib`

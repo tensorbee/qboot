@@ -67,7 +67,7 @@ async fn one_guard_proposal_has_complete_sources_blind_reviews_and_field_meaning
         vec!["/applicability", "/traces", "/reason", "/citations"]
     );
     let calls = f.server.requests();
-    assert_eq!(calls.len(), 28);
+    assert_eq!(calls.len(), 32);
     for request in &calls[18..] {
         assert!(qboot_model::tokens::estimate(&request.body.to_string()).tokens <= 6000);
     }
@@ -96,15 +96,24 @@ pub(super) fn complete_calls(expected: &Value, chosen: &Value) -> Vec<ScriptedCa
     }
     calls
 }
+pub(super) fn support_call(primary: &Value) -> ScriptedCall {
+    call(
+        "assurance-guard-evidence-reviewer",
+        &json!({"field":primary["field"],"ruling":"supported",
+        "explanation":"The selected original text supports this complete assessment.",
+        "source_refs":primary["source_refs"]}),
+    )
+}
 pub(super) fn supported_meanings(chosen: &Value) -> Vec<ScriptedCall> {
-    ["/applicability", "/traces", "/reason", "/citations"].iter().map(|field| {
-        if *field == "/applicability" {
-            call("assurance-guard-scope-reviewer", &json!({"field":field,"assessed_scope":chosen["applicability"],
-                "explanation":"The complete original sources establish this guard scope.","source_refs":[{"first":0,"last":0}]}))
+    ["/applicability", "/traces", "/reason", "/citations"].iter().flat_map(|field| {
+        let primary = if *field == "/applicability" {
+            json!({"field":field,"assessed_scope":chosen["applicability"],
+                "explanation":"The complete original sources establish this guard scope.","source_refs":[0]})
         } else {
-            call("assurance-guard-meaning-reviewer", &json!({"field":field,"ruling":"supported",
-                "explanation":"The complete original sources support this field.","source_refs":[{"first":0,"last":0}]}))
-        }
+            json!({"field":field,"ruling":"supported",
+                "explanation":"The complete original sources support this field.","source_refs":[0]})
+        };
+        vec![call(if *field == "/applicability" { "assurance-guard-scope-reviewer" } else { "assurance-guard-meaning-reviewer" }, &primary), support_call(&primary)]
     }).collect()
 }
 
@@ -164,7 +173,7 @@ async fn retained_guard_records_reject_rehashed_meaning_source_and_call_substitu
         .unwrap();
     let path = f.dir.path().join(outcome["path"].as_str().unwrap());
     let original = fs::read(&path).unwrap();
-    for case in 0..16 {
+    for case in 0..36 {
         let mut changed: qboot_core::feature_design::GuardApplicabilityProposal =
             serde_json::from_slice(&original).unwrap();
         let last = changed.ledger.attempts.last_mut().unwrap();
@@ -221,6 +230,119 @@ async fn retained_guard_records_reject_rehashed_meaning_source_and_call_substitu
                 record.response_hash = qboot_core::review::artifact_hash(&raw);
                 record.response_json = raw.to_string();
             }
+            16 => changed.version = 6,
+            17 => changed.version = 7,
+            18 => last.meaning_assessments[0].evidence_review = None,
+            19 => {
+                last.meaning_assessments[0]
+                    .evidence_review
+                    .as_mut()
+                    .unwrap()
+                    .call_id = last.meaning_assessments[0].call_id.clone()
+            }
+            20 => {
+                last.meaning_assessments[0]
+                    .evidence_review
+                    .as_mut()
+                    .unwrap()
+                    .call_id = last.meaning_assessments[1].call_id.clone()
+            }
+            21 => {
+                last.meaning_assessments[0]
+                    .evidence_review
+                    .as_mut()
+                    .unwrap()
+                    .primary_response_hash = "a".repeat(64)
+            }
+            22 => {
+                last.meaning_assessments[0]
+                    .evidence_review
+                    .as_mut()
+                    .unwrap()
+                    .primary_call_id = "another-primary-call".into()
+            }
+            23 => {
+                last.meaning_assessments[0]
+                    .evidence_review
+                    .as_mut()
+                    .unwrap()
+                    .artifact_hash = "a".repeat(64)
+            }
+            24 => {
+                last.meaning_assessments[0]
+                    .evidence_review
+                    .as_mut()
+                    .unwrap()
+                    .inputs_hash = "a".repeat(64)
+            }
+            25 => {
+                last.meaning_assessments[0]
+                    .evidence_review
+                    .as_mut()
+                    .unwrap()
+                    .schema_hash = "a".repeat(64)
+            }
+            26 => {
+                last.meaning_assessments[0]
+                    .evidence_review
+                    .as_mut()
+                    .unwrap()
+                    .rule = "legacy-support".into()
+            }
+            27 => {
+                last.meaning_assessments[0]
+                    .evidence_review
+                    .as_mut()
+                    .unwrap()
+                    .source_evidence[0]["quote"] = json!("forged evidence")
+            }
+            28..=31 => {
+                let support = last.meaning_assessments[0]
+                    .evidence_review
+                    .as_mut()
+                    .unwrap();
+                let mut raw: Value = serde_json::from_str(&support.response_json).unwrap();
+                match case {
+                    28 => raw["claim_quote"] = json!("original sources"),
+                    29 => raw["field"] = json!("/reason"),
+                    30 => raw["source_refs"] = json!([{ "first": 0, "last": 0 }]),
+                    31 => raw["ruling"] = json!("unsupported"),
+                    _ => unreachable!(),
+                }
+                support.response_hash = qboot_core::review::artifact_hash(&raw);
+                support.response_json = raw.to_string();
+            }
+            32 => {
+                let support = last.meaning_assessments[0]
+                    .evidence_review
+                    .as_mut()
+                    .unwrap();
+                let mut raw: Value = serde_json::from_str(&support.response_json).unwrap();
+                raw["explanation"] = json!("The explanation stops at docs/");
+                support.response_hash = qboot_core::review::artifact_hash(&raw);
+                support.response_json = raw.to_string();
+            }
+            33 => {
+                let meaning = &mut last.meaning_assessments[0];
+                let mut primary: Value = serde_json::from_str(&meaning.response_json).unwrap();
+                primary["explanation"] = json!("The primary explanation stops at docs/");
+                meaning.response_hash = qboot_core::review::artifact_hash(&primary);
+                meaning.response_json = primary.to_string();
+                let support = meaning.evidence_review.as_mut().unwrap();
+                support.primary_response_hash = meaning.response_hash.clone();
+                let raw: Value = serde_json::from_str(&support.response_json).unwrap();
+                support.reviewed_claim = primary["explanation"].as_str().unwrap().into();
+                support.response_hash = qboot_core::review::artifact_hash(&raw);
+                support.response_json = raw.to_string();
+            }
+            34 => {
+                last.meaning_assessments[0]
+                    .evidence_review
+                    .as_mut()
+                    .unwrap()
+                    .reviewed_claim = "A narrowed claim.".into()
+            }
+            35 => changed.version = 8,
             _ => unreachable!(),
         }
         let bytes = serde_json::to_vec_pretty(&changed).unwrap();
@@ -245,7 +367,7 @@ async fn retained_guard_records_reject_rehashed_meaning_source_and_call_substitu
         .unwrap()
         .require_current()
         .unwrap();
-    assert_eq!(f.server.requests().len(), 28);
+    assert_eq!(f.server.requests().len(), 32);
     assert_eq!(f.server.remaining(), 0);
     assert!(f.server.failures().is_empty());
     f.unchanged();
@@ -256,7 +378,7 @@ async fn guard_meaning_uncertainty_cannot_pass_empty_blind_reviews() {
         let chosen=candidate(root,&expected);let mut calls=complete_calls(&expected,&chosen);
         let mut meanings=supported_meanings(&chosen);
         meanings[0]=call("assurance-guard-scope-reviewer",&json!({"field":"/applicability","assessed_scope":"uncertain",
-            "explanation":"The source declaration alone does not settle this relevance.","source_refs":[{"first":0,"last":0}]}));
+            "explanation":"The source declaration alone does not settle this relevance.","source_refs":[0]}));
         calls.push(meanings.remove(0));calls
     }).await;
     let classified = f.classify().await.unwrap();
@@ -312,22 +434,45 @@ fn guard_review_scopes_require_frozen_sources_without_execution_authority() {
 
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
 async fn guard_source_mode_changes_during_author_critic_or_meaning_stop_publication() {
-    for phase in ["author", "critic", "meaning"] {
-        let f=fixture(super::guard_budget::setup,|root,expected|{
-            let chosen=candidate(root,&expected);let mut calls=vec![call("assurance-classifier",&expected)];calls.extend(classification_critics());
-            let target=root.join("scripts/arithmetic_guard.py");
-            let change=move||fs::set_permissions(&target,fs::Permissions::from_mode(0o444)).unwrap();
-            if phase=="author" {calls.push(call("assurance-guard-planner",&chosen).before_reply(change));}
-            else if phase=="critic" {
-                calls.push(call("assurance-guard-planner",&chosen));
-                calls.push(call("assurance-guard-reviewer",&json!({"lens":"faithfulness","findings":[]})).before_reply(change));
+    for phase in ["author", "critic", "meaning", "evidence"] {
+        let f = fixture(super::guard_budget::setup, |root, expected| {
+            let chosen = candidate(root, &expected);
+            let mut calls = vec![call("assurance-classifier", &expected)];
+            calls.extend(classification_critics());
+            let target = root.join("scripts/arithmetic_guard.py");
+            let change =
+                move || fs::set_permissions(&target, fs::Permissions::from_mode(0o444)).unwrap();
+            if phase == "author" {
+                calls.push(call("assurance-guard-planner", &chosen).before_reply(change));
+            } else if phase == "critic" {
+                calls.push(call("assurance-guard-planner", &chosen));
+                calls.push(
+                    call(
+                        "assurance-guard-reviewer",
+                        &json!({"lens":"faithfulness","findings":[]}),
+                    )
+                    .before_reply(change),
+                );
+            } else if phase == "evidence" {
+                calls = complete_calls(&expected, &chosen);
+                let primary = json!({"field":"/applicability","assessed_scope":"applicable",
+                    "explanation":"The complete original sources establish this guard scope.","source_refs":[0]});
+                calls.push(call("assurance-guard-scope-reviewer", &primary));
+                calls.push(support_call(&primary).before_reply(change));
             } else {
-                calls=complete_calls(&expected,&chosen);
-                calls.push(call("assurance-guard-scope-reviewer",&json!({"field":"/applicability","assessed_scope":"applicable",
-                    "explanation":"The original sources support this field.","source_refs":[{"first":0,"last":0}]})).before_reply(change));
+                calls = complete_calls(&expected, &chosen);
+                calls.push(
+                    call(
+                        "assurance-guard-scope-reviewer",
+                        &json!({"field":"/applicability","assessed_scope":"applicable",
+                    "explanation":"The original sources support this field.","source_refs":[0]}),
+                    )
+                    .before_reply(change),
+                );
             }
             calls
-        }).await;
+        })
+        .await;
         let classified = f.classify().await.unwrap();
         assert!(
             f.engine.run(command(&f, &classified)).await.is_err(),
@@ -346,6 +491,7 @@ async fn guard_source_mode_changes_during_author_critic_or_meaning_stop_publicat
             match phase {
                 "author" => 19,
                 "critic" => 20,
+                "evidence" => 26,
                 _ => 25,
             }
         );
@@ -471,7 +617,7 @@ async fn uncertain_guard_question_has_separate_option_and_prose_reviews_without_
         assessment["splitReview"]["prose"]["callId"]
     );
     let requests = f.server.requests();
-    assert_eq!(requests.len(), 30);
+    assert_eq!(requests.len(), 34);
     let text = requests[25].body["messages"]
         .as_array()
         .unwrap()

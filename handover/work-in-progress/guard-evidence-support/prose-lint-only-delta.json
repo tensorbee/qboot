@@ -1,0 +1,6 @@
+{
+  "source": "crates/qboot-core/src/review/applicability_meaning/prose.rs",
+  "failure_log": "prose-focused/core-model-strict-lint.log",
+  "change": "Use !count.is_multiple_of(2) instead of count % 2 != 0, as required by current strict Clippy. Exact same odd-backtick predicate; no assertion, limit, source, role or behavioral change.",
+  "guard20_and_Skill14": "Pass on the source immediately before this equivalent one-line lint correction; prose units and strict checks renewed."
+}

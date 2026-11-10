@@ -1,0 +1,8 @@
+{
+  "failure_log": "engine-claim-focused/core-model-strict-lint.log",
+  "change": "Remove unused mut from the unchanged support JSON value in replay test case33. All assertions, source hashes, rules, limits, schema and production behavior are unchanged.",
+  "current_before_delta": {
+    "guard_controls_passed": 21,
+    "model_controls_passed": 93
+  }
+}

@@ -1,0 +1,18 @@
+[
+  {
+    "fault": "clipping-predicate",
+    "exit": 101,
+    "runtime_killed": true,
+    "elapsed_s": 156.7188994580065,
+    "mutant_sha256": "d7de74060dfc0cb586d482f44ca0f22e100d6ba10c94a5412b26911356526836",
+    "restored_sha256": "e3c1b4266d7c876746ba4cbcd3b22107b426e304f852d02bafb612c6669c5ebf"
+  },
+  {
+    "fault": "guard-admission-wiring",
+    "exit": 101,
+    "runtime_killed": true,
+    "elapsed_s": 234.36778224998852,
+    "mutant_sha256": "aeb3ad8177fbe6583d34ebc12fca58b1bf5da397f8867b9a7bc743c30ee13ec6",
+    "restored_sha256": "da369688f1b23d26c040892fe9c83169f2c480869beb0519cb4a599c7515e3b2"
+  }
+]

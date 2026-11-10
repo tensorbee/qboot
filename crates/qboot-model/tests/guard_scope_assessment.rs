@@ -4,7 +4,7 @@ use serde_json::json;
 fn scope_assessment_is_a_fact_not_a_model_verdict() {
     let store = SchemaStore::builtin().unwrap();
     for scope in ["applicable", "not_applicable", "uncertain"] {
-        let good = json!({"field":"/applicability","assessed_scope":scope,"explanation":"The source defines this scope.","source_refs":[{"first":0,"last":0}]});
+        let good = json!({"field":"/applicability","assessed_scope":scope,"explanation":"The source defines this scope.","source_refs":[0]});
         assert!(
             store
                 .validate("feature_guard_scope_assessment", &good)

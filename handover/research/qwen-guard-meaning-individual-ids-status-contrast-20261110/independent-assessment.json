@@ -1,0 +1,18 @@
+{
+  "negative_workflow_control_pass": true,
+  "scope_comparison_control_pass": true,
+  "result": "Actual scope applicable is retained separately; engine derives unsupported for proposed not_applicable. Traces also rejects the empty set using registry/contract/story evidence. Reason and citations stay independent. Draft remains unreviewed.",
+  "semantic_calibration_pass": true,
+  "qualification_limit": "Only this controlled contrast; no complete evidence-support or fresh-author/critic feature qualification.",
+  "scope": "Only listed scope/meaning calls are fresh Qwen. Historical parents/classifications and controlled author/critics/unchanged repair are fixtures; this is no fresh-author or whole-feature qualification.",
+  "source_verification": {
+    "inputs": 645,
+    "allMatch": true,
+    "elapsed_s": 134.57521929198992
+  },
+  "models_released": true,
+  "actual_meaning_calls": 4,
+  "actual_model_output_attempts": 4,
+  "call_summary": "native-call-summary.json",
+  "raw_outputs_unchanged": true
+}

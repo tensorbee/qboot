@@ -1,0 +1,32 @@
+    Checking tokio v1.54.1
+   Compiling sha2 v0.10.9
+    Checking hyper v1.12.0
+   Compiling tauri-codegen v2.7.4
+    Checking hyper-util v0.1.21
+    Checking ahash v0.8.12
+   Compiling tauri-macros v2.7.4
+    Checking tower v0.5.3
+    Checking tauri v2.12.5
+    Checking tokio-rustls v0.26.6
+    Checking jsonschema-value v0.60.2
+    Checking referencing v0.60.2
+    Checking hyper-rustls v0.27.10
+    Checking tower-http v0.6.11
+    Checking tokio-util v0.7.20
+    Checking jsonschema v0.60.2
+    Checking reqwest v0.13.5
+    Checking rustix v1.1.5
+   Compiling cpufeatures v0.3.1
+    Checking tempfile v3.27.0
+   Compiling sha2 v0.11.1
+    Checking qboot-model v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-model)
+   Compiling qboot-app v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-app)
+    Checking axum v0.8.9
+    Checking qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+    Checking tauri-plugin-fs v2.7.1
+    Checking tauri-plugin-opener v2.7.2
+    Checking tauri-plugin-dialog v2.8.3
+    Checking tauri-plugin-notification v2.8.0
+    Checking qboot-testkit v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-testkit)
+    Checking tauri-plugin-single-instance v2.5.4
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 3m 17s

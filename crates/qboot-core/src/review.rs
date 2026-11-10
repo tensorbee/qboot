@@ -2005,7 +2005,7 @@ pub async fn run(
                     {
                         Ok(records) => {
                             for record in &records {
-                                let response = record.response()?;
+                                let explanation = record.explanation()?;
                                 let ruling = record.ruling()?;
                                 if ruling != "supported" {
                                     issues.push(crate::code_loop::issue(
@@ -2015,9 +2015,7 @@ pub async fn run(
                                             "applicability.unsupported"
                                         },
                                         &record.field,
-                                        response["explanation"]
-                                            .as_str()
-                                            .unwrap_or("Meaning not established."),
+                                        &explanation,
                                     ));
                                 }
                             }

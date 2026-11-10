@@ -1,0 +1,19 @@
+{
+  "images": [
+    {
+      "path": "app/e2e/__screenshots__/sources.spec.ts/source-scan-large.png",
+      "before_sha256": "2a13ca4b2fbe0bfcd0e41dca6d3df0673f73b959971c6eec2064aea8a1afd860",
+      "after_sha256": "38710547b4307a15582431d3eeeed346d0b7848a15420825b9ce53788348d9ba",
+      "review": "Viewed full changed regions in expected/actual/exact RGB; selector abbreviation and full source hash text only."
+    },
+    {
+      "path": "app/e2e/__screenshots__/sources.spec.ts/source-scan-small.png",
+      "before_sha256": "7c02465fbf0fc7c4c4f5f099e9a159250bc404ec3ee064ca625e201441ca161b",
+      "after_sha256": "fbb177920bcc7bdaffe4d365981dd1cb3350d2e17208ec42759cf0a326e27a61",
+      "review": "Viewed full changed regions in expected/actual/exact RGB; selector abbreviation and full source hash text only."
+    }
+  ],
+  "changed_images": 2,
+  "changed_row_bands": 4,
+  "assertions_masks_tolerances_changed": false
+}

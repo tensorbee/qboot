@@ -1,0 +1,12 @@
+{
+  "observed_at": 1794314768.4220648,
+  "source_changed": false,
+  "observations": [
+    "40461  2709       15:35   0.0 Ss   /opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/Resources/Python.app/Contents/MacOS/Python handover/work-in-progress/guard-evidence-support/run-checkpoint-validation.py",
+    "46599 40461       04:26   0.0 Ss   target/debug/xtask bindings",
+    "46635 46599       04:25   0.0 S    /Users/atulsharma/.rustup/toolchains/stable-aarch64-apple-darwin/bin/cargo test -q -p qboot-app --test bindings",
+    "46646 46635       04:25   0.0 S    /Users/atulsharma/.rustup/toolchains/stable-aarch64-apple-darwin/bin/rustc --crate-name qboot_model --edition=2024 crates/qboot-model/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --crate-type lib --emit=dep-info,metadata,link -C embed-bitcode=no -C debuginfo=2 -C split-debuginfo=unpacked --deny=clippy::unwrap_used --forbid=unsafe_code --deny=clippy::expect_used --cfg feature=\"ts\" --check-cfg cfg(docsrs,test) --check-cfg cfg(feature, values(\"ts\")) -C metadata=9ceab130a4006833 -C extra-filename=-0f67f45907834fd8 --out-dir /Users/atulsharma/Documents/projects/tensorbee/qboot/target/debug/deps -L dependency=/Users/atulsharma/Documents/projects/tensorbee/qboot/target/debug/deps --extern bytes=/Users/atulsharma/Documents/projects/tensorbee/qboot/target/debug/deps/libbytes-47a0ed5802d3a3dd.rmeta --extern futures=/Users/atulsharma/Documents/projects/tensorbee/qboot/target/debug/deps/libfutures-22a6ef27e2e4fea3.rmeta --extern jsonschema=/Users/atulsharma/Documents/projects/tensorbee/qboot/target/debug/deps/libjsonschema-436bd021c88fdef7.rmeta --extern reqwest=/Users/atulsharma/Documents/projects/tensorbee/qboot/target/debug/deps/libreqwest-5c304f24517b8a13.rmeta --extern serde=/Users/atulsharma/Documents/projects/tensorbee/qboot/target/debug/deps/libserde-9fcd2d00637b3487.rmeta --extern serde_json=/Users/atulsharma/Documents/projects/tensorbee/qboot/target/debug/deps/libserde_json-27847caca3e55f18.rmeta --extern thiserror=/Users/atulsharma/Documents/projects/tensorbee/qboot/target/debug/deps/libthiserror-",
+    "49537  2709       01:36   0.1 Us   sample 46646 1 1 -file /private/tmp/qboot-rustc-46646-sample.txt"
+  ],
+  "note": "Owned rustc has remained sleeping at zero CPU with three threads and approximately 1.3 seconds total CPU for several minutes; no bindings log output. Strict clippy already passed. No failure or restart yet."
+}

@@ -1,0 +1,38 @@
+[
+  {
+    "fault": "claim-echo-binding",
+    "test": "retained_guard_records_reject_rehashed_meaning_source_and_call_substitutions",
+    "exit": 101,
+    "runtime_killed": true,
+    "elapsed_s": 197.48180933401454,
+    "mutant_sha256": "3f27bf96245cfacf8f859080c392321307845c8c35574ba941a06ae5b420269b",
+    "restored_sha256": "d3a7f9d45d42a7584652764b8def5180b0b99e055219e1eb1e38e9ecfafe1405"
+  },
+  {
+    "fault": "primary-response-binding",
+    "test": "clean_guard_meanings_require_separate_source_bound_evidence_reviews",
+    "exit": 101,
+    "runtime_killed": true,
+    "elapsed_s": 91.01962012500735,
+    "mutant_sha256": "c018e3572880c0598abeb42956754146a8e313ec384e26bca9fc65dbac9f7ce2",
+    "restored_sha256": "d3a7f9d45d42a7584652764b8def5180b0b99e055219e1eb1e38e9ecfafe1405"
+  },
+  {
+    "fault": "auxiliary-call-uniqueness",
+    "test": "retained_guard_records_reject_rehashed_meaning_source_and_call_substitutions",
+    "exit": 101,
+    "runtime_killed": true,
+    "elapsed_s": 168.2017760000017,
+    "mutant_sha256": "d948478acdd0f311f1f600e8195a656c620a683aac3a02c9df7bc605d802a74a",
+    "restored_sha256": "84e32445e9d1cf1ce835c0365cf3012f1983f3eb368e58036546b8f7322b55af"
+  },
+  {
+    "fault": "negative-support-admission",
+    "test": "negative_support_blocks_acceptance_even_with_remaining_valid_replies",
+    "exit": 101,
+    "runtime_killed": true,
+    "elapsed_s": 85.9062439170084,
+    "mutant_sha256": "532c2b743ab5daa2bfad3d9ba3952791350d016c094f7c9636e65d7d2d1cbe3f",
+    "restored_sha256": "d3a7f9d45d42a7584652764b8def5180b0b99e055219e1eb1e38e9ecfafe1405"
+  }
+]

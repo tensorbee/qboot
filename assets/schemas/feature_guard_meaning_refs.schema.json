@@ -34,25 +34,11 @@
       "type": "array",
       "maxItems": 4,
       "items": {
-        "type": "object",
-        "additionalProperties": false,
-        "required": [
-          "first",
-          "last"
-        ],
-        "properties": {
-          "first": {
-            "type": "integer",
-            "minimum": 0,
-            "maximum": 4095
-          },
-          "last": {
-            "type": "integer",
-            "minimum": 0,
-            "maximum": 4095
-          }
-        }
-      }
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 4095
+      },
+      "uniqueItems": true
     }
   },
   "allOf": [
