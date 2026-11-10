@@ -1,0 +1,21 @@
+{
+  "baseline_commit": "809687b5a3a134cdfaadd2c4535341ea3a2dc883",
+  "files": [
+    {
+      "path": "crates/qboot-core/src/feature_design/proposal/tasks/retained/assurance/proposal/classification.rs",
+      "sha256": "fdecda71a22c9ced55c7837a7ee5a449946ec06d12fa7b344e125fe1d5df6712"
+    },
+    {
+      "path": "crates/qboot-core/src/feature_design/proposal/tasks/retained/assurance/proposal/classification/population.rs",
+      "sha256": "f36c4d7c21d3802c1a7ace05a5b82d1e7a21e593457a3ccc6a02648c98b6595e"
+    },
+    {
+      "path": "crates/qboot-core/src/feature_design/proposal/tasks/retained/assurance/proposal/classification/population/index_tests.rs",
+      "sha256": "f867efdb793f385e3e0c3287eb9fbc8dd4d5b7114b138f19528ff675d4461490"
+    },
+    {
+      "path": "crates/qboot-core/src/feature_design/proposal/tasks/retained/assurance/proposal/classification/population/indexes.rs",
+      "sha256": "0a7ada81af1a089e301fda8d68a3fc15fc30dfd2c3eb8efa27135a55a96702e6"
+    }
+  ]
+}

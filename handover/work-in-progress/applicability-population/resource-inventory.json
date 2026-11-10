@@ -1,0 +1,50 @@
+{
+  "containers": {
+    "total": 6,
+    "qboot_named_or_labelled_candidates": [],
+    "action": "Read only; no resource deleted."
+  },
+  "volumes": {
+    "total": 31,
+    "qboot_named_or_labelled_candidates": [],
+    "action": "Read only; no resource deleted."
+  },
+  "images": {
+    "total": 6,
+    "qboot_named_or_labelled_candidates": [],
+    "action": "Read only; no resource deleted."
+  },
+  "space": {
+    "rows": [
+      {
+        "Active": "6",
+        "Reclaimable": "0B (0%)",
+        "Size": "9.935GB",
+        "TotalCount": "6",
+        "Type": "Images"
+      },
+      {
+        "Active": "6",
+        "Reclaimable": "0B (0%)",
+        "Size": "7.126GB",
+        "TotalCount": "6",
+        "Type": "Containers"
+      },
+      {
+        "Active": "31",
+        "Reclaimable": "0B (0%)",
+        "Size": "141.6GB",
+        "TotalCount": "31",
+        "Type": "Local Volumes"
+      },
+      {
+        "Active": "0",
+        "Reclaimable": "0B",
+        "Size": "0B",
+        "TotalCount": "0",
+        "Type": "Build Cache"
+      }
+    ],
+    "action": "Read only; global cache/unknown ownership is not deleted."
+  }
+}

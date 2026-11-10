@@ -1,0 +1,17 @@
+[
+  {
+    "step": "prepare-debug-extractor",
+    "exit": 0,
+    "elapsed_s": 47.96663512499072
+  },
+  {
+    "step": "bindings-generate",
+    "exit": 0,
+    "elapsed_s": 389.3649138339679
+  },
+  {
+    "step": "fixture-audit",
+    "exit": 0,
+    "elapsed_s": 0.35053887497633696
+  }
+]

@@ -1,0 +1,15 @@
+   Compiling qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+   Compiling qboot-testkit v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-testkit)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 15.54s
+     Running tests/feature_assurance_classifications.rs (target/debug/deps/feature_assurance_classifications-bc8ed3e7f2db5415)
+
+running 4 tests
+test population_inputs::unanswered_classification_questions_keep_exact_source_identity_and_no_answer ... ok
+test population_inputs::held_population_refuses_outside_bytes_and_modes_without_rebasing_source_values ... ok
+test population_inputs::empty_and_missing_registries_remain_distinct_without_any_coverage_claim has been running for over 60 seconds
+test population_inputs::every_original_surface_and_observed_registry_entry_is_bound_without_writes has been running for over 60 seconds
+test population_inputs::empty_and_missing_registries_remain_distinct_without_any_coverage_claim ... ok
+test population_inputs::every_original_surface_and_observed_registry_entry_is_bound_without_writes ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 64 filtered out; finished in 77.51s
+

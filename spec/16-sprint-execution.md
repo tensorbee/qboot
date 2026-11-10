@@ -654,3 +654,30 @@ Version-9 free-form support records cannot become current decisions. Current
 version-10 records retain the actual three-field auxiliary response without adding
 Engine prose to responseJson. Reopening reconstructs the fixed rule and all original
 claim/source/call bindings. No primary explanation or source text is rewritten.
+
+### Complete applicability population inspection
+
+`PrepareFeatureApplicabilityPopulation` is an internal read-only inspection of the
+exact reviewed classification and its retained design/task parents. Derive every
+surface from the original Engine planned-write population, then pair it with every
+observed canonical skill and guard. A model-selected ordering, trace subset, domain
+or declared subject list cannot omit a required pair. Unknown classifications and
+proposed questions remain explicit and unanswered; missing and empty registries
+remain distinct. No readiness, coverage or exemption follows from an empty grid.
+
+Each metadata row binds the whole original task, exact classification row and full
+observed registry entry using JSON pointers and value hashes against the exact
+private classification path/hash. Original normative data stays in that retained
+record and its borrowed capability; this inspection view is not a model context.
+Later per-unit author/reviewer calls must still use their complete original source
+packets and enforce their own complete native request limits.
+
+The structural enumerator uses checked counts and refuses more than 4,096 units or
+a lower caller limit before allocation; it never truncates. A zero population
+returns immediately without iterating huge empty counts. Metadata serialization
+streams rows through the existing 256 KiB byte preflight before creating owned JSON.
+Existing per-unit 6,000-token packet and native request limits remain unchanged.
+Inspection allocates no canonical identities, invokes no model, performs no recovery,
+permission repair or file write, and rechecks parent freshness before return in both
+writable and read-only windows. Passing population inspection grants no applicability,
+fixture meaning, duty coverage, promotion, proof, plan approval or execution.

@@ -1,0 +1,22 @@
+[
+  {
+    "step": "population-engine",
+    "exit": 0,
+    "elapsed_s": 109.26538570795674
+  },
+  {
+    "step": "population-lib",
+    "exit": 0,
+    "elapsed_s": 43.308551708003506
+  },
+  {
+    "step": "shared-byte-preflight",
+    "exit": 0,
+    "elapsed_s": 0.2063362089684233
+  },
+  {
+    "step": "catalogue-anchor",
+    "exit": 0,
+    "elapsed_s": 0.1601157080149278
+  }
+]

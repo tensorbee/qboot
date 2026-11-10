@@ -1,0 +1,27 @@
+{
+  "failure": "question-parent-failure/record.json: exact complete scope-review request6010 >6000; no HTTP/output",
+  "source_path": "crates/qboot-core/src/feature_design/proposal/tasks/retained/assurance/proposal/classification.rs",
+  "before_source_sha256": "81b59761f5f638ac0abb06e5f3a3543ca46160d3124a02aba2533490266d857c",
+  "after_source_sha256": "499c791d3ab35054c07e2b3f20576bf9cc3bc7d57831a3e6a849f15af11845c2",
+  "old_guide": "\nReport defects only; else findings:[]. Targets, not the task's review/approval process: security (data/access), workflow (lifecycle/gates/approvals), quality (correctness/tests/conventions), unknown. Contract IDs are traces, not domains. Empty registries aren't unknown. missing_id: absent required trace, not AC labels. Exact candidate/source quotes or permitted active IDs; contradictions must conflict; analysis in claim. Keep severity. Fix OR one plain unanswered question: useful distinct options, exact recommended option/reason, free text. Short complete prose; never clip. No policy, selection, coverage, promotion, proof, approval or execution.",
+  "new_guide": "\nDefects only; else findings:[]. Targets, not task review/approval: security=data/access; workflow=lifecycle/gates/approvals; quality=correctness/tests/conventions; unknown. Contract IDs: traces, not domains. Empty registries aren't unknown. missing_id: absent required trace, not AC labels. Exact candidate/source quotes or allowed active IDs; contradictions must conflict; analysis in claim. Keep severity. Fix OR one plain unanswered question: useful distinct options, exact recommended option/reason, free text. Short complete prose; never clip. No policy, selection, coverage, promotion, proof, approval or execution.",
+  "chars_saved": 32,
+  "offline_same_native_request_after": 5998,
+  "preserved_constraints": [
+    "defects only and empty findings",
+    "targets, excluding task review/approval",
+    "security data/access, workflow lifecycle/gates/approvals, quality correctness/tests/conventions and unknown",
+    "contract IDs are traces, not domains",
+    "empty registries do not imply unknown",
+    "missing_id means missing required trace, not AC labels",
+    "exact candidate/source quotes or allowed active IDs",
+    "contradictions conflict; reasoning belongs in claim",
+    "severity unchanged",
+    "fix OR one plain unanswered question",
+    "distinct useful options, exact recommendation/reason, free text",
+    "short complete prose, never clipped",
+    "no policy, selection, coverage, promotion, proof, approval or execution"
+  ],
+  "unchanged": "All normative inputs, original candidate/question/options, all frozen assertions, schema/semantic/evidence rules, severity, attempts and6000 cap. Changes only articles, introductory phrasing, domain-definition punctuation and permitted/allowed synonym.",
+  "qualification": "Offline sizing only until real Engine control passes; no actual model output edited or resampled."
+}

@@ -1,0 +1,8 @@
+{
+  "path": "/private/tmp/qboot-population-leaf-qa-aytdz8wg",
+  "owner": "qboot population-index frozen external Rust tests",
+  "rustc": "rustc 1.99.0 (b940084d7 2026-09-28)",
+  "candidate_sha256": "8d369cfba65a463b79a800f9a1f7658c89a76eaddcc0f98e85e39f9fb1d59eb3",
+  "tests_sha256": "f867efdb793f385e3e0c3287eb9fbc8dd4d5b7114b138f19528ff675d4461490",
+  "applied": false
+}

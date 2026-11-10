@@ -1,0 +1,20 @@
+{
+  "call_id": "01M72X854R67M04YH7S4B1PBFZ",
+  "candidate": {
+    "files": [
+      {
+        "content": "//! Structural indexes only; no source, applicability or execution authority.\n#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]\npub(super) enum Family {\n    Skill,\n    Guard,\n}\n#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]\npub(super) struct UnitIndex {\n    pub surface: usize,\n    pub family: Family,\n    pub item: usize,\n}\npub(super) fn enumerate(\n    surfaces: usize,\n    skills: usize,\n    guards: usize,\n    caller_limit: usize,\n) -> Result<Vec<UnitIndex>, String> {\n    const HARD_LIMIT: usize = 4096;\n    let per_surface = skills.checked_add(guards).ok_or_else(|| \"skill+guard addition overflow\".to_string())?;\n    let total = surfaces.checked_mul(per_surface).ok_or_else(|| \"surfaces*(skills+guards) multiplication overflow\".to_string())?;\n    if total > HARD_LIMIT || total > caller_limit {\n        return Err(format!(\"population total {total} exceeds limit\"));\n    }\n    if total == 0 {\n        return Ok(Vec::new());\n    }\n    let mut out = Vec::with_capacity(total);\n    for surface in 0..surfaces {\n        for item in 0..skills {\n            out.push(UnitIndex { surface, family: Family::Skill, item });\n        }\n        for item in 0..guards {\n            out.push(UnitIndex { surface, family: Family::Guard, item });\n        }\n    }\n    Ok(out)\n}\n",
+        "path": "crates/qboot-core/src/feature_design/proposal/tasks/retained/assurance/proposal/classification/population/indexes.rs"
+      }
+    ],
+    "summary": "Implemented bounded structural index enumerator with checked arithmetic, hard limit 4096, caller limit enforcement, and zero-total shortcut."
+  },
+  "output_attempts": 1,
+  "scope": "Developer-scoped JSON coding response only. Not Engine plan execution, reviewed acceptance or authority. Primary review and frozen tests still required.",
+  "transport_retries": 0,
+  "usage": {
+    "completion_tokens": 452,
+    "estimated": false,
+    "prompt_tokens": 2037
+  }
+}

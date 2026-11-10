@@ -1,0 +1,10 @@
+{
+  "scope": "Read-only local-server readiness check; no model load, inference or release. Native supervisor performs its own fresh ownership preflight.",
+  "time_unix": 1794329600.1882932,
+  "api/version": {
+    "version": "0.40.15"
+  },
+  "api/ps": {
+    "models": []
+  }
+}

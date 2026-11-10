@@ -1,0 +1,36 @@
+{
+  "independent_visual_review": "Full-resolution expected/actual/RGB differences reviewed: four bands contain only source-hash labels and associated inline sizing. These later screenshot assertions were reached only after the initial partial-coverage screenshots passed.",
+  "assertions_masks_tolerances_changed": false,
+  "images": [
+    {
+      "path": "app/e2e/__screenshots__/sources.spec.ts/source-scan-large.png",
+      "before_sha256": "687916d3d90519c8446e65a09c6b3eae07a1a2e90b1210b12c234a57f66f2a25",
+      "after_sha256": "67019a5f543482e5df7ba0183d5094a688478ab4d1f0902cd522fa6c20324bca",
+      "row_bands": [
+        [
+          299,
+          317
+        ],
+        [
+          401,
+          411
+        ]
+      ]
+    },
+    {
+      "path": "app/e2e/__screenshots__/sources.spec.ts/source-scan-small.png",
+      "before_sha256": "14b8c5c733a23b74ef97cb8021c54b9863b83e45490beeb2121ab9a29830d497",
+      "after_sha256": "36e374917b7df032a6078e9d71a7dca49365d50370d7fc5120aa7651c083a22f",
+      "row_bands": [
+        [
+          299,
+          317
+        ],
+        [
+          401,
+          411
+        ]
+      ]
+    }
+  ]
+}

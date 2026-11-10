@@ -1,0 +1,12 @@
+[
+  {
+    "step": "compile",
+    "exit": 0,
+    "elapsed_s": 0.13925808400381356
+  },
+  {
+    "step": "runtime",
+    "exit": 0,
+    "elapsed_s": 0.30037762504071
+  }
+]

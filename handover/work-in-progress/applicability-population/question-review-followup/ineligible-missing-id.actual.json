@@ -1,0 +1,13 @@
+{
+  "lens": "prose",
+  "findings": [
+    {
+      "severity": "major",
+      "claim": "The question asks who may change the library code, but the provided sources do not contain any policy, role definition, or access control statement regarding who is permitted to edit code. The sources define the function contract, test intentions, and guard configuration, but are silent on developer",
+      "evidence": {
+        "kind": "missing_id",
+        "id": "R-CON-001"
+      }
+    }
+  ]
+}

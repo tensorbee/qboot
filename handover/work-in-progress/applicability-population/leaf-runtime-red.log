@@ -1,0 +1,45 @@
+   Compiling qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+   Compiling qboot-testkit v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-testkit)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 2m 19s
+     Running unittests src/lib.rs (target/debug/deps/qboot_core-42371714ff1a0ef5)
+
+running 5 tests
+test feature_design::proposal::tasks::retained::assurance::proposal::classification::population::index_tests::count_overflow_is_an_error_even_before_an_empty_surface_shortcut ... ok
+test feature_design::proposal::tasks::retained::assurance::proposal::classification::population::index_tests::hard_and_lower_limits_refuse_the_whole_population_without_truncation ... FAILED
+test feature_design::proposal::tasks::retained::assurance::proposal::classification::population::index_tests::both_families_appear_once_in_the_exact_surface_order ... FAILED
+test feature_design::proposal::tasks::retained::assurance::proposal::classification::population::index_tests::empty_population_does_not_iterate_large_counts_or_allocate_output ... FAILED
+test feature_design::proposal::tasks::retained::assurance::proposal::classification::population::index_tests::a_registry_family_never_depends_on_the_other_being_present ... FAILED
+
+failures:
+
+---- feature_design::proposal::tasks::retained::assurance::proposal::classification::population::index_tests::hard_and_lower_limits_refuse_the_whole_population_without_truncation stdout ----
+
+thread 'feature_design::proposal::tasks::retained::assurance::proposal::classification::population::index_tests::hard_and_lower_limits_refuse_the_whole_population_without_truncation' (17837142) panicked at crates/qboot-core/src/feature_design/proposal/tasks/retained/assurance/proposal/classification/population/index_tests.rs:42:49:
+called `Result::unwrap()` on an `Err` value: "The applicability population is not implemented."
+
+---- feature_design::proposal::tasks::retained::assurance::proposal::classification::population::index_tests::both_families_appear_once_in_the_exact_surface_order stdout ----
+
+thread 'feature_design::proposal::tasks::retained::assurance::proposal::classification::population::index_tests::both_families_appear_once_in_the_exact_surface_order' (17837139) panicked at crates/qboot-core/src/feature_design/proposal/tasks/retained/assurance/proposal/classification/population/index_tests.rs:15:31:
+called `Result::unwrap()` on an `Err` value: "The applicability population is not implemented."
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- feature_design::proposal::tasks::retained::assurance::proposal::classification::population::index_tests::empty_population_does_not_iterate_large_counts_or_allocate_output stdout ----
+
+thread 'feature_design::proposal::tasks::retained::assurance::proposal::classification::population::index_tests::empty_population_does_not_iterate_large_counts_or_allocate_output' (17837141) panicked at crates/qboot-core/src/feature_design/proposal/tasks/retained/assurance/proposal/classification/population/index_tests.rs:61:47:
+called `Result::unwrap()` on an `Err` value: "The applicability population is not implemented."
+
+---- feature_design::proposal::tasks::retained::assurance::proposal::classification::population::index_tests::a_registry_family_never_depends_on_the_other_being_present stdout ----
+
+thread 'feature_design::proposal::tasks::retained::assurance::proposal::classification::population::index_tests::a_registry_family_never_depends_on_the_other_being_present' (17837138) panicked at crates/qboot-core/src/feature_design/proposal/tasks/retained/assurance/proposal/classification/population/index_tests.rs:29:34:
+called `Result::unwrap()` on an `Err` value: "The applicability population is not implemented."
+
+
+failures:
+    feature_design::proposal::tasks::retained::assurance::proposal::classification::population::index_tests::a_registry_family_never_depends_on_the_other_being_present
+    feature_design::proposal::tasks::retained::assurance::proposal::classification::population::index_tests::both_families_appear_once_in_the_exact_surface_order
+    feature_design::proposal::tasks::retained::assurance::proposal::classification::population::index_tests::empty_population_does_not_iterate_large_counts_or_allocate_output
+    feature_design::proposal::tasks::retained::assurance::proposal::classification::population::index_tests::hard_and_lower_limits_refuse_the_whole_population_without_truncation
+
+test result: FAILED. 1 passed; 4 failed; 0 ignored; 0 measured; 583 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `-p qboot-core --lib`

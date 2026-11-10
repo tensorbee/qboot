@@ -1,0 +1,206 @@
+{
+  "scope": "Offline Rust-compatible float32 estimator over the complete serialized recorded JSON Value. Controlled Mock fixture only. No input, option, limit or request edited. Historical parent limits absent remain null and are not qualified here.",
+  "calls": [
+    {
+      "path": "question-parent-passing-calls/20261110T152943-feature-designer-01M7318N36DE62ZNW3XPCK1F25.json",
+      "sha256": "5efa85338a44e6f8ed29acd8f7aa55f850b6745475a2b72afaaff0edd392978b",
+      "role": "feature-designer",
+      "attempt": 1,
+      "characters": 15593,
+      "complete_native_estimate": 5998,
+      "native_limit": null,
+      "scope": "Controlled Mock contract fixture, not fresh Qwen or measured native-server usage."
+    },
+    {
+      "path": "question-parent-passing-calls/20261110T152943-reviewer-01M7318N7PBQ18JYYFXXHBA38C.json",
+      "sha256": "73637a313bafcaae5044e6aa95027063e65896a52fbe6c6a1db4f89b36b16f55",
+      "role": "reviewer",
+      "attempt": 1,
+      "characters": 22197,
+      "complete_native_estimate": 8538,
+      "native_limit": null,
+      "scope": "Controlled Mock contract fixture, not fresh Qwen or measured native-server usage."
+    },
+    {
+      "path": "question-parent-passing-calls/20261110T152943-reviewer-01M7318N97CS3Y6V4JZ7PN7HW5.json",
+      "sha256": "fdf5a7de60db5b48ddabc92c2523196d9807b2fa14a2f489ddbf00145e207f50",
+      "role": "reviewer",
+      "attempt": 1,
+      "characters": 22142,
+      "complete_native_estimate": 8517,
+      "native_limit": null,
+      "scope": "Controlled Mock contract fixture, not fresh Qwen or measured native-server usage."
+    },
+    {
+      "path": "question-parent-passing-calls/20261110T152943-reviewer-01M7318NAH4GP8XA86Y4MYPGVJ.json",
+      "sha256": "9df16f5795c3413b8f0ccb7157741075e8ce27ab5dba5807bdb198465254f18e",
+      "role": "reviewer",
+      "attempt": 1,
+      "characters": 22188,
+      "complete_native_estimate": 8534,
+      "native_limit": null,
+      "scope": "Controlled Mock contract fixture, not fresh Qwen or measured native-server usage."
+    },
+    {
+      "path": "question-parent-passing-calls/20261110T152943-reviewer-01M7318NBVVYF0QMS5SC1TZ5Y6.json",
+      "sha256": "b4506bc63edb954f6f275c13dceb06786a412da5a739f0c646b97f7ecca96913",
+      "role": "reviewer",
+      "attempt": 1,
+      "characters": 22150,
+      "complete_native_estimate": 8520,
+      "native_limit": null,
+      "scope": "Controlled Mock contract fixture, not fresh Qwen or measured native-server usage."
+    },
+    {
+      "path": "question-parent-passing-calls/20261110T152943-reviewer-01M7318ND4TZFB93P98P7RRH6Y.json",
+      "sha256": "3ae9961836d929c8c3d9a7601e84d5d32510741ccfe767622b072af9e951b23e",
+      "role": "reviewer",
+      "attempt": 1,
+      "characters": 22905,
+      "complete_native_estimate": 8810,
+      "native_limit": null,
+      "scope": "Controlled Mock contract fixture, not fresh Qwen or measured native-server usage."
+    },
+    {
+      "path": "question-parent-passing-calls/20261110T152944-feature-task-planner-01M7318PH1BNAKA50M74QAVF0W.json",
+      "sha256": "6623707939c9a8db1a8d4c31725526ce41ce4f04991a503789c735caa1f307e7",
+      "role": "feature-task-planner",
+      "attempt": 1,
+      "characters": 15143,
+      "complete_native_estimate": 5825,
+      "native_limit": 6000,
+      "scope": "Controlled Mock contract fixture, not fresh Qwen or measured native-server usage."
+    },
+    {
+      "path": "question-parent-passing-calls/20261110T152945-feature-task-reviewer-01M7318PN7ZXD6R51892NB9AH2.json",
+      "sha256": "467e5682404280bef7e080c43e67612e0e55859cc4f2d39129ca59b1d536158f",
+      "role": "feature-task-reviewer",
+      "attempt": 1,
+      "characters": 15210,
+      "complete_native_estimate": 5850,
+      "native_limit": 6000,
+      "scope": "Controlled Mock contract fixture, not fresh Qwen or measured native-server usage."
+    },
+    {
+      "path": "question-parent-passing-calls/20261110T152945-feature-task-reviewer-01M7318PPF7B6D399YRB3PWQ9Z.json",
+      "sha256": "826b8dab20889cf447320b2b3d7414bf751d9dcb0d118d16ec7020d322389bea",
+      "role": "feature-task-reviewer",
+      "attempt": 1,
+      "characters": 15155,
+      "complete_native_estimate": 5829,
+      "native_limit": 6000,
+      "scope": "Controlled Mock contract fixture, not fresh Qwen or measured native-server usage."
+    },
+    {
+      "path": "question-parent-passing-calls/20261110T152945-feature-task-reviewer-01M7318PQP93CEEHKJRQYWBR7F.json",
+      "sha256": "c78fb760bdba53a79c8805d1cc97111142b5f5747b487df13cc03b576a932218",
+      "role": "feature-task-reviewer",
+      "attempt": 1,
+      "characters": 15201,
+      "complete_native_estimate": 5847,
+      "native_limit": 6000,
+      "scope": "Controlled Mock contract fixture, not fresh Qwen or measured native-server usage."
+    },
+    {
+      "path": "question-parent-passing-calls/20261110T152945-feature-task-reviewer-01M7318PS10VZ026B5BXFE2S6P.json",
+      "sha256": "52b4cfed6bf5d727b724443d2ee2d09e724965934077f903c3ead920753bac8c",
+      "role": "feature-task-reviewer",
+      "attempt": 1,
+      "characters": 15163,
+      "complete_native_estimate": 5832,
+      "native_limit": 6000,
+      "scope": "Controlled Mock contract fixture, not fresh Qwen or measured native-server usage."
+    },
+    {
+      "path": "question-parent-passing-calls/20261110T152945-feature-task-reviewer-01M7318PTAYSTZ99B9S648EN0V.json",
+      "sha256": "fa42332fe4c5ff5a245012b92250e02f6f2248babbd6c7fa1f489f14ca936d39",
+      "role": "feature-task-reviewer",
+      "attempt": 1,
+      "characters": 15449,
+      "complete_native_estimate": 5942,
+      "native_limit": 6000,
+      "scope": "Controlled Mock contract fixture, not fresh Qwen or measured native-server usage."
+    },
+    {
+      "path": "question-parent-passing-calls/20261110T152956-assurance-classification-reviewer-01M73191JWZQ8GGGNJ8G4YC9KV.json",
+      "sha256": "19da921160bb6a54eb9659d1c1dae99c5c3c985df1827c4468170d79062ac7b6",
+      "role": "assurance-classification-reviewer",
+      "attempt": 1,
+      "characters": 15552,
+      "complete_native_estimate": 5982,
+      "native_limit": 6000,
+      "scope": "Controlled Mock contract fixture, not fresh Qwen or measured native-server usage."
+    },
+    {
+      "path": "question-parent-passing-calls/20261110T152956-assurance-classification-reviewer-01M73191PAGWKBSMX62KED187S.json",
+      "sha256": "13e360809ffc8888d8cc52f082a93e5704b37369aa8ced67c00830f9da707a7f",
+      "role": "assurance-classification-reviewer",
+      "attempt": 1,
+      "characters": 15532,
+      "complete_native_estimate": 5974,
+      "native_limit": 6000,
+      "scope": "Controlled Mock contract fixture, not fresh Qwen or measured native-server usage."
+    },
+    {
+      "path": "question-parent-passing-calls/20261110T152956-assurance-classification-reviewer-01M73191STNW9DH7JQABDQVJVB.json",
+      "sha256": "bb2e70f48d7761ba42673542d3e3b2c2d58fc70ea9565a4f5642af6ad61ce39f",
+      "role": "assurance-classification-reviewer",
+      "attempt": 1,
+      "characters": 15593,
+      "complete_native_estimate": 5998,
+      "native_limit": 6000,
+      "scope": "Controlled Mock contract fixture, not fresh Qwen or measured native-server usage."
+    },
+    {
+      "path": "question-parent-passing-calls/20261110T152956-assurance-classification-reviewer-01M73191XFCQNNKS0XGQ7HPRC9.json",
+      "sha256": "20797524b5b31cf5150d44787c8762a356d128ea7323d0ca6db2481fb690d263",
+      "role": "assurance-classification-reviewer",
+      "attempt": 1,
+      "characters": 15571,
+      "complete_native_estimate": 5989,
+      "native_limit": 6000,
+      "scope": "Controlled Mock contract fixture, not fresh Qwen or measured native-server usage."
+    },
+    {
+      "path": "question-parent-passing-calls/20261110T152956-assurance-classification-reviewer-01M73192125WQ1BYG2Y6H18F28.json",
+      "sha256": "e599bbde1f40f4ddfef13eaccc29ec584c9758c362f42cf22f08355cf9c03c84",
+      "role": "assurance-classification-reviewer",
+      "attempt": 1,
+      "characters": 15594,
+      "complete_native_estimate": 5998,
+      "native_limit": 6000,
+      "scope": "Controlled Mock contract fixture, not fresh Qwen or measured native-server usage."
+    },
+    {
+      "path": "question-parent-passing-calls/20261110T152956-assurance-classifier-01M73191DG33Y9VGRBQK04DQ4T.json",
+      "sha256": "e5fad2a6da12891152f7493720f3b434949580ac3529527cdd22085389c63344",
+      "role": "assurance-classifier",
+      "attempt": 1,
+      "characters": 15092,
+      "complete_native_estimate": 5805,
+      "native_limit": 6000,
+      "scope": "Controlled Mock contract fixture, not fresh Qwen or measured native-server usage."
+    },
+    {
+      "path": "question-parent-passing-calls/20261110T152956-assurance-question-projector-01M731924H50S1Y8WD9P76JQA2.json",
+      "sha256": "5475b69574b6b396583cceee9eec757ab2225d794e80fa8f78b7f538cc69d081",
+      "role": "assurance-question-projector",
+      "attempt": 1,
+      "characters": 14941,
+      "complete_native_estimate": 5747,
+      "native_limit": 6000,
+      "scope": "Controlled Mock contract fixture, not fresh Qwen or measured native-server usage."
+    },
+    {
+      "path": "question-parent-passing-calls/20261110T152957-assurance-classification-question-reviewer-01M731928ARXCK9520RDXMBQDB.json",
+      "sha256": "1cd59c15cd6bd0b2c4e8203f03dc60688fabddf798af5ebc5e67125734b4f1ba",
+      "role": "assurance-classification-question-reviewer",
+      "attempt": 1,
+      "characters": 15268,
+      "complete_native_estimate": 5873,
+      "native_limit": 6000,
+      "scope": "Controlled Mock contract fixture, not fresh Qwen or measured native-server usage."
+    }
+  ],
+  "classification_maximum": 5998
+}

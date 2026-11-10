@@ -15,10 +15,10 @@ mod retained;
 mod tasks;
 pub use retained::RetainedDraft;
 pub use tasks::{
-    AssuranceClassificationProposal, GuardApplicabilityInputs, GuardApplicabilityProposal,
-    GuardFocusInputs, RetainedClassifications, RetainedGuardApplicability,
-    RetainedSkillApplicability, SkillApplicabilityInputs, SkillApplicabilityProposal,
-    SurfaceAssuranceInputs,
+    ApplicabilityPopulation, AssuranceClassificationProposal, GuardApplicabilityInputs,
+    GuardApplicabilityProposal, GuardFocusInputs, RetainedClassifications,
+    RetainedGuardApplicability, RetainedSkillApplicability, SkillApplicabilityInputs,
+    SkillApplicabilityProposal, SurfaceAssuranceInputs,
 };
 pub use tasks::{
     AssuranceInputs, AssuranceProposal, FeatureTaskProposal, RetainedAssurance, RetainedTasks,

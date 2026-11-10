@@ -1,0 +1,15 @@
+{
+  "command": [
+    "cargo",
+    "fmt",
+    "--all",
+    "--",
+    "--check"
+  ],
+  "toolchain": "stable",
+  "exit": 0,
+  "source_manifest": "handover/work-in-progress/applicability-population/focused-restored-guide/source-manifest.json",
+  "inputs": 998,
+  "all_source_inputs_still_match": true,
+  "scope": "Read-only formatting; no compile or source mutation."
+}

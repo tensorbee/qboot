@@ -1,0 +1,10 @@
+warning: constant `HARD_LIMIT` is never used
+  --> /Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core/src/feature_design/proposal/tasks/retained/assurance/proposal/classification/population/indexes.rs:19:11
+   |
+19 |     const HARD_LIMIT: usize = 4096;
+   |           ^^^^^^^^^^
+   |
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: 1 warning emitted
+

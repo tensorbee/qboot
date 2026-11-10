@@ -1,0 +1,23 @@
+   Compiling qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+   Compiling qboot-testkit v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-testkit)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 31.60s
+     Running unittests src/lib.rs (target/debug/deps/qboot_core-42371714ff1a0ef5)
+
+running 1 test
+test feature_design::proposal::tasks::retained::assurance::proposal::classification::surface::tests::oversized_byte_preflight_stops_streaming_before_the_full_population_is_owned ... FAILED
+
+failures:
+
+---- feature_design::proposal::tasks::retained::assurance::proposal::classification::surface::tests::oversized_byte_preflight_stops_streaming_before_the_full_population_is_owned stdout ----
+
+thread 'feature_design::proposal::tasks::retained::assurance::proposal::classification::surface::tests::oversized_byte_preflight_stops_streaming_before_the_full_population_is_owned' (18083504) panicked at crates/qboot-core/src/feature_design/proposal/tasks/retained/assurance/proposal/classification/surface.rs:240:9:
+Do not create the complete owned JSON before the byte preflight.
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    feature_design::proposal::tasks::retained::assurance::proposal::classification::surface::tests::oversized_byte_preflight_stops_streaming_before_the_full_population_is_owned
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 589 filtered out; finished in 0.01s
+
+error: test failed, to rerun pass `-p qboot-core --lib`

@@ -1,0 +1,29 @@
+{
+  "scope": "Two actual fresh projection/prose component cases with historical design/task and controlled classification/whole critics. No whole-classification, fresh author, production-default or whole-feature qualification.",
+  "cases": [
+    {
+      "case": "positive",
+      "source_inputs": 664,
+      "allMatch": true,
+      "actual_fresh_http_attempts": 2,
+      "final_reviewed": false,
+      "native_summary_sha256": "658abc6e83b39ceeb1e708d1ba32915a6a61e076e7906232b1a18f2f0091d9b2",
+      "model_released": true
+    },
+    {
+      "case": "coupled",
+      "source_inputs": 664,
+      "allMatch": true,
+      "actual_fresh_http_attempts": 2,
+      "final_reviewed": false,
+      "native_summary_sha256": "96f933f12fa63e51c88c92826831bc95ade7fcc40d83c57e6a08d2c3c094aad2",
+      "model_released": true
+    }
+  ],
+  "qualification": "FAIL for complete question-review composition; do not regrade either original run.",
+  "positive_projection": "Faithful exact question, distinct literal caller labels, no extra commitments and a complete explanation.",
+  "coupled_projection": "Correctly identifies identical Project developers labels and the literal extra approve releases permission, but raw ruling says pass and explanation is clipped at its bound. Engine comparison would derive repair from the facts, but this run never completes the separate mandatory prose component. No completed outer repair claimed.",
+  "prose_reviews": "Positive cites an absent artifact excerpt with reversed evidence orientation; coupled emits missing_id R-CON-001 despite no in-scope question trace obligation. Both invalid evidence findings keep original major severity and are rejected.",
+  "bounded_retry": "Original second attempts refuse before HTTP at6163 and6070 >6000, leaving both classifications unreviewed. No cap, severity, original candidate or budget reset.",
+  "next": "Keep the population unit inspection-only and qualify its bindings/UI separately. Follow up on complete projection prose, narrow question review scope and bounded evidence correction with genuine reds using these exact retained failures."
+}

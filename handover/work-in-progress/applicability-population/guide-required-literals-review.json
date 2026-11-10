@@ -1,0 +1,16 @@
+{
+  "scope": "Staged equivalent guide only; not yet applied. No test/assertion/source changed during frozen validation.",
+  "guide_sha256": "185dac1222f561cabd3b040580f299a1a3e24ced465ef4a80251c3987373c46a",
+  "old_compacted_length": 622,
+  "replacement_length": 622,
+  "restored_existing_literal_assertions": [
+    "Report defects only",
+    "not the task's review/approval process",
+    "security (data/access)",
+    "workflow (lifecycle/gates/approvals)",
+    "quality (correctness/tests/conventions)",
+    "Contract IDs are traces, not domains."
+  ],
+  "meaning_review": "All original constraints retained. Brief full prose means short complete prose; contradictions clash requires conflicting evidence; active IDs remain governed by unchanged allowed-ID admission. Slash-separated No list preserves each prohibited authority. Exact required domain definitions and scope exclusion restored.",
+  "next": "Apply only after current frozen run terminates, preserve its original failure, then rerun the unchanged regression suite and native question controls."
+}

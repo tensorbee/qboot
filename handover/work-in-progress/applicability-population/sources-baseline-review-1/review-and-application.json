@@ -1,0 +1,141 @@
+{
+  "independent_visual_review": "Reviewed both full-resolution RGB expected/actual/difference contact sheets: all18 bands contain source-hash labels and associated inline sizing; no other screen region differs. The45-export fixture audit establishes SHA text/hash-key ordering only in input data.",
+  "assertions_masks_tolerances_changed": false,
+  "images": [
+    {
+      "path": "app/e2e/__screenshots__/sources.spec.ts/source-readonly-large.png",
+      "before_sha256": "1598baa4deaafbec7afa648b107921a7514ede9f6613a9569d2396ab88adebde",
+      "after_sha256": "98be91ebfab17b94fc726e01ab725fd5af3ad5ef0580be1f7b10d279e4c50419",
+      "row_bands": [
+        [
+          408,
+          426
+        ],
+        [
+          510,
+          520
+        ]
+      ]
+    },
+    {
+      "path": "app/e2e/__screenshots__/sources.spec.ts/source-pdf-large.png",
+      "before_sha256": "015bdcf4c3abb8cf388efa0927d224d329337a3798f2c302e6eac284f0582943",
+      "after_sha256": "236daced1f7929356863e51da076447e2eb89a3cda13c9a81542065edcc3054a",
+      "row_bands": [
+        [
+          299,
+          317
+        ],
+        [
+          401,
+          411
+        ]
+      ]
+    },
+    {
+      "path": "app/e2e/__screenshots__/sources.spec.ts/source-partial-large.png",
+      "before_sha256": "d3570b04c00ee59b9ed5444e9b8c2c9589278bf130fa0027fb52cc6032674814",
+      "after_sha256": "beb3ffdc0b7a7aee0cc46fa5e58c59890535a498a7d362e7807888503574b811",
+      "row_bands": [
+        [
+          299,
+          317
+        ],
+        [
+          401,
+          411
+        ]
+      ]
+    },
+    {
+      "path": "app/e2e/__screenshots__/sources.spec.ts/source-docx-large.png",
+      "before_sha256": "9b8e7800ef6e5216a0e97f2c590d53139160c279e1f27fdebbbdd1538051e325",
+      "after_sha256": "47c778248f66addef6a13dd411f3104ad57a66bf81ad15c20bc9edbf7d915660",
+      "row_bands": [
+        [
+          299,
+          317
+        ],
+        [
+          401,
+          411
+        ]
+      ]
+    },
+    {
+      "path": "app/e2e/__screenshots__/sources.spec.ts/source-readonly-small.png",
+      "before_sha256": "cddd50e7e169cc0643b6827ff026f1d8ca0ba4baf2e9ac27a402cfa4dc190796",
+      "after_sha256": "016d8c0143520e7e1a786d2c12066f9880b0619f25be7fc7f792993584e975ce",
+      "row_bands": [
+        [
+          408,
+          426
+        ],
+        [
+          510,
+          520
+        ]
+      ]
+    },
+    {
+      "path": "app/e2e/__screenshots__/sources.spec.ts/source-pdf-small.png",
+      "before_sha256": "17e6a46e7135dcd1b4480f4edea09c25e98e3db9c373e9d0e30c9d931ec71be6",
+      "after_sha256": "aac5ca25a1f0da8a291cccd4236571cfd5a656f7e2934c8dcb22f66e4f278a9f",
+      "row_bands": [
+        [
+          299,
+          317
+        ],
+        [
+          401,
+          411
+        ]
+      ]
+    },
+    {
+      "path": "app/e2e/__screenshots__/sources.spec.ts/source-managed-history-small.png",
+      "before_sha256": "f121ff8d3e2bf9688538fab9913e427e2254f322a7687123418a68c2598bed72",
+      "after_sha256": "242ef7c77a820aec32bd4869776be4e099835c4b451562c9320fdb6290befee8",
+      "row_bands": [
+        [
+          332,
+          350
+        ],
+        [
+          434,
+          444
+        ]
+      ]
+    },
+    {
+      "path": "app/e2e/__screenshots__/sources.spec.ts/source-partial-small.png",
+      "before_sha256": "4a3a28682fc1248a56fb71d70f28cf426d962d9016a5c394f8db116c8252fafb",
+      "after_sha256": "336df64f6894ea877fa926fbec483b8f974f8efe0d6bf2e7d30c720143296fd3",
+      "row_bands": [
+        [
+          299,
+          317
+        ],
+        [
+          401,
+          411
+        ]
+      ]
+    },
+    {
+      "path": "app/e2e/__screenshots__/sources.spec.ts/source-docx-small.png",
+      "before_sha256": "618e049d2a06793c1d36e29139174f959b320bf898828b6c9b2e1a6acf8280fe",
+      "after_sha256": "1eaf1c3d8a00005b2e31e87690415263ae9c381a022269507f883512231cf9c0",
+      "row_bands": [
+        [
+          299,
+          317
+        ],
+        [
+          401,
+          411
+        ]
+      ]
+    }
+  ]
+}

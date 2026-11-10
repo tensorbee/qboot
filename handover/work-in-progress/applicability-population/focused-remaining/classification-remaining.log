@@ -1,0 +1,32 @@
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.36s
+     Running tests/feature_assurance_classifications.rs (target/debug/deps/feature_assurance_classifications-aa26a41288462929)
+
+running 13 tests
+test skill_controls::invalid_meaning_field_or_evidence_exhausts_without_author_repair has been running for over 60 seconds
+test skill_controls::invalid_skill_evidence_exhausts_bounded_review_without_author_repair has been running for over 60 seconds
+test skill_controls::oversized_meaning_prompt_stops_before_http_without_truncation has been running for over 60 seconds
+test skill_controls::source_changes_during_skill_author_or_review_prevent_publication has been running for over 60 seconds
+test skill_controls::invalid_skill_evidence_exhausts_bounded_review_without_author_repair ... ok
+test skill_controls::oversized_meaning_prompt_stops_before_http_without_truncation ... ok
+test skill_controls::uncertain_skill_has_two_independent_question_reviews_and_no_inferred_answer has been running for over 60 seconds
+test skill_controls::unsupported_meaning_repairs_without_regrading_major_findings has been running for over 60 seconds
+test skill_controls::source_changes_during_skill_author_or_review_prevent_publication ... ok
+test skill_controls::uncertain_skill_has_two_independent_question_reviews_and_no_inferred_answer ... ok
+test skill_controls::unsupported_meaning_repairs_without_regrading_major_findings ... ok
+test source_changes_during_either_refinement_component_prevent_publication has been running for over 60 seconds
+test source_changes_during_either_refinement_component_prevent_publication ... ok
+test split_question_findings_keep_their_actual_call_and_severity has been running for over 60 seconds
+test surface_input_inspection_retains_obligations_without_a_model_or_file_writes has been running for over 60 seconds
+test trace_scope_replay::reopening_a_rehashed_receipt_preserves_requirement_trace_scope has been running for over 60 seconds
+test split_question_findings_keep_their_actual_call_and_severity ... ok
+test two_scoped_field_calls_preserve_blockers_and_share_the_original_budget has been running for over 60 seconds
+test trace_scope_replay::reopening_a_rehashed_receipt_preserves_requirement_trace_scope ... ok
+test two_scoped_field_calls_preserve_blockers_and_share_the_original_budget ... ok
+test unseen_candidate_content_is_not_question_prose_evidence has been running for over 60 seconds
+test wrong_corrector_schema_is_refused_before_classification_authoring ... ok
+test surface_input_inspection_retains_obligations_without_a_model_or_file_writes ... ok
+test unseen_candidate_content_is_not_question_prose_evidence ... ok
+test skill_controls::invalid_meaning_field_or_evidence_exhausts_without_author_repair ... ok
+
+test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 55 filtered out; finished in 717.62s
+

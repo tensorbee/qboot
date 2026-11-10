@@ -1,0 +1,25 @@
+   Compiling qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+   Compiling qboot-testkit v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-testkit)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 16.60s
+     Running tests/feature_assurance_classifications.rs (target/debug/deps/feature_assurance_classifications-bc8ed3e7f2db5415)
+
+running 1 test
+test population_inputs::unanswered_classification_questions_keep_exact_source_identity_and_no_answer ... FAILED
+
+failures:
+
+---- population_inputs::unanswered_classification_questions_keep_exact_source_identity_and_no_answer stdout ----
+
+thread 'population_inputs::unanswered_classification_questions_keep_exact_source_identity_and_no_answer' (17991802) panicked at crates/qboot-core/tests/feature_assurance_classifications/population_inputs.rs:225:5:
+assertion `left == right` failed
+  left: Bool(false)
+ right: true
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    population_inputs::unanswered_classification_questions_keep_exact_source_identity_and_no_answer
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 66 filtered out; finished in 17.85s
+
+error: test failed, to rerun pass `-p qboot-core --test feature_assurance_classifications`

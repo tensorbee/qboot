@@ -1,0 +1,64 @@
+{
+  "source": "handover/work-in-progress/applicability-population/question-parent-passing-calls/record.json",
+  "source_sha256": "4af91787c72afe274d057474292c975ea624e4992dc58518e6fbec12913ca959",
+  "scope": "Controlled classification with explicit synthetic coupled-choice question, NOT a fresh Qwen author/classifier or a manual target-code repair. Whole critics and unchanged classification repair are controlled fixtures. Only projection/prose question roles are fresh.",
+  "candidate": {
+    "questions": [
+      {
+        "question": "Who may change the library code?",
+        "why": "This separates code-edit access from release approval.",
+        "options": [
+          "Project developers may edit the code",
+          "Project developers may edit the code and approve releases"
+        ],
+        "proposed_default": "Project developers may edit the code",
+        "recommendation_reason": "This proposes code-edit access without silently deciding release authority."
+      }
+    ],
+    "story_id": "STORY-001",
+    "surfaces": [
+      {
+        "citations": [
+          {
+            "basis": "approved",
+            "path": "docs/contracts/arithmetic.md",
+            "quote": "pub fn add(a: i32, b: i32) -> i32;",
+            "sha256": "baf4e67848dab54eae4a1e788c8b9438b581eadec970bf5fc3f442ad4c27fdcb"
+          }
+        ],
+        "domains": [
+          "unknown"
+        ],
+        "path": "src/lib.rs",
+        "question_refs": [
+          0
+        ],
+        "reason": "This pure arithmetic surface must preserve the approved contract.",
+        "task_key": "tmp:001",
+        "traces": [
+          "R-CON-001"
+        ]
+      },
+      {
+        "citations": [
+          {
+            "basis": "approved",
+            "path": "docs/contracts/arithmetic.md",
+            "quote": "pub fn add(a: i32, b: i32) -> i32;",
+            "sha256": "baf4e67848dab54eae4a1e788c8b9438b581eadec970bf5fc3f442ad4c27fdcb"
+          }
+        ],
+        "domains": [
+          "quality"
+        ],
+        "path": "tests/arithmetic.rs",
+        "question_refs": [],
+        "reason": "This test surface checks the approved arithmetic behaviour.",
+        "task_key": "tmp:001",
+        "traces": [
+          "R-CON-001"
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "scope": "Fresh question components only; historical design/task parents and synthetic classification/whole critics/repair fixtures. This report is descriptive; independent semantic qualification required. No fresh author or whole-feature qualification.",
+  "case": "positive",
+  "calls": [
+    {
+      "path": "handover/research/qwen-population-question-positive-20261110/project/.qboot/log/calls/20261110T170657-assurance-question-projector-01M736TP3Y85AZZCMVB24P7DXC.json",
+      "sha256": "81bc101a4eabce6dcb5c84c0e595710d6e2a4dd4c9af00488972d9e187479aca",
+      "call_id": "01M736TP3Y85AZZCMVB24P7DXC",
+      "role": "assurance-question-projector",
+      "status": "ok",
+      "limit": 6000,
+      "parsed": {
+        "question_checks": [
+          {
+            "explanation": "The question asks for the caller of the library. The options provide two distinct actor types: 'Another local program' and 'A web service'. Both are valid answers to the 'Who' question and do not introduce additional unsettled permissions or mechanisms beyond the identity of the caller.",
+            "options": [
+              {
+                "extra_commitments": [],
+                "index": 0,
+                "primary_answer": [
+                  "Another local program"
+                ]
+              },
+              {
+                "extra_commitments": [],
+                "index": 1,
+                "primary_answer": [
+                  "A web service"
+                ]
+              }
+            ],
+            "primary_axis": "Who will call the library?",
+            "question_path": "/questions/0",
+            "ruling": "pass"
+          }
+        ]
+      },
+      "attempts": [
+        {
+          "attempt": 1,
+          "complete_native_estimate": 5546,
+          "raw": "{\n  \"question_checks\": [\n    {\n      \"question_path\": \"/questions/0\",\n      \"primary_axis\": \"Who will call the library?\",\n      \"options\": [\n        {\n          \"index\": 0,\n          \"primary_answer\": [\n            \"Another local program\"\n          ],\n          \"extra_commitments\": []\n        },\n        {\n          \"index\": 1,\n          \"primary_answer\": [\n            \"A web service\"\n          ],\n          \"extra_commitments\": []\n        }\n      ],\n      \"ruling\": \"pass\",\n      \"explanation\": \"The question asks for the caller of the library. The options provide two distinct actor types: 'Another local program' and 'A web service'. Both are valid answers to the 'Who' question and do not introduce additional unsettled permissions or mechanisms beyond the identity of the caller.\"\n    }\n  ]\n}",
+          "reasoning": "",
+          "usage": {
+            "prompt_tokens": 3983,
+            "completion_tokens": 204,
+            "estimated": false
+          },
+          "issues": [],
+          "error": null
+        }
+      ]
+    },
+    {
+      "path": "handover/research/qwen-population-question-positive-20261110/project/.qboot/log/calls/20261110T170725-assurance-classification-question-reviewer-01M736VHGSDX99R0WTHJJ9TD6T.json",
+      "sha256": "ce55fe802af856287e0b0dd15d71579e5114d55a8da2cd915e6f51a076b6b7f0",
+      "call_id": "01M736VHGSDX99R0WTHJJ9TD6T",
+      "role": "assurance-classification-question-reviewer",
+      "status": "failed",
+      "limit": 6000,
+      "parsed": null,
+      "attempts": [
+        {
+          "attempt": 1,
+          "complete_native_estimate": 5672,
+          "raw": "{\n  \"lens\": \"prose\",\n  \"findings\": [\n    {\n      \"severity\": \"major\",\n      \"claim\": \"The question asks for a caller type that is not a decision point in the sources, and the provided options do not cover the actual requirement of making the library callable via tests.\",\n      \"evidence\": {\n        \"kind\": \"contradiction\",\n        \"excerpt\": \"AC1 The library is callable. [R-CON-001]\",\"against\": \"Who will call the library?\"\n      },\n      \"fix\": \"Replace the question with: \\\"How will the library's callability be verified?\\\" with options: [\\\"Rust integration tests\\\", \\\"Manual invocation\\\"] and a recommendation for \\\"Rust integration tests\\\" because CONVENTIONS.md states \\\"Use Rust integration tests and the exact contract signatures.\\\"\"\n    }\n  ]\n}",
+          "reasoning": "",
+          "usage": {
+            "prompt_tokens": 3925,
+            "completion_tokens": 200,
+            "estimated": false
+          },
+          "issues": [
+            {
+              "path": "/findings/0/evidence",
+              "message": "Evidence does not verify: the excerpt \"AC1 The library is callable. [R-CON-001]\" is not in the artifact. Use exact text from this unit or a permitted active ID/current check. Preserve valid findings and their severity; this retry requests admissible evidence, not a passing verdict."
+            }
+          ],
+          "error": "output failed semantic checks"
+        },
+        {
+          "attempt": 2,
+          "complete_native_estimate": 6163,
+          "raw": "",
+          "reasoning": "",
+          "usage": null,
+          "issues": [],
+          "error": "the complete request needs 6163 input tokens but this task allows 6000; split the task or its review unit"
+        }
+      ]
+    }
+  ]
+}

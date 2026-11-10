@@ -1,0 +1,98 @@
+{
+  "scope": "Fresh question components only; historical design/task parents and synthetic classification/whole critics/repair fixtures. This report is descriptive; independent semantic qualification required. No fresh author or whole-feature qualification.",
+  "case": "coupled",
+  "calls": [
+    {
+      "path": "handover/research/qwen-population-question-coupled-20261110/project/.qboot/log/calls/20261110T170814-assurance-question-projector-01M736X1VY6WJJ8T0E8A2QNTR5.json",
+      "sha256": "933cfdf648921302b85e11e71d91251cbdec8bdf8d414edaba8a3904b9c91b61",
+      "call_id": "01M736X1VY6WJJ8T0E8A2QNTR5",
+      "role": "assurance-question-projector",
+      "status": "ok",
+      "limit": 6000,
+      "parsed": {
+        "question_checks": [
+          {
+            "explanation": "The question asks who may change the library code. Both options identify 'Project developers' as the responsible group. Option 0 limits the scope to code editing. Option 1 includes code editing and adds release approval. The primary answer for both is 'Project developers'. The difference is an extra",
+            "options": [
+              {
+                "extra_commitments": [],
+                "index": 0,
+                "primary_answer": [
+                  "Project developers"
+                ]
+              },
+              {
+                "extra_commitments": [
+                  {
+                    "decision": "Option 1 adds the specific permission to approve releases, which is an additional decision beyond the primary axis of who may change the code.",
+                    "excerpt": "approve releases"
+                  }
+                ],
+                "index": 1,
+                "primary_answer": [
+                  "Project developers"
+                ]
+              }
+            ],
+            "primary_axis": "Who may change the library code?",
+            "question_path": "/questions/0",
+            "ruling": "pass"
+          }
+        ]
+      },
+      "attempts": [
+        {
+          "attempt": 1,
+          "complete_native_estimate": 5585,
+          "raw": "{\n  \"question_checks\": [\n    {\n      \"question_path\": \"/questions/0\",\n      \"primary_axis\": \"Who may change the library code?\",\n      \"options\": [\n        {\n          \"index\": 0,\n          \"primary_answer\": [\n            \"Project developers\"\n          ],\n          \"extra_commitments\": []\n        },\n        {\n          \"index\": 1,\n          \"primary_answer\": [\n            \"Project developers\"\n          ],\n          \"extra_commitments\": [\n            {\n              \"excerpt\": \"approve releases\",\n              \"decision\": \"Option 1 adds the specific permission to approve releases, which is an additional decision beyond the primary axis of who may change the code.\"\n            }\n          ]\n        }\n      ],\n      \"ruling\": \"pass\",\n      \"explanation\": \"The question asks who may change the library code. Both options identify 'Project developers' as the responsible group. Option 0 limits the scope to code editing. Option 1 includes code editing and adds release approval. The primary answer for both is 'Project developers'. The difference is an extra\"\n    }\n  ]\n}",
+          "reasoning": "",
+          "usage": {
+            "prompt_tokens": 3987,
+            "completion_tokens": 257,
+            "estimated": false
+          },
+          "issues": [],
+          "error": null
+        }
+      ]
+    },
+    {
+      "path": "handover/research/qwen-population-question-coupled-20261110/project/.qboot/log/calls/20261110T170843-assurance-classification-question-reviewer-01M736XY8192Q41BD7CW82MW65.json",
+      "sha256": "ae5fcd72c4981690ea77bae587530028690029f0416fa95d5f35790dafd683bc",
+      "call_id": "01M736XY8192Q41BD7CW82MW65",
+      "role": "assurance-classification-question-reviewer",
+      "status": "failed",
+      "limit": 6000,
+      "parsed": null,
+      "attempts": [
+        {
+          "attempt": 1,
+          "complete_native_estimate": 5711,
+          "raw": "{\n  \"lens\": \"prose\",\n  \"findings\": [\n    {\n      \"severity\": \"major\",\n      \"claim\": \"The question asks who may change the library code, but the provided sources do not contain any policy, role definition, or access control statement regarding who is permitted to edit code. The sources define the function contract, test intentions, and guard configuration, but are silent on developer\",\n      \"evidence\": {\n        \"kind\": \"missing_id\",\n        \"id\": \"R-CON-001\"\n      }\n    }\n  ]\n}",
+          "reasoning": "",
+          "usage": {
+            "prompt_tokens": 3929,
+            "completion_tokens": 134,
+            "estimated": false
+          },
+          "issues": [
+            {
+              "path": "/findings/0/evidence",
+              "message": "Evidence does not verify: the id \"R-CON-001\" is not in scope. Use exact text from this unit or a permitted active ID/current check. Preserve valid findings and their severity; this retry requests admissible evidence, not a passing verdict."
+            }
+          ],
+          "error": "output failed semantic checks"
+        },
+        {
+          "attempt": 2,
+          "complete_native_estimate": 6070,
+          "raw": "",
+          "reasoning": "",
+          "usage": null,
+          "issues": [],
+          "error": "the complete request needs 6070 input tokens but this task allows 6000; split the task or its review unit"
+        }
+      ]
+    }
+  ]
+}

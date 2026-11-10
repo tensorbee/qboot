@@ -1,0 +1,23 @@
+   Compiling qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+   Compiling qboot-testkit v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-testkit)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 15.24s
+     Running tests/feature_assurance_classifications.rs (target/debug/deps/feature_assurance_classifications-bc8ed3e7f2db5415)
+
+running 1 test
+test population_inputs::held_population_refuses_outside_bytes_and_modes_without_rebasing_source_values ... FAILED
+
+failures:
+
+---- population_inputs::held_population_refuses_outside_bytes_and_modes_without_rebasing_source_values stdout ----
+
+thread 'population_inputs::held_population_refuses_outside_bytes_and_modes_without_rebasing_source_values' (18069744) panicked at crates/qboot-core/tests/feature_assurance_classifications/population_inputs.rs:296:9:
+.qboot/features/STORY-001/assurance-classifications/20261110153839-feature_assurance_classification-af50.json, mode_only=false
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    population_inputs::held_population_refuses_outside_bytes_and_modes_without_rebasing_source_values
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 67 filtered out; finished in 33.87s
+
+error: test failed, to rerun pass `-p qboot-core --test feature_assurance_classifications`

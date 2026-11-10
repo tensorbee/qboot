@@ -1,0 +1,26 @@
+[
+  {
+    "case": "omit-guards",
+    "exit": 101,
+    "runtime_killed": true,
+    "elapsed_s": 0.6260840419563465,
+    "mutant_sha256": "2aad59d11e8416c9c7f54f4a9cbd96ce818e576d002ef6fe253bbbeff31d9724",
+    "binary_sha256": "b927f816c7dba8629e6602fd14bbd4582f735344ce800a781d8f2ca8c4aecaab"
+  },
+  {
+    "case": "disable-hard-cap",
+    "exit": 101,
+    "runtime_killed": true,
+    "elapsed_s": 0.3967994999838993,
+    "mutant_sha256": "ae06d1bf601944bbc1d87671b2e1f503c191b02c1a5e30fe7846bfabf96d038c",
+    "binary_sha256": "745c38dd3df21ece194c3a241494f4cce20ee8975c9c8fcffc73b244b8bd4567"
+  },
+  {
+    "case": "remove-empty-shortcut",
+    "exit": 101,
+    "runtime_killed": true,
+    "elapsed_s": 2.4424722910043783,
+    "mutant_sha256": "7af0365a090a702ed4d95330064174f0386bfd28a173cceeb3be5c5b3afe6be6",
+    "binary_sha256": "6b08d7b8c2253b872981bc3c93a0d47423b61e0c926004594dfc1606c1d103bc"
+  }
+]

@@ -1,0 +1,25 @@
+   Compiling qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+   Compiling qboot-testkit v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-testkit)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 15.67s
+     Running tests/feature_assurance_classifications.rs (target/debug/deps/feature_assurance_classifications-bc8ed3e7f2db5415)
+
+running 1 test
+test population_inputs::every_original_surface_and_observed_registry_entry_is_bound_without_writes ... FAILED
+
+failures:
+
+---- population_inputs::every_original_surface_and_observed_registry_entry_is_bound_without_writes stdout ----
+
+thread 'population_inputs::every_original_surface_and_observed_registry_entry_is_bound_without_writes' (18074196) panicked at crates/qboot-core/tests/feature_assurance_classifications/population_inputs.rs:119:21:
+assertion `left == right` failed
+  left: String("/inputs/tasks/tasks/0/behaviour")
+ right: "/inputs/tasks/tasks/0"
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    population_inputs::every_original_surface_and_observed_registry_entry_is_bound_without_writes
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 67 filtered out; finished in 34.77s
+
+error: test failed, to rerun pass `-p qboot-core --test feature_assurance_classifications`

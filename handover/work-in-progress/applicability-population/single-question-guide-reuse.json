@@ -1,0 +1,18 @@
+{
+  "source": "crates/qboot-core/src/review/question_assessment/split.rs",
+  "before_sha256": "9c2d77efaf061c98fc53f7aa09133b9eeaa54cdc128ecbbfdb33cbba7b594690",
+  "after_sha256": "707576dd24063a1d32f42c9fb9812372a1d9495f2c226bb96a3e9785d0a5889b",
+  "original_failure": "question-parent-compacted-failure: assurance-question-projector complete native6075 >6000 beforeHTTP",
+  "change": "Apply the existing byte-identical single-question Guard projection instructions to classification single-question units as well. Only constant name and stage selector change; no new wording, schema, threshold or model output.",
+  "unchanged": [
+    "all original sources/candidate/question/options/assertions",
+    "original pointer and complete primary-axis copy",
+    "every option and literal same-option labels",
+    "Who actor labels, identical-answer matching and extra unsettled commitments",
+    "settled context, proposed tradeoffs, honest negatives/uncertainty",
+    "no owner-answer inference",
+    "Guard request instructions identical",
+    "Skill and legacy batch projection paths unchanged",
+    "all6000/retry/transport/severity/evidence checks"
+  ]
+}

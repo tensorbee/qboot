@@ -117,7 +117,7 @@ impl<'inputs, 'tasks, 'design, 'packet, 'story, 'project>
     }
 }
 
-fn bounded_json(borrowed: &impl Serialize, token_budget: u32) -> Result<(Value, u32), CoreError> {
+pub(super) fn bounded_bytes(borrowed: &impl Serialize) -> Result<Value, CoreError> {
     // Count the exact repeated populations and envelope before cloning maps.
     let mut bytes = Counter(0);
     serde_json::to_writer(&mut bytes, borrowed).map_err(|e| fail(e.to_string()))?;
@@ -126,6 +126,12 @@ fn bounded_json(borrowed: &impl Serialize, token_budget: u32) -> Result<(Value, 
     if rendered.len() != bytes.0 {
         return Err(fail("surface input byte population differs"));
     }
+    Ok(body)
+}
+
+fn bounded_json(borrowed: &impl Serialize, token_budget: u32) -> Result<(Value, u32), CoreError> {
+    let body = bounded_bytes(borrowed)?;
+    let rendered = body.to_string();
     let tokens = qboot_model::tokens::estimate(&rendered).tokens;
     let budget = token_budget.min(6000);
     if tokens > budget {
@@ -210,6 +216,31 @@ mod tests {
             },
             scope: "No authority.",
         }
+    }
+    #[test]
+    fn oversized_byte_preflight_stops_streaming_before_the_full_population_is_owned() {
+        use serde::ser::SerializeSeq;
+        use std::sync::atomic::{AtomicUsize, Ordering};
+        struct Stream<'a>(&'a AtomicUsize);
+        impl Serialize for Stream<'_> {
+            fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+                let mut rows = serializer.serialize_seq(Some(8192))?;
+                let block = "x".repeat(128);
+                for _ in 0..8192 {
+                    self.0.fetch_add(1, Ordering::Relaxed);
+                    rows.serialize_element(&block)?;
+                }
+                rows.end()
+            }
+        }
+        let produced = AtomicUsize::new(0);
+        let error = bounded_bytes(&Stream(&produced)).unwrap_err();
+        assert!(error.to_string().contains("256 KiB"), "{error}");
+        assert!(produced.load(Ordering::Relaxed) > 0);
+        assert!(
+            produced.load(Ordering::Relaxed) < 8192,
+            "Do not create the complete owned JSON before the byte preflight."
+        );
     }
     #[test]
     fn repeated_surface_populations_hit_the_byte_limit_before_becoming_owned_json() {

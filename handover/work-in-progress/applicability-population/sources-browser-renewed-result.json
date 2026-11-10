@@ -1,0 +1,15 @@
+{
+  "command": [
+    "pnpm",
+    "-C",
+    "app",
+    "e2e",
+    "sources.spec.ts",
+    "--project=webkit"
+  ],
+  "exit": 1,
+  "elapsed_s": 6.783552000008058,
+  "source_inputs": 998,
+  "allMatch": true,
+  "baseline_changed_during_run": false
+}

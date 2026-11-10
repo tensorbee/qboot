@@ -1,0 +1,12 @@
+[
+  {
+    "case": "positive",
+    "exit": 0,
+    "elapsed_s": 101.1570584589499
+  },
+  {
+    "case": "coupled",
+    "exit": 0,
+    "elapsed_s": 75.01829187496332
+  }
+]

@@ -1,0 +1,9 @@
+# Pending question-review correction
+
+Current population inspection is independently guarded; complete live question-review composition failed. The three exact native responses here remain unchanged. They are future regression inputs, not accepted output or manually repaired model responses.
+
+The projection correctly identifies identical actors and an added release-approval permission, but says pass and cuts explanation at its300-character bound. Engine fact comparison is already independent of the model ruling; the current deterministic admission still accepts clipped explanation. Add a genuine semantic runtime red using the exact raw response before tightening completion admission. Preserve honest negatives and original output limits.
+
+The separate prose reviewers use reversed/absent artifact evidence or an ineligible missing_id. Their original bounded retries exceed6000 before HTTP, and both complete runs remain unreviewed. Review one-question scope, source-versus-artifact quotation direction, empty requirement obligations, claim/fix completeness and a bounded evidence-correction packet. Reuse existing scoped correction machinery only with explicit stage/source/schema/call binding; do not silently make classification-only records valid for question units. Preserve claims/severity and stop as unreviewed when evidence cannot be corrected; never repair unsupported findings into passing findings.
+
+Before fresh native qualification, freeze controls for complete positive/negative prose, clipped explanations/claims, exact quotation direction, no missing-ID obligation, retained-source substitutions, distinct actual projection/prose/correction calls, unchanged budgets, stale source refusal and honest negative preservation. Keep every failed trial. No fresh author, classification meaning, production-default or whole-feature success is established by the current four native HTTP calls.

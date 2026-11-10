@@ -1,0 +1,18 @@
+{
+  "classification_stage": true,
+  "elapsed_ms": 71782,
+  "observed_guard_fixture": true,
+  "result": {
+    "ok": {
+      "hash": "d33e79e4d1b35011be7b8289fca72eb347e6073e67c9c5433f9b55cf69fee2a6",
+      "path": ".qboot/features/STORY-001/assurance-classifications/20261110170806-feature_assurance_classification-1f1d.json",
+      "reviewed": false,
+      "runId": "20261110170806-feature_assurance_classification-1f1d",
+      "story": "STORY-001",
+      "type": "feature_assurance_classifications_proposed"
+    }
+  },
+  "skill_applicability_stage": false,
+  "timed_out": false,
+  "workflow": "ProposeFeatureDesign then ProposeFeatureTasks only for a reviewed, question-free, current design; optional assurance/classification and one-skill proposal from checked retained parents; no plan approval or code execution"
+}

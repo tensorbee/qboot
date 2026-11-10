@@ -1,0 +1,6 @@
+{
+  "owned_pid": 82294,
+  "command": "sample 81383 1 1 -file handover/work-in-progress/applicability-population/restored-guide-compiler-sample.txt",
+  "action": "Stopped only the owned diagnostic sampler after compilation completed; symbol processing had not produced a report. Regression supervisor/test process unchanged.",
+  "compiler_result": "Build succeeded in3m27s without source changes or compiler restart. No compiler fault inferred."
+}

@@ -1,0 +1,17 @@
+{
+  "scope": "Static fixture and supervisor checks only, before native runs. Does not qualify actual current requests or Qwen behavior.",
+  "historical_arithmetic_source": "handover/research/qwen-live-guard-applicability-scoped-review-20261110/project/docs/contracts/arithmetic.md",
+  "candidate_literal_citations_match": [
+    {
+      "path": "docs/contracts/arithmetic.md",
+      "sha256": "baf4e67848dab54eae4a1e788c8b9438b581eadec970bf5fc3f442ad4c27fdcb",
+      "quote": "pub fn add(a: i32, b: i32) -> i32;"
+    },
+    {
+      "path": "docs/contracts/arithmetic.md",
+      "sha256": "baf4e67848dab54eae4a1e788c8b9438b581eadec970bf5fc3f442ad4c27fdcb",
+      "quote": "pub fn add(a: i32, b: i32) -> i32;"
+    }
+  ],
+  "supervisor_python_syntax_valid": true
+}

@@ -1,0 +1,43 @@
+{
+  "scope": "Focused corrected-source coverage only, not full CI/native/platform/whole-feature qualification. The initial restored-guide run timed out; it is not reported as a completed suite. Its55 completed passing controls plus13 completed passing continuation controls cover all68 enumerated tests on byte-identical source.",
+  "classification_tests_passed": 68,
+  "partial_run_passed": 55,
+  "continuation_passed": 13,
+  "source_inputs": 998,
+  "source_manifests_identical": true,
+  "allMatch": true,
+  "remaining_steps": [
+    {
+      "step": "classification-remaining",
+      "exit": 0,
+      "elapsed_s": 718.0863917500246
+    },
+    {
+      "step": "population-leaf",
+      "exit": 0,
+      "elapsed_s": 292.02155270799994
+    },
+    {
+      "step": "shared-byte-preflight",
+      "exit": 0,
+      "elapsed_s": 0.37060633301734924
+    },
+    {
+      "step": "catalogue-anchor",
+      "exit": 0,
+      "elapsed_s": 0.37327550002373755
+    },
+    {
+      "step": "strict-core-lint",
+      "exit": 0,
+      "elapsed_s": 507.1905937080155
+    },
+    {
+      "step": "schema-sync",
+      "exit": 0,
+      "elapsed_s": 61.0465228750254
+    }
+  ],
+  "qwen_leaf_sha256": "aab4bd1ff3fc1bd2f91a929b6e68793f4219ce966e14f59c637afef94c7120a6",
+  "qwen_leaf_frontier_edits": "rustfmt only"
+}

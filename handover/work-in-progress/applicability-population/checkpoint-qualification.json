@@ -1,0 +1,66 @@
+{
+  "baseline_commit": "809687b5a3a134cdfaadd2c4535341ea3a2dc883",
+  "scope": "Complete Engine-derived applicability population inspection and structural Qwen coding leaf only. No whole-feature, full CI, native desktop/platform or production activation qualification.",
+  "classification_tests_passed_across_exact_source_runs": 68,
+  "qwen_leaf_controls": 5,
+  "surface_filter_tests": 5,
+  "new_catalogue_anchor": 1,
+  "strict_core_all_target_lint": true,
+  "rust_format_schema_bindings_dispatcher_checks": true,
+  "ui_tests": 61,
+  "sources_browser_checks": 20,
+  "reviewed_pngs": 11,
+  "reviewed_rgb_bands": 22,
+  "unchanged_visual_assertions_masks_tolerances": true,
+  "fixture_exports_audited": 45,
+  "binding_delta": "Only the exact new internal inspection Command and Outcome variants; every other binding byte unchanged.",
+  "accepted_qwen_coding_helpers": 12,
+  "new_helper_scope": "First actual output; exact rustfmt-only integration, five frozen independent tests, three actual source faults. Not a qboot-authored plan or managed-project execution.",
+  "production_source_faults_runtime_killed": 4,
+  "source_faults_exactly_restored": true,
+  "complete_question_review_native_qualification": "FAIL; four actual fresh HTTP calls across two cases. Clipped/inconsistent projection and invalid prose evidence are retained. Original retries refused above6000 before HTTP; both drafts remain unreviewed.",
+  "native_source_inputs": [
+    {
+      "case": "positive",
+      "inputs": 664,
+      "all_still_match": true
+    },
+    {
+      "case": "coupled",
+      "inputs": 664,
+      "all_still_match": true
+    }
+  ],
+  "post_validation_delta": [
+    "app/e2e/__screenshots__/sources.spec.ts/source-docx-large.png",
+    "app/e2e/__screenshots__/sources.spec.ts/source-docx-small.png",
+    "app/e2e/__screenshots__/sources.spec.ts/source-managed-history-small.png",
+    "app/e2e/__screenshots__/sources.spec.ts/source-partial-large.png",
+    "app/e2e/__screenshots__/sources.spec.ts/source-partial-small.png",
+    "app/e2e/__screenshots__/sources.spec.ts/source-pdf-large.png",
+    "app/e2e/__screenshots__/sources.spec.ts/source-pdf-small.png",
+    "app/e2e/__screenshots__/sources.spec.ts/source-readonly-large.png",
+    "app/e2e/__screenshots__/sources.spec.ts/source-readonly-small.png",
+    "app/e2e/__screenshots__/sources.spec.ts/source-scan-large.png",
+    "app/e2e/__screenshots__/sources.spec.ts/source-scan-small.png"
+  ],
+  "original_failures_preserved": [
+    "67pass/1fail required-guide wording regression",
+    "55pass/0fail restored-guide supervisor timeout;13-test exact-source continuation passes",
+    "initial wrapper wrong generated filename; exact two-file generated delta independently audited and continuation passes",
+    "both actual question-review calibration failures",
+    "initial9 and later2 screenshot mismatches"
+  ],
+  "activation": "Generation and typed activation remain off; original SMTP pilot stays stopped.",
+  "owner_decision_pending": false,
+  "full_CI_native_source_last_qualified": "331fa32",
+  "cleanup": {
+    "path": "/private/tmp/qboot-population-pixel-qa-futri9j8",
+    "owner": "qboot complete applicability population Sources screenshot review",
+    "removed": true,
+    "ordinary_file_bytes_removed": 26236071,
+    "regular_files_removed": 1128,
+    "physical_space_reclaimed": "unmeasured",
+    "preserved": "All original failures, native responses, source fault originals, review images and validation logs."
+  }
+}

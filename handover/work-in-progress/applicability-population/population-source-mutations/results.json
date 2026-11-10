@@ -1,0 +1,30 @@
+[
+  {
+    "case": "ignore-held-source-freshness",
+    "exit": 101,
+    "runtime_killed": true,
+    "elapsed_s": 65.3997455839999,
+    "mutant_sha256": "7b577beac355c0dd85dfbe85b337549ab2a8294ece285bf2e891be6e31f1d7ac"
+  },
+  {
+    "case": "bind-partial-task",
+    "exit": 101,
+    "runtime_killed": true,
+    "elapsed_s": 66.87510062503861,
+    "mutant_sha256": "88ce550f9d8691211a0347264efb8da0819b0ba56b24adea5732a20cf347b83a"
+  },
+  {
+    "case": "omit-serialized-guards",
+    "exit": 101,
+    "runtime_killed": true,
+    "elapsed_s": 66.65519095899072,
+    "mutant_sha256": "d6c0025415d4ed52a69e3dd0cab94fca4f87a7b67df6cbde0608060dcc5f6868"
+  },
+  {
+    "case": "clone-before-byte-preflight",
+    "exit": 101,
+    "runtime_killed": true,
+    "elapsed_s": 47.8805224999669,
+    "mutant_sha256": "289b4967449fff638a138522c5492f0d84da843766e3a98f8c3b53a22a54c3f8"
+  }
+]

@@ -2190,3 +2190,6 @@ mod guard_source_view;
 
 #[path = "feature_assurance_classifications/guard_structured_support.rs"]
 mod guard_structured_support;
+
+#[path = "feature_assurance_classifications/population_inputs.rs"]
+mod population_inputs;

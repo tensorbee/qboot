@@ -1,0 +1,9 @@
+# Next unit: complete reviewed applicability composition
+
+Not implemented or qualified by population inspection. Derive required unit identities from the borrowed original population; never take the submitted list as the required list. Require exactly one explicit retained run/hash per (task key, path, skill-or-guard, registry ID), in arbitrary submitted order. Refuse duplicate, missing, extra, foreign parent, substituted source and unreviewed records. Reopen each through the existing exact original surface/skill/guard capability and its mandatory review admission, rather than parsing a JSON assertion of acceptance.
+
+Unknown classifications, owner questions, uncertain per-unit applicability, and missing canonical registries block composition. Empty observed registries remain explicitly unresolved for assurance coverage and never produce ready/approved/proof status. A complete relevance composition is still not guard-duty coverage, fixture meaning, promotion, execution proof or exact plan approval.
+
+Hold original classification plus each retained per-unit path/hash/mode and actual review witnesses. Revalidate before and after construction and whenever the capability is consumed; no source rebasing or file repair. Preserve original per-unit normative packets and complete native limits. Expose no unfinished UI action. Persist no new canonical authority as a side effect of inspection.
+
+Independent controls: literal complete skill+guard positive; order independence; omit skill/guard; repeat one to hide another; extra or foreign parent; changed bytes and modes; forged review/prose/support or missing actual call; uncertain/unanswered; missing versus empty inventories; read-only and writable recursive no-write; held capability invalidation. Use actual source faults for omission, duplicate and stale/uncertain admission after genuine runtime reds.

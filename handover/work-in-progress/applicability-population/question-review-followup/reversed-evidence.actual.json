@@ -1,0 +1,14 @@
+{
+  "lens": "prose",
+  "findings": [
+    {
+      "severity": "major",
+      "claim": "The question asks for a caller type that is not a decision point in the sources, and the provided options do not cover the actual requirement of making the library callable via tests.",
+      "evidence": {
+        "kind": "contradiction",
+        "excerpt": "AC1 The library is callable. [R-CON-001]","against": "Who will call the library?"
+      },
+      "fix": "Replace the question with: \"How will the library's callability be verified?\" with options: [\"Rust integration tests\", \"Manual invocation\"] and a recommendation for \"Rust integration tests\" because CONVENTIONS.md states \"Use Rust integration tests and the exact contract signatures.\""
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "loopback_port": 58131,
+  "parent_usage_mode": "Original historical fixture usage, not new parent-request measurements. No parent-budget or full-flow qualification.",
+  "expected_replayed_calls": 13,
+  "expected_replayed_http_attempts": 13,
+  "live_roles": [
+    "assurance-classification-question-reviewer",
+    "assurance-question-projector"
+  ]
+}

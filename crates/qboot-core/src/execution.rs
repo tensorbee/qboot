@@ -123,6 +123,28 @@ impl DesignInputs {
                 include_str!("conduct/feature/surface.rs"),
             ),
             (
+                "applicability_population",
+                include_str!(
+                    "feature_design/proposal/tasks/retained/assurance/proposal/classification/population.rs"
+                ),
+            ),
+            (
+                "applicability_population_packet",
+                include_str!(
+                    "feature_design/proposal/tasks/retained/assurance/proposal/classification/population/packet.rs"
+                ),
+            ),
+            (
+                "applicability_population_indexes",
+                include_str!(
+                    "feature_design/proposal/tasks/retained/assurance/proposal/classification/population/indexes.rs"
+                ),
+            ),
+            (
+                "applicability_population_inspection",
+                include_str!("conduct/feature/population.rs"),
+            ),
+            (
                 "guard_focus_inspection",
                 include_str!("conduct/feature/guard_inputs.rs"),
             ),

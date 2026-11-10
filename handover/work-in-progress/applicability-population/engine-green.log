@@ -1,0 +1,29 @@
+   Compiling qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+   Compiling qboot-testkit v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-testkit)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 31.76s
+     Running tests/feature_assurance_classifications.rs (target/debug/deps/feature_assurance_classifications-bc8ed3e7f2db5415)
+
+running 3 tests
+test population_inputs::unanswered_classification_questions_keep_exact_source_identity_and_no_answer ... FAILED
+test population_inputs::empty_and_missing_registries_remain_distinct_without_any_coverage_claim has been running for over 60 seconds
+test population_inputs::every_original_surface_and_observed_registry_entry_is_bound_without_writes has been running for over 60 seconds
+test population_inputs::empty_and_missing_registries_remain_distinct_without_any_coverage_claim ... ok
+test population_inputs::every_original_surface_and_observed_registry_entry_is_bound_without_writes ... ok
+
+failures:
+
+---- population_inputs::unanswered_classification_questions_keep_exact_source_identity_and_no_answer stdout ----
+
+thread 'population_inputs::unanswered_classification_questions_keep_exact_source_identity_and_no_answer' (17946985) panicked at crates/qboot-core/tests/feature_assurance_classifications/population_inputs.rs:205:5:
+assertion `left == right` failed
+  left: Bool(false)
+ right: true
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    population_inputs::unanswered_classification_questions_keep_exact_source_identity_and_no_answer
+
+test result: FAILED. 2 passed; 1 failed; 0 ignored; 0 measured; 64 filtered out; finished in 74.89s
+
+error: test failed, to rerun pass `-p qboot-core --test feature_assurance_classifications`

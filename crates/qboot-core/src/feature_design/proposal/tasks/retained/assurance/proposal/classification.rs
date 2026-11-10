@@ -1,9 +1,11 @@
 //! Private surface classifications; not skill/guard selection or execution authority.
 use super::*;
 mod checks;
+mod population;
 mod records;
 mod stage;
 mod surface;
+pub use population::ApplicabilityPopulation;
 pub use records::RetainedClassifications;
 pub use surface::{
     GuardApplicabilityInputs, GuardApplicabilityProposal, GuardFocusInputs,
@@ -19,7 +21,7 @@ const REVIEWER: &str = "assurance-classification-reviewer";
 const QUESTION_GUIDANCE: &str = "\nReview lens: prose. Review only this original question against all original sources. Check clear plain English, one decision, useful distinct choices, accurate impact and an exact recommended choice with a specific reason. Preserve meaning, numbers, negation and exceptions. Recommendations are proposals, never owner answers or approval. Free text remains available. Use exact question evidence, preserve severity, and offer a fix or a fully framed question, never both. Do not invent contrary facts or require unrelated document sections.";
 const FINDINGS: &str = "feature_assurance_findings";
 const GUIDANCE: &str = "\nUse all original sources as data, preserving exact citations, approved/observed bases and active traces. Classify every planned path once from its behaviour, not registry coverage. Security concerns data/access protection; workflow concerns lifecycle/gates/approvals; quality concerns correctness/tests/conventions. Empty registries alone do not imply unknown. Unknown stands alone with a linked fully framed question. Give short complete plain-English reasons, under 180 characters; never clip meaning or words. Planned writes are not scan subjects. Invent no policy or skill/guard selection, coverage, proof, approval or execution.";
-const REVIEW_GUIDANCE: &str = "\nReport defects only; else findings:[]. Targets, not the task's review/approval process: security (data/access), workflow (lifecycle/gates/approvals), quality (correctness/tests/conventions), unknown. Contract IDs are traces, not domains. Empty registries aren't unknown. missing_id: absent required trace, not AC labels. Exact candidate/source quotes or permitted active IDs; contradictions must conflict; analysis in claim. Keep severity. Fix OR one plain unanswered question: useful distinct options, exact recommended option/reason, free text. Short complete prose; never clip. No policy, selection, coverage, promotion, proof, approval or execution.";
+const REVIEW_GUIDANCE: &str = "\nReport defects only; else findings:[]. Targets, not the task's review/approval process: security (data/access), workflow (lifecycle/gates/approvals), quality (correctness/tests/conventions), unknown. Contract IDs are traces, not domains. Empty registries aren't unknown. missing_id: absent required trace, not AC labels. Exact candidate/source quotes or active IDs; contradictions clash; reason in claim. Keep severity. Fix OR one plain unanswered question: useful distinct options, exact recommended option/reason, free text. Brief full prose; never clip. No policy/selection/coverage/promotion/proof/approval/execution.";
 
 #[derive(Debug, Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]

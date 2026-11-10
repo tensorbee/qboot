@@ -1,0 +1,32 @@
+[
+  {
+    "step": "classification-remaining",
+    "exit": 0,
+    "elapsed_s": 718.0863917500246
+  },
+  {
+    "step": "population-leaf",
+    "exit": 0,
+    "elapsed_s": 292.02155270799994
+  },
+  {
+    "step": "shared-byte-preflight",
+    "exit": 0,
+    "elapsed_s": 0.37060633301734924
+  },
+  {
+    "step": "catalogue-anchor",
+    "exit": 0,
+    "elapsed_s": 0.37327550002373755
+  },
+  {
+    "step": "strict-core-lint",
+    "exit": 0,
+    "elapsed_s": 507.1905937080155
+  },
+  {
+    "step": "schema-sync",
+    "exit": 0,
+    "elapsed_s": 61.0465228750254
+  }
+]

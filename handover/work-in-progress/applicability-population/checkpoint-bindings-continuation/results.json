@@ -1,0 +1,42 @@
+[
+  {
+    "step": "fixture-audit",
+    "exit": 0,
+    "elapsed_s": 0.25551300001097843
+  },
+  {
+    "step": "engine-dispatch",
+    "exit": 0,
+    "elapsed_s": 21.533915625012014
+  },
+  {
+    "step": "schema-sync",
+    "exit": 0,
+    "elapsed_s": 17.155767208023462
+  },
+  {
+    "step": "bindings-check",
+    "exit": 0,
+    "elapsed_s": 34.00559270801023
+  },
+  {
+    "step": "ui-typecheck",
+    "exit": 0,
+    "elapsed_s": 2.2315869170124643
+  },
+  {
+    "step": "ui-lint",
+    "exit": 0,
+    "elapsed_s": 3.4585607079789042
+  },
+  {
+    "step": "ui-format",
+    "exit": 0,
+    "elapsed_s": 1.0178377499687485
+  },
+  {
+    "step": "ui-tests",
+    "exit": 0,
+    "elapsed_s": 1.668761832988821
+  }
+]

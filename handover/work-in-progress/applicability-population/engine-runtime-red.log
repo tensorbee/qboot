@@ -1,0 +1,22 @@
+   Compiling qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1m 59s
+     Running tests/feature_assurance_classifications.rs (target/debug/deps/feature_assurance_classifications-bc8ed3e7f2db5415)
+
+running 1 test
+test population_inputs::every_original_surface_and_observed_registry_entry_is_bound_without_writes ... FAILED
+
+failures:
+
+---- population_inputs::every_original_surface_and_observed_registry_entry_is_bound_without_writes stdout ----
+
+thread 'population_inputs::every_original_surface_and_observed_registry_entry_is_bound_without_writes' (17930150) panicked at crates/qboot-core/tests/feature_assurance_classifications/population_inputs.rs:67:14:
+A pure complete-population inspection must exist.: Error("unknown variant `prepare_feature_applicability_population`, expected one of `check`, `recheck`, `reload`, `start_layer`, `run_round`, `set_answer`, `ingest_answers`, `close_interview`, `split`, `refine`, `close_story_interview`, `review_backlog`, `plan_sprint0`, `propose_sprint0`, `propose_feature_design`, `propose_feature_tasks`, `propose_feature_assurance`, `propose_feature_assurance_classifications`, `prepare_feature_assurance_surface`, `prepare_feature_guard_inputs`, `propose_feature_skill_applicability`, `propose_feature_guard_applicability`, `approve_sprint0`, `run_code_task`, `reorder_story`, `answer_category`, `resolve_escalation`, `cancel`, `playback`, `redraw`, `mark_diagram`, `reopen`, `draft`, `redraft`, `ask_finding`, `approval_gates`, `approve`, `reset_prompts`", line: 0, column: 0)
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    population_inputs::every_original_surface_and_observed_registry_entry_is_bound_without_writes
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 66 filtered out; finished in 20.78s
+
+error: test failed, to rerun pass `-p qboot-core --test feature_assurance_classifications`

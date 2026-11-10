@@ -1,0 +1,6 @@
+{
+  "path": "crates/qboot-core/src/feature_design/proposal/tasks/retained/assurance/proposal/classification.rs",
+  "before_sha256": "499c791d3ab35054c07e2b3f20576bf9cc3bc7d57831a3e6a849f15af11845c2",
+  "after_sha256": "c3bd398902d588fa5b26be6e75f9bb7e3317fd01a81a768377326d394e836dc4",
+  "change": "Restore every existing literal custom-reviewer requirement; same622-character equivalent guide, unchanged tests and original6000 limit. See staged semantic review and original67pass/1fail regression."
+}

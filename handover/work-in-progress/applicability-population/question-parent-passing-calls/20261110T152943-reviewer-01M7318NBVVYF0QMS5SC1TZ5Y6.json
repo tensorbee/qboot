@@ -1,0 +1,278 @@
+{
+  "call_id": "01M7318NBVVYF0QMS5SC1TZ5Y6",
+  "scope": "feature-design:STORY-001",
+  "role": "reviewer",
+  "schema": "review_findings",
+  "model": "qwen",
+  "base_url": "http://127.0.0.1:51302/v1",
+  "started_at": "2026-11-10T15:29:43.803233Z",
+  "status": "ok",
+  "error_code": null,
+  "attempts": [
+    {
+      "attempt": 1,
+      "request": {
+        "max_tokens": 4000,
+        "messages": [
+          {
+            "content": "You review one artifact through one lens. You did not write it and you owe it\nnothing. Someone will act on it without being able to ask questions.\n\nYour lens: testability.\nWhich statements or ACs could no test check?\n\nEvery finding must carry evidence that can be checked mechanically:\n- `excerpt`: words copied exactly from the artifact;\n- `contradiction`: an exact excerpt plus a second excerpt or the ID it conflicts with;\n- `missing_id`: an ID from the inputs that the artifact should cite or cover but does not;\n- `counterexample`: (code only) one complete test that the code should pass but does not;\n- `check`: the id of a deterministic check you expect to fail.\nA finding whose evidence cannot be found is thrown away, so do not guess.\n\nSeverity `blocking` = someone would build or ship the wrong thing. Use `fix` when the\nfix needs no new information and `question_for_user` when it needs a decision.\n`question_for_user` is a complete object with question, why, recommendation_reason, proposed_default and options. Never supply both a fix and a question in one finding.\nAn empty `findings` list is a valid, good answer.\nWhen reviewing operator questions, check that the alternatives answer the same\nsingle decision, do not repeat another question, and fit the current design layer.\nThe recommendation_reason must justify the exact recommended choice, rather than\nrepeat its impact. Vision asks about business intent and everyday constraints;\nimplementation choices belong in later layers unless already imposed by the owner.\nFor questions, check all choices and reasons as carefully as the question sentence.\nIf choosing one option also settles unrelated permissions, screens or sign-in,\nidentify the bundled decisions and request separate questions. Unexplained technical\nterms that prevent an ordinary owner from choosing are a usability issue, not a\npunctuation preference. Recommendations may suggest a tradeoff; they must not invent\nowner intent, declare extra features necessary, or treat a smaller scope as wrong.\nAn incomplete actor list is not a prohibition on other actors. Distinguish a missing\nfact from an actual contradiction. For contradiction evidence, both excerpts must\nbe exact input/artifact text, with your inference only in claim, never in against.\n\n\nWhen suggesting a corrected test expectation, derive the replacement from the\ncited contract again. Check arithmetic, units, byte boundaries and exact literal\ncharacters. A valid contradiction excerpt does not verify a suggested fix; do\nnot drop accents, normalize text or copy an earlier proposal without checking it.\n\nMake one contract-bound pass. Apply the exact stated predicates; do not invent\nextra requirements. Reconsider a resolved case only when you have a new concrete\ncounterexample. Report every evidenced finding. If none survives verification,\nemit the schema-valid empty findings object promptly. Do not list passing cases.\n\nDo not praise. Do not restate the artifact. Output one JSON object matching the\nschema. No other text.\n\n\nEvery question you ask the operator, including a contradiction, must offer two to\nsix concrete choices in plain English. `proposed_default` must exactly match one\nchoice. In `why`, explain what the decision affects. In `recommendation_reason`,\nexplain why you recommend that exact choice for this project. Ask for one decision at a time. The operator may always write their own\nanswer when none fits; do not include a fake \"Other\" option. A recommendation is\nnot approval and must never replace an unresolved operator decision. Raise\nambiguities rather than silently deciding new behaviour or policy.\nReview every proposed section shown in this unit. Whole-design units cover behaviour, interfaces, errors, state/data, boundaries, tests and source citations. A question-only unit covers just its named question; do not require absent draft sections. Source roles matter: an observed implementation or manifest cannot establish an approved contract or owner policy. A requirement mentioning an operation does not by itself approve every detail of its observed signature or behavior. Challenge universal claims such as all inputs, always, total, none and no errors: try a boundary case consistent with the actual approved text. Absence of a stated policy is unknown, not approval of the language default or current implementation. If a claim exceeds approved evidence, quote its exact candidate passage and explain the gap or concrete counter-scenario. Do not invent an opposite source quotation or decide new behavior. Ask a fully framed operator question when product policy is needed. Do not demand changes that are already settled by an exact approved source. Keep explanations below 180 characters where possible; preserve complete sentences and exact excerpts. Unsupported claims that an approved requirement mandates a public signature or policy are blocking correctness defects, not minor wording issues. A universal return/result claim that fails a compatible boundary case is also blocking even when another section acknowledges that case. Check numeric limits, empty/missing values and error paths when applicable. Report these as excerpt-supported gaps; do not fabricate an opposite requirement. A fix must remove the unsupported approval claim, bound the behaviour to what is established, or propose a complete owner question/upstream change for unsettled product policy. Observed code and general conventions cannot supply missing approval. Internal implementation choices may be proposed as choices; never relabel them approved facts. Report genuine defects only.",
+            "role": "system"
+          },
+          {
+            "content": "# Context\n\n## What the artifact must honour\n### Exact feature inputs\n{\n  \"acceptance_criteria\": [\n    {\n      \"id\": \"AC1\",\n      \"text\": \"The library is callable. [R-CON-001]\"\n    }\n  ],\n  \"approved_documents\": [\n    {\n      \"path\": \"docs/architecture.md\",\n      \"sha256\": \"b99ec513bf32cd690e002be995ce4c0993fb49568790736703369071349004c8\",\n      \"text\": \"<!-- qboot:doc layer=architecture version=1 -->\\n# Architecture\\n\\n## Containers\\nOne library exposes an arithmetic path. [R-CON-001]\\n\"\n    },\n    {\n      \"path\": \"docs/contracts/arithmetic.md\",\n      \"sha256\": \"baf4e67848dab54eae4a1e788c8b9438b581eadec970bf5fc3f442ad4c27fdcb\",\n      \"text\": \"<!-- qboot:doc layer=contracts version=1 -->\\n# Arithmetic contract\\n\\n## Interface\\n```rust\\npub fn add(a: i32, b: i32) -> i32;\\n```\\n\\n## Behaviour\\nReturn the exact mathematical sum when it fits in i32. When the sum is outside that range, panic if Rust overflow checks are enabled and wrap if they are disabled. The function is stateless, performs no I/O and returns no error value. No additional public function is required. [R-CON-001]\\n\"\n    }\n  ],\n  \"approved_story\": \"<!-- qboot:story id=STORY-001 epic=E-001 status=ready -->\\n# STORY-001 Connect the library\\n\\n## Acceptance criteria\\n- AC1 The library is callable. [R-CON-001]\\n## Screens\\n## Test list\\n## Out of scope\\n## Open questions\\n## Tasks\\n\",\n  \"approved_versions\": {\n    \"architecture\": \"sha256:b328445dfa494fb4ca4a2215c39fb50fefa92196e55a8ec5d4ee5af82b96ac2d\",\n    \"backlog\": \"sha256:a158a5a0d464c0dba9d9b2bdc84f76bd48c1f567f7f21b49e88d10a90b8d6303\",\n    \"contracts\": \"sha256:e55eb57b4c97b5441ace68510d462f1b9ce314ffdaf8ca83ec3c4833e06bd1a2\",\n    \"vision\": \"sha256:ee1f372065b43b7b41ec7a4139da3e2047120fdd6145600984686bc6e9ed7a01\"\n  },\n  \"assurance_registries\": [\n    {\n      \"classification\": \"unclassified\",\n      \"evidence\": \"No applicability or execution result is established by reading this registry.\",\n      \"path\": \".qboot/skills/registry.toml\",\n      \"text\": \"version = 1\\n\\n[[skills]]\\nid = \\\"rust-boundary\\\"\\npath = \\\".qboot/skills/rust.md\\\"\\nsha256 = \\\"756472fda400e223b687505584ba4ad7c54f990e4588852f4400cd58f1cd5f7c\\\"\\ntechnology = \\\"rust\\\"\\ntraces = [\\\"R-CON-001\\\"]\\n\"\n    },\n    {\n      \"classification\": \"unclassified\",\n      \"evidence\": \"No applicability or execution result is established by reading this registry.\",\n      \"path\": \".qboot/guards/registry.toml\",\n      \"text\": \"version = 1\\n\\n[[guards]]\\ncommand = [\\\"python3\\\", \\\"scripts/arithmetic_guard.py\\\", \\\"@subjects\\\"]\\ndomains = [\\\"quality\\\"]\\nid = \\\"arithmetic-contract\\\"\\nnegative_inputs = [\\\"fixtures/guard/negative.txt\\\"]\\npositive_inputs = [\\\"fixtures/guard/positive.txt\\\"]\\npurpose = \\\"Check the approved arithmetic contract.\\\"\\nself_test = [\\\"python3\\\", \\\"scripts/arithmetic_guard.py\\\", \\\"--self-test\\\"]\\nsubjects = [\\\"src/lib.rs\\\"]\\ntraces = [\\\"R-CON-001\\\"]\\ntrigger_inputs = [\\\"docs/contracts/arithmetic.md\\\"]\\n\\n[[guards.checker_files]]\\npath = \\\"scripts/arithmetic_guard.py\\\"\\nsha256 = \\\"06e8d230d144c2be08ab9c20734efc0e8e00ab9c708aaf3456e66336451e1d28\\\"\\n\"\n    }\n  ],\n  \"canonical_questions\": [],\n  \"guidance\": [\n    {\n      \"path\": \"CONVENTIONS.md\",\n      \"text\": \"Use Rust integration tests and the exact contract signatures.\\n\"\n    },\n    {\n      \"path\": \"scripts/check.sh\",\n      \"text\": \"#!/bin/sh\\nset -eu\\ncargo test\\n\"\n    }\n  ],\n  \"manifest_declarations\": [\n    {\n      \"path\": \"Cargo.toml\",\n      \"text\": \"[package]\\nname='sample'\\nversion='0.1.0'\\nedition='2024'\\n[workspace]\\n\"\n    }\n  ],\n  \"project_name\": \"sample\",\n  \"protocol\": \"qboot-feature-design-inputs-v1\",\n  \"question_provenance\": \"Canonical rows only; not original operator submissions or typed-answer receipts.\",\n  \"repository_inventory\": [\n    \"CONVENTIONS.md\",\n    \"Cargo.toml\",\n    \"fixtures/guard/negative.txt\",\n    \"fixtures/guard/positive.txt\",\n    \"qboot.toml\",\n    \"scripts/arithmetic_guard.py\",\n    \"scripts/check.sh\",\n    \"src/lib.rs\"\n  ],\n  \"repository_sources\": [\n    {\n      \"path\": \"scripts/arithmetic_guard.py\",\n      \"text\": \"# Observed fixture checker; not executed or qualified by inspection.\\n\"\n    },\n    {\n      \"path\": \"src/lib.rs\",\n      \"text\": \"pub fn add(a: i32, b: i32) -> i32 { a + b }\\n\"\n    }\n  ],\n  \"requirements\": [\n    {\n      \"created\": \"2026-10-24T09:00:00Z\",\n      \"id\": \"R-CON-001\",\n      \"layer\": \"contracts\",\n      \"sources\": [],\n      \"status\": \"active\",\n      \"superseded_by\": \"\",\n      \"text\": \"add returns the arithmetic sum when it fits in i32; otherwise it follows the approved overflow-check policy.\"\n    }\n  ],\n  \"scope\": \"Inputs for a proposed LLD. Repository text is observed, not proof of working or verified code. Uninspected paths and unclassified assurance remain unresolved. Existing task references are history, not newly generated microtasks. No design approval or execution authority is granted.\",\n  \"sources\": [\n    {\n      \"path\": \"backlog/stories/STORY-001.md\",\n      \"role\": \"approved story\",\n      \"sha256\": \"f83ef827f2738667286e8433cf1b5abede11478e1425361422894bd55b6a2bbd\"\n    },\n    {\n      \"path\": \"docs/requirements.toml\",\n      \"role\": \"canonical requirement store\",\n      \"sha256\": \"960cef97b420233af66d65c3262b844351242e7c49146b3e1b473a03b791b25e\"\n    },\n    {\n      \"path\": \"docs/assumptions.toml\",\n      \"role\": \"canonical assumption store\",\n      \"sha256\": \"fd91808252ed549ca43966106a64f58162ce2a43a74f94362950d4bd9a16282b\"\n    },\n    {\n      \"path\": \"docs/questions.toml\",\n      \"role\": \"canonical question rows, not raw answer submissions\",\n      \"sha256\": \"504128c5f3980b1a73d72c9cd9956c2775ccd044052f51dd966f5d1b832f51a4\"\n    },\n    {\n      \"path\": \"docs/architecture.md\",\n      \"role\": \"approved design document\",\n      \"sha256\": \"b99ec513bf32cd690e002be995ce4c0993fb49568790736703369071349004c8\"\n    },\n    {\n      \"path\": \"docs/contracts/arithmetic.md\",\n      \"role\": \"approved design document\",\n      \"sha256\": \"baf4e67848dab54eae4a1e788c8b9438b581eadec970bf5fc3f442ad4c27fdcb\"\n    },\n    {\n      \"path\": \"Cargo.toml\",\n      \"role\": \"observed manifest declarations, not resolved dependency facts\",\n      \"sha256\": \"31acb3342bbd2f4dd0afab85f83c3302fc0216db0038273a09cd0ac33889e3b2\"\n    },\n    {\n      \"path\": \"package.json\",\n      \"role\": \"observed manifest declarations, not resolved dependency facts\",\n      \"sha256\": null\n    },\n    {\n      \"path\": \"pyproject.toml\",\n      \"role\": \"observed manifest declarations, not resolved dependency facts\",\n      \"sha256\": null\n    },\n    {\n      \"path\": \"go.mod\",\n      \"role\": \"observed manifest declarations, not resolved dependency facts\",\n      \"sha256\": null\n    },\n    {\n      \"path\": \"CONVENTIONS.md\",\n      \"role\": \"project guidance, not new product approval\",\n      \"sha256\": \"9c2f9fdcd03594c3c480e741c7b0311d8d172f46e92523fc91de53fdc6611c65\"\n    },\n    {\n      \"path\": \"lessons.md\",\n      \"role\": \"project guidance, not new product approval\",\n      \"sha256\": null\n    },\n    {\n      \"path\": \"scripts/check.sh\",\n      \"role\": \"project guidance, not new product approval\",\n      \"sha256\": \"c34927a1ef2fe87b446aba740916715a11db2444b799d30f84ecef7d91b6b117\"\n    },\n    {\n      \"path\": \".qboot/skills/registry.toml\",\n      \"role\": \"unclassified assurance registry, not guard execution evidence\",\n      \"sha256\": \"48a3bbe8c74c4038ad5725a3074617438aecd42a4446ff33977152f5e51ea393\"\n    },\n    {\n      \"path\": \".qboot/guards/registry.toml\",\n      \"role\": \"unclassified assurance registry, not guard execution evidence\",\n      \"sha256\": \"24ca40d25b64e460e6144cc10656dbbe2338ff3129ebb1b95b8f0a7b130d147f\"\n    },\n    {\n      \"path\": \"scripts/arithmetic_guard.py\",\n      \"role\": \"observed repository source, not verified implementation\",\n      \"sha256\": \"06e8d230d144c2be08ab9c20734efc0e8e00ab9c708aaf3456e66336451e1d28\"\n    },\n    {\n      \"path\": \"src/lib.rs\",\n      \"role\": \"observed repository source, not verified implementation\",\n      \"sha256\": \"a33db20869249b28af01c8e0cde00b70a603f5aa4bb715aae2044b84dbdd9c8e\"\n    }\n  ],\n  \"story_id\": \"STORY-001\",\n  \"unconfirmed_assumptions\": [],\n  \"uninspected_repository_paths\": [\n    \"fixtures/guard/negative.txt\",\n    \"fixtures/guard/positive.txt\"\n  ]\n}\n\n## Artifact to review\n# Proposed feature design; not approved\n\n## interfaces\nThe public interface is `pub fn add(a: i32, b: i32) -> i32;` as defined in `docs/contracts/arithmetic.md`. No additional public functions are required. The function is stateless, performs no I/O, and returns no error value.\n\n## boundaries\nThe function operates within the `i32` range. Boundary cases include sums that fit in `i32` and sums that exceed it. The overflow policy is determined by the Rust compiler's overflow-check setting.\n\n## state_data\nNo persistent state or data storage is involved. The function is stateless and operates solely on its input arguments.\n\n## citations\n[{\"basis\":\"approved\",\"path\":\"docs/contracts/arithmetic.md\",\"quote\":\"pub fn add(a: i32, b: i32) -> i32;\",\"sha256\":\"baf4e67848dab54eae4a1e788c8b9438b581eadec970bf5fc3f442ad4c27fdcb\"},{\"basis\":\"approved\",\"path\":\"docs/contracts/arithmetic.md\",\"quote\":\"Return the exact mathematical sum when it fits in i32. When the sum is outside that range, panic if Rust overflow checks are enabled and wrap if they are disabled.\",\"sha256\":\"baf4e67848dab54eae4a1e788c8b9438b581eadec970bf5fc3f442ad4c27fdcb\"},{\"basis\":\"observed\",\"path\":\"CONVENTIONS.md\",\"quote\":\"Use Rust integration tests and the exact contract signatures.\",\"sha256\":\"9c2f9fdcd03594c3c480e741c7b0311d8d172f46e92523fc91de53fdc6611c65\"},{\"basis\":\"observed\",\"path\":\"src/lib.rs\",\"quote\":\"pub fn add(a: i32, b: i32) -> i32 { a + b }\",\"sha256\":\"a33db20869249b28af01c8e0cde00b70a603f5aa4bb715aae2044b84dbdd9c8e\"}]\n\n## summary\nExpose the approved `add` function as a callable library entry point.\n\n## dependency_notes\nThe library depends on the Rust standard library for basic arithmetic and overflow-check behaviour. No external dependencies are declared in `Cargo.toml`.\n\n## behaviour\n[{\"covers\":[\"AC1\"],\"text\":\"The library exposes a public function `add` that accepts two `i32` arguments and returns their sum as an `i32`.\",\"traces\":[\"R-CON-001\"]},{\"covers\":[\"AC1\"],\"text\":\"When the sum fits in `i32`, the function returns the exact mathematical sum.\",\"traces\":[\"R-CON-001\"]},{\"covers\":[\"AC1\"],\"text\":\"When the sum is outside the `i32` range, the function panics if Rust overflow checks are enabled and wraps if they are disabled.\",\"traces\":[\"R-CON-001\"]}]\n\n## questions\n[]\n\n## assurance_notes\nThe assurance registries at `.qboot/skills/registry.toml` and `.qboot/guards/registry.toml` are unclassified and contain no skills or guards. No applicability or execution results are established. Coverage is not claimed.\n\n## errors\nNo error values are returned. Overflow behaviour is governed by Rust's overflow-check policy: panic when enabled, wrap when disabled. No custom error types are introduced.\n\n## upstream_changes\n[]\n\n## story_id\nSTORY-001\n\n## test_intentions\n[{\"covers\":[\"AC1\"],\"given\":\"Two `i32` values whose sum fits in `i32`.\",\"name\":\"add_in_range\",\"then\":\"The function returns the exact mathematical sum.\",\"when\":\"`add` is called with these values.\"},{\"covers\":[\"AC1\"],\"given\":\"Two `i32` values whose sum exceeds the `i32` range, and Rust overflow checks are enabled.\",\"name\":\"add_overflow_panic\",\"then\":\"The function panics.\",\"when\":\"`add` is called with these values.\"},{\"covers\":[\"AC1\"],\"given\":\"Two `i32` values whose sum exceeds the `i32` range, and Rust overflow checks are disabled.\",\"name\":\"add_overflow_wrap\",\"then\":\"The function returns the wrapped sum.\",\"when\":\"`add` is called with these values.\"}]\n\n# Task\nReview this feature LLD proposal and its unanswered operator questions of \"sample\" for testability.\n",
+            "role": "user"
+          }
+        ],
+        "model": "qwen",
+        "response_format": {
+          "json_schema": {
+            "name": "review_findings",
+            "schema": {
+              "additionalProperties": false,
+              "properties": {
+                "findings": {
+                  "items": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "claim": {
+                        "maxLength": 300,
+                        "minLength": 1,
+                        "type": "string"
+                      },
+                      "evidence": {
+                        "anyOf": [
+                          {
+                            "additionalProperties": false,
+                            "properties": {
+                              "doc": {
+                                "maxLength": 120,
+                                "type": "string"
+                              },
+                              "excerpt": {
+                                "description": "Exact words from the artifact.",
+                                "maxLength": 200,
+                                "type": "string"
+                              },
+                              "kind": {
+                                "const": "excerpt"
+                              }
+                            },
+                            "required": [
+                              "kind",
+                              "doc",
+                              "excerpt"
+                            ],
+                            "type": "object"
+                          },
+                          {
+                            "additionalProperties": false,
+                            "properties": {
+                              "against": {
+                                "description": "A second exact excerpt from the artifact, or an ID it conflicts with.",
+                                "maxLength": 200,
+                                "type": "string"
+                              },
+                              "excerpt": {
+                                "maxLength": 200,
+                                "type": "string"
+                              },
+                              "kind": {
+                                "const": "contradiction"
+                              }
+                            },
+                            "required": [
+                              "kind",
+                              "excerpt",
+                              "against"
+                            ],
+                            "type": "object"
+                          },
+                          {
+                            "additionalProperties": false,
+                            "properties": {
+                              "id": {
+                                "description": "What review evidence may cite (spec/15 §5): a trace id, a story acceptance criterion (STORY-NNN/AC1), or a state transition (transition:<diagram>/<id>).",
+                                "pattern": "^(R-(VIS|ARC|CON|BLG|STY)-[0-9]{3}|A-((VIS|ARC|CON|BLG|STY)-[0-9]{3}|INTAKE-I[0-9]{1,2})|ADR-[0-9]{4}|STORY-[0-9]{3}/AC[0-9]{1,2}|transition:[a-z][a-z0-9-]{0,47}/[a-z][a-z0-9_-]{0,31})$",
+                                "type": "string"
+                              },
+                              "kind": {
+                                "const": "missing_id"
+                              }
+                            },
+                            "required": [
+                              "kind",
+                              "id"
+                            ],
+                            "type": "object"
+                          },
+                          {
+                            "additionalProperties": false,
+                            "properties": {
+                              "covers": {
+                                "description": "What review evidence may cite (spec/15 §5): a trace id, a story acceptance criterion (STORY-NNN/AC1), or a state transition (transition:<diagram>/<id>).",
+                                "pattern": "^(R-(VIS|ARC|CON|BLG|STY)-[0-9]{3}|A-((VIS|ARC|CON|BLG|STY)-[0-9]{3}|INTAKE-I[0-9]{1,2})|ADR-[0-9]{4}|STORY-[0-9]{3}/AC[0-9]{1,2}|transition:[a-z][a-z0-9-]{0,47}/[a-z][a-z0-9_-]{0,31})$",
+                                "type": "string"
+                              },
+                              "kind": {
+                                "const": "counterexample"
+                              },
+                              "test_code": {
+                                "description": "One test in the project's test framework that the artifact should pass but does not.",
+                                "maxLength": 4000,
+                                "type": "string"
+                              },
+                              "test_name": {
+                                "pattern": "^[A-Za-z_][A-Za-z0-9_]{2,80}$",
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "kind",
+                              "test_name",
+                              "test_code"
+                            ],
+                            "type": "object"
+                          },
+                          {
+                            "additionalProperties": false,
+                            "properties": {
+                              "check": {
+                                "description": "A deterministic check id, e.g. G5 or lint.",
+                                "maxLength": 40,
+                                "type": "string"
+                              },
+                              "kind": {
+                                "const": "check"
+                              }
+                            },
+                            "required": [
+                              "kind",
+                              "check"
+                            ],
+                            "type": "object"
+                          }
+                        ]
+                      },
+                      "fix": {
+                        "maxLength": 300,
+                        "type": "string"
+                      },
+                      "question_for_user": {
+                        "additionalProperties": false,
+                        "properties": {
+                          "options": {
+                            "items": {
+                              "maxLength": 300,
+                              "minLength": 1,
+                              "type": "string"
+                            },
+                            "maxItems": 6,
+                            "minItems": 2,
+                            "type": "array",
+                            "uniqueItems": true
+                          },
+                          "proposed_default": {
+                            "description": "Exactly one offered option; never an answer until the operator submits it.",
+                            "maxLength": 300,
+                            "minLength": 1,
+                            "type": "string"
+                          },
+                          "question": {
+                            "maxLength": 300,
+                            "minLength": 1,
+                            "type": "string"
+                          },
+                          "recommendation_reason": {
+                            "description": "Why this exact offered choice is recommended for this project, in plain English. This is separate from the decision impact.",
+                            "maxLength": 300,
+                            "minLength": 1,
+                            "type": "string"
+                          },
+                          "why": {
+                            "description": "What this decision changes or unblocks, in plain English.",
+                            "maxLength": 300,
+                            "minLength": 1,
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "question",
+                          "why",
+                          "proposed_default",
+                          "options",
+                          "recommendation_reason"
+                        ],
+                        "type": "object"
+                      },
+                      "severity": {
+                        "enum": [
+                          "blocking",
+                          "major",
+                          "minor"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "severity",
+                      "claim",
+                      "evidence"
+                    ],
+                    "type": "object"
+                  },
+                  "maxItems": 20,
+                  "type": "array"
+                },
+                "lens": {
+                  "enum": [
+                    "faithfulness",
+                    "contradiction",
+                    "gaps",
+                    "ambiguity",
+                    "testability",
+                    "edge_cases",
+                    "spec_conformance",
+                    "interface_consistency",
+                    "scope",
+                    "completeness",
+                    "prose"
+                  ]
+                }
+              },
+              "required": [
+                "lens",
+                "findings"
+              ],
+              "title": "Reviewer output: findings for one lens, each with checkable evidence (spec/15 §5)",
+              "type": "object"
+            },
+            "strict": true
+          },
+          "type": "json_schema"
+        },
+        "stream": true,
+        "stream_options": {
+          "include_usage": true
+        },
+        "temperature": 0.6000000238418579,
+        "top_p": 0.8999999761581421
+      },
+      "raw": "{\"findings\":[],\"lens\":\"testability\"}",
+      "reasoning": "",
+      "error_code": null,
+      "error": null,
+      "issues": [],
+      "first_token_ms": 0,
+      "total_ms": 1,
+      "usage": {
+        "prompt_tokens": 4312,
+        "completion_tokens": 9,
+        "estimated": false
+      }
+    }
+  ],
+  "parsed": {
+    "findings": [],
+    "lens": "testability"
+  },
+  "total_ms": 1
+}

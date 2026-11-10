@@ -1,0 +1,31 @@
+{
+  "question_checks": [
+    {
+      "question_path": "/questions/0",
+      "primary_axis": "Who may change the library code?",
+      "options": [
+        {
+          "index": 0,
+          "primary_answer": [
+            "Project developers"
+          ],
+          "extra_commitments": []
+        },
+        {
+          "index": 1,
+          "primary_answer": [
+            "Project developers"
+          ],
+          "extra_commitments": [
+            {
+              "excerpt": "approve releases",
+              "decision": "Option 1 adds the specific permission to approve releases, which is an additional decision beyond the primary axis of who may change the code."
+            }
+          ]
+        }
+      ],
+      "ruling": "pass",
+      "explanation": "The question asks who may change the library code. Both options identify 'Project developers' as the responsible group. Option 0 limits the scope to code editing. Option 1 includes code editing and adds release approval. The primary answer for both is 'Project developers'. The difference is an extra"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "baseline": "809687b",
+  "file": "app/src/ipc/bindings.gen.ts",
+  "sha256": "55e8b0a3caffd22fe29aaee5f219b498734089024f55c5ec5d02fdcaba1cbc61",
+  "exact_added_variants": [
+    "{ \"type\": \"prepare_feature_applicability_population\", story: string, designRunId: string, designHash: string, tasksRunId: string, tasksHash: string, classificationsRunId: string, classificationsHash: string, unitLimit: number, } | ",
+    "{ \"type\": \"feature_applicability_population_prepared\", story: string, bodyJson: string, populationHash: string, unitCount: number, unitLimit: number, } | "
+  ],
+  "every_other_binding_byte_identical": true,
+  "ui_action_exposed": false
+}

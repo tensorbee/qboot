@@ -1,0 +1,8 @@
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.23s
+     Running unittests src/lib.rs (target/debug/deps/qboot_core-90d3b710662d5a01)
+
+running 1 test
+test conduct::feature::population::tests::population_inspection_preserves_a_known_catalogue_authority_anchor ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 589 filtered out; finished in 0.02s
+

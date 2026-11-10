@@ -1,0 +1,23 @@
+[
+  {
+    "file": "clipped-projection.actual.json",
+    "sha256": "a21c57b9249555b1e4797565e49ebb9f0f27e97f7f2bffb938b211ef17721d92",
+    "source": "handover/research/qwen-population-question-coupled-20261110/project/.qboot/log/calls/20261110T170814-assurance-question-projector-01M736X1VY6WJJ8T0E8A2QNTR5.json",
+    "call_id": "01M736X1VY6WJJ8T0E8A2QNTR5",
+    "scope": "Exact first actual response, not normalized or corrected."
+  },
+  {
+    "file": "reversed-evidence.actual.json",
+    "sha256": "6ce9d2cd5a7df77838dffea254be6aaffa220255701c62e2c38d0a00edf0428a",
+    "source": "handover/research/qwen-population-question-positive-20261110/project/.qboot/log/calls/20261110T170725-assurance-classification-question-reviewer-01M736VHGSDX99R0WTHJJ9TD6T.json",
+    "call_id": "01M736VHGSDX99R0WTHJJ9TD6T",
+    "scope": "Exact first actual response, not normalized or corrected."
+  },
+  {
+    "file": "ineligible-missing-id.actual.json",
+    "sha256": "f963d1b39946e74c25d497c78ccc3f8cadefa17a5a197160d8e36587992dbc7f",
+    "source": "handover/research/qwen-population-question-coupled-20261110/project/.qboot/log/calls/20261110T170843-assurance-classification-question-reviewer-01M736XY8192Q41BD7CW82MW65.json",
+    "call_id": "01M736XY8192Q41BD7CW82MW65",
+    "scope": "Exact first actual response, not normalized or corrected."
+  }
+]

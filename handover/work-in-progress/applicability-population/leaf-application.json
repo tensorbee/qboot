@@ -1,0 +1,8 @@
+{
+  "path": "crates/qboot-core/src/feature_design/proposal/tasks/retained/assurance/proposal/classification/population/indexes.rs",
+  "old_sha256": "0a7ada81af1a089e301fda8d68a3fc15fc30dfd2c3eb8efa27135a55a96702e6",
+  "new_sha256": "aab4bd1ff3fc1bd2f91a929b6e68793f4219ce966e14f59c637afef94c7120a6",
+  "raw_model_sha256": "8d369cfba65a463b79a800f9a1f7658c89a76eaddcc0f98e85e39f9fb1d59eb3",
+  "change": "Exact rustfmt-only copy of the actual reviewed Qwen output.",
+  "production_module": "Still cfg(test); full population capability pending."
+}

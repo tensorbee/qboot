@@ -1,0 +1,38 @@
+{
+  "scope": "Independent audit after the initial wrapper rejected the incorrectly named generated binding path. Initial failure/source verification remains unchanged.",
+  "initial_wrapper_results": [
+    {
+      "step": "prepare-debug-extractor",
+      "exit": 0,
+      "elapsed_s": 47.96663512499072
+    },
+    {
+      "step": "bindings-generate",
+      "exit": 0,
+      "elapsed_s": 389.3649138339679
+    },
+    {
+      "step": "fixture-audit",
+      "exit": 0,
+      "elapsed_s": 0.35053887497633696
+    }
+  ],
+  "actual_changed_paths": [
+    "app/src/ipc/bindings.gen.ts",
+    "app/src/ipc/fixtures.gen.ts"
+  ],
+  "all_other_source_inputs_unchanged": true,
+  "changes": [
+    {
+      "path": "app/src/ipc/bindings.gen.ts",
+      "before_sha256": "89162a6013a7165c5b35982f5d2291acddce13eca498a9446fef7e4a73420495",
+      "after_sha256": "55e8b0a3caffd22fe29aaee5f219b498734089024f55c5ec5d02fdcaba1cbc61"
+    },
+    {
+      "path": "app/src/ipc/fixtures.gen.ts",
+      "before_sha256": "53958df827fd097d7e9e80af41c06031814d925af5127a576df95d734c0bf55d",
+      "after_sha256": "89bf73a9326a4c81a93afd51f080ecd8e5a5583599dd7a7117d187e9693d8507"
+    }
+  ],
+  "correct_generated_binding_filename": "app/src/ipc/bindings.gen.ts"
+}

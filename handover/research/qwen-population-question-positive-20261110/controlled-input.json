@@ -1,0 +1,64 @@
+{
+  "source": "handover/work-in-progress/applicability-population/question-parent-passing-calls/record.json",
+  "source_sha256": "4af91787c72afe274d057474292c975ea624e4992dc58518e6fbec12913ca959",
+  "scope": "Controlled classification and original question fixture, NOT a fresh Qwen author/classifier or a manual target-code repair. Whole critics and unchanged classification repair are controlled fixtures. Only projection/prose question roles are fresh.",
+  "candidate": {
+    "questions": [
+      {
+        "options": [
+          "Another local program",
+          "A web service"
+        ],
+        "proposed_default": "Another local program",
+        "question": "Who will call the library?",
+        "recommendation_reason": "This fits the observed local library without adding a service.",
+        "why": "This determines how the library is connected."
+      }
+    ],
+    "story_id": "STORY-001",
+    "surfaces": [
+      {
+        "citations": [
+          {
+            "basis": "approved",
+            "path": "docs/contracts/arithmetic.md",
+            "quote": "pub fn add(a: i32, b: i32) -> i32;",
+            "sha256": "baf4e67848dab54eae4a1e788c8b9438b581eadec970bf5fc3f442ad4c27fdcb"
+          }
+        ],
+        "domains": [
+          "unknown"
+        ],
+        "path": "src/lib.rs",
+        "question_refs": [
+          0
+        ],
+        "reason": "This pure arithmetic surface must preserve the approved contract.",
+        "task_key": "tmp:001",
+        "traces": [
+          "R-CON-001"
+        ]
+      },
+      {
+        "citations": [
+          {
+            "basis": "approved",
+            "path": "docs/contracts/arithmetic.md",
+            "quote": "pub fn add(a: i32, b: i32) -> i32;",
+            "sha256": "baf4e67848dab54eae4a1e788c8b9438b581eadec970bf5fc3f442ad4c27fdcb"
+          }
+        ],
+        "domains": [
+          "quality"
+        ],
+        "path": "tests/arithmetic.rs",
+        "question_refs": [],
+        "reason": "This test surface checks the approved arithmetic behaviour.",
+        "task_key": "tmp:001",
+        "traces": [
+          "R-CON-001"
+        ]
+      }
+    ]
+  }
+}

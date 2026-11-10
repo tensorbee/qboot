@@ -1,0 +1,13 @@
+{
+  "owner": "qboot population-index frozen external Rust tests",
+  "path": "/private/tmp/qboot-population-leaf-qa-aytdz8wg",
+  "removed": true,
+  "ordinary_bytes_removed": 1315128,
+  "physical_reclaim": "Unmeasured",
+  "compiled_binary": {
+    "path": "/private/tmp/qboot-population-leaf-qa-aytdz8wg/leaf-tests",
+    "exists": true,
+    "sha256": "69f39cbff19dd350bdd7a4649a6570fd52c540c4445aa0ca99e82a93fa4e423f",
+    "bytes": 1315128
+  }
+}

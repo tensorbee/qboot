@@ -1,0 +1,9 @@
+{
+  "path": "/private/tmp/qboot-population-leaf-faults-cz1_hedl",
+  "owner": "qboot population leaf source-fault binaries",
+  "removed": true,
+  "ordinary_bytes_removed": 3922704,
+  "physical_reclaim": "Unmeasured",
+  "source_restored": true,
+  "tests_unchanged": true
+}

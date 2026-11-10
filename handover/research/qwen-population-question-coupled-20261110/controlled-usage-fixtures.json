@@ -1,0 +1,23 @@
+{
+  "scope": "SYNTHETIC fixture counts borrowed from historical guard calls solely for controlled classifier/whole-critic/unchanged-repair responses; NOT new request measurements or actual new Qwen outputs. Independent complete native request estimates still apply. Fresh question-call usage is measured by the actual local server.",
+  "sources": {
+    "assurance-guard-planner": {
+      "source": "handover/research/qwen-live-guard-applicability-scoped-review-20261110/project/.qboot/log/calls/20261110T014139-assurance-guard-planner-01M71HWD6VZW721NV3KFMEDV70.json",
+      "sha256": "97aca76ffee939a848460e19dd27ead1ab6a6a2ca6e12daec685cab18257a529",
+      "usage": {
+        "prompt_tokens": 4103,
+        "completion_tokens": 402,
+        "estimated": false
+      }
+    },
+    "assurance-guard-reviewer": {
+      "source": "handover/research/qwen-live-guard-applicability-scoped-review-20261110/project/.qboot/log/calls/20261110T014153-assurance-guard-reviewer-01M71HWV7VN0NYD8XN22G4M1ZP.json",
+      "sha256": "b9e1adf5c6121b547e66dc58a738287a9e9f308c029aad6d98e2deede5af7deb",
+      "usage": {
+        "prompt_tokens": 4457,
+        "completion_tokens": 21,
+        "estimated": false
+      }
+    }
+  }
+}

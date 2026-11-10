@@ -5,10 +5,10 @@ use super::*;
 mod classification;
 mod retained;
 pub use classification::{
-    AssuranceClassificationProposal, GuardApplicabilityInputs, GuardApplicabilityProposal,
-    GuardFocusInputs, RetainedClassifications, RetainedGuardApplicability,
-    RetainedSkillApplicability, SkillApplicabilityInputs, SkillApplicabilityProposal,
-    SurfaceAssuranceInputs,
+    ApplicabilityPopulation, AssuranceClassificationProposal, GuardApplicabilityInputs,
+    GuardApplicabilityProposal, GuardFocusInputs, RetainedClassifications,
+    RetainedGuardApplicability, RetainedSkillApplicability, SkillApplicabilityInputs,
+    SkillApplicabilityProposal, SurfaceAssuranceInputs,
 };
 pub use retained::RetainedAssurance;
 const LENSES: &[&str] = &["faithfulness", "gaps", "scope", "testability", "prose"];

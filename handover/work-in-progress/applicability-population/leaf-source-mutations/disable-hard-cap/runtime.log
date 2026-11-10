@@ -1,0 +1,22 @@
+
+running 5 tests
+test population::index_tests::count_overflow_is_an_error_even_before_an_empty_surface_shortcut ... ok
+test population::index_tests::both_families_appear_once_in_the_exact_surface_order ... ok
+test population::index_tests::a_registry_family_never_depends_on_the_other_being_present ... ok
+test population::index_tests::empty_population_does_not_iterate_large_counts_or_allocate_output ... ok
+test population::index_tests::hard_and_lower_limits_refuse_the_whole_population_without_truncation ... FAILED
+
+failures:
+
+---- population::index_tests::hard_and_lower_limits_refuse_the_whole_population_without_truncation stdout ----
+
+thread 'population::index_tests::hard_and_lower_limits_refuse_the_whole_population_without_truncation' (17891534) panicked at /Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core/src/feature_design/proposal/tasks/retained/assurance/proposal/classification/population/index_tests.rs:39:5:
+assertion failed: enumerate(1, 4097, 0, usize::MAX).is_err()
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    population::index_tests::hard_and_lower_limits_refuse_the_whole_population_without_truncation
+
+test result: FAILED. 4 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

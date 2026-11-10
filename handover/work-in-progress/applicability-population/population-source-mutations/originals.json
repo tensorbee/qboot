@@ -1,0 +1,17 @@
+[
+  {
+    "path": "crates/qboot-core/src/feature_design/proposal/tasks/retained/assurance/proposal/classification/population.rs",
+    "backup": "original-population.rs",
+    "sha256": "ae2c229755f3b601ce3380e5b5a17065415603813f126fd55536b9c3354bcf66"
+  },
+  {
+    "path": "crates/qboot-core/src/feature_design/proposal/tasks/retained/assurance/proposal/classification/population/packet.rs",
+    "backup": "original-packet.rs",
+    "sha256": "5c3c4e867fac21159e43a8fe861762873ab61a2e8e846e9c622ce5013150ec93"
+  },
+  {
+    "path": "crates/qboot-core/src/feature_design/proposal/tasks/retained/assurance/proposal/classification/surface.rs",
+    "backup": "original-surface.rs",
+    "sha256": "b3cce6a2c0bbac44d5bca5e22f6eee4b54dee39cd32f28ffeffbafacb7b5450d"
+  }
+]

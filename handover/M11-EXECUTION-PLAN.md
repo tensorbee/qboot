@@ -1,5 +1,39 @@
 # Expanded M11 implementation sequence
 
+## Complete applicability population checkpoint — 10 November
+
+The read-only Engine inspection derives every original planned-file × observed
+skill/guard pair and binds complete original task, classification and registry
+values. It performs no model call, recovery, permission repair, ID allocation or
+project write, and grants no review/proof/approval/execution authority. Twelve Qwen
+coding helpers are accepted; the new enumerator is its first actual output with
+rustfmt only, five frozen controls and three actual source faults. Four production
+population/freshness/byte faults are caught and restore exactly.
+
+All 68 classification controls pass across 55 completed before a supervisor timeout
+and 13 completed on identical source. Leaf/surface/catalogue, strict core lint,
+format/schema/dispatcher/bindings, 45-export fixture audit and 61 UI tests pass.
+All 20 Sources browser checks pass after 11 PNGs/22 hash-label bands were reviewed;
+assertions, masks and tolerances stay unchanged. 998 source inputs match their
+validation versions apart from the explicitly reviewed final PNG updates.
+
+Complete live Qwen question review FAILS qualification. Across four actual fresh
+HTTP calls, the coupled projection gives correct same-actor/extra-permission facts
+but an inconsistent pass and clipped prose. Both separate prose critics return
+invalid evidence; original retries stop before HTTP at 6163/6070 > 6000. Both drafts
+remain unreviewed. Each case retains 664 matching inputs and releases its model.
+Historical parents/controlled classifier and whole critics are fixtures, not fresh
+author or whole-feature qualification. All failures remain preserved.
+
+See [unit evidence](work-in-progress/applicability-population/README.md).
+Next: immutable compiled-policy hashing only, guarded question-review completion/
+source scope/bounded corrections, then full applicability composition and remaining
+proof, plans/execution, knowledge and sprint lifecycle work. M11 is open; production
+generation/typed activation is off; SMTP pilot stopped; no owner decision pending.
+Last full CI/native source remains 331fa32. Local commits are authorized; no push,
+merge, tag or refreshed bundle. Owned QA removed 26,236,071 ordinary bytes (physical
+reclaim unmeasured); other-project resources and the active worktree are preserved.
+
 ## Structured support checkpoint — 10 November
 
 The private v10 Guard support protocol returns only field, ruling and original

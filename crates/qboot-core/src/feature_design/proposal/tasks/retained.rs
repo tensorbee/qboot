@@ -2,10 +2,10 @@
 use super::*;
 mod assurance;
 pub use assurance::{
-    AssuranceClassificationProposal, GuardApplicabilityInputs, GuardApplicabilityProposal,
-    GuardFocusInputs, RetainedClassifications, RetainedGuardApplicability,
-    RetainedSkillApplicability, SkillApplicabilityInputs, SkillApplicabilityProposal,
-    SurfaceAssuranceInputs,
+    ApplicabilityPopulation, AssuranceClassificationProposal, GuardApplicabilityInputs,
+    GuardApplicabilityProposal, GuardFocusInputs, RetainedClassifications,
+    RetainedGuardApplicability, RetainedSkillApplicability, SkillApplicabilityInputs,
+    SkillApplicabilityProposal, SurfaceAssuranceInputs,
 };
 pub use assurance::{AssuranceInputs, AssuranceProposal, RetainedAssurance};
 

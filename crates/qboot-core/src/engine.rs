@@ -169,6 +169,17 @@ pub enum Command {
         path: String,
         token_budget: u32,
     },
+    /// Inspect the complete source-bound population; no model, recovery or writes.
+    PrepareFeatureApplicabilityPopulation {
+        story: String,
+        design_run_id: String,
+        design_hash: String,
+        tasks_run_id: String,
+        tasks_hash: String,
+        classifications_run_id: String,
+        classifications_hash: String,
+        unit_limit: u32,
+    },
     /// Inspect source-bound inputs only: no recovery, model, IDs or file writes.
     PrepareFeatureGuardInputs {
         story: String,
@@ -314,6 +325,13 @@ pub enum Outcome {
         packet_hash: String,
         packet_tokens: u32,
         packet_budget: u32,
+    },
+    FeatureApplicabilityPopulationPrepared {
+        story: String,
+        body_json: String,
+        population_hash: String,
+        unit_count: u32,
+        unit_limit: u32,
     },
     FeatureGuardInputsPrepared {
         story: String,
@@ -734,6 +752,7 @@ impl Engine {
             Command::Cancel
                 | Command::PrepareFeatureAssuranceSurface { .. }
                 | Command::PrepareFeatureGuardInputs { .. }
+                | Command::PrepareFeatureApplicabilityPopulation { .. }
         ) {
             self.recover_publication()?;
         }
@@ -743,6 +762,7 @@ impl Engine {
                 | Command::Reload
                 | Command::PrepareFeatureAssuranceSurface { .. }
                 | Command::PrepareFeatureGuardInputs { .. }
+                | Command::PrepareFeatureApplicabilityPopulation { .. }
         ) && self.project().catalogue.is_some()
         {
             self.reload_checked()?;
@@ -753,6 +773,9 @@ impl Engine {
             }
             command @ Command::ProposeFeatureGuardApplicability { .. } => {
                 self.propose_feature_guard_applicability(&command).await
+            }
+            command @ Command::PrepareFeatureApplicabilityPopulation { .. } => {
+                self.prepare_feature_applicability_population(&command)
             }
             command @ Command::PrepareFeatureGuardInputs { .. } => {
                 self.prepare_feature_guard_inputs(&command)
