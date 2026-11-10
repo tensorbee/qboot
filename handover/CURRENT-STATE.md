@@ -1,6 +1,59 @@
 # M11 current state — 10 November 2026
 
+## Current continuation — 10 November
+
+The guard source-frame/scope-comparison continuation passes focused checkpoint validation.
+Eleven Qwen coding helpers are accepted; the two new pure helpers match actual Qwen
+outputs with rustfmt only and frozen independent tests. Version-6 records preserve
+raw scope assessments separately from engine-derived comparisons and quotations.
+All 15 guard controls, 13 source controls, 91 model tests, nine legacy assurance and
+14 Skill controls pass. Four actual source faults fail runtime controls and exact
+original bytes are restored. Workspace strict all-target lint, dispatcher bound,
+19 task integrations, test-kit tests, schema/binding checks, 45-export fixture audit,
+TypeScript/lint/format and all 61 UI tests pass. All 20 Sources browser checks pass;
+12 images / 24 bands were reviewed as source-hash text only. Assertions, masks and
+tolerances are unchanged. See [unit evidence](work-in-progress/guard-meaning-source-frame/README.md).
+
+Fresh Qwen scope inference fixes the wrong-status contrast through deterministic
+comparison; the faithful controlled positive passes four actual meaning calls.
+The false-proof negative remains failed: Qwen invents source 1230 from a frame
+length, and its 6,080-token retry stops before HTTP. This is controlled meaning
+qualification, not fresh author/critic or intent-to-code success. Next is bounded
+source selection and independent evidence-to-claim support. M11 remains open;
+production generation/typed activation is off; the original SMTP pilot is stopped.
+No operator decision is pending. Last full CI/native source remains 331fa32.
+Local commits are authorized; no push/merge/tag/new transfer bundle. Owned QA
+venv removed; see cleanup receipt. Other-project/unknown resources are preserved.
+
+## Earlier checkpoint records
+
 Latest private guard producer source/evidence checkpoint: **0fd951caa2ad34b6af49cc77a3b7dd20bf632ba1**.
+
+Active continuation: [guard meaning source frame](work-in-progress/guard-meaning-source-frame/README.md).
+Eleven Qwen coding helpers are accepted. New pure byte framing and selected-value
+presentation helpers match raw Qwen outputs with rustfmt only and unchanged frozen
+external controls. The latter uses two original outputs: the first fails Rust type
+inference, the remaining output fixes it from actual compiler feedback. No frontier
+code replacement, budget reset or whole-feature result is claimed.
+
+The v5 source/proposition protocol passes 2 helper consumers, 13 source controls,
+90 model tests, 9 legacy assurance and all 56 classification integrations, plus
+strict workspace lint after source-bound extractor/TS mapping renewal. Its exact
+TS-only source delta is recorded. These changes remain uncommitted. Full current
+CI/native/platform qualification is not claimed; last full source remains 331fa32.
+
+The v5 faithful controlled-positive meaning case passes four actual Qwen calls,
+but cannot clear the negatives: false-proof repeats invalid cross-file spans;
+wrong-status returns supported while explaining a match. The wire correctly shows
+selected_value=not_applicable. A separate fresh ordinary-critic positive stops on
+source/artifact attribution before meanings. All raw outputs and severities remain.
+
+Active v6 continuation uses a fixed scope assessor that returns actual relevance,
+then computes comparison with the proposed enum deterministically. The nine-case
+comparison/invalid-input and fact-only schema controls pass. Guard integration is
+running, including separate raw/derived values and rehashed substitution refusal.
+Fresh v6 controls, source mutations, bindings/UI and broader qualification remain.
+Skill remains on its original protocol. No operator choice is pending.
 
 The private guard applicability producer passes [focused validation](work-in-progress/guard-applicability-contract/producer-focused-validation.json)
 on 955 source/config/fixture inputs. It implements a borrowed original guard focus,
@@ -17,7 +70,7 @@ independently reviewed as hash-label changes; assertions/masks/tolerances stay f
 The earlier full 55-classification pass predates the final guard-only guide compaction.
 Its seven affected guard controls were renewed. Prior failed runs are preserved.
 
-Nine Qwen coding helpers are accepted. One final compact-guide relevance case passes
+At the producer checkpoint, nine Qwen coding helpers were accepted. One compact-guide relevance case passes
 ten actual Qwen calls without repair (5,884 estimated / 4,477 actual prompt maximum),
 with 621 unchanged source inputs. Nineteen historical parent/classification responses
 are labelled setup fixtures, not fresh review or whole-feature/budget qualification.

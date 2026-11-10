@@ -1,0 +1,27 @@
+{
+  "accepted": true,
+  "accepted_helper_count": 11,
+  "scope": "One pure selected-value presentation helper, not a managed-project plan/task, semantic review qualification, whole feature or M11 completion.",
+  "original_output_limit": 2,
+  "outputs_used": 2,
+  "first_output": "Exact raw candidate fails compilation E0283; preserved. No runtime pass claimed.",
+  "second_output": "Exact raw Qwen correction plus rustfmt only; frozen independent tests pass.",
+  "frontier_code_repair": false,
+  "transport_retries_total": 0,
+  "actual_prompt_tokens": [
+    2323,
+    2956
+  ],
+  "actual_completion_tokens": [
+    385,
+    397
+  ],
+  "frozen_consumers": 2,
+  "whole_source_corpus_tests": 13,
+  "all_model_tests": 90,
+  "all_classification_controls": 56,
+  "legacy_assurance_controls": 9,
+  "strict_workspace_all_target_lint": true,
+  "scope_of_runtime_source_delta": "Only TS field mapping after the runtime suite; exact manifests and workspace renewal retained.",
+  "semantic_calibrations": "All earlier failures retained; v5 proposition trials next, no new semantic pass claimed."
+}

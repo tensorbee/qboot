@@ -1,0 +1,26 @@
+[
+  {
+    "check": "prepare-extractor",
+    "command": [
+      "cargo",
+      "xtask",
+      "extractor"
+    ],
+    "exit": 0,
+    "elapsed_s": 36.484267708001425
+  },
+  {
+    "check": "strict-workspace-lint",
+    "command": [
+      "cargo",
+      "clippy",
+      "--workspace",
+      "--all-targets",
+      "--",
+      "-D",
+      "warnings"
+    ],
+    "exit": 101,
+    "elapsed_s": 12.945383125013905
+  }
+]

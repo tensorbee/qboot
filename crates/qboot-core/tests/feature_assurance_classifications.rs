@@ -2180,3 +2180,6 @@ mod guard_applicability_contract;
 
 #[path = "feature_assurance_classifications/guard_producer.rs"]
 mod guard_producer;
+
+#[path = "feature_assurance_classifications/guard_source_view.rs"]
+mod guard_source_view;

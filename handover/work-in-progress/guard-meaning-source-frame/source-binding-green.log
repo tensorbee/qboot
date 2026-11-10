@@ -1,0 +1,14 @@
+   Compiling qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 8.37s
+     Running unittests src/lib.rs (target/debug/deps/qboot_core-42371714ff1a0ef5)
+
+running 6 tests
+test feature_design::proposal::tasks::retained::assurance::proposal::classification::surface::guard::proposal::source_view::binding_tests::entire_actual_corpus_roundtrips_with_unknown_values_unchanged ... ok
+test feature_design::proposal::tasks::retained::assurance::proposal::classification::surface::guard::proposal::source_view::binding_tests::observed_skill_and_unicode_sources_are_original_text_not_packet_metadata ... ok
+test feature_design::proposal::tasks::retained::assurance::proposal::classification::surface::guard::proposal::source_view::binding_tests::oversized_original_is_refused_without_truncation_or_mutation ... ok
+test feature_design::proposal::tasks::retained::assurance::proposal::classification::surface::guard::proposal::source_view::binding_tests::source_mismatches_reserved_collisions_and_unknown_citable_shapes_refuse ... ok
+test feature_design::proposal::tasks::retained::assurance::proposal::classification::surface::guard::proposal::source_view::tests::empty_source_population_has_no_phantom_block ... ok
+test feature_design::proposal::tasks::retained::assurance::proposal::classification::surface::guard::proposal::source_view::tests::opaque_segments_preserve_every_utf8_byte_and_boundary ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 562 filtered out; finished in 0.04s
+

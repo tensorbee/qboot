@@ -1,0 +1,89 @@
+[
+  {
+    "name": "scope-comparison",
+    "path": "crates/qboot-core/src/review/applicability_meaning/scope_compare.rs",
+    "original_sha256": "77017b641f31b061c0c60d8313685612604c380725540dc506f51243ca6dfba9",
+    "mutation_sha256": "6e483f1c5ff5e4cd930534ead5b184f03e7208ec1fda1611e3d58e2d225128a9",
+    "old": "if proposed == assessed",
+    "new": "if proposed != assessed",
+    "command": [
+      "cargo",
+      "test",
+      "-p",
+      "qboot-core",
+      "--lib",
+      "scope_compare::tests::all_nine_scope_pairs_have_explicit_rulings"
+    ],
+    "exit": 101,
+    "elapsed_s": 34.95247808401473,
+    "runtime_fault_killed": true
+  },
+  {
+    "name": "cross-file",
+    "path": "crates/qboot-core/src/feature_design/proposal/tasks/retained/assurance/proposal/classification/surface/guard/proposal/source_view/catalogue.rs",
+    "original_sha256": "859478ca3b4a843bbba05b4f2564926b8c02f87b93354cf972bb229f851090d4",
+    "mutation_sha256": "9f657efbe7f6eb00ca65a0308b5921150b2299a5715c19271e5abbf666037f8f",
+    "old": "if selected.iter().any(|p| p.document != first.document)",
+    "new": "if false && selected.iter().any(|p| p.document != first.document)",
+    "command": [
+      "cargo",
+      "test",
+      "-p",
+      "qboot-core",
+      "--lib",
+      "source_spans_refuse_unknown_reversed_cross_file_and_forged_identity"
+    ],
+    "exit": 101,
+    "elapsed_s": 38.06293899999582,
+    "runtime_fault_killed": true
+  },
+  {
+    "name": "literal-source",
+    "path": "crates/qboot-core/src/feature_design/proposal/tasks/retained/assurance/proposal/classification/surface/guard/proposal/source_view/catalogue.rs",
+    "original_sha256": "859478ca3b4a843bbba05b4f2564926b8c02f87b93354cf972bb229f851090d4",
+    "mutation_sha256": "2ef23eeb52d7823288a3e22f5cee2034eb7714067aa57b428c2cb644bd0806a8",
+    "old": "let quote: String = selected.iter().map(|p| p.text.as_str()).collect();",
+    "new": "let quote = String::from(\"forged evidence\");",
+    "command": [
+      "cargo",
+      "test",
+      "-p",
+      "qboot-core",
+      "--lib",
+      "references_derive_exact_original_identity_and_literal_span"
+    ],
+    "exit": 101,
+    "elapsed_s": 37.930338167003356,
+    "runtime_fault_killed": true
+  },
+  {
+    "name": "derived-record",
+    "path": "crates/qboot-core/src/review/applicability_meaning.rs",
+    "original_sha256": "77751fc07bae357df538d7cc3416c686eb1c9e56eef63f8491f505ab87a47600",
+    "mutation_sha256": "b68411b0f3f7df5eaea6f8006a6a1c55e00115415b20050e697816e614691377",
+    "old": "source_evidence: config\n                .source_evidence\n                .as_ref()\n                .map(|resolve| resolve(response))\n                .transpose()\n                .map_err(refused)?,",
+    "new": "source_evidence: None,",
+    "command": [
+      "cargo",
+      "test",
+      "-p",
+      "qboot-core",
+      "--test",
+      "feature_assurance_classifications",
+      "guard_meanings_use_exact_original_source_frames"
+    ],
+    "exit": 101,
+    "elapsed_s": 81.66075612502755,
+    "runtime_fault_killed": true
+  },
+  {
+    "name": "restored-source-corpus",
+    "exit": 0,
+    "elapsed_s": 34.24152995899203
+  },
+  {
+    "name": "restored-engine-wire",
+    "exit": 0,
+    "elapsed_s": 72.9605217089993
+  }
+]

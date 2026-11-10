@@ -1,0 +1,96 @@
+[
+  {
+    "check": "scope-comparison",
+    "command": [
+      "cargo",
+      "test",
+      "-p",
+      "qboot-core",
+      "--lib",
+      "scope_compare::"
+    ],
+    "exit": 0,
+    "elapsed_s": 0.19703837498673238
+  },
+  {
+    "check": "selected-value-consumers",
+    "command": [
+      "cargo",
+      "test",
+      "-p",
+      "qboot-core",
+      "--lib",
+      "guard_view_tests::"
+    ],
+    "exit": 0,
+    "elapsed_s": 0.13415249998797663
+  },
+  {
+    "check": "source-corpus",
+    "command": [
+      "cargo",
+      "test",
+      "-p",
+      "qboot-core",
+      "--lib",
+      "source_view::"
+    ],
+    "exit": 0,
+    "elapsed_s": 0.14432250001118518
+  },
+  {
+    "check": "all-model-controls",
+    "command": [
+      "cargo",
+      "test",
+      "-p",
+      "qboot-model"
+    ],
+    "exit": 0,
+    "elapsed_s": 166.0254425839812
+  },
+  {
+    "check": "legacy-assurance",
+    "command": [
+      "cargo",
+      "test",
+      "-p",
+      "qboot-core",
+      "--test",
+      "feature_assurance_proposals"
+    ],
+    "exit": 0,
+    "elapsed_s": 64.56830474999151
+  },
+  {
+    "check": "legacy-skill-controls",
+    "command": [
+      "cargo",
+      "test",
+      "-p",
+      "qboot-core",
+      "--test",
+      "feature_assurance_classifications",
+      "skill"
+    ],
+    "exit": 0,
+    "elapsed_s": 314.08144437498413
+  },
+  {
+    "check": "strict-lint",
+    "command": [
+      "cargo",
+      "clippy",
+      "-p",
+      "qboot-core",
+      "-p",
+      "qboot-model",
+      "--all-targets",
+      "--",
+      "-D",
+      "warnings"
+    ],
+    "exit": 0,
+    "elapsed_s": 270.31315529101994
+  }
+]

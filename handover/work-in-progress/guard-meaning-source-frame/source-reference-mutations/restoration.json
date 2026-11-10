@@ -1,0 +1,8 @@
+{
+  "allMatch": true,
+  "files": {
+    "crates/qboot-core/src/feature_design/proposal/tasks/retained/assurance/proposal/classification/surface/guard/proposal/source_view/catalogue.rs": "859478ca3b4a843bbba05b4f2564926b8c02f87b93354cf972bb229f851090d4",
+    "crates/qboot-core/src/review/applicability_meaning.rs": "77751fc07bae357df538d7cc3416c686eb1c9e56eef63f8491f505ab87a47600",
+    "crates/qboot-core/src/review/applicability_meaning/scope_compare.rs": "77017b641f31b061c0c60d8313685612604c380725540dc506f51243ca6dfba9"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "call_id": "01M71RTA5TD6FQVH2NHHR933ZA",
+  "candidate": {
+    "files": [
+      {
+        "content": "//! Pure byte framing. The caller owns source selection, JSON and token admission.\n/// Encode opaque UTF-8 segments without parsing, escaping, normalizing or truncation.\n/// Begin with these two exact lines, each followed by LF:\n/// qboot-guard-meaning-sources-v1\n/// Only @source blocks contain original source text. Other values are parsed inputs or proposals.\n/// Then emit packet, guard observations, and each source in that order.\n/// Header grammar: `@packet N\\n`, `@guard_observations N\\n`, `@source:I N\\n`.\n/// I is the zero-based source index. N counts UTF-8 BYTES in that exact segment.\n/// Each header is followed by the entire segment and one framing LF, even if empty.\n/// Segment newlines/CRLF, Unicode and header-looking text are ordinary payload.\n/// Do not add any other bytes. Empty source lists are valid. No I/O or dependencies.\npub(super) fn encode(packet_json: &str, guard_json: &str, sources: &[String]) -> String {\n    let mut out = String::new();\n    out.push_str(\"qboot-guard-meaning-sources-v1\\n\");\n    out.push_str(\"Only @source blocks contain original source text. Other values are parsed inputs or proposals.\\n\");\n    out.push_str(\"@packet \");\n    out.push_str(&packet_json.len().to_string());\n    out.push('\\n');\n    out.push_str(packet_json);\n    out.push('\\n');\n    out.push_str(\"@guard_observations \");\n    out.push_str(&guard_json.len().to_string());\n    out.push('\\n');\n    out.push_str(guard_json);\n    out.push('\\n');\n    for (i, source) in sources.iter().enumerate() {\n        out.push_str(\"@source:\");\n        out.push_str(&i.to_string());\n        out.push(' ');\n        out.push_str(&source.len().to_string());\n        out.push('\\n');\n        out.push_str(source);\n        out.push('\\n');\n    }\n    out\n}\n",
+        "path": "crates/qboot-core/src/feature_design/proposal/tasks/retained/assurance/proposal/classification/surface/guard/proposal/source_view/framing.rs"
+      }
+    ],
+    "summary": "Implemented the pure opaque-segment UTF-8 byte framer preserving the original Rustdoc and emitting exact headers, byte counts, and framing LFs for packet, guards, and each source."
+  },
+  "output_attempts": 1,
+  "scope": "Developer-scoped JSON coding response only. Not Engine plan execution, reviewed acceptance or authority. Primary review and frozen tests still required.",
+  "transport_retries": 0,
+  "usage": {
+    "completion_tokens": 588,
+    "estimated": false,
+    "prompt_tokens": 1778
+  }
+}

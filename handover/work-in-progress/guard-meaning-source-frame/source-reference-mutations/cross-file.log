@@ -1,0 +1,23 @@
+   Compiling qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+   Compiling qboot-testkit v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-testkit)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 22.28s
+     Running unittests src/lib.rs (target/debug/deps/qboot_core-42371714ff1a0ef5)
+
+running 1 test
+test feature_design::proposal::tasks::retained::assurance::proposal::classification::surface::guard::proposal::source_view::reference_tests::source_spans_refuse_unknown_reversed_cross_file_and_forged_identity ... FAILED
+
+failures:
+
+---- feature_design::proposal::tasks::retained::assurance::proposal::classification::surface::guard::proposal::source_view::reference_tests::source_spans_refuse_unknown_reversed_cross_file_and_forged_identity stdout ----
+
+thread 'feature_design::proposal::tasks::retained::assurance::proposal::classification::surface::guard::proposal::source_view::reference_tests::source_spans_refuse_unknown_reversed_cross_file_and_forged_identity' (16705660) panicked at crates/qboot-core/src/feature_design/proposal/tasks/retained/assurance/proposal/classification/surface/guard/proposal/source_view/reference_tests.rs:41:9:
+{"explanation":"The selected original source supports this assessment.","field":"/reason","ruling":"unsupported","source_refs":[{"first":0,"last":2}]}
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    feature_design::proposal::tasks::retained::assurance::proposal::classification::surface::guard::proposal::source_view::reference_tests::source_spans_refuse_unknown_reversed_cross_file_and_forged_identity
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 578 filtered out; finished in 0.01s
+
+error: test failed, to rerun pass `-p qboot-core --lib`

@@ -1,4 +1,4 @@
-//! Developer-scoped Qwen coding probe using qboot's client and exact-edit schema.
+//! Developer-scoped Qwen coding probe using qboot's exact-edit or whole-file schema.
 //! Does not execute a qboot plan, apply edits or confer managed-project authority.
 use qboot_model::{
     AttemptBudget, CallLimits, Capabilities, ChatRequest, Client, EventSink, Issue, ModelConfig,
@@ -8,17 +8,44 @@ use serde_json::{Value, json};
 use std::{io::Write, path::Path, sync::Arc};
 use tokio_util::sync::CancellationToken;
 
-struct Scope(Value);
+struct Scope {
+    source: Value,
+    whole_file: bool,
+}
 impl SemanticValidator<Value> for Scope {
     fn validate(&self, value: &Value) -> Vec<Issue> {
+        if self.whole_file {
+            let prefix = self.source["readonly_prefix"].as_str();
+            let good = prefix.is_some_and(|p| !p.is_empty())
+                && value.get("dispute").is_none()
+                && value.get("edits").is_none()
+                && value["files"].as_array().is_some_and(|files| {
+                    files.len() == 1
+                        && files[0]["path"] == self.source["path"]
+                        && files[0]["content"].as_str().is_some_and(|content| {
+                            content.starts_with(prefix.unwrap_or_default())
+                                && Some(content) != self.source["original_source"].as_str()
+                        })
+                });
+            return if good {
+                vec![]
+            } else {
+                vec![Issue::new(
+                    "/files",
+                    "Return one complete changed file for the exact path, preserving the entire readonly prefix; no dispute or edits.",
+                )]
+            };
+        }
         let edits = value["edits"].as_array();
         let good = edits.is_some_and(|edits| {
             edits.len() == 1 && {
                 let edit = &edits[0];
-                edit["path"] == self.0["path"]
-                    && edit["source_sha256"] == self.0["source_sha256"]
+                edit["path"] == self.source["path"]
+                    && edit["source_sha256"] == self.source["source_sha256"]
                     && edit["replacements"].as_array().is_some_and(|r| {
-                        r.len() == 1 && r[0]["old"] == self.0["old"] && r[0]["new"] != r[0]["old"]
+                        r.len() == 1
+                            && r[0]["old"] == self.source["old"]
+                            && r[0]["new"] != r[0]["old"]
                     })
             }
         }) && value.get("dispute").is_none()
@@ -55,6 +82,18 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
         return Err("only one output directory is accepted".into());
     }
     let input: Value = serde_json::from_slice(&std::fs::read(out.join("input.json"))?)?;
+    let whole_file = match input["output_protocol"].as_str() {
+        None | Some("exact_edits") => false,
+        Some("whole_file") => true,
+        _ => return Err("unknown developer output protocol".into()),
+    };
+    if whole_file
+        && input["scope"]["readonly_prefix"]
+            .as_str()
+            .is_none_or(str::is_empty)
+    {
+        return Err("whole-file probe needs its explicit readonly prefix".into());
+    }
     let mut config = ModelConfig {
         server: ServerProfile::Ollama,
         base_url: "http://127.0.0.1:11434/v1".into(),
@@ -88,14 +127,24 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
         role: "implementer".into(),
         system: input["system"].as_str().ok_or("missing system")?.into(),
         user: input["task"].to_string(),
-        schema: Some("code_change_exact".into()),
+        schema: Some(
+            if whole_file {
+                "code_change"
+            } else {
+                "code_change_exact"
+            }
+            .into(),
+        ),
         temperature: 0.2,
         max_tokens: 1800,
     };
     let result = client
         .chat_json_with_attempt_budget::<Value>(
             request,
-            &Scope(input["scope"].clone()),
+            &Scope {
+                source: input["scope"].clone(),
+                whole_file,
+            },
             &EventSink::none(),
             CancellationToken::new(),
             CallLimits {
@@ -120,4 +169,45 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
         )?,
     }
     Ok(())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    #[test]
+    fn whole_file_probe_preserves_readonly_prefix_and_exact_single_path() {
+        let scope = Scope {
+            whole_file: true,
+            source: json!({
+                "path":"src/frame.rs", "readonly_prefix":"/// Opaque contract\n",
+                "original_source":"/// Opaque contract\nfn frame() {}\n"
+            }),
+        };
+        let good = json!({"files":[{"path":"src/frame.rs", "content":"/// Opaque contract\nfn frame() { changed(); }"}]});
+        assert!(scope.validate(&good).is_empty());
+        for bad in [
+            json!({"files":[{"path":"src/other.rs","content":good["files"][0]["content"]}]}),
+            json!({"files":[{"path":"src/frame.rs","content":"/// Changed contract\nfn frame() { changed(); }"}]}),
+            json!({"files":[good["files"][0].clone(),good["files"][0].clone()]}),
+            json!({"files":[{"path":"src/frame.rs","content":scope.source["original_source"]}]}),
+            json!({"files":good["files"],"edits":[]}),
+            json!({"files":good["files"],"dispute":{}}),
+        ] {
+            assert!(
+                !scope.validate(&bad).is_empty(),
+                "Reject altered scope: {bad}"
+            );
+        }
+    }
+    #[test]
+    fn exact_probe_still_refuses_a_missing_terminal_lf() {
+        let scope = Scope {
+            whole_file: false,
+            source: json!({"path":"src/frame.rs","source_sha256":"a","old":"original\n"}),
+        };
+        let mut value = json!({"edits":[{"path":"src/frame.rs","source_sha256":"a","replacements":[{"old":"original","new":"changed"}]}]});
+        assert!(!scope.validate(&value).is_empty());
+        value["edits"][0]["replacements"][0]["old"] = "original\n".into();
+        assert!(scope.validate(&value).is_empty());
+    }
 }

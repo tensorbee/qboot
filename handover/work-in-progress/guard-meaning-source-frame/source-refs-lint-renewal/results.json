@@ -1,0 +1,45 @@
+[
+  {
+    "check": "source-corpus",
+    "command": [
+      "cargo",
+      "test",
+      "-p",
+      "qboot-core",
+      "--lib",
+      "source_view::"
+    ],
+    "exit": 0,
+    "elapsed_s": 33.8925097080064
+  },
+  {
+    "check": "reference-schema",
+    "command": [
+      "cargo",
+      "test",
+      "-p",
+      "qboot-model",
+      "--test",
+      "guard_meaning_refs"
+    ],
+    "exit": 0,
+    "elapsed_s": 33.57001341698924
+  },
+  {
+    "check": "strict-lint",
+    "command": [
+      "cargo",
+      "clippy",
+      "-p",
+      "qboot-core",
+      "-p",
+      "qboot-model",
+      "--all-targets",
+      "--",
+      "-D",
+      "warnings"
+    ],
+    "exit": 0,
+    "elapsed_s": 76.72329695799272
+  }
+]

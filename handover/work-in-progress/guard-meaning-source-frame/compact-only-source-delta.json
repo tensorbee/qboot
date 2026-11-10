@@ -1,0 +1,8 @@
+{
+  "changed_inputs": [
+    "assets/schemas/feature_guard_meaning_refs.schema.json",
+    "crates/qboot-core/src/review/applicability_meaning.rs",
+    "spec/05-schemas/feature_guard_meaning_refs.schema.json"
+  ],
+  "scope": "Only equivalent guard guide wording and removal of a nonvalidation schema title change after the 13-corpus and 9-legacy passes. Schema, all 14 guard integrations and strict lint renewed on this exact 633-input source."
+}

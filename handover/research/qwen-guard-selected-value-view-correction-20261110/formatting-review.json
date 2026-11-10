@@ -1,0 +1,10 @@
+{
+  "raw_sha256": "a0ff874be460e7990adfaae6dcfb445247f7cef1755e709dee20a34d5933801e",
+  "source_sha256": "a0ff874be460e7990adfaae6dcfb445247f7cef1755e709dee20a34d5933801e",
+  "rustfmt_only": true,
+  "frozen_tests_unchanged": true,
+  "manual_code_repair": false,
+  "original_output_limit": 2,
+  "total_outputs_used": 2,
+  "qualification": "pure consumer tests pass; Engine wire/integration/lint pending"
+}

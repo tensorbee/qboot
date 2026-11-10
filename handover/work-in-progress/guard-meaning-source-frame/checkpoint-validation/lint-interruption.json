@@ -1,0 +1,5 @@
+{
+  "pid": 73137,
+  "command": "/Users/atulsharma/.rustup/toolchains/stable-aarch64-apple-darwin/bin/cargo-clippy",
+  "action": "SIGINT to owned isolated cargo-clippy group"
+}

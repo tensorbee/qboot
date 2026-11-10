@@ -1,0 +1,22 @@
+{
+  "scope": "One pure UTF-8 framing helper only; not a generated managed-project task, source semantics/guard proof, whole-feature or M11 qualification.",
+  "accepted": true,
+  "accepted_helper_count": 10,
+  "whole_file_outputs_used": 1,
+  "whole_file_output_limit": 2,
+  "actual_prompt_tokens": 1778,
+  "actual_completion_tokens": 588,
+  "transport_retries": 0,
+  "prior_exact_edit_probe": "Failed, two outputs exhausted; no output reused or normalized. Different whole-file probe uses fresh output and canonical code_change schema.",
+  "frontier_code_replacement": false,
+  "raw_candidate_sha256": "5eb747c7c64a528fda199d2b6365252e20109a78bfcf46179d478369fdd65659",
+  "source_sha256": "5eb747c7c64a528fda199d2b6365252e20109a78bfcf46179d478369fdd65659",
+  "change_from_raw": "rustfmt only, independently verified in formatting-review.json",
+  "frozen_encoder_tests": 2,
+  "whole_value_source_binding_tests": 4,
+  "affected_guard_tests": 14,
+  "strict_core_model_all_target_lint": true,
+  "protocol_probe_controls": 2,
+  "frozen_tests_unchanged": true,
+  "semantic_source_view_calibration": "pending; this helper acceptance does not qualify meaning decisions."
+}

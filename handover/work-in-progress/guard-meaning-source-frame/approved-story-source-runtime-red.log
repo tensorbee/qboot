@@ -1,0 +1,24 @@
+   Compiling qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 10.94s
+     Running unittests src/lib.rs (target/debug/deps/qboot_core-42371714ff1a0ef5)
+
+running 2 tests
+
+thread 'feature_design::proposal::tasks::retained::assurance::proposal::classification::surface::guard::proposal::source_view::binding_tests::approved_story_source_mismatch_cannot_render_as_metadata' (16201982) panicked at crates/qboot-core/src/feature_design/proposal/tasks/retained/assurance/proposal/classification/surface/guard/proposal/source_view/binding_tests.rs:204:9:
+hash
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+thread 'feature_design::proposal::tasks::retained::assurance::proposal::classification::surface::guard::proposal::source_view::binding_tests::approved_story_is_literal_selectable_source_with_exact_identity' (16201981) panicked at crates/qboot-core/src/feature_design/proposal/tasks/retained/assurance/proposal/classification/surface/guard/proposal/source_view/binding_tests.rs:180:5:
+Original story must be a source block, not ordinary packet metadata.
+test feature_design::proposal::tasks::retained::assurance::proposal::classification::surface::guard::proposal::source_view::binding_tests::approved_story_source_mismatch_cannot_render_as_metadata ... FAILED
+test feature_design::proposal::tasks::retained::assurance::proposal::classification::surface::guard::proposal::source_view::binding_tests::approved_story_is_literal_selectable_source_with_exact_identity ... FAILED
+
+failures:
+
+failures:
+    feature_design::proposal::tasks::retained::assurance::proposal::classification::surface::guard::proposal::source_view::binding_tests::approved_story_is_literal_selectable_source_with_exact_identity
+    feature_design::proposal::tasks::retained::assurance::proposal::classification::surface::guard::proposal::source_view::binding_tests::approved_story_source_mismatch_cannot_render_as_metadata
+
+test result: FAILED. 0 passed; 2 failed; 0 ignored; 0 measured; 572 filtered out; finished in 0.01s
+
+error: test failed, to rerun pass `-p qboot-core --lib`

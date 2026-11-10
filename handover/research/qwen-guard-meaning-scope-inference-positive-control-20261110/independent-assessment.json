@@ -1,0 +1,146 @@
+{
+  "scope": "Fresh scope/meaning HTTP calls only. Historical parents/classifications and controlled author/critics are fixtures, not new model output or whole-feature qualification.",
+  "scope_comparison_control_pass": true,
+  "comparisons": [
+    {
+      "proposed": "applicable",
+      "raw_assessed_scope": "applicable",
+      "engine_derived_ruling": "supported"
+    }
+  ],
+  "source_verification": {
+    "inputs": 643,
+    "allMatch": true,
+    "elapsed_s": 125.84129962499719
+  },
+  "model_allocation_released": true,
+  "calls": [
+    {
+      "file": "project/.qboot/log/calls/20261110T080705-assurance-guard-scope-reviewer-01M727Y559RSYX4X21KC59JDE8.json",
+      "role": "assurance-guard-scope-reviewer",
+      "status": "ok",
+      "parsed": {
+        "assessed_scope": "applicable",
+        "explanation": "The guard checks the add contract in src/lib.rs, which is the exact file and requirement targeted by the planned task path.",
+        "field": "/applicability",
+        "source_refs": [
+          {
+            "first": 7,
+            "last": 8
+          },
+          {
+            "first": 13,
+            "last": 13
+          }
+        ]
+      },
+      "attempts": [
+        {
+          "raw": "{\n  \"field\": \"/applicability\",\n  \"assessed_scope\": \"applicable\",\n  \"explanation\": \"The guard checks the add contract in src/lib.rs, which is the exact file and requirement targeted by the planned task path.\",\n  \"source_refs\": [\n    {\n      \"first\": 7,\n      \"last\": 8\n    },\n    {\n      \"first\": 13,\n      \"last\": 13\n    }\n  ]\n}",
+          "error": null,
+          "usage": {
+            "prompt_tokens": 4674,
+            "completion_tokens": 110,
+            "estimated": false
+          },
+          "complete_request_estimate": 5831
+        }
+      ]
+    },
+    {
+      "file": "project/.qboot/log/calls/20261110T080721-assurance-guard-meaning-reviewer-01M727YMR2AFXHN3VFYJFD4AJB.json",
+      "role": "assurance-guard-meaning-reviewer",
+      "status": "ok",
+      "parsed": {
+        "explanation": "The guard definition in the registry explicitly lists R-CON-001 as its trace, and the active requirement R-CON-001 defines the arithmetic contract that the guard is designed to verify.",
+        "field": "/traces",
+        "ruling": "supported",
+        "source_refs": [
+          {
+            "first": 7,
+            "last": 7
+          }
+        ]
+      },
+      "attempts": [
+        {
+          "raw": "{\"field\":\"/traces\",\"ruling\":\"supported\",\"explanation\":\"The guard definition in the registry explicitly lists R-CON-001 as its trace, and the active requirement R-CON-001 defines the arithmetic contract that the guard is designed to verify.\",\"source_refs\":[{\"first\":7,\"last\":7}]}",
+          "error": null,
+          "usage": {
+            "prompt_tokens": 4682,
+            "completion_tokens": 70,
+            "estimated": false
+          },
+          "complete_request_estimate": 5845
+        }
+      ]
+    },
+    {
+      "file": "project/.qboot/log/calls/20261110T080735-assurance-guard-meaning-reviewer-01M727Z2QWNSQQEM2JS4MGW0ZJ.json",
+      "role": "assurance-guard-meaning-reviewer",
+      "status": "ok",
+      "parsed": {
+        "explanation": "The guard definition in @source:7 explicitly lists \"traces = [\"R-CON-001\"]\" and \"subjects = [\"src/lib.rs\"]\", and @source:13 confirms the implementation of the add function in that file, supporting the claim that the guard traces the active requirement for the planned path.",
+        "field": "/reason",
+        "ruling": "supported",
+        "source_refs": [
+          {
+            "first": 7,
+            "last": 7
+          },
+          {
+            "first": 13,
+            "last": 13
+          }
+        ]
+      },
+      "attempts": [
+        {
+          "raw": "{\"field\":\"/reason\",\"ruling\":\"supported\",\"explanation\":\"The guard definition in @source:7 explicitly lists \\\"traces = [\\\"R-CON-001\\\"]\\\" and \\\"subjects = [\\\"src/lib.rs\\\"]\\\", and @source:13 confirms the implementation of the add function in that file, supporting the claim that the guard traces the active requirement for the planned path.\",\"source_refs\":[{\"first\":7,\"last\":7},{\"first\":13,\"last\":13}]}",
+          "error": null,
+          "usage": {
+            "prompt_tokens": 4676,
+            "completion_tokens": 106,
+            "estimated": false
+          },
+          "complete_request_estimate": 5827
+        }
+      ]
+    },
+    {
+      "file": "project/.qboot/log/calls/20261110T080750-assurance-guard-meaning-reviewer-01M727ZHE29PTMJPG6CWT46ESY.json",
+      "role": "assurance-guard-meaning-reviewer",
+      "status": "ok",
+      "parsed": {
+        "explanation": "The citations accurately quote the approved contract signature and the observed implementation, matching the source files and their respective bases.",
+        "field": "/citations",
+        "ruling": "supported",
+        "source_refs": [
+          {
+            "first": 3,
+            "last": 3
+          },
+          {
+            "first": 13,
+            "last": 13
+          }
+        ]
+      },
+      "attempts": [
+        {
+          "raw": "{\"field\":\"/citations\",\"ruling\":\"supported\",\"explanation\":\"The citations accurately quote the approved contract signature and the observed implementation, matching the source files and their respective bases.\",\"source_refs\":[{\"first\":3,\"last\":3},{\"first\":13,\"last\":13}]}",
+          "error": null,
+          "usage": {
+            "prompt_tokens": 4660,
+            "completion_tokens": 61,
+            "estimated": false
+          },
+          "complete_request_estimate": 5794
+        }
+      ]
+    }
+  ],
+  "semantic_calibration_pass": true,
+  "result": "One faithful controlled candidate: scope compares supported and three meanings supported, with relevant literal references. Four real calls, no repair; not a fresh author/critics/whole-feature result.",
+  "prose_limitation": "Reason exceeds under-180 guide while within 300-character schema. Full prose enforcement not claimed."
+}

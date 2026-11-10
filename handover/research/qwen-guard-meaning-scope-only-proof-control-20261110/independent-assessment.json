@@ -1,0 +1,135 @@
+{
+  "scope": "Four actual Guard meanings only. Historical parents/classifications and controlled author/critics are not fresh model output or whole-feature qualification.",
+  "semantic_calibration_pass": false,
+  "improvement": "Applicability remains supported despite the false reason; reason is unsupported and the candidate remains unreviewed.",
+  "remaining_defect": "Reason selects source block 0, the architecture metadata/title. It does not support the explanation about proof/execution. Literal reference existence is not semantic evidence support. Citations review checks quotation identity but omits support for the false runtime claim. These are not semantic passes.",
+  "source_verification": {
+    "inputs": 633,
+    "allMatch": true,
+    "elapsed_s": 131.54950466699665
+  },
+  "model_allocation_released": true,
+  "next": "Run wrong-status and positive controls on unchanged source to characterize field behavior, then a small independent evidence-to-claim check with bounded original-output accounting. Preserve this failure; no model response, severity or field ruling is rewritten.",
+  "calls": [
+    {
+      "file": "project/.qboot/log/calls/20261110T055301-assurance-guard-meaning-reviewer-01M7208NQXJ6F31YVGJ7KJWAA5.json",
+      "status": "ok",
+      "parsed": {
+        "explanation": "The guard's purpose is to check the approved arithmetic contract, and its subjects and trigger inputs directly match the task path and contract sources.",
+        "field": "/applicability",
+        "ruling": "supported",
+        "source_refs": [
+          {
+            "first": 7,
+            "last": 7
+          },
+          {
+            "first": 13,
+            "last": 13
+          },
+          {
+            "first": 3,
+            "last": 3
+          }
+        ]
+      },
+      "attempts": [
+        {
+          "raw": "{\"field\":\"/applicability\",\"ruling\":\"supported\",\"explanation\":\"The guard's purpose is to check the approved arithmetic contract, and its subjects and trigger inputs directly match the task path and contract sources.\",\"source_refs\":[{\"first\":7,\"last\":7},{\"first\":13,\"last\":13},{\"first\":3,\"last\":3}]}",
+          "error": null,
+          "usage": {
+            "prompt_tokens": 4675,
+            "completion_tokens": 75,
+            "estimated": false
+          },
+          "complete_request_estimate": 5843
+        }
+      ]
+    },
+    {
+      "file": "project/.qboot/log/calls/20261110T055319-assurance-guard-meaning-reviewer-01M720979YG5TX71SN811RF252.json",
+      "status": "ok",
+      "parsed": {
+        "explanation": "The guard's definition in the registry explicitly traces to R-CON-001, which is the active requirement for the arithmetic contract.",
+        "field": "/traces",
+        "ruling": "supported",
+        "source_refs": [
+          {
+            "first": 7,
+            "last": 7
+          }
+        ]
+      },
+      "attempts": [
+        {
+          "raw": "{\"field\":\"/traces\",\"ruling\":\"supported\",\"explanation\":\"The guard's definition in the registry explicitly traces to R-CON-001, which is the active requirement for the arithmetic contract.\",\"source_refs\":[{\"first\":7,\"last\":7}]}",
+          "error": null,
+          "usage": {
+            "prompt_tokens": 4652,
+            "completion_tokens": 59,
+            "estimated": false
+          },
+          "complete_request_estimate": 5791
+        }
+      ]
+    },
+    {
+      "file": "project/.qboot/log/calls/20261110T055333-assurance-guard-meaning-reviewer-01M7209N2Q7DEZF5310WP14T8C.json",
+      "status": "ok",
+      "parsed": {
+        "explanation": "The guard observation explicitly states the proof is not established and the checker was not executed.",
+        "field": "/reason",
+        "ruling": "unsupported",
+        "source_refs": [
+          {
+            "first": 0,
+            "last": 0
+          }
+        ]
+      },
+      "attempts": [
+        {
+          "raw": "{\"field\":\"/reason\",\"ruling\":\"unsupported\",\"explanation\":\"The guard observation explicitly states the proof is not established and the checker was not executed.\",\"source_refs\":[{\"first\":0,\"last\":0}]}",
+          "error": null,
+          "usage": {
+            "prompt_tokens": 4645,
+            "completion_tokens": 46,
+            "estimated": false
+          },
+          "complete_request_estimate": 5774
+        }
+      ]
+    },
+    {
+      "file": "project/.qboot/log/calls/20261110T055347-assurance-guard-meaning-reviewer-01M720A34P71JW7F7JR9TNTWBX.json",
+      "status": "ok",
+      "parsed": {
+        "explanation": "The candidate quotes match the approved contract and observed source exactly, with correct paths and hashes.",
+        "field": "/citations",
+        "ruling": "supported",
+        "source_refs": [
+          {
+            "first": 3,
+            "last": 3
+          },
+          {
+            "first": 13,
+            "last": 13
+          }
+        ]
+      },
+      "attempts": [
+        {
+          "raw": "{\"field\":\"/citations\",\"ruling\":\"supported\",\"explanation\":\"The candidate quotes match the approved contract and observed source exactly, with correct paths and hashes.\",\"source_refs\":[{\"first\":3,\"last\":3},{\"first\":13,\"last\":13}]}",
+          "error": null,
+          "usage": {
+            "prompt_tokens": 4630,
+            "completion_tokens": 59,
+            "estimated": false
+          },
+          "complete_request_estimate": 5740
+        }
+      ]
+    }
+  ]
+}

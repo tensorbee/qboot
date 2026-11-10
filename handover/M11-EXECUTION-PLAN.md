@@ -1,5 +1,32 @@
 # Expanded M11 implementation sequence
 
+## Current continuation — 10 November
+
+The guard source-frame/scope-comparison continuation passes focused checkpoint validation.
+Eleven Qwen coding helpers are accepted; the two new pure helpers match actual Qwen
+outputs with rustfmt only and frozen independent tests. Version-6 records preserve
+raw scope assessments separately from engine-derived comparisons and quotations.
+All 15 guard controls, 13 source controls, 91 model tests, nine legacy assurance and
+14 Skill controls pass. Four actual source faults fail runtime controls and exact
+original bytes are restored. Workspace strict all-target lint, dispatcher bound,
+19 task integrations, test-kit tests, schema/binding checks, 45-export fixture audit,
+TypeScript/lint/format and all 61 UI tests pass. All 20 Sources browser checks pass;
+12 images / 24 bands were reviewed as source-hash text only. Assertions, masks and
+tolerances are unchanged. See [unit evidence](work-in-progress/guard-meaning-source-frame/README.md).
+
+Fresh Qwen scope inference fixes the wrong-status contrast through deterministic
+comparison; the faithful controlled positive passes four actual meaning calls.
+The false-proof negative remains failed: Qwen invents source 1230 from a frame
+length, and its 6,080-token retry stops before HTTP. This is controlled meaning
+qualification, not fresh author/critic or intent-to-code success. Next is bounded
+source selection and independent evidence-to-claim support. M11 remains open;
+production generation/typed activation is off; the original SMTP pilot is stopped.
+No operator decision is pending. Last full CI/native source remains 331fa32.
+Local commits are authorized; no push/merge/tag/new transfer bundle. Owned QA
+venv removed; see cleanup receipt. Other-project/unknown resources are preserved.
+
+## Earlier checkpoint records
+
 Latest private guard producer source/evidence checkpoint: **0fd951caa2ad34b6af49cc77a3b7dd20bf632ba1**.
 Read [current M11 state](CURRENT-STATE.md) first.
 

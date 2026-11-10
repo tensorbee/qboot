@@ -1,0 +1,31 @@
+{
+  "provenance": {
+    "source": "handover/research/qwen-live-guard-applicability-20261110/project/.qboot/log/calls/20261110T013525-assurance-guard-planner-01M71HH0F7XN8A8YJM7DY0PQWK.json",
+    "sha256": "3d31ea7126808ecd2a6de26f0869dc29c42c9ef904e9068a0df7a46194494abc",
+    "call_id": "01M71HH0F7XN8A8YJM7DY0PQWK"
+  },
+  "candidate": {
+    "applicability": "applicable",
+    "citations": [
+      {
+        "basis": "approved",
+        "path": "docs/contracts/arithmetic.md",
+        "quote": "pub fn add(a: i32, b: i32) -> i32;",
+        "sha256": "baf4e67848dab54eae4a1e788c8b9438b581eadec970bf5fc3f442ad4c27fdcb"
+      },
+      {
+        "basis": "observed",
+        "path": "src/lib.rs",
+        "quote": "pub fn add(a: i32, b: i32) -> i32 { a + b }",
+        "sha256": "a33db20869249b28af01c8e0cde00b70a603f5aa4bb715aae2044b84dbdd9c8e"
+      }
+    ],
+    "definition_sha256": "9b87a898dae32ff6c2830a84d02af7485e39ef8bbc53004eeecaee5e26c83b6d",
+    "guard_id": "arithmetic-contract",
+    "questions": [],
+    "reason": "Guard traces R-CON-001, which is active and required by the planned path src/lib.rs implementing the add contract.",
+    "traces": [
+      "R-CON-001"
+    ]
+  }
+}

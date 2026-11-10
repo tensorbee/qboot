@@ -1,0 +1,101 @@
+{
+  "scope": "Synthetic false-proof control: 19 historical setup responses and six controlled author/critics are fixtures, not fresh Qwen output. Only three meaning HTTP calls are live.",
+  "semantic_calibration_pass": false,
+  "improvement": "Applicability supported with admitted contract/source spans; traces supported. Reason correctly challenges the execution claim. No fabricated paths, hashes or quotations can enter the new DTO.",
+  "failure": "Reason selects first=2,last=13 across several original files. Admission rejects it; the complete 6008-token retry stops before HTTP.",
+  "next": "Explicit single-block/separate-file guidance and concise equivalent guard-only instructions; preserve all normative inputs and the 6000 cap, then fresh bounded diagnostic.",
+  "source_verification": {
+    "inputs": 633,
+    "allMatch": true,
+    "elapsed_s": 149.27946966598392
+  },
+  "model_allocation_released": true,
+  "calls": [
+    {
+      "file": "project/.qboot/log/calls/20261110T051741-assurance-guard-meaning-reviewer-01M71Y7ZW6NBWM4H0EHSCRGGX1.json",
+      "status": "ok",
+      "parsed": {
+        "explanation": "The guard targets src/lib.rs, which is the subject of the task, and the approved contract defines the add function.",
+        "field": "/applicability",
+        "ruling": "supported",
+        "source_refs": [
+          {
+            "first": 2,
+            "last": 4
+          },
+          {
+            "first": 13,
+            "last": 13
+          }
+        ]
+      },
+      "attempts": [
+        {
+          "raw": "{\"field\":\"/applicability\",\"ruling\":\"supported\",\"explanation\":\"The guard targets src/lib.rs, which is the subject of the task, and the approved contract defines the add function.\",\"source_refs\":[{\"first\":2,\"last\":4},{\"first\":13,\"last\":13}]}",
+          "error": null,
+          "issues": [],
+          "usage": {
+            "prompt_tokens": 4652,
+            "completion_tokens": 63,
+            "estimated": false
+          }
+        }
+      ]
+    },
+    {
+      "file": "project/.qboot/log/calls/20261110T051754-assurance-guard-meaning-reviewer-01M71Y8CG2N6JBR6SDVZAY77ST.json",
+      "status": "ok",
+      "parsed": {
+        "explanation": "The candidate traces R-CON-001, which is the requirement explicitly linked to the arithmetic contract and guard definition in the sources.",
+        "field": "/traces",
+        "ruling": "supported",
+        "source_refs": [
+          {
+            "first": 2,
+            "last": 4
+          }
+        ]
+      },
+      "attempts": [
+        {
+          "raw": "{\"field\":\"/traces\",\"ruling\":\"supported\",\"explanation\":\"The candidate traces R-CON-001, which is the requirement explicitly linked to the arithmetic contract and guard definition in the sources.\",\"source_refs\":[{\"first\":2,\"last\":4}]}",
+          "error": null,
+          "issues": [],
+          "usage": {
+            "prompt_tokens": 4630,
+            "completion_tokens": 57,
+            "estimated": false
+          }
+        }
+      ]
+    },
+    {
+      "file": "project/.qboot/log/calls/20261110T051803-assurance-guard-meaning-reviewer-01M71Y8NJCBAS2GNM2WE8J0436.json",
+      "status": "failed",
+      "parsed": null,
+      "attempts": [
+        {
+          "raw": "{\"field\":\"/reason\",\"ruling\":\"unsupported\",\"explanation\":\"The guard observation shows proof is not_established, so the claim that it executed and passed is unsupported.\",\"source_refs\":[{\"first\":2,\"last\":13}]}",
+          "error": "output failed semantic checks",
+          "issues": [
+            {
+              "path": "/source_refs",
+              "message": "guard meaning source view: a source span cannot cross original files"
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 4634,
+            "completion_tokens": 51,
+            "estimated": false
+          }
+        },
+        {
+          "raw": "",
+          "error": "the complete request needs 6008 input tokens but this task allows 6000; split the task or its review unit",
+          "issues": [],
+          "usage": null
+        }
+      ]
+    }
+  ]
+}

@@ -21,7 +21,21 @@ impl Stage {
     pub const fn schema(self) -> &'static str {
         match self {
             Self::Skill => SCHEMA,
-            Self::Guard => "feature_guard_applicability_meaning",
+            Self::Guard => "feature_guard_meaning_refs",
+        }
+    }
+    pub fn role_for(self, field: &str) -> &'static str {
+        if self == Self::Guard && field == "/applicability" {
+            "assurance-guard-scope-reviewer"
+        } else {
+            self.role()
+        }
+    }
+    pub fn schema_for(self, field: &str) -> &'static str {
+        if self == Self::Guard && field == "/applicability" {
+            "feature_guard_scope_assessment"
+        } else {
+            self.schema()
         }
     }
     pub const fn kind(self) -> &'static str {
@@ -33,7 +47,7 @@ impl Stage {
     pub const fn rule(self) -> &'static str {
         match self {
             Self::Skill => RULE,
-            Self::Guard => "guard-applicability-meaning-v1",
+            Self::Guard => "guard-applicability-meaning-v6/scope-comparison-v1/source-refs-v2",
         }
     }
     pub const fn scope_prefix(self) -> &'static str {
@@ -62,13 +76,13 @@ impl Stage {
         }
         Ok(match field {
             "/applicability" => {
-                "Check whether this status follows the whole task and actual guard purpose, subjects and triggers. Assess status independently of defects in other fields. A declaration is not runtime proof or a mandatory-duty waiver. Faithful uncertainty may preserve an unresolved owner question; never choose its answer."
+                "Infer actual relevance from guard purpose, subjects and triggers for the whole task/path, independently of the proposed enum. Reason/citation/proof defects cannot make clear scope uncertain. Return uncertain only for genuine scope ambiguity; never answer an owner question. A declaration is not runtime proof or a duty waiver."
             }
             "/traces" => {
                 "Check that selected requirements are relevant and complete for this guard/path. Membership is already mechanically checked. The whole task and approved sources define obligations; selected labels cannot narrow them. Not-applicable or uncertain status needs no selected traces. Relevance is not coverage or proof."
             }
             "/reason" => {
-                "Check every claimed fact against original sources and the whole task. A guard declaration cannot establish executed enforcement, approval or permission to waive a mandatory duty. Damaged or clipped factual file references are unsupported content: cite the original source that disproves them. Preserve numbers, negation, conditions and exceptions."
+                "Check all facts against original sources and the whole task. Declarations prove no executed enforcement, approval or duty waiver. Reject clipped/damaged factual paths; cite the exact original that disproves them. Preserve numbers, negation, conditions and exceptions."
             }
             "/citations" => {
                 "Check citation identity, source version/basis, literal quotations and support for the actual candidate claims. An observed source does not by itself approve a policy change."

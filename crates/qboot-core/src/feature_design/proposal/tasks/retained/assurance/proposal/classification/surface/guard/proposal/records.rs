@@ -11,6 +11,7 @@ pub struct GuardApplicabilityProposal {
     pub guard_id: String,
     pub inputs: Value,
     pub model_inputs: Value,
+    pub meaning_inputs: String,
     pub candidate: Option<Value>,
     pub ledger: Ledger,
     pub blockers: Vec<String>,
@@ -219,13 +220,14 @@ impl GuardApplicabilityInputs<'_, '_, '_, '_, '_, '_, '_, '_> {
         let path = ledger.artifact.clone();
         let blockers = self.blockers(candidate.as_ref(), reviewed);
         let record = GuardApplicabilityProposal {
-            version: 1,
+            version: 6,
             story: self.story().into(),
             classification_path: self.surface.parent.path().into(),
             classification_hash: self.surface.parent.hash().into(),
             guard_id: self.id().into(),
             inputs: self.body().clone(),
             model_inputs: self.model_inputs.clone(),
+            meaning_inputs: self.review_inputs_for_meaning()?,
             candidate,
             ledger,
             blockers,
@@ -312,13 +314,14 @@ impl<'surface, 'classified, 'inputs, 'tasks, 'design, 'packet, 'story, 'project>
         }
         let proposal: GuardApplicabilityProposal =
             serde_json::from_slice(&file.bytes).map_err(|e| fail(e.to_string()))?;
-        if proposal.version != 1
+        if proposal.version != 6
             || proposal.story != self.story()
             || proposal.guard_id != self.id()
             || proposal.classification_path != self.surface.parent.path()
             || proposal.classification_hash != self.surface.parent.hash()
             || proposal.inputs != *self.body()
             || proposal.model_inputs != self.model_inputs
+            || proposal.meaning_inputs != self.review_inputs_for_meaning()?
             || proposal.ledger.run_id != run
             || proposal.blockers != self.blockers(proposal.candidate.as_ref(), true)
             || serde_json::to_vec_pretty(&proposal).map_err(|e| fail(e.to_string()))? != file.bytes

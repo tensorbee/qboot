@@ -1,0 +1,47 @@
+[
+  {
+    "step": "workspace-strict-lint",
+    "exit": 0,
+    "elapsed_s": 26.264017124980455
+  },
+  {
+    "step": "engine-dispatch",
+    "exit": 0,
+    "elapsed_s": 51.258702833001735
+  },
+  {
+    "step": "task-regressions",
+    "exit": 0,
+    "elapsed_s": 60.296220999996876
+  },
+  {
+    "step": "testkit-regressions",
+    "exit": 0,
+    "elapsed_s": 147.26247124999645
+  },
+  {
+    "step": "schema-sync",
+    "exit": 0,
+    "elapsed_s": 54.237761708005564
+  },
+  {
+    "step": "ui-typecheck",
+    "exit": 0,
+    "elapsed_s": 2.2459144169988576
+  },
+  {
+    "step": "ui-lint",
+    "exit": 0,
+    "elapsed_s": 3.475163875002181
+  },
+  {
+    "step": "ui-format",
+    "exit": 0,
+    "elapsed_s": 0.9990969159989618
+  },
+  {
+    "step": "ui-tests",
+    "exit": 0,
+    "elapsed_s": 1.6310692499973811
+  }
+]

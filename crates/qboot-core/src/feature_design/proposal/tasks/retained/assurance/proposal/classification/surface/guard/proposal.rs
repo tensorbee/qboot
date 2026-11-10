@@ -1,6 +1,7 @@
 //! One observed guard's relevance proposal; source identity is not coverage.
 use super::*;
 mod records;
+mod source_view;
 mod stage;
 pub use records::{GuardApplicabilityProposal, RetainedGuardApplicability};
 const RECORD_BYTES: usize = 4 * 1024 * 1024;

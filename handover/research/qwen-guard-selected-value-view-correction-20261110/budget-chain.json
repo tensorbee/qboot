@@ -1,0 +1,15 @@
+{
+  "original_call_id": "01M721DDV17AHKC0N2141D5N5E",
+  "original_budget": {
+    "output_attempts": 2,
+    "transport_retries": 2
+  },
+  "used_output_attempts": 1,
+  "used_transport_retries": 0,
+  "remaining_budget": {
+    "output_attempts": 1,
+    "transport_retries": 2
+  },
+  "frozen_tests_unchanged": true,
+  "frontier_code_repair": false
+}

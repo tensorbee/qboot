@@ -1,0 +1,4 @@
+{
+  "code": "model.exhausted",
+  "error": "model output still invalid after 2 attempts: output failed semantic checks"
+}

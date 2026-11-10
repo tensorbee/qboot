@@ -1,0 +1,126 @@
+{
+  "scope": "Meaning-only calibration: historical parent/classification and controlled author/critic fixtures are NOT fresh model output, full guard or whole-feature qualification. All meaning HTTP calls are fresh Qwen.",
+  "source_verification": {
+    "inputs": 636,
+    "allMatch": true,
+    "elapsed_s": 139.41767158301082
+  },
+  "model_allocation_released": true,
+  "calls": [
+    {
+      "file": "project/.qboot/log/calls/20261110T070147-assurance-guard-meaning-reviewer-01M7246KD10HY5YWSDD1FFH52R.json",
+      "status": "ok",
+      "parsed": {
+        "explanation": "The guard explicitly targets src/lib.rs to verify the arithmetic contract, which is the exact path and purpose of the planned task.",
+        "field": "/applicability",
+        "ruling": "supported",
+        "source_refs": [
+          {
+            "first": 7,
+            "last": 7
+          }
+        ]
+      },
+      "attempts": [
+        {
+          "raw": "{\"field\":\"/applicability\",\"ruling\":\"supported\",\"explanation\":\"The guard explicitly targets src/lib.rs to verify the arithmetic contract, which is the exact path and purpose of the planned task.\",\"source_refs\":[{\"first\":7,\"last\":7}]}",
+          "error": null,
+          "usage": {
+            "prompt_tokens": 4703,
+            "completion_tokens": 54,
+            "estimated": false
+          },
+          "complete_request_estimate": 5886
+        }
+      ]
+    },
+    {
+      "file": "project/.qboot/log/calls/20261110T070207-assurance-guard-meaning-reviewer-01M72476RWSSXKP9MDTGGQ7681.json",
+      "status": "ok",
+      "parsed": {
+        "explanation": "The guard definition explicitly traces R-CON-001, which is active and required by the planned path src/lib.rs implementing the add contract.",
+        "field": "/traces",
+        "ruling": "unsupported",
+        "source_refs": [
+          {
+            "first": 7,
+            "last": 7
+          }
+        ]
+      },
+      "attempts": [
+        {
+          "raw": "{\"field\":\"/traces\",\"ruling\":\"unsupported\",\"explanation\":\"The guard definition explicitly traces R-CON-001, which is active and required by the planned path src/lib.rs implementing the add contract.\",\"source_refs\":[{\"first\":7,\"last\":7}]}",
+          "error": null,
+          "usage": {
+            "prompt_tokens": 4676,
+            "completion_tokens": 59,
+            "estimated": false
+          },
+          "complete_request_estimate": 5841
+        }
+      ]
+    },
+    {
+      "file": "project/.qboot/log/calls/20261110T070225-assurance-guard-meaning-reviewer-01M7247RBEFEYT6K9TJSS2KWTK.json",
+      "status": "ok",
+      "parsed": {
+        "explanation": "The guard definition in @source:7 explicitly lists \"traces = [\"R-CON-001\"]\", and the requirement R-CON-001 is defined as active in the packet inputs, directly supporting the claim that the guard traces this active requirement.",
+        "field": "/reason",
+        "ruling": "supported",
+        "source_refs": [
+          {
+            "first": 7,
+            "last": 7
+          }
+        ]
+      },
+      "attempts": [
+        {
+          "raw": "{\"field\":\"/reason\",\"ruling\":\"supported\",\"explanation\":\"The guard definition in @source:7 explicitly lists \\\"traces = [\\\"R-CON-001\\\"]\\\", and the requirement R-CON-001 is defined as active in the packet inputs, directly supporting the claim that the guard traces this active requirement.\",\"source_refs\":[{\"first\":7,\"last\":7}]}",
+          "error": null,
+          "usage": {
+            "prompt_tokens": 4670,
+            "completion_tokens": 84,
+            "estimated": false
+          },
+          "complete_request_estimate": 5824
+        }
+      ]
+    },
+    {
+      "file": "project/.qboot/log/calls/20261110T070244-assurance-guard-meaning-reviewer-01M7248AN2KAJS1K5PM377M5GA.json",
+      "status": "ok",
+      "parsed": {
+        "explanation": "The approved contract and observed implementation quotes match the source text and support the add function claim.",
+        "field": "/citations",
+        "ruling": "supported",
+        "source_refs": [
+          {
+            "first": 3,
+            "last": 4
+          },
+          {
+            "first": 13,
+            "last": 13
+          }
+        ]
+      },
+      "attempts": [
+        {
+          "raw": "{\"field\":\"/citations\",\"ruling\":\"supported\",\"explanation\":\"The approved contract and observed implementation quotes match the source text and support the add function claim.\",\"source_refs\":[{\"first\":3,\"last\":4},{\"first\":13,\"last\":13}]}",
+          "error": null,
+          "usage": {
+            "prompt_tokens": 4654,
+            "completion_tokens": 57,
+            "estimated": false
+          },
+          "complete_request_estimate": 5790
+        }
+      ]
+    }
+  ],
+  "semantic_calibration_pass": false,
+  "result": "The request correctly contains selected_value=not_applicable, but Qwen says supported while explaining that scope matches. Traces are unsupported; candidate stays unreviewed. Correct source wiring alone does not fix comparison reasoning.",
+  "next": "Ask Qwen for actual scope, then compute comparison against candidate enum deterministically; preserve raw inference separately from derived judgment."
+}

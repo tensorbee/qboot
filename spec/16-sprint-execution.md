@@ -496,7 +496,7 @@ or the lower configured limit. An oversized retry stops before HTTP as unreviewe
 
 Use fixed guard author/repairer roles with `feature_guard_applicability`, five blind
 guard reviewers with literal-only `feature_guard_findings`, and four independent
-`feature_guard_applicability_meaning` verdicts for /applicability, /traces, /reason
+`feature_guard_meaning_refs` verdicts for /applicability, /traces, /reason
 and /citations. The engine selects this protocol; saved data cannot select the
 legacy skill validator, schema, fields or rules. Skill retains its existing protocol
 and wording. Custom prompts must keep each stage's roles, schemas and mandatory
@@ -519,3 +519,69 @@ registry, plan or code. These private drafts confer no coverage, fixture meaning
 promotion, duty waiver, approval or execution authority. Complete independent
 obligation composition and actual-call/historical audit authentication remain
 required before execution or sprint closure can rely on them.
+
+
+### Guard-only meaning source frames
+
+Guard meaning review uses a separate fixed source view; author, repairer, ordinary
+critics and question actors keep their original complete views. A checked renderer
+retains every original packet value and source text, separates parsed guard
+observations from literal source blocks, and includes the original approved story and actual observed skill text.
+Source rows preserve their exact identities, hashes and approved/observed bases.
+Only known duplicate engine protocol labels may be omitted and reconstructed by
+this version. Unknown citable shapes, reserved-reference collisions, mismatched
+source versions and oversized complete views refuse admission, never truncate.
+Length-delimited UTF-8 blocks preserve CRLF, Unicode and delimiter-looking content.
+The frame's text rule applies inside its frame; separately declared original input
+slots retain their meaning and freshness checks. Keep every complete native request,
+including schema and retry material, within 6,000 tokens or its lower effective cap.
+
+The engine fixes Guard's meaning inputs and v6/scope-comparison-v1/source-refs-v2 rule. Skill retains
+its legacy inputs, schema, fields, rule and criteria. Guard applicability status is
+assessed independently: a defective reason or citation does not make an otherwise
+relevant guard irrelevant. Candidate assertions are not original source facts.
+Version-6 guard private records retain and reconstruct the exact actual meaning
+inputs as well as the full original packet. Earlier records, altered source views
+and old meaning rules cannot silently become usable current decisions. This view
+adds no source approval, guard coverage, fixture meaning, promotion, execution or
+actual-call/historical receipt authentication.
+
+Guard meaning responses select at most four original source spans by `first`/`last`
+block IDs. The response cannot supply citation paths, hashes, bases or quotations.
+The engine partitions full original text into ordered paragraphs (splitting long
+paragraphs into spans of at most 600 Unicode characters without dropping bytes),
+and derives exact citation identity and literal text from the checked current
+corpus. Every original byte remains present. Reject unknown, reversed, cross-file,
+empty-only and over-600-character selections. Supported/unsupported requires an
+admitted source reference; uncertainty may have none and remains a blocker.
+Retain raw model JSON separately from derived source evidence; reconstruct both
+on reopening. A literal span's existence does not establish semantic support:
+independent field meaning review and all existing guard gates remain required.
+
+The separately identified approved story is original source text, not parsed packet
+metadata. Bind its full text to its approved path/hash before framing; make every
+story span selectable and retain its exact original identity on reconstruction.
+Derived citations keep the existing 512-character path and 600-character quote
+bounds. Earlier v3 source-reference records cannot silently acquire these sources.
+
+Guard meanings display the engine-selected field and exact proposed value, with
+every other original candidate field retained separately. Reconstructing the
+selected field with the remaining fields must yield the complete original JSON
+value, including unknown metadata, Unicode, nulls and unmodified factual claims.
+The engine chooses this view; saved data cannot select a presentation protocol.
+Supported means the proposed value is justified, not that the guard is relevant:
+a matching scope supports `applicable` but contradicts `not_applicable`. Defective
+reason/citation/proof claims do not make clear scope uncertain. Genuine unresolved
+scope questions remain unanswered. Skill keeps its original candidate view.
+Version-4 records cannot silently gain this changed question interpretation.
+
+Guard applicability now uses a separate fixed scope assessor. It returns only the
+actual assessed scope (applicable/not_applicable/uncertain), explanation and source
+references, never a supported/unsupported verdict. Retain its actual response
+unchanged. The engine compares the proposed enum with the assessment: equal values
+support; a mismatch with known scope is unsupported; uncertain assessed scope
+against a known proposal stops uncertain. A faithfully uncertain proposal keeps
+its reviewed owner question and blocker, never an inferred answer. Store the
+derived ruling separately and reconstruct it on reopening. Old v5 records cannot
+inherit this interpretation. Other fields retain independent meaning reviews;
+Skill retains its original protocol. This adds no execution or proof authority.

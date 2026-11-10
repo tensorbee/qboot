@@ -1,0 +1,12 @@
+{
+  "path": "crates/qboot-core/src/review/applicability_meaning/guard_view.rs",
+  "sha256": "04522d57e908b8283354d9ffef52cfb53bf55ffacea7128bd6ad4d1be9f39555",
+  "bytes": 1028,
+  "frozen_test_path": "crates/qboot-core/src/review/applicability_meaning/guard_view_tests.rs",
+  "frozen_test_sha256": "e3ff6416033b3ab0a750cf72a551a8660b96ee05445121facc465cfb9437014f",
+  "prompt_path": "assets/prompts/implementer.md",
+  "prompt_sha256": "a908d5cb52532fc4a05a7ae250a413e89c90526dac98e7b595ba93748f6ed778",
+  "protocol_source": "crates/qboot-core/src/conduct/code.rs",
+  "protocol_source_sha256": "27be51fa71d18102ed89dc6ae683233ce9ad48c7b9b6414cab8c9cfd9000ee0e",
+  "supervisor_sha256": "aa884750a7ecfbe7785afae36f7c02d3a448ab018a3d5a551195ad0e0cc0658a"
+}

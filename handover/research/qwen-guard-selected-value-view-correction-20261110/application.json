@@ -1,0 +1,12 @@
+{
+  "path": "crates/qboot-core/src/review/applicability_meaning/guard_view.rs",
+  "previous_candidate_sha256": "04522d57e908b8283354d9ffef52cfb53bf55ffacea7128bd6ad4d1be9f39555",
+  "raw_candidate_sha256": "a0ff874be460e7990adfaae6dcfb445247f7cef1755e709dee20a34d5933801e",
+  "source_sha256": "a0ff874be460e7990adfaae6dcfb445247f7cef1755e709dee20a34d5933801e",
+  "original_output_limit": 2,
+  "total_outputs_used": 2,
+  "total_transport_retries": 0,
+  "frozen_tests_unchanged": true,
+  "frontier_code_repair": false,
+  "qualification": "pending compiler/frozen consumers and integration"
+}

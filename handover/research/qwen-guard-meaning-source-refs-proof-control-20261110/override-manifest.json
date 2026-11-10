@@ -1,0 +1,109 @@
+{
+  "baseline_commit": "8546a9c3f156221e93e02a2f8795ca2b7de85fad",
+  "files": [
+    {
+      "path": "assets/prompts/assurance-guard-meaning-reviewer.md",
+      "sha256": "6516f715601703e27ed2cfd53beeb3e1cc750585b1b6b36f7862a875cb014519"
+    },
+    {
+      "path": "assets/schemas/feature_guard_meaning_refs.schema.json",
+      "sha256": "73c4977e34b314d853f11a1ede9d53ccd541abe09fbdc20afc582f9688cece8f"
+    },
+    {
+      "path": "crates/qboot-core/examples/schema_guard_trial.rs",
+      "sha256": "ab6228e1e4e3ee75de520bbae363075cb07116c603d5e47c08f739d2ebd94b64"
+    },
+    {
+      "path": "crates/qboot-core/src/execution.rs",
+      "sha256": "81919ac3238a04a08e65a7cabf2ee2167f3bd601ffe99a12ee23a217e35f44fb"
+    },
+    {
+      "path": "crates/qboot-core/src/feature_design/proposal/tasks/retained/assurance/proposal/classification/surface/guard/proposal.rs",
+      "sha256": "08792e9939e4d4a891c154099d2431bb8db51ae3ed2c9a6290e49268800156fb"
+    },
+    {
+      "path": "crates/qboot-core/src/feature_design/proposal/tasks/retained/assurance/proposal/classification/surface/guard/proposal/records.rs",
+      "sha256": "9333969662cf6c3ea9e352219e194639285861f104164cbb60682a1f1bf3fd87"
+    },
+    {
+      "path": "crates/qboot-core/src/feature_design/proposal/tasks/retained/assurance/proposal/classification/surface/guard/proposal/source_view.rs",
+      "sha256": "453ad2dc8750fd8e80f6a4bb98afba2a26447df19af0e3ee64d47e54571b0309"
+    },
+    {
+      "path": "crates/qboot-core/src/feature_design/proposal/tasks/retained/assurance/proposal/classification/surface/guard/proposal/source_view/binding_tests.rs",
+      "sha256": "8062ba3442847c45ae4d13ec6d4909d76a03c1290728c1ee1200e2c048dc5680"
+    },
+    {
+      "path": "crates/qboot-core/src/feature_design/proposal/tasks/retained/assurance/proposal/classification/surface/guard/proposal/source_view/catalogue.rs",
+      "sha256": "3bda005de934d651fe75b6b03a00526e88ea6f362e25bd748ef2a47c3e09b1fd"
+    },
+    {
+      "path": "crates/qboot-core/src/feature_design/proposal/tasks/retained/assurance/proposal/classification/surface/guard/proposal/source_view/framing.rs",
+      "sha256": "5eb747c7c64a528fda199d2b6365252e20109a78bfcf46179d478369fdd65659"
+    },
+    {
+      "path": "crates/qboot-core/src/feature_design/proposal/tasks/retained/assurance/proposal/classification/surface/guard/proposal/source_view/reference_tests.rs",
+      "sha256": "6c6b1d9f60a3b2fe8a9bb9dda61126a1c3e3cac65b09698e7180b6b24dd8a8a4"
+    },
+    {
+      "path": "crates/qboot-core/src/feature_design/proposal/tasks/retained/assurance/proposal/classification/surface/guard/proposal/source_view/tests.rs",
+      "sha256": "3c9c486b6ca3daf55ad2698f8cd5f12529468863e51ffb7f5f3152d44e2fddde"
+    },
+    {
+      "path": "crates/qboot-core/src/feature_design/proposal/tasks/retained/assurance/proposal/classification/surface/guard/proposal/stage.rs",
+      "sha256": "78bcd4796dcf3ea2629191fdceb18a4327dfc21f81708f61553d47fe6b27fa80"
+    },
+    {
+      "path": "crates/qboot-core/src/feature_design/proposal/tasks/retained/assurance/proposal/classification/surface/skill/stage.rs",
+      "sha256": "c69b3cb9691e7a76cadde15af4f7ebacb589ec206971d2a52fe77090329c970a"
+    },
+    {
+      "path": "crates/qboot-core/src/review/applicability_meaning.rs",
+      "sha256": "5949c2d94f764179bff8a362b169ecb7957d961e7a64fa76d58f09d568fe06f5"
+    },
+    {
+      "path": "crates/qboot-core/src/review/applicability_meaning/stage.rs",
+      "sha256": "b7439949a5f9325ff99b73b7295242d597c3441e7024584c1bc5700e25461d72"
+    },
+    {
+      "path": "crates/qboot-core/tests/feature_assurance_classifications.rs",
+      "sha256": "8c2a16a519480735a6d3cc93670b1f2433dcdeff04fddbf88cd7b7669b9aa2e6"
+    },
+    {
+      "path": "crates/qboot-core/tests/feature_assurance_classifications/guard_producer.rs",
+      "sha256": "d2b930f1e36f39bc585d781fc0d3ea1f8120f015113fb59d198e424ecf2a815f"
+    },
+    {
+      "path": "crates/qboot-core/tests/feature_assurance_classifications/guard_source_view.rs",
+      "sha256": "1fbe80b55b250578226bc3f647196db49fd5bc2cb106fe862f2abef6f252914c"
+    },
+    {
+      "path": "crates/qboot-model/src/schema.rs",
+      "sha256": "a3c8108a5c60f5574e88437e1f93e6386e12ed453086bdb090c1639d4aab25cb"
+    },
+    {
+      "path": "crates/qboot-model/tests/guard_meaning_refs.rs",
+      "sha256": "9f8bb44ae0ea51728c10995f508061b81dce49f8cd9ae25e88af6411adaf9e42"
+    },
+    {
+      "path": "crates/qboot-testkit/fixtures/feature_tasks/guard-meaning-original-inputs.json",
+      "sha256": "3f63d5f4cfcdd4960d0004462c3c365b2e0c5a03664e6e407b5a024378bc5655"
+    },
+    {
+      "path": "crates/qboot-testkit/fixtures/schemas/feature_guard_meaning_refs/supported.json",
+      "sha256": "f61306c12e911d5cb60c9fe5e0ad36a4e8b48b06855b84abaa9a8ee76460e077"
+    },
+    {
+      "path": "spec/05-schemas/feature_guard_meaning_refs.schema.json",
+      "sha256": "73c4977e34b314d853f11a1ede9d53ccd541abe09fbdc20afc582f9688cece8f"
+    },
+    {
+      "path": "spec/08-prompts/assurance-guard-meaning-reviewer.md",
+      "sha256": "6516f715601703e27ed2cfd53beeb3e1cc750585b1b6b36f7862a875cb014519"
+    },
+    {
+      "path": "spec/16-sprint-execution.md",
+      "sha256": "bc7420c158d58a26ea22aa36dcd957d11a912743fa9319b78c6c35ccc6c84f76"
+    }
+  ]
+}

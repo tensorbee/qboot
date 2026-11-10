@@ -1,0 +1,10 @@
+   Compiling qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 4.03s
+     Running unittests examples/schema_guard_trial.rs (target/debug/examples/schema_guard_trial-f5de6776b081e6a4)
+
+running 2 tests
+test tests::exact_probe_still_refuses_a_missing_terminal_lf ... ok
+test tests::whole_file_probe_preserves_readonly_prefix_and_exact_single_path ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

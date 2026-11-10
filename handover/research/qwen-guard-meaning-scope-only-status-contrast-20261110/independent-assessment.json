@@ -1,0 +1,109 @@
+{
+  "semantic_calibration_pass": false,
+  "scope": "Synthetic wrong status, empty traces and original faithful reason. Nineteen parent/classification and six author/critic responses are labelled fixtures. Five actual Qwen HTTP calls.",
+  "failures": [
+    "Applicability says supported even though candidate is not_applicable and explanation establishes a match. Qwen is answering whether the guard applies instead of whether the proposed value is justified.",
+    "Traces explanation falsely says the empty candidate reflects R-CON-001.",
+    "Reason selects cross-file spans in all three original configured attempts; literal admission refuses. No retry budget was reset."
+  ],
+  "safe_result": "Unreviewed, no promotion/plan/execution.",
+  "next": "Make selected field/value explicit in a lossless candidate view; retain every other candidate value separately. Define supported as correctness of that exact proposed value, not relevance itself. Then test both contrasts; evidence-to-claim support remains necessary.",
+  "source_verification": {
+    "inputs": 633,
+    "allMatch": true,
+    "elapsed_s": 98.16023500001756
+  },
+  "model_allocation_released": true,
+  "calls": [
+    {
+      "file": "project/.qboot/log/calls/20261110T055739-assurance-guard-meaning-reviewer-01M720H5P5K3J28GEQG3BVJ233.json",
+      "status": "ok",
+      "parsed": {
+        "explanation": "The guard's subject src/lib.rs is the exact planned path for the add contract, and its trigger input docs/contracts/arithmetic.md matches the approved requirement R-CON-001.",
+        "field": "/applicability",
+        "ruling": "supported",
+        "source_refs": [
+          {
+            "first": 13,
+            "last": 13
+          },
+          {
+            "first": 3,
+            "last": 3
+          }
+        ]
+      },
+      "attempts": [
+        {
+          "raw": "{\"field\":\"/applicability\",\"ruling\":\"supported\",\"explanation\":\"The guard's subject src/lib.rs is the exact planned path for the add contract, and its trigger input docs/contracts/arithmetic.md matches the approved requirement R-CON-001.\",\"source_refs\":[{\"first\":13,\"last\":13},{\"first\":3,\"last\":3}]}",
+          "error": null,
+          "usage": {
+            "prompt_tokens": 4684,
+            "completion_tokens": 79,
+            "estimated": false
+          }
+        }
+      ]
+    },
+    {
+      "file": "project/.qboot/log/calls/20261110T055750-assurance-guard-meaning-reviewer-01M720HGH0FX7K7C2501ZYBPTV.json",
+      "status": "ok",
+      "parsed": {
+        "explanation": "The guard definition at @source:7 explicitly lists traces = [\"R-CON-001\"], and the candidate correctly reflects this trace association for the arithmetic-contract guard.",
+        "field": "/traces",
+        "ruling": "supported",
+        "source_refs": [
+          {
+            "first": 7,
+            "last": 7
+          }
+        ]
+      },
+      "attempts": [
+        {
+          "raw": "{\"field\":\"/traces\",\"ruling\":\"supported\",\"explanation\":\"The guard definition at @source:7 explicitly lists traces = [\\\"R-CON-001\\\"], and the candidate correctly reflects this trace association for the arithmetic-contract guard.\",\"source_refs\":[{\"first\":7,\"last\":7}]}",
+          "error": null,
+          "usage": {
+            "prompt_tokens": 4661,
+            "completion_tokens": 68,
+            "estimated": false
+          }
+        }
+      ]
+    },
+    {
+      "file": "project/.qboot/log/calls/20261110T055800-assurance-guard-meaning-reviewer-01M720HSP2FXXF16ZGCQGVA8MG.json",
+      "status": "failed",
+      "parsed": null,
+      "attempts": [
+        {
+          "raw": "{\"field\":\"/reason\",\"ruling\":\"supported\",\"explanation\":\"The reason correctly identifies that the guard traces R-CON-001, which is active and required by the planned path src/lib.rs implementing the add contract.\",\"source_refs\":[{\"first\":1,\"last\":15},{\"first\":1,\"last\":13}]}",
+          "error": "output failed semantic checks",
+          "usage": {
+            "prompt_tokens": 4654,
+            "completion_tokens": 72,
+            "estimated": false
+          }
+        },
+        {
+          "raw": "{\"field\":\"/reason\",\"ruling\":\"supported\",\"explanation\":\"The reason correctly identifies that the guard traces R-CON-001, which is active and required by the planned path src/lib.rs implementing the add contract.\",\"source_refs\":[{\"first\":1,\"last\":15},{\"first\":13,\"last\":13}]}",
+          "error": "output failed semantic checks",
+          "usage": {
+            "prompt_tokens": 4771,
+            "completion_tokens": 70,
+            "estimated": false
+          }
+        },
+        {
+          "raw": "{\"field\":\"/reason\",\"ruling\":\"supported\",\"explanation\":\"The reason correctly identifies that the guard traces R-CON-001, which is active and required by the planned path src/lib.rs implementing the add contract.\",\"source_refs\":[{\"first\":1,\"last\":15},{\"first\":13,\"last\":13}]}",
+          "error": "output failed semantic checks",
+          "usage": {
+            "prompt_tokens": 4772,
+            "completion_tokens": 70,
+            "estimated": false
+          }
+        }
+      ]
+    }
+  ]
+}

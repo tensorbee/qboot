@@ -1,0 +1,6 @@
+{
+  "changed_inputs": [
+    "crates/qboot-core/src/feature_design/proposal/tasks/retained/assurance/proposal/classification/surface/guard/proposal/source_view/catalogue.rs"
+  ],
+  "change": "Replace filtered last() with rfind(); same final whitespace boundary. Source tests and strict lint renewed; earlier guard and legacy run explicitly predates this one-file lint correction."
+}

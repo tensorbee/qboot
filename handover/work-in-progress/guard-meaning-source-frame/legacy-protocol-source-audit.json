@@ -1,0 +1,29 @@
+{
+  "scope": "Static compatibility check, not a substitute for runtime regressions",
+  "checks": [
+    {
+      "path": "assets/schemas/feature_applicability_meaning.schema.json",
+      "unchanged_from_HEAD": true,
+      "sha256": "f7050aebe41fac97c1ec253b306f10ef9c691a5fb26db7161d637beb8e9fb9e0"
+    },
+    {
+      "path": "spec/05-schemas/feature_applicability_meaning.schema.json",
+      "unchanged_from_HEAD": true,
+      "sha256": "f7050aebe41fac97c1ec253b306f10ef9c691a5fb26db7161d637beb8e9fb9e0"
+    },
+    {
+      "path": "assets/prompts/assurance-skill-meaning-reviewer.md",
+      "unchanged_from_HEAD": true,
+      "sha256": "2b5765d0b10a9d350f5d3f2e60af88b8c9919846603838bd1948124a45482823"
+    },
+    {
+      "path": "spec/08-prompts/assurance-skill-meaning-reviewer.md",
+      "unchanged_from_HEAD": true,
+      "sha256": "2b5765d0b10a9d350f5d3f2e60af88b8c9919846603838bd1948124a45482823"
+    },
+    {
+      "path": "crates/qboot-core/src/review/applicability_meaning/stage.rs",
+      "legacy_skill_criteria_exact": true
+    }
+  ]
+}

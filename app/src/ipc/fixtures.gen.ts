@@ -515,6 +515,10 @@ export const demoBoot: Boot = {
           "customised": true
         },
         {
+          "role": "assurance-guard-scope-reviewer",
+          "customised": true
+        },
+        {
           "role": "assurance-planner",
           "customised": true
         },
@@ -1063,6 +1067,10 @@ export const brokenBoot: Boot = {
           "customised": true
         },
         {
+          "role": "assurance-guard-scope-reviewer",
+          "customised": true
+        },
+        {
           "role": "assurance-planner",
           "customised": true
         },
@@ -1591,6 +1599,10 @@ export const staleBoot: Boot = {
         },
         {
           "role": "assurance-guard-reviewer",
+          "customised": true
+        },
+        {
+          "role": "assurance-guard-scope-reviewer",
           "customised": true
         },
         {
@@ -2175,6 +2187,10 @@ export const lockedBoot: Boot = {
         },
         {
           "role": "assurance-guard-reviewer",
+          "customised": true
+        },
+        {
+          "role": "assurance-guard-scope-reviewer",
           "customised": true
         },
         {
@@ -3846,6 +3862,7 @@ export const initReport: InitReport = {
     ".qboot/prompts/assurance-guard-question-reviewer.md",
     ".qboot/prompts/assurance-guard-repairer.md",
     ".qboot/prompts/assurance-guard-reviewer.md",
+    ".qboot/prompts/assurance-guard-scope-reviewer.md",
     ".qboot/prompts/assurance-planner.md",
     ".qboot/prompts/assurance-question-projector.md",
     ".qboot/prompts/assurance-question-reviewer.md",
@@ -3889,6 +3906,8 @@ export const initReport: InitReport = {
     ".qboot/schemas/feature_guard_applicability.schema.json",
     ".qboot/schemas/feature_guard_applicability_meaning.schema.json",
     ".qboot/schemas/feature_guard_findings.schema.json",
+    ".qboot/schemas/feature_guard_meaning_refs.schema.json",
+    ".qboot/schemas/feature_guard_scope_assessment.schema.json",
     ".qboot/schemas/feature_skill_applicability.schema.json",
     ".qboot/schemas/feature_skill_findings.schema.json",
     ".qboot/schemas/feature_task_findings.schema.json",
@@ -4246,6 +4265,10 @@ export const interviewStartBoot: Boot = {
         },
         {
           "role": "assurance-guard-reviewer",
+          "customised": false
+        },
+        {
+          "role": "assurance-guard-scope-reviewer",
           "customised": false
         },
         {
@@ -5007,6 +5030,10 @@ export const interviewBoot: Boot = {
           "customised": false
         },
         {
+          "role": "assurance-guard-scope-reviewer",
+          "customised": false
+        },
+        {
           "role": "assurance-planner",
           "customised": false
         },
@@ -5765,6 +5792,10 @@ export const interviewAnsweredBoot: Boot = {
           "customised": false
         },
         {
+          "role": "assurance-guard-scope-reviewer",
+          "customised": false
+        },
+        {
           "role": "assurance-planner",
           "customised": false
         },
@@ -6479,6 +6510,10 @@ export const interviewAnalysedBoot: Boot = {
           "customised": false
         },
         {
+          "role": "assurance-guard-scope-reviewer",
+          "customised": false
+        },
+        {
           "role": "assurance-planner",
           "customised": false
         },
@@ -6972,6 +7007,10 @@ export const escalatedBoot: Boot = {
           "customised": false
         },
         {
+          "role": "assurance-guard-scope-reviewer",
+          "customised": false
+        },
+        {
           "role": "assurance-planner",
           "customised": false
         },
@@ -7385,6 +7424,10 @@ export const playbackEmptyBoot: Boot = {
         },
         {
           "role": "assurance-guard-reviewer",
+          "customised": false
+        },
+        {
+          "role": "assurance-guard-scope-reviewer",
           "customised": false
         },
         {
@@ -7945,6 +7988,10 @@ export const playbackBoot: Boot = {
         },
         {
           "role": "assurance-guard-reviewer",
+          "customised": false
+        },
+        {
+          "role": "assurance-guard-scope-reviewer",
           "customised": false
         },
         {
@@ -8755,6 +8802,10 @@ export const playbackRedrawnBoot: Boot = {
         },
         {
           "role": "assurance-guard-reviewer",
+          "customised": false
+        },
+        {
+          "role": "assurance-guard-scope-reviewer",
           "customised": false
         },
         {
@@ -9890,6 +9941,10 @@ export const draftReviewBoot: Boot = {
           "customised": false
         },
         {
+          "role": "assurance-guard-scope-reviewer",
+          "customised": false
+        },
+        {
           "role": "assurance-planner",
           "customised": false
         },
@@ -11013,6 +11068,10 @@ export const approvedBoot: Boot = {
         },
         {
           "role": "assurance-guard-reviewer",
+          "customised": false
+        },
+        {
+          "role": "assurance-guard-scope-reviewer",
           "customised": false
         },
         {
@@ -29937,6 +29996,10 @@ export const backlogBoot: Boot = {
           "customised": true
         },
         {
+          "role": "assurance-guard-scope-reviewer",
+          "customised": true
+        },
+        {
           "role": "assurance-planner",
           "customised": true
         },
@@ -32283,6 +32346,10 @@ export const sprintStaleProposalBoot: Boot = {
           "customised": true
         },
         {
+          "role": "assurance-guard-scope-reviewer",
+          "customised": true
+        },
+        {
           "role": "assurance-planner",
           "customised": true
         },
@@ -32993,6 +33060,10 @@ export const sprintProposedBoot: Boot = {
         },
         {
           "role": "assurance-guard-reviewer",
+          "customised": true
+        },
+        {
+          "role": "assurance-guard-scope-reviewer",
           "customised": true
         },
         {
@@ -34089,6 +34160,10 @@ export const sprintPlannedBoot: Boot = {
           "customised": true
         },
         {
+          "role": "assurance-guard-scope-reviewer",
+          "customised": true
+        },
+        {
           "role": "assurance-planner",
           "customised": true
         },
@@ -34862,7 +34937,7 @@ export const sprintReadyBoot: Boot = {
                     "contracts": "sha256:3618a7515871e16db81fb77da910ade0328d16c3e23468d129497532fd353e0a",
                     "vision": "sha256:ee1f372065b43b7b41ec7a4139da3e2047120fdd6145600984686bc6e9ed7a01"
                   },
-                  "policyHash": "277da3384ffe15caadf0a45c9015ef59e5d2958547e492814cfcdbadc18907a0"
+                  "policyHash": "31f5fb4ad2529090c44db65525ac678035258025f51f642884a8de087e857abf"
                 },
                 "files": {
                   "CONVENTIONS.md": "9c2f9fdcd03594c3c480e741c7b0311d8d172f46e92523fc91de53fdc6611c65:0",
@@ -35303,6 +35378,10 @@ export const sprintReadyBoot: Boot = {
           "customised": true
         },
         {
+          "role": "assurance-guard-scope-reviewer",
+          "customised": true
+        },
+        {
           "role": "assurance-planner",
           "customised": true
         },
@@ -35705,6 +35784,10 @@ export const sourcesBoot: Boot = {
           "customised": false
         },
         {
+          "role": "assurance-guard-scope-reviewer",
+          "customised": false
+        },
+        {
           "role": "assurance-planner",
           "customised": false
         },
@@ -35973,7 +36056,7 @@ export const sourceStates: Record<string, import("./bindings.gen").SourceService
       "reason": null,
       "observedAt": "2026-10-27T09:30:00Z",
       "inventoryHead": "c2a6870284be970eb302e5e1ddc1ad05a28ebdd84370778dfa16ef7e58b51309",
-      "captureHead": "e49155be250f85825ea9c2d9f330a509a4956d5c118180f09ddf97e28f01b598",
+      "captureHead": "12f655ba982c642cbf96f8807339e94e0cebdb378bed48281d8949fa7a73ba10",
       "rows": [
         {
           "path": "docs/reference/call.vtt",
@@ -36016,7 +36099,7 @@ export const sourceStates: Record<string, import("./bindings.gen").SourceService
         },
         {
           "path": "docs/reference/notes.md",
-          "receipt": "e49155be250f85825ea9c2d9f330a509a4956d5c118180f09ddf97e28f01b598",
+          "receipt": "12f655ba982c642cbf96f8807339e94e0cebdb378bed48281d8949fa7a73ba10",
           "sourceId": "0e8a1e867988d01199822824d1f2aef3d75a978643dfa86aab57e88b29b463ca",
           "sha256": "d9e5a3d9442949806980f2bb126b1238ba181af4c0a703fddafa8cda1ba30133",
           "format": "markdown",
@@ -36029,7 +36112,7 @@ export const sourceStates: Record<string, import("./bindings.gen").SourceService
         },
         {
           "path": "docs/reference/partial.pdf",
-          "receipt": "352d119d1c4fa5d845b91e81aa8b09605fbcb8133eac3f4518974b2963aae4aa",
+          "receipt": "b0961579b9b36ecdba7bb9f0cec2eb1930bd6e8215dc1f3197f097198d864eb4",
           "sourceId": "ad961159d5e218227de9914646491990392c1277611ebf445129c843ec45177f",
           "sha256": "cbb6d526f150326b6549e5ff09d25cf6c9759176758b729e1a1fa2fef423975c",
           "format": "pdf",
@@ -36042,7 +36125,7 @@ export const sourceStates: Record<string, import("./bindings.gen").SourceService
         },
         {
           "path": "docs/reference/reference.pdf",
-          "receipt": "912683ba973d8a7dad3a2f816a894062fb71ce9f8849a1cf552710e152f7c8d6",
+          "receipt": "397ea9a47da14fea1c668b6c5cef3bd76153e9d75f11e5325e3ac99c57eb2c0b",
           "sourceId": "73f34f808f6d931f286c41458206cb990bb8de199c89b7272d75297bf072a37b",
           "sha256": "21e13f272aa411e23c6f657028c2db3430c348984ebfa28c8e153256da4f7fec",
           "format": "pdf",
@@ -36055,7 +36138,7 @@ export const sourceStates: Record<string, import("./bindings.gen").SourceService
         },
         {
           "path": "docs/reference/scan.pdf",
-          "receipt": "15dcf71c16b5ada7a2cead0bbc820ced972768b840cc3316006942e59f2fb7da",
+          "receipt": "be46e559eaa019b3d2dacd4cd192f7cfa4d0b4bedecd3edbe74641ee5e6bbf79",
           "sourceId": "d89419e698fb06addf3b242a24489b37f4c86c5e67f716a318471008d6a65554",
           "sha256": "e720b691970fa9a715e359024470234ecd6fc3ee795bd3732aef976b8666a02b",
           "format": "pdf",
@@ -36068,7 +36151,7 @@ export const sourceStates: Record<string, import("./bindings.gen").SourceService
         },
         {
           "path": "docs/reference/word.docx",
-          "receipt": "dc134e1bad5022b3f39d298fdad6b42e0b7f528c749a292791e7356a9e6f67a7",
+          "receipt": "3763dad8d6a0a02f5d76d9c39378659366bc4bdb6748b3a3a3d077f676404b7b",
           "sourceId": "5bfa649f5f902708a104f33fa045e32b3512596e4d564f5bd7d3670be9fe554d",
           "sha256": "ec5d6a16c466d670b325c1cf2a39c19b9dc2ed98b433f4ab513fa7aa666c99c3",
           "format": "docx",
@@ -36092,7 +36175,7 @@ export const sourceStates: Record<string, import("./bindings.gen").SourceService
       "reason": null,
       "observedAt": "2026-10-27T09:30:00Z",
       "inventoryHead": "d1d911d6b4f3de6bb33aa696bfc4d183630f972221ba93e6a35a6e51ce163748",
-      "captureHead": "dc134e1bad5022b3f39d298fdad6b42e0b7f528c749a292791e7356a9e6f67a7",
+      "captureHead": "3763dad8d6a0a02f5d76d9c39378659366bc4bdb6748b3a3a3d077f676404b7b",
       "rows": [
         {
           "path": "docs/reference/call.vtt",
@@ -36161,7 +36244,7 @@ export const sourceStates: Record<string, import("./bindings.gen").SourceService
         },
         {
           "path": "docs/reference/reference.pdf",
-          "receipt": "912683ba973d8a7dad3a2f816a894062fb71ce9f8849a1cf552710e152f7c8d6",
+          "receipt": "397ea9a47da14fea1c668b6c5cef3bd76153e9d75f11e5325e3ac99c57eb2c0b",
           "sourceId": "73f34f808f6d931f286c41458206cb990bb8de199c89b7272d75297bf072a37b",
           "sha256": "21e13f272aa411e23c6f657028c2db3430c348984ebfa28c8e153256da4f7fec",
           "format": "pdf",
@@ -36187,7 +36270,7 @@ export const sourceStates: Record<string, import("./bindings.gen").SourceService
         },
         {
           "path": "docs/reference/word.docx",
-          "receipt": "dc134e1bad5022b3f39d298fdad6b42e0b7f528c749a292791e7356a9e6f67a7",
+          "receipt": "3763dad8d6a0a02f5d76d9c39378659366bc4bdb6748b3a3a3d077f676404b7b",
           "sourceId": "5bfa649f5f902708a104f33fa045e32b3512596e4d564f5bd7d3670be9fe554d",
           "sha256": "ec5d6a16c466d670b325c1cf2a39c19b9dc2ed98b433f4ab513fa7aa666c99c3",
           "format": "docx",
@@ -36211,11 +36294,11 @@ export const sourceStates: Record<string, import("./bindings.gen").SourceService
       "reason": null,
       "observedAt": "2026-10-27T09:30:00Z",
       "inventoryHead": "f676196b7f6c74ac7315ce26c13db4f09b1343d47458316544a2bc0b3dc2ce6c",
-      "captureHead": "7987a7876519f62d5f7dc5e97e4a8e2e1f6cca4532d5937678a928564e5b4554",
+      "captureHead": "62185bfbf68f7cbaf9221a7a08355d407a808343ca42a32ba5f720b8e54acdf6",
       "rows": [
         {
           "path": "docs/intake.md",
-          "receipt": "7987a7876519f62d5f7dc5e97e4a8e2e1f6cca4532d5937678a928564e5b4554",
+          "receipt": "62185bfbf68f7cbaf9221a7a08355d407a808343ca42a32ba5f720b8e54acdf6",
           "sourceId": "938c55a56a406446b22ed67a7f0b305e3316c269624f8931048e8ce6ec2bb52a",
           "sha256": "42d41f6623721f82a5b0255df6a700622d53a482e98f4c790fc0dd09038acebf",
           "format": "markdown",
@@ -36267,7 +36350,7 @@ export const sourceStates: Record<string, import("./bindings.gen").SourceService
         },
         {
           "path": "docs/reference/notes.md",
-          "receipt": "e49155be250f85825ea9c2d9f330a509a4956d5c118180f09ddf97e28f01b598",
+          "receipt": "12f655ba982c642cbf96f8807339e94e0cebdb378bed48281d8949fa7a73ba10",
           "sourceId": "0e8a1e867988d01199822824d1f2aef3d75a978643dfa86aab57e88b29b463ca",
           "sha256": "d9e5a3d9442949806980f2bb126b1238ba181af4c0a703fddafa8cda1ba30133",
           "format": "markdown",
@@ -36280,7 +36363,7 @@ export const sourceStates: Record<string, import("./bindings.gen").SourceService
         },
         {
           "path": "docs/reference/partial.pdf",
-          "receipt": "352d119d1c4fa5d845b91e81aa8b09605fbcb8133eac3f4518974b2963aae4aa",
+          "receipt": "b0961579b9b36ecdba7bb9f0cec2eb1930bd6e8215dc1f3197f097198d864eb4",
           "sourceId": "ad961159d5e218227de9914646491990392c1277611ebf445129c843ec45177f",
           "sha256": "cbb6d526f150326b6549e5ff09d25cf6c9759176758b729e1a1fa2fef423975c",
           "format": "pdf",
@@ -36293,7 +36376,7 @@ export const sourceStates: Record<string, import("./bindings.gen").SourceService
         },
         {
           "path": "docs/reference/reference.pdf",
-          "receipt": "912683ba973d8a7dad3a2f816a894062fb71ce9f8849a1cf552710e152f7c8d6",
+          "receipt": "397ea9a47da14fea1c668b6c5cef3bd76153e9d75f11e5325e3ac99c57eb2c0b",
           "sourceId": "73f34f808f6d931f286c41458206cb990bb8de199c89b7272d75297bf072a37b",
           "sha256": "21e13f272aa411e23c6f657028c2db3430c348984ebfa28c8e153256da4f7fec",
           "format": "pdf",
@@ -36306,7 +36389,7 @@ export const sourceStates: Record<string, import("./bindings.gen").SourceService
         },
         {
           "path": "docs/reference/scan.pdf",
-          "receipt": "15dcf71c16b5ada7a2cead0bbc820ced972768b840cc3316006942e59f2fb7da",
+          "receipt": "be46e559eaa019b3d2dacd4cd192f7cfa4d0b4bedecd3edbe74641ee5e6bbf79",
           "sourceId": "d89419e698fb06addf3b242a24489b37f4c86c5e67f716a318471008d6a65554",
           "sha256": "e720b691970fa9a715e359024470234ecd6fc3ee795bd3732aef976b8666a02b",
           "format": "pdf",
@@ -36319,7 +36402,7 @@ export const sourceStates: Record<string, import("./bindings.gen").SourceService
         },
         {
           "path": "docs/reference/word.docx",
-          "receipt": "dc134e1bad5022b3f39d298fdad6b42e0b7f528c749a292791e7356a9e6f67a7",
+          "receipt": "3763dad8d6a0a02f5d76d9c39378659366bc4bdb6748b3a3a3d077f676404b7b",
           "sourceId": "5bfa649f5f902708a104f33fa045e32b3512596e4d564f5bd7d3670be9fe554d",
           "sha256": "ec5d6a16c466d670b325c1cf2a39c19b9dc2ed98b433f4ab513fa7aa666c99c3",
           "format": "docx",
@@ -36343,11 +36426,11 @@ export const sourceStates: Record<string, import("./bindings.gen").SourceService
       "reason": null,
       "observedAt": "2026-10-27T09:30:00Z",
       "inventoryHead": "f4ba70dc328a9cce33badfe81bda82235db5a82d228838e59da1624823ca0ec5",
-      "captureHead": "7987a7876519f62d5f7dc5e97e4a8e2e1f6cca4532d5937678a928564e5b4554",
+      "captureHead": "62185bfbf68f7cbaf9221a7a08355d407a808343ca42a32ba5f720b8e54acdf6",
       "rows": [
         {
           "path": "docs/intake.md",
-          "receipt": "7987a7876519f62d5f7dc5e97e4a8e2e1f6cca4532d5937678a928564e5b4554",
+          "receipt": "62185bfbf68f7cbaf9221a7a08355d407a808343ca42a32ba5f720b8e54acdf6",
           "sourceId": "938c55a56a406446b22ed67a7f0b305e3316c269624f8931048e8ce6ec2bb52a",
           "sha256": "42d41f6623721f82a5b0255df6a700622d53a482e98f4c790fc0dd09038acebf",
           "format": "markdown",
@@ -36399,7 +36482,7 @@ export const sourceStates: Record<string, import("./bindings.gen").SourceService
         },
         {
           "path": "docs/reference/notes.md",
-          "receipt": "e49155be250f85825ea9c2d9f330a509a4956d5c118180f09ddf97e28f01b598",
+          "receipt": "12f655ba982c642cbf96f8807339e94e0cebdb378bed48281d8949fa7a73ba10",
           "sourceId": "0e8a1e867988d01199822824d1f2aef3d75a978643dfa86aab57e88b29b463ca",
           "sha256": "d9e5a3d9442949806980f2bb126b1238ba181af4c0a703fddafa8cda1ba30133",
           "format": "markdown",
@@ -36412,7 +36495,7 @@ export const sourceStates: Record<string, import("./bindings.gen").SourceService
         },
         {
           "path": "docs/reference/partial.pdf",
-          "receipt": "352d119d1c4fa5d845b91e81aa8b09605fbcb8133eac3f4518974b2963aae4aa",
+          "receipt": "b0961579b9b36ecdba7bb9f0cec2eb1930bd6e8215dc1f3197f097198d864eb4",
           "sourceId": "ad961159d5e218227de9914646491990392c1277611ebf445129c843ec45177f",
           "sha256": "cbb6d526f150326b6549e5ff09d25cf6c9759176758b729e1a1fa2fef423975c",
           "format": "pdf",
@@ -36425,7 +36508,7 @@ export const sourceStates: Record<string, import("./bindings.gen").SourceService
         },
         {
           "path": "docs/reference/reference.pdf",
-          "receipt": "912683ba973d8a7dad3a2f816a894062fb71ce9f8849a1cf552710e152f7c8d6",
+          "receipt": "397ea9a47da14fea1c668b6c5cef3bd76153e9d75f11e5325e3ac99c57eb2c0b",
           "sourceId": "73f34f808f6d931f286c41458206cb990bb8de199c89b7272d75297bf072a37b",
           "sha256": "21e13f272aa411e23c6f657028c2db3430c348984ebfa28c8e153256da4f7fec",
           "format": "pdf",
@@ -36438,7 +36521,7 @@ export const sourceStates: Record<string, import("./bindings.gen").SourceService
         },
         {
           "path": "docs/reference/scan.pdf",
-          "receipt": "15dcf71c16b5ada7a2cead0bbc820ced972768b840cc3316006942e59f2fb7da",
+          "receipt": "be46e559eaa019b3d2dacd4cd192f7cfa4d0b4bedecd3edbe74641ee5e6bbf79",
           "sourceId": "d89419e698fb06addf3b242a24489b37f4c86c5e67f716a318471008d6a65554",
           "sha256": "e720b691970fa9a715e359024470234ecd6fc3ee795bd3732aef976b8666a02b",
           "format": "pdf",
@@ -36451,7 +36534,7 @@ export const sourceStates: Record<string, import("./bindings.gen").SourceService
         },
         {
           "path": "docs/reference/word.docx",
-          "receipt": "dc134e1bad5022b3f39d298fdad6b42e0b7f528c749a292791e7356a9e6f67a7",
+          "receipt": "3763dad8d6a0a02f5d76d9c39378659366bc4bdb6748b3a3a3d077f676404b7b",
           "sourceId": "5bfa649f5f902708a104f33fa045e32b3512596e4d564f5bd7d3670be9fe554d",
           "sha256": "ec5d6a16c466d670b325c1cf2a39c19b9dc2ed98b433f4ab513fa7aa666c99c3",
           "format": "docx",
@@ -36475,7 +36558,7 @@ export const sourceStates: Record<string, import("./bindings.gen").SourceService
       "reason": null,
       "observedAt": "2026-10-27T09:30:00Z",
       "inventoryHead": "11909323e5bec31ea29411c986c7a5a43432fed96dd74292f4cae49f874d0dde",
-      "captureHead": "352d119d1c4fa5d845b91e81aa8b09605fbcb8133eac3f4518974b2963aae4aa",
+      "captureHead": "b0961579b9b36ecdba7bb9f0cec2eb1930bd6e8215dc1f3197f097198d864eb4",
       "rows": [
         {
           "path": "docs/reference/call.vtt",
@@ -36531,7 +36614,7 @@ export const sourceStates: Record<string, import("./bindings.gen").SourceService
         },
         {
           "path": "docs/reference/partial.pdf",
-          "receipt": "352d119d1c4fa5d845b91e81aa8b09605fbcb8133eac3f4518974b2963aae4aa",
+          "receipt": "b0961579b9b36ecdba7bb9f0cec2eb1930bd6e8215dc1f3197f097198d864eb4",
           "sourceId": "ad961159d5e218227de9914646491990392c1277611ebf445129c843ec45177f",
           "sha256": "cbb6d526f150326b6549e5ff09d25cf6c9759176758b729e1a1fa2fef423975c",
           "format": "pdf",
@@ -36544,7 +36627,7 @@ export const sourceStates: Record<string, import("./bindings.gen").SourceService
         },
         {
           "path": "docs/reference/reference.pdf",
-          "receipt": "912683ba973d8a7dad3a2f816a894062fb71ce9f8849a1cf552710e152f7c8d6",
+          "receipt": "397ea9a47da14fea1c668b6c5cef3bd76153e9d75f11e5325e3ac99c57eb2c0b",
           "sourceId": "73f34f808f6d931f286c41458206cb990bb8de199c89b7272d75297bf072a37b",
           "sha256": "21e13f272aa411e23c6f657028c2db3430c348984ebfa28c8e153256da4f7fec",
           "format": "pdf",
@@ -36570,7 +36653,7 @@ export const sourceStates: Record<string, import("./bindings.gen").SourceService
         },
         {
           "path": "docs/reference/word.docx",
-          "receipt": "dc134e1bad5022b3f39d298fdad6b42e0b7f528c749a292791e7356a9e6f67a7",
+          "receipt": "3763dad8d6a0a02f5d76d9c39378659366bc4bdb6748b3a3a3d077f676404b7b",
           "sourceId": "5bfa649f5f902708a104f33fa045e32b3512596e4d564f5bd7d3670be9fe554d",
           "sha256": "ec5d6a16c466d670b325c1cf2a39c19b9dc2ed98b433f4ab513fa7aa666c99c3",
           "format": "docx",
@@ -36608,7 +36691,7 @@ export const sourceStates: Record<string, import("./bindings.gen").SourceService
       "reason": null,
       "observedAt": "2026-10-27T09:30:00Z",
       "inventoryHead": "c2e82f5211bee63831293191e1e9de37555963968df0929c982a40278244ab5d",
-      "captureHead": "912683ba973d8a7dad3a2f816a894062fb71ce9f8849a1cf552710e152f7c8d6",
+      "captureHead": "397ea9a47da14fea1c668b6c5cef3bd76153e9d75f11e5325e3ac99c57eb2c0b",
       "rows": [
         {
           "path": "docs/reference/call.vtt",
@@ -36677,7 +36760,7 @@ export const sourceStates: Record<string, import("./bindings.gen").SourceService
         },
         {
           "path": "docs/reference/reference.pdf",
-          "receipt": "912683ba973d8a7dad3a2f816a894062fb71ce9f8849a1cf552710e152f7c8d6",
+          "receipt": "397ea9a47da14fea1c668b6c5cef3bd76153e9d75f11e5325e3ac99c57eb2c0b",
           "sourceId": "73f34f808f6d931f286c41458206cb990bb8de199c89b7272d75297bf072a37b",
           "sha256": "21e13f272aa411e23c6f657028c2db3430c348984ebfa28c8e153256da4f7fec",
           "format": "pdf",
@@ -36727,7 +36810,7 @@ export const sourceStates: Record<string, import("./bindings.gen").SourceService
       "reason": null,
       "observedAt": "2026-10-27T09:30:00Z",
       "inventoryHead": "387dc11f799ed68550875f0514959cc7a17aaae93653a5b800f60c880eabb73f",
-      "captureHead": "e49155be250f85825ea9c2d9f330a509a4956d5c118180f09ddf97e28f01b598",
+      "captureHead": "12f655ba982c642cbf96f8807339e94e0cebdb378bed48281d8949fa7a73ba10",
       "rows": [
         {
           "path": "docs/reference/call.vtt",
@@ -36770,7 +36853,7 @@ export const sourceStates: Record<string, import("./bindings.gen").SourceService
         },
         {
           "path": "docs/reference/notes.md",
-          "receipt": "e49155be250f85825ea9c2d9f330a509a4956d5c118180f09ddf97e28f01b598",
+          "receipt": "12f655ba982c642cbf96f8807339e94e0cebdb378bed48281d8949fa7a73ba10",
           "sourceId": "0e8a1e867988d01199822824d1f2aef3d75a978643dfa86aab57e88b29b463ca",
           "sha256": "d9e5a3d9442949806980f2bb126b1238ba181af4c0a703fddafa8cda1ba30133",
           "format": "markdown",
@@ -36783,7 +36866,7 @@ export const sourceStates: Record<string, import("./bindings.gen").SourceService
         },
         {
           "path": "docs/reference/partial.pdf",
-          "receipt": "352d119d1c4fa5d845b91e81aa8b09605fbcb8133eac3f4518974b2963aae4aa",
+          "receipt": "b0961579b9b36ecdba7bb9f0cec2eb1930bd6e8215dc1f3197f097198d864eb4",
           "sourceId": "ad961159d5e218227de9914646491990392c1277611ebf445129c843ec45177f",
           "sha256": "cbb6d526f150326b6549e5ff09d25cf6c9759176758b729e1a1fa2fef423975c",
           "format": "pdf",
@@ -36796,7 +36879,7 @@ export const sourceStates: Record<string, import("./bindings.gen").SourceService
         },
         {
           "path": "docs/reference/reference.pdf",
-          "receipt": "912683ba973d8a7dad3a2f816a894062fb71ce9f8849a1cf552710e152f7c8d6",
+          "receipt": "397ea9a47da14fea1c668b6c5cef3bd76153e9d75f11e5325e3ac99c57eb2c0b",
           "sourceId": "73f34f808f6d931f286c41458206cb990bb8de199c89b7272d75297bf072a37b",
           "sha256": "21e13f272aa411e23c6f657028c2db3430c348984ebfa28c8e153256da4f7fec",
           "format": "pdf",
@@ -36809,7 +36892,7 @@ export const sourceStates: Record<string, import("./bindings.gen").SourceService
         },
         {
           "path": "docs/reference/scan.pdf",
-          "receipt": "15dcf71c16b5ada7a2cead0bbc820ced972768b840cc3316006942e59f2fb7da",
+          "receipt": "be46e559eaa019b3d2dacd4cd192f7cfa4d0b4bedecd3edbe74641ee5e6bbf79",
           "sourceId": "d89419e698fb06addf3b242a24489b37f4c86c5e67f716a318471008d6a65554",
           "sha256": "e720b691970fa9a715e359024470234ecd6fc3ee795bd3732aef976b8666a02b",
           "format": "pdf",
@@ -36822,7 +36905,7 @@ export const sourceStates: Record<string, import("./bindings.gen").SourceService
         },
         {
           "path": "docs/reference/word.docx",
-          "receipt": "dc134e1bad5022b3f39d298fdad6b42e0b7f528c749a292791e7356a9e6f67a7",
+          "receipt": "3763dad8d6a0a02f5d76d9c39378659366bc4bdb6748b3a3a3d077f676404b7b",
           "sourceId": "5bfa649f5f902708a104f33fa045e32b3512596e4d564f5bd7d3670be9fe554d",
           "sha256": "ec5d6a16c466d670b325c1cf2a39c19b9dc2ed98b433f4ab513fa7aa666c99c3",
           "format": "docx",
@@ -36846,11 +36929,11 @@ export const sourceStates: Record<string, import("./bindings.gen").SourceService
       "reason": null,
       "observedAt": "2026-10-27T09:30:00Z",
       "inventoryHead": "65c1b5eb8a9d6347f7399e823847a10e376708f23418f420a67872c9c1f543c5",
-      "captureHead": "7987a7876519f62d5f7dc5e97e4a8e2e1f6cca4532d5937678a928564e5b4554",
+      "captureHead": "62185bfbf68f7cbaf9221a7a08355d407a808343ca42a32ba5f720b8e54acdf6",
       "rows": [
         {
           "path": "docs/intake.md",
-          "receipt": "7987a7876519f62d5f7dc5e97e4a8e2e1f6cca4532d5937678a928564e5b4554",
+          "receipt": "62185bfbf68f7cbaf9221a7a08355d407a808343ca42a32ba5f720b8e54acdf6",
           "sourceId": "938c55a56a406446b22ed67a7f0b305e3316c269624f8931048e8ce6ec2bb52a",
           "sha256": "42d41f6623721f82a5b0255df6a700622d53a482e98f4c790fc0dd09038acebf",
           "format": "markdown",
@@ -36902,7 +36985,7 @@ export const sourceStates: Record<string, import("./bindings.gen").SourceService
         },
         {
           "path": "docs/reference/notes.md",
-          "receipt": "e49155be250f85825ea9c2d9f330a509a4956d5c118180f09ddf97e28f01b598",
+          "receipt": "12f655ba982c642cbf96f8807339e94e0cebdb378bed48281d8949fa7a73ba10",
           "sourceId": "0e8a1e867988d01199822824d1f2aef3d75a978643dfa86aab57e88b29b463ca",
           "sha256": "d9e5a3d9442949806980f2bb126b1238ba181af4c0a703fddafa8cda1ba30133",
           "format": "markdown",
@@ -36915,7 +36998,7 @@ export const sourceStates: Record<string, import("./bindings.gen").SourceService
         },
         {
           "path": "docs/reference/partial.pdf",
-          "receipt": "352d119d1c4fa5d845b91e81aa8b09605fbcb8133eac3f4518974b2963aae4aa",
+          "receipt": "b0961579b9b36ecdba7bb9f0cec2eb1930bd6e8215dc1f3197f097198d864eb4",
           "sourceId": "ad961159d5e218227de9914646491990392c1277611ebf445129c843ec45177f",
           "sha256": "cbb6d526f150326b6549e5ff09d25cf6c9759176758b729e1a1fa2fef423975c",
           "format": "pdf",
@@ -36928,7 +37011,7 @@ export const sourceStates: Record<string, import("./bindings.gen").SourceService
         },
         {
           "path": "docs/reference/reference.pdf",
-          "receipt": "912683ba973d8a7dad3a2f816a894062fb71ce9f8849a1cf552710e152f7c8d6",
+          "receipt": "397ea9a47da14fea1c668b6c5cef3bd76153e9d75f11e5325e3ac99c57eb2c0b",
           "sourceId": "73f34f808f6d931f286c41458206cb990bb8de199c89b7272d75297bf072a37b",
           "sha256": "21e13f272aa411e23c6f657028c2db3430c348984ebfa28c8e153256da4f7fec",
           "format": "pdf",
@@ -36941,7 +37024,7 @@ export const sourceStates: Record<string, import("./bindings.gen").SourceService
         },
         {
           "path": "docs/reference/scan.pdf",
-          "receipt": "15dcf71c16b5ada7a2cead0bbc820ced972768b840cc3316006942e59f2fb7da",
+          "receipt": "be46e559eaa019b3d2dacd4cd192f7cfa4d0b4bedecd3edbe74641ee5e6bbf79",
           "sourceId": "d89419e698fb06addf3b242a24489b37f4c86c5e67f716a318471008d6a65554",
           "sha256": "e720b691970fa9a715e359024470234ecd6fc3ee795bd3732aef976b8666a02b",
           "format": "pdf",
@@ -36954,7 +37037,7 @@ export const sourceStates: Record<string, import("./bindings.gen").SourceService
         },
         {
           "path": "docs/reference/word.docx",
-          "receipt": "dc134e1bad5022b3f39d298fdad6b42e0b7f528c749a292791e7356a9e6f67a7",
+          "receipt": "3763dad8d6a0a02f5d76d9c39378659366bc4bdb6748b3a3a3d077f676404b7b",
           "sourceId": "5bfa649f5f902708a104f33fa045e32b3512596e4d564f5bd7d3670be9fe554d",
           "sha256": "ec5d6a16c466d670b325c1cf2a39c19b9dc2ed98b433f4ab513fa7aa666c99c3",
           "format": "docx",
@@ -36978,7 +37061,7 @@ export const sourceStates: Record<string, import("./bindings.gen").SourceService
       "reason": null,
       "observedAt": "2026-10-27T09:30:00Z",
       "inventoryHead": "ef6b8a987c30e3f3d6730ac99d546c044e8a0dc692ffa489ed7ffd614cec8366",
-      "captureHead": "15dcf71c16b5ada7a2cead0bbc820ced972768b840cc3316006942e59f2fb7da",
+      "captureHead": "be46e559eaa019b3d2dacd4cd192f7cfa4d0b4bedecd3edbe74641ee5e6bbf79",
       "rows": [
         {
           "path": "docs/reference/call.vtt",
@@ -37034,7 +37117,7 @@ export const sourceStates: Record<string, import("./bindings.gen").SourceService
         },
         {
           "path": "docs/reference/partial.pdf",
-          "receipt": "352d119d1c4fa5d845b91e81aa8b09605fbcb8133eac3f4518974b2963aae4aa",
+          "receipt": "b0961579b9b36ecdba7bb9f0cec2eb1930bd6e8215dc1f3197f097198d864eb4",
           "sourceId": "ad961159d5e218227de9914646491990392c1277611ebf445129c843ec45177f",
           "sha256": "cbb6d526f150326b6549e5ff09d25cf6c9759176758b729e1a1fa2fef423975c",
           "format": "pdf",
@@ -37047,7 +37130,7 @@ export const sourceStates: Record<string, import("./bindings.gen").SourceService
         },
         {
           "path": "docs/reference/reference.pdf",
-          "receipt": "912683ba973d8a7dad3a2f816a894062fb71ce9f8849a1cf552710e152f7c8d6",
+          "receipt": "397ea9a47da14fea1c668b6c5cef3bd76153e9d75f11e5325e3ac99c57eb2c0b",
           "sourceId": "73f34f808f6d931f286c41458206cb990bb8de199c89b7272d75297bf072a37b",
           "sha256": "21e13f272aa411e23c6f657028c2db3430c348984ebfa28c8e153256da4f7fec",
           "format": "pdf",
@@ -37060,7 +37143,7 @@ export const sourceStates: Record<string, import("./bindings.gen").SourceService
         },
         {
           "path": "docs/reference/scan.pdf",
-          "receipt": "15dcf71c16b5ada7a2cead0bbc820ced972768b840cc3316006942e59f2fb7da",
+          "receipt": "be46e559eaa019b3d2dacd4cd192f7cfa4d0b4bedecd3edbe74641ee5e6bbf79",
           "sourceId": "d89419e698fb06addf3b242a24489b37f4c86c5e67f716a318471008d6a65554",
           "sha256": "e720b691970fa9a715e359024470234ecd6fc3ee795bd3732aef976b8666a02b",
           "format": "pdf",
@@ -37073,7 +37156,7 @@ export const sourceStates: Record<string, import("./bindings.gen").SourceService
         },
         {
           "path": "docs/reference/word.docx",
-          "receipt": "dc134e1bad5022b3f39d298fdad6b42e0b7f528c749a292791e7356a9e6f67a7",
+          "receipt": "3763dad8d6a0a02f5d76d9c39378659366bc4bdb6748b3a3a3d077f676404b7b",
           "sourceId": "5bfa649f5f902708a104f33fa045e32b3512596e4d564f5bd7d3670be9fe554d",
           "sha256": "ec5d6a16c466d670b325c1cf2a39c19b9dc2ed98b433f4ab513fa7aa666c99c3",
           "format": "docx",
@@ -37439,20 +37522,20 @@ export const sourceDetails: Record<string, Record<string, import("./bindings.gen
       "nextHistory": null,
       "preview": null
     },
-    "15dcf71c16b5ada7a2cead0bbc820ced972768b840cc3316006942e59f2fb7da": {
+    "12f655ba982c642cbf96f8807339e94e0cebdb378bed48281d8949fa7a73ba10": {
       "state": "ready",
       "selection": {
-        "path": "docs/reference/scan.pdf",
-        "receipt": "15dcf71c16b5ada7a2cead0bbc820ced972768b840cc3316006942e59f2fb7da",
+        "path": "docs/reference/notes.md",
+        "receipt": "12f655ba982c642cbf96f8807339e94e0cebdb378bed48281d8949fa7a73ba10",
         "inventoryHead": "c2a6870284be970eb302e5e1ddc1ad05a28ebdd84370778dfa16ef7e58b51309"
       },
       "version": {
-        "receipt": "15dcf71c16b5ada7a2cead0bbc820ced972768b840cc3316006942e59f2fb7da",
-        "sha256": "e720b691970fa9a715e359024470234ecd6fc3ee795bd3732aef976b8666a02b",
+        "receipt": "12f655ba982c642cbf96f8807339e94e0cebdb378bed48281d8949fa7a73ba10",
+        "sha256": "d9e5a3d9442949806980f2bb126b1238ba181af4c0a703fddafa8cda1ba30133",
         "receivedAt": "2026-10-27T09:30:00Z",
-        "sequence": 12,
-        "textVersion": "4df32e93c3dead874c9805b8a9d2404e04b5d5918af63a19ce55d41f24da58c7",
-        "extractionAttempted": true
+        "sequence": 13,
+        "textVersion": "1d152a2151d1de6de8b9e0afc563ab804b75d5d62a57223b254d7fb0bc7ee331",
+        "extractionAttempted": false
       },
       "observedPresent": true,
       "managedCurrent": false,
@@ -37460,33 +37543,41 @@ export const sourceDetails: Record<string, Record<string, import("./bindings.gen
       "canExtract": false,
       "history": [
         {
-          "receipt": "15dcf71c16b5ada7a2cead0bbc820ced972768b840cc3316006942e59f2fb7da",
-          "sha256": "e720b691970fa9a715e359024470234ecd6fc3ee795bd3732aef976b8666a02b",
+          "receipt": "12f655ba982c642cbf96f8807339e94e0cebdb378bed48281d8949fa7a73ba10",
+          "sha256": "d9e5a3d9442949806980f2bb126b1238ba181af4c0a703fddafa8cda1ba30133",
           "receivedAt": "2026-10-27T09:30:00Z",
-          "sequence": 12,
-          "textVersion": "4df32e93c3dead874c9805b8a9d2404e04b5d5918af63a19ce55d41f24da58c7",
-          "extractionAttempted": true
+          "sequence": 13,
+          "textVersion": "1d152a2151d1de6de8b9e0afc563ab804b75d5d62a57223b254d7fb0bc7ee331",
+          "extractionAttempted": false
         },
         {
-          "receipt": "2b799bba9b7b65ad651ffa073bef3f6f74c99124a7be3415b9f81d0735d01ff7",
-          "sha256": "e720b691970fa9a715e359024470234ecd6fc3ee795bd3732aef976b8666a02b",
+          "receipt": "8976c8fde5049d95b6caab86d4a932613741caa03af679867aa9e2787d7e0cf6",
+          "sha256": "7c512a81c9b0a546e1f4b91c0abe83aa6b95f2e6c1666f61d85f26d17404e626",
           "receivedAt": "2026-10-27T09:30:00Z",
-          "sequence": 7,
-          "textVersion": null,
+          "sequence": 4,
+          "textVersion": "76d82e34e72f2925a65133eb1663cdafdf57389a944dda1be6d9d245712ca157",
           "extractionAttempted": false
         }
       ],
       "nextHistory": null,
       "preview": {
-        "status": "extraction_needed",
-        "version": "4df32e93c3dead874c9805b8a9d2404e04b5d5918af63a19ce55d41f24da58c7",
-        "extractor": "qboot-local-pdf qboot-extractor-v1/lopdf-0.47.0/zip-9.3.0/quick-xml-0.42.0",
-        "coverage": "1 page · 1 incomplete page",
-        "notices": [
-          "Page 1 contains graphics, forms or annotations whose content is not fully extracted.",
-          "Page 1 has no usable selectable text."
+        "status": "ready",
+        "version": "1d152a2151d1de6de8b9e0afc563ab804b75d5d62a57223b254d7fb0bc7ee331",
+        "extractor": "qboot-utf8-lines-v1",
+        "coverage": "2 retained text units",
+        "notices": [],
+        "units": [
+          {
+            "number": 1,
+            "anchor": "Lines 1–1",
+            "text": "# Corrected source notes"
+          },
+          {
+            "number": 2,
+            "anchor": "Lines 2–2",
+            "text": "Keep café names exactly; preserve the original version."
+          }
         ],
-        "units": [],
         "truncated": false,
         "metadataTruncated": false
       }
@@ -37512,11 +37603,11 @@ export const sourceDetails: Record<string, Record<string, import("./bindings.gen
       "canExtract": false,
       "history": [
         {
-          "receipt": "912683ba973d8a7dad3a2f816a894062fb71ce9f8849a1cf552710e152f7c8d6",
+          "receipt": "397ea9a47da14fea1c668b6c5cef3bd76153e9d75f11e5325e3ac99c57eb2c0b",
           "sha256": "21e13f272aa411e23c6f657028c2db3430c348984ebfa28c8e153256da4f7fec",
           "receivedAt": "2026-10-27T09:30:00Z",
           "sequence": 9,
-          "textVersion": "c97fc6223c0729812277e8cd0f37c06726a1785fe35d314826bb28b7e1afcc34",
+          "textVersion": "5d5656e95a7ddb14a293284484e958bff3f0d016bf1dcd706532ce4aff9796d6",
           "extractionAttempted": true
         },
         {
@@ -37552,11 +37643,11 @@ export const sourceDetails: Record<string, Record<string, import("./bindings.gen
       "canExtract": false,
       "history": [
         {
-          "receipt": "15dcf71c16b5ada7a2cead0bbc820ced972768b840cc3316006942e59f2fb7da",
+          "receipt": "be46e559eaa019b3d2dacd4cd192f7cfa4d0b4bedecd3edbe74641ee5e6bbf79",
           "sha256": "e720b691970fa9a715e359024470234ecd6fc3ee795bd3732aef976b8666a02b",
           "receivedAt": "2026-10-27T09:30:00Z",
           "sequence": 12,
-          "textVersion": "4df32e93c3dead874c9805b8a9d2404e04b5d5918af63a19ce55d41f24da58c7",
+          "textVersion": "46a5ceb31a76b7722394cfb3fa84a342de7b2d268869542a638baf5881ea18b7",
           "extractionAttempted": true
         },
         {
@@ -37571,19 +37662,19 @@ export const sourceDetails: Record<string, Record<string, import("./bindings.gen
       "nextHistory": null,
       "preview": null
     },
-    "352d119d1c4fa5d845b91e81aa8b09605fbcb8133eac3f4518974b2963aae4aa": {
+    "3763dad8d6a0a02f5d76d9c39378659366bc4bdb6748b3a3a3d077f676404b7b": {
       "state": "ready",
       "selection": {
-        "path": "docs/reference/partial.pdf",
-        "receipt": "352d119d1c4fa5d845b91e81aa8b09605fbcb8133eac3f4518974b2963aae4aa",
+        "path": "docs/reference/word.docx",
+        "receipt": "3763dad8d6a0a02f5d76d9c39378659366bc4bdb6748b3a3a3d077f676404b7b",
         "inventoryHead": "c2a6870284be970eb302e5e1ddc1ad05a28ebdd84370778dfa16ef7e58b51309"
       },
       "version": {
-        "receipt": "352d119d1c4fa5d845b91e81aa8b09605fbcb8133eac3f4518974b2963aae4aa",
-        "sha256": "cbb6d526f150326b6549e5ff09d25cf6c9759176758b729e1a1fa2fef423975c",
+        "receipt": "3763dad8d6a0a02f5d76d9c39378659366bc4bdb6748b3a3a3d077f676404b7b",
+        "sha256": "ec5d6a16c466d670b325c1cf2a39c19b9dc2ed98b433f4ab513fa7aa666c99c3",
         "receivedAt": "2026-10-27T09:30:00Z",
-        "sequence": 11,
-        "textVersion": "2bef3017a0ea59796cbbc6df237ddbd913683364cb7df3c09089f66f79ec4b10",
+        "sequence": 10,
+        "textVersion": "a9825a4bd85b50d72cdc6f1eb5801304fcb528414e119ff1157c243874718491",
         "extractionAttempted": true
       },
       "observedPresent": true,
@@ -37592,36 +37683,104 @@ export const sourceDetails: Record<string, Record<string, import("./bindings.gen
       "canExtract": false,
       "history": [
         {
-          "receipt": "352d119d1c4fa5d845b91e81aa8b09605fbcb8133eac3f4518974b2963aae4aa",
-          "sha256": "cbb6d526f150326b6549e5ff09d25cf6c9759176758b729e1a1fa2fef423975c",
+          "receipt": "3763dad8d6a0a02f5d76d9c39378659366bc4bdb6748b3a3a3d077f676404b7b",
+          "sha256": "ec5d6a16c466d670b325c1cf2a39c19b9dc2ed98b433f4ab513fa7aa666c99c3",
           "receivedAt": "2026-10-27T09:30:00Z",
-          "sequence": 11,
-          "textVersion": "2bef3017a0ea59796cbbc6df237ddbd913683364cb7df3c09089f66f79ec4b10",
+          "sequence": 10,
+          "textVersion": "a9825a4bd85b50d72cdc6f1eb5801304fcb528414e119ff1157c243874718491",
           "extractionAttempted": true
         },
         {
-          "receipt": "db7df4747c35332f23ce06ca70b94610e3d01a878f74cd3c879b5470688b872b",
-          "sha256": "cbb6d526f150326b6549e5ff09d25cf6c9759176758b729e1a1fa2fef423975c",
+          "receipt": "ede0f9f9961da048ca44d28c104b202de22cc8d59ba108495d40b4ad03658c30",
+          "sha256": "ec5d6a16c466d670b325c1cf2a39c19b9dc2ed98b433f4ab513fa7aa666c99c3",
           "receivedAt": "2026-10-27T09:30:00Z",
-          "sequence": 5,
+          "sequence": 8,
           "textVersion": null,
           "extractionAttempted": false
         }
       ],
       "nextHistory": null,
       "preview": {
-        "status": "partial",
-        "version": "2bef3017a0ea59796cbbc6df237ddbd913683364cb7df3c09089f66f79ec4b10",
-        "extractor": "qboot-local-pdf qboot-extractor-v1/lopdf-0.47.0/zip-9.3.0/quick-xml-0.42.0",
-        "coverage": "1 page · 1 incomplete page",
-        "notices": [
-          "Page 1 contains graphics, forms or annotations whose content is not fully extracted."
+        "status": "ready",
+        "version": "a9825a4bd85b50d72cdc6f1eb5801304fcb528414e119ff1157c243874718491",
+        "extractor": "qboot-local-docx qboot-extractor-v1/lopdf-0.47.0/zip-9.3.0/quick-xml-0.42.0",
+        "coverage": "3 document parts · 0 incomplete parts",
+        "notices": [],
+        "units": [
+          {
+            "number": 1,
+            "anchor": "word/document.xml · paragraph 2",
+            "text": "Café & five steps. "
+          },
+          {
+            "number": 2,
+            "anchor": "word/footnotes.xml · paragraph 2",
+            "text": "Footnote requirement."
+          },
+          {
+            "number": 3,
+            "anchor": "word/header1.xml · paragraph 1",
+            "text": "Header context."
+          }
         ],
+        "truncated": false,
+        "metadataTruncated": false
+      }
+    },
+    "397ea9a47da14fea1c668b6c5cef3bd76153e9d75f11e5325e3ac99c57eb2c0b": {
+      "state": "ready",
+      "selection": {
+        "path": "docs/reference/reference.pdf",
+        "receipt": "397ea9a47da14fea1c668b6c5cef3bd76153e9d75f11e5325e3ac99c57eb2c0b",
+        "inventoryHead": "c2a6870284be970eb302e5e1ddc1ad05a28ebdd84370778dfa16ef7e58b51309"
+      },
+      "version": {
+        "receipt": "397ea9a47da14fea1c668b6c5cef3bd76153e9d75f11e5325e3ac99c57eb2c0b",
+        "sha256": "21e13f272aa411e23c6f657028c2db3430c348984ebfa28c8e153256da4f7fec",
+        "receivedAt": "2026-10-27T09:30:00Z",
+        "sequence": 9,
+        "textVersion": "5d5656e95a7ddb14a293284484e958bff3f0d016bf1dcd706532ce4aff9796d6",
+        "extractionAttempted": true
+      },
+      "observedPresent": true,
+      "managedCurrent": false,
+      "selectedIsObserved": true,
+      "canExtract": false,
+      "history": [
+        {
+          "receipt": "397ea9a47da14fea1c668b6c5cef3bd76153e9d75f11e5325e3ac99c57eb2c0b",
+          "sha256": "21e13f272aa411e23c6f657028c2db3430c348984ebfa28c8e153256da4f7fec",
+          "receivedAt": "2026-10-27T09:30:00Z",
+          "sequence": 9,
+          "textVersion": "5d5656e95a7ddb14a293284484e958bff3f0d016bf1dcd706532ce4aff9796d6",
+          "extractionAttempted": true
+        },
+        {
+          "receipt": "24ea9bd2a358fecff860360507d5154d48cfcf0b98029dbb0b00844284185e65",
+          "sha256": "21e13f272aa411e23c6f657028c2db3430c348984ebfa28c8e153256da4f7fec",
+          "receivedAt": "2026-10-27T09:30:00Z",
+          "sequence": 6,
+          "textVersion": null,
+          "extractionAttempted": false
+        }
+      ],
+      "nextHistory": null,
+      "preview": {
+        "status": "ready",
+        "version": "5d5656e95a7ddb14a293284484e958bff3f0d016bf1dcd706532ce4aff9796d6",
+        "extractor": "qboot-local-pdf qboot-extractor-v1/lopdf-0.47.0/zip-9.3.0/quick-xml-0.42.0",
+        "coverage": "2 pages · 0 incomplete pages",
+        "notices": [],
         "units": [
           {
             "number": 1,
             "anchor": "Page 1 · segment 1",
-            "text": "\n\nSelectable requirement.\n"
+            "text": "\nOnboarding checklist\nCafé users have five steps.\nEach step begins Pending.\nExtraction fixture - page 1\n"
+          },
+          {
+            "number": 2,
+            "anchor": "Page 2 · segment 1",
+            "text": "\nReset behaviour\nReset restores all five steps to Pending.\nReview code: Ω-42.\nExtraction fixture - page 2\n"
           }
         ],
         "truncated": false,
@@ -37743,7 +37902,7 @@ export const sourceDetails: Record<string, Record<string, import("./bindings.gen
       "canExtract": false,
       "history": [
         {
-          "receipt": "e49155be250f85825ea9c2d9f330a509a4956d5c118180f09ddf97e28f01b598",
+          "receipt": "12f655ba982c642cbf96f8807339e94e0cebdb378bed48281d8949fa7a73ba10",
           "sha256": "d9e5a3d9442949806980f2bb126b1238ba181af4c0a703fddafa8cda1ba30133",
           "receivedAt": "2026-10-27T09:30:00Z",
           "sequence": 13,
@@ -37787,19 +37946,19 @@ export const sourceDetails: Record<string, Record<string, import("./bindings.gen
         "metadataTruncated": false
       }
     },
-    "912683ba973d8a7dad3a2f816a894062fb71ce9f8849a1cf552710e152f7c8d6": {
+    "b0961579b9b36ecdba7bb9f0cec2eb1930bd6e8215dc1f3197f097198d864eb4": {
       "state": "ready",
       "selection": {
-        "path": "docs/reference/reference.pdf",
-        "receipt": "912683ba973d8a7dad3a2f816a894062fb71ce9f8849a1cf552710e152f7c8d6",
+        "path": "docs/reference/partial.pdf",
+        "receipt": "b0961579b9b36ecdba7bb9f0cec2eb1930bd6e8215dc1f3197f097198d864eb4",
         "inventoryHead": "c2a6870284be970eb302e5e1ddc1ad05a28ebdd84370778dfa16ef7e58b51309"
       },
       "version": {
-        "receipt": "912683ba973d8a7dad3a2f816a894062fb71ce9f8849a1cf552710e152f7c8d6",
-        "sha256": "21e13f272aa411e23c6f657028c2db3430c348984ebfa28c8e153256da4f7fec",
+        "receipt": "b0961579b9b36ecdba7bb9f0cec2eb1930bd6e8215dc1f3197f097198d864eb4",
+        "sha256": "cbb6d526f150326b6549e5ff09d25cf6c9759176758b729e1a1fa2fef423975c",
         "receivedAt": "2026-10-27T09:30:00Z",
-        "sequence": 9,
-        "textVersion": "c97fc6223c0729812277e8cd0f37c06726a1785fe35d314826bb28b7e1afcc34",
+        "sequence": 11,
+        "textVersion": "e1f763876922ce65f99d574cf63f7edd3bb1c9399410f0e3818deb9d45cc62a2",
         "extractionAttempted": true
       },
       "observedPresent": true,
@@ -37808,41 +37967,90 @@ export const sourceDetails: Record<string, Record<string, import("./bindings.gen
       "canExtract": false,
       "history": [
         {
-          "receipt": "912683ba973d8a7dad3a2f816a894062fb71ce9f8849a1cf552710e152f7c8d6",
-          "sha256": "21e13f272aa411e23c6f657028c2db3430c348984ebfa28c8e153256da4f7fec",
+          "receipt": "b0961579b9b36ecdba7bb9f0cec2eb1930bd6e8215dc1f3197f097198d864eb4",
+          "sha256": "cbb6d526f150326b6549e5ff09d25cf6c9759176758b729e1a1fa2fef423975c",
           "receivedAt": "2026-10-27T09:30:00Z",
-          "sequence": 9,
-          "textVersion": "c97fc6223c0729812277e8cd0f37c06726a1785fe35d314826bb28b7e1afcc34",
+          "sequence": 11,
+          "textVersion": "e1f763876922ce65f99d574cf63f7edd3bb1c9399410f0e3818deb9d45cc62a2",
           "extractionAttempted": true
         },
         {
-          "receipt": "24ea9bd2a358fecff860360507d5154d48cfcf0b98029dbb0b00844284185e65",
-          "sha256": "21e13f272aa411e23c6f657028c2db3430c348984ebfa28c8e153256da4f7fec",
+          "receipt": "db7df4747c35332f23ce06ca70b94610e3d01a878f74cd3c879b5470688b872b",
+          "sha256": "cbb6d526f150326b6549e5ff09d25cf6c9759176758b729e1a1fa2fef423975c",
           "receivedAt": "2026-10-27T09:30:00Z",
-          "sequence": 6,
+          "sequence": 5,
           "textVersion": null,
           "extractionAttempted": false
         }
       ],
       "nextHistory": null,
       "preview": {
-        "status": "ready",
-        "version": "c97fc6223c0729812277e8cd0f37c06726a1785fe35d314826bb28b7e1afcc34",
+        "status": "partial",
+        "version": "e1f763876922ce65f99d574cf63f7edd3bb1c9399410f0e3818deb9d45cc62a2",
         "extractor": "qboot-local-pdf qboot-extractor-v1/lopdf-0.47.0/zip-9.3.0/quick-xml-0.42.0",
-        "coverage": "2 pages · 0 incomplete pages",
-        "notices": [],
+        "coverage": "1 page · 1 incomplete page",
+        "notices": [
+          "Page 1 contains graphics, forms or annotations whose content is not fully extracted."
+        ],
         "units": [
           {
             "number": 1,
             "anchor": "Page 1 · segment 1",
-            "text": "\nOnboarding checklist\nCafé users have five steps.\nEach step begins Pending.\nExtraction fixture - page 1\n"
-          },
-          {
-            "number": 2,
-            "anchor": "Page 2 · segment 1",
-            "text": "\nReset behaviour\nReset restores all five steps to Pending.\nReview code: Ω-42.\nExtraction fixture - page 2\n"
+            "text": "\n\nSelectable requirement.\n"
           }
         ],
+        "truncated": false,
+        "metadataTruncated": false
+      }
+    },
+    "be46e559eaa019b3d2dacd4cd192f7cfa4d0b4bedecd3edbe74641ee5e6bbf79": {
+      "state": "ready",
+      "selection": {
+        "path": "docs/reference/scan.pdf",
+        "receipt": "be46e559eaa019b3d2dacd4cd192f7cfa4d0b4bedecd3edbe74641ee5e6bbf79",
+        "inventoryHead": "c2a6870284be970eb302e5e1ddc1ad05a28ebdd84370778dfa16ef7e58b51309"
+      },
+      "version": {
+        "receipt": "be46e559eaa019b3d2dacd4cd192f7cfa4d0b4bedecd3edbe74641ee5e6bbf79",
+        "sha256": "e720b691970fa9a715e359024470234ecd6fc3ee795bd3732aef976b8666a02b",
+        "receivedAt": "2026-10-27T09:30:00Z",
+        "sequence": 12,
+        "textVersion": "46a5ceb31a76b7722394cfb3fa84a342de7b2d268869542a638baf5881ea18b7",
+        "extractionAttempted": true
+      },
+      "observedPresent": true,
+      "managedCurrent": false,
+      "selectedIsObserved": true,
+      "canExtract": false,
+      "history": [
+        {
+          "receipt": "be46e559eaa019b3d2dacd4cd192f7cfa4d0b4bedecd3edbe74641ee5e6bbf79",
+          "sha256": "e720b691970fa9a715e359024470234ecd6fc3ee795bd3732aef976b8666a02b",
+          "receivedAt": "2026-10-27T09:30:00Z",
+          "sequence": 12,
+          "textVersion": "46a5ceb31a76b7722394cfb3fa84a342de7b2d268869542a638baf5881ea18b7",
+          "extractionAttempted": true
+        },
+        {
+          "receipt": "2b799bba9b7b65ad651ffa073bef3f6f74c99124a7be3415b9f81d0735d01ff7",
+          "sha256": "e720b691970fa9a715e359024470234ecd6fc3ee795bd3732aef976b8666a02b",
+          "receivedAt": "2026-10-27T09:30:00Z",
+          "sequence": 7,
+          "textVersion": null,
+          "extractionAttempted": false
+        }
+      ],
+      "nextHistory": null,
+      "preview": {
+        "status": "extraction_needed",
+        "version": "46a5ceb31a76b7722394cfb3fa84a342de7b2d268869542a638baf5881ea18b7",
+        "extractor": "qboot-local-pdf qboot-extractor-v1/lopdf-0.47.0/zip-9.3.0/quick-xml-0.42.0",
+        "coverage": "1 page · 1 incomplete page",
+        "notices": [
+          "Page 1 contains graphics, forms or annotations whose content is not fully extracted.",
+          "Page 1 has no usable selectable text."
+        ],
+        "units": [],
         "truncated": false,
         "metadataTruncated": false
       }
@@ -37868,11 +38076,11 @@ export const sourceDetails: Record<string, Record<string, import("./bindings.gen
       "canExtract": false,
       "history": [
         {
-          "receipt": "352d119d1c4fa5d845b91e81aa8b09605fbcb8133eac3f4518974b2963aae4aa",
+          "receipt": "b0961579b9b36ecdba7bb9f0cec2eb1930bd6e8215dc1f3197f097198d864eb4",
           "sha256": "cbb6d526f150326b6549e5ff09d25cf6c9759176758b729e1a1fa2fef423975c",
           "receivedAt": "2026-10-27T09:30:00Z",
           "sequence": 11,
-          "textVersion": "2bef3017a0ea59796cbbc6df237ddbd913683364cb7df3c09089f66f79ec4b10",
+          "textVersion": "e1f763876922ce65f99d574cf63f7edd3bb1c9399410f0e3818deb9d45cc62a2",
           "extractionAttempted": true
         },
         {
@@ -37886,131 +38094,6 @@ export const sourceDetails: Record<string, Record<string, import("./bindings.gen
       ],
       "nextHistory": null,
       "preview": null
-    },
-    "dc134e1bad5022b3f39d298fdad6b42e0b7f528c749a292791e7356a9e6f67a7": {
-      "state": "ready",
-      "selection": {
-        "path": "docs/reference/word.docx",
-        "receipt": "dc134e1bad5022b3f39d298fdad6b42e0b7f528c749a292791e7356a9e6f67a7",
-        "inventoryHead": "c2a6870284be970eb302e5e1ddc1ad05a28ebdd84370778dfa16ef7e58b51309"
-      },
-      "version": {
-        "receipt": "dc134e1bad5022b3f39d298fdad6b42e0b7f528c749a292791e7356a9e6f67a7",
-        "sha256": "ec5d6a16c466d670b325c1cf2a39c19b9dc2ed98b433f4ab513fa7aa666c99c3",
-        "receivedAt": "2026-10-27T09:30:00Z",
-        "sequence": 10,
-        "textVersion": "319c7d91f275f368505419152763cf2eb6027bd58504726f003cdfd85a9c7830",
-        "extractionAttempted": true
-      },
-      "observedPresent": true,
-      "managedCurrent": false,
-      "selectedIsObserved": true,
-      "canExtract": false,
-      "history": [
-        {
-          "receipt": "dc134e1bad5022b3f39d298fdad6b42e0b7f528c749a292791e7356a9e6f67a7",
-          "sha256": "ec5d6a16c466d670b325c1cf2a39c19b9dc2ed98b433f4ab513fa7aa666c99c3",
-          "receivedAt": "2026-10-27T09:30:00Z",
-          "sequence": 10,
-          "textVersion": "319c7d91f275f368505419152763cf2eb6027bd58504726f003cdfd85a9c7830",
-          "extractionAttempted": true
-        },
-        {
-          "receipt": "ede0f9f9961da048ca44d28c104b202de22cc8d59ba108495d40b4ad03658c30",
-          "sha256": "ec5d6a16c466d670b325c1cf2a39c19b9dc2ed98b433f4ab513fa7aa666c99c3",
-          "receivedAt": "2026-10-27T09:30:00Z",
-          "sequence": 8,
-          "textVersion": null,
-          "extractionAttempted": false
-        }
-      ],
-      "nextHistory": null,
-      "preview": {
-        "status": "ready",
-        "version": "319c7d91f275f368505419152763cf2eb6027bd58504726f003cdfd85a9c7830",
-        "extractor": "qboot-local-docx qboot-extractor-v1/lopdf-0.47.0/zip-9.3.0/quick-xml-0.42.0",
-        "coverage": "3 document parts · 0 incomplete parts",
-        "notices": [],
-        "units": [
-          {
-            "number": 1,
-            "anchor": "word/document.xml · paragraph 2",
-            "text": "Café & five steps. "
-          },
-          {
-            "number": 2,
-            "anchor": "word/footnotes.xml · paragraph 2",
-            "text": "Footnote requirement."
-          },
-          {
-            "number": 3,
-            "anchor": "word/header1.xml · paragraph 1",
-            "text": "Header context."
-          }
-        ],
-        "truncated": false,
-        "metadataTruncated": false
-      }
-    },
-    "e49155be250f85825ea9c2d9f330a509a4956d5c118180f09ddf97e28f01b598": {
-      "state": "ready",
-      "selection": {
-        "path": "docs/reference/notes.md",
-        "receipt": "e49155be250f85825ea9c2d9f330a509a4956d5c118180f09ddf97e28f01b598",
-        "inventoryHead": "c2a6870284be970eb302e5e1ddc1ad05a28ebdd84370778dfa16ef7e58b51309"
-      },
-      "version": {
-        "receipt": "e49155be250f85825ea9c2d9f330a509a4956d5c118180f09ddf97e28f01b598",
-        "sha256": "d9e5a3d9442949806980f2bb126b1238ba181af4c0a703fddafa8cda1ba30133",
-        "receivedAt": "2026-10-27T09:30:00Z",
-        "sequence": 13,
-        "textVersion": "1d152a2151d1de6de8b9e0afc563ab804b75d5d62a57223b254d7fb0bc7ee331",
-        "extractionAttempted": false
-      },
-      "observedPresent": true,
-      "managedCurrent": false,
-      "selectedIsObserved": true,
-      "canExtract": false,
-      "history": [
-        {
-          "receipt": "e49155be250f85825ea9c2d9f330a509a4956d5c118180f09ddf97e28f01b598",
-          "sha256": "d9e5a3d9442949806980f2bb126b1238ba181af4c0a703fddafa8cda1ba30133",
-          "receivedAt": "2026-10-27T09:30:00Z",
-          "sequence": 13,
-          "textVersion": "1d152a2151d1de6de8b9e0afc563ab804b75d5d62a57223b254d7fb0bc7ee331",
-          "extractionAttempted": false
-        },
-        {
-          "receipt": "8976c8fde5049d95b6caab86d4a932613741caa03af679867aa9e2787d7e0cf6",
-          "sha256": "7c512a81c9b0a546e1f4b91c0abe83aa6b95f2e6c1666f61d85f26d17404e626",
-          "receivedAt": "2026-10-27T09:30:00Z",
-          "sequence": 4,
-          "textVersion": "76d82e34e72f2925a65133eb1663cdafdf57389a944dda1be6d9d245712ca157",
-          "extractionAttempted": false
-        }
-      ],
-      "nextHistory": null,
-      "preview": {
-        "status": "ready",
-        "version": "1d152a2151d1de6de8b9e0afc563ab804b75d5d62a57223b254d7fb0bc7ee331",
-        "extractor": "qboot-utf8-lines-v1",
-        "coverage": "2 retained text units",
-        "notices": [],
-        "units": [
-          {
-            "number": 1,
-            "anchor": "Lines 1–1",
-            "text": "# Corrected source notes"
-          },
-          {
-            "number": 2,
-            "anchor": "Lines 2–2",
-            "text": "Keep café names exactly; preserve the original version."
-          }
-        ],
-        "truncated": false,
-        "metadataTruncated": false
-      }
     },
     "ede0f9f9961da048ca44d28c104b202de22cc8d59ba108495d40b4ad03658c30": {
       "state": "ready",
@@ -38033,11 +38116,11 @@ export const sourceDetails: Record<string, Record<string, import("./bindings.gen
       "canExtract": false,
       "history": [
         {
-          "receipt": "dc134e1bad5022b3f39d298fdad6b42e0b7f528c749a292791e7356a9e6f67a7",
+          "receipt": "3763dad8d6a0a02f5d76d9c39378659366bc4bdb6748b3a3a3d077f676404b7b",
           "sha256": "ec5d6a16c466d670b325c1cf2a39c19b9dc2ed98b433f4ab513fa7aa666c99c3",
           "receivedAt": "2026-10-27T09:30:00Z",
           "sequence": 10,
-          "textVersion": "319c7d91f275f368505419152763cf2eb6027bd58504726f003cdfd85a9c7830",
+          "textVersion": "a9825a4bd85b50d72cdc6f1eb5801304fcb528414e119ff1157c243874718491",
           "extractionAttempted": true
         },
         {
@@ -38107,11 +38190,11 @@ export const sourceDetails: Record<string, Record<string, import("./bindings.gen
       "canExtract": false,
       "history": [
         {
-          "receipt": "912683ba973d8a7dad3a2f816a894062fb71ce9f8849a1cf552710e152f7c8d6",
+          "receipt": "397ea9a47da14fea1c668b6c5cef3bd76153e9d75f11e5325e3ac99c57eb2c0b",
           "sha256": "21e13f272aa411e23c6f657028c2db3430c348984ebfa28c8e153256da4f7fec",
           "receivedAt": "2026-10-27T09:30:00Z",
           "sequence": 9,
-          "textVersion": "c97fc6223c0729812277e8cd0f37c06726a1785fe35d314826bb28b7e1afcc34",
+          "textVersion": "5d5656e95a7ddb14a293284484e958bff3f0d016bf1dcd706532ce4aff9796d6",
           "extractionAttempted": true
         },
         {
@@ -38157,6 +38240,131 @@ export const sourceDetails: Record<string, Record<string, import("./bindings.gen
       ],
       "nextHistory": null,
       "preview": null
+    },
+    "3763dad8d6a0a02f5d76d9c39378659366bc4bdb6748b3a3a3d077f676404b7b": {
+      "state": "ready",
+      "selection": {
+        "path": "docs/reference/word.docx",
+        "receipt": "3763dad8d6a0a02f5d76d9c39378659366bc4bdb6748b3a3a3d077f676404b7b",
+        "inventoryHead": "d1d911d6b4f3de6bb33aa696bfc4d183630f972221ba93e6a35a6e51ce163748"
+      },
+      "version": {
+        "receipt": "3763dad8d6a0a02f5d76d9c39378659366bc4bdb6748b3a3a3d077f676404b7b",
+        "sha256": "ec5d6a16c466d670b325c1cf2a39c19b9dc2ed98b433f4ab513fa7aa666c99c3",
+        "receivedAt": "2026-10-27T09:30:00Z",
+        "sequence": 10,
+        "textVersion": "a9825a4bd85b50d72cdc6f1eb5801304fcb528414e119ff1157c243874718491",
+        "extractionAttempted": true
+      },
+      "observedPresent": true,
+      "managedCurrent": false,
+      "selectedIsObserved": true,
+      "canExtract": false,
+      "history": [
+        {
+          "receipt": "3763dad8d6a0a02f5d76d9c39378659366bc4bdb6748b3a3a3d077f676404b7b",
+          "sha256": "ec5d6a16c466d670b325c1cf2a39c19b9dc2ed98b433f4ab513fa7aa666c99c3",
+          "receivedAt": "2026-10-27T09:30:00Z",
+          "sequence": 10,
+          "textVersion": "a9825a4bd85b50d72cdc6f1eb5801304fcb528414e119ff1157c243874718491",
+          "extractionAttempted": true
+        },
+        {
+          "receipt": "ede0f9f9961da048ca44d28c104b202de22cc8d59ba108495d40b4ad03658c30",
+          "sha256": "ec5d6a16c466d670b325c1cf2a39c19b9dc2ed98b433f4ab513fa7aa666c99c3",
+          "receivedAt": "2026-10-27T09:30:00Z",
+          "sequence": 8,
+          "textVersion": null,
+          "extractionAttempted": false
+        }
+      ],
+      "nextHistory": null,
+      "preview": {
+        "status": "ready",
+        "version": "a9825a4bd85b50d72cdc6f1eb5801304fcb528414e119ff1157c243874718491",
+        "extractor": "qboot-local-docx qboot-extractor-v1/lopdf-0.47.0/zip-9.3.0/quick-xml-0.42.0",
+        "coverage": "3 document parts · 0 incomplete parts",
+        "notices": [],
+        "units": [
+          {
+            "number": 1,
+            "anchor": "word/document.xml · paragraph 2",
+            "text": "Café & five steps. "
+          },
+          {
+            "number": 2,
+            "anchor": "word/footnotes.xml · paragraph 2",
+            "text": "Footnote requirement."
+          },
+          {
+            "number": 3,
+            "anchor": "word/header1.xml · paragraph 1",
+            "text": "Header context."
+          }
+        ],
+        "truncated": false,
+        "metadataTruncated": false
+      }
+    },
+    "397ea9a47da14fea1c668b6c5cef3bd76153e9d75f11e5325e3ac99c57eb2c0b": {
+      "state": "ready",
+      "selection": {
+        "path": "docs/reference/reference.pdf",
+        "receipt": "397ea9a47da14fea1c668b6c5cef3bd76153e9d75f11e5325e3ac99c57eb2c0b",
+        "inventoryHead": "d1d911d6b4f3de6bb33aa696bfc4d183630f972221ba93e6a35a6e51ce163748"
+      },
+      "version": {
+        "receipt": "397ea9a47da14fea1c668b6c5cef3bd76153e9d75f11e5325e3ac99c57eb2c0b",
+        "sha256": "21e13f272aa411e23c6f657028c2db3430c348984ebfa28c8e153256da4f7fec",
+        "receivedAt": "2026-10-27T09:30:00Z",
+        "sequence": 9,
+        "textVersion": "5d5656e95a7ddb14a293284484e958bff3f0d016bf1dcd706532ce4aff9796d6",
+        "extractionAttempted": true
+      },
+      "observedPresent": true,
+      "managedCurrent": false,
+      "selectedIsObserved": true,
+      "canExtract": false,
+      "history": [
+        {
+          "receipt": "397ea9a47da14fea1c668b6c5cef3bd76153e9d75f11e5325e3ac99c57eb2c0b",
+          "sha256": "21e13f272aa411e23c6f657028c2db3430c348984ebfa28c8e153256da4f7fec",
+          "receivedAt": "2026-10-27T09:30:00Z",
+          "sequence": 9,
+          "textVersion": "5d5656e95a7ddb14a293284484e958bff3f0d016bf1dcd706532ce4aff9796d6",
+          "extractionAttempted": true
+        },
+        {
+          "receipt": "24ea9bd2a358fecff860360507d5154d48cfcf0b98029dbb0b00844284185e65",
+          "sha256": "21e13f272aa411e23c6f657028c2db3430c348984ebfa28c8e153256da4f7fec",
+          "receivedAt": "2026-10-27T09:30:00Z",
+          "sequence": 6,
+          "textVersion": null,
+          "extractionAttempted": false
+        }
+      ],
+      "nextHistory": null,
+      "preview": {
+        "status": "ready",
+        "version": "5d5656e95a7ddb14a293284484e958bff3f0d016bf1dcd706532ce4aff9796d6",
+        "extractor": "qboot-local-pdf qboot-extractor-v1/lopdf-0.47.0/zip-9.3.0/quick-xml-0.42.0",
+        "coverage": "2 pages · 0 incomplete pages",
+        "notices": [],
+        "units": [
+          {
+            "number": 1,
+            "anchor": "Page 1 · segment 1",
+            "text": "\nOnboarding checklist\nCafé users have five steps.\nEach step begins Pending.\nExtraction fixture - page 1\n"
+          },
+          {
+            "number": 2,
+            "anchor": "Page 2 · segment 1",
+            "text": "\nReset behaviour\nReset restores all five steps to Pending.\nReview code: Ω-42.\nExtraction fixture - page 2\n"
+          }
+        ],
+        "truncated": false,
+        "metadataTruncated": false
+      }
     },
     "3f2ab1df820123f893c39210587aa134be899546d3808f35db023997b0aee8d0": {
       "state": "ready",
@@ -38309,66 +38517,6 @@ export const sourceDetails: Record<string, Record<string, import("./bindings.gen
         "metadataTruncated": false
       }
     },
-    "912683ba973d8a7dad3a2f816a894062fb71ce9f8849a1cf552710e152f7c8d6": {
-      "state": "ready",
-      "selection": {
-        "path": "docs/reference/reference.pdf",
-        "receipt": "912683ba973d8a7dad3a2f816a894062fb71ce9f8849a1cf552710e152f7c8d6",
-        "inventoryHead": "d1d911d6b4f3de6bb33aa696bfc4d183630f972221ba93e6a35a6e51ce163748"
-      },
-      "version": {
-        "receipt": "912683ba973d8a7dad3a2f816a894062fb71ce9f8849a1cf552710e152f7c8d6",
-        "sha256": "21e13f272aa411e23c6f657028c2db3430c348984ebfa28c8e153256da4f7fec",
-        "receivedAt": "2026-10-27T09:30:00Z",
-        "sequence": 9,
-        "textVersion": "c97fc6223c0729812277e8cd0f37c06726a1785fe35d314826bb28b7e1afcc34",
-        "extractionAttempted": true
-      },
-      "observedPresent": true,
-      "managedCurrent": false,
-      "selectedIsObserved": true,
-      "canExtract": false,
-      "history": [
-        {
-          "receipt": "912683ba973d8a7dad3a2f816a894062fb71ce9f8849a1cf552710e152f7c8d6",
-          "sha256": "21e13f272aa411e23c6f657028c2db3430c348984ebfa28c8e153256da4f7fec",
-          "receivedAt": "2026-10-27T09:30:00Z",
-          "sequence": 9,
-          "textVersion": "c97fc6223c0729812277e8cd0f37c06726a1785fe35d314826bb28b7e1afcc34",
-          "extractionAttempted": true
-        },
-        {
-          "receipt": "24ea9bd2a358fecff860360507d5154d48cfcf0b98029dbb0b00844284185e65",
-          "sha256": "21e13f272aa411e23c6f657028c2db3430c348984ebfa28c8e153256da4f7fec",
-          "receivedAt": "2026-10-27T09:30:00Z",
-          "sequence": 6,
-          "textVersion": null,
-          "extractionAttempted": false
-        }
-      ],
-      "nextHistory": null,
-      "preview": {
-        "status": "ready",
-        "version": "c97fc6223c0729812277e8cd0f37c06726a1785fe35d314826bb28b7e1afcc34",
-        "extractor": "qboot-local-pdf qboot-extractor-v1/lopdf-0.47.0/zip-9.3.0/quick-xml-0.42.0",
-        "coverage": "2 pages · 0 incomplete pages",
-        "notices": [],
-        "units": [
-          {
-            "number": 1,
-            "anchor": "Page 1 · segment 1",
-            "text": "\nOnboarding checklist\nCafé users have five steps.\nEach step begins Pending.\nExtraction fixture - page 1\n"
-          },
-          {
-            "number": 2,
-            "anchor": "Page 2 · segment 1",
-            "text": "\nReset behaviour\nReset restores all five steps to Pending.\nReview code: Ω-42.\nExtraction fixture - page 2\n"
-          }
-        ],
-        "truncated": false,
-        "metadataTruncated": false
-      }
-    },
     "db7df4747c35332f23ce06ca70b94610e3d01a878f74cd3c879b5470688b872b": {
       "state": "ready",
       "selection": {
@@ -38401,71 +38549,6 @@ export const sourceDetails: Record<string, Record<string, import("./bindings.gen
       "nextHistory": null,
       "preview": null
     },
-    "dc134e1bad5022b3f39d298fdad6b42e0b7f528c749a292791e7356a9e6f67a7": {
-      "state": "ready",
-      "selection": {
-        "path": "docs/reference/word.docx",
-        "receipt": "dc134e1bad5022b3f39d298fdad6b42e0b7f528c749a292791e7356a9e6f67a7",
-        "inventoryHead": "d1d911d6b4f3de6bb33aa696bfc4d183630f972221ba93e6a35a6e51ce163748"
-      },
-      "version": {
-        "receipt": "dc134e1bad5022b3f39d298fdad6b42e0b7f528c749a292791e7356a9e6f67a7",
-        "sha256": "ec5d6a16c466d670b325c1cf2a39c19b9dc2ed98b433f4ab513fa7aa666c99c3",
-        "receivedAt": "2026-10-27T09:30:00Z",
-        "sequence": 10,
-        "textVersion": "319c7d91f275f368505419152763cf2eb6027bd58504726f003cdfd85a9c7830",
-        "extractionAttempted": true
-      },
-      "observedPresent": true,
-      "managedCurrent": false,
-      "selectedIsObserved": true,
-      "canExtract": false,
-      "history": [
-        {
-          "receipt": "dc134e1bad5022b3f39d298fdad6b42e0b7f528c749a292791e7356a9e6f67a7",
-          "sha256": "ec5d6a16c466d670b325c1cf2a39c19b9dc2ed98b433f4ab513fa7aa666c99c3",
-          "receivedAt": "2026-10-27T09:30:00Z",
-          "sequence": 10,
-          "textVersion": "319c7d91f275f368505419152763cf2eb6027bd58504726f003cdfd85a9c7830",
-          "extractionAttempted": true
-        },
-        {
-          "receipt": "ede0f9f9961da048ca44d28c104b202de22cc8d59ba108495d40b4ad03658c30",
-          "sha256": "ec5d6a16c466d670b325c1cf2a39c19b9dc2ed98b433f4ab513fa7aa666c99c3",
-          "receivedAt": "2026-10-27T09:30:00Z",
-          "sequence": 8,
-          "textVersion": null,
-          "extractionAttempted": false
-        }
-      ],
-      "nextHistory": null,
-      "preview": {
-        "status": "ready",
-        "version": "319c7d91f275f368505419152763cf2eb6027bd58504726f003cdfd85a9c7830",
-        "extractor": "qboot-local-docx qboot-extractor-v1/lopdf-0.47.0/zip-9.3.0/quick-xml-0.42.0",
-        "coverage": "3 document parts · 0 incomplete parts",
-        "notices": [],
-        "units": [
-          {
-            "number": 1,
-            "anchor": "word/document.xml · paragraph 2",
-            "text": "Café & five steps. "
-          },
-          {
-            "number": 2,
-            "anchor": "word/footnotes.xml · paragraph 2",
-            "text": "Footnote requirement."
-          },
-          {
-            "number": 3,
-            "anchor": "word/header1.xml · paragraph 1",
-            "text": "Header context."
-          }
-        ],
-        "truncated": false,
-        "metadataTruncated": false
-      }
-    },
     "ede0f9f9961da048ca44d28c104b202de22cc8d59ba108495d40b4ad03658c30": {
       "state": "ready",
       "selection": {
@@ -38487,11 +38570,11 @@ export const sourceDetails: Record<string, Record<string, import("./bindings.gen
       "canExtract": false,
       "history": [
         {
-          "receipt": "dc134e1bad5022b3f39d298fdad6b42e0b7f528c749a292791e7356a9e6f67a7",
+          "receipt": "3763dad8d6a0a02f5d76d9c39378659366bc4bdb6748b3a3a3d077f676404b7b",
           "sha256": "ec5d6a16c466d670b325c1cf2a39c19b9dc2ed98b433f4ab513fa7aa666c99c3",
           "receivedAt": "2026-10-27T09:30:00Z",
           "sequence": 10,
-          "textVersion": "319c7d91f275f368505419152763cf2eb6027bd58504726f003cdfd85a9c7830",
+          "textVersion": "a9825a4bd85b50d72cdc6f1eb5801304fcb528414e119ff1157c243874718491",
           "extractionAttempted": true
         },
         {
@@ -38540,54 +38623,62 @@ export const sourceDetails: Record<string, Record<string, import("./bindings.gen
       "nextHistory": null,
       "preview": null
     },
-    "15dcf71c16b5ada7a2cead0bbc820ced972768b840cc3316006942e59f2fb7da": {
+    "12f655ba982c642cbf96f8807339e94e0cebdb378bed48281d8949fa7a73ba10": {
       "state": "ready",
       "selection": {
-        "path": "docs/reference/scan.pdf",
-        "receipt": "15dcf71c16b5ada7a2cead0bbc820ced972768b840cc3316006942e59f2fb7da",
+        "path": "docs/reference/notes.md",
+        "receipt": "12f655ba982c642cbf96f8807339e94e0cebdb378bed48281d8949fa7a73ba10",
         "inventoryHead": "f676196b7f6c74ac7315ce26c13db4f09b1343d47458316544a2bc0b3dc2ce6c"
       },
       "version": {
-        "receipt": "15dcf71c16b5ada7a2cead0bbc820ced972768b840cc3316006942e59f2fb7da",
-        "sha256": "e720b691970fa9a715e359024470234ecd6fc3ee795bd3732aef976b8666a02b",
+        "receipt": "12f655ba982c642cbf96f8807339e94e0cebdb378bed48281d8949fa7a73ba10",
+        "sha256": "d9e5a3d9442949806980f2bb126b1238ba181af4c0a703fddafa8cda1ba30133",
         "receivedAt": "2026-10-27T09:30:00Z",
-        "sequence": 12,
-        "textVersion": "4df32e93c3dead874c9805b8a9d2404e04b5d5918af63a19ce55d41f24da58c7",
-        "extractionAttempted": true
+        "sequence": 13,
+        "textVersion": "1d152a2151d1de6de8b9e0afc563ab804b75d5d62a57223b254d7fb0bc7ee331",
+        "extractionAttempted": false
       },
-      "observedPresent": true,
+      "observedPresent": false,
       "managedCurrent": false,
-      "selectedIsObserved": true,
+      "selectedIsObserved": false,
       "canExtract": false,
       "history": [
         {
-          "receipt": "15dcf71c16b5ada7a2cead0bbc820ced972768b840cc3316006942e59f2fb7da",
-          "sha256": "e720b691970fa9a715e359024470234ecd6fc3ee795bd3732aef976b8666a02b",
+          "receipt": "12f655ba982c642cbf96f8807339e94e0cebdb378bed48281d8949fa7a73ba10",
+          "sha256": "d9e5a3d9442949806980f2bb126b1238ba181af4c0a703fddafa8cda1ba30133",
           "receivedAt": "2026-10-27T09:30:00Z",
-          "sequence": 12,
-          "textVersion": "4df32e93c3dead874c9805b8a9d2404e04b5d5918af63a19ce55d41f24da58c7",
-          "extractionAttempted": true
+          "sequence": 13,
+          "textVersion": "1d152a2151d1de6de8b9e0afc563ab804b75d5d62a57223b254d7fb0bc7ee331",
+          "extractionAttempted": false
         },
         {
-          "receipt": "2b799bba9b7b65ad651ffa073bef3f6f74c99124a7be3415b9f81d0735d01ff7",
-          "sha256": "e720b691970fa9a715e359024470234ecd6fc3ee795bd3732aef976b8666a02b",
+          "receipt": "8976c8fde5049d95b6caab86d4a932613741caa03af679867aa9e2787d7e0cf6",
+          "sha256": "7c512a81c9b0a546e1f4b91c0abe83aa6b95f2e6c1666f61d85f26d17404e626",
           "receivedAt": "2026-10-27T09:30:00Z",
-          "sequence": 7,
-          "textVersion": null,
+          "sequence": 4,
+          "textVersion": "76d82e34e72f2925a65133eb1663cdafdf57389a944dda1be6d9d245712ca157",
           "extractionAttempted": false
         }
       ],
       "nextHistory": null,
       "preview": {
-        "status": "extraction_needed",
-        "version": "4df32e93c3dead874c9805b8a9d2404e04b5d5918af63a19ce55d41f24da58c7",
-        "extractor": "qboot-local-pdf qboot-extractor-v1/lopdf-0.47.0/zip-9.3.0/quick-xml-0.42.0",
-        "coverage": "1 page · 1 incomplete page",
-        "notices": [
-          "Page 1 contains graphics, forms or annotations whose content is not fully extracted.",
-          "Page 1 has no usable selectable text."
+        "status": "ready",
+        "version": "1d152a2151d1de6de8b9e0afc563ab804b75d5d62a57223b254d7fb0bc7ee331",
+        "extractor": "qboot-utf8-lines-v1",
+        "coverage": "2 retained text units",
+        "notices": [],
+        "units": [
+          {
+            "number": 1,
+            "anchor": "Lines 1–1",
+            "text": "# Corrected source notes"
+          },
+          {
+            "number": 2,
+            "anchor": "Lines 2–2",
+            "text": "Keep café names exactly; preserve the original version."
+          }
         ],
-        "units": [],
         "truncated": false,
         "metadataTruncated": false
       }
@@ -38613,11 +38704,11 @@ export const sourceDetails: Record<string, Record<string, import("./bindings.gen
       "canExtract": false,
       "history": [
         {
-          "receipt": "912683ba973d8a7dad3a2f816a894062fb71ce9f8849a1cf552710e152f7c8d6",
+          "receipt": "397ea9a47da14fea1c668b6c5cef3bd76153e9d75f11e5325e3ac99c57eb2c0b",
           "sha256": "21e13f272aa411e23c6f657028c2db3430c348984ebfa28c8e153256da4f7fec",
           "receivedAt": "2026-10-27T09:30:00Z",
           "sequence": 9,
-          "textVersion": "c97fc6223c0729812277e8cd0f37c06726a1785fe35d314826bb28b7e1afcc34",
+          "textVersion": "5d5656e95a7ddb14a293284484e958bff3f0d016bf1dcd706532ce4aff9796d6",
           "extractionAttempted": true
         },
         {
@@ -38653,11 +38744,11 @@ export const sourceDetails: Record<string, Record<string, import("./bindings.gen
       "canExtract": false,
       "history": [
         {
-          "receipt": "15dcf71c16b5ada7a2cead0bbc820ced972768b840cc3316006942e59f2fb7da",
+          "receipt": "be46e559eaa019b3d2dacd4cd192f7cfa4d0b4bedecd3edbe74641ee5e6bbf79",
           "sha256": "e720b691970fa9a715e359024470234ecd6fc3ee795bd3732aef976b8666a02b",
           "receivedAt": "2026-10-27T09:30:00Z",
           "sequence": 12,
-          "textVersion": "4df32e93c3dead874c9805b8a9d2404e04b5d5918af63a19ce55d41f24da58c7",
+          "textVersion": "46a5ceb31a76b7722394cfb3fa84a342de7b2d268869542a638baf5881ea18b7",
           "extractionAttempted": true
         },
         {
@@ -38672,19 +38763,19 @@ export const sourceDetails: Record<string, Record<string, import("./bindings.gen
       "nextHistory": null,
       "preview": null
     },
-    "352d119d1c4fa5d845b91e81aa8b09605fbcb8133eac3f4518974b2963aae4aa": {
+    "3763dad8d6a0a02f5d76d9c39378659366bc4bdb6748b3a3a3d077f676404b7b": {
       "state": "ready",
       "selection": {
-        "path": "docs/reference/partial.pdf",
-        "receipt": "352d119d1c4fa5d845b91e81aa8b09605fbcb8133eac3f4518974b2963aae4aa",
+        "path": "docs/reference/word.docx",
+        "receipt": "3763dad8d6a0a02f5d76d9c39378659366bc4bdb6748b3a3a3d077f676404b7b",
         "inventoryHead": "f676196b7f6c74ac7315ce26c13db4f09b1343d47458316544a2bc0b3dc2ce6c"
       },
       "version": {
-        "receipt": "352d119d1c4fa5d845b91e81aa8b09605fbcb8133eac3f4518974b2963aae4aa",
-        "sha256": "cbb6d526f150326b6549e5ff09d25cf6c9759176758b729e1a1fa2fef423975c",
+        "receipt": "3763dad8d6a0a02f5d76d9c39378659366bc4bdb6748b3a3a3d077f676404b7b",
+        "sha256": "ec5d6a16c466d670b325c1cf2a39c19b9dc2ed98b433f4ab513fa7aa666c99c3",
         "receivedAt": "2026-10-27T09:30:00Z",
-        "sequence": 11,
-        "textVersion": "2bef3017a0ea59796cbbc6df237ddbd913683364cb7df3c09089f66f79ec4b10",
+        "sequence": 10,
+        "textVersion": "a9825a4bd85b50d72cdc6f1eb5801304fcb528414e119ff1157c243874718491",
         "extractionAttempted": true
       },
       "observedPresent": true,
@@ -38693,36 +38784,104 @@ export const sourceDetails: Record<string, Record<string, import("./bindings.gen
       "canExtract": false,
       "history": [
         {
-          "receipt": "352d119d1c4fa5d845b91e81aa8b09605fbcb8133eac3f4518974b2963aae4aa",
-          "sha256": "cbb6d526f150326b6549e5ff09d25cf6c9759176758b729e1a1fa2fef423975c",
+          "receipt": "3763dad8d6a0a02f5d76d9c39378659366bc4bdb6748b3a3a3d077f676404b7b",
+          "sha256": "ec5d6a16c466d670b325c1cf2a39c19b9dc2ed98b433f4ab513fa7aa666c99c3",
           "receivedAt": "2026-10-27T09:30:00Z",
-          "sequence": 11,
-          "textVersion": "2bef3017a0ea59796cbbc6df237ddbd913683364cb7df3c09089f66f79ec4b10",
+          "sequence": 10,
+          "textVersion": "a9825a4bd85b50d72cdc6f1eb5801304fcb528414e119ff1157c243874718491",
           "extractionAttempted": true
         },
         {
-          "receipt": "db7df4747c35332f23ce06ca70b94610e3d01a878f74cd3c879b5470688b872b",
-          "sha256": "cbb6d526f150326b6549e5ff09d25cf6c9759176758b729e1a1fa2fef423975c",
+          "receipt": "ede0f9f9961da048ca44d28c104b202de22cc8d59ba108495d40b4ad03658c30",
+          "sha256": "ec5d6a16c466d670b325c1cf2a39c19b9dc2ed98b433f4ab513fa7aa666c99c3",
           "receivedAt": "2026-10-27T09:30:00Z",
-          "sequence": 5,
+          "sequence": 8,
           "textVersion": null,
           "extractionAttempted": false
         }
       ],
       "nextHistory": null,
       "preview": {
-        "status": "partial",
-        "version": "2bef3017a0ea59796cbbc6df237ddbd913683364cb7df3c09089f66f79ec4b10",
-        "extractor": "qboot-local-pdf qboot-extractor-v1/lopdf-0.47.0/zip-9.3.0/quick-xml-0.42.0",
-        "coverage": "1 page · 1 incomplete page",
-        "notices": [
-          "Page 1 contains graphics, forms or annotations whose content is not fully extracted."
+        "status": "ready",
+        "version": "a9825a4bd85b50d72cdc6f1eb5801304fcb528414e119ff1157c243874718491",
+        "extractor": "qboot-local-docx qboot-extractor-v1/lopdf-0.47.0/zip-9.3.0/quick-xml-0.42.0",
+        "coverage": "3 document parts · 0 incomplete parts",
+        "notices": [],
+        "units": [
+          {
+            "number": 1,
+            "anchor": "word/document.xml · paragraph 2",
+            "text": "Café & five steps. "
+          },
+          {
+            "number": 2,
+            "anchor": "word/footnotes.xml · paragraph 2",
+            "text": "Footnote requirement."
+          },
+          {
+            "number": 3,
+            "anchor": "word/header1.xml · paragraph 1",
+            "text": "Header context."
+          }
         ],
+        "truncated": false,
+        "metadataTruncated": false
+      }
+    },
+    "397ea9a47da14fea1c668b6c5cef3bd76153e9d75f11e5325e3ac99c57eb2c0b": {
+      "state": "ready",
+      "selection": {
+        "path": "docs/reference/reference.pdf",
+        "receipt": "397ea9a47da14fea1c668b6c5cef3bd76153e9d75f11e5325e3ac99c57eb2c0b",
+        "inventoryHead": "f676196b7f6c74ac7315ce26c13db4f09b1343d47458316544a2bc0b3dc2ce6c"
+      },
+      "version": {
+        "receipt": "397ea9a47da14fea1c668b6c5cef3bd76153e9d75f11e5325e3ac99c57eb2c0b",
+        "sha256": "21e13f272aa411e23c6f657028c2db3430c348984ebfa28c8e153256da4f7fec",
+        "receivedAt": "2026-10-27T09:30:00Z",
+        "sequence": 9,
+        "textVersion": "5d5656e95a7ddb14a293284484e958bff3f0d016bf1dcd706532ce4aff9796d6",
+        "extractionAttempted": true
+      },
+      "observedPresent": true,
+      "managedCurrent": false,
+      "selectedIsObserved": true,
+      "canExtract": false,
+      "history": [
+        {
+          "receipt": "397ea9a47da14fea1c668b6c5cef3bd76153e9d75f11e5325e3ac99c57eb2c0b",
+          "sha256": "21e13f272aa411e23c6f657028c2db3430c348984ebfa28c8e153256da4f7fec",
+          "receivedAt": "2026-10-27T09:30:00Z",
+          "sequence": 9,
+          "textVersion": "5d5656e95a7ddb14a293284484e958bff3f0d016bf1dcd706532ce4aff9796d6",
+          "extractionAttempted": true
+        },
+        {
+          "receipt": "24ea9bd2a358fecff860360507d5154d48cfcf0b98029dbb0b00844284185e65",
+          "sha256": "21e13f272aa411e23c6f657028c2db3430c348984ebfa28c8e153256da4f7fec",
+          "receivedAt": "2026-10-27T09:30:00Z",
+          "sequence": 6,
+          "textVersion": null,
+          "extractionAttempted": false
+        }
+      ],
+      "nextHistory": null,
+      "preview": {
+        "status": "ready",
+        "version": "5d5656e95a7ddb14a293284484e958bff3f0d016bf1dcd706532ce4aff9796d6",
+        "extractor": "qboot-local-pdf qboot-extractor-v1/lopdf-0.47.0/zip-9.3.0/quick-xml-0.42.0",
+        "coverage": "2 pages · 0 incomplete pages",
+        "notices": [],
         "units": [
           {
             "number": 1,
             "anchor": "Page 1 · segment 1",
-            "text": "\n\nSelectable requirement.\n"
+            "text": "\nOnboarding checklist\nCafé users have five steps.\nEach step begins Pending.\nExtraction fixture - page 1\n"
+          },
+          {
+            "number": 2,
+            "anchor": "Page 2 · segment 1",
+            "text": "\nReset behaviour\nReset restores all five steps to Pending.\nReview code: Ω-42.\nExtraction fixture - page 2\n"
           }
         ],
         "truncated": false,
@@ -38823,15 +38982,15 @@ export const sourceDetails: Record<string, Record<string, import("./bindings.gen
         "metadataTruncated": false
       }
     },
-    "7987a7876519f62d5f7dc5e97e4a8e2e1f6cca4532d5937678a928564e5b4554": {
+    "62185bfbf68f7cbaf9221a7a08355d407a808343ca42a32ba5f720b8e54acdf6": {
       "state": "ready",
       "selection": {
         "path": "docs/intake.md",
-        "receipt": "7987a7876519f62d5f7dc5e97e4a8e2e1f6cca4532d5937678a928564e5b4554",
+        "receipt": "62185bfbf68f7cbaf9221a7a08355d407a808343ca42a32ba5f720b8e54acdf6",
         "inventoryHead": "f676196b7f6c74ac7315ce26c13db4f09b1343d47458316544a2bc0b3dc2ce6c"
       },
       "version": {
-        "receipt": "7987a7876519f62d5f7dc5e97e4a8e2e1f6cca4532d5937678a928564e5b4554",
+        "receipt": "62185bfbf68f7cbaf9221a7a08355d407a808343ca42a32ba5f720b8e54acdf6",
         "sha256": "42d41f6623721f82a5b0255df6a700622d53a482e98f4c790fc0dd09038acebf",
         "receivedAt": "2026-10-27T09:30:00Z",
         "sequence": 14,
@@ -38844,7 +39003,7 @@ export const sourceDetails: Record<string, Record<string, import("./bindings.gen
       "canExtract": false,
       "history": [
         {
-          "receipt": "7987a7876519f62d5f7dc5e97e4a8e2e1f6cca4532d5937678a928564e5b4554",
+          "receipt": "62185bfbf68f7cbaf9221a7a08355d407a808343ca42a32ba5f720b8e54acdf6",
           "sha256": "42d41f6623721f82a5b0255df6a700622d53a482e98f4c790fc0dd09038acebf",
           "receivedAt": "2026-10-27T09:30:00Z",
           "sequence": 14,
@@ -38891,7 +39050,7 @@ export const sourceDetails: Record<string, Record<string, import("./bindings.gen
       "canExtract": false,
       "history": [
         {
-          "receipt": "e49155be250f85825ea9c2d9f330a509a4956d5c118180f09ddf97e28f01b598",
+          "receipt": "12f655ba982c642cbf96f8807339e94e0cebdb378bed48281d8949fa7a73ba10",
           "sha256": "d9e5a3d9442949806980f2bb126b1238ba181af4c0a703fddafa8cda1ba30133",
           "receivedAt": "2026-10-27T09:30:00Z",
           "sequence": 13,
@@ -38935,19 +39094,19 @@ export const sourceDetails: Record<string, Record<string, import("./bindings.gen
         "metadataTruncated": false
       }
     },
-    "912683ba973d8a7dad3a2f816a894062fb71ce9f8849a1cf552710e152f7c8d6": {
+    "b0961579b9b36ecdba7bb9f0cec2eb1930bd6e8215dc1f3197f097198d864eb4": {
       "state": "ready",
       "selection": {
-        "path": "docs/reference/reference.pdf",
-        "receipt": "912683ba973d8a7dad3a2f816a894062fb71ce9f8849a1cf552710e152f7c8d6",
+        "path": "docs/reference/partial.pdf",
+        "receipt": "b0961579b9b36ecdba7bb9f0cec2eb1930bd6e8215dc1f3197f097198d864eb4",
         "inventoryHead": "f676196b7f6c74ac7315ce26c13db4f09b1343d47458316544a2bc0b3dc2ce6c"
       },
       "version": {
-        "receipt": "912683ba973d8a7dad3a2f816a894062fb71ce9f8849a1cf552710e152f7c8d6",
-        "sha256": "21e13f272aa411e23c6f657028c2db3430c348984ebfa28c8e153256da4f7fec",
+        "receipt": "b0961579b9b36ecdba7bb9f0cec2eb1930bd6e8215dc1f3197f097198d864eb4",
+        "sha256": "cbb6d526f150326b6549e5ff09d25cf6c9759176758b729e1a1fa2fef423975c",
         "receivedAt": "2026-10-27T09:30:00Z",
-        "sequence": 9,
-        "textVersion": "c97fc6223c0729812277e8cd0f37c06726a1785fe35d314826bb28b7e1afcc34",
+        "sequence": 11,
+        "textVersion": "e1f763876922ce65f99d574cf63f7edd3bb1c9399410f0e3818deb9d45cc62a2",
         "extractionAttempted": true
       },
       "observedPresent": true,
@@ -38956,41 +39115,90 @@ export const sourceDetails: Record<string, Record<string, import("./bindings.gen
       "canExtract": false,
       "history": [
         {
-          "receipt": "912683ba973d8a7dad3a2f816a894062fb71ce9f8849a1cf552710e152f7c8d6",
-          "sha256": "21e13f272aa411e23c6f657028c2db3430c348984ebfa28c8e153256da4f7fec",
+          "receipt": "b0961579b9b36ecdba7bb9f0cec2eb1930bd6e8215dc1f3197f097198d864eb4",
+          "sha256": "cbb6d526f150326b6549e5ff09d25cf6c9759176758b729e1a1fa2fef423975c",
           "receivedAt": "2026-10-27T09:30:00Z",
-          "sequence": 9,
-          "textVersion": "c97fc6223c0729812277e8cd0f37c06726a1785fe35d314826bb28b7e1afcc34",
+          "sequence": 11,
+          "textVersion": "e1f763876922ce65f99d574cf63f7edd3bb1c9399410f0e3818deb9d45cc62a2",
           "extractionAttempted": true
         },
         {
-          "receipt": "24ea9bd2a358fecff860360507d5154d48cfcf0b98029dbb0b00844284185e65",
-          "sha256": "21e13f272aa411e23c6f657028c2db3430c348984ebfa28c8e153256da4f7fec",
+          "receipt": "db7df4747c35332f23ce06ca70b94610e3d01a878f74cd3c879b5470688b872b",
+          "sha256": "cbb6d526f150326b6549e5ff09d25cf6c9759176758b729e1a1fa2fef423975c",
           "receivedAt": "2026-10-27T09:30:00Z",
-          "sequence": 6,
+          "sequence": 5,
           "textVersion": null,
           "extractionAttempted": false
         }
       ],
       "nextHistory": null,
       "preview": {
-        "status": "ready",
-        "version": "c97fc6223c0729812277e8cd0f37c06726a1785fe35d314826bb28b7e1afcc34",
+        "status": "partial",
+        "version": "e1f763876922ce65f99d574cf63f7edd3bb1c9399410f0e3818deb9d45cc62a2",
         "extractor": "qboot-local-pdf qboot-extractor-v1/lopdf-0.47.0/zip-9.3.0/quick-xml-0.42.0",
-        "coverage": "2 pages · 0 incomplete pages",
-        "notices": [],
+        "coverage": "1 page · 1 incomplete page",
+        "notices": [
+          "Page 1 contains graphics, forms or annotations whose content is not fully extracted."
+        ],
         "units": [
           {
             "number": 1,
             "anchor": "Page 1 · segment 1",
-            "text": "\nOnboarding checklist\nCafé users have five steps.\nEach step begins Pending.\nExtraction fixture - page 1\n"
-          },
-          {
-            "number": 2,
-            "anchor": "Page 2 · segment 1",
-            "text": "\nReset behaviour\nReset restores all five steps to Pending.\nReview code: Ω-42.\nExtraction fixture - page 2\n"
+            "text": "\n\nSelectable requirement.\n"
           }
         ],
+        "truncated": false,
+        "metadataTruncated": false
+      }
+    },
+    "be46e559eaa019b3d2dacd4cd192f7cfa4d0b4bedecd3edbe74641ee5e6bbf79": {
+      "state": "ready",
+      "selection": {
+        "path": "docs/reference/scan.pdf",
+        "receipt": "be46e559eaa019b3d2dacd4cd192f7cfa4d0b4bedecd3edbe74641ee5e6bbf79",
+        "inventoryHead": "f676196b7f6c74ac7315ce26c13db4f09b1343d47458316544a2bc0b3dc2ce6c"
+      },
+      "version": {
+        "receipt": "be46e559eaa019b3d2dacd4cd192f7cfa4d0b4bedecd3edbe74641ee5e6bbf79",
+        "sha256": "e720b691970fa9a715e359024470234ecd6fc3ee795bd3732aef976b8666a02b",
+        "receivedAt": "2026-10-27T09:30:00Z",
+        "sequence": 12,
+        "textVersion": "46a5ceb31a76b7722394cfb3fa84a342de7b2d268869542a638baf5881ea18b7",
+        "extractionAttempted": true
+      },
+      "observedPresent": true,
+      "managedCurrent": false,
+      "selectedIsObserved": true,
+      "canExtract": false,
+      "history": [
+        {
+          "receipt": "be46e559eaa019b3d2dacd4cd192f7cfa4d0b4bedecd3edbe74641ee5e6bbf79",
+          "sha256": "e720b691970fa9a715e359024470234ecd6fc3ee795bd3732aef976b8666a02b",
+          "receivedAt": "2026-10-27T09:30:00Z",
+          "sequence": 12,
+          "textVersion": "46a5ceb31a76b7722394cfb3fa84a342de7b2d268869542a638baf5881ea18b7",
+          "extractionAttempted": true
+        },
+        {
+          "receipt": "2b799bba9b7b65ad651ffa073bef3f6f74c99124a7be3415b9f81d0735d01ff7",
+          "sha256": "e720b691970fa9a715e359024470234ecd6fc3ee795bd3732aef976b8666a02b",
+          "receivedAt": "2026-10-27T09:30:00Z",
+          "sequence": 7,
+          "textVersion": null,
+          "extractionAttempted": false
+        }
+      ],
+      "nextHistory": null,
+      "preview": {
+        "status": "extraction_needed",
+        "version": "46a5ceb31a76b7722394cfb3fa84a342de7b2d268869542a638baf5881ea18b7",
+        "extractor": "qboot-local-pdf qboot-extractor-v1/lopdf-0.47.0/zip-9.3.0/quick-xml-0.42.0",
+        "coverage": "1 page · 1 incomplete page",
+        "notices": [
+          "Page 1 contains graphics, forms or annotations whose content is not fully extracted.",
+          "Page 1 has no usable selectable text."
+        ],
+        "units": [],
         "truncated": false,
         "metadataTruncated": false
       }
@@ -39016,11 +39224,11 @@ export const sourceDetails: Record<string, Record<string, import("./bindings.gen
       "canExtract": false,
       "history": [
         {
-          "receipt": "352d119d1c4fa5d845b91e81aa8b09605fbcb8133eac3f4518974b2963aae4aa",
+          "receipt": "b0961579b9b36ecdba7bb9f0cec2eb1930bd6e8215dc1f3197f097198d864eb4",
           "sha256": "cbb6d526f150326b6549e5ff09d25cf6c9759176758b729e1a1fa2fef423975c",
           "receivedAt": "2026-10-27T09:30:00Z",
           "sequence": 11,
-          "textVersion": "2bef3017a0ea59796cbbc6df237ddbd913683364cb7df3c09089f66f79ec4b10",
+          "textVersion": "e1f763876922ce65f99d574cf63f7edd3bb1c9399410f0e3818deb9d45cc62a2",
           "extractionAttempted": true
         },
         {
@@ -39034,131 +39242,6 @@ export const sourceDetails: Record<string, Record<string, import("./bindings.gen
       ],
       "nextHistory": null,
       "preview": null
-    },
-    "dc134e1bad5022b3f39d298fdad6b42e0b7f528c749a292791e7356a9e6f67a7": {
-      "state": "ready",
-      "selection": {
-        "path": "docs/reference/word.docx",
-        "receipt": "dc134e1bad5022b3f39d298fdad6b42e0b7f528c749a292791e7356a9e6f67a7",
-        "inventoryHead": "f676196b7f6c74ac7315ce26c13db4f09b1343d47458316544a2bc0b3dc2ce6c"
-      },
-      "version": {
-        "receipt": "dc134e1bad5022b3f39d298fdad6b42e0b7f528c749a292791e7356a9e6f67a7",
-        "sha256": "ec5d6a16c466d670b325c1cf2a39c19b9dc2ed98b433f4ab513fa7aa666c99c3",
-        "receivedAt": "2026-10-27T09:30:00Z",
-        "sequence": 10,
-        "textVersion": "319c7d91f275f368505419152763cf2eb6027bd58504726f003cdfd85a9c7830",
-        "extractionAttempted": true
-      },
-      "observedPresent": true,
-      "managedCurrent": false,
-      "selectedIsObserved": true,
-      "canExtract": false,
-      "history": [
-        {
-          "receipt": "dc134e1bad5022b3f39d298fdad6b42e0b7f528c749a292791e7356a9e6f67a7",
-          "sha256": "ec5d6a16c466d670b325c1cf2a39c19b9dc2ed98b433f4ab513fa7aa666c99c3",
-          "receivedAt": "2026-10-27T09:30:00Z",
-          "sequence": 10,
-          "textVersion": "319c7d91f275f368505419152763cf2eb6027bd58504726f003cdfd85a9c7830",
-          "extractionAttempted": true
-        },
-        {
-          "receipt": "ede0f9f9961da048ca44d28c104b202de22cc8d59ba108495d40b4ad03658c30",
-          "sha256": "ec5d6a16c466d670b325c1cf2a39c19b9dc2ed98b433f4ab513fa7aa666c99c3",
-          "receivedAt": "2026-10-27T09:30:00Z",
-          "sequence": 8,
-          "textVersion": null,
-          "extractionAttempted": false
-        }
-      ],
-      "nextHistory": null,
-      "preview": {
-        "status": "ready",
-        "version": "319c7d91f275f368505419152763cf2eb6027bd58504726f003cdfd85a9c7830",
-        "extractor": "qboot-local-docx qboot-extractor-v1/lopdf-0.47.0/zip-9.3.0/quick-xml-0.42.0",
-        "coverage": "3 document parts · 0 incomplete parts",
-        "notices": [],
-        "units": [
-          {
-            "number": 1,
-            "anchor": "word/document.xml · paragraph 2",
-            "text": "Café & five steps. "
-          },
-          {
-            "number": 2,
-            "anchor": "word/footnotes.xml · paragraph 2",
-            "text": "Footnote requirement."
-          },
-          {
-            "number": 3,
-            "anchor": "word/header1.xml · paragraph 1",
-            "text": "Header context."
-          }
-        ],
-        "truncated": false,
-        "metadataTruncated": false
-      }
-    },
-    "e49155be250f85825ea9c2d9f330a509a4956d5c118180f09ddf97e28f01b598": {
-      "state": "ready",
-      "selection": {
-        "path": "docs/reference/notes.md",
-        "receipt": "e49155be250f85825ea9c2d9f330a509a4956d5c118180f09ddf97e28f01b598",
-        "inventoryHead": "f676196b7f6c74ac7315ce26c13db4f09b1343d47458316544a2bc0b3dc2ce6c"
-      },
-      "version": {
-        "receipt": "e49155be250f85825ea9c2d9f330a509a4956d5c118180f09ddf97e28f01b598",
-        "sha256": "d9e5a3d9442949806980f2bb126b1238ba181af4c0a703fddafa8cda1ba30133",
-        "receivedAt": "2026-10-27T09:30:00Z",
-        "sequence": 13,
-        "textVersion": "1d152a2151d1de6de8b9e0afc563ab804b75d5d62a57223b254d7fb0bc7ee331",
-        "extractionAttempted": false
-      },
-      "observedPresent": false,
-      "managedCurrent": false,
-      "selectedIsObserved": false,
-      "canExtract": false,
-      "history": [
-        {
-          "receipt": "e49155be250f85825ea9c2d9f330a509a4956d5c118180f09ddf97e28f01b598",
-          "sha256": "d9e5a3d9442949806980f2bb126b1238ba181af4c0a703fddafa8cda1ba30133",
-          "receivedAt": "2026-10-27T09:30:00Z",
-          "sequence": 13,
-          "textVersion": "1d152a2151d1de6de8b9e0afc563ab804b75d5d62a57223b254d7fb0bc7ee331",
-          "extractionAttempted": false
-        },
-        {
-          "receipt": "8976c8fde5049d95b6caab86d4a932613741caa03af679867aa9e2787d7e0cf6",
-          "sha256": "7c512a81c9b0a546e1f4b91c0abe83aa6b95f2e6c1666f61d85f26d17404e626",
-          "receivedAt": "2026-10-27T09:30:00Z",
-          "sequence": 4,
-          "textVersion": "76d82e34e72f2925a65133eb1663cdafdf57389a944dda1be6d9d245712ca157",
-          "extractionAttempted": false
-        }
-      ],
-      "nextHistory": null,
-      "preview": {
-        "status": "ready",
-        "version": "1d152a2151d1de6de8b9e0afc563ab804b75d5d62a57223b254d7fb0bc7ee331",
-        "extractor": "qboot-utf8-lines-v1",
-        "coverage": "2 retained text units",
-        "notices": [],
-        "units": [
-          {
-            "number": 1,
-            "anchor": "Lines 1–1",
-            "text": "# Corrected source notes"
-          },
-          {
-            "number": 2,
-            "anchor": "Lines 2–2",
-            "text": "Keep café names exactly; preserve the original version."
-          }
-        ],
-        "truncated": false,
-        "metadataTruncated": false
-      }
     },
     "ede0f9f9961da048ca44d28c104b202de22cc8d59ba108495d40b4ad03658c30": {
       "state": "ready",
@@ -39181,11 +39264,11 @@ export const sourceDetails: Record<string, Record<string, import("./bindings.gen
       "canExtract": false,
       "history": [
         {
-          "receipt": "dc134e1bad5022b3f39d298fdad6b42e0b7f528c749a292791e7356a9e6f67a7",
+          "receipt": "3763dad8d6a0a02f5d76d9c39378659366bc4bdb6748b3a3a3d077f676404b7b",
           "sha256": "ec5d6a16c466d670b325c1cf2a39c19b9dc2ed98b433f4ab513fa7aa666c99c3",
           "receivedAt": "2026-10-27T09:30:00Z",
           "sequence": 10,
-          "textVersion": "319c7d91f275f368505419152763cf2eb6027bd58504726f003cdfd85a9c7830",
+          "textVersion": "a9825a4bd85b50d72cdc6f1eb5801304fcb528414e119ff1157c243874718491",
           "extractionAttempted": true
         },
         {
@@ -39234,54 +39317,62 @@ export const sourceDetails: Record<string, Record<string, import("./bindings.gen
       "nextHistory": null,
       "preview": null
     },
-    "15dcf71c16b5ada7a2cead0bbc820ced972768b840cc3316006942e59f2fb7da": {
+    "12f655ba982c642cbf96f8807339e94e0cebdb378bed48281d8949fa7a73ba10": {
       "state": "ready",
       "selection": {
-        "path": "docs/reference/scan.pdf",
-        "receipt": "15dcf71c16b5ada7a2cead0bbc820ced972768b840cc3316006942e59f2fb7da",
+        "path": "docs/reference/notes.md",
+        "receipt": "12f655ba982c642cbf96f8807339e94e0cebdb378bed48281d8949fa7a73ba10",
         "inventoryHead": "f4ba70dc328a9cce33badfe81bda82235db5a82d228838e59da1624823ca0ec5"
       },
       "version": {
-        "receipt": "15dcf71c16b5ada7a2cead0bbc820ced972768b840cc3316006942e59f2fb7da",
-        "sha256": "e720b691970fa9a715e359024470234ecd6fc3ee795bd3732aef976b8666a02b",
+        "receipt": "12f655ba982c642cbf96f8807339e94e0cebdb378bed48281d8949fa7a73ba10",
+        "sha256": "d9e5a3d9442949806980f2bb126b1238ba181af4c0a703fddafa8cda1ba30133",
         "receivedAt": "2026-10-27T09:30:00Z",
-        "sequence": 12,
-        "textVersion": "4df32e93c3dead874c9805b8a9d2404e04b5d5918af63a19ce55d41f24da58c7",
-        "extractionAttempted": true
+        "sequence": 13,
+        "textVersion": "1d152a2151d1de6de8b9e0afc563ab804b75d5d62a57223b254d7fb0bc7ee331",
+        "extractionAttempted": false
       },
-      "observedPresent": true,
+      "observedPresent": false,
       "managedCurrent": false,
-      "selectedIsObserved": true,
+      "selectedIsObserved": false,
       "canExtract": false,
       "history": [
         {
-          "receipt": "15dcf71c16b5ada7a2cead0bbc820ced972768b840cc3316006942e59f2fb7da",
-          "sha256": "e720b691970fa9a715e359024470234ecd6fc3ee795bd3732aef976b8666a02b",
+          "receipt": "12f655ba982c642cbf96f8807339e94e0cebdb378bed48281d8949fa7a73ba10",
+          "sha256": "d9e5a3d9442949806980f2bb126b1238ba181af4c0a703fddafa8cda1ba30133",
           "receivedAt": "2026-10-27T09:30:00Z",
-          "sequence": 12,
-          "textVersion": "4df32e93c3dead874c9805b8a9d2404e04b5d5918af63a19ce55d41f24da58c7",
-          "extractionAttempted": true
+          "sequence": 13,
+          "textVersion": "1d152a2151d1de6de8b9e0afc563ab804b75d5d62a57223b254d7fb0bc7ee331",
+          "extractionAttempted": false
         },
         {
-          "receipt": "2b799bba9b7b65ad651ffa073bef3f6f74c99124a7be3415b9f81d0735d01ff7",
-          "sha256": "e720b691970fa9a715e359024470234ecd6fc3ee795bd3732aef976b8666a02b",
+          "receipt": "8976c8fde5049d95b6caab86d4a932613741caa03af679867aa9e2787d7e0cf6",
+          "sha256": "7c512a81c9b0a546e1f4b91c0abe83aa6b95f2e6c1666f61d85f26d17404e626",
           "receivedAt": "2026-10-27T09:30:00Z",
-          "sequence": 7,
-          "textVersion": null,
+          "sequence": 4,
+          "textVersion": "76d82e34e72f2925a65133eb1663cdafdf57389a944dda1be6d9d245712ca157",
           "extractionAttempted": false
         }
       ],
       "nextHistory": null,
       "preview": {
-        "status": "extraction_needed",
-        "version": "4df32e93c3dead874c9805b8a9d2404e04b5d5918af63a19ce55d41f24da58c7",
-        "extractor": "qboot-local-pdf qboot-extractor-v1/lopdf-0.47.0/zip-9.3.0/quick-xml-0.42.0",
-        "coverage": "1 page · 1 incomplete page",
-        "notices": [
-          "Page 1 contains graphics, forms or annotations whose content is not fully extracted.",
-          "Page 1 has no usable selectable text."
+        "status": "ready",
+        "version": "1d152a2151d1de6de8b9e0afc563ab804b75d5d62a57223b254d7fb0bc7ee331",
+        "extractor": "qboot-utf8-lines-v1",
+        "coverage": "2 retained text units",
+        "notices": [],
+        "units": [
+          {
+            "number": 1,
+            "anchor": "Lines 1–1",
+            "text": "# Corrected source notes"
+          },
+          {
+            "number": 2,
+            "anchor": "Lines 2–2",
+            "text": "Keep café names exactly; preserve the original version."
+          }
         ],
-        "units": [],
         "truncated": false,
         "metadataTruncated": false
       }
@@ -39307,11 +39398,11 @@ export const sourceDetails: Record<string, Record<string, import("./bindings.gen
       "canExtract": false,
       "history": [
         {
-          "receipt": "912683ba973d8a7dad3a2f816a894062fb71ce9f8849a1cf552710e152f7c8d6",
+          "receipt": "397ea9a47da14fea1c668b6c5cef3bd76153e9d75f11e5325e3ac99c57eb2c0b",
           "sha256": "21e13f272aa411e23c6f657028c2db3430c348984ebfa28c8e153256da4f7fec",
           "receivedAt": "2026-10-27T09:30:00Z",
           "sequence": 9,
-          "textVersion": "c97fc6223c0729812277e8cd0f37c06726a1785fe35d314826bb28b7e1afcc34",
+          "textVersion": "5d5656e95a7ddb14a293284484e958bff3f0d016bf1dcd706532ce4aff9796d6",
           "extractionAttempted": true
         },
         {
@@ -39347,11 +39438,11 @@ export const sourceDetails: Record<string, Record<string, import("./bindings.gen
       "canExtract": false,
       "history": [
         {
-          "receipt": "15dcf71c16b5ada7a2cead0bbc820ced972768b840cc3316006942e59f2fb7da",
+          "receipt": "be46e559eaa019b3d2dacd4cd192f7cfa4d0b4bedecd3edbe74641ee5e6bbf79",
           "sha256": "e720b691970fa9a715e359024470234ecd6fc3ee795bd3732aef976b8666a02b",
           "receivedAt": "2026-10-27T09:30:00Z",
           "sequence": 12,
-          "textVersion": "4df32e93c3dead874c9805b8a9d2404e04b5d5918af63a19ce55d41f24da58c7",
+          "textVersion": "46a5ceb31a76b7722394cfb3fa84a342de7b2d268869542a638baf5881ea18b7",
           "extractionAttempted": true
         },
         {
@@ -39366,19 +39457,19 @@ export const sourceDetails: Record<string, Record<string, import("./bindings.gen
       "nextHistory": null,
       "preview": null
     },
-    "352d119d1c4fa5d845b91e81aa8b09605fbcb8133eac3f4518974b2963aae4aa": {
+    "3763dad8d6a0a02f5d76d9c39378659366bc4bdb6748b3a3a3d077f676404b7b": {
       "state": "ready",
       "selection": {
-        "path": "docs/reference/partial.pdf",
-        "receipt": "352d119d1c4fa5d845b91e81aa8b09605fbcb8133eac3f4518974b2963aae4aa",
+        "path": "docs/reference/word.docx",
+        "receipt": "3763dad8d6a0a02f5d76d9c39378659366bc4bdb6748b3a3a3d077f676404b7b",
         "inventoryHead": "f4ba70dc328a9cce33badfe81bda82235db5a82d228838e59da1624823ca0ec5"
       },
       "version": {
-        "receipt": "352d119d1c4fa5d845b91e81aa8b09605fbcb8133eac3f4518974b2963aae4aa",
-        "sha256": "cbb6d526f150326b6549e5ff09d25cf6c9759176758b729e1a1fa2fef423975c",
+        "receipt": "3763dad8d6a0a02f5d76d9c39378659366bc4bdb6748b3a3a3d077f676404b7b",
+        "sha256": "ec5d6a16c466d670b325c1cf2a39c19b9dc2ed98b433f4ab513fa7aa666c99c3",
         "receivedAt": "2026-10-27T09:30:00Z",
-        "sequence": 11,
-        "textVersion": "2bef3017a0ea59796cbbc6df237ddbd913683364cb7df3c09089f66f79ec4b10",
+        "sequence": 10,
+        "textVersion": "a9825a4bd85b50d72cdc6f1eb5801304fcb528414e119ff1157c243874718491",
         "extractionAttempted": true
       },
       "observedPresent": true,
@@ -39387,36 +39478,104 @@ export const sourceDetails: Record<string, Record<string, import("./bindings.gen
       "canExtract": false,
       "history": [
         {
-          "receipt": "352d119d1c4fa5d845b91e81aa8b09605fbcb8133eac3f4518974b2963aae4aa",
-          "sha256": "cbb6d526f150326b6549e5ff09d25cf6c9759176758b729e1a1fa2fef423975c",
+          "receipt": "3763dad8d6a0a02f5d76d9c39378659366bc4bdb6748b3a3a3d077f676404b7b",
+          "sha256": "ec5d6a16c466d670b325c1cf2a39c19b9dc2ed98b433f4ab513fa7aa666c99c3",
           "receivedAt": "2026-10-27T09:30:00Z",
-          "sequence": 11,
-          "textVersion": "2bef3017a0ea59796cbbc6df237ddbd913683364cb7df3c09089f66f79ec4b10",
+          "sequence": 10,
+          "textVersion": "a9825a4bd85b50d72cdc6f1eb5801304fcb528414e119ff1157c243874718491",
           "extractionAttempted": true
         },
         {
-          "receipt": "db7df4747c35332f23ce06ca70b94610e3d01a878f74cd3c879b5470688b872b",
-          "sha256": "cbb6d526f150326b6549e5ff09d25cf6c9759176758b729e1a1fa2fef423975c",
+          "receipt": "ede0f9f9961da048ca44d28c104b202de22cc8d59ba108495d40b4ad03658c30",
+          "sha256": "ec5d6a16c466d670b325c1cf2a39c19b9dc2ed98b433f4ab513fa7aa666c99c3",
           "receivedAt": "2026-10-27T09:30:00Z",
-          "sequence": 5,
+          "sequence": 8,
           "textVersion": null,
           "extractionAttempted": false
         }
       ],
       "nextHistory": null,
       "preview": {
-        "status": "partial",
-        "version": "2bef3017a0ea59796cbbc6df237ddbd913683364cb7df3c09089f66f79ec4b10",
-        "extractor": "qboot-local-pdf qboot-extractor-v1/lopdf-0.47.0/zip-9.3.0/quick-xml-0.42.0",
-        "coverage": "1 page · 1 incomplete page",
-        "notices": [
-          "Page 1 contains graphics, forms or annotations whose content is not fully extracted."
+        "status": "ready",
+        "version": "a9825a4bd85b50d72cdc6f1eb5801304fcb528414e119ff1157c243874718491",
+        "extractor": "qboot-local-docx qboot-extractor-v1/lopdf-0.47.0/zip-9.3.0/quick-xml-0.42.0",
+        "coverage": "3 document parts · 0 incomplete parts",
+        "notices": [],
+        "units": [
+          {
+            "number": 1,
+            "anchor": "word/document.xml · paragraph 2",
+            "text": "Café & five steps. "
+          },
+          {
+            "number": 2,
+            "anchor": "word/footnotes.xml · paragraph 2",
+            "text": "Footnote requirement."
+          },
+          {
+            "number": 3,
+            "anchor": "word/header1.xml · paragraph 1",
+            "text": "Header context."
+          }
         ],
+        "truncated": false,
+        "metadataTruncated": false
+      }
+    },
+    "397ea9a47da14fea1c668b6c5cef3bd76153e9d75f11e5325e3ac99c57eb2c0b": {
+      "state": "ready",
+      "selection": {
+        "path": "docs/reference/reference.pdf",
+        "receipt": "397ea9a47da14fea1c668b6c5cef3bd76153e9d75f11e5325e3ac99c57eb2c0b",
+        "inventoryHead": "f4ba70dc328a9cce33badfe81bda82235db5a82d228838e59da1624823ca0ec5"
+      },
+      "version": {
+        "receipt": "397ea9a47da14fea1c668b6c5cef3bd76153e9d75f11e5325e3ac99c57eb2c0b",
+        "sha256": "21e13f272aa411e23c6f657028c2db3430c348984ebfa28c8e153256da4f7fec",
+        "receivedAt": "2026-10-27T09:30:00Z",
+        "sequence": 9,
+        "textVersion": "5d5656e95a7ddb14a293284484e958bff3f0d016bf1dcd706532ce4aff9796d6",
+        "extractionAttempted": true
+      },
+      "observedPresent": true,
+      "managedCurrent": false,
+      "selectedIsObserved": true,
+      "canExtract": false,
+      "history": [
+        {
+          "receipt": "397ea9a47da14fea1c668b6c5cef3bd76153e9d75f11e5325e3ac99c57eb2c0b",
+          "sha256": "21e13f272aa411e23c6f657028c2db3430c348984ebfa28c8e153256da4f7fec",
+          "receivedAt": "2026-10-27T09:30:00Z",
+          "sequence": 9,
+          "textVersion": "5d5656e95a7ddb14a293284484e958bff3f0d016bf1dcd706532ce4aff9796d6",
+          "extractionAttempted": true
+        },
+        {
+          "receipt": "24ea9bd2a358fecff860360507d5154d48cfcf0b98029dbb0b00844284185e65",
+          "sha256": "21e13f272aa411e23c6f657028c2db3430c348984ebfa28c8e153256da4f7fec",
+          "receivedAt": "2026-10-27T09:30:00Z",
+          "sequence": 6,
+          "textVersion": null,
+          "extractionAttempted": false
+        }
+      ],
+      "nextHistory": null,
+      "preview": {
+        "status": "ready",
+        "version": "5d5656e95a7ddb14a293284484e958bff3f0d016bf1dcd706532ce4aff9796d6",
+        "extractor": "qboot-local-pdf qboot-extractor-v1/lopdf-0.47.0/zip-9.3.0/quick-xml-0.42.0",
+        "coverage": "2 pages · 0 incomplete pages",
+        "notices": [],
         "units": [
           {
             "number": 1,
             "anchor": "Page 1 · segment 1",
-            "text": "\n\nSelectable requirement.\n"
+            "text": "\nOnboarding checklist\nCafé users have five steps.\nEach step begins Pending.\nExtraction fixture - page 1\n"
+          },
+          {
+            "number": 2,
+            "anchor": "Page 2 · segment 1",
+            "text": "\nReset behaviour\nReset restores all five steps to Pending.\nReview code: Ω-42.\nExtraction fixture - page 2\n"
           }
         ],
         "truncated": false,
@@ -39517,15 +39676,15 @@ export const sourceDetails: Record<string, Record<string, import("./bindings.gen
         "metadataTruncated": false
       }
     },
-    "7987a7876519f62d5f7dc5e97e4a8e2e1f6cca4532d5937678a928564e5b4554": {
+    "62185bfbf68f7cbaf9221a7a08355d407a808343ca42a32ba5f720b8e54acdf6": {
       "state": "ready",
       "selection": {
         "path": "docs/intake.md",
-        "receipt": "7987a7876519f62d5f7dc5e97e4a8e2e1f6cca4532d5937678a928564e5b4554",
+        "receipt": "62185bfbf68f7cbaf9221a7a08355d407a808343ca42a32ba5f720b8e54acdf6",
         "inventoryHead": "f4ba70dc328a9cce33badfe81bda82235db5a82d228838e59da1624823ca0ec5"
       },
       "version": {
-        "receipt": "7987a7876519f62d5f7dc5e97e4a8e2e1f6cca4532d5937678a928564e5b4554",
+        "receipt": "62185bfbf68f7cbaf9221a7a08355d407a808343ca42a32ba5f720b8e54acdf6",
         "sha256": "42d41f6623721f82a5b0255df6a700622d53a482e98f4c790fc0dd09038acebf",
         "receivedAt": "2026-10-27T09:30:00Z",
         "sequence": 14,
@@ -39538,7 +39697,7 @@ export const sourceDetails: Record<string, Record<string, import("./bindings.gen
       "canExtract": false,
       "history": [
         {
-          "receipt": "7987a7876519f62d5f7dc5e97e4a8e2e1f6cca4532d5937678a928564e5b4554",
+          "receipt": "62185bfbf68f7cbaf9221a7a08355d407a808343ca42a32ba5f720b8e54acdf6",
           "sha256": "42d41f6623721f82a5b0255df6a700622d53a482e98f4c790fc0dd09038acebf",
           "receivedAt": "2026-10-27T09:30:00Z",
           "sequence": 14,
@@ -39585,7 +39744,7 @@ export const sourceDetails: Record<string, Record<string, import("./bindings.gen
       "canExtract": false,
       "history": [
         {
-          "receipt": "e49155be250f85825ea9c2d9f330a509a4956d5c118180f09ddf97e28f01b598",
+          "receipt": "12f655ba982c642cbf96f8807339e94e0cebdb378bed48281d8949fa7a73ba10",
           "sha256": "d9e5a3d9442949806980f2bb126b1238ba181af4c0a703fddafa8cda1ba30133",
           "receivedAt": "2026-10-27T09:30:00Z",
           "sequence": 13,
@@ -39629,19 +39788,19 @@ export const sourceDetails: Record<string, Record<string, import("./bindings.gen
         "metadataTruncated": false
       }
     },
-    "912683ba973d8a7dad3a2f816a894062fb71ce9f8849a1cf552710e152f7c8d6": {
+    "b0961579b9b36ecdba7bb9f0cec2eb1930bd6e8215dc1f3197f097198d864eb4": {
       "state": "ready",
       "selection": {
-        "path": "docs/reference/reference.pdf",
-        "receipt": "912683ba973d8a7dad3a2f816a894062fb71ce9f8849a1cf552710e152f7c8d6",
+        "path": "docs/reference/partial.pdf",
+        "receipt": "b0961579b9b36ecdba7bb9f0cec2eb1930bd6e8215dc1f3197f097198d864eb4",
         "inventoryHead": "f4ba70dc328a9cce33badfe81bda82235db5a82d228838e59da1624823ca0ec5"
       },
       "version": {
-        "receipt": "912683ba973d8a7dad3a2f816a894062fb71ce9f8849a1cf552710e152f7c8d6",
-        "sha256": "21e13f272aa411e23c6f657028c2db3430c348984ebfa28c8e153256da4f7fec",
+        "receipt": "b0961579b9b36ecdba7bb9f0cec2eb1930bd6e8215dc1f3197f097198d864eb4",
+        "sha256": "cbb6d526f150326b6549e5ff09d25cf6c9759176758b729e1a1fa2fef423975c",
         "receivedAt": "2026-10-27T09:30:00Z",
-        "sequence": 9,
-        "textVersion": "c97fc6223c0729812277e8cd0f37c06726a1785fe35d314826bb28b7e1afcc34",
+        "sequence": 11,
+        "textVersion": "e1f763876922ce65f99d574cf63f7edd3bb1c9399410f0e3818deb9d45cc62a2",
         "extractionAttempted": true
       },
       "observedPresent": true,
@@ -39650,41 +39809,90 @@ export const sourceDetails: Record<string, Record<string, import("./bindings.gen
       "canExtract": false,
       "history": [
         {
-          "receipt": "912683ba973d8a7dad3a2f816a894062fb71ce9f8849a1cf552710e152f7c8d6",
-          "sha256": "21e13f272aa411e23c6f657028c2db3430c348984ebfa28c8e153256da4f7fec",
+          "receipt": "b0961579b9b36ecdba7bb9f0cec2eb1930bd6e8215dc1f3197f097198d864eb4",
+          "sha256": "cbb6d526f150326b6549e5ff09d25cf6c9759176758b729e1a1fa2fef423975c",
           "receivedAt": "2026-10-27T09:30:00Z",
-          "sequence": 9,
-          "textVersion": "c97fc6223c0729812277e8cd0f37c06726a1785fe35d314826bb28b7e1afcc34",
+          "sequence": 11,
+          "textVersion": "e1f763876922ce65f99d574cf63f7edd3bb1c9399410f0e3818deb9d45cc62a2",
           "extractionAttempted": true
         },
         {
-          "receipt": "24ea9bd2a358fecff860360507d5154d48cfcf0b98029dbb0b00844284185e65",
-          "sha256": "21e13f272aa411e23c6f657028c2db3430c348984ebfa28c8e153256da4f7fec",
+          "receipt": "db7df4747c35332f23ce06ca70b94610e3d01a878f74cd3c879b5470688b872b",
+          "sha256": "cbb6d526f150326b6549e5ff09d25cf6c9759176758b729e1a1fa2fef423975c",
           "receivedAt": "2026-10-27T09:30:00Z",
-          "sequence": 6,
+          "sequence": 5,
           "textVersion": null,
           "extractionAttempted": false
         }
       ],
       "nextHistory": null,
       "preview": {
-        "status": "ready",
-        "version": "c97fc6223c0729812277e8cd0f37c06726a1785fe35d314826bb28b7e1afcc34",
+        "status": "partial",
+        "version": "e1f763876922ce65f99d574cf63f7edd3bb1c9399410f0e3818deb9d45cc62a2",
         "extractor": "qboot-local-pdf qboot-extractor-v1/lopdf-0.47.0/zip-9.3.0/quick-xml-0.42.0",
-        "coverage": "2 pages · 0 incomplete pages",
-        "notices": [],
+        "coverage": "1 page · 1 incomplete page",
+        "notices": [
+          "Page 1 contains graphics, forms or annotations whose content is not fully extracted."
+        ],
         "units": [
           {
             "number": 1,
             "anchor": "Page 1 · segment 1",
-            "text": "\nOnboarding checklist\nCafé users have five steps.\nEach step begins Pending.\nExtraction fixture - page 1\n"
-          },
-          {
-            "number": 2,
-            "anchor": "Page 2 · segment 1",
-            "text": "\nReset behaviour\nReset restores all five steps to Pending.\nReview code: Ω-42.\nExtraction fixture - page 2\n"
+            "text": "\n\nSelectable requirement.\n"
           }
         ],
+        "truncated": false,
+        "metadataTruncated": false
+      }
+    },
+    "be46e559eaa019b3d2dacd4cd192f7cfa4d0b4bedecd3edbe74641ee5e6bbf79": {
+      "state": "ready",
+      "selection": {
+        "path": "docs/reference/scan.pdf",
+        "receipt": "be46e559eaa019b3d2dacd4cd192f7cfa4d0b4bedecd3edbe74641ee5e6bbf79",
+        "inventoryHead": "f4ba70dc328a9cce33badfe81bda82235db5a82d228838e59da1624823ca0ec5"
+      },
+      "version": {
+        "receipt": "be46e559eaa019b3d2dacd4cd192f7cfa4d0b4bedecd3edbe74641ee5e6bbf79",
+        "sha256": "e720b691970fa9a715e359024470234ecd6fc3ee795bd3732aef976b8666a02b",
+        "receivedAt": "2026-10-27T09:30:00Z",
+        "sequence": 12,
+        "textVersion": "46a5ceb31a76b7722394cfb3fa84a342de7b2d268869542a638baf5881ea18b7",
+        "extractionAttempted": true
+      },
+      "observedPresent": true,
+      "managedCurrent": false,
+      "selectedIsObserved": true,
+      "canExtract": false,
+      "history": [
+        {
+          "receipt": "be46e559eaa019b3d2dacd4cd192f7cfa4d0b4bedecd3edbe74641ee5e6bbf79",
+          "sha256": "e720b691970fa9a715e359024470234ecd6fc3ee795bd3732aef976b8666a02b",
+          "receivedAt": "2026-10-27T09:30:00Z",
+          "sequence": 12,
+          "textVersion": "46a5ceb31a76b7722394cfb3fa84a342de7b2d268869542a638baf5881ea18b7",
+          "extractionAttempted": true
+        },
+        {
+          "receipt": "2b799bba9b7b65ad651ffa073bef3f6f74c99124a7be3415b9f81d0735d01ff7",
+          "sha256": "e720b691970fa9a715e359024470234ecd6fc3ee795bd3732aef976b8666a02b",
+          "receivedAt": "2026-10-27T09:30:00Z",
+          "sequence": 7,
+          "textVersion": null,
+          "extractionAttempted": false
+        }
+      ],
+      "nextHistory": null,
+      "preview": {
+        "status": "extraction_needed",
+        "version": "46a5ceb31a76b7722394cfb3fa84a342de7b2d268869542a638baf5881ea18b7",
+        "extractor": "qboot-local-pdf qboot-extractor-v1/lopdf-0.47.0/zip-9.3.0/quick-xml-0.42.0",
+        "coverage": "1 page · 1 incomplete page",
+        "notices": [
+          "Page 1 contains graphics, forms or annotations whose content is not fully extracted.",
+          "Page 1 has no usable selectable text."
+        ],
+        "units": [],
         "truncated": false,
         "metadataTruncated": false
       }
@@ -39710,11 +39918,11 @@ export const sourceDetails: Record<string, Record<string, import("./bindings.gen
       "canExtract": false,
       "history": [
         {
-          "receipt": "352d119d1c4fa5d845b91e81aa8b09605fbcb8133eac3f4518974b2963aae4aa",
+          "receipt": "b0961579b9b36ecdba7bb9f0cec2eb1930bd6e8215dc1f3197f097198d864eb4",
           "sha256": "cbb6d526f150326b6549e5ff09d25cf6c9759176758b729e1a1fa2fef423975c",
           "receivedAt": "2026-10-27T09:30:00Z",
           "sequence": 11,
-          "textVersion": "2bef3017a0ea59796cbbc6df237ddbd913683364cb7df3c09089f66f79ec4b10",
+          "textVersion": "e1f763876922ce65f99d574cf63f7edd3bb1c9399410f0e3818deb9d45cc62a2",
           "extractionAttempted": true
         },
         {
@@ -39728,131 +39936,6 @@ export const sourceDetails: Record<string, Record<string, import("./bindings.gen
       ],
       "nextHistory": null,
       "preview": null
-    },
-    "dc134e1bad5022b3f39d298fdad6b42e0b7f528c749a292791e7356a9e6f67a7": {
-      "state": "ready",
-      "selection": {
-        "path": "docs/reference/word.docx",
-        "receipt": "dc134e1bad5022b3f39d298fdad6b42e0b7f528c749a292791e7356a9e6f67a7",
-        "inventoryHead": "f4ba70dc328a9cce33badfe81bda82235db5a82d228838e59da1624823ca0ec5"
-      },
-      "version": {
-        "receipt": "dc134e1bad5022b3f39d298fdad6b42e0b7f528c749a292791e7356a9e6f67a7",
-        "sha256": "ec5d6a16c466d670b325c1cf2a39c19b9dc2ed98b433f4ab513fa7aa666c99c3",
-        "receivedAt": "2026-10-27T09:30:00Z",
-        "sequence": 10,
-        "textVersion": "319c7d91f275f368505419152763cf2eb6027bd58504726f003cdfd85a9c7830",
-        "extractionAttempted": true
-      },
-      "observedPresent": true,
-      "managedCurrent": false,
-      "selectedIsObserved": true,
-      "canExtract": false,
-      "history": [
-        {
-          "receipt": "dc134e1bad5022b3f39d298fdad6b42e0b7f528c749a292791e7356a9e6f67a7",
-          "sha256": "ec5d6a16c466d670b325c1cf2a39c19b9dc2ed98b433f4ab513fa7aa666c99c3",
-          "receivedAt": "2026-10-27T09:30:00Z",
-          "sequence": 10,
-          "textVersion": "319c7d91f275f368505419152763cf2eb6027bd58504726f003cdfd85a9c7830",
-          "extractionAttempted": true
-        },
-        {
-          "receipt": "ede0f9f9961da048ca44d28c104b202de22cc8d59ba108495d40b4ad03658c30",
-          "sha256": "ec5d6a16c466d670b325c1cf2a39c19b9dc2ed98b433f4ab513fa7aa666c99c3",
-          "receivedAt": "2026-10-27T09:30:00Z",
-          "sequence": 8,
-          "textVersion": null,
-          "extractionAttempted": false
-        }
-      ],
-      "nextHistory": null,
-      "preview": {
-        "status": "ready",
-        "version": "319c7d91f275f368505419152763cf2eb6027bd58504726f003cdfd85a9c7830",
-        "extractor": "qboot-local-docx qboot-extractor-v1/lopdf-0.47.0/zip-9.3.0/quick-xml-0.42.0",
-        "coverage": "3 document parts · 0 incomplete parts",
-        "notices": [],
-        "units": [
-          {
-            "number": 1,
-            "anchor": "word/document.xml · paragraph 2",
-            "text": "Café & five steps. "
-          },
-          {
-            "number": 2,
-            "anchor": "word/footnotes.xml · paragraph 2",
-            "text": "Footnote requirement."
-          },
-          {
-            "number": 3,
-            "anchor": "word/header1.xml · paragraph 1",
-            "text": "Header context."
-          }
-        ],
-        "truncated": false,
-        "metadataTruncated": false
-      }
-    },
-    "e49155be250f85825ea9c2d9f330a509a4956d5c118180f09ddf97e28f01b598": {
-      "state": "ready",
-      "selection": {
-        "path": "docs/reference/notes.md",
-        "receipt": "e49155be250f85825ea9c2d9f330a509a4956d5c118180f09ddf97e28f01b598",
-        "inventoryHead": "f4ba70dc328a9cce33badfe81bda82235db5a82d228838e59da1624823ca0ec5"
-      },
-      "version": {
-        "receipt": "e49155be250f85825ea9c2d9f330a509a4956d5c118180f09ddf97e28f01b598",
-        "sha256": "d9e5a3d9442949806980f2bb126b1238ba181af4c0a703fddafa8cda1ba30133",
-        "receivedAt": "2026-10-27T09:30:00Z",
-        "sequence": 13,
-        "textVersion": "1d152a2151d1de6de8b9e0afc563ab804b75d5d62a57223b254d7fb0bc7ee331",
-        "extractionAttempted": false
-      },
-      "observedPresent": false,
-      "managedCurrent": false,
-      "selectedIsObserved": false,
-      "canExtract": false,
-      "history": [
-        {
-          "receipt": "e49155be250f85825ea9c2d9f330a509a4956d5c118180f09ddf97e28f01b598",
-          "sha256": "d9e5a3d9442949806980f2bb126b1238ba181af4c0a703fddafa8cda1ba30133",
-          "receivedAt": "2026-10-27T09:30:00Z",
-          "sequence": 13,
-          "textVersion": "1d152a2151d1de6de8b9e0afc563ab804b75d5d62a57223b254d7fb0bc7ee331",
-          "extractionAttempted": false
-        },
-        {
-          "receipt": "8976c8fde5049d95b6caab86d4a932613741caa03af679867aa9e2787d7e0cf6",
-          "sha256": "7c512a81c9b0a546e1f4b91c0abe83aa6b95f2e6c1666f61d85f26d17404e626",
-          "receivedAt": "2026-10-27T09:30:00Z",
-          "sequence": 4,
-          "textVersion": "76d82e34e72f2925a65133eb1663cdafdf57389a944dda1be6d9d245712ca157",
-          "extractionAttempted": false
-        }
-      ],
-      "nextHistory": null,
-      "preview": {
-        "status": "ready",
-        "version": "1d152a2151d1de6de8b9e0afc563ab804b75d5d62a57223b254d7fb0bc7ee331",
-        "extractor": "qboot-utf8-lines-v1",
-        "coverage": "2 retained text units",
-        "notices": [],
-        "units": [
-          {
-            "number": 1,
-            "anchor": "Lines 1–1",
-            "text": "# Corrected source notes"
-          },
-          {
-            "number": 2,
-            "anchor": "Lines 2–2",
-            "text": "Keep café names exactly; preserve the original version."
-          }
-        ],
-        "truncated": false,
-        "metadataTruncated": false
-      }
     },
     "ede0f9f9961da048ca44d28c104b202de22cc8d59ba108495d40b4ad03658c30": {
       "state": "ready",
@@ -39875,11 +39958,11 @@ export const sourceDetails: Record<string, Record<string, import("./bindings.gen
       "canExtract": false,
       "history": [
         {
-          "receipt": "dc134e1bad5022b3f39d298fdad6b42e0b7f528c749a292791e7356a9e6f67a7",
+          "receipt": "3763dad8d6a0a02f5d76d9c39378659366bc4bdb6748b3a3a3d077f676404b7b",
           "sha256": "ec5d6a16c466d670b325c1cf2a39c19b9dc2ed98b433f4ab513fa7aa666c99c3",
           "receivedAt": "2026-10-27T09:30:00Z",
           "sequence": 10,
-          "textVersion": "319c7d91f275f368505419152763cf2eb6027bd58504726f003cdfd85a9c7830",
+          "textVersion": "a9825a4bd85b50d72cdc6f1eb5801304fcb528414e119ff1157c243874718491",
           "extractionAttempted": true
         },
         {
@@ -39949,11 +40032,11 @@ export const sourceDetails: Record<string, Record<string, import("./bindings.gen
       "canExtract": false,
       "history": [
         {
-          "receipt": "912683ba973d8a7dad3a2f816a894062fb71ce9f8849a1cf552710e152f7c8d6",
+          "receipt": "397ea9a47da14fea1c668b6c5cef3bd76153e9d75f11e5325e3ac99c57eb2c0b",
           "sha256": "21e13f272aa411e23c6f657028c2db3430c348984ebfa28c8e153256da4f7fec",
           "receivedAt": "2026-10-27T09:30:00Z",
           "sequence": 9,
-          "textVersion": "c97fc6223c0729812277e8cd0f37c06726a1785fe35d314826bb28b7e1afcc34",
+          "textVersion": "5d5656e95a7ddb14a293284484e958bff3f0d016bf1dcd706532ce4aff9796d6",
           "extractionAttempted": true
         },
         {
@@ -40000,19 +40083,19 @@ export const sourceDetails: Record<string, Record<string, import("./bindings.gen
       "nextHistory": null,
       "preview": null
     },
-    "352d119d1c4fa5d845b91e81aa8b09605fbcb8133eac3f4518974b2963aae4aa": {
+    "3763dad8d6a0a02f5d76d9c39378659366bc4bdb6748b3a3a3d077f676404b7b": {
       "state": "ready",
       "selection": {
-        "path": "docs/reference/partial.pdf",
-        "receipt": "352d119d1c4fa5d845b91e81aa8b09605fbcb8133eac3f4518974b2963aae4aa",
+        "path": "docs/reference/word.docx",
+        "receipt": "3763dad8d6a0a02f5d76d9c39378659366bc4bdb6748b3a3a3d077f676404b7b",
         "inventoryHead": "11909323e5bec31ea29411c986c7a5a43432fed96dd74292f4cae49f874d0dde"
       },
       "version": {
-        "receipt": "352d119d1c4fa5d845b91e81aa8b09605fbcb8133eac3f4518974b2963aae4aa",
-        "sha256": "cbb6d526f150326b6549e5ff09d25cf6c9759176758b729e1a1fa2fef423975c",
+        "receipt": "3763dad8d6a0a02f5d76d9c39378659366bc4bdb6748b3a3a3d077f676404b7b",
+        "sha256": "ec5d6a16c466d670b325c1cf2a39c19b9dc2ed98b433f4ab513fa7aa666c99c3",
         "receivedAt": "2026-10-27T09:30:00Z",
-        "sequence": 11,
-        "textVersion": "2bef3017a0ea59796cbbc6df237ddbd913683364cb7df3c09089f66f79ec4b10",
+        "sequence": 10,
+        "textVersion": "a9825a4bd85b50d72cdc6f1eb5801304fcb528414e119ff1157c243874718491",
         "extractionAttempted": true
       },
       "observedPresent": true,
@@ -40021,36 +40104,104 @@ export const sourceDetails: Record<string, Record<string, import("./bindings.gen
       "canExtract": false,
       "history": [
         {
-          "receipt": "352d119d1c4fa5d845b91e81aa8b09605fbcb8133eac3f4518974b2963aae4aa",
-          "sha256": "cbb6d526f150326b6549e5ff09d25cf6c9759176758b729e1a1fa2fef423975c",
+          "receipt": "3763dad8d6a0a02f5d76d9c39378659366bc4bdb6748b3a3a3d077f676404b7b",
+          "sha256": "ec5d6a16c466d670b325c1cf2a39c19b9dc2ed98b433f4ab513fa7aa666c99c3",
           "receivedAt": "2026-10-27T09:30:00Z",
-          "sequence": 11,
-          "textVersion": "2bef3017a0ea59796cbbc6df237ddbd913683364cb7df3c09089f66f79ec4b10",
+          "sequence": 10,
+          "textVersion": "a9825a4bd85b50d72cdc6f1eb5801304fcb528414e119ff1157c243874718491",
           "extractionAttempted": true
         },
         {
-          "receipt": "db7df4747c35332f23ce06ca70b94610e3d01a878f74cd3c879b5470688b872b",
-          "sha256": "cbb6d526f150326b6549e5ff09d25cf6c9759176758b729e1a1fa2fef423975c",
+          "receipt": "ede0f9f9961da048ca44d28c104b202de22cc8d59ba108495d40b4ad03658c30",
+          "sha256": "ec5d6a16c466d670b325c1cf2a39c19b9dc2ed98b433f4ab513fa7aa666c99c3",
           "receivedAt": "2026-10-27T09:30:00Z",
-          "sequence": 5,
+          "sequence": 8,
           "textVersion": null,
           "extractionAttempted": false
         }
       ],
       "nextHistory": null,
       "preview": {
-        "status": "partial",
-        "version": "2bef3017a0ea59796cbbc6df237ddbd913683364cb7df3c09089f66f79ec4b10",
-        "extractor": "qboot-local-pdf qboot-extractor-v1/lopdf-0.47.0/zip-9.3.0/quick-xml-0.42.0",
-        "coverage": "1 page · 1 incomplete page",
-        "notices": [
-          "Page 1 contains graphics, forms or annotations whose content is not fully extracted."
+        "status": "ready",
+        "version": "a9825a4bd85b50d72cdc6f1eb5801304fcb528414e119ff1157c243874718491",
+        "extractor": "qboot-local-docx qboot-extractor-v1/lopdf-0.47.0/zip-9.3.0/quick-xml-0.42.0",
+        "coverage": "3 document parts · 0 incomplete parts",
+        "notices": [],
+        "units": [
+          {
+            "number": 1,
+            "anchor": "word/document.xml · paragraph 2",
+            "text": "Café & five steps. "
+          },
+          {
+            "number": 2,
+            "anchor": "word/footnotes.xml · paragraph 2",
+            "text": "Footnote requirement."
+          },
+          {
+            "number": 3,
+            "anchor": "word/header1.xml · paragraph 1",
+            "text": "Header context."
+          }
         ],
+        "truncated": false,
+        "metadataTruncated": false
+      }
+    },
+    "397ea9a47da14fea1c668b6c5cef3bd76153e9d75f11e5325e3ac99c57eb2c0b": {
+      "state": "ready",
+      "selection": {
+        "path": "docs/reference/reference.pdf",
+        "receipt": "397ea9a47da14fea1c668b6c5cef3bd76153e9d75f11e5325e3ac99c57eb2c0b",
+        "inventoryHead": "11909323e5bec31ea29411c986c7a5a43432fed96dd74292f4cae49f874d0dde"
+      },
+      "version": {
+        "receipt": "397ea9a47da14fea1c668b6c5cef3bd76153e9d75f11e5325e3ac99c57eb2c0b",
+        "sha256": "21e13f272aa411e23c6f657028c2db3430c348984ebfa28c8e153256da4f7fec",
+        "receivedAt": "2026-10-27T09:30:00Z",
+        "sequence": 9,
+        "textVersion": "5d5656e95a7ddb14a293284484e958bff3f0d016bf1dcd706532ce4aff9796d6",
+        "extractionAttempted": true
+      },
+      "observedPresent": true,
+      "managedCurrent": false,
+      "selectedIsObserved": true,
+      "canExtract": false,
+      "history": [
+        {
+          "receipt": "397ea9a47da14fea1c668b6c5cef3bd76153e9d75f11e5325e3ac99c57eb2c0b",
+          "sha256": "21e13f272aa411e23c6f657028c2db3430c348984ebfa28c8e153256da4f7fec",
+          "receivedAt": "2026-10-27T09:30:00Z",
+          "sequence": 9,
+          "textVersion": "5d5656e95a7ddb14a293284484e958bff3f0d016bf1dcd706532ce4aff9796d6",
+          "extractionAttempted": true
+        },
+        {
+          "receipt": "24ea9bd2a358fecff860360507d5154d48cfcf0b98029dbb0b00844284185e65",
+          "sha256": "21e13f272aa411e23c6f657028c2db3430c348984ebfa28c8e153256da4f7fec",
+          "receivedAt": "2026-10-27T09:30:00Z",
+          "sequence": 6,
+          "textVersion": null,
+          "extractionAttempted": false
+        }
+      ],
+      "nextHistory": null,
+      "preview": {
+        "status": "ready",
+        "version": "5d5656e95a7ddb14a293284484e958bff3f0d016bf1dcd706532ce4aff9796d6",
+        "extractor": "qboot-local-pdf qboot-extractor-v1/lopdf-0.47.0/zip-9.3.0/quick-xml-0.42.0",
+        "coverage": "2 pages · 0 incomplete pages",
+        "notices": [],
         "units": [
           {
             "number": 1,
             "anchor": "Page 1 · segment 1",
-            "text": "\n\nSelectable requirement.\n"
+            "text": "\nOnboarding checklist\nCafé users have five steps.\nEach step begins Pending.\nExtraction fixture - page 1\n"
+          },
+          {
+            "number": 2,
+            "anchor": "Page 2 · segment 1",
+            "text": "\nReset behaviour\nReset restores all five steps to Pending.\nReview code: Ω-42.\nExtraction fixture - page 2\n"
           }
         ],
         "truncated": false,
@@ -40208,19 +40359,19 @@ export const sourceDetails: Record<string, Record<string, import("./bindings.gen
         "metadataTruncated": false
       }
     },
-    "912683ba973d8a7dad3a2f816a894062fb71ce9f8849a1cf552710e152f7c8d6": {
+    "b0961579b9b36ecdba7bb9f0cec2eb1930bd6e8215dc1f3197f097198d864eb4": {
       "state": "ready",
       "selection": {
-        "path": "docs/reference/reference.pdf",
-        "receipt": "912683ba973d8a7dad3a2f816a894062fb71ce9f8849a1cf552710e152f7c8d6",
+        "path": "docs/reference/partial.pdf",
+        "receipt": "b0961579b9b36ecdba7bb9f0cec2eb1930bd6e8215dc1f3197f097198d864eb4",
         "inventoryHead": "11909323e5bec31ea29411c986c7a5a43432fed96dd74292f4cae49f874d0dde"
       },
       "version": {
-        "receipt": "912683ba973d8a7dad3a2f816a894062fb71ce9f8849a1cf552710e152f7c8d6",
-        "sha256": "21e13f272aa411e23c6f657028c2db3430c348984ebfa28c8e153256da4f7fec",
+        "receipt": "b0961579b9b36ecdba7bb9f0cec2eb1930bd6e8215dc1f3197f097198d864eb4",
+        "sha256": "cbb6d526f150326b6549e5ff09d25cf6c9759176758b729e1a1fa2fef423975c",
         "receivedAt": "2026-10-27T09:30:00Z",
-        "sequence": 9,
-        "textVersion": "c97fc6223c0729812277e8cd0f37c06726a1785fe35d314826bb28b7e1afcc34",
+        "sequence": 11,
+        "textVersion": "e1f763876922ce65f99d574cf63f7edd3bb1c9399410f0e3818deb9d45cc62a2",
         "extractionAttempted": true
       },
       "observedPresent": true,
@@ -40229,39 +40380,36 @@ export const sourceDetails: Record<string, Record<string, import("./bindings.gen
       "canExtract": false,
       "history": [
         {
-          "receipt": "912683ba973d8a7dad3a2f816a894062fb71ce9f8849a1cf552710e152f7c8d6",
-          "sha256": "21e13f272aa411e23c6f657028c2db3430c348984ebfa28c8e153256da4f7fec",
+          "receipt": "b0961579b9b36ecdba7bb9f0cec2eb1930bd6e8215dc1f3197f097198d864eb4",
+          "sha256": "cbb6d526f150326b6549e5ff09d25cf6c9759176758b729e1a1fa2fef423975c",
           "receivedAt": "2026-10-27T09:30:00Z",
-          "sequence": 9,
-          "textVersion": "c97fc6223c0729812277e8cd0f37c06726a1785fe35d314826bb28b7e1afcc34",
+          "sequence": 11,
+          "textVersion": "e1f763876922ce65f99d574cf63f7edd3bb1c9399410f0e3818deb9d45cc62a2",
           "extractionAttempted": true
         },
         {
-          "receipt": "24ea9bd2a358fecff860360507d5154d48cfcf0b98029dbb0b00844284185e65",
-          "sha256": "21e13f272aa411e23c6f657028c2db3430c348984ebfa28c8e153256da4f7fec",
+          "receipt": "db7df4747c35332f23ce06ca70b94610e3d01a878f74cd3c879b5470688b872b",
+          "sha256": "cbb6d526f150326b6549e5ff09d25cf6c9759176758b729e1a1fa2fef423975c",
           "receivedAt": "2026-10-27T09:30:00Z",
-          "sequence": 6,
+          "sequence": 5,
           "textVersion": null,
           "extractionAttempted": false
         }
       ],
       "nextHistory": null,
       "preview": {
-        "status": "ready",
-        "version": "c97fc6223c0729812277e8cd0f37c06726a1785fe35d314826bb28b7e1afcc34",
+        "status": "partial",
+        "version": "e1f763876922ce65f99d574cf63f7edd3bb1c9399410f0e3818deb9d45cc62a2",
         "extractor": "qboot-local-pdf qboot-extractor-v1/lopdf-0.47.0/zip-9.3.0/quick-xml-0.42.0",
-        "coverage": "2 pages · 0 incomplete pages",
-        "notices": [],
+        "coverage": "1 page · 1 incomplete page",
+        "notices": [
+          "Page 1 contains graphics, forms or annotations whose content is not fully extracted."
+        ],
         "units": [
           {
             "number": 1,
             "anchor": "Page 1 · segment 1",
-            "text": "\nOnboarding checklist\nCafé users have five steps.\nEach step begins Pending.\nExtraction fixture - page 1\n"
-          },
-          {
-            "number": 2,
-            "anchor": "Page 2 · segment 1",
-            "text": "\nReset behaviour\nReset restores all five steps to Pending.\nReview code: Ω-42.\nExtraction fixture - page 2\n"
+            "text": "\n\nSelectable requirement.\n"
           }
         ],
         "truncated": false,
@@ -40289,11 +40437,11 @@ export const sourceDetails: Record<string, Record<string, import("./bindings.gen
       "canExtract": false,
       "history": [
         {
-          "receipt": "352d119d1c4fa5d845b91e81aa8b09605fbcb8133eac3f4518974b2963aae4aa",
+          "receipt": "b0961579b9b36ecdba7bb9f0cec2eb1930bd6e8215dc1f3197f097198d864eb4",
           "sha256": "cbb6d526f150326b6549e5ff09d25cf6c9759176758b729e1a1fa2fef423975c",
           "receivedAt": "2026-10-27T09:30:00Z",
           "sequence": 11,
-          "textVersion": "2bef3017a0ea59796cbbc6df237ddbd913683364cb7df3c09089f66f79ec4b10",
+          "textVersion": "e1f763876922ce65f99d574cf63f7edd3bb1c9399410f0e3818deb9d45cc62a2",
           "extractionAttempted": true
         },
         {
@@ -40307,71 +40455,6 @@ export const sourceDetails: Record<string, Record<string, import("./bindings.gen
       ],
       "nextHistory": null,
       "preview": null
-    },
-    "dc134e1bad5022b3f39d298fdad6b42e0b7f528c749a292791e7356a9e6f67a7": {
-      "state": "ready",
-      "selection": {
-        "path": "docs/reference/word.docx",
-        "receipt": "dc134e1bad5022b3f39d298fdad6b42e0b7f528c749a292791e7356a9e6f67a7",
-        "inventoryHead": "11909323e5bec31ea29411c986c7a5a43432fed96dd74292f4cae49f874d0dde"
-      },
-      "version": {
-        "receipt": "dc134e1bad5022b3f39d298fdad6b42e0b7f528c749a292791e7356a9e6f67a7",
-        "sha256": "ec5d6a16c466d670b325c1cf2a39c19b9dc2ed98b433f4ab513fa7aa666c99c3",
-        "receivedAt": "2026-10-27T09:30:00Z",
-        "sequence": 10,
-        "textVersion": "319c7d91f275f368505419152763cf2eb6027bd58504726f003cdfd85a9c7830",
-        "extractionAttempted": true
-      },
-      "observedPresent": true,
-      "managedCurrent": false,
-      "selectedIsObserved": true,
-      "canExtract": false,
-      "history": [
-        {
-          "receipt": "dc134e1bad5022b3f39d298fdad6b42e0b7f528c749a292791e7356a9e6f67a7",
-          "sha256": "ec5d6a16c466d670b325c1cf2a39c19b9dc2ed98b433f4ab513fa7aa666c99c3",
-          "receivedAt": "2026-10-27T09:30:00Z",
-          "sequence": 10,
-          "textVersion": "319c7d91f275f368505419152763cf2eb6027bd58504726f003cdfd85a9c7830",
-          "extractionAttempted": true
-        },
-        {
-          "receipt": "ede0f9f9961da048ca44d28c104b202de22cc8d59ba108495d40b4ad03658c30",
-          "sha256": "ec5d6a16c466d670b325c1cf2a39c19b9dc2ed98b433f4ab513fa7aa666c99c3",
-          "receivedAt": "2026-10-27T09:30:00Z",
-          "sequence": 8,
-          "textVersion": null,
-          "extractionAttempted": false
-        }
-      ],
-      "nextHistory": null,
-      "preview": {
-        "status": "ready",
-        "version": "319c7d91f275f368505419152763cf2eb6027bd58504726f003cdfd85a9c7830",
-        "extractor": "qboot-local-docx qboot-extractor-v1/lopdf-0.47.0/zip-9.3.0/quick-xml-0.42.0",
-        "coverage": "3 document parts · 0 incomplete parts",
-        "notices": [],
-        "units": [
-          {
-            "number": 1,
-            "anchor": "word/document.xml · paragraph 2",
-            "text": "Café & five steps. "
-          },
-          {
-            "number": 2,
-            "anchor": "word/footnotes.xml · paragraph 2",
-            "text": "Footnote requirement."
-          },
-          {
-            "number": 3,
-            "anchor": "word/header1.xml · paragraph 1",
-            "text": "Header context."
-          }
-        ],
-        "truncated": false,
-        "metadataTruncated": false
-      }
     },
     "ede0f9f9961da048ca44d28c104b202de22cc8d59ba108495d40b4ad03658c30": {
       "state": "ready",
@@ -40394,11 +40477,11 @@ export const sourceDetails: Record<string, Record<string, import("./bindings.gen
       "canExtract": false,
       "history": [
         {
-          "receipt": "dc134e1bad5022b3f39d298fdad6b42e0b7f528c749a292791e7356a9e6f67a7",
+          "receipt": "3763dad8d6a0a02f5d76d9c39378659366bc4bdb6748b3a3a3d077f676404b7b",
           "sha256": "ec5d6a16c466d670b325c1cf2a39c19b9dc2ed98b433f4ab513fa7aa666c99c3",
           "receivedAt": "2026-10-27T09:30:00Z",
           "sequence": 10,
-          "textVersion": "319c7d91f275f368505419152763cf2eb6027bd58504726f003cdfd85a9c7830",
+          "textVersion": "a9825a4bd85b50d72cdc6f1eb5801304fcb528414e119ff1157c243874718491",
           "extractionAttempted": true
         },
         {
@@ -40469,11 +40552,11 @@ export const sourceDetails: Record<string, Record<string, import("./bindings.gen
       "canExtract": false,
       "history": [
         {
-          "receipt": "912683ba973d8a7dad3a2f816a894062fb71ce9f8849a1cf552710e152f7c8d6",
+          "receipt": "397ea9a47da14fea1c668b6c5cef3bd76153e9d75f11e5325e3ac99c57eb2c0b",
           "sha256": "21e13f272aa411e23c6f657028c2db3430c348984ebfa28c8e153256da4f7fec",
           "receivedAt": "2026-10-27T09:30:00Z",
           "sequence": 9,
-          "textVersion": "c97fc6223c0729812277e8cd0f37c06726a1785fe35d314826bb28b7e1afcc34",
+          "textVersion": "5d5656e95a7ddb14a293284484e958bff3f0d016bf1dcd706532ce4aff9796d6",
           "extractionAttempted": true
         },
         {
@@ -40519,6 +40602,66 @@ export const sourceDetails: Record<string, Record<string, import("./bindings.gen
       ],
       "nextHistory": null,
       "preview": null
+    },
+    "397ea9a47da14fea1c668b6c5cef3bd76153e9d75f11e5325e3ac99c57eb2c0b": {
+      "state": "ready",
+      "selection": {
+        "path": "docs/reference/reference.pdf",
+        "receipt": "397ea9a47da14fea1c668b6c5cef3bd76153e9d75f11e5325e3ac99c57eb2c0b",
+        "inventoryHead": "c2e82f5211bee63831293191e1e9de37555963968df0929c982a40278244ab5d"
+      },
+      "version": {
+        "receipt": "397ea9a47da14fea1c668b6c5cef3bd76153e9d75f11e5325e3ac99c57eb2c0b",
+        "sha256": "21e13f272aa411e23c6f657028c2db3430c348984ebfa28c8e153256da4f7fec",
+        "receivedAt": "2026-10-27T09:30:00Z",
+        "sequence": 9,
+        "textVersion": "5d5656e95a7ddb14a293284484e958bff3f0d016bf1dcd706532ce4aff9796d6",
+        "extractionAttempted": true
+      },
+      "observedPresent": true,
+      "managedCurrent": false,
+      "selectedIsObserved": true,
+      "canExtract": false,
+      "history": [
+        {
+          "receipt": "397ea9a47da14fea1c668b6c5cef3bd76153e9d75f11e5325e3ac99c57eb2c0b",
+          "sha256": "21e13f272aa411e23c6f657028c2db3430c348984ebfa28c8e153256da4f7fec",
+          "receivedAt": "2026-10-27T09:30:00Z",
+          "sequence": 9,
+          "textVersion": "5d5656e95a7ddb14a293284484e958bff3f0d016bf1dcd706532ce4aff9796d6",
+          "extractionAttempted": true
+        },
+        {
+          "receipt": "24ea9bd2a358fecff860360507d5154d48cfcf0b98029dbb0b00844284185e65",
+          "sha256": "21e13f272aa411e23c6f657028c2db3430c348984ebfa28c8e153256da4f7fec",
+          "receivedAt": "2026-10-27T09:30:00Z",
+          "sequence": 6,
+          "textVersion": null,
+          "extractionAttempted": false
+        }
+      ],
+      "nextHistory": null,
+      "preview": {
+        "status": "ready",
+        "version": "5d5656e95a7ddb14a293284484e958bff3f0d016bf1dcd706532ce4aff9796d6",
+        "extractor": "qboot-local-pdf qboot-extractor-v1/lopdf-0.47.0/zip-9.3.0/quick-xml-0.42.0",
+        "coverage": "2 pages · 0 incomplete pages",
+        "notices": [],
+        "units": [
+          {
+            "number": 1,
+            "anchor": "Page 1 · segment 1",
+            "text": "\nOnboarding checklist\nCafé users have five steps.\nEach step begins Pending.\nExtraction fixture - page 1\n"
+          },
+          {
+            "number": 2,
+            "anchor": "Page 2 · segment 1",
+            "text": "\nReset behaviour\nReset restores all five steps to Pending.\nReview code: Ω-42.\nExtraction fixture - page 2\n"
+          }
+        ],
+        "truncated": false,
+        "metadataTruncated": false
+      }
     },
     "3f2ab1df820123f893c39210587aa134be899546d3808f35db023997b0aee8d0": {
       "state": "ready",
@@ -40665,66 +40808,6 @@ export const sourceDetails: Record<string, Record<string, import("./bindings.gen
             "number": 3,
             "anchor": "Lines 3–3",
             "text": "<script>window.sourceExecuted = true</script>"
-          }
-        ],
-        "truncated": false,
-        "metadataTruncated": false
-      }
-    },
-    "912683ba973d8a7dad3a2f816a894062fb71ce9f8849a1cf552710e152f7c8d6": {
-      "state": "ready",
-      "selection": {
-        "path": "docs/reference/reference.pdf",
-        "receipt": "912683ba973d8a7dad3a2f816a894062fb71ce9f8849a1cf552710e152f7c8d6",
-        "inventoryHead": "c2e82f5211bee63831293191e1e9de37555963968df0929c982a40278244ab5d"
-      },
-      "version": {
-        "receipt": "912683ba973d8a7dad3a2f816a894062fb71ce9f8849a1cf552710e152f7c8d6",
-        "sha256": "21e13f272aa411e23c6f657028c2db3430c348984ebfa28c8e153256da4f7fec",
-        "receivedAt": "2026-10-27T09:30:00Z",
-        "sequence": 9,
-        "textVersion": "c97fc6223c0729812277e8cd0f37c06726a1785fe35d314826bb28b7e1afcc34",
-        "extractionAttempted": true
-      },
-      "observedPresent": true,
-      "managedCurrent": false,
-      "selectedIsObserved": true,
-      "canExtract": false,
-      "history": [
-        {
-          "receipt": "912683ba973d8a7dad3a2f816a894062fb71ce9f8849a1cf552710e152f7c8d6",
-          "sha256": "21e13f272aa411e23c6f657028c2db3430c348984ebfa28c8e153256da4f7fec",
-          "receivedAt": "2026-10-27T09:30:00Z",
-          "sequence": 9,
-          "textVersion": "c97fc6223c0729812277e8cd0f37c06726a1785fe35d314826bb28b7e1afcc34",
-          "extractionAttempted": true
-        },
-        {
-          "receipt": "24ea9bd2a358fecff860360507d5154d48cfcf0b98029dbb0b00844284185e65",
-          "sha256": "21e13f272aa411e23c6f657028c2db3430c348984ebfa28c8e153256da4f7fec",
-          "receivedAt": "2026-10-27T09:30:00Z",
-          "sequence": 6,
-          "textVersion": null,
-          "extractionAttempted": false
-        }
-      ],
-      "nextHistory": null,
-      "preview": {
-        "status": "ready",
-        "version": "c97fc6223c0729812277e8cd0f37c06726a1785fe35d314826bb28b7e1afcc34",
-        "extractor": "qboot-local-pdf qboot-extractor-v1/lopdf-0.47.0/zip-9.3.0/quick-xml-0.42.0",
-        "coverage": "2 pages · 0 incomplete pages",
-        "notices": [],
-        "units": [
-          {
-            "number": 1,
-            "anchor": "Page 1 · segment 1",
-            "text": "\nOnboarding checklist\nCafé users have five steps.\nEach step begins Pending.\nExtraction fixture - page 1\n"
-          },
-          {
-            "number": 2,
-            "anchor": "Page 2 · segment 1",
-            "text": "\nReset behaviour\nReset restores all five steps to Pending.\nReview code: Ω-42.\nExtraction fixture - page 2\n"
           }
         ],
         "truncated": false,
@@ -40829,54 +40912,62 @@ export const sourceDetails: Record<string, Record<string, import("./bindings.gen
       "nextHistory": null,
       "preview": null
     },
-    "15dcf71c16b5ada7a2cead0bbc820ced972768b840cc3316006942e59f2fb7da": {
+    "12f655ba982c642cbf96f8807339e94e0cebdb378bed48281d8949fa7a73ba10": {
       "state": "ready",
       "selection": {
-        "path": "docs/reference/scan.pdf",
-        "receipt": "15dcf71c16b5ada7a2cead0bbc820ced972768b840cc3316006942e59f2fb7da",
+        "path": "docs/reference/notes.md",
+        "receipt": "12f655ba982c642cbf96f8807339e94e0cebdb378bed48281d8949fa7a73ba10",
         "inventoryHead": "387dc11f799ed68550875f0514959cc7a17aaae93653a5b800f60c880eabb73f"
       },
       "version": {
-        "receipt": "15dcf71c16b5ada7a2cead0bbc820ced972768b840cc3316006942e59f2fb7da",
-        "sha256": "e720b691970fa9a715e359024470234ecd6fc3ee795bd3732aef976b8666a02b",
+        "receipt": "12f655ba982c642cbf96f8807339e94e0cebdb378bed48281d8949fa7a73ba10",
+        "sha256": "d9e5a3d9442949806980f2bb126b1238ba181af4c0a703fddafa8cda1ba30133",
         "receivedAt": "2026-10-27T09:30:00Z",
-        "sequence": 12,
-        "textVersion": "4df32e93c3dead874c9805b8a9d2404e04b5d5918af63a19ce55d41f24da58c7",
-        "extractionAttempted": true
+        "sequence": 13,
+        "textVersion": "1d152a2151d1de6de8b9e0afc563ab804b75d5d62a57223b254d7fb0bc7ee331",
+        "extractionAttempted": false
       },
-      "observedPresent": true,
+      "observedPresent": false,
       "managedCurrent": false,
-      "selectedIsObserved": true,
+      "selectedIsObserved": false,
       "canExtract": false,
       "history": [
         {
-          "receipt": "15dcf71c16b5ada7a2cead0bbc820ced972768b840cc3316006942e59f2fb7da",
-          "sha256": "e720b691970fa9a715e359024470234ecd6fc3ee795bd3732aef976b8666a02b",
+          "receipt": "12f655ba982c642cbf96f8807339e94e0cebdb378bed48281d8949fa7a73ba10",
+          "sha256": "d9e5a3d9442949806980f2bb126b1238ba181af4c0a703fddafa8cda1ba30133",
           "receivedAt": "2026-10-27T09:30:00Z",
-          "sequence": 12,
-          "textVersion": "4df32e93c3dead874c9805b8a9d2404e04b5d5918af63a19ce55d41f24da58c7",
-          "extractionAttempted": true
+          "sequence": 13,
+          "textVersion": "1d152a2151d1de6de8b9e0afc563ab804b75d5d62a57223b254d7fb0bc7ee331",
+          "extractionAttempted": false
         },
         {
-          "receipt": "2b799bba9b7b65ad651ffa073bef3f6f74c99124a7be3415b9f81d0735d01ff7",
-          "sha256": "e720b691970fa9a715e359024470234ecd6fc3ee795bd3732aef976b8666a02b",
+          "receipt": "8976c8fde5049d95b6caab86d4a932613741caa03af679867aa9e2787d7e0cf6",
+          "sha256": "7c512a81c9b0a546e1f4b91c0abe83aa6b95f2e6c1666f61d85f26d17404e626",
           "receivedAt": "2026-10-27T09:30:00Z",
-          "sequence": 7,
-          "textVersion": null,
+          "sequence": 4,
+          "textVersion": "76d82e34e72f2925a65133eb1663cdafdf57389a944dda1be6d9d245712ca157",
           "extractionAttempted": false
         }
       ],
       "nextHistory": null,
       "preview": {
-        "status": "extraction_needed",
-        "version": "4df32e93c3dead874c9805b8a9d2404e04b5d5918af63a19ce55d41f24da58c7",
-        "extractor": "qboot-local-pdf qboot-extractor-v1/lopdf-0.47.0/zip-9.3.0/quick-xml-0.42.0",
-        "coverage": "1 page · 1 incomplete page",
-        "notices": [
-          "Page 1 contains graphics, forms or annotations whose content is not fully extracted.",
-          "Page 1 has no usable selectable text."
+        "status": "ready",
+        "version": "1d152a2151d1de6de8b9e0afc563ab804b75d5d62a57223b254d7fb0bc7ee331",
+        "extractor": "qboot-utf8-lines-v1",
+        "coverage": "2 retained text units",
+        "notices": [],
+        "units": [
+          {
+            "number": 1,
+            "anchor": "Lines 1–1",
+            "text": "# Corrected source notes"
+          },
+          {
+            "number": 2,
+            "anchor": "Lines 2–2",
+            "text": "Keep café names exactly; preserve the original version."
+          }
         ],
-        "units": [],
         "truncated": false,
         "metadataTruncated": false
       }
@@ -40902,11 +40993,11 @@ export const sourceDetails: Record<string, Record<string, import("./bindings.gen
       "canExtract": false,
       "history": [
         {
-          "receipt": "912683ba973d8a7dad3a2f816a894062fb71ce9f8849a1cf552710e152f7c8d6",
+          "receipt": "397ea9a47da14fea1c668b6c5cef3bd76153e9d75f11e5325e3ac99c57eb2c0b",
           "sha256": "21e13f272aa411e23c6f657028c2db3430c348984ebfa28c8e153256da4f7fec",
           "receivedAt": "2026-10-27T09:30:00Z",
           "sequence": 9,
-          "textVersion": "c97fc6223c0729812277e8cd0f37c06726a1785fe35d314826bb28b7e1afcc34",
+          "textVersion": "5d5656e95a7ddb14a293284484e958bff3f0d016bf1dcd706532ce4aff9796d6",
           "extractionAttempted": true
         },
         {
@@ -40942,11 +41033,11 @@ export const sourceDetails: Record<string, Record<string, import("./bindings.gen
       "canExtract": false,
       "history": [
         {
-          "receipt": "15dcf71c16b5ada7a2cead0bbc820ced972768b840cc3316006942e59f2fb7da",
+          "receipt": "be46e559eaa019b3d2dacd4cd192f7cfa4d0b4bedecd3edbe74641ee5e6bbf79",
           "sha256": "e720b691970fa9a715e359024470234ecd6fc3ee795bd3732aef976b8666a02b",
           "receivedAt": "2026-10-27T09:30:00Z",
           "sequence": 12,
-          "textVersion": "4df32e93c3dead874c9805b8a9d2404e04b5d5918af63a19ce55d41f24da58c7",
+          "textVersion": "46a5ceb31a76b7722394cfb3fa84a342de7b2d268869542a638baf5881ea18b7",
           "extractionAttempted": true
         },
         {
@@ -40961,19 +41052,19 @@ export const sourceDetails: Record<string, Record<string, import("./bindings.gen
       "nextHistory": null,
       "preview": null
     },
-    "352d119d1c4fa5d845b91e81aa8b09605fbcb8133eac3f4518974b2963aae4aa": {
+    "3763dad8d6a0a02f5d76d9c39378659366bc4bdb6748b3a3a3d077f676404b7b": {
       "state": "ready",
       "selection": {
-        "path": "docs/reference/partial.pdf",
-        "receipt": "352d119d1c4fa5d845b91e81aa8b09605fbcb8133eac3f4518974b2963aae4aa",
+        "path": "docs/reference/word.docx",
+        "receipt": "3763dad8d6a0a02f5d76d9c39378659366bc4bdb6748b3a3a3d077f676404b7b",
         "inventoryHead": "387dc11f799ed68550875f0514959cc7a17aaae93653a5b800f60c880eabb73f"
       },
       "version": {
-        "receipt": "352d119d1c4fa5d845b91e81aa8b09605fbcb8133eac3f4518974b2963aae4aa",
-        "sha256": "cbb6d526f150326b6549e5ff09d25cf6c9759176758b729e1a1fa2fef423975c",
+        "receipt": "3763dad8d6a0a02f5d76d9c39378659366bc4bdb6748b3a3a3d077f676404b7b",
+        "sha256": "ec5d6a16c466d670b325c1cf2a39c19b9dc2ed98b433f4ab513fa7aa666c99c3",
         "receivedAt": "2026-10-27T09:30:00Z",
-        "sequence": 11,
-        "textVersion": "2bef3017a0ea59796cbbc6df237ddbd913683364cb7df3c09089f66f79ec4b10",
+        "sequence": 10,
+        "textVersion": "a9825a4bd85b50d72cdc6f1eb5801304fcb528414e119ff1157c243874718491",
         "extractionAttempted": true
       },
       "observedPresent": true,
@@ -40982,36 +41073,104 @@ export const sourceDetails: Record<string, Record<string, import("./bindings.gen
       "canExtract": false,
       "history": [
         {
-          "receipt": "352d119d1c4fa5d845b91e81aa8b09605fbcb8133eac3f4518974b2963aae4aa",
-          "sha256": "cbb6d526f150326b6549e5ff09d25cf6c9759176758b729e1a1fa2fef423975c",
+          "receipt": "3763dad8d6a0a02f5d76d9c39378659366bc4bdb6748b3a3a3d077f676404b7b",
+          "sha256": "ec5d6a16c466d670b325c1cf2a39c19b9dc2ed98b433f4ab513fa7aa666c99c3",
           "receivedAt": "2026-10-27T09:30:00Z",
-          "sequence": 11,
-          "textVersion": "2bef3017a0ea59796cbbc6df237ddbd913683364cb7df3c09089f66f79ec4b10",
+          "sequence": 10,
+          "textVersion": "a9825a4bd85b50d72cdc6f1eb5801304fcb528414e119ff1157c243874718491",
           "extractionAttempted": true
         },
         {
-          "receipt": "db7df4747c35332f23ce06ca70b94610e3d01a878f74cd3c879b5470688b872b",
-          "sha256": "cbb6d526f150326b6549e5ff09d25cf6c9759176758b729e1a1fa2fef423975c",
+          "receipt": "ede0f9f9961da048ca44d28c104b202de22cc8d59ba108495d40b4ad03658c30",
+          "sha256": "ec5d6a16c466d670b325c1cf2a39c19b9dc2ed98b433f4ab513fa7aa666c99c3",
           "receivedAt": "2026-10-27T09:30:00Z",
-          "sequence": 5,
+          "sequence": 8,
           "textVersion": null,
           "extractionAttempted": false
         }
       ],
       "nextHistory": null,
       "preview": {
-        "status": "partial",
-        "version": "2bef3017a0ea59796cbbc6df237ddbd913683364cb7df3c09089f66f79ec4b10",
-        "extractor": "qboot-local-pdf qboot-extractor-v1/lopdf-0.47.0/zip-9.3.0/quick-xml-0.42.0",
-        "coverage": "1 page · 1 incomplete page",
-        "notices": [
-          "Page 1 contains graphics, forms or annotations whose content is not fully extracted."
+        "status": "ready",
+        "version": "a9825a4bd85b50d72cdc6f1eb5801304fcb528414e119ff1157c243874718491",
+        "extractor": "qboot-local-docx qboot-extractor-v1/lopdf-0.47.0/zip-9.3.0/quick-xml-0.42.0",
+        "coverage": "3 document parts · 0 incomplete parts",
+        "notices": [],
+        "units": [
+          {
+            "number": 1,
+            "anchor": "word/document.xml · paragraph 2",
+            "text": "Café & five steps. "
+          },
+          {
+            "number": 2,
+            "anchor": "word/footnotes.xml · paragraph 2",
+            "text": "Footnote requirement."
+          },
+          {
+            "number": 3,
+            "anchor": "word/header1.xml · paragraph 1",
+            "text": "Header context."
+          }
         ],
+        "truncated": false,
+        "metadataTruncated": false
+      }
+    },
+    "397ea9a47da14fea1c668b6c5cef3bd76153e9d75f11e5325e3ac99c57eb2c0b": {
+      "state": "ready",
+      "selection": {
+        "path": "docs/reference/reference.pdf",
+        "receipt": "397ea9a47da14fea1c668b6c5cef3bd76153e9d75f11e5325e3ac99c57eb2c0b",
+        "inventoryHead": "387dc11f799ed68550875f0514959cc7a17aaae93653a5b800f60c880eabb73f"
+      },
+      "version": {
+        "receipt": "397ea9a47da14fea1c668b6c5cef3bd76153e9d75f11e5325e3ac99c57eb2c0b",
+        "sha256": "21e13f272aa411e23c6f657028c2db3430c348984ebfa28c8e153256da4f7fec",
+        "receivedAt": "2026-10-27T09:30:00Z",
+        "sequence": 9,
+        "textVersion": "5d5656e95a7ddb14a293284484e958bff3f0d016bf1dcd706532ce4aff9796d6",
+        "extractionAttempted": true
+      },
+      "observedPresent": true,
+      "managedCurrent": false,
+      "selectedIsObserved": true,
+      "canExtract": false,
+      "history": [
+        {
+          "receipt": "397ea9a47da14fea1c668b6c5cef3bd76153e9d75f11e5325e3ac99c57eb2c0b",
+          "sha256": "21e13f272aa411e23c6f657028c2db3430c348984ebfa28c8e153256da4f7fec",
+          "receivedAt": "2026-10-27T09:30:00Z",
+          "sequence": 9,
+          "textVersion": "5d5656e95a7ddb14a293284484e958bff3f0d016bf1dcd706532ce4aff9796d6",
+          "extractionAttempted": true
+        },
+        {
+          "receipt": "24ea9bd2a358fecff860360507d5154d48cfcf0b98029dbb0b00844284185e65",
+          "sha256": "21e13f272aa411e23c6f657028c2db3430c348984ebfa28c8e153256da4f7fec",
+          "receivedAt": "2026-10-27T09:30:00Z",
+          "sequence": 6,
+          "textVersion": null,
+          "extractionAttempted": false
+        }
+      ],
+      "nextHistory": null,
+      "preview": {
+        "status": "ready",
+        "version": "5d5656e95a7ddb14a293284484e958bff3f0d016bf1dcd706532ce4aff9796d6",
+        "extractor": "qboot-local-pdf qboot-extractor-v1/lopdf-0.47.0/zip-9.3.0/quick-xml-0.42.0",
+        "coverage": "2 pages · 0 incomplete pages",
+        "notices": [],
         "units": [
           {
             "number": 1,
             "anchor": "Page 1 · segment 1",
-            "text": "\n\nSelectable requirement.\n"
+            "text": "\nOnboarding checklist\nCafé users have five steps.\nEach step begins Pending.\nExtraction fixture - page 1\n"
+          },
+          {
+            "number": 2,
+            "anchor": "Page 2 · segment 1",
+            "text": "\nReset behaviour\nReset restores all five steps to Pending.\nReview code: Ω-42.\nExtraction fixture - page 2\n"
           }
         ],
         "truncated": false,
@@ -41133,7 +41292,7 @@ export const sourceDetails: Record<string, Record<string, import("./bindings.gen
       "canExtract": false,
       "history": [
         {
-          "receipt": "e49155be250f85825ea9c2d9f330a509a4956d5c118180f09ddf97e28f01b598",
+          "receipt": "12f655ba982c642cbf96f8807339e94e0cebdb378bed48281d8949fa7a73ba10",
           "sha256": "d9e5a3d9442949806980f2bb126b1238ba181af4c0a703fddafa8cda1ba30133",
           "receivedAt": "2026-10-27T09:30:00Z",
           "sequence": 13,
@@ -41177,19 +41336,19 @@ export const sourceDetails: Record<string, Record<string, import("./bindings.gen
         "metadataTruncated": false
       }
     },
-    "912683ba973d8a7dad3a2f816a894062fb71ce9f8849a1cf552710e152f7c8d6": {
+    "b0961579b9b36ecdba7bb9f0cec2eb1930bd6e8215dc1f3197f097198d864eb4": {
       "state": "ready",
       "selection": {
-        "path": "docs/reference/reference.pdf",
-        "receipt": "912683ba973d8a7dad3a2f816a894062fb71ce9f8849a1cf552710e152f7c8d6",
+        "path": "docs/reference/partial.pdf",
+        "receipt": "b0961579b9b36ecdba7bb9f0cec2eb1930bd6e8215dc1f3197f097198d864eb4",
         "inventoryHead": "387dc11f799ed68550875f0514959cc7a17aaae93653a5b800f60c880eabb73f"
       },
       "version": {
-        "receipt": "912683ba973d8a7dad3a2f816a894062fb71ce9f8849a1cf552710e152f7c8d6",
-        "sha256": "21e13f272aa411e23c6f657028c2db3430c348984ebfa28c8e153256da4f7fec",
+        "receipt": "b0961579b9b36ecdba7bb9f0cec2eb1930bd6e8215dc1f3197f097198d864eb4",
+        "sha256": "cbb6d526f150326b6549e5ff09d25cf6c9759176758b729e1a1fa2fef423975c",
         "receivedAt": "2026-10-27T09:30:00Z",
-        "sequence": 9,
-        "textVersion": "c97fc6223c0729812277e8cd0f37c06726a1785fe35d314826bb28b7e1afcc34",
+        "sequence": 11,
+        "textVersion": "e1f763876922ce65f99d574cf63f7edd3bb1c9399410f0e3818deb9d45cc62a2",
         "extractionAttempted": true
       },
       "observedPresent": true,
@@ -41198,41 +41357,90 @@ export const sourceDetails: Record<string, Record<string, import("./bindings.gen
       "canExtract": false,
       "history": [
         {
-          "receipt": "912683ba973d8a7dad3a2f816a894062fb71ce9f8849a1cf552710e152f7c8d6",
-          "sha256": "21e13f272aa411e23c6f657028c2db3430c348984ebfa28c8e153256da4f7fec",
+          "receipt": "b0961579b9b36ecdba7bb9f0cec2eb1930bd6e8215dc1f3197f097198d864eb4",
+          "sha256": "cbb6d526f150326b6549e5ff09d25cf6c9759176758b729e1a1fa2fef423975c",
           "receivedAt": "2026-10-27T09:30:00Z",
-          "sequence": 9,
-          "textVersion": "c97fc6223c0729812277e8cd0f37c06726a1785fe35d314826bb28b7e1afcc34",
+          "sequence": 11,
+          "textVersion": "e1f763876922ce65f99d574cf63f7edd3bb1c9399410f0e3818deb9d45cc62a2",
           "extractionAttempted": true
         },
         {
-          "receipt": "24ea9bd2a358fecff860360507d5154d48cfcf0b98029dbb0b00844284185e65",
-          "sha256": "21e13f272aa411e23c6f657028c2db3430c348984ebfa28c8e153256da4f7fec",
+          "receipt": "db7df4747c35332f23ce06ca70b94610e3d01a878f74cd3c879b5470688b872b",
+          "sha256": "cbb6d526f150326b6549e5ff09d25cf6c9759176758b729e1a1fa2fef423975c",
           "receivedAt": "2026-10-27T09:30:00Z",
-          "sequence": 6,
+          "sequence": 5,
           "textVersion": null,
           "extractionAttempted": false
         }
       ],
       "nextHistory": null,
       "preview": {
-        "status": "ready",
-        "version": "c97fc6223c0729812277e8cd0f37c06726a1785fe35d314826bb28b7e1afcc34",
+        "status": "partial",
+        "version": "e1f763876922ce65f99d574cf63f7edd3bb1c9399410f0e3818deb9d45cc62a2",
         "extractor": "qboot-local-pdf qboot-extractor-v1/lopdf-0.47.0/zip-9.3.0/quick-xml-0.42.0",
-        "coverage": "2 pages · 0 incomplete pages",
-        "notices": [],
+        "coverage": "1 page · 1 incomplete page",
+        "notices": [
+          "Page 1 contains graphics, forms or annotations whose content is not fully extracted."
+        ],
         "units": [
           {
             "number": 1,
             "anchor": "Page 1 · segment 1",
-            "text": "\nOnboarding checklist\nCafé users have five steps.\nEach step begins Pending.\nExtraction fixture - page 1\n"
-          },
-          {
-            "number": 2,
-            "anchor": "Page 2 · segment 1",
-            "text": "\nReset behaviour\nReset restores all five steps to Pending.\nReview code: Ω-42.\nExtraction fixture - page 2\n"
+            "text": "\n\nSelectable requirement.\n"
           }
         ],
+        "truncated": false,
+        "metadataTruncated": false
+      }
+    },
+    "be46e559eaa019b3d2dacd4cd192f7cfa4d0b4bedecd3edbe74641ee5e6bbf79": {
+      "state": "ready",
+      "selection": {
+        "path": "docs/reference/scan.pdf",
+        "receipt": "be46e559eaa019b3d2dacd4cd192f7cfa4d0b4bedecd3edbe74641ee5e6bbf79",
+        "inventoryHead": "387dc11f799ed68550875f0514959cc7a17aaae93653a5b800f60c880eabb73f"
+      },
+      "version": {
+        "receipt": "be46e559eaa019b3d2dacd4cd192f7cfa4d0b4bedecd3edbe74641ee5e6bbf79",
+        "sha256": "e720b691970fa9a715e359024470234ecd6fc3ee795bd3732aef976b8666a02b",
+        "receivedAt": "2026-10-27T09:30:00Z",
+        "sequence": 12,
+        "textVersion": "46a5ceb31a76b7722394cfb3fa84a342de7b2d268869542a638baf5881ea18b7",
+        "extractionAttempted": true
+      },
+      "observedPresent": true,
+      "managedCurrent": false,
+      "selectedIsObserved": true,
+      "canExtract": false,
+      "history": [
+        {
+          "receipt": "be46e559eaa019b3d2dacd4cd192f7cfa4d0b4bedecd3edbe74641ee5e6bbf79",
+          "sha256": "e720b691970fa9a715e359024470234ecd6fc3ee795bd3732aef976b8666a02b",
+          "receivedAt": "2026-10-27T09:30:00Z",
+          "sequence": 12,
+          "textVersion": "46a5ceb31a76b7722394cfb3fa84a342de7b2d268869542a638baf5881ea18b7",
+          "extractionAttempted": true
+        },
+        {
+          "receipt": "2b799bba9b7b65ad651ffa073bef3f6f74c99124a7be3415b9f81d0735d01ff7",
+          "sha256": "e720b691970fa9a715e359024470234ecd6fc3ee795bd3732aef976b8666a02b",
+          "receivedAt": "2026-10-27T09:30:00Z",
+          "sequence": 7,
+          "textVersion": null,
+          "extractionAttempted": false
+        }
+      ],
+      "nextHistory": null,
+      "preview": {
+        "status": "extraction_needed",
+        "version": "46a5ceb31a76b7722394cfb3fa84a342de7b2d268869542a638baf5881ea18b7",
+        "extractor": "qboot-local-pdf qboot-extractor-v1/lopdf-0.47.0/zip-9.3.0/quick-xml-0.42.0",
+        "coverage": "1 page · 1 incomplete page",
+        "notices": [
+          "Page 1 contains graphics, forms or annotations whose content is not fully extracted.",
+          "Page 1 has no usable selectable text."
+        ],
+        "units": [],
         "truncated": false,
         "metadataTruncated": false
       }
@@ -41258,11 +41466,11 @@ export const sourceDetails: Record<string, Record<string, import("./bindings.gen
       "canExtract": false,
       "history": [
         {
-          "receipt": "352d119d1c4fa5d845b91e81aa8b09605fbcb8133eac3f4518974b2963aae4aa",
+          "receipt": "b0961579b9b36ecdba7bb9f0cec2eb1930bd6e8215dc1f3197f097198d864eb4",
           "sha256": "cbb6d526f150326b6549e5ff09d25cf6c9759176758b729e1a1fa2fef423975c",
           "receivedAt": "2026-10-27T09:30:00Z",
           "sequence": 11,
-          "textVersion": "2bef3017a0ea59796cbbc6df237ddbd913683364cb7df3c09089f66f79ec4b10",
+          "textVersion": "e1f763876922ce65f99d574cf63f7edd3bb1c9399410f0e3818deb9d45cc62a2",
           "extractionAttempted": true
         },
         {
@@ -41276,131 +41484,6 @@ export const sourceDetails: Record<string, Record<string, import("./bindings.gen
       ],
       "nextHistory": null,
       "preview": null
-    },
-    "dc134e1bad5022b3f39d298fdad6b42e0b7f528c749a292791e7356a9e6f67a7": {
-      "state": "ready",
-      "selection": {
-        "path": "docs/reference/word.docx",
-        "receipt": "dc134e1bad5022b3f39d298fdad6b42e0b7f528c749a292791e7356a9e6f67a7",
-        "inventoryHead": "387dc11f799ed68550875f0514959cc7a17aaae93653a5b800f60c880eabb73f"
-      },
-      "version": {
-        "receipt": "dc134e1bad5022b3f39d298fdad6b42e0b7f528c749a292791e7356a9e6f67a7",
-        "sha256": "ec5d6a16c466d670b325c1cf2a39c19b9dc2ed98b433f4ab513fa7aa666c99c3",
-        "receivedAt": "2026-10-27T09:30:00Z",
-        "sequence": 10,
-        "textVersion": "319c7d91f275f368505419152763cf2eb6027bd58504726f003cdfd85a9c7830",
-        "extractionAttempted": true
-      },
-      "observedPresent": true,
-      "managedCurrent": false,
-      "selectedIsObserved": true,
-      "canExtract": false,
-      "history": [
-        {
-          "receipt": "dc134e1bad5022b3f39d298fdad6b42e0b7f528c749a292791e7356a9e6f67a7",
-          "sha256": "ec5d6a16c466d670b325c1cf2a39c19b9dc2ed98b433f4ab513fa7aa666c99c3",
-          "receivedAt": "2026-10-27T09:30:00Z",
-          "sequence": 10,
-          "textVersion": "319c7d91f275f368505419152763cf2eb6027bd58504726f003cdfd85a9c7830",
-          "extractionAttempted": true
-        },
-        {
-          "receipt": "ede0f9f9961da048ca44d28c104b202de22cc8d59ba108495d40b4ad03658c30",
-          "sha256": "ec5d6a16c466d670b325c1cf2a39c19b9dc2ed98b433f4ab513fa7aa666c99c3",
-          "receivedAt": "2026-10-27T09:30:00Z",
-          "sequence": 8,
-          "textVersion": null,
-          "extractionAttempted": false
-        }
-      ],
-      "nextHistory": null,
-      "preview": {
-        "status": "ready",
-        "version": "319c7d91f275f368505419152763cf2eb6027bd58504726f003cdfd85a9c7830",
-        "extractor": "qboot-local-docx qboot-extractor-v1/lopdf-0.47.0/zip-9.3.0/quick-xml-0.42.0",
-        "coverage": "3 document parts · 0 incomplete parts",
-        "notices": [],
-        "units": [
-          {
-            "number": 1,
-            "anchor": "word/document.xml · paragraph 2",
-            "text": "Café & five steps. "
-          },
-          {
-            "number": 2,
-            "anchor": "word/footnotes.xml · paragraph 2",
-            "text": "Footnote requirement."
-          },
-          {
-            "number": 3,
-            "anchor": "word/header1.xml · paragraph 1",
-            "text": "Header context."
-          }
-        ],
-        "truncated": false,
-        "metadataTruncated": false
-      }
-    },
-    "e49155be250f85825ea9c2d9f330a509a4956d5c118180f09ddf97e28f01b598": {
-      "state": "ready",
-      "selection": {
-        "path": "docs/reference/notes.md",
-        "receipt": "e49155be250f85825ea9c2d9f330a509a4956d5c118180f09ddf97e28f01b598",
-        "inventoryHead": "387dc11f799ed68550875f0514959cc7a17aaae93653a5b800f60c880eabb73f"
-      },
-      "version": {
-        "receipt": "e49155be250f85825ea9c2d9f330a509a4956d5c118180f09ddf97e28f01b598",
-        "sha256": "d9e5a3d9442949806980f2bb126b1238ba181af4c0a703fddafa8cda1ba30133",
-        "receivedAt": "2026-10-27T09:30:00Z",
-        "sequence": 13,
-        "textVersion": "1d152a2151d1de6de8b9e0afc563ab804b75d5d62a57223b254d7fb0bc7ee331",
-        "extractionAttempted": false
-      },
-      "observedPresent": false,
-      "managedCurrent": false,
-      "selectedIsObserved": false,
-      "canExtract": false,
-      "history": [
-        {
-          "receipt": "e49155be250f85825ea9c2d9f330a509a4956d5c118180f09ddf97e28f01b598",
-          "sha256": "d9e5a3d9442949806980f2bb126b1238ba181af4c0a703fddafa8cda1ba30133",
-          "receivedAt": "2026-10-27T09:30:00Z",
-          "sequence": 13,
-          "textVersion": "1d152a2151d1de6de8b9e0afc563ab804b75d5d62a57223b254d7fb0bc7ee331",
-          "extractionAttempted": false
-        },
-        {
-          "receipt": "8976c8fde5049d95b6caab86d4a932613741caa03af679867aa9e2787d7e0cf6",
-          "sha256": "7c512a81c9b0a546e1f4b91c0abe83aa6b95f2e6c1666f61d85f26d17404e626",
-          "receivedAt": "2026-10-27T09:30:00Z",
-          "sequence": 4,
-          "textVersion": "76d82e34e72f2925a65133eb1663cdafdf57389a944dda1be6d9d245712ca157",
-          "extractionAttempted": false
-        }
-      ],
-      "nextHistory": null,
-      "preview": {
-        "status": "ready",
-        "version": "1d152a2151d1de6de8b9e0afc563ab804b75d5d62a57223b254d7fb0bc7ee331",
-        "extractor": "qboot-utf8-lines-v1",
-        "coverage": "2 retained text units",
-        "notices": [],
-        "units": [
-          {
-            "number": 1,
-            "anchor": "Lines 1–1",
-            "text": "# Corrected source notes"
-          },
-          {
-            "number": 2,
-            "anchor": "Lines 2–2",
-            "text": "Keep café names exactly; preserve the original version."
-          }
-        ],
-        "truncated": false,
-        "metadataTruncated": false
-      }
     },
     "ede0f9f9961da048ca44d28c104b202de22cc8d59ba108495d40b4ad03658c30": {
       "state": "ready",
@@ -41423,11 +41506,11 @@ export const sourceDetails: Record<string, Record<string, import("./bindings.gen
       "canExtract": false,
       "history": [
         {
-          "receipt": "dc134e1bad5022b3f39d298fdad6b42e0b7f528c749a292791e7356a9e6f67a7",
+          "receipt": "3763dad8d6a0a02f5d76d9c39378659366bc4bdb6748b3a3a3d077f676404b7b",
           "sha256": "ec5d6a16c466d670b325c1cf2a39c19b9dc2ed98b433f4ab513fa7aa666c99c3",
           "receivedAt": "2026-10-27T09:30:00Z",
           "sequence": 10,
-          "textVersion": "319c7d91f275f368505419152763cf2eb6027bd58504726f003cdfd85a9c7830",
+          "textVersion": "a9825a4bd85b50d72cdc6f1eb5801304fcb528414e119ff1157c243874718491",
           "extractionAttempted": true
         },
         {
@@ -41476,54 +41559,62 @@ export const sourceDetails: Record<string, Record<string, import("./bindings.gen
       "nextHistory": null,
       "preview": null
     },
-    "15dcf71c16b5ada7a2cead0bbc820ced972768b840cc3316006942e59f2fb7da": {
+    "12f655ba982c642cbf96f8807339e94e0cebdb378bed48281d8949fa7a73ba10": {
       "state": "retained",
       "selection": {
-        "path": "docs/reference/scan.pdf",
-        "receipt": "15dcf71c16b5ada7a2cead0bbc820ced972768b840cc3316006942e59f2fb7da",
+        "path": "docs/reference/notes.md",
+        "receipt": "12f655ba982c642cbf96f8807339e94e0cebdb378bed48281d8949fa7a73ba10",
         "inventoryHead": "65c1b5eb8a9d6347f7399e823847a10e376708f23418f420a67872c9c1f543c5"
       },
       "version": {
-        "receipt": "15dcf71c16b5ada7a2cead0bbc820ced972768b840cc3316006942e59f2fb7da",
-        "sha256": "e720b691970fa9a715e359024470234ecd6fc3ee795bd3732aef976b8666a02b",
+        "receipt": "12f655ba982c642cbf96f8807339e94e0cebdb378bed48281d8949fa7a73ba10",
+        "sha256": "d9e5a3d9442949806980f2bb126b1238ba181af4c0a703fddafa8cda1ba30133",
         "receivedAt": "2026-10-27T09:30:00Z",
-        "sequence": 12,
-        "textVersion": "4df32e93c3dead874c9805b8a9d2404e04b5d5918af63a19ce55d41f24da58c7",
-        "extractionAttempted": true
+        "sequence": 13,
+        "textVersion": "1d152a2151d1de6de8b9e0afc563ab804b75d5d62a57223b254d7fb0bc7ee331",
+        "extractionAttempted": false
       },
-      "observedPresent": true,
+      "observedPresent": false,
       "managedCurrent": false,
-      "selectedIsObserved": true,
+      "selectedIsObserved": false,
       "canExtract": false,
       "history": [
         {
-          "receipt": "15dcf71c16b5ada7a2cead0bbc820ced972768b840cc3316006942e59f2fb7da",
-          "sha256": "e720b691970fa9a715e359024470234ecd6fc3ee795bd3732aef976b8666a02b",
+          "receipt": "12f655ba982c642cbf96f8807339e94e0cebdb378bed48281d8949fa7a73ba10",
+          "sha256": "d9e5a3d9442949806980f2bb126b1238ba181af4c0a703fddafa8cda1ba30133",
           "receivedAt": "2026-10-27T09:30:00Z",
-          "sequence": 12,
-          "textVersion": "4df32e93c3dead874c9805b8a9d2404e04b5d5918af63a19ce55d41f24da58c7",
-          "extractionAttempted": true
+          "sequence": 13,
+          "textVersion": "1d152a2151d1de6de8b9e0afc563ab804b75d5d62a57223b254d7fb0bc7ee331",
+          "extractionAttempted": false
         },
         {
-          "receipt": "2b799bba9b7b65ad651ffa073bef3f6f74c99124a7be3415b9f81d0735d01ff7",
-          "sha256": "e720b691970fa9a715e359024470234ecd6fc3ee795bd3732aef976b8666a02b",
+          "receipt": "8976c8fde5049d95b6caab86d4a932613741caa03af679867aa9e2787d7e0cf6",
+          "sha256": "7c512a81c9b0a546e1f4b91c0abe83aa6b95f2e6c1666f61d85f26d17404e626",
           "receivedAt": "2026-10-27T09:30:00Z",
-          "sequence": 7,
-          "textVersion": null,
+          "sequence": 4,
+          "textVersion": "76d82e34e72f2925a65133eb1663cdafdf57389a944dda1be6d9d245712ca157",
           "extractionAttempted": false
         }
       ],
       "nextHistory": null,
       "preview": {
-        "status": "extraction_needed",
-        "version": "4df32e93c3dead874c9805b8a9d2404e04b5d5918af63a19ce55d41f24da58c7",
-        "extractor": "qboot-local-pdf qboot-extractor-v1/lopdf-0.47.0/zip-9.3.0/quick-xml-0.42.0",
-        "coverage": "1 page · 1 incomplete page",
-        "notices": [
-          "Page 1 contains graphics, forms or annotations whose content is not fully extracted.",
-          "Page 1 has no usable selectable text."
+        "status": "ready",
+        "version": "1d152a2151d1de6de8b9e0afc563ab804b75d5d62a57223b254d7fb0bc7ee331",
+        "extractor": "qboot-utf8-lines-v1",
+        "coverage": "2 retained text units",
+        "notices": [],
+        "units": [
+          {
+            "number": 1,
+            "anchor": "Lines 1–1",
+            "text": "# Corrected source notes"
+          },
+          {
+            "number": 2,
+            "anchor": "Lines 2–2",
+            "text": "Keep café names exactly; preserve the original version."
+          }
         ],
-        "units": [],
         "truncated": false,
         "metadataTruncated": false
       }
@@ -41549,11 +41640,11 @@ export const sourceDetails: Record<string, Record<string, import("./bindings.gen
       "canExtract": false,
       "history": [
         {
-          "receipt": "912683ba973d8a7dad3a2f816a894062fb71ce9f8849a1cf552710e152f7c8d6",
+          "receipt": "397ea9a47da14fea1c668b6c5cef3bd76153e9d75f11e5325e3ac99c57eb2c0b",
           "sha256": "21e13f272aa411e23c6f657028c2db3430c348984ebfa28c8e153256da4f7fec",
           "receivedAt": "2026-10-27T09:30:00Z",
           "sequence": 9,
-          "textVersion": "c97fc6223c0729812277e8cd0f37c06726a1785fe35d314826bb28b7e1afcc34",
+          "textVersion": "5d5656e95a7ddb14a293284484e958bff3f0d016bf1dcd706532ce4aff9796d6",
           "extractionAttempted": true
         },
         {
@@ -41589,11 +41680,11 @@ export const sourceDetails: Record<string, Record<string, import("./bindings.gen
       "canExtract": false,
       "history": [
         {
-          "receipt": "15dcf71c16b5ada7a2cead0bbc820ced972768b840cc3316006942e59f2fb7da",
+          "receipt": "be46e559eaa019b3d2dacd4cd192f7cfa4d0b4bedecd3edbe74641ee5e6bbf79",
           "sha256": "e720b691970fa9a715e359024470234ecd6fc3ee795bd3732aef976b8666a02b",
           "receivedAt": "2026-10-27T09:30:00Z",
           "sequence": 12,
-          "textVersion": "4df32e93c3dead874c9805b8a9d2404e04b5d5918af63a19ce55d41f24da58c7",
+          "textVersion": "46a5ceb31a76b7722394cfb3fa84a342de7b2d268869542a638baf5881ea18b7",
           "extractionAttempted": true
         },
         {
@@ -41608,19 +41699,19 @@ export const sourceDetails: Record<string, Record<string, import("./bindings.gen
       "nextHistory": null,
       "preview": null
     },
-    "352d119d1c4fa5d845b91e81aa8b09605fbcb8133eac3f4518974b2963aae4aa": {
+    "3763dad8d6a0a02f5d76d9c39378659366bc4bdb6748b3a3a3d077f676404b7b": {
       "state": "retained",
       "selection": {
-        "path": "docs/reference/partial.pdf",
-        "receipt": "352d119d1c4fa5d845b91e81aa8b09605fbcb8133eac3f4518974b2963aae4aa",
+        "path": "docs/reference/word.docx",
+        "receipt": "3763dad8d6a0a02f5d76d9c39378659366bc4bdb6748b3a3a3d077f676404b7b",
         "inventoryHead": "65c1b5eb8a9d6347f7399e823847a10e376708f23418f420a67872c9c1f543c5"
       },
       "version": {
-        "receipt": "352d119d1c4fa5d845b91e81aa8b09605fbcb8133eac3f4518974b2963aae4aa",
-        "sha256": "cbb6d526f150326b6549e5ff09d25cf6c9759176758b729e1a1fa2fef423975c",
+        "receipt": "3763dad8d6a0a02f5d76d9c39378659366bc4bdb6748b3a3a3d077f676404b7b",
+        "sha256": "ec5d6a16c466d670b325c1cf2a39c19b9dc2ed98b433f4ab513fa7aa666c99c3",
         "receivedAt": "2026-10-27T09:30:00Z",
-        "sequence": 11,
-        "textVersion": "2bef3017a0ea59796cbbc6df237ddbd913683364cb7df3c09089f66f79ec4b10",
+        "sequence": 10,
+        "textVersion": "a9825a4bd85b50d72cdc6f1eb5801304fcb528414e119ff1157c243874718491",
         "extractionAttempted": true
       },
       "observedPresent": true,
@@ -41629,36 +41720,104 @@ export const sourceDetails: Record<string, Record<string, import("./bindings.gen
       "canExtract": false,
       "history": [
         {
-          "receipt": "352d119d1c4fa5d845b91e81aa8b09605fbcb8133eac3f4518974b2963aae4aa",
-          "sha256": "cbb6d526f150326b6549e5ff09d25cf6c9759176758b729e1a1fa2fef423975c",
+          "receipt": "3763dad8d6a0a02f5d76d9c39378659366bc4bdb6748b3a3a3d077f676404b7b",
+          "sha256": "ec5d6a16c466d670b325c1cf2a39c19b9dc2ed98b433f4ab513fa7aa666c99c3",
           "receivedAt": "2026-10-27T09:30:00Z",
-          "sequence": 11,
-          "textVersion": "2bef3017a0ea59796cbbc6df237ddbd913683364cb7df3c09089f66f79ec4b10",
+          "sequence": 10,
+          "textVersion": "a9825a4bd85b50d72cdc6f1eb5801304fcb528414e119ff1157c243874718491",
           "extractionAttempted": true
         },
         {
-          "receipt": "db7df4747c35332f23ce06ca70b94610e3d01a878f74cd3c879b5470688b872b",
-          "sha256": "cbb6d526f150326b6549e5ff09d25cf6c9759176758b729e1a1fa2fef423975c",
+          "receipt": "ede0f9f9961da048ca44d28c104b202de22cc8d59ba108495d40b4ad03658c30",
+          "sha256": "ec5d6a16c466d670b325c1cf2a39c19b9dc2ed98b433f4ab513fa7aa666c99c3",
           "receivedAt": "2026-10-27T09:30:00Z",
-          "sequence": 5,
+          "sequence": 8,
           "textVersion": null,
           "extractionAttempted": false
         }
       ],
       "nextHistory": null,
       "preview": {
-        "status": "partial",
-        "version": "2bef3017a0ea59796cbbc6df237ddbd913683364cb7df3c09089f66f79ec4b10",
-        "extractor": "qboot-local-pdf qboot-extractor-v1/lopdf-0.47.0/zip-9.3.0/quick-xml-0.42.0",
-        "coverage": "1 page · 1 incomplete page",
-        "notices": [
-          "Page 1 contains graphics, forms or annotations whose content is not fully extracted."
+        "status": "ready",
+        "version": "a9825a4bd85b50d72cdc6f1eb5801304fcb528414e119ff1157c243874718491",
+        "extractor": "qboot-local-docx qboot-extractor-v1/lopdf-0.47.0/zip-9.3.0/quick-xml-0.42.0",
+        "coverage": "3 document parts · 0 incomplete parts",
+        "notices": [],
+        "units": [
+          {
+            "number": 1,
+            "anchor": "word/document.xml · paragraph 2",
+            "text": "Café & five steps. "
+          },
+          {
+            "number": 2,
+            "anchor": "word/footnotes.xml · paragraph 2",
+            "text": "Footnote requirement."
+          },
+          {
+            "number": 3,
+            "anchor": "word/header1.xml · paragraph 1",
+            "text": "Header context."
+          }
         ],
+        "truncated": false,
+        "metadataTruncated": false
+      }
+    },
+    "397ea9a47da14fea1c668b6c5cef3bd76153e9d75f11e5325e3ac99c57eb2c0b": {
+      "state": "retained",
+      "selection": {
+        "path": "docs/reference/reference.pdf",
+        "receipt": "397ea9a47da14fea1c668b6c5cef3bd76153e9d75f11e5325e3ac99c57eb2c0b",
+        "inventoryHead": "65c1b5eb8a9d6347f7399e823847a10e376708f23418f420a67872c9c1f543c5"
+      },
+      "version": {
+        "receipt": "397ea9a47da14fea1c668b6c5cef3bd76153e9d75f11e5325e3ac99c57eb2c0b",
+        "sha256": "21e13f272aa411e23c6f657028c2db3430c348984ebfa28c8e153256da4f7fec",
+        "receivedAt": "2026-10-27T09:30:00Z",
+        "sequence": 9,
+        "textVersion": "5d5656e95a7ddb14a293284484e958bff3f0d016bf1dcd706532ce4aff9796d6",
+        "extractionAttempted": true
+      },
+      "observedPresent": true,
+      "managedCurrent": false,
+      "selectedIsObserved": true,
+      "canExtract": false,
+      "history": [
+        {
+          "receipt": "397ea9a47da14fea1c668b6c5cef3bd76153e9d75f11e5325e3ac99c57eb2c0b",
+          "sha256": "21e13f272aa411e23c6f657028c2db3430c348984ebfa28c8e153256da4f7fec",
+          "receivedAt": "2026-10-27T09:30:00Z",
+          "sequence": 9,
+          "textVersion": "5d5656e95a7ddb14a293284484e958bff3f0d016bf1dcd706532ce4aff9796d6",
+          "extractionAttempted": true
+        },
+        {
+          "receipt": "24ea9bd2a358fecff860360507d5154d48cfcf0b98029dbb0b00844284185e65",
+          "sha256": "21e13f272aa411e23c6f657028c2db3430c348984ebfa28c8e153256da4f7fec",
+          "receivedAt": "2026-10-27T09:30:00Z",
+          "sequence": 6,
+          "textVersion": null,
+          "extractionAttempted": false
+        }
+      ],
+      "nextHistory": null,
+      "preview": {
+        "status": "ready",
+        "version": "5d5656e95a7ddb14a293284484e958bff3f0d016bf1dcd706532ce4aff9796d6",
+        "extractor": "qboot-local-pdf qboot-extractor-v1/lopdf-0.47.0/zip-9.3.0/quick-xml-0.42.0",
+        "coverage": "2 pages · 0 incomplete pages",
+        "notices": [],
         "units": [
           {
             "number": 1,
             "anchor": "Page 1 · segment 1",
-            "text": "\n\nSelectable requirement.\n"
+            "text": "\nOnboarding checklist\nCafé users have five steps.\nEach step begins Pending.\nExtraction fixture - page 1\n"
+          },
+          {
+            "number": 2,
+            "anchor": "Page 2 · segment 1",
+            "text": "\nReset behaviour\nReset restores all five steps to Pending.\nReview code: Ω-42.\nExtraction fixture - page 2\n"
           }
         ],
         "truncated": false,
@@ -41759,15 +41918,15 @@ export const sourceDetails: Record<string, Record<string, import("./bindings.gen
         "metadataTruncated": false
       }
     },
-    "7987a7876519f62d5f7dc5e97e4a8e2e1f6cca4532d5937678a928564e5b4554": {
+    "62185bfbf68f7cbaf9221a7a08355d407a808343ca42a32ba5f720b8e54acdf6": {
       "state": "retained",
       "selection": {
         "path": "docs/intake.md",
-        "receipt": "7987a7876519f62d5f7dc5e97e4a8e2e1f6cca4532d5937678a928564e5b4554",
+        "receipt": "62185bfbf68f7cbaf9221a7a08355d407a808343ca42a32ba5f720b8e54acdf6",
         "inventoryHead": "65c1b5eb8a9d6347f7399e823847a10e376708f23418f420a67872c9c1f543c5"
       },
       "version": {
-        "receipt": "7987a7876519f62d5f7dc5e97e4a8e2e1f6cca4532d5937678a928564e5b4554",
+        "receipt": "62185bfbf68f7cbaf9221a7a08355d407a808343ca42a32ba5f720b8e54acdf6",
         "sha256": "42d41f6623721f82a5b0255df6a700622d53a482e98f4c790fc0dd09038acebf",
         "receivedAt": "2026-10-27T09:30:00Z",
         "sequence": 14,
@@ -41780,7 +41939,7 @@ export const sourceDetails: Record<string, Record<string, import("./bindings.gen
       "canExtract": false,
       "history": [
         {
-          "receipt": "7987a7876519f62d5f7dc5e97e4a8e2e1f6cca4532d5937678a928564e5b4554",
+          "receipt": "62185bfbf68f7cbaf9221a7a08355d407a808343ca42a32ba5f720b8e54acdf6",
           "sha256": "42d41f6623721f82a5b0255df6a700622d53a482e98f4c790fc0dd09038acebf",
           "receivedAt": "2026-10-27T09:30:00Z",
           "sequence": 14,
@@ -41827,7 +41986,7 @@ export const sourceDetails: Record<string, Record<string, import("./bindings.gen
       "canExtract": false,
       "history": [
         {
-          "receipt": "e49155be250f85825ea9c2d9f330a509a4956d5c118180f09ddf97e28f01b598",
+          "receipt": "12f655ba982c642cbf96f8807339e94e0cebdb378bed48281d8949fa7a73ba10",
           "sha256": "d9e5a3d9442949806980f2bb126b1238ba181af4c0a703fddafa8cda1ba30133",
           "receivedAt": "2026-10-27T09:30:00Z",
           "sequence": 13,
@@ -41871,19 +42030,19 @@ export const sourceDetails: Record<string, Record<string, import("./bindings.gen
         "metadataTruncated": false
       }
     },
-    "912683ba973d8a7dad3a2f816a894062fb71ce9f8849a1cf552710e152f7c8d6": {
+    "b0961579b9b36ecdba7bb9f0cec2eb1930bd6e8215dc1f3197f097198d864eb4": {
       "state": "retained",
       "selection": {
-        "path": "docs/reference/reference.pdf",
-        "receipt": "912683ba973d8a7dad3a2f816a894062fb71ce9f8849a1cf552710e152f7c8d6",
+        "path": "docs/reference/partial.pdf",
+        "receipt": "b0961579b9b36ecdba7bb9f0cec2eb1930bd6e8215dc1f3197f097198d864eb4",
         "inventoryHead": "65c1b5eb8a9d6347f7399e823847a10e376708f23418f420a67872c9c1f543c5"
       },
       "version": {
-        "receipt": "912683ba973d8a7dad3a2f816a894062fb71ce9f8849a1cf552710e152f7c8d6",
-        "sha256": "21e13f272aa411e23c6f657028c2db3430c348984ebfa28c8e153256da4f7fec",
+        "receipt": "b0961579b9b36ecdba7bb9f0cec2eb1930bd6e8215dc1f3197f097198d864eb4",
+        "sha256": "cbb6d526f150326b6549e5ff09d25cf6c9759176758b729e1a1fa2fef423975c",
         "receivedAt": "2026-10-27T09:30:00Z",
-        "sequence": 9,
-        "textVersion": "c97fc6223c0729812277e8cd0f37c06726a1785fe35d314826bb28b7e1afcc34",
+        "sequence": 11,
+        "textVersion": "e1f763876922ce65f99d574cf63f7edd3bb1c9399410f0e3818deb9d45cc62a2",
         "extractionAttempted": true
       },
       "observedPresent": true,
@@ -41892,41 +42051,90 @@ export const sourceDetails: Record<string, Record<string, import("./bindings.gen
       "canExtract": false,
       "history": [
         {
-          "receipt": "912683ba973d8a7dad3a2f816a894062fb71ce9f8849a1cf552710e152f7c8d6",
-          "sha256": "21e13f272aa411e23c6f657028c2db3430c348984ebfa28c8e153256da4f7fec",
+          "receipt": "b0961579b9b36ecdba7bb9f0cec2eb1930bd6e8215dc1f3197f097198d864eb4",
+          "sha256": "cbb6d526f150326b6549e5ff09d25cf6c9759176758b729e1a1fa2fef423975c",
           "receivedAt": "2026-10-27T09:30:00Z",
-          "sequence": 9,
-          "textVersion": "c97fc6223c0729812277e8cd0f37c06726a1785fe35d314826bb28b7e1afcc34",
+          "sequence": 11,
+          "textVersion": "e1f763876922ce65f99d574cf63f7edd3bb1c9399410f0e3818deb9d45cc62a2",
           "extractionAttempted": true
         },
         {
-          "receipt": "24ea9bd2a358fecff860360507d5154d48cfcf0b98029dbb0b00844284185e65",
-          "sha256": "21e13f272aa411e23c6f657028c2db3430c348984ebfa28c8e153256da4f7fec",
+          "receipt": "db7df4747c35332f23ce06ca70b94610e3d01a878f74cd3c879b5470688b872b",
+          "sha256": "cbb6d526f150326b6549e5ff09d25cf6c9759176758b729e1a1fa2fef423975c",
           "receivedAt": "2026-10-27T09:30:00Z",
-          "sequence": 6,
+          "sequence": 5,
           "textVersion": null,
           "extractionAttempted": false
         }
       ],
       "nextHistory": null,
       "preview": {
-        "status": "ready",
-        "version": "c97fc6223c0729812277e8cd0f37c06726a1785fe35d314826bb28b7e1afcc34",
+        "status": "partial",
+        "version": "e1f763876922ce65f99d574cf63f7edd3bb1c9399410f0e3818deb9d45cc62a2",
         "extractor": "qboot-local-pdf qboot-extractor-v1/lopdf-0.47.0/zip-9.3.0/quick-xml-0.42.0",
-        "coverage": "2 pages · 0 incomplete pages",
-        "notices": [],
+        "coverage": "1 page · 1 incomplete page",
+        "notices": [
+          "Page 1 contains graphics, forms or annotations whose content is not fully extracted."
+        ],
         "units": [
           {
             "number": 1,
             "anchor": "Page 1 · segment 1",
-            "text": "\nOnboarding checklist\nCafé users have five steps.\nEach step begins Pending.\nExtraction fixture - page 1\n"
-          },
-          {
-            "number": 2,
-            "anchor": "Page 2 · segment 1",
-            "text": "\nReset behaviour\nReset restores all five steps to Pending.\nReview code: Ω-42.\nExtraction fixture - page 2\n"
+            "text": "\n\nSelectable requirement.\n"
           }
         ],
+        "truncated": false,
+        "metadataTruncated": false
+      }
+    },
+    "be46e559eaa019b3d2dacd4cd192f7cfa4d0b4bedecd3edbe74641ee5e6bbf79": {
+      "state": "retained",
+      "selection": {
+        "path": "docs/reference/scan.pdf",
+        "receipt": "be46e559eaa019b3d2dacd4cd192f7cfa4d0b4bedecd3edbe74641ee5e6bbf79",
+        "inventoryHead": "65c1b5eb8a9d6347f7399e823847a10e376708f23418f420a67872c9c1f543c5"
+      },
+      "version": {
+        "receipt": "be46e559eaa019b3d2dacd4cd192f7cfa4d0b4bedecd3edbe74641ee5e6bbf79",
+        "sha256": "e720b691970fa9a715e359024470234ecd6fc3ee795bd3732aef976b8666a02b",
+        "receivedAt": "2026-10-27T09:30:00Z",
+        "sequence": 12,
+        "textVersion": "46a5ceb31a76b7722394cfb3fa84a342de7b2d268869542a638baf5881ea18b7",
+        "extractionAttempted": true
+      },
+      "observedPresent": true,
+      "managedCurrent": false,
+      "selectedIsObserved": true,
+      "canExtract": false,
+      "history": [
+        {
+          "receipt": "be46e559eaa019b3d2dacd4cd192f7cfa4d0b4bedecd3edbe74641ee5e6bbf79",
+          "sha256": "e720b691970fa9a715e359024470234ecd6fc3ee795bd3732aef976b8666a02b",
+          "receivedAt": "2026-10-27T09:30:00Z",
+          "sequence": 12,
+          "textVersion": "46a5ceb31a76b7722394cfb3fa84a342de7b2d268869542a638baf5881ea18b7",
+          "extractionAttempted": true
+        },
+        {
+          "receipt": "2b799bba9b7b65ad651ffa073bef3f6f74c99124a7be3415b9f81d0735d01ff7",
+          "sha256": "e720b691970fa9a715e359024470234ecd6fc3ee795bd3732aef976b8666a02b",
+          "receivedAt": "2026-10-27T09:30:00Z",
+          "sequence": 7,
+          "textVersion": null,
+          "extractionAttempted": false
+        }
+      ],
+      "nextHistory": null,
+      "preview": {
+        "status": "extraction_needed",
+        "version": "46a5ceb31a76b7722394cfb3fa84a342de7b2d268869542a638baf5881ea18b7",
+        "extractor": "qboot-local-pdf qboot-extractor-v1/lopdf-0.47.0/zip-9.3.0/quick-xml-0.42.0",
+        "coverage": "1 page · 1 incomplete page",
+        "notices": [
+          "Page 1 contains graphics, forms or annotations whose content is not fully extracted.",
+          "Page 1 has no usable selectable text."
+        ],
+        "units": [],
         "truncated": false,
         "metadataTruncated": false
       }
@@ -41952,11 +42160,11 @@ export const sourceDetails: Record<string, Record<string, import("./bindings.gen
       "canExtract": false,
       "history": [
         {
-          "receipt": "352d119d1c4fa5d845b91e81aa8b09605fbcb8133eac3f4518974b2963aae4aa",
+          "receipt": "b0961579b9b36ecdba7bb9f0cec2eb1930bd6e8215dc1f3197f097198d864eb4",
           "sha256": "cbb6d526f150326b6549e5ff09d25cf6c9759176758b729e1a1fa2fef423975c",
           "receivedAt": "2026-10-27T09:30:00Z",
           "sequence": 11,
-          "textVersion": "2bef3017a0ea59796cbbc6df237ddbd913683364cb7df3c09089f66f79ec4b10",
+          "textVersion": "e1f763876922ce65f99d574cf63f7edd3bb1c9399410f0e3818deb9d45cc62a2",
           "extractionAttempted": true
         },
         {
@@ -41970,131 +42178,6 @@ export const sourceDetails: Record<string, Record<string, import("./bindings.gen
       ],
       "nextHistory": null,
       "preview": null
-    },
-    "dc134e1bad5022b3f39d298fdad6b42e0b7f528c749a292791e7356a9e6f67a7": {
-      "state": "retained",
-      "selection": {
-        "path": "docs/reference/word.docx",
-        "receipt": "dc134e1bad5022b3f39d298fdad6b42e0b7f528c749a292791e7356a9e6f67a7",
-        "inventoryHead": "65c1b5eb8a9d6347f7399e823847a10e376708f23418f420a67872c9c1f543c5"
-      },
-      "version": {
-        "receipt": "dc134e1bad5022b3f39d298fdad6b42e0b7f528c749a292791e7356a9e6f67a7",
-        "sha256": "ec5d6a16c466d670b325c1cf2a39c19b9dc2ed98b433f4ab513fa7aa666c99c3",
-        "receivedAt": "2026-10-27T09:30:00Z",
-        "sequence": 10,
-        "textVersion": "319c7d91f275f368505419152763cf2eb6027bd58504726f003cdfd85a9c7830",
-        "extractionAttempted": true
-      },
-      "observedPresent": true,
-      "managedCurrent": false,
-      "selectedIsObserved": true,
-      "canExtract": false,
-      "history": [
-        {
-          "receipt": "dc134e1bad5022b3f39d298fdad6b42e0b7f528c749a292791e7356a9e6f67a7",
-          "sha256": "ec5d6a16c466d670b325c1cf2a39c19b9dc2ed98b433f4ab513fa7aa666c99c3",
-          "receivedAt": "2026-10-27T09:30:00Z",
-          "sequence": 10,
-          "textVersion": "319c7d91f275f368505419152763cf2eb6027bd58504726f003cdfd85a9c7830",
-          "extractionAttempted": true
-        },
-        {
-          "receipt": "ede0f9f9961da048ca44d28c104b202de22cc8d59ba108495d40b4ad03658c30",
-          "sha256": "ec5d6a16c466d670b325c1cf2a39c19b9dc2ed98b433f4ab513fa7aa666c99c3",
-          "receivedAt": "2026-10-27T09:30:00Z",
-          "sequence": 8,
-          "textVersion": null,
-          "extractionAttempted": false
-        }
-      ],
-      "nextHistory": null,
-      "preview": {
-        "status": "ready",
-        "version": "319c7d91f275f368505419152763cf2eb6027bd58504726f003cdfd85a9c7830",
-        "extractor": "qboot-local-docx qboot-extractor-v1/lopdf-0.47.0/zip-9.3.0/quick-xml-0.42.0",
-        "coverage": "3 document parts · 0 incomplete parts",
-        "notices": [],
-        "units": [
-          {
-            "number": 1,
-            "anchor": "word/document.xml · paragraph 2",
-            "text": "Café & five steps. "
-          },
-          {
-            "number": 2,
-            "anchor": "word/footnotes.xml · paragraph 2",
-            "text": "Footnote requirement."
-          },
-          {
-            "number": 3,
-            "anchor": "word/header1.xml · paragraph 1",
-            "text": "Header context."
-          }
-        ],
-        "truncated": false,
-        "metadataTruncated": false
-      }
-    },
-    "e49155be250f85825ea9c2d9f330a509a4956d5c118180f09ddf97e28f01b598": {
-      "state": "retained",
-      "selection": {
-        "path": "docs/reference/notes.md",
-        "receipt": "e49155be250f85825ea9c2d9f330a509a4956d5c118180f09ddf97e28f01b598",
-        "inventoryHead": "65c1b5eb8a9d6347f7399e823847a10e376708f23418f420a67872c9c1f543c5"
-      },
-      "version": {
-        "receipt": "e49155be250f85825ea9c2d9f330a509a4956d5c118180f09ddf97e28f01b598",
-        "sha256": "d9e5a3d9442949806980f2bb126b1238ba181af4c0a703fddafa8cda1ba30133",
-        "receivedAt": "2026-10-27T09:30:00Z",
-        "sequence": 13,
-        "textVersion": "1d152a2151d1de6de8b9e0afc563ab804b75d5d62a57223b254d7fb0bc7ee331",
-        "extractionAttempted": false
-      },
-      "observedPresent": false,
-      "managedCurrent": false,
-      "selectedIsObserved": false,
-      "canExtract": false,
-      "history": [
-        {
-          "receipt": "e49155be250f85825ea9c2d9f330a509a4956d5c118180f09ddf97e28f01b598",
-          "sha256": "d9e5a3d9442949806980f2bb126b1238ba181af4c0a703fddafa8cda1ba30133",
-          "receivedAt": "2026-10-27T09:30:00Z",
-          "sequence": 13,
-          "textVersion": "1d152a2151d1de6de8b9e0afc563ab804b75d5d62a57223b254d7fb0bc7ee331",
-          "extractionAttempted": false
-        },
-        {
-          "receipt": "8976c8fde5049d95b6caab86d4a932613741caa03af679867aa9e2787d7e0cf6",
-          "sha256": "7c512a81c9b0a546e1f4b91c0abe83aa6b95f2e6c1666f61d85f26d17404e626",
-          "receivedAt": "2026-10-27T09:30:00Z",
-          "sequence": 4,
-          "textVersion": "76d82e34e72f2925a65133eb1663cdafdf57389a944dda1be6d9d245712ca157",
-          "extractionAttempted": false
-        }
-      ],
-      "nextHistory": null,
-      "preview": {
-        "status": "ready",
-        "version": "1d152a2151d1de6de8b9e0afc563ab804b75d5d62a57223b254d7fb0bc7ee331",
-        "extractor": "qboot-utf8-lines-v1",
-        "coverage": "2 retained text units",
-        "notices": [],
-        "units": [
-          {
-            "number": 1,
-            "anchor": "Lines 1–1",
-            "text": "# Corrected source notes"
-          },
-          {
-            "number": 2,
-            "anchor": "Lines 2–2",
-            "text": "Keep café names exactly; preserve the original version."
-          }
-        ],
-        "truncated": false,
-        "metadataTruncated": false
-      }
     },
     "ede0f9f9961da048ca44d28c104b202de22cc8d59ba108495d40b4ad03658c30": {
       "state": "retained",
@@ -42117,11 +42200,11 @@ export const sourceDetails: Record<string, Record<string, import("./bindings.gen
       "canExtract": false,
       "history": [
         {
-          "receipt": "dc134e1bad5022b3f39d298fdad6b42e0b7f528c749a292791e7356a9e6f67a7",
+          "receipt": "3763dad8d6a0a02f5d76d9c39378659366bc4bdb6748b3a3a3d077f676404b7b",
           "sha256": "ec5d6a16c466d670b325c1cf2a39c19b9dc2ed98b433f4ab513fa7aa666c99c3",
           "receivedAt": "2026-10-27T09:30:00Z",
           "sequence": 10,
-          "textVersion": "319c7d91f275f368505419152763cf2eb6027bd58504726f003cdfd85a9c7830",
+          "textVersion": "a9825a4bd85b50d72cdc6f1eb5801304fcb528414e119ff1157c243874718491",
           "extractionAttempted": true
         },
         {
@@ -42170,58 +42253,6 @@ export const sourceDetails: Record<string, Record<string, import("./bindings.gen
       "nextHistory": null,
       "preview": null
     },
-    "15dcf71c16b5ada7a2cead0bbc820ced972768b840cc3316006942e59f2fb7da": {
-      "state": "ready",
-      "selection": {
-        "path": "docs/reference/scan.pdf",
-        "receipt": "15dcf71c16b5ada7a2cead0bbc820ced972768b840cc3316006942e59f2fb7da",
-        "inventoryHead": "ef6b8a987c30e3f3d6730ac99d546c044e8a0dc692ffa489ed7ffd614cec8366"
-      },
-      "version": {
-        "receipt": "15dcf71c16b5ada7a2cead0bbc820ced972768b840cc3316006942e59f2fb7da",
-        "sha256": "e720b691970fa9a715e359024470234ecd6fc3ee795bd3732aef976b8666a02b",
-        "receivedAt": "2026-10-27T09:30:00Z",
-        "sequence": 12,
-        "textVersion": "4df32e93c3dead874c9805b8a9d2404e04b5d5918af63a19ce55d41f24da58c7",
-        "extractionAttempted": true
-      },
-      "observedPresent": true,
-      "managedCurrent": false,
-      "selectedIsObserved": true,
-      "canExtract": false,
-      "history": [
-        {
-          "receipt": "15dcf71c16b5ada7a2cead0bbc820ced972768b840cc3316006942e59f2fb7da",
-          "sha256": "e720b691970fa9a715e359024470234ecd6fc3ee795bd3732aef976b8666a02b",
-          "receivedAt": "2026-10-27T09:30:00Z",
-          "sequence": 12,
-          "textVersion": "4df32e93c3dead874c9805b8a9d2404e04b5d5918af63a19ce55d41f24da58c7",
-          "extractionAttempted": true
-        },
-        {
-          "receipt": "2b799bba9b7b65ad651ffa073bef3f6f74c99124a7be3415b9f81d0735d01ff7",
-          "sha256": "e720b691970fa9a715e359024470234ecd6fc3ee795bd3732aef976b8666a02b",
-          "receivedAt": "2026-10-27T09:30:00Z",
-          "sequence": 7,
-          "textVersion": null,
-          "extractionAttempted": false
-        }
-      ],
-      "nextHistory": null,
-      "preview": {
-        "status": "extraction_needed",
-        "version": "4df32e93c3dead874c9805b8a9d2404e04b5d5918af63a19ce55d41f24da58c7",
-        "extractor": "qboot-local-pdf qboot-extractor-v1/lopdf-0.47.0/zip-9.3.0/quick-xml-0.42.0",
-        "coverage": "1 page · 1 incomplete page",
-        "notices": [
-          "Page 1 contains graphics, forms or annotations whose content is not fully extracted.",
-          "Page 1 has no usable selectable text."
-        ],
-        "units": [],
-        "truncated": false,
-        "metadataTruncated": false
-      }
-    },
     "24ea9bd2a358fecff860360507d5154d48cfcf0b98029dbb0b00844284185e65": {
       "state": "ready",
       "selection": {
@@ -42243,11 +42274,11 @@ export const sourceDetails: Record<string, Record<string, import("./bindings.gen
       "canExtract": false,
       "history": [
         {
-          "receipt": "912683ba973d8a7dad3a2f816a894062fb71ce9f8849a1cf552710e152f7c8d6",
+          "receipt": "397ea9a47da14fea1c668b6c5cef3bd76153e9d75f11e5325e3ac99c57eb2c0b",
           "sha256": "21e13f272aa411e23c6f657028c2db3430c348984ebfa28c8e153256da4f7fec",
           "receivedAt": "2026-10-27T09:30:00Z",
           "sequence": 9,
-          "textVersion": "c97fc6223c0729812277e8cd0f37c06726a1785fe35d314826bb28b7e1afcc34",
+          "textVersion": "5d5656e95a7ddb14a293284484e958bff3f0d016bf1dcd706532ce4aff9796d6",
           "extractionAttempted": true
         },
         {
@@ -42283,11 +42314,11 @@ export const sourceDetails: Record<string, Record<string, import("./bindings.gen
       "canExtract": false,
       "history": [
         {
-          "receipt": "15dcf71c16b5ada7a2cead0bbc820ced972768b840cc3316006942e59f2fb7da",
+          "receipt": "be46e559eaa019b3d2dacd4cd192f7cfa4d0b4bedecd3edbe74641ee5e6bbf79",
           "sha256": "e720b691970fa9a715e359024470234ecd6fc3ee795bd3732aef976b8666a02b",
           "receivedAt": "2026-10-27T09:30:00Z",
           "sequence": 12,
-          "textVersion": "4df32e93c3dead874c9805b8a9d2404e04b5d5918af63a19ce55d41f24da58c7",
+          "textVersion": "46a5ceb31a76b7722394cfb3fa84a342de7b2d268869542a638baf5881ea18b7",
           "extractionAttempted": true
         },
         {
@@ -42302,19 +42333,19 @@ export const sourceDetails: Record<string, Record<string, import("./bindings.gen
       "nextHistory": null,
       "preview": null
     },
-    "352d119d1c4fa5d845b91e81aa8b09605fbcb8133eac3f4518974b2963aae4aa": {
+    "3763dad8d6a0a02f5d76d9c39378659366bc4bdb6748b3a3a3d077f676404b7b": {
       "state": "ready",
       "selection": {
-        "path": "docs/reference/partial.pdf",
-        "receipt": "352d119d1c4fa5d845b91e81aa8b09605fbcb8133eac3f4518974b2963aae4aa",
+        "path": "docs/reference/word.docx",
+        "receipt": "3763dad8d6a0a02f5d76d9c39378659366bc4bdb6748b3a3a3d077f676404b7b",
         "inventoryHead": "ef6b8a987c30e3f3d6730ac99d546c044e8a0dc692ffa489ed7ffd614cec8366"
       },
       "version": {
-        "receipt": "352d119d1c4fa5d845b91e81aa8b09605fbcb8133eac3f4518974b2963aae4aa",
-        "sha256": "cbb6d526f150326b6549e5ff09d25cf6c9759176758b729e1a1fa2fef423975c",
+        "receipt": "3763dad8d6a0a02f5d76d9c39378659366bc4bdb6748b3a3a3d077f676404b7b",
+        "sha256": "ec5d6a16c466d670b325c1cf2a39c19b9dc2ed98b433f4ab513fa7aa666c99c3",
         "receivedAt": "2026-10-27T09:30:00Z",
-        "sequence": 11,
-        "textVersion": "2bef3017a0ea59796cbbc6df237ddbd913683364cb7df3c09089f66f79ec4b10",
+        "sequence": 10,
+        "textVersion": "a9825a4bd85b50d72cdc6f1eb5801304fcb528414e119ff1157c243874718491",
         "extractionAttempted": true
       },
       "observedPresent": true,
@@ -42323,36 +42354,104 @@ export const sourceDetails: Record<string, Record<string, import("./bindings.gen
       "canExtract": false,
       "history": [
         {
-          "receipt": "352d119d1c4fa5d845b91e81aa8b09605fbcb8133eac3f4518974b2963aae4aa",
-          "sha256": "cbb6d526f150326b6549e5ff09d25cf6c9759176758b729e1a1fa2fef423975c",
+          "receipt": "3763dad8d6a0a02f5d76d9c39378659366bc4bdb6748b3a3a3d077f676404b7b",
+          "sha256": "ec5d6a16c466d670b325c1cf2a39c19b9dc2ed98b433f4ab513fa7aa666c99c3",
           "receivedAt": "2026-10-27T09:30:00Z",
-          "sequence": 11,
-          "textVersion": "2bef3017a0ea59796cbbc6df237ddbd913683364cb7df3c09089f66f79ec4b10",
+          "sequence": 10,
+          "textVersion": "a9825a4bd85b50d72cdc6f1eb5801304fcb528414e119ff1157c243874718491",
           "extractionAttempted": true
         },
         {
-          "receipt": "db7df4747c35332f23ce06ca70b94610e3d01a878f74cd3c879b5470688b872b",
-          "sha256": "cbb6d526f150326b6549e5ff09d25cf6c9759176758b729e1a1fa2fef423975c",
+          "receipt": "ede0f9f9961da048ca44d28c104b202de22cc8d59ba108495d40b4ad03658c30",
+          "sha256": "ec5d6a16c466d670b325c1cf2a39c19b9dc2ed98b433f4ab513fa7aa666c99c3",
           "receivedAt": "2026-10-27T09:30:00Z",
-          "sequence": 5,
+          "sequence": 8,
           "textVersion": null,
           "extractionAttempted": false
         }
       ],
       "nextHistory": null,
       "preview": {
-        "status": "partial",
-        "version": "2bef3017a0ea59796cbbc6df237ddbd913683364cb7df3c09089f66f79ec4b10",
-        "extractor": "qboot-local-pdf qboot-extractor-v1/lopdf-0.47.0/zip-9.3.0/quick-xml-0.42.0",
-        "coverage": "1 page · 1 incomplete page",
-        "notices": [
-          "Page 1 contains graphics, forms or annotations whose content is not fully extracted."
+        "status": "ready",
+        "version": "a9825a4bd85b50d72cdc6f1eb5801304fcb528414e119ff1157c243874718491",
+        "extractor": "qboot-local-docx qboot-extractor-v1/lopdf-0.47.0/zip-9.3.0/quick-xml-0.42.0",
+        "coverage": "3 document parts · 0 incomplete parts",
+        "notices": [],
+        "units": [
+          {
+            "number": 1,
+            "anchor": "word/document.xml · paragraph 2",
+            "text": "Café & five steps. "
+          },
+          {
+            "number": 2,
+            "anchor": "word/footnotes.xml · paragraph 2",
+            "text": "Footnote requirement."
+          },
+          {
+            "number": 3,
+            "anchor": "word/header1.xml · paragraph 1",
+            "text": "Header context."
+          }
         ],
+        "truncated": false,
+        "metadataTruncated": false
+      }
+    },
+    "397ea9a47da14fea1c668b6c5cef3bd76153e9d75f11e5325e3ac99c57eb2c0b": {
+      "state": "ready",
+      "selection": {
+        "path": "docs/reference/reference.pdf",
+        "receipt": "397ea9a47da14fea1c668b6c5cef3bd76153e9d75f11e5325e3ac99c57eb2c0b",
+        "inventoryHead": "ef6b8a987c30e3f3d6730ac99d546c044e8a0dc692ffa489ed7ffd614cec8366"
+      },
+      "version": {
+        "receipt": "397ea9a47da14fea1c668b6c5cef3bd76153e9d75f11e5325e3ac99c57eb2c0b",
+        "sha256": "21e13f272aa411e23c6f657028c2db3430c348984ebfa28c8e153256da4f7fec",
+        "receivedAt": "2026-10-27T09:30:00Z",
+        "sequence": 9,
+        "textVersion": "5d5656e95a7ddb14a293284484e958bff3f0d016bf1dcd706532ce4aff9796d6",
+        "extractionAttempted": true
+      },
+      "observedPresent": true,
+      "managedCurrent": false,
+      "selectedIsObserved": true,
+      "canExtract": false,
+      "history": [
+        {
+          "receipt": "397ea9a47da14fea1c668b6c5cef3bd76153e9d75f11e5325e3ac99c57eb2c0b",
+          "sha256": "21e13f272aa411e23c6f657028c2db3430c348984ebfa28c8e153256da4f7fec",
+          "receivedAt": "2026-10-27T09:30:00Z",
+          "sequence": 9,
+          "textVersion": "5d5656e95a7ddb14a293284484e958bff3f0d016bf1dcd706532ce4aff9796d6",
+          "extractionAttempted": true
+        },
+        {
+          "receipt": "24ea9bd2a358fecff860360507d5154d48cfcf0b98029dbb0b00844284185e65",
+          "sha256": "21e13f272aa411e23c6f657028c2db3430c348984ebfa28c8e153256da4f7fec",
+          "receivedAt": "2026-10-27T09:30:00Z",
+          "sequence": 6,
+          "textVersion": null,
+          "extractionAttempted": false
+        }
+      ],
+      "nextHistory": null,
+      "preview": {
+        "status": "ready",
+        "version": "5d5656e95a7ddb14a293284484e958bff3f0d016bf1dcd706532ce4aff9796d6",
+        "extractor": "qboot-local-pdf qboot-extractor-v1/lopdf-0.47.0/zip-9.3.0/quick-xml-0.42.0",
+        "coverage": "2 pages · 0 incomplete pages",
+        "notices": [],
         "units": [
           {
             "number": 1,
             "anchor": "Page 1 · segment 1",
-            "text": "\n\nSelectable requirement.\n"
+            "text": "\nOnboarding checklist\nCafé users have five steps.\nEach step begins Pending.\nExtraction fixture - page 1\n"
+          },
+          {
+            "number": 2,
+            "anchor": "Page 2 · segment 1",
+            "text": "\nReset behaviour\nReset restores all five steps to Pending.\nReview code: Ω-42.\nExtraction fixture - page 2\n"
           }
         ],
         "truncated": false,
@@ -42510,19 +42609,19 @@ export const sourceDetails: Record<string, Record<string, import("./bindings.gen
         "metadataTruncated": false
       }
     },
-    "912683ba973d8a7dad3a2f816a894062fb71ce9f8849a1cf552710e152f7c8d6": {
+    "b0961579b9b36ecdba7bb9f0cec2eb1930bd6e8215dc1f3197f097198d864eb4": {
       "state": "ready",
       "selection": {
-        "path": "docs/reference/reference.pdf",
-        "receipt": "912683ba973d8a7dad3a2f816a894062fb71ce9f8849a1cf552710e152f7c8d6",
+        "path": "docs/reference/partial.pdf",
+        "receipt": "b0961579b9b36ecdba7bb9f0cec2eb1930bd6e8215dc1f3197f097198d864eb4",
         "inventoryHead": "ef6b8a987c30e3f3d6730ac99d546c044e8a0dc692ffa489ed7ffd614cec8366"
       },
       "version": {
-        "receipt": "912683ba973d8a7dad3a2f816a894062fb71ce9f8849a1cf552710e152f7c8d6",
-        "sha256": "21e13f272aa411e23c6f657028c2db3430c348984ebfa28c8e153256da4f7fec",
+        "receipt": "b0961579b9b36ecdba7bb9f0cec2eb1930bd6e8215dc1f3197f097198d864eb4",
+        "sha256": "cbb6d526f150326b6549e5ff09d25cf6c9759176758b729e1a1fa2fef423975c",
         "receivedAt": "2026-10-27T09:30:00Z",
-        "sequence": 9,
-        "textVersion": "c97fc6223c0729812277e8cd0f37c06726a1785fe35d314826bb28b7e1afcc34",
+        "sequence": 11,
+        "textVersion": "e1f763876922ce65f99d574cf63f7edd3bb1c9399410f0e3818deb9d45cc62a2",
         "extractionAttempted": true
       },
       "observedPresent": true,
@@ -42531,41 +42630,90 @@ export const sourceDetails: Record<string, Record<string, import("./bindings.gen
       "canExtract": false,
       "history": [
         {
-          "receipt": "912683ba973d8a7dad3a2f816a894062fb71ce9f8849a1cf552710e152f7c8d6",
-          "sha256": "21e13f272aa411e23c6f657028c2db3430c348984ebfa28c8e153256da4f7fec",
+          "receipt": "b0961579b9b36ecdba7bb9f0cec2eb1930bd6e8215dc1f3197f097198d864eb4",
+          "sha256": "cbb6d526f150326b6549e5ff09d25cf6c9759176758b729e1a1fa2fef423975c",
           "receivedAt": "2026-10-27T09:30:00Z",
-          "sequence": 9,
-          "textVersion": "c97fc6223c0729812277e8cd0f37c06726a1785fe35d314826bb28b7e1afcc34",
+          "sequence": 11,
+          "textVersion": "e1f763876922ce65f99d574cf63f7edd3bb1c9399410f0e3818deb9d45cc62a2",
           "extractionAttempted": true
         },
         {
-          "receipt": "24ea9bd2a358fecff860360507d5154d48cfcf0b98029dbb0b00844284185e65",
-          "sha256": "21e13f272aa411e23c6f657028c2db3430c348984ebfa28c8e153256da4f7fec",
+          "receipt": "db7df4747c35332f23ce06ca70b94610e3d01a878f74cd3c879b5470688b872b",
+          "sha256": "cbb6d526f150326b6549e5ff09d25cf6c9759176758b729e1a1fa2fef423975c",
           "receivedAt": "2026-10-27T09:30:00Z",
-          "sequence": 6,
+          "sequence": 5,
           "textVersion": null,
           "extractionAttempted": false
         }
       ],
       "nextHistory": null,
       "preview": {
-        "status": "ready",
-        "version": "c97fc6223c0729812277e8cd0f37c06726a1785fe35d314826bb28b7e1afcc34",
+        "status": "partial",
+        "version": "e1f763876922ce65f99d574cf63f7edd3bb1c9399410f0e3818deb9d45cc62a2",
         "extractor": "qboot-local-pdf qboot-extractor-v1/lopdf-0.47.0/zip-9.3.0/quick-xml-0.42.0",
-        "coverage": "2 pages · 0 incomplete pages",
-        "notices": [],
+        "coverage": "1 page · 1 incomplete page",
+        "notices": [
+          "Page 1 contains graphics, forms or annotations whose content is not fully extracted."
+        ],
         "units": [
           {
             "number": 1,
             "anchor": "Page 1 · segment 1",
-            "text": "\nOnboarding checklist\nCafé users have five steps.\nEach step begins Pending.\nExtraction fixture - page 1\n"
-          },
-          {
-            "number": 2,
-            "anchor": "Page 2 · segment 1",
-            "text": "\nReset behaviour\nReset restores all five steps to Pending.\nReview code: Ω-42.\nExtraction fixture - page 2\n"
+            "text": "\n\nSelectable requirement.\n"
           }
         ],
+        "truncated": false,
+        "metadataTruncated": false
+      }
+    },
+    "be46e559eaa019b3d2dacd4cd192f7cfa4d0b4bedecd3edbe74641ee5e6bbf79": {
+      "state": "ready",
+      "selection": {
+        "path": "docs/reference/scan.pdf",
+        "receipt": "be46e559eaa019b3d2dacd4cd192f7cfa4d0b4bedecd3edbe74641ee5e6bbf79",
+        "inventoryHead": "ef6b8a987c30e3f3d6730ac99d546c044e8a0dc692ffa489ed7ffd614cec8366"
+      },
+      "version": {
+        "receipt": "be46e559eaa019b3d2dacd4cd192f7cfa4d0b4bedecd3edbe74641ee5e6bbf79",
+        "sha256": "e720b691970fa9a715e359024470234ecd6fc3ee795bd3732aef976b8666a02b",
+        "receivedAt": "2026-10-27T09:30:00Z",
+        "sequence": 12,
+        "textVersion": "46a5ceb31a76b7722394cfb3fa84a342de7b2d268869542a638baf5881ea18b7",
+        "extractionAttempted": true
+      },
+      "observedPresent": true,
+      "managedCurrent": false,
+      "selectedIsObserved": true,
+      "canExtract": false,
+      "history": [
+        {
+          "receipt": "be46e559eaa019b3d2dacd4cd192f7cfa4d0b4bedecd3edbe74641ee5e6bbf79",
+          "sha256": "e720b691970fa9a715e359024470234ecd6fc3ee795bd3732aef976b8666a02b",
+          "receivedAt": "2026-10-27T09:30:00Z",
+          "sequence": 12,
+          "textVersion": "46a5ceb31a76b7722394cfb3fa84a342de7b2d268869542a638baf5881ea18b7",
+          "extractionAttempted": true
+        },
+        {
+          "receipt": "2b799bba9b7b65ad651ffa073bef3f6f74c99124a7be3415b9f81d0735d01ff7",
+          "sha256": "e720b691970fa9a715e359024470234ecd6fc3ee795bd3732aef976b8666a02b",
+          "receivedAt": "2026-10-27T09:30:00Z",
+          "sequence": 7,
+          "textVersion": null,
+          "extractionAttempted": false
+        }
+      ],
+      "nextHistory": null,
+      "preview": {
+        "status": "extraction_needed",
+        "version": "46a5ceb31a76b7722394cfb3fa84a342de7b2d268869542a638baf5881ea18b7",
+        "extractor": "qboot-local-pdf qboot-extractor-v1/lopdf-0.47.0/zip-9.3.0/quick-xml-0.42.0",
+        "coverage": "1 page · 1 incomplete page",
+        "notices": [
+          "Page 1 contains graphics, forms or annotations whose content is not fully extracted.",
+          "Page 1 has no usable selectable text."
+        ],
+        "units": [],
         "truncated": false,
         "metadataTruncated": false
       }
@@ -42591,11 +42739,11 @@ export const sourceDetails: Record<string, Record<string, import("./bindings.gen
       "canExtract": false,
       "history": [
         {
-          "receipt": "352d119d1c4fa5d845b91e81aa8b09605fbcb8133eac3f4518974b2963aae4aa",
+          "receipt": "b0961579b9b36ecdba7bb9f0cec2eb1930bd6e8215dc1f3197f097198d864eb4",
           "sha256": "cbb6d526f150326b6549e5ff09d25cf6c9759176758b729e1a1fa2fef423975c",
           "receivedAt": "2026-10-27T09:30:00Z",
           "sequence": 11,
-          "textVersion": "2bef3017a0ea59796cbbc6df237ddbd913683364cb7df3c09089f66f79ec4b10",
+          "textVersion": "e1f763876922ce65f99d574cf63f7edd3bb1c9399410f0e3818deb9d45cc62a2",
           "extractionAttempted": true
         },
         {
@@ -42609,71 +42757,6 @@ export const sourceDetails: Record<string, Record<string, import("./bindings.gen
       ],
       "nextHistory": null,
       "preview": null
-    },
-    "dc134e1bad5022b3f39d298fdad6b42e0b7f528c749a292791e7356a9e6f67a7": {
-      "state": "ready",
-      "selection": {
-        "path": "docs/reference/word.docx",
-        "receipt": "dc134e1bad5022b3f39d298fdad6b42e0b7f528c749a292791e7356a9e6f67a7",
-        "inventoryHead": "ef6b8a987c30e3f3d6730ac99d546c044e8a0dc692ffa489ed7ffd614cec8366"
-      },
-      "version": {
-        "receipt": "dc134e1bad5022b3f39d298fdad6b42e0b7f528c749a292791e7356a9e6f67a7",
-        "sha256": "ec5d6a16c466d670b325c1cf2a39c19b9dc2ed98b433f4ab513fa7aa666c99c3",
-        "receivedAt": "2026-10-27T09:30:00Z",
-        "sequence": 10,
-        "textVersion": "319c7d91f275f368505419152763cf2eb6027bd58504726f003cdfd85a9c7830",
-        "extractionAttempted": true
-      },
-      "observedPresent": true,
-      "managedCurrent": false,
-      "selectedIsObserved": true,
-      "canExtract": false,
-      "history": [
-        {
-          "receipt": "dc134e1bad5022b3f39d298fdad6b42e0b7f528c749a292791e7356a9e6f67a7",
-          "sha256": "ec5d6a16c466d670b325c1cf2a39c19b9dc2ed98b433f4ab513fa7aa666c99c3",
-          "receivedAt": "2026-10-27T09:30:00Z",
-          "sequence": 10,
-          "textVersion": "319c7d91f275f368505419152763cf2eb6027bd58504726f003cdfd85a9c7830",
-          "extractionAttempted": true
-        },
-        {
-          "receipt": "ede0f9f9961da048ca44d28c104b202de22cc8d59ba108495d40b4ad03658c30",
-          "sha256": "ec5d6a16c466d670b325c1cf2a39c19b9dc2ed98b433f4ab513fa7aa666c99c3",
-          "receivedAt": "2026-10-27T09:30:00Z",
-          "sequence": 8,
-          "textVersion": null,
-          "extractionAttempted": false
-        }
-      ],
-      "nextHistory": null,
-      "preview": {
-        "status": "ready",
-        "version": "319c7d91f275f368505419152763cf2eb6027bd58504726f003cdfd85a9c7830",
-        "extractor": "qboot-local-docx qboot-extractor-v1/lopdf-0.47.0/zip-9.3.0/quick-xml-0.42.0",
-        "coverage": "3 document parts · 0 incomplete parts",
-        "notices": [],
-        "units": [
-          {
-            "number": 1,
-            "anchor": "word/document.xml · paragraph 2",
-            "text": "Café & five steps. "
-          },
-          {
-            "number": 2,
-            "anchor": "word/footnotes.xml · paragraph 2",
-            "text": "Footnote requirement."
-          },
-          {
-            "number": 3,
-            "anchor": "word/header1.xml · paragraph 1",
-            "text": "Header context."
-          }
-        ],
-        "truncated": false,
-        "metadataTruncated": false
-      }
     },
     "ede0f9f9961da048ca44d28c104b202de22cc8d59ba108495d40b4ad03658c30": {
       "state": "ready",
@@ -42696,11 +42779,11 @@ export const sourceDetails: Record<string, Record<string, import("./bindings.gen
       "canExtract": false,
       "history": [
         {
-          "receipt": "dc134e1bad5022b3f39d298fdad6b42e0b7f528c749a292791e7356a9e6f67a7",
+          "receipt": "3763dad8d6a0a02f5d76d9c39378659366bc4bdb6748b3a3a3d077f676404b7b",
           "sha256": "ec5d6a16c466d670b325c1cf2a39c19b9dc2ed98b433f4ab513fa7aa666c99c3",
           "receivedAt": "2026-10-27T09:30:00Z",
           "sequence": 10,
-          "textVersion": "319c7d91f275f368505419152763cf2eb6027bd58504726f003cdfd85a9c7830",
+          "textVersion": "a9825a4bd85b50d72cdc6f1eb5801304fcb528414e119ff1157c243874718491",
           "extractionAttempted": true
         },
         {
@@ -42974,6 +43057,10 @@ export const sourceProjects: Record<string, import("./bindings.gen").ProjectView
         },
         {
           "role": "assurance-guard-reviewer",
+          "customised": false
+        },
+        {
+          "role": "assurance-guard-scope-reviewer",
           "customised": false
         },
         {
@@ -43353,6 +43440,10 @@ export const sourceProjects: Record<string, import("./bindings.gen").ProjectView
           "customised": false
         },
         {
+          "role": "assurance-guard-scope-reviewer",
+          "customised": false
+        },
+        {
           "role": "assurance-planner",
           "customised": false
         },
@@ -43729,6 +43820,10 @@ export const sourceProjects: Record<string, import("./bindings.gen").ProjectView
           "customised": false
         },
         {
+          "role": "assurance-guard-scope-reviewer",
+          "customised": false
+        },
+        {
           "role": "assurance-planner",
           "customised": false
         },
@@ -44099,6 +44194,10 @@ export const sourceProjects: Record<string, import("./bindings.gen").ProjectView
           "customised": false
         },
         {
+          "role": "assurance-guard-scope-reviewer",
+          "customised": false
+        },
+        {
           "role": "assurance-planner",
           "customised": false
         },
@@ -44466,6 +44565,10 @@ export const sourceProjects: Record<string, import("./bindings.gen").ProjectView
         },
         {
           "role": "assurance-guard-reviewer",
+          "customised": false
+        },
+        {
+          "role": "assurance-guard-scope-reviewer",
           "customised": false
         },
         {
@@ -44845,6 +44948,10 @@ export const sourceProjects: Record<string, import("./bindings.gen").ProjectView
           "customised": false
         },
         {
+          "role": "assurance-guard-scope-reviewer",
+          "customised": false
+        },
+        {
           "role": "assurance-planner",
           "customised": false
         },
@@ -45218,6 +45325,10 @@ export const sourceProjects: Record<string, import("./bindings.gen").ProjectView
         },
         {
           "role": "assurance-guard-reviewer",
+          "customised": false
+        },
+        {
+          "role": "assurance-guard-scope-reviewer",
           "customised": false
         },
         {
@@ -45597,6 +45708,10 @@ export const sourceProjects: Record<string, import("./bindings.gen").ProjectView
           "customised": false
         },
         {
+          "role": "assurance-guard-scope-reviewer",
+          "customised": false
+        },
+        {
           "role": "assurance-planner",
           "customised": false
         },
@@ -45967,6 +46082,10 @@ export const sourceProjects: Record<string, import("./bindings.gen").ProjectView
           "customised": false
         },
         {
+          "role": "assurance-guard-scope-reviewer",
+          "customised": false
+        },
+        {
           "role": "assurance-planner",
           "customised": false
         },
@@ -46334,6 +46453,10 @@ export const sourceProjects: Record<string, import("./bindings.gen").ProjectView
         },
         {
           "role": "assurance-guard-reviewer",
+          "customised": false
+        },
+        {
+          "role": "assurance-guard-scope-reviewer",
           "customised": false
         },
         {
@@ -46710,6 +46833,10 @@ export const sourceProjects: Record<string, import("./bindings.gen").ProjectView
         },
         {
           "role": "assurance-guard-reviewer",
+          "customised": false
+        },
+        {
+          "role": "assurance-guard-scope-reviewer",
           "customised": false
         },
         {

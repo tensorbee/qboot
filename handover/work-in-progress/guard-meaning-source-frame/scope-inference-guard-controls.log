@@ -1,0 +1,34 @@
+   Compiling qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 5.22s
+     Running tests/feature_assurance_classifications.rs (target/debug/deps/feature_assurance_classifications-bc8ed3e7f2db5415)
+
+running 15 tests
+test guard_producer::guard_review_scopes_require_frozen_sources_without_execution_authority ... ok
+test guard_focus::complete_assurance_budget_uses_compact_json_without_losing_guard_sources ... ok
+test guard_budget::one_guard_keeps_complete_classification_inputs_within_each_request_limit ... ok
+test classification_request_budget::actual_guard_classification_candidate_fits_every_complete_blind_review ... ok
+test guard_applicability_contract::guard_relevance_binds_the_selected_definition_sources_and_status has been running for over 60 seconds
+test guard_budget::held_guard_focus_obeys_its_own_bound_and_refuses_byte_or_mode_rebasing has been running for over 60 seconds
+test guard_focus::inspection_keeps_the_whole_guard_and_task_without_model_or_writes has been running for over 60 seconds
+test guard_producer::complete_invalid_guard_review_retry_stops_before_http_without_truncation has been running for over 60 seconds
+test guard_producer::guard_meaning_uncertainty_cannot_pass_empty_blind_reviews has been running for over 60 seconds
+test guard_producer::guard_source_mode_changes_during_author_critic_or_meaning_stop_publication has been running for over 60 seconds
+test guard_producer::one_guard_proposal_has_complete_sources_blind_reviews_and_field_meanings has been running for over 60 seconds
+test guard_producer::retained_guard_records_reject_rehashed_meaning_source_and_call_substitutions has been running for over 60 seconds
+test guard_producer::uncertain_guard_question_has_separate_option_and_prose_reviews_without_an_answer has been running for over 60 seconds
+test guard_source_view::guard_meanings_use_exact_original_source_frames_with_separate_versions has been running for over 60 seconds
+test guard_source_view::guard_scope_fact_is_compared_to_wrong_proposed_enum_without_model_verdict has been running for over 60 seconds
+test guard_applicability_contract::guard_relevance_binds_the_selected_definition_sources_and_status ... ok
+test guard_budget::held_guard_focus_obeys_its_own_bound_and_refuses_byte_or_mode_rebasing ... ok
+test guard_producer::complete_invalid_guard_review_retry_stops_before_http_without_truncation ... ok
+test guard_producer::guard_meaning_uncertainty_cannot_pass_empty_blind_reviews ... ok
+test guard_producer::one_guard_proposal_has_complete_sources_blind_reviews_and_field_meanings ... ok
+test guard_source_view::guard_scope_fact_is_compared_to_wrong_proposed_enum_without_model_verdict ... ok
+test guard_source_view::guard_meanings_use_exact_original_source_frames_with_separate_versions ... ok
+test guard_producer::uncertain_guard_question_has_separate_option_and_prose_reviews_without_an_answer ... ok
+test guard_producer::retained_guard_records_reject_rehashed_meaning_source_and_call_substitutions ... ok
+test guard_producer::guard_source_mode_changes_during_author_critic_or_meaning_stop_publication ... ok
+test guard_focus::inspection_keeps_the_whole_guard_and_task_without_model_or_writes ... ok
+
+test result: ok. 15 passed; 0 failed; 0 ignored; 0 measured; 42 filtered out; finished in 205.17s
+

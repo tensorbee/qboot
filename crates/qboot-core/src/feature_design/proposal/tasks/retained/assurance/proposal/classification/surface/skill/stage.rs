@@ -62,6 +62,9 @@ impl SkillApplicabilityInputs<'_, '_, '_, '_, '_, '_, '_, '_> {
         mandatory(&mut prompt);
         Ok(review::applicability_meaning::Config {
             stage: review::applicability_meaning::Stage::Skill,
+            input_view: None,
+            scope_prompt: None,
+            source_evidence: None,
             prompt,
             check: Box::new(move |value| {
                 let mut issues = Vec::new();

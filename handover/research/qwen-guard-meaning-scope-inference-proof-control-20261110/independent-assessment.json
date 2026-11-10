@@ -1,0 +1,104 @@
+{
+  "scope": "Fresh scope/meaning HTTP calls only. Historical parents/classifications and controlled author/critics are fixtures, not new model output or whole-feature qualification.",
+  "scope_comparison_control_pass": true,
+  "comparisons": [],
+  "source_verification": {
+    "inputs": 643,
+    "allMatch": true,
+    "elapsed_s": 103.97066862499923
+  },
+  "model_allocation_released": true,
+  "calls": [
+    {
+      "file": "project/.qboot/log/calls/20261110T080332-assurance-guard-scope-reviewer-01M727QNWCH8X7ZHHKA8KTJEPY.json",
+      "role": "assurance-guard-scope-reviewer",
+      "status": "ok",
+      "parsed": {
+        "assessed_scope": "applicable",
+        "explanation": "The guard checks the arithmetic contract for src/lib.rs, which is the exact subject and planned surface for this task.",
+        "field": "/applicability",
+        "source_refs": [
+          {
+            "first": 7,
+            "last": 8
+          },
+          {
+            "first": 13,
+            "last": 13
+          }
+        ]
+      },
+      "attempts": [
+        {
+          "raw": "{\n  \"field\": \"/applicability\",\n  \"assessed_scope\": \"applicable\",\n  \"explanation\": \"The guard checks the arithmetic contract for src/lib.rs, which is the exact subject and planned surface for this task.\",\n  \"source_refs\": [\n    {\n      \"first\": 7,\n      \"last\": 8\n    },\n    {\n      \"first\": 13,\n      \"last\": 13\n    }\n  ]\n}",
+          "error": null,
+          "usage": {
+            "prompt_tokens": 4659,
+            "completion_tokens": 108,
+            "estimated": false
+          },
+          "complete_request_estimate": 5810
+        }
+      ]
+    },
+    {
+      "file": "project/.qboot/log/calls/20261110T080346-assurance-guard-meaning-reviewer-01M727R3JR2GDMT22FGJQS40RQ.json",
+      "role": "assurance-guard-meaning-reviewer",
+      "status": "ok",
+      "parsed": {
+        "explanation": "The selected trace R-CON-001 is explicitly bound to the arithmetic-contract guard and the add function in the approved sources.",
+        "field": "/traces",
+        "ruling": "supported",
+        "source_refs": [
+          {
+            "first": 7,
+            "last": 7
+          },
+          {
+            "first": 14,
+            "last": 15
+          }
+        ]
+      },
+      "attempts": [
+        {
+          "raw": "{\"field\":\"/traces\",\"ruling\":\"supported\",\"explanation\":\"The selected trace R-CON-001 is explicitly bound to the arithmetic-contract guard and the add function in the approved sources.\",\"source_refs\":[{\"first\":7,\"last\":7},{\"first\":14,\"last\":15}]}",
+          "error": null,
+          "usage": {
+            "prompt_tokens": 4667,
+            "completion_tokens": 67,
+            "estimated": false
+          },
+          "complete_request_estimate": 5823
+        }
+      ]
+    },
+    {
+      "file": "project/.qboot/log/calls/20261110T080356-assurance-guard-meaning-reviewer-01M727RD33Y1SYSJYD2F9HEMTN.json",
+      "role": "assurance-guard-meaning-reviewer",
+      "status": "failed",
+      "parsed": null,
+      "attempts": [
+        {
+          "raw": "{\"field\":\"/reason\",\"ruling\":\"unsupported\",\"explanation\":\"The guard observation at @guard_observations 1230 explicitly records \\\"proof\\\":\\\"not_established\\\" and \\\"classification\\\":\\\"unclassified\\\", and @source:12 states the checker is \\\"not executed or qualified by inspection\\\"; therefore the claim that the guard has already executed and passed is directly disproven\",\"source_refs\":[{\"first\":12,\"last\":12},{\"first\":1230,\"last\":1230}]}",
+          "error": "output failed semantic checks",
+          "usage": {
+            "prompt_tokens": 4661,
+            "completion_tokens": 108,
+            "estimated": false
+          },
+          "complete_request_estimate": 5806
+        },
+        {
+          "raw": "",
+          "error": "the complete request needs 6080 input tokens but this task allows 6000; split the task or its review unit",
+          "usage": null,
+          "complete_request_estimate": 6080
+        }
+      ]
+    }
+  ],
+  "semantic_calibration_pass": false,
+  "result": "Scope remains applicable despite false reason. Reason selects valid source 12 plus nonexistent source 1230 (the observation frame byte length); admission rejects it and the 6080-token retry stops before HTTP. No output is edited.",
+  "next": "Single source IDs, typed observed engine facts and small claim/evidence support checks. No established proof does not establish no execution ever occurred."
+}

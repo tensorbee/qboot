@@ -1,0 +1,17 @@
+[
+  {
+    "step": "format",
+    "exit": 0,
+    "elapsed_s": 0.7294744579994585
+  },
+  {
+    "step": "bindings-check",
+    "exit": 0,
+    "elapsed_s": 83.0841882500099
+  },
+  {
+    "step": "workspace-strict-lint",
+    "exit": -2,
+    "elapsed_s": 655.0691349580011
+  }
+]

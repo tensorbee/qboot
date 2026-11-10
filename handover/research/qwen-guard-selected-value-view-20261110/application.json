@@ -1,0 +1,9 @@
+{
+  "path": "crates/qboot-core/src/review/applicability_meaning/guard_view.rs",
+  "original_sha256": "9b52f06f7bc65fc7f9eb27249ba4f47c6df63a2449b945798e8077ec50d9d7c9",
+  "raw_candidate_sha256": "04522d57e908b8283354d9ffef52cfb53bf55ffacea7128bd6ad4d1be9f39555",
+  "source_sha256": "04522d57e908b8283354d9ffef52cfb53bf55ffacea7128bd6ad4d1be9f39555",
+  "frozen_tests_unchanged": true,
+  "manual_code_repair": false,
+  "qualification": "pending compiler and frozen consumers"
+}

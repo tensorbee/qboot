@@ -1,0 +1,8 @@
+{
+  "removed_annotation": {
+    "title": "Guard field meaning with engine-owned original-source spans"
+  },
+  "all_validation_keywords_unchanged": true,
+  "asset_spec_bytes_identical": true,
+  "comparison_archive": "handover/research/qwen-guard-meaning-source-refs-proof-control-20261110/source-overrides.tar.gz"
+}

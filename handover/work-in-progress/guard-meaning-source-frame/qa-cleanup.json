@@ -1,0 +1,7 @@
+{
+  "path": "/private/tmp/qboot-guard-meaning-qa-lnepphom",
+  "removed": true,
+  "ordinary_file_bytes": 26234526,
+  "physical_reclaim": "unmeasured",
+  "other_Docker_volumes_and_active_worktree": "preserved; no confirmed obsolete qboot candidates in recorded inventory"
+}

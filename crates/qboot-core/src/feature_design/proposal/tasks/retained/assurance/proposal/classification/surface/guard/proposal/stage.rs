@@ -64,13 +64,33 @@ impl GuardApplicabilityInputs<'_, '_, '_, '_, '_, '_, '_, '_> {
         prompt.require_review_inputs();
         prompt.require_review_artifact();
         mandatory(&mut prompt);
+        let stage = review::applicability_meaning::Stage::Guard;
+        let mut scope_prompt =
+            Prompt::load(&self.project().root, stage.role_for("/applicability"))?;
+        if scope_prompt.role != stage.role_for("/applicability")
+            || scope_prompt.schema.as_deref() != Some(stage.schema_for("/applicability"))
+        {
+            return Err(fail("Scope assessment requires its fixed role/schema."));
+        }
+        scope_prompt.require_review_inputs();
+        scope_prompt.require_review_artifact();
+        mandatory(&mut scope_prompt);
         Ok(review::applicability_meaning::Config {
             stage: review::applicability_meaning::Stage::Guard,
+            input_view: Some(self.review_inputs_for_meaning()?),
+            scope_prompt: Some(scope_prompt),
+            source_evidence: Some(Box::new(move |value| {
+                super::source_view::resolve(&self.model_inputs, value)
+            })),
             prompt,
             check: Box::new(move |value| {
                 let mut issues = Vec::new();
-                self.assurance()
-                    .citations(array(value, "citations"), "/citations", &mut issues);
+                match super::source_view::resolve(&self.model_inputs, value) {
+                    Ok(rows) => self
+                        .assurance()
+                        .citations(&rows, "/source_refs", &mut issues),
+                    Err(error) => issues.push(issue("/source_refs", error)),
+                }
                 issues
             }),
         })
@@ -78,7 +98,7 @@ impl GuardApplicabilityInputs<'_, '_, '_, '_, '_, '_, '_, '_> {
     pub(super) fn review_inputs_for_meaning(&self) -> Result<String, CoreError> {
         let (author, _, _, _, _) = self.prompts()?;
         let slots = ReviewSlots {
-            inputs: self.model_inputs.to_string(),
+            inputs: super::source_view::render(&self.model_inputs).map_err(fail)?,
             ..Default::default()
         };
         Ok(context::inputs_observed_with(self.project(), &author, &self.params(), Some(&slots))?.0)
@@ -128,6 +148,14 @@ impl GuardApplicabilityInputs<'_, '_, '_, '_, '_, '_, '_, '_> {
                 context::declared_inputs(self.project(), prompt, &params)?,
             )?;
         }
+        let scope_prompt = meaning
+            .scope_prompt
+            .as_ref()
+            .ok_or_else(|| fail("Scope actor missing"))?;
+        context::merge_inputs(
+            &mut metadata,
+            context::declared_inputs(self.project(), scope_prompt, &params)?,
+        )?;
         self.require_current()?;
         publication::require_metadata(&self.project().root, &metadata)?;
         Ok(metadata)

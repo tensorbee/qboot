@@ -1,0 +1,24 @@
+   Compiling qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+   Compiling qboot-testkit v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-testkit)
+   Compiling qboot-model v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-model)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 2m 49s
+     Running tests/guard_meaning_refs.rs (target/debug/deps/guard_meaning_refs-8377c412e8e49530)
+
+running 1 test
+test guard_meaning_references_cannot_invent_source_identity_or_quotation ... FAILED
+
+failures:
+
+---- guard_meaning_references_cannot_invent_source_identity_or_quotation stdout ----
+
+thread 'guard_meaning_references_cannot_invent_source_identity_or_quotation' (16059126) panicked at crates/qboot-model/tests/guard_meaning_refs.rs:12:14:
+The closed Guard source-reference schema must be registered.
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    guard_meaning_references_cannot_invent_source_identity_or_quotation
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+error: test failed, to rerun pass `-p qboot-model --test guard_meaning_refs`

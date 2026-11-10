@@ -1,0 +1,79 @@
+[
+  {
+    "check": "selected-value-consumers",
+    "command": [
+      "cargo",
+      "test",
+      "-p",
+      "qboot-core",
+      "--lib",
+      "guard_view_tests::"
+    ],
+    "exit": 0,
+    "elapsed_s": 26.441994166991208
+  },
+  {
+    "check": "source-corpus",
+    "command": [
+      "cargo",
+      "test",
+      "-p",
+      "qboot-core",
+      "--lib",
+      "source_view::"
+    ],
+    "exit": 0,
+    "elapsed_s": 0.18711129200528376
+  },
+  {
+    "check": "all-model-controls",
+    "command": [
+      "cargo",
+      "test",
+      "-p",
+      "qboot-model"
+    ],
+    "exit": 0,
+    "elapsed_s": 163.25495787497493
+  },
+  {
+    "check": "legacy-assurance",
+    "command": [
+      "cargo",
+      "test",
+      "-p",
+      "qboot-core",
+      "--test",
+      "feature_assurance_proposals"
+    ],
+    "exit": 0,
+    "elapsed_s": 64.06773304200033
+  },
+  {
+    "check": "all-classification-controls",
+    "command": [
+      "cargo",
+      "test",
+      "-p",
+      "qboot-core",
+      "--test",
+      "feature_assurance_classifications"
+    ],
+    "exit": 0,
+    "elapsed_s": 580.6296030410158
+  },
+  {
+    "check": "strict-lint",
+    "command": [
+      "cargo",
+      "clippy",
+      "--workspace",
+      "--all-targets",
+      "--",
+      "-D",
+      "warnings"
+    ],
+    "exit": 101,
+    "elapsed_s": 179.1802916250017
+  }
+]

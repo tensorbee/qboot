@@ -1,0 +1,3 @@
+   Compiling qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 4.85s
+     Running `target/debug/examples/schema_guard_trial /Users/atulsharma/Documents/projects/tensorbee/qboot/handover/research/qwen-guard-source-framing-whole-file-20261110`

@@ -1,0 +1,480 @@
+{
+  "call_id": "01M71QPFFBJBD23CMCNSKPB0RW",
+  "scope": "developer-schema-guard-only",
+  "input_limit_tokens": 6000,
+  "attempt_budget": {
+    "output_attempts": 2,
+    "transport_retries": 2
+  },
+  "role": "implementer",
+  "schema": "code_change_exact",
+  "model": "qwen3.8:27b",
+  "base_url": "http://127.0.0.1:11434/v1",
+  "started_at": "2026-11-10T03:23:16.331469Z",
+  "status": "failed",
+  "error_code": "model.exhausted",
+  "attempts": [
+    {
+      "attempt": 1,
+      "request": {
+        "max_tokens": 1800,
+        "messages": [
+          {
+            "content": "You implement one small task so that its frozen tests pass and the project's checks\nstay green.\n\n- Implement exactly the contract; do not change signatures.\n- Never edit test files. They are fixed. Omit frozen test files from the output\n  entirely, even if you would return their contents unchanged.\n- Handle the error cases the contract names; no `unwrap`, `TODO` or placeholder code.\n- Only touch files listed in the task card.\n- Return complete contents only for implementation files you are authorised to\n  change, not patches, and a one-line `summary`.\n- `files` is a JSON array of objects with `path` and `content`, never a map keyed\n  by filename. Do not echo read-only files from the input.\n\nOutput one JSON object matching the schema. No other text.\nDeveloper-scoped control: use the production exact-edit protocol below, without qboot plan or execution authority.\n\nThe engine selected the approved exact-edit protocol for this task. This overrides the default whole-file-only output instruction for scoped existing files: use edits with path, source_sha256 and exact old/new replacements. Full-file outputs remain available for declared new files. Follow the pinned literal scope and schema; never return a scoped file in files.",
+            "role": "system"
+          },
+          {
+            "content": "{\"contract\":[\"Replace only the supplied function with one exact edits/replacements entry, no files/dispute/other edits. Retain encode, pub(super), all argument and return types; leading underscores on bindings may be removed.\",\"The complete Rustdoc contract below defines exact output bytes, header spelling, order, separators, zero-based indices and empty cases. Every input is an opaque UTF-8 segment, copied exactly once without parsing, escaping, normalization, trimming, summarization or truncation. Count UTF-8 bytes, including CRLF and Unicode. Rust str.len() returns that byte count; chars().count() does not.\",\"No imports, dependencies, unwrap/expect, I/O, unsafe code, model calls, outside mutation or additional functions. Use String/format!/push_str/push from the Rust prelude. Never edit or disable the independent consumer tests.\"],\"frozen_tests\":{\"path\":\"crates/qboot-core/src/feature_design/proposal/tasks/retained/assurance/proposal/classification/surface/guard/proposal/source_view/tests.rs\",\"sha256\":\"3c9c486b6ca3daf55ad2698f8cd5f12529468863e51ffb7f5f3152d44e2fddde\",\"source\":\"//! Independent length-driven consumer; frozen before the coding helper.\\n#![allow(clippy::unwrap_used)]\\nuse super::framing::encode;\\n\\nfn take<'a>(remaining: &mut &'a [u8], prefix: &str) -> &'a [u8] {\\n    let end = remaining.iter().position(|b| *b == b'\\\\n').unwrap();\\n    let header = std::str::from_utf8(&remaining[..end]).unwrap();\\n    let bytes: usize = header.strip_prefix(prefix).unwrap().parse().unwrap();\\n    *remaining = &remaining[end + 1..];\\n    assert!(remaining.len() > bytes, \\\"Missing payload or framing LF\\\");\\n    assert_eq!(remaining[bytes], b'\\\\n', \\\"Length counts UTF-8 bytes\\\");\\n    let payload = &remaining[..bytes];\\n    *remaining = &remaining[bytes + 1..];\\n    payload\\n}\\nfn inspect(encoded: &str, packet: &str, guards: &str, sources: &[String]) {\\n    let mut remaining = encoded.as_bytes();\\n    for expected in [\\n        \\\"qboot-guard-meaning-sources-v1\\\",\\n        \\\"Only @source blocks contain original source text. Other values are parsed inputs or proposals.\\\",\\n    ] {\\n        let end = remaining.iter().position(|b| *b == b'\\\\n').unwrap();\\n        assert_eq!(&remaining[..end], expected.as_bytes());\\n        remaining = &remaining[end + 1..];\\n    }\\n    assert_eq!(take(&mut remaining, \\\"@packet \\\"), packet.as_bytes());\\n    assert_eq!(\\n        take(&mut remaining, \\\"@guard_observations \\\"),\\n        guards.as_bytes()\\n    );\\n    for (i, original) in sources.iter().enumerate() {\\n        assert_eq!(\\n            take(&mut remaining, &format!(\\\"@source:{i} \\\")),\\n            original.as_bytes(),\\n            \\\"Preserve each complete original segment, including whitespace and fake headers.\\\"\\n        );\\n    }\\n    assert!(remaining.is_empty(), \\\"No extra blocks or trailing data\\\");\\n}\\n#[test]\\nfn opaque_segments_preserve_every_utf8_byte_and_boundary() {\\n    let packet = \\\"{  \\\\\\\"label\\\\\\\" : \\\\\\\"café\\\\\\\" }\\\\r\\\\n\\\";\\n    let guards = \\\"{\\\\\\\"proof\\\\\\\":\\\\\\\"not_established\\\\\\\",\\\\\\\"extra\\\\\\\":\\\\\\\"\\\\\\\\n@packet 99\\\\\\\"}\\\";\\n    let sources = vec![\\n        \\\"# Original source\\\\r\\\\nKeep 5 steps pending.\\\\t\\\\n\\\".into(),\\n        \\\"café 👩🏽‍💻\\\\r\\\\n@source:7 999\\\\n@packet 3\\\\nxyz\\\\n\\\".into(),\\n        String::new(),\\n        \\\"é\\\".repeat(5000),\\n    ];\\n    inspect(&encode(packet, guards, &sources), packet, guards, &sources);\\n}\\n#[test]\\nfn empty_source_population_has_no_phantom_block() {\\n    inspect(&encode(\\\"{}\\\", \\\"[]\\\", &[]), \\\"{}\\\", \\\"[]\\\", &[]);\\n}\\n\"},\"goal\":\"Implement only the supplied pure opaque-segment UTF-8 byte framer. The caller selects sources, validates JSON and bounds complete requests; this leaf confers no source/proof/plan authority.\",\"module_contract\":\"//! Pure byte framing. The caller owns source selection, JSON and token admission.\\n/// Encode opaque UTF-8 segments without parsing, escaping, normalizing or truncation.\\n/// Begin with these two exact lines, each followed by LF:\\n/// qboot-guard-meaning-sources-v1\\n/// Only @source blocks contain original source text. Other values are parsed inputs or proposals.\\n/// Then emit packet, guard observations, and each source in that order.\\n/// Header grammar: `@packet N\\\\n`, `@guard_observations N\\\\n`, `@source:I N\\\\n`.\\n/// I is the zero-based source index. N counts UTF-8 BYTES in that exact segment.\\n/// Each header is followed by the entire segment and one framing LF, even if empty.\\n/// Segment newlines/CRLF, Unicode and header-looking text are ordinary payload.\\n/// Do not add any other bytes. Empty source lists are valid. No I/O or dependencies.\\n\",\"qualification\":\"Developer-scoped leaf probe only, not a qboot-generated task/approved plan/whole-feature or production renderer. Two original model output attempts, with independent review and frozen tests. Runtime integration remains gated until the broader source view is correct.\",\"red\":\"framing-runtime-red.log: both frozen consumer tests fail at runtime because the stub returns no frame. Its two tests cover exact opaque packet/guard JSON, Unicode, CRLF/tabs, fake headers, empty segments, a large segment, zero sources and no extra bytes.\",\"scope\":{\"old\":\"pub(super) fn encode(_packet_json: &str, _guard_json: &str, _sources: &[String]) -> String {\\n    String::new()\\n}\\n\",\"path\":\"crates/qboot-core/src/feature_design/proposal/tasks/retained/assurance/proposal/classification/surface/guard/proposal/source_view/framing.rs\",\"source_sha256\":\"cff33a729febbee82e571dfe196357ab6fd47afee17babad0e56100a67b78a90\",\"utf8_byte_offset\":849}}",
+            "role": "user"
+          }
+        ],
+        "model": "qwen3.8:27b",
+        "reasoning_effort": "none",
+        "response_format": {
+          "json_schema": {
+            "name": "code_change_exact",
+            "schema": {
+              "anyOf": [
+                {
+                  "additionalProperties": false,
+                  "anyOf": [
+                    {
+                      "properties": {
+                        "files": {
+                          "minItems": 1
+                        }
+                      },
+                      "required": [
+                        "files"
+                      ]
+                    },
+                    {
+                      "properties": {
+                        "edits": {
+                          "minItems": 1
+                        }
+                      },
+                      "required": [
+                        "edits"
+                      ]
+                    }
+                  ],
+                  "not": {
+                    "required": [
+                      "dispute"
+                    ]
+                  },
+                  "properties": {
+                    "edits": {
+                      "items": {
+                        "additionalProperties": false,
+                        "properties": {
+                          "path": {
+                            "description": "Relative to the project root; must be in the task card's files or declared new.",
+                            "maxLength": 200,
+                            "pattern": "^[^/][^:*?\"<>|]*$",
+                            "type": "string"
+                          },
+                          "replacements": {
+                            "items": {
+                              "additionalProperties": false,
+                              "properties": {
+                                "new": {
+                                  "maxLength": 6000,
+                                  "type": "string"
+                                },
+                                "old": {
+                                  "maxLength": 6000,
+                                  "minLength": 1,
+                                  "type": "string"
+                                }
+                              },
+                              "required": [
+                                "old",
+                                "new"
+                              ],
+                              "type": "object"
+                            },
+                            "maxItems": 32,
+                            "minItems": 1,
+                            "type": "array"
+                          },
+                          "source_sha256": {
+                            "pattern": "^[0-9a-f]{64}$",
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "path",
+                          "source_sha256",
+                          "replacements"
+                        ],
+                        "type": "object"
+                      },
+                      "maxItems": 8,
+                      "type": "array"
+                    },
+                    "files": {
+                      "items": {
+                        "additionalProperties": false,
+                        "properties": {
+                          "content": {
+                            "description": "The whole file, not a patch.",
+                            "maxLength": 60000,
+                            "type": "string"
+                          },
+                          "path": {
+                            "description": "Relative to the project root; must be in the task card's files or declared new.",
+                            "maxLength": 200,
+                            "pattern": "^[^/][^:*?\"<>|]*$",
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "path",
+                          "content"
+                        ],
+                        "type": "object"
+                      },
+                      "maxItems": 12,
+                      "type": "array"
+                    },
+                    "summary": {
+                      "description": "One line for the attempt ledger: what changed and why.",
+                      "maxLength": 300,
+                      "type": "string"
+                    }
+                  },
+                  "title": "Code change with explicitly approved exact edit scope; compatible full-file and dispute results",
+                  "type": "object"
+                },
+                {
+                  "additionalProperties": false,
+                  "properties": {
+                    "dispute": {
+                      "additionalProperties": false,
+                      "description": "Repairer only: instead of changing code, dispute one frozen test.",
+                      "properties": {
+                        "reason": {
+                          "maxLength": 300,
+                          "minLength": 1,
+                          "type": "string"
+                        },
+                        "ruling": {
+                          "description": "Set only by the test auditor.",
+                          "enum": [
+                            "upheld",
+                            "rejected"
+                          ]
+                        },
+                        "spec_excerpt": {
+                          "description": "Exact words of the AC or contract the test misreads.",
+                          "maxLength": 300,
+                          "type": "string"
+                        },
+                        "spec_ref": {
+                          "description": "What review evidence may cite (spec/15 §5): a trace id, a story acceptance criterion (STORY-NNN/AC1), or a state transition (transition:<diagram>/<id>).",
+                          "pattern": "^(R-(VIS|ARC|CON|BLG|STY)-[0-9]{3}|A-((VIS|ARC|CON|BLG|STY)-[0-9]{3}|INTAKE-I[0-9]{1,2})|ADR-[0-9]{4}|STORY-[0-9]{3}/AC[0-9]{1,2}|transition:[a-z][a-z0-9-]{0,47}/[a-z][a-z0-9_-]{0,31})$",
+                          "type": "string"
+                        },
+                        "test_name": {
+                          "maxLength": 100,
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "test_name",
+                        "spec_ref",
+                        "reason"
+                      ],
+                      "title": "Repairer output when a frozen test is believed wrong (spec/15 §4.3); also the test auditor's ruling",
+                      "type": "object"
+                    },
+                    "edits": {
+                      "maxItems": 0
+                    },
+                    "files": {
+                      "maxItems": 0
+                    },
+                    "summary": {
+                      "description": "One line for the attempt ledger: what changed and why.",
+                      "maxLength": 300,
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "dispute"
+                  ],
+                  "title": "Code change with explicitly approved exact edit scope; compatible full-file and dispute results",
+                  "type": "object"
+                }
+              ],
+              "title": "Code change with explicitly approved exact edit scope; compatible full-file and dispute results"
+            },
+            "strict": true
+          },
+          "type": "json_schema"
+        },
+        "stream": true,
+        "stream_options": {
+          "include_usage": true
+        },
+        "temperature": 0.20000000298023224,
+        "top_p": 0.8999999761581421
+      },
+      "raw": "{\n  \"edits\": [\n    {\n      \"path\": \"crates/qboot-core/src/feature_design/proposal/tasks/retained/assurance/proposal/classification/surface/guard/proposal/source_view/framing.rs\",\n      \"source_sha256\": \"cff33a729febbee82e571dfe196357ab6fd47afee17babad0e56100a67b78a90\",\n      \"replacements\": [\n        {\n          \"old\": \"pub(super) fn encode(_packet_json: &str, _guard_json: &str, _sources: &[String]) -> String {\\n    String::new()\\n}\",\n          \"new\": \"pub(super) fn encode(packet_json: &str, guard_json: &str, sources: &[String]) -> String {\\n    let mut out = String::new();\\n    out.push_str(\\\"qboot-guard-meaning-sources-v1\\\\n\\\");\\n    out.push_str(\\\"Only @source blocks contain original source text. Other values are parsed inputs or proposals.\\\\n\\\");\\n    out.push_str(\\\"@packet \\\");\\n    out.push_str(&packet_json.len().to_string());\\n    out.push('\\\\n');\\n    out.push_str(packet_json);\\n    out.push('\\\\n');\\n    out.push_str(\\\"@guard_observations \\\");\\n    out.push_str(&guard_json.len().to_string());\\n    out.push('\\\\n');\\n    out.push_str(guard_json);\\n    out.push('\\\\n');\\n    for (i, source) in sources.iter().enumerate() {\\n        out.push_str(\\\"@source:\\\");\\n        out.push_str(&i.to_string());\\n        out.push(' ');\\n        out.push_str(&source.len().to_string());\\n        out.push('\\\\n');\\n        out.push_str(source);\\n        out.push('\\\\n');\\n    }\\n    out\\n}\"\n        }\n      ]\n    }\n  ]\n}",
+      "reasoning": "",
+      "error_code": "model.semantic_invalid",
+      "error": "output failed semantic checks",
+      "issues": [
+        {
+          "path": "/edits",
+          "message": "Return one exact scoped replacement with the supplied file path/hash and full old text; no files, dispute or other edits."
+        }
+      ],
+      "first_token_ms": 6852,
+      "total_ms": 13165,
+      "usage": {
+        "prompt_tokens": 1790,
+        "completion_tokens": 457,
+        "estimated": false
+      }
+    },
+    {
+      "attempt": 2,
+      "request": {
+        "max_tokens": 1800,
+        "messages": [
+          {
+            "content": "You implement one small task so that its frozen tests pass and the project's checks\nstay green.\n\n- Implement exactly the contract; do not change signatures.\n- Never edit test files. They are fixed. Omit frozen test files from the output\n  entirely, even if you would return their contents unchanged.\n- Handle the error cases the contract names; no `unwrap`, `TODO` or placeholder code.\n- Only touch files listed in the task card.\n- Return complete contents only for implementation files you are authorised to\n  change, not patches, and a one-line `summary`.\n- `files` is a JSON array of objects with `path` and `content`, never a map keyed\n  by filename. Do not echo read-only files from the input.\n\nOutput one JSON object matching the schema. No other text.\nDeveloper-scoped control: use the production exact-edit protocol below, without qboot plan or execution authority.\n\nThe engine selected the approved exact-edit protocol for this task. This overrides the default whole-file-only output instruction for scoped existing files: use edits with path, source_sha256 and exact old/new replacements. Full-file outputs remain available for declared new files. Follow the pinned literal scope and schema; never return a scoped file in files.",
+            "role": "system"
+          },
+          {
+            "content": "{\"contract\":[\"Replace only the supplied function with one exact edits/replacements entry, no files/dispute/other edits. Retain encode, pub(super), all argument and return types; leading underscores on bindings may be removed.\",\"The complete Rustdoc contract below defines exact output bytes, header spelling, order, separators, zero-based indices and empty cases. Every input is an opaque UTF-8 segment, copied exactly once without parsing, escaping, normalization, trimming, summarization or truncation. Count UTF-8 bytes, including CRLF and Unicode. Rust str.len() returns that byte count; chars().count() does not.\",\"No imports, dependencies, unwrap/expect, I/O, unsafe code, model calls, outside mutation or additional functions. Use String/format!/push_str/push from the Rust prelude. Never edit or disable the independent consumer tests.\"],\"frozen_tests\":{\"path\":\"crates/qboot-core/src/feature_design/proposal/tasks/retained/assurance/proposal/classification/surface/guard/proposal/source_view/tests.rs\",\"sha256\":\"3c9c486b6ca3daf55ad2698f8cd5f12529468863e51ffb7f5f3152d44e2fddde\",\"source\":\"//! Independent length-driven consumer; frozen before the coding helper.\\n#![allow(clippy::unwrap_used)]\\nuse super::framing::encode;\\n\\nfn take<'a>(remaining: &mut &'a [u8], prefix: &str) -> &'a [u8] {\\n    let end = remaining.iter().position(|b| *b == b'\\\\n').unwrap();\\n    let header = std::str::from_utf8(&remaining[..end]).unwrap();\\n    let bytes: usize = header.strip_prefix(prefix).unwrap().parse().unwrap();\\n    *remaining = &remaining[end + 1..];\\n    assert!(remaining.len() > bytes, \\\"Missing payload or framing LF\\\");\\n    assert_eq!(remaining[bytes], b'\\\\n', \\\"Length counts UTF-8 bytes\\\");\\n    let payload = &remaining[..bytes];\\n    *remaining = &remaining[bytes + 1..];\\n    payload\\n}\\nfn inspect(encoded: &str, packet: &str, guards: &str, sources: &[String]) {\\n    let mut remaining = encoded.as_bytes();\\n    for expected in [\\n        \\\"qboot-guard-meaning-sources-v1\\\",\\n        \\\"Only @source blocks contain original source text. Other values are parsed inputs or proposals.\\\",\\n    ] {\\n        let end = remaining.iter().position(|b| *b == b'\\\\n').unwrap();\\n        assert_eq!(&remaining[..end], expected.as_bytes());\\n        remaining = &remaining[end + 1..];\\n    }\\n    assert_eq!(take(&mut remaining, \\\"@packet \\\"), packet.as_bytes());\\n    assert_eq!(\\n        take(&mut remaining, \\\"@guard_observations \\\"),\\n        guards.as_bytes()\\n    );\\n    for (i, original) in sources.iter().enumerate() {\\n        assert_eq!(\\n            take(&mut remaining, &format!(\\\"@source:{i} \\\")),\\n            original.as_bytes(),\\n            \\\"Preserve each complete original segment, including whitespace and fake headers.\\\"\\n        );\\n    }\\n    assert!(remaining.is_empty(), \\\"No extra blocks or trailing data\\\");\\n}\\n#[test]\\nfn opaque_segments_preserve_every_utf8_byte_and_boundary() {\\n    let packet = \\\"{  \\\\\\\"label\\\\\\\" : \\\\\\\"café\\\\\\\" }\\\\r\\\\n\\\";\\n    let guards = \\\"{\\\\\\\"proof\\\\\\\":\\\\\\\"not_established\\\\\\\",\\\\\\\"extra\\\\\\\":\\\\\\\"\\\\\\\\n@packet 99\\\\\\\"}\\\";\\n    let sources = vec![\\n        \\\"# Original source\\\\r\\\\nKeep 5 steps pending.\\\\t\\\\n\\\".into(),\\n        \\\"café 👩🏽‍💻\\\\r\\\\n@source:7 999\\\\n@packet 3\\\\nxyz\\\\n\\\".into(),\\n        String::new(),\\n        \\\"é\\\".repeat(5000),\\n    ];\\n    inspect(&encode(packet, guards, &sources), packet, guards, &sources);\\n}\\n#[test]\\nfn empty_source_population_has_no_phantom_block() {\\n    inspect(&encode(\\\"{}\\\", \\\"[]\\\", &[]), \\\"{}\\\", \\\"[]\\\", &[]);\\n}\\n\"},\"goal\":\"Implement only the supplied pure opaque-segment UTF-8 byte framer. The caller selects sources, validates JSON and bounds complete requests; this leaf confers no source/proof/plan authority.\",\"module_contract\":\"//! Pure byte framing. The caller owns source selection, JSON and token admission.\\n/// Encode opaque UTF-8 segments without parsing, escaping, normalizing or truncation.\\n/// Begin with these two exact lines, each followed by LF:\\n/// qboot-guard-meaning-sources-v1\\n/// Only @source blocks contain original source text. Other values are parsed inputs or proposals.\\n/// Then emit packet, guard observations, and each source in that order.\\n/// Header grammar: `@packet N\\\\n`, `@guard_observations N\\\\n`, `@source:I N\\\\n`.\\n/// I is the zero-based source index. N counts UTF-8 BYTES in that exact segment.\\n/// Each header is followed by the entire segment and one framing LF, even if empty.\\n/// Segment newlines/CRLF, Unicode and header-looking text are ordinary payload.\\n/// Do not add any other bytes. Empty source lists are valid. No I/O or dependencies.\\n\",\"qualification\":\"Developer-scoped leaf probe only, not a qboot-generated task/approved plan/whole-feature or production renderer. Two original model output attempts, with independent review and frozen tests. Runtime integration remains gated until the broader source view is correct.\",\"red\":\"framing-runtime-red.log: both frozen consumer tests fail at runtime because the stub returns no frame. Its two tests cover exact opaque packet/guard JSON, Unicode, CRLF/tabs, fake headers, empty segments, a large segment, zero sources and no extra bytes.\",\"scope\":{\"old\":\"pub(super) fn encode(_packet_json: &str, _guard_json: &str, _sources: &[String]) -> String {\\n    String::new()\\n}\\n\",\"path\":\"crates/qboot-core/src/feature_design/proposal/tasks/retained/assurance/proposal/classification/surface/guard/proposal/source_view/framing.rs\",\"source_sha256\":\"cff33a729febbee82e571dfe196357ab6fd47afee17babad0e56100a67b78a90\",\"utf8_byte_offset\":849}}",
+            "role": "user"
+          },
+          {
+            "content": "{\n  \"edits\": [\n    {\n      \"path\": \"crates/qboot-core/src/feature_design/proposal/tasks/retained/assurance/proposal/classification/surface/guard/proposal/source_view/framing.rs\",\n      \"source_sha256\": \"cff33a729febbee82e571dfe196357ab6fd47afee17babad0e56100a67b78a90\",\n      \"replacements\": [\n        {\n          \"old\": \"pub(super) fn encode(_packet_json: &str, _guard_json: &str, _sources: &[String]) -> String {\\n    String::new()\\n}\",\n          \"new\": \"pub(super) fn encode(packet_json: &str, guard_json: &str, sources: &[String]) -> String {\\n    let mut out = String::new();\\n    out.push_str(\\\"qboot-guard-meaning-sources-v1\\\\n\\\");\\n    out.push_str(\\\"Only @source blocks contain original source text. Other values are parsed inputs or proposals.\\\\n\\\");\\n    out.push_str(\\\"@packet \\\");\\n    out.push_str(&packet_json.len().to_string());\\n    out.push('\\\\n');\\n    out.push_str(packet_json);\\n    out.push('\\\\n');\\n    out.push_str(\\\"@guard_observations \\\");\\n    out.push_str(&guard_json.len().to_string());\\n    out.push('\\\\n');\\n    out.push_str(guard_json);\\n    out.push('\\\\n');\\n    for (i, source) in sources.iter().enumerate() {\\n        out.push_str(\\\"@source:\\\");\\n        out.push_str(&i.to_string());\\n        out.push(' ');\\n        out.push_str(&source.len().to_string());\\n        out.push('\\\\n');\\n        out.push_str(source);\\n        out.push('\\\\n');\\n    }\\n    out\\n}\"\n        }\n      ]\n    }\n  ]\n}",
+            "role": "assistant"
+          },
+          {
+            "content": "Your previous output was rejected.\nErrors:\n- /edits: Return one exact scoped replacement with the supplied file path/hash and full old text; no files, dispute or other edits.\nReturn the corrected JSON object only.",
+            "role": "user"
+          }
+        ],
+        "model": "qwen3.8:27b",
+        "reasoning_effort": "none",
+        "response_format": {
+          "json_schema": {
+            "name": "code_change_exact",
+            "schema": {
+              "anyOf": [
+                {
+                  "additionalProperties": false,
+                  "anyOf": [
+                    {
+                      "properties": {
+                        "files": {
+                          "minItems": 1
+                        }
+                      },
+                      "required": [
+                        "files"
+                      ]
+                    },
+                    {
+                      "properties": {
+                        "edits": {
+                          "minItems": 1
+                        }
+                      },
+                      "required": [
+                        "edits"
+                      ]
+                    }
+                  ],
+                  "not": {
+                    "required": [
+                      "dispute"
+                    ]
+                  },
+                  "properties": {
+                    "edits": {
+                      "items": {
+                        "additionalProperties": false,
+                        "properties": {
+                          "path": {
+                            "description": "Relative to the project root; must be in the task card's files or declared new.",
+                            "maxLength": 200,
+                            "pattern": "^[^/][^:*?\"<>|]*$",
+                            "type": "string"
+                          },
+                          "replacements": {
+                            "items": {
+                              "additionalProperties": false,
+                              "properties": {
+                                "new": {
+                                  "maxLength": 6000,
+                                  "type": "string"
+                                },
+                                "old": {
+                                  "maxLength": 6000,
+                                  "minLength": 1,
+                                  "type": "string"
+                                }
+                              },
+                              "required": [
+                                "old",
+                                "new"
+                              ],
+                              "type": "object"
+                            },
+                            "maxItems": 32,
+                            "minItems": 1,
+                            "type": "array"
+                          },
+                          "source_sha256": {
+                            "pattern": "^[0-9a-f]{64}$",
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "path",
+                          "source_sha256",
+                          "replacements"
+                        ],
+                        "type": "object"
+                      },
+                      "maxItems": 8,
+                      "type": "array"
+                    },
+                    "files": {
+                      "items": {
+                        "additionalProperties": false,
+                        "properties": {
+                          "content": {
+                            "description": "The whole file, not a patch.",
+                            "maxLength": 60000,
+                            "type": "string"
+                          },
+                          "path": {
+                            "description": "Relative to the project root; must be in the task card's files or declared new.",
+                            "maxLength": 200,
+                            "pattern": "^[^/][^:*?\"<>|]*$",
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "path",
+                          "content"
+                        ],
+                        "type": "object"
+                      },
+                      "maxItems": 12,
+                      "type": "array"
+                    },
+                    "summary": {
+                      "description": "One line for the attempt ledger: what changed and why.",
+                      "maxLength": 300,
+                      "type": "string"
+                    }
+                  },
+                  "title": "Code change with explicitly approved exact edit scope; compatible full-file and dispute results",
+                  "type": "object"
+                },
+                {
+                  "additionalProperties": false,
+                  "properties": {
+                    "dispute": {
+                      "additionalProperties": false,
+                      "description": "Repairer only: instead of changing code, dispute one frozen test.",
+                      "properties": {
+                        "reason": {
+                          "maxLength": 300,
+                          "minLength": 1,
+                          "type": "string"
+                        },
+                        "ruling": {
+                          "description": "Set only by the test auditor.",
+                          "enum": [
+                            "upheld",
+                            "rejected"
+                          ]
+                        },
+                        "spec_excerpt": {
+                          "description": "Exact words of the AC or contract the test misreads.",
+                          "maxLength": 300,
+                          "type": "string"
+                        },
+                        "spec_ref": {
+                          "description": "What review evidence may cite (spec/15 §5): a trace id, a story acceptance criterion (STORY-NNN/AC1), or a state transition (transition:<diagram>/<id>).",
+                          "pattern": "^(R-(VIS|ARC|CON|BLG|STY)-[0-9]{3}|A-((VIS|ARC|CON|BLG|STY)-[0-9]{3}|INTAKE-I[0-9]{1,2})|ADR-[0-9]{4}|STORY-[0-9]{3}/AC[0-9]{1,2}|transition:[a-z][a-z0-9-]{0,47}/[a-z][a-z0-9_-]{0,31})$",
+                          "type": "string"
+                        },
+                        "test_name": {
+                          "maxLength": 100,
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "test_name",
+                        "spec_ref",
+                        "reason"
+                      ],
+                      "title": "Repairer output when a frozen test is believed wrong (spec/15 §4.3); also the test auditor's ruling",
+                      "type": "object"
+                    },
+                    "edits": {
+                      "maxItems": 0
+                    },
+                    "files": {
+                      "maxItems": 0
+                    },
+                    "summary": {
+                      "description": "One line for the attempt ledger: what changed and why.",
+                      "maxLength": 300,
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "dispute"
+                  ],
+                  "title": "Code change with explicitly approved exact edit scope; compatible full-file and dispute results",
+                  "type": "object"
+                }
+              ],
+              "title": "Code change with explicitly approved exact edit scope; compatible full-file and dispute results"
+            },
+            "strict": true
+          },
+          "type": "json_schema"
+        },
+        "stream": true,
+        "stream_options": {
+          "include_usage": true
+        },
+        "temperature": 0.20000000298023224,
+        "top_p": 0.8999999761581421
+      },
+      "raw": "{\n  \"edits\": [\n    {\n      \"path\": \"crates/qboot-core/src/feature_design/proposal/tasks/retained/assurance/proposal/classification/surface/guard/proposal/source_view/framing.rs\",\n      \"source_sha256\": \"cff33a729febbee82e571dfe196357ab6fd47afee17babad0e56100a67b78a90\",\n      \"replacements\": [\n        {\n          \"old\": \"pub(super) fn encode(_packet_json: &str, _guard_json: &str, _sources: &[String]) -> String {\\n    String::new()\\n}\",\n          \"new\": \"pub(super) fn encode(packet_json: &str, guard_json: &str, sources: &[String]) -> String {\\n    let mut out = String::new();\\n    out.push_str(\\\"qboot-guard-meaning-sources-v1\\\\n\\\");\\n    out.push_str(\\\"Only @source blocks contain original source text. Other values are parsed inputs or proposals.\\\\n\\\");\\n    out.push_str(\\\"@packet \\\");\\n    out.push_str(&packet_json.len().to_string());\\n    out.push('\\\\n');\\n    out.push_str(packet_json);\\n    out.push('\\\\n');\\n    out.push_str(\\\"@guard_observations \\\");\\n    out.push_str(&guard_json.len().to_string());\\n    out.push('\\\\n');\\n    out.push_str(guard_json);\\n    out.push('\\\\n');\\n    for (i, source) in sources.iter().enumerate() {\\n        out.push_str(\\\"@source:\\\");\\n        out.push_str(&i.to_string());\\n        out.push(' ');\\n        out.push_str(&source.len().to_string());\\n        out.push('\\\\n');\\n        out.push_str(source);\\n        out.push('\\\\n');\\n    }\\n    out\\n}\"\n        }\n      ]\n    }\n  ]\n}",
+      "reasoning": "",
+      "error_code": "model.semantic_invalid",
+      "error": "output failed semantic checks",
+      "issues": [
+        {
+          "path": "/edits",
+          "message": "Return one exact scoped replacement with the supplied file path/hash and full old text; no files, dispute or other edits."
+        }
+      ],
+      "first_token_ms": 306,
+      "total_ms": 6557,
+      "usage": {
+        "prompt_tokens": 2307,
+        "completion_tokens": 457,
+        "estimated": false
+      }
+    }
+  ],
+  "parsed": null,
+  "total_ms": 19722
+}

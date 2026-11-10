@@ -1,0 +1,8 @@
+[[requirement]]
+id = "R-CON-001"
+layer = "contracts"
+text = "add returns the arithmetic sum when it fits in i32; otherwise it follows the approved overflow-check policy."
+sources = []
+status = "active"
+superseded_by = ""
+created = "2026-10-24T09:00:00Z"

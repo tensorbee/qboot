@@ -1,0 +1,25 @@
+   Compiling qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+   Compiling qboot-testkit v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-testkit)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 21.79s
+     Running unittests src/lib.rs (target/debug/deps/qboot_core-42371714ff1a0ef5)
+
+running 1 test
+test feature_design::proposal::tasks::retained::assurance::proposal::classification::surface::guard::proposal::source_view::reference_tests::references_derive_exact_original_identity_and_literal_span ... FAILED
+
+failures:
+
+---- feature_design::proposal::tasks::retained::assurance::proposal::classification::surface::guard::proposal::source_view::reference_tests::references_derive_exact_original_identity_and_literal_span stdout ----
+
+thread 'feature_design::proposal::tasks::retained::assurance::proposal::classification::surface::guard::proposal::source_view::reference_tests::references_derive_exact_original_identity_and_literal_span' (16708257) panicked at crates/qboot-core/src/feature_design/proposal/tasks/retained/assurance/proposal/classification/surface/guard/proposal/source_view/reference_tests.rs:15:5:
+assertion `left == right` failed
+  left: [Object {"basis": String("approved"), "path": String("docs/architecture.md"), "quote": String("forged evidence"), "sha256": String("b99ec513bf32cd690e002be995ce4c0993fb49568790736703369071349004c8")}]
+ right: [Object {"basis": String("approved"), "path": String("docs/architecture.md"), "quote": String("<!-- qboot:doc layer=architecture version=1 -->\n# Architecture\n\n"), "sha256": String("b99ec513bf32cd690e002be995ce4c0993fb49568790736703369071349004c8")}]
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    feature_design::proposal::tasks::retained::assurance::proposal::classification::surface::guard::proposal::source_view::reference_tests::references_derive_exact_original_identity_and_literal_span
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 578 filtered out; finished in 0.01s
+
+error: test failed, to rerun pass `-p qboot-core --lib`

@@ -1,0 +1,9 @@
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.16s
+     Running unittests src/lib.rs (target/debug/deps/qboot_core-42371714ff1a0ef5)
+
+running 2 tests
+test review::applicability_meaning::scope_compare::tests::all_nine_scope_pairs_have_explicit_rulings ... ok
+test review::applicability_meaning::scope_compare::tests::invalid_scope_values_cannot_choose_a_verdict ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 577 filtered out; finished in 0.00s
+

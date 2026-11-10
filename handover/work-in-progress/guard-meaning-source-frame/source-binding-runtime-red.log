@@ -1,0 +1,31 @@
+   Compiling qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 8.15s
+     Running unittests src/lib.rs (target/debug/deps/qboot_core-42371714ff1a0ef5)
+
+running 4 tests
+test feature_design::proposal::tasks::retained::assurance::proposal::classification::surface::guard::proposal::source_view::binding_tests::entire_actual_corpus_roundtrips_with_unknown_values_unchanged ... FAILED
+test feature_design::proposal::tasks::retained::assurance::proposal::classification::surface::guard::proposal::source_view::binding_tests::observed_skill_and_unicode_sources_are_original_text_not_packet_metadata ... FAILED
+test feature_design::proposal::tasks::retained::assurance::proposal::classification::surface::guard::proposal::source_view::binding_tests::oversized_original_is_refused_without_truncation_or_mutation ... ok
+test feature_design::proposal::tasks::retained::assurance::proposal::classification::surface::guard::proposal::source_view::binding_tests::source_mismatches_reserved_collisions_and_unknown_citable_shapes_refuse ... ok
+
+failures:
+
+---- feature_design::proposal::tasks::retained::assurance::proposal::classification::surface::guard::proposal::source_view::binding_tests::entire_actual_corpus_roundtrips_with_unknown_values_unchanged stdout ----
+
+thread 'feature_design::proposal::tasks::retained::assurance::proposal::classification::surface::guard::proposal::source_view::binding_tests::entire_actual_corpus_roundtrips_with_unknown_values_unchanged' (15945687) panicked at crates/qboot-core/src/feature_design/proposal/tasks/retained/assurance/proposal/classification/surface/guard/proposal/source_view/binding_tests.rs:83:31:
+called `Result::unwrap()` on an `Err` value: "guard meaning source view is not installed"
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- feature_design::proposal::tasks::retained::assurance::proposal::classification::surface::guard::proposal::source_view::binding_tests::observed_skill_and_unicode_sources_are_original_text_not_packet_metadata stdout ----
+
+thread 'feature_design::proposal::tasks::retained::assurance::proposal::classification::surface::guard::proposal::source_view::binding_tests::observed_skill_and_unicode_sources_are_original_text_not_packet_metadata' (15945688) panicked at crates/qboot-core/src/feature_design/proposal/tasks/retained/assurance/proposal/classification/surface/guard/proposal/source_view/binding_tests.rs:96:31:
+called `Result::unwrap()` on an `Err` value: "guard meaning source view is not installed"
+
+
+failures:
+    feature_design::proposal::tasks::retained::assurance::proposal::classification::surface::guard::proposal::source_view::binding_tests::entire_actual_corpus_roundtrips_with_unknown_values_unchanged
+    feature_design::proposal::tasks::retained::assurance::proposal::classification::surface::guard::proposal::source_view::binding_tests::observed_skill_and_unicode_sources_are_original_text_not_packet_metadata
+
+test result: FAILED. 2 passed; 2 failed; 0 ignored; 0 measured; 564 filtered out; finished in 0.02s
+
+error: test failed, to rerun pass `-p qboot-core --lib`

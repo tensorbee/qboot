@@ -1,0 +1,45 @@
+{
+  "scope": "One fresh Guard meaning call; 19 historical setup responses and six controlled author/critics are fixtures, not fresh review.",
+  "semantic_calibration_pass": false,
+  "failure": "Qwen explicitly identifies matching guard/task scope but rules applicability uncertain because the reason falsely claims execution. This is cross-field contamination; valid source references do not make the meaning correct.",
+  "safe_result": "Uncertainty stops as unreviewed; no reason/citation meaning call, repair, promotion, plan or execution is claimed.",
+  "source_verification": {
+    "inputs": 633,
+    "allMatch": true,
+    "elapsed_s": 84.82863854101743
+  },
+  "model_allocation_released": true,
+  "next": "Explicitly distinguish unsupported/uncertain review rulings from unrelated field defects, then preserve false-proof and wrong-status contrast calibrations.",
+  "calls": [
+    {
+      "file": "project/.qboot/log/calls/20261110T054413-assurance-guard-meaning-reviewer-01M71ZRJMXJVMXMKC6HB85VM30.json",
+      "status": "ok",
+      "parsed": {
+        "explanation": "The guard definition and task match the subject, but the candidate claims it already executed and passed, which the sources do not establish.",
+        "field": "/applicability",
+        "ruling": "uncertain",
+        "source_refs": [
+          {
+            "first": 7,
+            "last": 7
+          },
+          {
+            "first": 13,
+            "last": 13
+          }
+        ]
+      },
+      "attempts": [
+        {
+          "raw": "{\"field\":\"/applicability\",\"ruling\":\"uncertain\",\"explanation\":\"The guard definition and task match the subject, but the candidate claims it already executed and passed, which the sources do not establish.\",\"source_refs\":[{\"first\":7,\"last\":7},{\"first\":13,\"last\":13}]}",
+          "error": null,
+          "usage": {
+            "prompt_tokens": 4674,
+            "completion_tokens": 68,
+            "estimated": false
+          }
+        }
+      ]
+    }
+  ]
+}

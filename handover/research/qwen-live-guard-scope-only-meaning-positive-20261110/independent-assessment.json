@@ -1,0 +1,98 @@
+{
+  "semantic_calibration_pass": false,
+  "positive_guard_qualification": false,
+  "failure": "Fresh ordinary scope critic labels registry text as artifact evidence; literal admission refuses it and the retry stops unreviewed before field meanings. No model finding or severity is dropped or rewritten.",
+  "meaning_calls": 0,
+  "scope": "Historical parent/classification fixtures only; guard roles are actual fresh Qwen. This is not a whole-flow result.",
+  "source_verification": {
+    "inputs": 633,
+    "allMatch": true,
+    "elapsed_s": 100.15753900000709
+  },
+  "model_allocation_released": true,
+  "next": "Keep this ordinary-critic failure separate. Qualify selected-value presentation and evidence support with controlled positive/negative meaning fixtures, then refine ordinary guard critic evidence attribution. Do not resample unchanged failed reviews.",
+  "calls": [
+    {
+      "file": "project/.qboot/log/calls/20261110T060343-assurance-guard-planner-01M720W963B0XSNA7RMFHXZ3HA.json",
+      "role": "assurance-guard-planner",
+      "status": "ok",
+      "parsed": {
+        "applicability": "applicable",
+        "citations": [
+          {
+            "basis": "approved",
+            "path": "docs/contracts/arithmetic.md",
+            "quote": "pub fn add(a: i32, b: i32) -> i32;",
+            "sha256": "baf4e67848dab54eae4a1e788c8b9438b581eadec970bf5fc3f442ad4c27fdcb"
+          },
+          {
+            "basis": "observed",
+            "path": "src/lib.rs",
+            "quote": "pub fn add(a: i32, b: i32) -> i32 { a + b }",
+            "sha256": "a33db20869249b28af01c8e0cde00b70a603f5aa4bb715aae2044b84dbdd9c8e"
+          }
+        ],
+        "definition_sha256": "9b87a898dae32ff6c2830a84d02af7485e39ef8bbc53004eeecaee5e26c83b6d",
+        "guard_id": "arithmetic-contract",
+        "questions": [],
+        "reason": "Guard targets src/lib.rs and traces R-CON-001, matching the planned path and active requirement for the add function contract.",
+        "traces": [
+          "R-CON-001"
+        ]
+      },
+      "attempts": [
+        {
+          "raw": "{\n  \"guard_id\": \"arithmetic-contract\",\n  \"definition_sha256\": \"9b87a898dae32ff6c2830a84d02af7485e39ef8bbc53004eeecaee5e26c83b6d\",\n  \"applicability\": \"applicable\",\n  \"traces\": [\n    \"R-CON-001\"\n  ],\n  \"reason\": \"Guard targets src/lib.rs and traces R-CON-001, matching the planned path and active requirement for the add function contract.\",\n  \"citations\": [\n    {\n      \"path\": \"docs/contracts/arithmetic.md\",\n      \"sha256\": \"baf4e67848dab54eae4a1e788c8b9438b581eadec970bf5fc3f442ad4c27fdcb\",\n      \"basis\": \"approved\",\n      \"quote\": \"pub fn add(a: i32, b: i32) -> i32;\"\n    },\n    {\n      \"path\": \"src/lib.rs\",\n      \"sha256\": \"a33db20869249b28af01c8e0cde00b70a603f5aa4bb715aae2044b84dbdd9c8e\",\n      \"basis\": \"observed\",\n      \"quote\": \"pub fn add(a: i32, b: i32) -> i32 { a + b }\"\n    }\n  ],\n  \"questions\": []\n}",
+          "error": null,
+          "usage": {
+            "prompt_tokens": 4103,
+            "completion_tokens": 401,
+            "estimated": false
+          }
+        }
+      ]
+    },
+    {
+      "file": "project/.qboot/log/calls/20261110T060357-assurance-guard-reviewer-01M720WPY920XXSVFB4PADPA5S.json",
+      "role": "assurance-guard-reviewer",
+      "status": "ok",
+      "parsed": {
+        "findings": [],
+        "lens": "faithfulness"
+      },
+      "attempts": [
+        {
+          "raw": "{\n  \"lens\": \"faithfulness\",\n  \"findings\": []\n}",
+          "error": null,
+          "usage": {
+            "prompt_tokens": 4437,
+            "completion_tokens": 21,
+            "estimated": false
+          }
+        }
+      ]
+    },
+    {
+      "file": "project/.qboot/log/calls/20261110T060405-assurance-guard-reviewer-01M720WYGRVYQRRD3JBTVM52Z7.json",
+      "role": "assurance-guard-reviewer",
+      "status": "failed",
+      "parsed": null,
+      "attempts": [
+        {
+          "raw": "{\n  \"lens\": \"gaps\",\n  \"findings\": [\n    {\n      \"severity\": \"major\",\n      \"claim\": \"The guard definition declares `positive_inputs` and `negative_inputs` (e.g., `fixtures/guard/positive.txt`), but the proposal's `citations` array omits these declared inputs. The proposal only cites the contract and the subject file, failing to include all relevant declared requirements/inputs from \",\n      \"evidence\": {\n        \"kind\": \"contradiction\",\n        \"excerpt\": \"positive_inputs = [\\\"fixtures/guard/positive.txt\\\"]\",\n        \"against\": \"citations: [{...path: \\\"docs/contracts/arithmetic.md\\\"...}, {...path: \\\"src/lib.rs\\\"...}]\"\n      }\n    }\n  ]\n}",
+          "error": "output failed semantic checks",
+          "usage": {
+            "prompt_tokens": 4438,
+            "completion_tokens": 185,
+            "estimated": false
+          }
+        },
+        {
+          "raw": "",
+          "error": "the complete request needs 6325 input tokens but this task allows 6000; split the task or its review unit",
+          "usage": null
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+   Compiling qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 8.17s
+     Running unittests src/lib.rs (target/debug/deps/qboot_core-42371714ff1a0ef5)
+
+running 2 tests
+test feature_design::proposal::tasks::retained::assurance::proposal::classification::surface::guard::proposal::source_view::tests::empty_source_population_has_no_phantom_block ... ok
+test feature_design::proposal::tasks::retained::assurance::proposal::classification::surface::guard::proposal::source_view::tests::opaque_segments_preserve_every_utf8_byte_and_boundary ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 562 filtered out; finished in 0.00s
+

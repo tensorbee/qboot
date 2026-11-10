@@ -1,0 +1,150 @@
+$ playwright test sources.spec.ts --project=webkit
+[WebServer] (node:85488) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] $ vite build --mode e2e --outDir dist-e2e
+[WebServer] (node:85510) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] [plugin builtin:vite-reporter] 
+[WebServer] (!) Some chunks are larger than 500 kB after minification. Consider:
+[WebServer] - Using dynamic import() to code-split the application
+[WebServer] - Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+[WebServer] - Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+[WebServer] (node:85522) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] $ vite preview --mode e2e --outDir dist-e2e --port 4317 --strictPort
+[WebServer] (node:85548) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 20 tests using 9 workers
+
+(node:85561) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:85558) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:85563) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:85559) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:85564) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:85566) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:85565) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:85560) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:85562) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   7 [webkit] › e2e/sources.spec.ts:208:5 › Sources large › untracked binary paths keep original-file actions in activated projects (1.3s)
+  ✓   5 [webkit] › e2e/sources.spec.ts:191:5 › Sources large › legacy binary viewing uses metadata without activating Sources (1.3s)
+  ✓   4 [webkit] › e2e/sources.spec.ts:71:5 › Sources large › retains prior text and provenance after correction and removal (1.5s)
+  ✓   9 [webkit] › e2e/sources.spec.ts:117:5 › Sources large › cancels without replacing the retained source (1.5s)
+  ✓   1 [webkit] › e2e/sources.spec.ts:133:5 › Sources large › shows DOCX paragraph and transcript timestamp provenance (1.6s)
+  ✘   6 [webkit] › e2e/sources.spec.ts:99:5 › Sources large › shows partial coverage and flags a completed scan extraction (1.8s)
+(node:85729) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   2 [webkit] › e2e/sources.spec.ts:152:5 › Sources large › disables mutation for retained observations and absent workers (2.1s)
+  ✓  10 [webkit] › e2e/sources.spec.ts:223:5 › Sources large › restored registered files show retained history without a removal claim (987ms)
+  ✓  12 [webkit] › e2e/sources.spec.ts:71:5 › Sources small › retains prior text and provenance after correction and removal (849ms)
+  ✓   3 [webkit] › e2e/sources.spec.ts:41:5 › Sources large › extracts a selected PDF locally with the model offline (2.4s)
+  ✓  14 [webkit] › e2e/sources.spec.ts:117:5 › Sources small › cancels without replacing the retained source (868ms)
+  ✘  13 [webkit] › e2e/sources.spec.ts:99:5 › Sources small › shows partial coverage and flags a completed scan extraction (1.2s)
+  ✓  11 [webkit] › e2e/sources.spec.ts:41:5 › Sources small › extracts a selected PDF locally with the model offline (1.6s)
+  ✓  18 [webkit] › e2e/sources.spec.ts:191:5 › Sources small › legacy binary viewing uses metadata without activating Sources (793ms)
+  ✓  19 [webkit] › e2e/sources.spec.ts:208:5 › Sources small › untracked binary paths keep original-file actions in activated projects (726ms)
+  ✓   8 [webkit] › e2e/sources.spec.ts:170:5 › Sources large › failed and stale jobs cannot attach text to an old selection (3.3s)
+  ✓  20 [webkit] › e2e/sources.spec.ts:223:5 › Sources small › restored registered files show retained history without a removal claim (840ms)
+  ✓  16 [webkit] › e2e/sources.spec.ts:133:5 › Sources small › shows DOCX paragraph and transcript timestamp provenance (1.0s)
+  ✓  15 [webkit] › e2e/sources.spec.ts:152:5 › Sources small › disables mutation for retained observations and absent workers (1.4s)
+  ✓  17 [webkit] › e2e/sources.spec.ts:170:5 › Sources small › failed and stale jobs cannot attach text to an old selection (2.6s)
+
+
+  1) [webkit] › e2e/sources.spec.ts:99:5 › Sources large › shows partial coverage and flags a completed scan extraction 
+
+    Error: expect(page).toHaveScreenshot(expected) failed
+
+      1349 pixels (ratio 0.01 of all image pixels) are different.
+
+      Snapshot: source-scan-large.png
+
+    Call log:
+      - Expect "toHaveScreenshot(source-scan-large.png)" with timeout 5000ms
+        - verifying given screenshot expectation
+      - taking page screenshot
+        - disabled all CSS animations
+      - waiting for fonts to load...
+      - fonts loaded
+      - 1349 pixels (ratio 0.01 of all image pixels) are different.
+      - waiting 100ms before taking screenshot
+      - taking page screenshot
+        - disabled all CSS animations
+      - waiting for fonts to load...
+      - fonts loaded
+      - captured a stable screenshot
+      - 1349 pixels (ratio 0.01 of all image pixels) are different.
+
+
+      111 |       await expect(page.getByText("Text extraction needed", { exact: true })).toBeVisible();
+      112 |       await expect(page.getByRole("button", { name: "Extract text", exact: true })).toHaveCount(0);
+    > 113 |       await expect(page).toHaveScreenshot(`source-scan-${name}.png`);
+          |                          ^
+      114 |       await expectAccessible(page);
+      115 |     });
+      116 |
+        at /Users/atulsharma/Documents/projects/tensorbee/qboot/app/e2e/sources.spec.ts:113:26
+
+    attachment #1: source-scan-large (image/png) ───────────────────────────────────────────────────
+    Expected: e2e/__screenshots__/sources.spec.ts/source-scan-large.png
+    Received: test-results/sources-Sources-large-show-777c7-a-completed-scan-extraction-webkit/source-scan-large-actual.png
+    Diff:     test-results/sources-Sources-large-show-777c7-a-completed-scan-extraction-webkit/source-scan-large-diff.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/sources-Sources-large-show-777c7-a-completed-scan-extraction-webkit/error-context.md
+
+  2) [webkit] › e2e/sources.spec.ts:99:5 › Sources small › shows partial coverage and flags a completed scan extraction 
+
+    Error: expect(page).toHaveScreenshot(expected) failed
+
+      1349 pixels (ratio 0.01 of all image pixels) are different.
+
+      Snapshot: source-scan-small.png
+
+    Call log:
+      - Expect "toHaveScreenshot(source-scan-small.png)" with timeout 5000ms
+        - verifying given screenshot expectation
+      - taking page screenshot
+        - disabled all CSS animations
+      - waiting for fonts to load...
+      - fonts loaded
+      - 1349 pixels (ratio 0.01 of all image pixels) are different.
+      - waiting 100ms before taking screenshot
+      - taking page screenshot
+        - disabled all CSS animations
+      - waiting for fonts to load...
+      - fonts loaded
+      - captured a stable screenshot
+      - 1349 pixels (ratio 0.01 of all image pixels) are different.
+
+
+      111 |       await expect(page.getByText("Text extraction needed", { exact: true })).toBeVisible();
+      112 |       await expect(page.getByRole("button", { name: "Extract text", exact: true })).toHaveCount(0);
+    > 113 |       await expect(page).toHaveScreenshot(`source-scan-${name}.png`);
+          |                          ^
+      114 |       await expectAccessible(page);
+      115 |     });
+      116 |
+        at /Users/atulsharma/Documents/projects/tensorbee/qboot/app/e2e/sources.spec.ts:113:26
+
+    attachment #1: source-scan-small (image/png) ───────────────────────────────────────────────────
+    Expected: e2e/__screenshots__/sources.spec.ts/source-scan-small.png
+    Received: test-results/sources-Sources-small-show-cd978-a-completed-scan-extraction-webkit/source-scan-small-actual.png
+    Diff:     test-results/sources-Sources-small-show-cd978-a-completed-scan-extraction-webkit/source-scan-small-diff.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/sources-Sources-small-show-cd978-a-completed-scan-extraction-webkit/error-context.md
+
+  2 failed
+    [webkit] › e2e/sources.spec.ts:99:5 › Sources large › shows partial coverage and flags a completed scan extraction 
+    [webkit] › e2e/sources.spec.ts:99:5 › Sources small › shows partial coverage and flags a completed scan extraction 
+  18 passed (6.3s)
+[ELIFECYCLE] Command failed with exit code 1.

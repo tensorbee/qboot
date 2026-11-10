@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "qboot/feature_guard_scope_assessment.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "field",
+    "assessed_scope",
+    "explanation",
+    "source_refs"
+  ],
+  "properties": {
+    "field": {
+      "const": "/applicability"
+    },
+    "assessed_scope": {
+      "enum": [
+        "applicable",
+        "not_applicable",
+        "uncertain"
+      ]
+    },
+    "explanation": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 300
+    },
+    "source_refs": {
+      "$ref": "feature_guard_meaning_refs.schema.json#/properties/source_refs"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "assessed_scope": {
+            "enum": [
+              "applicable",
+              "not_applicable"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "source_refs": {
+            "minItems": 1
+          }
+        }
+      }
+    }
+  ]
+}

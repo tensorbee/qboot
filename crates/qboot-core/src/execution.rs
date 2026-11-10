@@ -157,6 +157,24 @@ impl DesignInputs {
                 ),
             ),
             (
+                "guard_meaning_source_frame",
+                include_str!(
+                    "feature_design/proposal/tasks/retained/assurance/proposal/classification/surface/guard/proposal/source_view.rs"
+                ),
+            ),
+            (
+                "guard_meaning_source_catalogue",
+                include_str!(
+                    "feature_design/proposal/tasks/retained/assurance/proposal/classification/surface/guard/proposal/source_view/catalogue.rs"
+                ),
+            ),
+            (
+                "guard_meaning_byte_framer",
+                include_str!(
+                    "feature_design/proposal/tasks/retained/assurance/proposal/classification/surface/guard/proposal/source_view/framing.rs"
+                ),
+            ),
+            (
                 "guard_applicability_records",
                 include_str!(
                     "feature_design/proposal/tasks/retained/assurance/proposal/classification/surface/guard/proposal/records.rs"
@@ -165,6 +183,14 @@ impl DesignInputs {
             (
                 "guard_applicability_handler",
                 include_str!("conduct/feature/guard_applicability.rs"),
+            ),
+            (
+                "guard_scope_comparison",
+                include_str!("review/applicability_meaning/scope_compare.rs"),
+            ),
+            (
+                "guard_meaning_candidate_view",
+                include_str!("review/applicability_meaning/guard_view.rs"),
             ),
             (
                 "applicability_meaning_stage",

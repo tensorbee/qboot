@@ -1,6 +1,6 @@
 //! Actual Engine protocol with controlled replies; not live-Qwen qualification.
 use super::*;
-fn candidate(root: &Path, expected: &Value) -> Value {
+pub(super) fn candidate(root: &Path, expected: &Value) -> Value {
     let raw = fs::read_to_string(root.join(".qboot/guards/registry.toml")).unwrap();
     let table: toml::Value = toml::from_str(&raw).unwrap();
     let definition = serde_json::to_value(&table["guards"][0]).unwrap();
@@ -20,16 +20,15 @@ async fn one_guard_proposal_has_complete_sources_blind_reviews_and_field_meaning
         calls.extend(classification_critics());
         calls.push(call("assurance-guard-planner", &chosen));
         for lens in ["faithfulness", "gaps", "scope", "testability", "prose"] {
-            calls.push(call("assurance-guard-reviewer", &json!({"lens":lens,"findings":[]})));
+            calls.push(call(
+                "assurance-guard-reviewer",
+                &json!({"lens":lens,"findings":[]}),
+            ));
         }
-        for field in ["/applicability", "/traces", "/reason", "/citations"] {
-            calls.push(call("assurance-guard-meaning-reviewer", &json!({
-                "field":field,"ruling":"supported",
-                "explanation":"The original guard declaration and approved contract support this field.",
-                "citations":chosen["citations"]})));
-        }
+        calls.extend(supported_meanings(&chosen));
         calls
-    }).await;
+    })
+    .await;
     let classified = f.classify().await.unwrap();
     assert_eq!(classified["reviewed"], true);
     let command: Command = serde_json::from_value(json!({
@@ -85,7 +84,7 @@ async fn one_guard_proposal_has_complete_sources_blind_reviews_and_field_meaning
     f.unchanged();
 }
 
-fn complete_calls(expected: &Value, chosen: &Value) -> Vec<ScriptedCall> {
+pub(super) fn complete_calls(expected: &Value, chosen: &Value) -> Vec<ScriptedCall> {
     let mut calls = vec![call("assurance-classifier", expected)];
     calls.extend(classification_critics());
     calls.push(call("assurance-guard-planner", chosen));
@@ -97,13 +96,19 @@ fn complete_calls(expected: &Value, chosen: &Value) -> Vec<ScriptedCall> {
     }
     calls
 }
-fn supported_meanings(chosen: &Value) -> Vec<ScriptedCall> {
+pub(super) fn supported_meanings(chosen: &Value) -> Vec<ScriptedCall> {
     ["/applicability", "/traces", "/reason", "/citations"].iter().map(|field| {
-        call("assurance-guard-meaning-reviewer", &json!({"field":field,"ruling":"supported",
-            "explanation":"The complete original sources support this field.","citations":chosen["citations"]}))
+        if *field == "/applicability" {
+            call("assurance-guard-scope-reviewer", &json!({"field":field,"assessed_scope":chosen["applicability"],
+                "explanation":"The complete original sources establish this guard scope.","source_refs":[{"first":0,"last":0}]}))
+        } else {
+            call("assurance-guard-meaning-reviewer", &json!({"field":field,"ruling":"supported",
+                "explanation":"The complete original sources support this field.","source_refs":[{"first":0,"last":0}]}))
+        }
     }).collect()
 }
-fn command(f: &Fixture, classified: &Value) -> Command {
+
+pub(super) fn command(f: &Fixture, classified: &Value) -> Command {
     Command::ProposeFeatureGuardApplicability {
         story: "STORY-001".into(),
         design_run_id: f.design_run.clone(),
@@ -159,7 +164,7 @@ async fn retained_guard_records_reject_rehashed_meaning_source_and_call_substitu
         .unwrap();
     let path = f.dir.path().join(outcome["path"].as_str().unwrap());
     let original = fs::read(&path).unwrap();
-    for case in 0..6 {
+    for case in 0..16 {
         let mut changed: qboot_core::feature_design::GuardApplicabilityProposal =
             serde_json::from_slice(&original).unwrap();
         let last = changed.ledger.attempts.last_mut().unwrap();
@@ -171,7 +176,12 @@ async fn retained_guard_records_reject_rehashed_meaning_source_and_call_substitu
             4 => {
                 let legacy = SchemaStore::builtin().unwrap();
                 let record = &mut last.meaning_assessments[2];
-                let response: Value = serde_json::from_str(&record.response_json).unwrap();
+                let mut response: Value = serde_json::from_str(&record.response_json).unwrap();
+                response.as_object_mut().unwrap().remove("source_refs");
+                response["citations"] =
+                    serde_json::to_value(record.source_evidence.as_ref().unwrap()).unwrap();
+                record.response_json = response.to_string();
+                record.response_hash = qboot_core::review::artifact_hash(&response);
                 assert!(
                     legacy
                         .validate("feature_applicability_meaning", &response)
@@ -189,7 +199,29 @@ async fn retained_guard_records_reject_rehashed_meaning_source_and_call_substitu
                 );
                 record.rule = "applicability-meaning-v1".into();
             }
-            _ => changed.ledger.kind = "feature_skill_applicability".into(),
+            5 => changed.ledger.kind = "feature_skill_applicability".into(),
+            6 => changed.meaning_inputs.push('\n'),
+            7 => changed.version = 1,
+            8 => last.meaning_assessments[2].rule = "guard-applicability-meaning-v1".into(),
+            9 => {
+                last.meaning_assessments[0]
+                    .source_evidence
+                    .as_mut()
+                    .unwrap()[0]["quote"] = json!("forged evidence")
+            }
+            10 => changed.version = 2,
+            11 => changed.version = 3,
+            12 => changed.version = 4,
+            13 => changed.version = 5,
+            14 => last.meaning_assessments[0].derived_ruling = Some("unsupported".into()),
+            15 => {
+                let record = &mut last.meaning_assessments[0];
+                let mut raw: Value = serde_json::from_str(&record.response_json).unwrap();
+                raw["assessed_scope"] = "not_applicable".into();
+                record.response_hash = qboot_core::review::artifact_hash(&raw);
+                record.response_json = raw.to_string();
+            }
+            _ => unreachable!(),
         }
         let bytes = serde_json::to_vec_pretty(&changed).unwrap();
         let changed_hash = qboot_core::hash::sha256_hex(&bytes);
@@ -223,8 +255,8 @@ async fn guard_meaning_uncertainty_cannot_pass_empty_blind_reviews() {
     let f=fixture(super::guard_budget::setup,|root,expected|{
         let chosen=candidate(root,&expected);let mut calls=complete_calls(&expected,&chosen);
         let mut meanings=supported_meanings(&chosen);
-        meanings[0]=call("assurance-guard-meaning-reviewer",&json!({"field":"/applicability","ruling":"uncertain",
-            "explanation":"The source declaration alone does not settle this relevance.","citations":chosen["citations"]}));
+        meanings[0]=call("assurance-guard-scope-reviewer",&json!({"field":"/applicability","assessed_scope":"uncertain",
+            "explanation":"The source declaration alone does not settle this relevance.","source_refs":[{"first":0,"last":0}]}));
         calls.push(meanings.remove(0));calls
     }).await;
     let classified = f.classify().await.unwrap();
@@ -291,8 +323,8 @@ async fn guard_source_mode_changes_during_author_critic_or_meaning_stop_publicat
                 calls.push(call("assurance-guard-reviewer",&json!({"lens":"faithfulness","findings":[]})).before_reply(change));
             } else {
                 calls=complete_calls(&expected,&chosen);
-                calls.push(call("assurance-guard-meaning-reviewer",&json!({"field":"/applicability","ruling":"supported",
-                    "explanation":"The original sources support this field.","citations":chosen["citations"]})).before_reply(change));
+                calls.push(call("assurance-guard-scope-reviewer",&json!({"field":"/applicability","assessed_scope":"applicable",
+                    "explanation":"The original sources support this field.","source_refs":[{"first":0,"last":0}]})).before_reply(change));
             }
             calls
         }).await;

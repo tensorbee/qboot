@@ -1,0 +1,33 @@
+[
+  {
+    "check": "guard-integration",
+    "command": [
+      "cargo",
+      "test",
+      "-p",
+      "qboot-core",
+      "--test",
+      "feature_assurance_classifications",
+      "guard_"
+    ],
+    "exit": 0,
+    "elapsed_s": 235.91850387500017
+  },
+  {
+    "check": "strict-lint",
+    "command": [
+      "cargo",
+      "clippy",
+      "-p",
+      "qboot-core",
+      "-p",
+      "qboot-model",
+      "--all-targets",
+      "--",
+      "-D",
+      "warnings"
+    ],
+    "exit": 0,
+    "elapsed_s": 62.083701707975706
+  }
+]

@@ -2006,9 +2006,10 @@ pub async fn run(
                         Ok(records) => {
                             for record in &records {
                                 let response = record.response()?;
-                                if response["ruling"] != "supported" {
+                                let ruling = record.ruling()?;
+                                if ruling != "supported" {
                                     issues.push(crate::code_loop::issue(
-                                        if response["ruling"] == "uncertain" {
+                                        if ruling == "uncertain" {
                                             "applicability.uncertain"
                                         } else {
                                             "applicability.unsupported"

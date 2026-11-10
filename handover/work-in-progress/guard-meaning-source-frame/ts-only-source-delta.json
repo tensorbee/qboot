@@ -1,0 +1,6 @@
+{
+  "changed_inputs": [
+    "crates/qboot-core/src/review/applicability_meaning.rs"
+  ],
+  "change": "Only cfg(feature=ts) explicit anonymous array/object mapping for the existing optional derived-citation field. No runtime/model/schema logic changes after frozen runtime validation. Workspace source-bound extractor/lint renewed on exact current source."
+}

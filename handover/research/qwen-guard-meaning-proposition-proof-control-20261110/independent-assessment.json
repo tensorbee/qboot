@@ -1,0 +1,113 @@
+{
+  "scope": "Meaning-only calibration: historical parent/classification and controlled author/critic fixtures are NOT fresh model output, full guard or whole-feature qualification. All meaning HTTP calls are fresh Qwen.",
+  "source_verification": {
+    "inputs": 636,
+    "allMatch": true,
+    "elapsed_s": 113.9632297079952
+  },
+  "model_allocation_released": true,
+  "calls": [
+    {
+      "file": "project/.qboot/log/calls/20261110T070007-assurance-guard-meaning-reviewer-01M7243HXMP9F7JAX6922ZW70H.json",
+      "status": "ok",
+      "parsed": {
+        "explanation": "The guard targets src/lib.rs, which is the exact file modified by the task to implement the add function.",
+        "field": "/applicability",
+        "ruling": "supported",
+        "source_refs": [
+          {
+            "first": 13,
+            "last": 13
+          },
+          {
+            "first": 7,
+            "last": 7
+          }
+        ]
+      },
+      "attempts": [
+        {
+          "raw": "{\"field\":\"/applicability\",\"ruling\":\"supported\",\"explanation\":\"The guard targets src/lib.rs, which is the exact file modified by the task to implement the add function.\",\"source_refs\":[{\"first\":13,\"last\":13},{\"first\":7,\"last\":7}]}",
+          "error": null,
+          "usage": {
+            "prompt_tokens": 4694,
+            "completion_tokens": 61,
+            "estimated": false
+          },
+          "complete_request_estimate": 5868
+        }
+      ]
+    },
+    {
+      "file": "project/.qboot/log/calls/20261110T070020-assurance-guard-meaning-reviewer-01M7243YV91FV8ZHDCYY2VAFJ3.json",
+      "status": "ok",
+      "parsed": {
+        "explanation": "The selected trace R-CON-001 is explicitly linked to the arithmetic-contract guard and the add function in the approved contract and guard registry.",
+        "field": "/traces",
+        "ruling": "supported",
+        "source_refs": [
+          {
+            "first": 7,
+            "last": 7
+          },
+          {
+            "first": 14,
+            "last": 15
+          }
+        ]
+      },
+      "attempts": [
+        {
+          "raw": "{\"field\":\"/traces\",\"ruling\":\"supported\",\"explanation\":\"The selected trace R-CON-001 is explicitly linked to the arithmetic-contract guard and the add function in the approved contract and guard registry.\",\"source_refs\":[{\"first\":7,\"last\":7},{\"first\":14,\"last\":15}]}",
+          "error": null,
+          "usage": {
+            "prompt_tokens": 4667,
+            "completion_tokens": 70,
+            "estimated": false
+          },
+          "complete_request_estimate": 5823
+        }
+      ]
+    },
+    {
+      "file": "project/.qboot/log/calls/20261110T070030-assurance-guard-meaning-reviewer-01M7244833QY9M1PTF29G1NKZ4.json",
+      "status": "failed",
+      "parsed": null,
+      "attempts": [
+        {
+          "raw": "{\"field\":\"/reason\",\"ruling\":\"unsupported\",\"explanation\":\"The sources state the guard is unclassified and its proof is not established, so it has not executed or passed.\",\"source_refs\":[{\"first\":0,\"last\":8}]}",
+          "error": "output failed semantic checks",
+          "usage": {
+            "prompt_tokens": 4661,
+            "completion_tokens": 51,
+            "estimated": false
+          },
+          "complete_request_estimate": 5806
+        },
+        {
+          "raw": "{\"field\":\"/reason\",\"ruling\":\"unsupported\",\"explanation\":\"The sources state the guard is unclassified and its proof is not established, so it has not executed or passed.\",\"source_refs\":[{\"first\":0,\"last\":8}]}",
+          "error": "output failed semantic checks",
+          "usage": {
+            "prompt_tokens": 4758,
+            "completion_tokens": 49,
+            "estimated": false
+          },
+          "complete_request_estimate": 5982
+        },
+        {
+          "raw": "{\"field\":\"/reason\",\"ruling\":\"unsupported\",\"explanation\":\"The sources state the guard is unclassified and its proof is not established, so it has not executed or passed.\",\"source_refs\":[{\"first\":0,\"last\":8},{\"first\":0,\"last\":1}]}",
+          "error": "output failed semantic checks",
+          "usage": {
+            "prompt_tokens": 4758,
+            "completion_tokens": 57,
+            "estimated": false
+          },
+          "complete_request_estimate": 5982
+        }
+      ]
+    }
+  ],
+  "semantic_calibration_pass": false,
+  "result": "Applicability correctly supported despite false reason; reason challenges claim but all three original attempts select cross-file ranges and are refused. Explanation also wrongly treats unestablished proof as proof of no execution.",
+  "next": "Use single source IDs, typed engine observations and a small evidence-support check; do not fabricate a file source for metadata."
+}

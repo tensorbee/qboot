@@ -1,0 +1,9 @@
+{
+  "raw_candidate_sha256": "5eb747c7c64a528fda199d2b6365252e20109a78bfcf46179d478369fdd65659",
+  "current_source_sha256": "5eb747c7c64a528fda199d2b6365252e20109a78bfcf46179d478369fdd65659",
+  "only_rustfmt_changed_candidate": true,
+  "original_frozen_test_sha256_still_matches": true,
+  "raw_frozen_tests_passed": 2,
+  "source_binding_tests_passed": 4,
+  "helper_acceptance_pending": "Final lint/integration and actual source-view/meaning calibration; count remains nine until qualified."
+}

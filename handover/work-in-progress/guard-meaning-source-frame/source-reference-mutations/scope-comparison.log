@@ -1,0 +1,25 @@
+   Compiling qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+   Compiling qboot-testkit v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-testkit)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 18.70s
+     Running unittests src/lib.rs (target/debug/deps/qboot_core-42371714ff1a0ef5)
+
+running 1 test
+test review::applicability_meaning::scope_compare::tests::all_nine_scope_pairs_have_explicit_rulings ... FAILED
+
+failures:
+
+---- review::applicability_meaning::scope_compare::tests::all_nine_scope_pairs_have_explicit_rulings stdout ----
+
+thread 'review::applicability_meaning::scope_compare::tests::all_nine_scope_pairs_have_explicit_rulings' (16703110) panicked at crates/qboot-core/src/review/applicability_meaning/scope_compare.rs:31:13:
+assertion `left == right` failed: applicable/applicable
+  left: "unsupported"
+ right: "supported"
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    review::applicability_meaning::scope_compare::tests::all_nine_scope_pairs_have_explicit_rulings
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 578 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `-p qboot-core --lib`

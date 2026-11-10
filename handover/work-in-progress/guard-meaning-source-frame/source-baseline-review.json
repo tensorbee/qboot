@@ -1,0 +1,55 @@
+{
+  "images": [
+    {
+      "path": "app/e2e/__screenshots__/sources.spec.ts/source-readonly-large.png",
+      "before": "36842b8cbb2a9eb5af2d0d107a97768d9bb040fedcedad8274852458b5e3e2b5",
+      "after": "413edcdd752c77c96e4eddb990af2ba24ff7991aecd2fb866ebdc58a39fecfa0"
+    },
+    {
+      "path": "app/e2e/__screenshots__/sources.spec.ts/source-pdf-large.png",
+      "before": "8b6f61ded44584abe659fd17a2985dfd5d982e55ec47ad05fbc1d70f83423b03",
+      "after": "0364ff50480061848dcf07e9c0415949e25b8c609b616d2da8ca7bdc7bf8ecc8"
+    },
+    {
+      "path": "app/e2e/__screenshots__/sources.spec.ts/source-managed-history-large.png",
+      "before": "3ec9d5ef86cf0369395c4fe26ca4058e00f27884cc7b3533222e98ca9814fefd",
+      "after": "6ac94a1c63c81ee13a712651df7b33fb9908d5aebcd55223e9d39ae65294737d"
+    },
+    {
+      "path": "app/e2e/__screenshots__/sources.spec.ts/source-partial-large.png",
+      "before": "c9ea90287e5dedf0fc7ee441aae656beff960777a5d892d151f318afbc58349f",
+      "after": "35154898c2393aa3cf0aec267eebca0169f8ae5868d23915ec1ce622458c6b3b"
+    },
+    {
+      "path": "app/e2e/__screenshots__/sources.spec.ts/source-docx-large.png",
+      "before": "9c6bb37badd278ff8c9c3afef3a11545986a913568bbecd9744b31eb522a5144",
+      "after": "e5bdffa00114eda5a7df1841704bfc7e142a413f9ed13399a1e5c8edc34ce440"
+    },
+    {
+      "path": "app/e2e/__screenshots__/sources.spec.ts/source-readonly-small.png",
+      "before": "821b4a9aad7ae08fd20f81985004e423bd4d78f9fef22a24f05fee07bf43344e",
+      "after": "7d690da3effc716d6b356cbadae18848ea68b65e357e7b6869ca00df7e8f9fc3"
+    },
+    {
+      "path": "app/e2e/__screenshots__/sources.spec.ts/source-pdf-small.png",
+      "before": "e55f1dcdfde7a8ec65e4418090d70ed161734e40f65c895e8243380e9e99eff1",
+      "after": "224a5da3e86536dfbb8c946acfbd2cd5b481a00915223e6a129947290b140b44"
+    },
+    {
+      "path": "app/e2e/__screenshots__/sources.spec.ts/source-managed-history-small.png",
+      "before": "6e7c3e81706d81b153cd77bd69a3d0f8d7194d0bc64584d39455fa42bfa5e55f",
+      "after": "29992541dc0b83517dd768b652ebab423bd072ef6b2b468ce12a0fbc7faf30c4"
+    },
+    {
+      "path": "app/e2e/__screenshots__/sources.spec.ts/source-partial-small.png",
+      "before": "fa31876cec4844172590f6b9f7da2f3a8fa25bc68f3f3a7c600b9462ddb39a9d",
+      "after": "cc2b82ed31831a6287f2e9afd5848f1bc1c73bf8bb71c6a2734b8425976e1bf4"
+    },
+    {
+      "path": "app/e2e/__screenshots__/sources.spec.ts/source-docx-small.png",
+      "before": "a96b45800eaf4620d1e706e2d403529f260044c3e48c1e4f32e3fbe20e671f20",
+      "after": "a2d023442b96ad87cbdb7ad32d6c28068edfec8ab87e1d37f65007a3da33fc4b"
+    }
+  ],
+  "review": "Viewed both expected/actual/RGB contact sheets. All 20 changed bands are source SHA labels in the version picker and full SHA display. No other pixels change. Actual PNGs copied byte-for-byte; assertions, masks and tolerances unchanged."
+}

@@ -1,0 +1,15 @@
+{
+  "images": [
+    {
+      "path": "app/e2e/__screenshots__/sources.spec.ts/source-scan-large.png",
+      "before": "9e0523b5108aff6229f6b9a80deb113715cbed0fcf3f4c5d62df0694ba240069",
+      "after": "2a13ca4b2fbe0bfcd0e41dca6d3df0673f73b959971c6eec2064aea8a1afd860"
+    },
+    {
+      "path": "app/e2e/__screenshots__/sources.spec.ts/source-scan-small.png",
+      "before": "ca88135d0d53b4269d23787f4482d25ab32d7da5dbafa0e60f39c5fa3b6959a3",
+      "after": "7c02465fbf0fc7c4c4f5f099e9a159250bc404ec3ee064ca625e201441ca161b"
+    }
+  ],
+  "review": "Reviewed contact sheet: only four source SHA label bands differ. These snapshots were not reached in the first failed run because the preceding partial snapshots failed. Unchanged assertions/masks/tolerances."
+}

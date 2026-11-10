@@ -1,7 +1,7 @@
 +++
 role = "assurance-guard-meaning-reviewer"
-schema = "feature_guard_applicability_meaning"
-validator = "feature_guard_applicability_meaning"
+schema = "feature_guard_meaning_refs"
+validator = "feature_guard_meaning_refs"
 temperature = 0.2
 max_tokens = 1800
 

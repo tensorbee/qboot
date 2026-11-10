@@ -1,0 +1,20 @@
+{
+  "call_id": "01M721DDV17AHKC0N2141D5N5E",
+  "candidate": {
+    "files": [
+      {
+        "content": "//! Engine-only lossless selected-value presentation, with no approval authority.\nuse serde_json::Value;\n\npub(super) fn render(candidate: &Value, field: &str) -> Result<Value, String> {\n    let key = match field.strip_prefix('/') {\n        Some(k) if !k.is_empty() => k,\n        _ => return Err(format!(\"invalid field: {field}\")),\n    };\n    if !matches!(key, \"applicability\" | \"traces\" | \"reason\" | \"citations\") {\n        return Err(format!(\"unknown field: {field}\"));\n    }\n    let object = candidate\n        .as_object()\n        .ok_or_else(|| \"candidate must be a JSON object\".to_string())?;\n    let selected_value = object\n        .get(key)\n        .ok_or_else(|| format!(\"missing field: {field}\"))?\n        .clone();\n    let other_fields = object\n        .iter()\n        .filter(|(k, _)| k.as_str() != key)\n        .map(|(k, v)| (k.clone(), v.clone()))\n        .collect();\n    Ok(serde_json::json!({\n        \"selected_field\": field,\n        \"selected_value\": selected_value,\n        \"other_fields\": other_fields\n    }))\n}\n",
+        "path": "crates/qboot-core/src/review/applicability_meaning/guard_view.rs"
+      }
+    ],
+    "summary": "Implemented the pure lossless selected-value view for guard review by validating the field, extracting the selected value, and constructing the response object."
+  },
+  "output_attempts": 1,
+  "scope": "Developer-scoped JSON coding response only. Not Engine plan execution, reviewed acceptance or authority. Primary review and frozen tests still required.",
+  "transport_retries": 0,
+  "usage": {
+    "completion_tokens": 385,
+    "estimated": false,
+    "prompt_tokens": 2323
+  }
+}

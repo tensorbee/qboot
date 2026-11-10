@@ -1,0 +1,17 @@
+[
+  {
+    "case": "proof-control",
+    "exit": 0,
+    "elapsed_s": 114.3432834999985
+  },
+  {
+    "case": "status-contrast",
+    "exit": 0,
+    "elapsed_s": 139.77393441699678
+  },
+  {
+    "case": "positive-control",
+    "exit": 0,
+    "elapsed_s": 139.96345037498395
+  }
+]

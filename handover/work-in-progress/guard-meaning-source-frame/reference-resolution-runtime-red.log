@@ -1,0 +1,41 @@
+   Compiling qboot-model v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-model)
+   Compiling qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+warning: function `resolve` is never used
+   --> crates/qboot-core/src/feature_design/proposal/tasks/retained/assurance/proposal/classification/surface/guard/proposal/source_view.rs:162:15
+    |
+162 | pub(super) fn resolve(_original: &Value, _response: &Value) -> Result<Vec<Value>, String> {
+    |               ^^^^^^^
+    |
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+   Compiling qboot-testkit v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-testkit)
+warning: `qboot-core` (lib) generated 1 warning
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 26.95s
+     Running unittests src/lib.rs (target/debug/deps/qboot_core-42371714ff1a0ef5)
+
+running 3 tests
+test feature_design::proposal::tasks::retained::assurance::proposal::classification::surface::guard::proposal::source_view::reference_tests::empty_only_original_source_is_not_supporting_evidence ... ok
+test feature_design::proposal::tasks::retained::assurance::proposal::classification::surface::guard::proposal::source_view::reference_tests::references_derive_exact_original_identity_and_literal_span ... FAILED
+test feature_design::proposal::tasks::retained::assurance::proposal::classification::surface::guard::proposal::source_view::reference_tests::source_spans_refuse_unknown_reversed_cross_file_and_forged_identity ... FAILED
+
+failures:
+
+---- feature_design::proposal::tasks::retained::assurance::proposal::classification::surface::guard::proposal::source_view::reference_tests::references_derive_exact_original_identity_and_literal_span stdout ----
+
+thread 'feature_design::proposal::tasks::retained::assurance::proposal::classification::surface::guard::proposal::source_view::reference_tests::references_derive_exact_original_identity_and_literal_span' (16068617) panicked at crates/qboot-core/src/feature_design/proposal/tasks/retained/assurance/proposal/classification/surface/guard/proposal/source_view/reference_tests.rs:14:53:
+called `Result::unwrap()` on an `Err` value: "guard meaning source view: closed source references are not installed"
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- feature_design::proposal::tasks::retained::assurance::proposal::classification::surface::guard::proposal::source_view::reference_tests::source_spans_refuse_unknown_reversed_cross_file_and_forged_identity stdout ----
+
+thread 'feature_design::proposal::tasks::retained::assurance::proposal::classification::surface::guard::proposal::source_view::reference_tests::source_spans_refuse_unknown_reversed_cross_file_and_forged_identity' (16068618) panicked at crates/qboot-core/src/feature_design/proposal/tasks/retained/assurance/proposal/classification/surface/guard/proposal/source_view/reference_tests.rs:44:41:
+called `Result::unwrap()` on an `Err` value: "guard meaning source view: closed source references are not installed"
+
+
+failures:
+    feature_design::proposal::tasks::retained::assurance::proposal::classification::surface::guard::proposal::source_view::reference_tests::references_derive_exact_original_identity_and_literal_span
+    feature_design::proposal::tasks::retained::assurance::proposal::classification::surface::guard::proposal::source_view::reference_tests::source_spans_refuse_unknown_reversed_cross_file_and_forged_identity
+
+test result: FAILED. 1 passed; 2 failed; 0 ignored; 0 measured; 568 filtered out; finished in 0.01s
+
+error: test failed, to rerun pass `-p qboot-core --lib`

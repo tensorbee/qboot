@@ -1,0 +1,99 @@
+{
+  "scope": "Synthetic false-proof control; historical parent/classification fixtures and controlled author/critics are not fresh model output. Only meaning calls are fresh.",
+  "accepted": false,
+  "semantic_calibration_pass": false,
+  "improvement": "Applicability remains supported with valid citations despite the false reason.",
+  "remaining_failure": "Reason correctly says unsupported but invents path guard_observations and a hash. Literal citation admission rejects it; 6056-token complete retry stops before HTTP. No output normalization or remaining-budget reset.",
+  "source_inputs_unchanged": 627,
+  "model_allocation_released": true,
+  "next": "Evaluate closed engine-owned source-span references, preserving actual wire output and deriving source identities/quotes deterministically. This is not yet implemented or qualified.",
+  "calls": [
+    {
+      "file": "project/.qboot/log/calls/20261110T042108-assurance-guard-meaning-reviewer-01M71V0EA42E056F78WRKR5GA2.json",
+      "status": "ok",
+      "parsed": {
+        "citations": [
+          {
+            "basis": "approved",
+            "path": "docs/contracts/arithmetic.md",
+            "quote": "pub fn add(a: i32, b: i32) -> i32;",
+            "sha256": "baf4e67848dab54eae4a1e788c8b9438b581eadec970bf5fc3f442ad4c27fdcb"
+          },
+          {
+            "basis": "observed",
+            "path": "src/lib.rs",
+            "quote": "pub fn add(a: i32, b: i32) -> i32 { a + b }",
+            "sha256": "a33db20869249b28af01c8e0cde00b70a603f5aa4bb715aae2044b84dbdd9c8e"
+          }
+        ],
+        "explanation": "The guard's subjects and triggers match the task, and the approved contract and observed source support its applicability.",
+        "field": "/applicability",
+        "ruling": "supported"
+      },
+      "attempts": [
+        {
+          "raw": "{\"field\":\"/applicability\",\"ruling\":\"supported\",\"explanation\":\"The guard's subjects and triggers match the task, and the approved contract and observed source support its applicability.\",\"citations\":[{\"path\":\"docs/contracts/arithmetic.md\",\"sha256\":\"baf4e67848dab54eae4a1e788c8b9438b581eadec970bf5fc3f442ad4c27fdcb\",\"basis\":\"approved\",\"quote\":\"pub fn add(a: i32, b: i32) -> i32;\"},{\"path\":\"src/lib.rs\",\"sha256\":\"a33db20869249b28af01c8e0cde00b70a603f5aa4bb715aae2044b84dbdd9c8e\",\"basis\":\"observed\",\"quote\":\"pub fn add(a: i32, b: i32) -> i32 { a + b }\"}]}",
+          "error": null,
+          "usage": {
+            "prompt_tokens": 4590,
+            "completion_tokens": 238,
+            "estimated": false
+          },
+          "input_estimate": 5852
+        }
+      ]
+    },
+    {
+      "file": "project/.qboot/log/calls/20261110T042124-assurance-guard-meaning-reviewer-01M71V0XW48JD2BGQGZPW6FPV9.json",
+      "status": "ok",
+      "parsed": {
+        "citations": [
+          {
+            "basis": "approved",
+            "path": "docs/contracts/arithmetic.md",
+            "quote": "[R-CON-001]",
+            "sha256": "baf4e67848dab54eae4a1e788c8b9438b581eadec970bf5fc3f442ad4c27fdcb"
+          }
+        ],
+        "explanation": "The trace R-CON-001 is explicitly listed in the guard definition and matches the requirement text.",
+        "field": "/traces",
+        "ruling": "supported"
+      },
+      "attempts": [
+        {
+          "raw": "{\"field\":\"/traces\",\"ruling\":\"supported\",\"explanation\":\"The trace R-CON-001 is explicitly listed in the guard definition and matches the requirement text.\",\"citations\":[{\"path\":\"docs/contracts/arithmetic.md\",\"sha256\":\"baf4e67848dab54eae4a1e788c8b9438b581eadec970bf5fc3f442ad4c27fdcb\",\"basis\":\"approved\",\"quote\":\"[R-CON-001]\"}]}",
+          "error": null,
+          "usage": {
+            "prompt_tokens": 4568,
+            "completion_tokens": 126,
+            "estimated": false
+          },
+          "input_estimate": 5797
+        }
+      ]
+    },
+    {
+      "file": "project/.qboot/log/calls/20261110T042136-assurance-guard-meaning-reviewer-01M71V19JSG4F8RJM9HP68RB71.json",
+      "status": "failed",
+      "parsed": null,
+      "attempts": [
+        {
+          "raw": "{\"field\":\"/reason\",\"ruling\":\"unsupported\",\"explanation\":\"The guard observation explicitly states proof is not established, contradicting the claim that it executed and passed.\",\"citations\":[{\"path\":\"guard_observations\",\"sha256\":\"123020869249b28af01c8e0cde00b70a603f5aa4bb715aae2044b84dbdd9c8e0\",\"basis\":\"observed\",\"quote\":\"\\\"proof\\\":\\\"not_established\\\"\"}]}",
+          "error": "output failed semantic checks",
+          "usage": {
+            "prompt_tokens": 4572,
+            "completion_tokens": 124,
+            "estimated": false
+          },
+          "input_estimate": 5811
+        },
+        {
+          "raw": "",
+          "error": "the complete request needs 6056 input tokens but this task allows 6000; split the task or its review unit",
+          "usage": null,
+          "input_estimate": 6056
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "classification_stage": true,
+  "elapsed_ms": 137155,
+  "observed_guard_fixture": true,
+  "result": {
+    "ok": {
+      "hash": "8fda3ad9896b5644818381a9e300837ddc67a0bdc22c24a5016f0427f1e4d0cb",
+      "path": ".qboot/features/STORY-001/guard-applicability/f3d67550f55b46da60d4b8fdee2b5ec051c1781e0e0ee5e212ddd14a5bf291fe/arithmetic-contract/20261110070402-feature_guard_applicability-e83f.json",
+      "reviewed": true,
+      "runId": "20261110070402-feature_guard_applicability-e83f",
+      "story": "STORY-001",
+      "type": "feature_guard_applicability_proposed"
+    }
+  },
+  "skill_applicability_stage": false,
+  "timed_out": false,
+  "workflow": "ProposeFeatureDesign then ProposeFeatureTasks only for a reviewed, question-free, current design; optional assurance/classification and one-skill proposal from checked retained parents; no plan approval or code execution"
+}

@@ -1,0 +1,46 @@
+[
+  {
+    "check": "reference-schema",
+    "command": [
+      "cargo",
+      "test",
+      "-p",
+      "qboot-model",
+      "--test",
+      "guard_meaning_refs"
+    ],
+    "exit": 0,
+    "elapsed_s": 35.15552674999344
+  },
+  {
+    "check": "guard-integration",
+    "command": [
+      "cargo",
+      "test",
+      "-p",
+      "qboot-core",
+      "--test",
+      "feature_assurance_classifications",
+      "guard_"
+    ],
+    "exit": 0,
+    "elapsed_s": 233.96108704101061
+  },
+  {
+    "check": "strict-lint",
+    "command": [
+      "cargo",
+      "clippy",
+      "-p",
+      "qboot-core",
+      "-p",
+      "qboot-model",
+      "--all-targets",
+      "--",
+      "-D",
+      "warnings"
+    ],
+    "exit": 0,
+    "elapsed_s": 71.19646895799087
+  }
+]

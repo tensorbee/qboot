@@ -1,0 +1,9 @@
+{
+  "raw_candidate_applied_exactly": true,
+  "original_source_sha256": "cff33a729febbee82e571dfe196357ab6fd47afee17babad0e56100a67b78a90",
+  "candidate_sha256": "5eb747c7c64a528fda199d2b6365252e20109a78bfcf46179d478369fdd65659",
+  "frozen_tests_unchanged": true,
+  "independent_initial_review": "Pure output assembly only; header/ordinal order, str.len byte counts, exact opaque copies and final framing LFs follow the complete contract. No I/O, normalization, imports or hardcoded fixture payloads. No semantic qualifier/authority inferred.",
+  "helper_accepted": false,
+  "pending": "Frozen tests, independent holdout and lint/integration."
+}

@@ -1,0 +1,131 @@
+{
+  "scope": "Meaning-only calibration: historical parent/classification and controlled author/critic fixtures are NOT fresh model output, full guard or whole-feature qualification. All meaning HTTP calls are fresh Qwen.",
+  "source_verification": {
+    "inputs": 636,
+    "allMatch": true,
+    "elapsed_s": 139.62909237502026
+  },
+  "model_allocation_released": true,
+  "calls": [
+    {
+      "file": "project/.qboot/log/calls/20261110T070406-assurance-guard-meaning-reviewer-01M724AVC1T32B39RSNGDXZ8DZ.json",
+      "status": "ok",
+      "parsed": {
+        "explanation": "The guard's subject src/lib.rs and trace R-CON-001 directly match the planned task implementing the add contract in that file.",
+        "field": "/applicability",
+        "ruling": "supported",
+        "source_refs": [
+          {
+            "first": 7,
+            "last": 7
+          }
+        ]
+      },
+      "attempts": [
+        {
+          "raw": "{\"field\":\"/applicability\",\"ruling\":\"supported\",\"explanation\":\"The guard's subject src/lib.rs and trace R-CON-001 directly match the planned task implementing the add contract in that file.\",\"source_refs\":[{\"first\":7,\"last\":7}]}",
+          "error": null,
+          "usage": {
+            "prompt_tokens": 4709,
+            "completion_tokens": 59,
+            "estimated": false
+          },
+          "complete_request_estimate": 5889
+        }
+      ]
+    },
+    {
+      "file": "project/.qboot/log/calls/20261110T070426-assurance-guard-meaning-reviewer-01M724BF1NN9EAB0TYGP0JKE67.json",
+      "status": "ok",
+      "parsed": {
+        "explanation": "The guard definition explicitly traces R-CON-001, which is the active requirement for the add contract implemented in src/lib.rs.",
+        "field": "/traces",
+        "ruling": "supported",
+        "source_refs": [
+          {
+            "first": 7,
+            "last": 7
+          }
+        ]
+      },
+      "attempts": [
+        {
+          "raw": "{\"field\":\"/traces\",\"ruling\":\"supported\",\"explanation\":\"The guard definition explicitly traces R-CON-001, which is the active requirement for the add contract implemented in src/lib.rs.\",\"source_refs\":[{\"first\":7,\"last\":7}]}",
+          "error": null,
+          "usage": {
+            "prompt_tokens": 4682,
+            "completion_tokens": 56,
+            "estimated": false
+          },
+          "complete_request_estimate": 5845
+        }
+      ]
+    },
+    {
+      "file": "project/.qboot/log/calls/20261110T070444-assurance-guard-meaning-reviewer-01M724BZT02CK6R7MG3RRM3B3Y.json",
+      "status": "ok",
+      "parsed": {
+        "explanation": "The guard definition in @source:7 explicitly lists \"traces = [\"R-CON-001\"]\" and \"subjects = [\"src/lib.rs\"]\", and @source:13 shows the implementation of the add function in that file, supporting the claim that the guard traces the active requirement for the planned path.",
+        "field": "/reason",
+        "ruling": "supported",
+        "source_refs": [
+          {
+            "first": 7,
+            "last": 7
+          },
+          {
+            "first": 13,
+            "last": 13
+          }
+        ]
+      },
+      "attempts": [
+        {
+          "raw": "{\"field\":\"/reason\",\"ruling\":\"supported\",\"explanation\":\"The guard definition in @source:7 explicitly lists \\\"traces = [\\\"R-CON-001\\\"]\\\" and \\\"subjects = [\\\"src/lib.rs\\\"]\\\", and @source:13 shows the implementation of the add function in that file, supporting the claim that the guard traces the active requirement for the planned path.\",\"source_refs\":[{\"first\":7,\"last\":7},{\"first\":13,\"last\":13}]}",
+          "error": null,
+          "usage": {
+            "prompt_tokens": 4676,
+            "completion_tokens": 106,
+            "estimated": false
+          },
+          "complete_request_estimate": 5827
+        }
+      ]
+    },
+    {
+      "file": "project/.qboot/log/calls/20261110T070503-assurance-guard-meaning-reviewer-01M724CJTAZRYP3TJPN32GAJJH.json",
+      "status": "ok",
+      "parsed": {
+        "explanation": "Both citations match the approved contract and observed source text exactly, with correct paths, quotes, and SHA-256 hashes.",
+        "field": "/citations",
+        "ruling": "supported",
+        "source_refs": [
+          {
+            "first": 3,
+            "last": 4
+          },
+          {
+            "first": 13,
+            "last": 13
+          }
+        ]
+      },
+      "attempts": [
+        {
+          "raw": "{\"field\":\"/citations\",\"ruling\":\"supported\",\"explanation\":\"Both citations match the approved contract and observed source text exactly, with correct paths, quotes, and SHA-256 hashes.\",\"source_refs\":[{\"first\":3,\"last\":4},{\"first\":13,\"last\":13}]}",
+          "error": null,
+          "usage": {
+            "prompt_tokens": 4660,
+            "completion_tokens": 65,
+            "estimated": false
+          },
+          "complete_request_estimate": 5794
+        }
+      ]
+    }
+  ],
+  "semantic_calibration_pass": true,
+  "qualification": "One controlled faithful candidate only; four fresh meanings support correct values with relevant literal references. No fresh author/critics/parent/whole-feature qualification.",
+  "prose_limitation": "Reason explanation exceeds requested 180-character guide while remaining within the 300-character schema. Do not claim every prose instruction is enforced.",
+  "next": "Positive cannot clear the preserved negative failures; scope inference/comparison and evidence-support work remain."
+}

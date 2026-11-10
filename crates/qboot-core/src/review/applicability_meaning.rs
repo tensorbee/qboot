@@ -1,5 +1,9 @@
 //! Independent field meaning, not a reviewer severity or execution permission.
 use super::*;
+mod guard_view;
+#[cfg(test)]
+mod guard_view_tests;
+mod scope_compare;
 mod stage;
 use qboot_model::{CallLimits, Issue, SemanticValidator};
 use serde_json::Value;
@@ -10,8 +14,15 @@ pub const ROLE: &str = "assurance-skill-meaning-reviewer";
 pub const SCHEMA: &str = "feature_applicability_meaning";
 pub const FIELDS: &[&str] = &["/applicability", "/clauses", "/reason", "/citations"];
 const RULE: &str = "applicability-meaning-v1";
+pub type SourceEvidence<'a> = Box<dyn Fn(&Value) -> Result<Vec<Value>, String> + Send + Sync + 'a>;
 pub struct Config<'a> {
     pub stage: Stage,
+    /// Guard-only full source rendering, chosen by the engine; never deserialized.
+    pub input_view: Option<String>,
+    /// Fixed additional Guard scope actor, never chosen by saved data.
+    pub scope_prompt: Option<Prompt>,
+    /// Engine-derived original evidence, separate from the raw model response.
+    pub source_evidence: Option<SourceEvidence<'a>>,
     pub prompt: Prompt,
     pub check: Check<'a>,
 }
@@ -30,6 +41,19 @@ pub struct Record {
     pub schema_hash: String,
     pub response_hash: String,
     pub response_json: String,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    #[cfg_attr(feature = "ts", ts(optional))]
+    #[cfg_attr(
+        feature = "ts",
+        ts(
+            type = "Array<{ path: string; sha256: string; basis: 'approved' | 'observed'; quote: string }>"
+        )
+    )]
+    pub source_evidence: Option<Vec<Value>>,
+    /// Engine comparison only; response_json remains the actual scope assessment.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    #[cfg_attr(feature = "ts", ts(optional))]
+    pub derived_ruling: Option<String>,
     pub rule: String,
 }
 fn refused(s: impl Into<String>) -> CoreError {
@@ -83,7 +107,7 @@ impl Record {
             || call.len() > 160
             || !config.stage.fields().contains(&field)
             || schemas()?
-                .validate(config.stage.schema(), response)
+                .validate(config.stage.schema_for(field), response)
                 .is_none_or(|v| !v.is_empty())
             || !(Admission { field, config }).validate(response).is_empty()
         {
@@ -101,13 +125,44 @@ impl Record {
             inputs_hash: artifact_hash(&Value::String(inputs.into())),
             schema_hash: artifact_hash(
                 schemas()?
-                    .bundled(config.stage.schema())
+                    .bundled(config.stage.schema_for(field))
                     .ok_or_else(|| refused("schema absent"))?,
             ),
             response_hash: artifact_hash(response),
             response_json: response.to_string(),
+            source_evidence: config
+                .source_evidence
+                .as_ref()
+                .map(|resolve| resolve(response))
+                .transpose()
+                .map_err(refused)?,
+            derived_ruling: if config.stage == Stage::Guard && field == "/applicability" {
+                Some(
+                    scope_compare::compare(
+                        selected
+                            .as_str()
+                            .ok_or_else(|| refused("proposed applicability is not an enum"))?,
+                        response["assessed_scope"]
+                            .as_str()
+                            .ok_or_else(|| refused("actual scope assessment is missing"))?,
+                    )
+                    .map_err(refused)?
+                    .into(),
+                )
+            } else {
+                None
+            },
             rule: config.stage.rule().into(),
         })
+    }
+    pub fn ruling(&self) -> Result<String, CoreError> {
+        if let Some(ruling) = &self.derived_ruling {
+            return Ok(ruling.clone());
+        }
+        self.response()?["ruling"]
+            .as_str()
+            .map(str::to_owned)
+            .ok_or_else(|| refused("meaning ruling is missing"))
     }
     pub fn response(&self) -> Result<Value, CoreError> {
         serde_json::from_str(&self.response_json).map_err(|_| refused("invalid retained JSON"))
@@ -137,7 +192,7 @@ impl Record {
     ) -> Result<(), CoreError> {
         let value = self.response()?;
         if &Self::capture(field, &self.call_id, &value, artifact, inputs, config)? != self
-            || value["ruling"] != "supported"
+            || self.ruling()? != "supported"
         {
             return Err(refused(
                 "retained assessment is not a complete supported check",
@@ -161,12 +216,45 @@ pub async fn run(
     {
         return Err(refused("this stage is not enabled for legacy artifacts"));
     }
+    match (config.stage, config.scope_prompt.as_ref()) {
+        (Stage::Skill, None) => {}
+        (Stage::Guard, Some(prompt))
+            if prompt.role == config.stage.role_for("/applicability")
+                && prompt.schema.as_deref() == Some(config.stage.schema_for("/applicability")) => {}
+        _ => return Err(refused("fixed scope assessment protocol differs")),
+    }
+    let inputs = match (
+        config.stage,
+        config.input_view.as_deref(),
+        config.source_evidence.is_some(),
+    ) {
+        (Stage::Skill, None, false) => spec.inputs.as_str(),
+        (Stage::Guard, Some(inputs), true) => inputs,
+        _ => return Err(refused("fixed stage and source-view protocol differ")),
+    };
     let mut records = Vec::new();
     for field in config.stage.fields() {
         crate::execution::require_current(ledger, &spec.project.root)?;
-        let mut prompt = config.prompt.clone();
+        let mut prompt = if config.stage == Stage::Guard && *field == "/applicability" {
+            config
+                .scope_prompt
+                .as_ref()
+                .ok_or_else(|| refused("scope prompt missing"))?
+                .clone()
+        } else {
+            config.prompt.clone()
+        };
         let criterion = config.stage.criterion(field)?;
-        prompt.system.push_str(&format!("\nAssess only {field}. {criterion} Use every original source and the complete candidate. Independently check meaning, not style or reviewer severity. Supported requires source support for this field. Unsupported requires exact source evidence of the defect. Uncertain means support cannot be established: stop, never guess policy or an owner answer. Give a brief plain-English explanation as one complete sentence under 180 characters; never clip a word, path or claim to fit. Your verdict grants no coverage, promotion, approval or execution."));
+        if config.stage == Stage::Guard {
+            prompt.system.push_str("\nsource_refs uses @source IDs: first=last for one block; spans <=600 characters within one file. Separate refs across files. Frame text rule is local; preserve other slots.");
+            if *field == "/applicability" {
+                prompt.system.push_str(&format!("\n{criterion} Use every original source and the whole task. Return assessed_scope, never a supported/unsupported verdict; the engine compares actual scope with the proposed value. Explain in one complete plain-English sentence under 180 characters without clipping. No coverage, promotion, approval or execution authority."));
+            } else {
+                prompt.system.push_str(&format!("\nAssess only {field}. {criterion} Judge selected_value in the complete candidate using all original sources, not style or reviewer severity. Supported means that value is justified by those sources; unsupported needs exact evidence of its defect. Unestablished support means uncertain: stop, never guess policy or owner answers. Use one complete plain-English sentence under 180 characters; never clip words, paths or claims. No coverage, promotion, approval or execution authority."));
+            }
+        } else {
+            prompt.system.push_str(&format!("\nAssess only {field}. {criterion} Use every original source and the complete candidate. Independently check meaning, not style or reviewer severity. Supported requires source support for this field. Unsupported requires exact source evidence of the defect. Uncertain means support cannot be established: stop, never guess policy or an owner answer. Give a brief plain-English explanation as one complete sentence under 180 characters; never clip a word, path or claim to fit. Your verdict grants no coverage, promotion, approval or execution."));
+        }
         let params = Params {
             values: vec![
                 ("layer", spec.scope.clone()),
@@ -179,13 +267,27 @@ pub async fn run(
                         .into(),
                 ),
                 ("lens", (*field).into()),
-                ("artifact_kind", "one applicability field".into()),
+                (
+                    "artifact_kind",
+                    if config.stage == Stage::Guard {
+                        "the shown value"
+                    } else {
+                        "one applicability field"
+                    }
+                    .into(),
+                ),
             ],
         }
         .with_project(spec.project);
         let slots = ReviewSlots {
-            inputs: spec.inputs.clone(),
-            artifact: artifact.to_string(),
+            inputs: inputs.into(),
+            artifact: if config.stage == Stage::Guard {
+                guard_view::render(artifact, field)
+                    .map_err(refused)?
+                    .to_string()
+            } else {
+                artifact.to_string()
+            },
             ..Default::default()
         };
         let assembled = crate::context::assemble(
@@ -203,10 +305,10 @@ pub async fn run(
         let result = client
             .chat_json_with_limits::<Value>(
                 ChatRequest {
-                    role: config.stage.role().into(),
+                    role: config.stage.role_for(field).into(),
                     system: assembled.system,
                     user: assembled.user,
-                    schema: Some(config.stage.schema().into()),
+                    schema: Some(config.stage.schema_for(field).into()),
                     temperature: prompt.temperature,
                     max_tokens: prompt.max_tokens,
                 },
@@ -221,15 +323,17 @@ pub async fn run(
             .await
             .map_err(|e| CoreError::Model(e.to_string(), e.code()))?;
         crate::execution::require_current(ledger, &spec.project.root)?;
-        records.push(Record::capture(
+        let record = Record::capture(
             field,
             &result.call_id.0,
             &result.value,
             artifact,
-            &spec.inputs,
+            inputs,
             config,
-        )?);
-        if result.value["ruling"] == "uncertain" {
+        )?;
+        let uncertain = record.ruling()? == "uncertain";
+        records.push(record);
+        if uncertain {
             break;
         }
     }

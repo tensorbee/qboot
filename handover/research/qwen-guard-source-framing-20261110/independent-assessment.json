@@ -1,0 +1,15 @@
+{
+  "result": "Exact-edit helper exhausted its original two outputs; no code applied or accepted.",
+  "complete_request_estimate": 4001,
+  "actual_prompt_tokens": [
+    1790,
+    2307
+  ],
+  "outputs": 2,
+  "limit": 2,
+  "remaining": 0,
+  "624_sources_match": true,
+  "model_allocation_released": true,
+  "independent_diagnosis": "Both path and file hash match; both responses omit the final LF from the explicitly supplied complete old span. The strict validator correctly rejects that literal mismatch. New code is not compiled/qualified or delivered. Preserve both raw responses, including their otherwise plausible byte-length algorithm.",
+  "next": "Different developer probe using existing whole-file code_change schema for this small complete file; fresh outputs only. Keep exact-edit equality and its exhausted original budget unchanged. No product task, plan or execution authority."
+}

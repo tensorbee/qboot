@@ -408,7 +408,11 @@ export type ApplicabilityMeaningRecord = { field: string, callId: string, artifa
 /**
  * Engine-held candidate snapshot, never presented as a model response.
  */
-candidateJson: string, fieldHash: string, inputsHash: string, schemaHash: string, responseHash: string, responseJson: string, rule: string, };
+candidateJson: string, fieldHash: string, inputsHash: string, schemaHash: string, responseHash: string, responseJson: string, sourceEvidence?: Array<{ path: string; sha256: string; basis: 'approved' | 'observed'; quote: string }>,
+/**
+ * Engine comparison only; response_json remains the actual scope assessment.
+ */
+derivedRuling?: string, rule: string, };
 
 export type AttemptRecord = { n: number,
 /**
