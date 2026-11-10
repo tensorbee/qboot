@@ -1,5 +1,7 @@
 # M11 current state — 10 November 2026
 
+Latest private guard producer source/evidence checkpoint: **0fd951caa2ad34b6af49cc77a3b7dd20bf632ba1**.
+
 The private guard applicability producer passes [focused validation](work-in-progress/guard-applicability-contract/producer-focused-validation.json)
 on 955 source/config/fixture inputs. It implements a borrowed original guard focus,
 one author, five mandatory blind lenses, four independent meanings, separate option/

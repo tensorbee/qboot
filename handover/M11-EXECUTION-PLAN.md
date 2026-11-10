@@ -1,6 +1,6 @@
 # Expanded M11 implementation sequence
 
-Current private guard producer: focused qualification complete; local checkpoint is being recorded.
+Latest private guard producer source/evidence checkpoint: **0fd951caa2ad34b6af49cc77a3b7dd20bf632ba1**.
 Read [current M11 state](CURRENT-STATE.md) first.
 
 The private guard applicability producer passes [focused validation](work-in-progress/guard-applicability-contract/producer-focused-validation.json)
