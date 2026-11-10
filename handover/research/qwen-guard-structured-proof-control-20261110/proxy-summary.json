@@ -1,0 +1,7 @@
+{
+  "replay_attempts": 19,
+  "live_http_attempts": 3,
+  "controlled_fixture_attempts": 9,
+  "unconsumed_parent_attempts": 0,
+  "errors": []
+}

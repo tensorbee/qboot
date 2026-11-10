@@ -1,6 +1,6 @@
 //! A second actual call checks evidence support; it never rewrites a primary verdict.
 use super::*;
-const RULE: &str = "guard-evidence-support-v2/engine-claim-v1";
+const RULE: &str = "guard-evidence-support-v3/engine-claim-v1/engine-prose-v1";
 
 #[derive(Clone, Copy)]
 pub(super) struct Subject<'a> {
@@ -42,11 +42,17 @@ struct SupportAdmission<'cfg, 'data, 'a> {
 }
 impl SemanticValidator<Value> for SupportAdmission<'_, '_, '_> {
     fn validate(&self, value: &Value) -> Vec<Issue> {
-        Admission {
-            field: self.subject.field,
-            config: self.config,
+        let mut issues: Vec<_> = (self.config.check)(value)
+            .into_iter()
+            .map(|i| Issue::new(i.path, i.message))
+            .collect();
+        if value["field"].as_str() != Some(self.subject.field) {
+            issues.push(Issue::new(
+                "/field",
+                "Retain the one exact field requested by the engine.",
+            ));
         }
-        .validate(value)
+        issues
     }
 }
 
@@ -113,6 +119,21 @@ impl EvidenceSupportRecord {
     pub(super) fn supported(&self) -> Result<bool, CoreError> {
         Ok(self.response()?["ruling"] == "supported")
     }
+    /// Engine wording for the actual verdict, never a model-authored source claim.
+    pub(super) fn explanation(&self) -> Result<String, CoreError> {
+        match self.response()?["ruling"].as_str() {
+            Some("supported") => Ok(
+                "The cited evidence supports the complete primary explanation and judgment.".into(),
+            ),
+            Some("unsupported") => {
+                Ok("The primary review has a demonstrated evidence-support defect.".into())
+            }
+            Some("uncertain") => Ok(
+                "The evidence does not establish support for the complete primary review.".into(),
+            ),
+            _ => Err(refused("invalid retained support verdict")),
+        }
+    }
     pub(super) fn require_admitted(
         &self,
         subject: Subject<'_>,
@@ -148,7 +169,7 @@ pub(super) async fn run(
             "fixed independent evidence support protocol differs",
         ));
     }
-    prompt.system.push_str("\nCheck all primary.explanation facts and judgment using its selected sources in full context. The Engine binds the complete original claim; do not copy or replace it. Literal text may be irrelevant; other citations cannot rescue bad primary evidence. Preserve numbers, negation, conditions and limits. Parsed observations are not file quotes; no established proof does not mean no execution. For /applicability check assessed_scope, not the proposed enum; otherwise check candidate.selected_value and primary.ruling. Return supported only for complete support, unsupported for a demonstrated evidence defect, else uncertain. Explain only the evidence link in one complete plain-English sentence under 160 characters, without repeating the primary claim or copying paths. Never clip a word, path or thought; finish the sentence. Do not choose owner answers or policy or grant approval, coverage or execution.");
+    prompt.system.push_str("\nCheck all primary.explanation facts and judgment using its selected sources in full context. The Engine binds the complete original claim; do not copy or replace it. Literal text may be irrelevant; other citations cannot rescue bad primary evidence. Preserve numbers, negation, conditions and limits. Parsed observations are not file quotes; no established proof does not mean no execution. For /applicability check assessed_scope, not the proposed enum; otherwise check candidate.selected_value and primary.ruling. Return supported only for complete support, unsupported for a demonstrated evidence defect, else uncertain. Return only field, ruling and original source_refs. The Engine supplies explanatory wording; add no explanation, new facts or derived values. Do not choose owner answers or policy or grant approval, coverage or execution.");
     let params = Params {
         values: vec![
             ("layer", spec.scope.clone()),

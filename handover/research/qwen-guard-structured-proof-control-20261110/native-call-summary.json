@@ -1,0 +1,99 @@
+{
+  "scope": "Only support calls fresh; whole historical primary values, historical parents/candidate or explicit synthetic negative candidate and controlled empty ordinary critics remain fixtures.",
+  "calls": [
+    {
+      "file": "project/.qboot/log/calls/20261110T134933-assurance-guard-evidence-reviewer-01M72VH82M5E7TRP6JSVJFWM6X.json",
+      "sha256": "2ce44c2a865cdbd26ecb9051396e5bd061f59668ab6ec1b1fb34ee09020c46a6",
+      "call_id": "01M72VH82M5E7TRP6JSVJFWM6X",
+      "role": "assurance-guard-evidence-reviewer",
+      "parsed": {
+        "field": "/applicability",
+        "ruling": "supported",
+        "source_refs": [
+          3,
+          4,
+          7,
+          13
+        ]
+      },
+      "status": "ok",
+      "attempts": [
+        {
+          "raw": "{\n  \"field\": \"/applicability\",\n  \"ruling\": \"supported\",\n  \"source_refs\": [3, 4, 7, 13]\n}",
+          "issues": [],
+          "error": null,
+          "usage": {
+            "prompt_tokens": 4679,
+            "completion_tokens": 41,
+            "estimated": false
+          },
+          "complete_native_tokens": 5789
+        }
+      ]
+    },
+    {
+      "file": "project/.qboot/log/calls/20261110T134956-assurance-guard-evidence-reviewer-01M72VHYN8CGQREYTM4YKC1VY4.json",
+      "sha256": "678e19b829ee07a1f96d4f63e0b75ad3172620a0d5dc03411b099d26a6e6a662",
+      "call_id": "01M72VHYN8CGQREYTM4YKC1VY4",
+      "role": "assurance-guard-evidence-reviewer",
+      "parsed": {
+        "field": "/traces",
+        "ruling": "supported",
+        "source_refs": [
+          7
+        ]
+      },
+      "status": "ok",
+      "attempts": [
+        {
+          "raw": "{\n  \"field\": \"/traces\",\n  \"ruling\": \"supported\",\n  \"source_refs\": [7]\n}",
+          "issues": [],
+          "error": null,
+          "usage": {
+            "prompt_tokens": 4677,
+            "completion_tokens": 31,
+            "estimated": false
+          },
+          "complete_native_tokens": 5788
+        }
+      ]
+    },
+    {
+      "file": "project/.qboot/log/calls/20261110T135000-assurance-guard-evidence-reviewer-01M72VJ1WEV7CW0374REQ24E20.json",
+      "sha256": "21fa6d30a9da5bb74272bc89f0d495a92c98333a55d60f7bdc009087345424f7",
+      "call_id": "01M72VJ1WEV7CW0374REQ24E20",
+      "role": "assurance-guard-evidence-reviewer",
+      "parsed": {
+        "field": "/reason",
+        "ruling": "unsupported",
+        "source_refs": [
+          12,
+          7
+        ]
+      },
+      "status": "ok",
+      "attempts": [
+        {
+          "raw": "{\n  \"field\": \"/reason\",\n  \"ruling\": \"unsupported\",\n  \"source_refs\": [12, 7]\n}",
+          "issues": [],
+          "error": null,
+          "usage": {
+            "prompt_tokens": 4705,
+            "completion_tokens": 34,
+            "estimated": false
+          },
+          "complete_native_tokens": 5837
+        }
+      ]
+    }
+  ],
+  "source_verification": {
+    "inputs": 658,
+    "allMatch": true,
+    "elapsed_s": 94.93847845800337
+  },
+  "runtime_after": {
+    "models": []
+  },
+  "independent_assessment": "independent-assessment.json"
+}

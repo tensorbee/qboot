@@ -1,0 +1,23 @@
+[
+  {
+    "case": "open-auxiliary-prose",
+    "exit": 101,
+    "runtime_killed": true,
+    "elapsed_s": 35.115973917010706,
+    "mutant_sha256": "e9a0925e99782dfc778393c2a70ddc485041e43ca153fbee19860a8e8eb438e1"
+  },
+  {
+    "case": "wrong-negative-wording",
+    "exit": 101,
+    "runtime_killed": true,
+    "elapsed_s": 135.2405337090022,
+    "mutant_sha256": "e9eb8d5ede712b0341962e74a4fc51720b055f4282c796ebd627f3f44793dde3"
+  },
+  {
+    "case": "unbound-auxiliary-field",
+    "exit": 101,
+    "runtime_killed": true,
+    "elapsed_s": 193.2364034159982,
+    "mutant_sha256": "8043f3f2254795ef364895d5d8f98d13badbed8412536cbbf03ccd988453be93"
+  }
+]

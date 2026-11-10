@@ -1,0 +1,18 @@
+{
+  "component_calibration_pass": true,
+  "whole_feature_qualification": false,
+  "case": "proof",
+  "scope": "Only support calls fresh; whole historical primary values, historical parents/candidate or explicit synthetic negative candidate and controlled empty ordinary critics remain fixtures.",
+  "actual_fresh_calls": 3,
+  "all_first_attempt": true,
+  "source_verification": {
+    "inputs": 658,
+    "allMatch": true,
+    "elapsed_s": 94.93847845800337
+  },
+  "owned_model_released": true,
+  "reviewed": false,
+  "semantic_review": "The final historical primary overstates not-established proof as direct disproof of execution/pass. Fresh support rejects that evidence defect, preserving the actual primary and stopping without a candidate repair. The two preceding genuine support links remain supported.",
+  "auxiliary_prose": "Actual auxiliary responses have exactly three fields. Engine wording remains derived and separate; no raw model output is rewritten.",
+  "complete_native_input_maximum": 5837
+}

@@ -1,0 +1,24 @@
+   Compiling qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 6.45s
+     Running tests/feature_assurance_classifications.rs (target/debug/deps/feature_assurance_classifications-bc8ed3e7f2db5415)
+
+running 1 test
+test guard_structured_support::structured_support_keeps_actual_json_separate_from_fixed_engine_words ... FAILED
+
+failures:
+
+---- guard_structured_support::structured_support_keeps_actual_json_separate_from_fixed_engine_words stdout ----
+
+thread 'guard_structured_support::structured_support_keeps_actual_json_separate_from_fixed_engine_words' (17665726) panicked at crates/qboot-core/tests/feature_assurance_classifications/guard_structured_support.rs:26:9:
+assertion `left == right` failed: supported
+  left: Bool(false)
+ right: true
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    guard_structured_support::structured_support_keeps_actual_json_separate_from_fixed_engine_words
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 63 filtered out; finished in 46.68s
+
+error: test failed, to rerun pass `-p qboot-core --test feature_assurance_classifications`

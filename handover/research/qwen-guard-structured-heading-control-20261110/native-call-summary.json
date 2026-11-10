@@ -1,0 +1,41 @@
+{
+  "scope": "Only support calls fresh; whole historical primary values, historical parents/candidate or explicit synthetic negative candidate and controlled empty ordinary critics remain fixtures.",
+  "calls": [
+    {
+      "file": "project/.qboot/log/calls/20261110T134817-assurance-guard-evidence-reviewer-01M72VEX9H0JVNC3WCXR8SM908.json",
+      "sha256": "1e26510ec0617f301cf81363646f30a0eaedc1128f5423183c4d7903ea813521",
+      "call_id": "01M72VEX9H0JVNC3WCXR8SM908",
+      "role": "assurance-guard-evidence-reviewer",
+      "parsed": {
+        "field": "/applicability",
+        "ruling": "uncertain",
+        "source_refs": [
+          0
+        ]
+      },
+      "status": "ok",
+      "attempts": [
+        {
+          "raw": "{\n  \"field\": \"/applicability\",\n  \"ruling\": \"uncertain\",\n  \"source_refs\": [0]\n}",
+          "issues": [],
+          "error": null,
+          "usage": {
+            "prompt_tokens": 4670,
+            "completion_tokens": 32,
+            "estimated": false
+          },
+          "complete_native_tokens": 5778
+        }
+      ]
+    }
+  ],
+  "source_verification": {
+    "inputs": 658,
+    "allMatch": true,
+    "elapsed_s": 93.53976087502087
+  },
+  "runtime_after": {
+    "models": []
+  },
+  "independent_assessment": "independent-assessment.json"
+}

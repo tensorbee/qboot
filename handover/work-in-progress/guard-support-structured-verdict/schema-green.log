@@ -1,0 +1,12 @@
+   Compiling qboot-model v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-model)
+   Compiling qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+   Compiling qboot-testkit v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-testkit)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 24.68s
+     Running tests/guard_evidence_support.rs (target/debug/deps/guard_evidence_support-afd5666d322d3075)
+
+running 2 tests
+test support_verdict_leaves_explanatory_wording_to_the_engine ... ok
+test evidence_support_shape_keeps_the_primary_claim_literal_and_closed ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+

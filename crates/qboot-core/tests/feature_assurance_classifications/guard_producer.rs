@@ -100,7 +100,6 @@ pub(super) fn support_call(primary: &Value) -> ScriptedCall {
     call(
         "assurance-guard-evidence-reviewer",
         &json!({"field":primary["field"],"ruling":"supported",
-        "explanation":"The selected original text supports this complete assessment.",
         "source_refs":primary["source_refs"]}),
     )
 }
@@ -173,7 +172,7 @@ async fn retained_guard_records_reject_rehashed_meaning_source_and_call_substitu
         .unwrap();
     let path = f.dir.path().join(outcome["path"].as_str().unwrap());
     let original = fs::read(&path).unwrap();
-    for case in 0..36 {
+    for case in 0..37 {
         let mut changed: qboot_core::feature_design::GuardApplicabilityProposal =
             serde_json::from_slice(&original).unwrap();
         let last = changed.ledger.attempts.last_mut().unwrap();
@@ -343,6 +342,7 @@ async fn retained_guard_records_reject_rehashed_meaning_source_and_call_substitu
                     .reviewed_claim = "A narrowed claim.".into()
             }
             35 => changed.version = 8,
+            36 => changed.version = 9,
             _ => unreachable!(),
         }
         let bytes = serde_json::to_vec_pretty(&changed).unwrap();

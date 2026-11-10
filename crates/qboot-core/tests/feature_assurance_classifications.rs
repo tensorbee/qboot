@@ -2187,3 +2187,6 @@ mod guard_evidence_rejection;
 mod guard_evidence_support;
 #[path = "feature_assurance_classifications/guard_source_view.rs"]
 mod guard_source_view;
+
+#[path = "feature_assurance_classifications/guard_structured_support.rs"]
+mod guard_structured_support;

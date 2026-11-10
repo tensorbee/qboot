@@ -1,0 +1,14 @@
+{
+  "source": "handover/research/qwen-guard-meaning-individual-ids-proof-control-20261110/native-call-summary.json",
+  "sha256": "616053d3e82b542e9e43f5f573add21995b23c99c37d9e59f11e5f0242e32498",
+  "scope": "Whole unchanged actual historical reason assessment, composed with the three unchanged positive primary fixtures solely to expose this counterexample. NOT a new primary call or altered original output.",
+  "response": {
+    "explanation": "The guard observation at @guard_observations 1230 explicitly states \"proof\":\"not_established\" and the source at @source:12 notes the checker is \"not executed or qualified by inspection,\" directly disproving the claim that it has already executed and passed.",
+    "field": "/reason",
+    "ruling": "unsupported",
+    "source_refs": [
+      12,
+      7
+    ]
+  }
+}

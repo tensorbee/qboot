@@ -1,0 +1,12 @@
+{
+  "signature": "enumerate(surfaces, skills, guards, caller_limit) -> Result<Vec<UnitIndex>,String>",
+  "contract": [
+    "Return exactly the complete Cartesian population of surface indexes and every skill/guard index. No filtering, summaries, partial results or interpretation of policy.",
+    "Order: increasing surface; for each surface, all increasing skill indexes, then all increasing guard indexes. UnitIndex preserves the exact family and original indexes.",
+    "Use checked skill+guard addition and checked multiplication by surfaces. Refuse either arithmetic overflow, including registry addition overflow when surfaces is zero.",
+    "Before allocating any output or looping over any counts, refuse a total above 4096 or the lower caller_limit. A larger caller limit cannot raise 4,096. Never truncate to fit.",
+    "A zero total returns Ok(empty) immediately, including usize::MAX surfaces with zero skills and guards. Never iterate those huge empty populations. A zero caller limit permits exactly a zero total.",
+    "Preserve the entire readonly prefix exactly. Only implement the function body in the exact target file. No imports, dependencies, extra functions, tests, unwrap/expect, panic, unsafe, I/O, environment, process, model or global mutation."
+  ],
+  "qualification": "Developer-scoped structural helper, not whole-feature or approved managed-project task execution. Source binding and all authority remain in the Engine."
+}

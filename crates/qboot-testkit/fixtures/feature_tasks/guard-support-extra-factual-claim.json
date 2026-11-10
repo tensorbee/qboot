@@ -1,0 +1,18 @@
+{
+  "provenance": {
+    "source": "handover/research/qwen-guard-meaning-support-direct-control-20261110/project/.qboot/log/calls/20261110T130451-assurance-guard-evidence-reviewer-01M72RZCTDN78HAKCYC0DSETKG.json",
+    "sha256": "92c463d783f0f9f3051976feb4f3c81f158ec6f8a8622107080d5d44f546317a",
+    "call_id": "01M72RZCTDN78HAKCYC0DSETKG",
+    "qualification": "Actual failed auxiliary prose, never frontier-repaired."
+  },
+  "response": {
+    "explanation": "The guard registry and source code both reference R-CON-001 and the add function in src/lib.rs, confirming the trace link.",
+    "field": "/reason",
+    "ruling": "supported",
+    "source_refs": [
+      7,
+      13
+    ]
+  },
+  "defect": "Source 13 is exactly pub fn add(a: i32, b: i32) -> i32 { a + b } plus newline; it contains no R-CON-001. Source 7 declares the guard trace and subject, but no add function. The both-reference formulation overstates the evidence."
+}

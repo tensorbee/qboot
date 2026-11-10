@@ -2,12 +2,11 @@
 use super::guard_producer::{candidate, command, complete_calls, supported_meanings};
 use super::*;
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
-async fn clipped_support_explanation_uses_original_retry_budget_without_output_rewriting() {
+async fn unexpected_support_prose_uses_original_retry_budget_without_output_rewriting() {
     let clipped = json!({"field":"/applicability","ruling":"supported",
         "explanation":"The selected source stops at docs/",
         "source_refs":[0]});
     let corrected = json!({"field":"/applicability","ruling":"supported",
-        "explanation":"The selected sources justify this assessment.",
         "source_refs":[0]});
     let f = fixture(super::guard_budget::setup, |root, expected| {
         let chosen = candidate(root, &expected);
@@ -39,7 +38,12 @@ async fn clipped_support_explanation_uses_original_retry_budget_without_output_r
             .as_array()
             .unwrap()
             .iter()
-            .any(|issue| issue["path"] == "/explanation")
+            .any(|issue| issue["path"] == ""
+                && issue["message"]
+                    .as_str()
+                    .unwrap()
+                    .contains("Additional properties")
+                && issue["message"].as_str().unwrap().contains("explanation"))
     );
     assert_eq!(
         attempts[0]["raw"], clipped_raw,
@@ -72,7 +76,6 @@ async fn negative_support_blocks_acceptance_even_with_remaining_valid_replies() 
             "assurance-guard-evidence-reviewer",
             &json!({
             "field":"/applicability","ruling":"unsupported",
-            "explanation":"The architecture heading does not establish the guard scope.",
             "source_refs":[0]}),
         );
         // Supply every later reply so an unsafe continuation can actually accept.
@@ -97,7 +100,6 @@ async fn unrelated_literal_evidence_or_unknown_support_cannot_admit_a_clean_mean
         let primary = json!({"field":"/applicability","assessed_scope":"applicable",
             "explanation":"The architecture heading establishes this guard scope.","source_refs":[0]});
         let support = json!({"field":"/applicability","ruling":verdict,
-            "explanation":"The architecture heading does not establish the guard scope.",
             "source_refs": if verdict == "uncertain" { json!([]) } else { json!([0]) }});
         let f = fixture(super::guard_budget::setup, |root, expected| {
             let chosen = candidate(root, &expected);

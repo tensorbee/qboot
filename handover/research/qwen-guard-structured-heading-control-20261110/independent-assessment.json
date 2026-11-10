@@ -1,0 +1,18 @@
+{
+  "component_calibration_pass": true,
+  "whole_feature_qualification": false,
+  "case": "heading",
+  "scope": "Only support calls fresh; whole historical primary values, historical parents/candidate or explicit synthetic negative candidate and controlled empty ordinary critics remain fixtures.",
+  "actual_fresh_calls": 1,
+  "all_first_attempt": true,
+  "source_verification": {
+    "inputs": 658,
+    "allMatch": true,
+    "elapsed_s": 93.53976087502087
+  },
+  "owned_model_released": true,
+  "reviewed": false,
+  "semantic_review": "Source0 is an architecture heading, not evidence of guard scope. Uncertain support correctly stops the faithful candidate unreviewed, without claiming it is false.",
+  "auxiliary_prose": "Actual auxiliary responses have exactly three fields. Engine wording remains derived and separate; no raw model output is rewritten.",
+  "complete_native_input_maximum": 5778
+}

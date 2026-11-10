@@ -1,0 +1,7 @@
+{
+  "initial_inspection": "Taken during the unbound-field source fault; do not treat its exact byte total as restored-source profiling.",
+  "restored_compiled_source_bytes": 3434168,
+  "restored_source_entries": 154,
+  "causal_profile_performed": false,
+  "optimization_implemented": false
+}

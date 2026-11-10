@@ -1,0 +1,7 @@
+{
+  "baseline": "a192194",
+  "exports": 45,
+  "structural_additions": [],
+  "remaining_differences": "SHA256 text and hash-keyed order only; every other value identical.",
+  "fixtureSha256": "53958df827fd097d7e9e80af41c06031814d925af5127a576df95d734c0bf55d"
+}

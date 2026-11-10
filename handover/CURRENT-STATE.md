@@ -1,5 +1,37 @@
 # M11 current state — 10 November 2026
 
+## Structured support checkpoint — 10 November
+
+The private v10 Guard support protocol returns only field, ruling and original
+source IDs; the Engine supplies fixed wording. The complete original primary
+claim, raw model responses, source/candidate/call/schema bindings and all limits
+remain. Older v9 records refuse rather than silently upgrade.
+
+Focused checks pass: 22 Guard controls, 37 replay substitutions, 94 model tests,
+strict core/model all-target lint, schema/binding checks, dispatcher stack budget,
+45-export fixture audit and 61 UI tests. Exported TypeScript is byte-identical.
+All 20 Sources browser checks pass after ten PNGs /20 hash-text bands were reviewed;
+assertions, masks and tolerances are unchanged. Three actual source faults fail
+at runtime and restore exactly. Final post-check source changes are precisely
+the reviewed PNGs; all native source inputs still match.
+
+Three fresh Qwen component controls pass independent review: heading-only refusal,
+rejection of the earlier false-proof primary, and fresh primary/support positive.
+All 12 actual calls complete first attempt, native estimate at most 5,837, with
+658 unchanged inputs per case and owned allocations released. Historical author/
+parent and controlled critic fixtures preclude whole-feature qualification. The
+earlier a192194 faulty auxiliary explanation and all failed trials stay preserved.
+
+See [unit evidence](work-in-progress/guard-support-structured-verdict/README.md).
+Next is the [complete applicability population](work-in-progress/applicability-population/README.md),
+including a bounded Qwen coding leaf with independent tests, then remaining
+composition, proof, plans/execution, knowledge and sprint lifecycle work. M11 is
+open; generation/typed activation is off, SMTP pilot stopped, no owner decision
+pending. Last full CI/native source remains 331fa32. Local commits are authorized;
+no push, merge, tag or refreshed bundle. Screenshot QA removed 26,237,101 ordinary
+bytes; physical reclaim is unmeasured. Other-project/unknown resources are preserved.
+
+
 ## Evidence-support checkpoint — 10 November
 
 The v9 source-ID and independent support implementation passes focused checks:

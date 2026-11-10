@@ -1,0 +1,17 @@
+[
+  {
+    "case": "heading",
+    "exit": 0,
+    "elapsed_s": 93.88017141699675
+  },
+  {
+    "case": "proof",
+    "exit": 0,
+    "elapsed_s": 95.2433033749985
+  },
+  {
+    "case": "composed",
+    "exit": 0,
+    "elapsed_s": 165.37540941601037
+  }
+]

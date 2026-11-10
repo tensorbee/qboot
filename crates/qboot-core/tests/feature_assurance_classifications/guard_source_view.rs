@@ -16,7 +16,7 @@ async fn guard_meanings_use_exact_original_source_frames_with_separate_versions(
     assert_eq!(outcome["reviewed"], true);
     let record = f.record(&outcome);
     assert_eq!(
-        record["version"], 9,
+        record["version"], 10,
         "Old guard records must not silently acquire new meaning inputs."
     );
     let framed = record["meaning_inputs"].as_str().unwrap();
@@ -61,7 +61,7 @@ async fn guard_meanings_use_exact_original_source_frames_with_separate_versions(
         );
         assert_eq!(
             meaning["rule"],
-            "guard-applicability-meaning-v9/scope-comparison-v1/source-ids-v3/evidence-support-v2"
+            "guard-applicability-meaning-v10/scope-comparison-v1/source-ids-v3/evidence-support-v3"
         );
     }
     let requests = f.server.requests();

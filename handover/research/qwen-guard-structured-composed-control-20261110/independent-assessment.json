@@ -1,0 +1,18 @@
+{
+  "component_calibration_pass": true,
+  "whole_feature_qualification": false,
+  "case": "composed",
+  "scope": "Fresh primary scope/meaning and support calls only; historical author/parents and controlled ordinary critics remain fixtures.",
+  "actual_fresh_calls": 8,
+  "all_first_attempt": true,
+  "source_verification": {
+    "inputs": 658,
+    "allMatch": true,
+    "elapsed_s": 164.96990537500824
+  },
+  "owned_model_released": true,
+  "reviewed": true,
+  "semantic_review": "All four fresh primary explanations are complete and match declared guard scope/trace, parsed active requirement and planned task, and exact contract/implementation quotes. Parsed requirement status is not labelled a registry quotation. No execution proof is claimed. Each fresh support verdict admits those complete primary claims; its response introduces no additional factual prose.",
+  "auxiliary_prose": "Actual auxiliary responses have exactly three fields. Engine wording remains derived and separate; no raw model output is rewritten.",
+  "complete_native_input_maximum": 5817
+}

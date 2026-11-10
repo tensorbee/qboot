@@ -1,0 +1,248 @@
+{
+  "scope": "Fresh primary scope/meaning and support calls only; historical author/parents and controlled ordinary critics remain fixtures.",
+  "calls": [
+    {
+      "file": "project/.qboot/log/calls/20261110T135108-assurance-guard-scope-reviewer-01M72VM4EHRBCJF2HG2EJGFJTY.json",
+      "sha256": "a44854258b0cb278a0a93c5ddfcab2794d5ddcf5205a6d618c6cdb625c2c8fe0",
+      "call_id": "01M72VM4EHRBCJF2HG2EJGFJTY",
+      "role": "assurance-guard-scope-reviewer",
+      "parsed": {
+        "assessed_scope": "applicable",
+        "explanation": "The guard checks the add contract in src/lib.rs, which is the core planned surface for the active task.",
+        "field": "/applicability",
+        "source_refs": [
+          3,
+          4,
+          7,
+          13
+        ]
+      },
+      "status": "ok",
+      "attempts": [
+        {
+          "raw": "{\n  \"field\": \"/applicability\",\n  \"assessed_scope\": \"applicable\",\n  \"explanation\": \"The guard checks the add contract in src/lib.rs, which is the core planned surface for the active task.\",\n  \"source_refs\": [\n    3,\n    4,\n    7,\n    13\n  ]\n}",
+          "issues": [],
+          "error": null,
+          "usage": {
+            "prompt_tokens": 4668,
+            "completion_tokens": 83,
+            "estimated": false
+          },
+          "complete_native_tokens": 5775
+        }
+      ]
+    },
+    {
+      "file": "project/.qboot/log/calls/20261110T135127-assurance-guard-evidence-reviewer-01M72VMQ0S7M171XVKGTPQFHYC.json",
+      "sha256": "994cb69faf83e33b83a7cf4e6afc4b6fa2fa00ca6ea445dd77bfbfcaf7ed455d",
+      "call_id": "01M72VMQ0S7M171XVKGTPQFHYC",
+      "role": "assurance-guard-evidence-reviewer",
+      "parsed": {
+        "field": "/applicability",
+        "ruling": "supported",
+        "source_refs": [
+          3,
+          4,
+          7,
+          13
+        ]
+      },
+      "status": "ok",
+      "attempts": [
+        {
+          "raw": "{\n  \"field\": \"/applicability\",\n  \"ruling\": \"supported\",\n  \"source_refs\": [\n    3,\n    4,\n    7,\n    13\n  ]\n}",
+          "issues": [],
+          "error": null,
+          "usage": {
+            "prompt_tokens": 4691,
+            "completion_tokens": 52,
+            "estimated": false
+          },
+          "complete_native_tokens": 5800
+        }
+      ]
+    },
+    {
+      "file": "project/.qboot/log/calls/20261110T135142-assurance-guard-meaning-reviewer-01M72VN5X2NGZG55JCEPFF57YQ.json",
+      "sha256": "ee393753ac9a139bc17431f5081c5d771a2d36991bbbb94a702ec412c32a8441",
+      "call_id": "01M72VN5X2NGZG55JCEPFF57YQ",
+      "role": "assurance-guard-meaning-reviewer",
+      "parsed": {
+        "explanation": "The guard definition in the registry explicitly lists R-CON-001 as its trace, and the active requirement R-CON-001 defines the arithmetic contract that the guard checks.",
+        "field": "/traces",
+        "ruling": "supported",
+        "source_refs": [
+          7,
+          8
+        ]
+      },
+      "status": "ok",
+      "attempts": [
+        {
+          "raw": "{\"field\":\"/traces\",\"ruling\":\"supported\",\"explanation\":\"The guard definition in the registry explicitly lists R-CON-001 as its trace, and the active requirement R-CON-001 defines the arithmetic contract that the guard checks.\",\"source_refs\":[7,8]}",
+          "issues": [],
+          "error": null,
+          "usage": {
+            "prompt_tokens": 4676,
+            "completion_tokens": 62,
+            "estimated": false
+          },
+          "complete_native_tokens": 5788
+        }
+      ]
+    },
+    {
+      "file": "project/.qboot/log/calls/20261110T135201-assurance-guard-evidence-reviewer-01M72VNRPT7JMZTNB9RD563DT8.json",
+      "sha256": "da2c05a412989230465da1773df944c70eb6003c4be3aef28ffa1def4a686cee",
+      "call_id": "01M72VNRPT7JMZTNB9RD563DT8",
+      "role": "assurance-guard-evidence-reviewer",
+      "parsed": {
+        "field": "/traces",
+        "ruling": "supported",
+        "source_refs": [
+          7,
+          8
+        ]
+      },
+      "status": "ok",
+      "attempts": [
+        {
+          "raw": "{\"field\":\"/traces\",\"ruling\":\"supported\",\"source_refs\":[7,8]}",
+          "issues": [],
+          "error": null,
+          "usage": {
+            "prompt_tokens": 4702,
+            "completion_tokens": 19,
+            "estimated": false
+          },
+          "complete_native_tokens": 5817
+        }
+      ]
+    },
+    {
+      "file": "project/.qboot/log/calls/20261110T135204-assurance-guard-meaning-reviewer-01M72VNVFNJ21XQVKQHAYDTTEX.json",
+      "sha256": "1e178e71d1e2d340cb699174ec9b06eb793b2e4da2279c43765886d014d092aa",
+      "call_id": "01M72VNVFNJ21XQVKQHAYDTTEX",
+      "role": "assurance-guard-meaning-reviewer",
+      "parsed": {
+        "explanation": "The selected value accurately reflects that the guard traces R-CON-001, which is active and required by the planned path src/lib.rs implementing the add contract.",
+        "field": "/reason",
+        "ruling": "supported",
+        "source_refs": [
+          7,
+          13
+        ]
+      },
+      "status": "ok",
+      "attempts": [
+        {
+          "raw": "{\"field\":\"/reason\",\"ruling\":\"supported\",\"explanation\":\"The selected value accurately reflects that the guard traces R-CON-001, which is active and required by the planned path src/lib.rs implementing the add contract.\",\"source_refs\":[7,13]}",
+          "issues": [],
+          "error": null,
+          "usage": {
+            "prompt_tokens": 4680,
+            "completion_tokens": 58,
+            "estimated": false
+          },
+          "complete_native_tokens": 5791
+        }
+      ]
+    },
+    {
+      "file": "project/.qboot/log/calls/20261110T135223-assurance-guard-evidence-reviewer-01M72VPDNHS7D9ZEDQ6E9VN57P.json",
+      "sha256": "e88f09ca46f80a9eb448be3bc5453c6b149e0ec273d49a43abd24b64fa8855b2",
+      "call_id": "01M72VPDNHS7D9ZEDQ6E9VN57P",
+      "role": "assurance-guard-evidence-reviewer",
+      "parsed": {
+        "field": "/reason",
+        "ruling": "supported",
+        "source_refs": [
+          7,
+          13
+        ]
+      },
+      "status": "ok",
+      "attempts": [
+        {
+          "raw": "{\n  \"field\": \"/reason\",\n  \"ruling\": \"supported\",\n  \"source_refs\": [\n    7,\n    13\n  ]\n}",
+          "issues": [],
+          "error": null,
+          "usage": {
+            "prompt_tokens": 4697,
+            "completion_tokens": 41,
+            "estimated": false
+          },
+          "complete_native_tokens": 5815
+        }
+      ]
+    },
+    {
+      "file": "project/.qboot/log/calls/20261110T135226-assurance-guard-meaning-reviewer-01M72VPGSQMNNT4A3M7AYFTG0D.json",
+      "sha256": "443870efcd0cbe246989f0ee93b406fc2177cf1ab4cdf9da0c4f6402eac7ad6a",
+      "call_id": "01M72VPGSQMNNT4A3M7AYFTG0D",
+      "role": "assurance-guard-meaning-reviewer",
+      "parsed": {
+        "explanation": "The approved contract and observed implementation quotes match the source text and support the add function claim.",
+        "field": "/citations",
+        "ruling": "supported",
+        "source_refs": [
+          2,
+          3,
+          13
+        ]
+      },
+      "status": "ok",
+      "attempts": [
+        {
+          "raw": "{\"field\":\"/citations\",\"ruling\":\"supported\",\"explanation\":\"The approved contract and observed implementation quotes match the source text and support the add function claim.\",\"source_refs\":[2,3,13]}",
+          "issues": [],
+          "error": null,
+          "usage": {
+            "prompt_tokens": 4654,
+            "completion_tokens": 45,
+            "estimated": false
+          },
+          "complete_native_tokens": 5737
+        }
+      ]
+    },
+    {
+      "file": "project/.qboot/log/calls/20261110T135246-assurance-guard-evidence-reviewer-01M72VQ44S6T66GX0X0406CC6H.json",
+      "sha256": "8fc3a19ef7b9cb32cf079fec32e2e4888beffd78cec17c229c2fe95bfaa07f3a",
+      "call_id": "01M72VQ44S6T66GX0X0406CC6H",
+      "role": "assurance-guard-evidence-reviewer",
+      "parsed": {
+        "field": "/citations",
+        "ruling": "supported",
+        "source_refs": [
+          2,
+          3,
+          13
+        ]
+      },
+      "status": "ok",
+      "attempts": [
+        {
+          "raw": "{\"field\":\"/citations\",\"ruling\":\"supported\",\"source_refs\":[2,3,13]}",
+          "issues": [],
+          "error": null,
+          "usage": {
+            "prompt_tokens": 4684,
+            "completion_tokens": 22,
+            "estimated": false
+          },
+          "complete_native_tokens": 5798
+        }
+      ]
+    }
+  ],
+  "source_verification": {
+    "inputs": 658,
+    "allMatch": true,
+    "elapsed_s": 164.96990537500824
+  },
+  "runtime_after": {
+    "models": []
+  },
+  "independent_assessment": "independent-assessment.json"
+}

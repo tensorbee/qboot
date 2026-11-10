@@ -224,7 +224,7 @@ impl GuardApplicabilityInputs<'_, '_, '_, '_, '_, '_, '_, '_> {
         let path = ledger.artifact.clone();
         let blockers = self.blockers(candidate.as_ref(), reviewed);
         let record = GuardApplicabilityProposal {
-            version: 9,
+            version: 10,
             story: self.story().into(),
             classification_path: self.surface.parent.path().into(),
             classification_hash: self.surface.parent.hash().into(),
@@ -318,7 +318,7 @@ impl<'surface, 'classified, 'inputs, 'tasks, 'design, 'packet, 'story, 'project>
         }
         let proposal: GuardApplicabilityProposal =
             serde_json::from_slice(&file.bytes).map_err(|e| fail(e.to_string()))?;
-        if proposal.version != 9
+        if proposal.version != 10
             || proposal.story != self.story()
             || proposal.guard_id != self.id()
             || proposal.classification_path != self.surface.parent.path()

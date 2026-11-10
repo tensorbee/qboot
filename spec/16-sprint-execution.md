@@ -605,8 +605,10 @@ proposed enum; the engine retains responsibility for that comparison. Parsed eng
 observations are not original-file quotations. Proof not established does not establish
 nonexecution. Preserve qualifiers, negation, numbers, conditions and source authority.
 
-Use the closed feature_guard_evidence_support schema for judgment, explanation and
-source references. The Engine derives reviewedClaim from the exact complete original
+Use the closed feature_guard_evidence_support schema for field, judgment and
+source references only. The Engine supplies fixed plain-English wording for that
+judgment; auxiliary model prose and model-supplied derived explanations are forbidden.
+This prevents an extra factual claim being introduced while describing the evidence. The Engine derives reviewedClaim from the exact complete original
 primary explanation, separately from the actual model response. Do not ask Qwen to
 copy known claim text; forbid model-supplied claim_quote or derived-value replacements.
 Mechanically check the derived claim, field, original source IDs, call identity and
@@ -633,13 +635,13 @@ This gate grants no source approval, coverage, fixture meaning, promotion, proof
 plan approval or execution authority.
 
 
-Guard primary and evidence-support explanations must be complete, not clipped by
+Guard primary explanations must be complete, not clipped by
 schema output bounds. Before admission and during replay, reject missing final
 sentence punctuation, trailing ellipses and unclosed inline code. This is a narrow
 obvious-clipping guard, not a general grammar or meaning proof. It does not rewrite
 source quotations or claim echoes, alter numbers/negation, or change legacy Skill
-review rules. Support explanations should briefly describe the evidence link rather
-than repeat the full claim or list paths; the exact original claim remains separate.
+review rules. Fixed auxiliary wording describes only its verdict; the complete
+original primary claim remains separate and must still receive semantic support.
 Invalid explanations consume the existing call's bounded output/transport limits;
 retry or budget exhaustion stops unreviewed without editing actual model output.
 
@@ -647,3 +649,8 @@ Version-8 model-echo records cannot silently gain the Engine-derived claim proto
 Reconstruct reviewedClaim from the bound primary on reopening, never from saved or
 model-chosen text. Keep actual primary/support responses unchanged and separate from
 that derived field. This removes a copying task, not the complete-claim support duty.
+
+Version-9 free-form support records cannot become current decisions. Current
+version-10 records retain the actual three-field auxiliary response without adding
+Engine prose to responseJson. Reopening reconstructs the fixed rule and all original
+claim/source/call bindings. No primary explanation or source text is rewritten.

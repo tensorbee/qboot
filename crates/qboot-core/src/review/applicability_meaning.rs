@@ -207,13 +207,12 @@ impl Record {
             .ok_or_else(|| refused("meaning ruling is missing"))
     }
     pub fn explanation(&self) -> Result<String, CoreError> {
-        let value = if let Some(support) = &self.evidence_review
+        if let Some(support) = &self.evidence_review
             && !support.supported()?
         {
-            support.response()?
-        } else {
-            self.response()?
-        };
+            return support.explanation();
+        }
+        let value = self.response()?;
         Ok(value["explanation"]
             .as_str()
             .unwrap_or("Meaning not established.")

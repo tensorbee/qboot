@@ -1,0 +1,11 @@
+//! Structural indexes only; no source, applicability or execution authority.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub(super) enum Family { Skill, Guard }
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub(super) struct UnitIndex { pub surface: usize, pub family: Family, pub item: usize }
+pub(super) fn enumerate(
+    surfaces: usize,
+    skills: usize,
+    guards: usize,
+    caller_limit: usize,
+) -> Result<Vec<UnitIndex>, String> {

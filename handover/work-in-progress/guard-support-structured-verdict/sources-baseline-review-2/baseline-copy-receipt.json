@@ -1,0 +1,8 @@
+{
+  "paths": [
+    "app/e2e/__screenshots__/sources.spec.ts/source-scan-large.png",
+    "app/e2e/__screenshots__/sources.spec.ts/source-scan-small.png"
+  ],
+  "independent_review": "independent-review.json",
+  "assertions_masks_tolerances_changed": false
+}

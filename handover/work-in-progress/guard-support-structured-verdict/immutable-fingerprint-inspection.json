@@ -1,0 +1,627 @@
+{
+  "inspection_only": true,
+  "observed_three_case_test_elapsed_s": 181.0928628340189,
+  "cause_profiled": false,
+  "compiled_include_str_entries": 154,
+  "compiled_source_bytes_per_capture": 3434177,
+  "files": [
+    {
+      "path": "crates/qboot-core/src/execution.rs",
+      "bytes": 53574
+    },
+    {
+      "path": "crates/qboot-core/src/assurance.rs",
+      "bytes": 17092
+    },
+    {
+      "path": "crates/qboot-core/src/assurance/protocol.rs",
+      "bytes": 10984
+    },
+    {
+      "path": "crates/qboot-core/src/assurance/proof.rs",
+      "bytes": 9973
+    },
+    {
+      "path": "crates/qboot-core/src/assurance/audit.rs",
+      "bytes": 12533
+    },
+    {
+      "path": "crates/qboot-core/src/assurance/invocation.rs",
+      "bytes": 6795
+    },
+    {
+      "path": "crates/qboot-core/src/runner/isolation.rs",
+      "bytes": 13789
+    },
+    {
+      "path": "crates/qboot-core/src/runner/isolation/runtime.rs",
+      "bytes": 5032
+    },
+    {
+      "path": "crates/qboot-core/src/runner/isolation/macos.rs",
+      "bytes": 13511
+    },
+    {
+      "path": "crates/qboot-core/src/restoration.rs",
+      "bytes": 9015
+    },
+    {
+      "path": "crates/qboot-core/src/restoration/verification.rs",
+      "bytes": 9380
+    },
+    {
+      "path": "crates/qboot-core/src/restoration/records.rs",
+      "bytes": 9569
+    },
+    {
+      "path": "crates/qboot-core/src/execution/plan.rs",
+      "bytes": 17318
+    },
+    {
+      "path": "crates/qboot-core/src/review.rs",
+      "bytes": 101808
+    },
+    {
+      "path": "crates/qboot-core/src/review/question_assessment/split.rs",
+      "bytes": 17343
+    },
+    {
+      "path": "crates/qboot-core/src/conduct/feature/surface.rs",
+      "bytes": 4420
+    },
+    {
+      "path": "crates/qboot-core/src/conduct/feature/guard_inputs.rs",
+      "bytes": 4425
+    },
+    {
+      "path": "crates/qboot-core/src/conduct/feature/guard_applicability.rs",
+      "bytes": 3504
+    },
+    {
+      "path": "crates/qboot-core/src/review/applicability_meaning/support.rs",
+      "bytes": 9081
+    },
+    {
+      "path": "crates/qboot-core/src/review/applicability_meaning/prose.rs",
+      "bytes": 2177
+    },
+    {
+      "path": "crates/qboot-core/src/review/applicability_meaning/scope_compare.rs",
+      "bytes": 1774
+    },
+    {
+      "path": "crates/qboot-core/src/review/applicability_meaning/guard_view.rs",
+      "bytes": 1062
+    },
+    {
+      "path": "crates/qboot-core/src/review/applicability_meaning/stage.rs",
+      "bytes": 5241
+    },
+    {
+      "path": "crates/qboot-core/src/evidence.rs",
+      "bytes": 21646
+    },
+    {
+      "path": "crates/qboot-core/src/conduct/feature/skill.rs",
+      "bytes": 3260
+    },
+    {
+      "path": "crates/qboot-core/src/feature_design/proposal/retained.rs",
+      "bytes": 3632
+    },
+    {
+      "path": "crates/qboot-core/src/review/feature_critic.rs",
+      "bytes": 16895
+    },
+    {
+      "path": "crates/qboot-core/src/review/critic_refinement.rs",
+      "bytes": 18739
+    },
+    {
+      "path": "crates/qboot-core/src/review/critic_refinement/edits.rs",
+      "bytes": 14503
+    },
+    {
+      "path": "crates/qboot-core/src/review/critic_refinement/records.rs",
+      "bytes": 3835
+    },
+    {
+      "path": "crates/qboot-core/src/feature_design.rs",
+      "bytes": 10993
+    },
+    {
+      "path": "crates/qboot-core/src/feature_design/proposal/tasks/retained.rs",
+      "bytes": 3724
+    },
+    {
+      "path": "crates/qboot-core/src/feature_design/proposal/tasks/retained/assurance.rs",
+      "bytes": 7143
+    },
+    {
+      "path": "crates/qboot-core/src/feature_design/proposal/tasks/retained/assurance/proposal.rs",
+      "bytes": 38949
+    },
+    {
+      "path": "crates/qboot-core/src/feature_design/packet.rs",
+      "bytes": 17014
+    },
+    {
+      "path": "crates/qboot-core/src/feature_design/proposal.rs",
+      "bytes": 24190
+    },
+    {
+      "path": "crates/qboot-core/src/feature_design/proposal/tasks/model_inputs.rs",
+      "bytes": 2866
+    },
+    {
+      "path": "crates/qboot-core/src/conduct/feature.rs",
+      "bytes": 9568
+    },
+    {
+      "path": "crates/qboot-core/src/feature_design/proposal/tasks.rs",
+      "bytes": 25122
+    },
+    {
+      "path": "crates/qboot-core/src/execution/publication/round.rs",
+      "bytes": 79196
+    },
+    {
+      "path": "crates/qboot-core/src/conduct/question_publication.rs",
+      "bytes": 341391
+    },
+    {
+      "path": "crates/qboot-core/src/review/feature_admission.rs",
+      "bytes": 9909
+    },
+    {
+      "path": "crates/qboot-core/src/review/question_assessment.rs",
+      "bytes": 25838
+    },
+    {
+      "path": "crates/qboot-model/src/client.rs",
+      "bytes": 40121
+    },
+    {
+      "path": "crates/qboot-model/src/error.rs",
+      "bytes": 4744
+    },
+    {
+      "path": "crates/qboot-model/src/schema.rs",
+      "bytes": 27486
+    },
+    {
+      "path": "crates/qboot-model/src/schema_view.rs",
+      "bytes": 766
+    },
+    {
+      "path": "crates/qboot-model/src/calllog.rs",
+      "bytes": 3989
+    },
+    {
+      "path": "crates/qboot-model/src/tokens.rs",
+      "bytes": 1741
+    },
+    {
+      "path": "crates/qboot-model/src/config.rs",
+      "bytes": 4082
+    },
+    {
+      "path": "crates/qboot-core/src/operator_question.rs",
+      "bytes": 7957
+    },
+    {
+      "path": "crates/qboot-core/src/knowledge/selection.rs",
+      "bytes": 10744
+    },
+    {
+      "path": "crates/qboot-core/src/execution/publication/selected.rs",
+      "bytes": 27247
+    },
+    {
+      "path": "crates/qboot-core/src/interview.rs",
+      "bytes": 38673
+    },
+    {
+      "path": "crates/qboot-core/src/playback.rs",
+      "bytes": 29932
+    },
+    {
+      "path": "crates/qboot-core/src/drafting.rs",
+      "bytes": 24681
+    },
+    {
+      "path": "crates/qboot-core/src/planning/readiness.rs",
+      "bytes": 5587
+    },
+    {
+      "path": "crates/qboot-core/src/planning/refinement_inputs.rs",
+      "bytes": 8242
+    },
+    {
+      "path": "crates/qboot-core/src/planning/split_inputs.rs",
+      "bytes": 6557
+    },
+    {
+      "path": "crates/qboot-core/src/planning/gates.rs",
+      "bytes": 15032
+    },
+    {
+      "path": "crates/qboot-core/src/workflow.rs",
+      "bytes": 7086
+    },
+    {
+      "path": "crates/qboot-core/src/conduct/question_framing.rs",
+      "bytes": 18227
+    },
+    {
+      "path": "crates/qboot-core/src/conduct.rs",
+      "bytes": 137572
+    },
+    {
+      "path": "crates/qboot-core/src/conduct/decision_packet.rs",
+      "bytes": 25991
+    },
+    {
+      "path": "crates/qboot-core/src/validators.rs",
+      "bytes": 132306
+    },
+    {
+      "path": "crates/qboot-core/src/code_loop.rs",
+      "bytes": 39810
+    },
+    {
+      "path": "crates/qboot-core/src/code_loop/exact.rs",
+      "bytes": 15974
+    },
+    {
+      "path": "crates/qboot-core/src/code_loop/exact/reconstruct.rs",
+      "bytes": 2309
+    },
+    {
+      "path": "crates/qboot-core/src/conduct/code.rs",
+      "bytes": 51032
+    },
+    {
+      "path": "crates/qboot-core/src/conduct/code/audit.rs",
+      "bytes": 3222
+    },
+    {
+      "path": "crates/qboot-core/src/conduct/code/configuration.rs",
+      "bytes": 20575
+    },
+    {
+      "path": "crates/qboot-core/src/sprint0.rs",
+      "bytes": 18974
+    },
+    {
+      "path": "crates/qboot-core/src/sprint0/proposal.rs",
+      "bytes": 28699
+    },
+    {
+      "path": "crates/qboot-core/src/gates.rs",
+      "bytes": 25723
+    },
+    {
+      "path": "crates/qboot-core/src/runner/workspace.rs",
+      "bytes": 8093
+    },
+    {
+      "path": "crates/qboot-core/src/runner/process.rs",
+      "bytes": 27023
+    },
+    {
+      "path": "crates/qboot-core/src/context.rs",
+      "bytes": 30030
+    },
+    {
+      "path": "crates/qboot-core/src/context/observation.rs",
+      "bytes": 5480
+    },
+    {
+      "path": "crates/qboot-core/src/prompts.rs",
+      "bytes": 16813
+    },
+    {
+      "path": "crates/qboot-core/src/engine.rs",
+      "bytes": 38012
+    },
+    {
+      "path": "crates/qboot-core/src/engine/watch.rs",
+      "bytes": 26582
+    },
+    {
+      "path": "crates/qboot-core/src/engine/documents.rs",
+      "bytes": 17328
+    },
+    {
+      "path": "crates/qboot-core/src/engine/source_views.rs",
+      "bytes": 26432
+    },
+    {
+      "path": "crates/qboot-core/src/knowledge/store/documents.rs",
+      "bytes": 7679
+    },
+    {
+      "path": "crates/qboot-core/src/knowledge/preview.rs",
+      "bytes": 4684
+    },
+    {
+      "path": "crates/qboot-core/src/knowledge/store.rs",
+      "bytes": 32620
+    },
+    {
+      "path": "crates/qboot-core/src/knowledge.rs",
+      "bytes": 12767
+    },
+    {
+      "path": "crates/qboot-core/src/knowledge/input.rs",
+      "bytes": 10370
+    },
+    {
+      "path": "crates/qboot-core/src/knowledge/generation.rs",
+      "bytes": 13459
+    },
+    {
+      "path": "crates/qboot-core/src/knowledge/generation/fragment.rs",
+      "bytes": 9528
+    },
+    {
+      "path": "crates/qboot-core/src/knowledge/store/question_pairs.rs",
+      "bytes": 8259
+    },
+    {
+      "path": "crates/qboot-core/src/knowledge/input/row.rs",
+      "bytes": 6457
+    },
+    {
+      "path": "crates/qboot-core/src/knowledge/store/generations.rs",
+      "bytes": 55485
+    },
+    {
+      "path": "crates/qboot-core/src/knowledge/input/evidence.rs",
+      "bytes": 4311
+    },
+    {
+      "path": "crates/qboot-core/src/knowledge/store/inputs.rs",
+      "bytes": 43354
+    },
+    {
+      "path": "crates/qboot-core/src/knowledge/extracted.rs",
+      "bytes": 14485
+    },
+    {
+      "path": "crates/qboot-core/src/knowledge/extractor.rs",
+      "bytes": 11705
+    },
+    {
+      "path": "crates/qboot-core/src/knowledge/extractor/vm.rs",
+      "bytes": 3177
+    },
+    {
+      "path": "crates/qboot-core/src/knowledge/extractor/process.rs",
+      "bytes": 15257
+    },
+    {
+      "path": "tools/extractor_bundle.rs",
+      "bytes": 7475
+    },
+    {
+      "path": "crates/qboot-app/build.rs",
+      "bytes": 2011
+    },
+    {
+      "path": "crates/qboot-app/src/extractor.rs",
+      "bytes": 1765
+    },
+    {
+      "path": "xtask/src/extractor.rs",
+      "bytes": 3138
+    },
+    {
+      "path": "crates/qboot-extract-worker/Cargo.toml",
+      "bytes": 741
+    },
+    {
+      "path": "crates/qboot-extract-worker/src/main.rs",
+      "bytes": 4386
+    },
+    {
+      "path": "crates/qboot-extract-worker/src/lib.rs",
+      "bytes": 140
+    },
+    {
+      "path": "crates/qboot-extract-worker/src/limits.rs",
+      "bytes": 1022
+    },
+    {
+      "path": "crates/qboot-extract-worker/src/pdf.rs",
+      "bytes": 9122
+    },
+    {
+      "path": "crates/qboot-extract-worker/src/docx.rs",
+      "bytes": 17962
+    },
+    {
+      "path": "crates/qboot-extract-worker/src/xml.rs",
+      "bytes": 22443
+    },
+    {
+      "path": "crates/qboot-core/Cargo.toml",
+      "bytes": 1290
+    },
+    {
+      "path": "Cargo.toml",
+      "bytes": 2521
+    },
+    {
+      "path": "crates/qboot-core/src/knowledge/store/extraction.rs",
+      "bytes": 11500
+    },
+    {
+      "path": "crates/qboot-core/src/knowledge/transcript.rs",
+      "bytes": 4644
+    },
+    {
+      "path": "crates/qboot-core/src/knowledge/scan.rs",
+      "bytes": 14966
+    },
+    {
+      "path": "crates/qboot-core/src/knowledge/information_id.rs",
+      "bytes": 2227
+    },
+    {
+      "path": "crates/qboot-core/src/knowledge/store/presence.rs",
+      "bytes": 50144
+    },
+    {
+      "path": "crates/qboot-core/src/knowledge/store/checkpoint.rs",
+      "bytes": 19887
+    },
+    {
+      "path": "crates/qboot-core/src/engine/watch/census.rs",
+      "bytes": 11737
+    },
+    {
+      "path": "crates/qboot-core/src/conduct.rs",
+      "bytes": 137572
+    },
+    {
+      "path": "crates/qboot-core/src/planning.rs",
+      "bytes": 23527
+    },
+    {
+      "path": "crates/qboot-core/src/interview.rs",
+      "bytes": 38673
+    },
+    {
+      "path": "crates/qboot-core/src/planning/gates.rs",
+      "bytes": 15032
+    },
+    {
+      "path": "crates/qboot-core/src/planning/artifacts.rs",
+      "bytes": 25001
+    },
+    {
+      "path": "crates/qboot-core/src/review/applicability_meaning.rs",
+      "bytes": 18389
+    },
+    {
+      "path": "crates/qboot-core/src/validators.rs",
+      "bytes": 132306
+    },
+    {
+      "path": "crates/qboot-core/src/contracts_check.rs",
+      "bytes": 57360
+    },
+    {
+      "path": "crates/qboot-core/src/evidence.rs",
+      "bytes": 21646
+    },
+    {
+      "path": "crates/qboot-core/src/project.rs",
+      "bytes": 46897
+    },
+    {
+      "path": "crates/qboot-core/src/state.rs",
+      "bytes": 8633
+    },
+    {
+      "path": "crates/qboot-core/src/hash.rs",
+      "bytes": 9610
+    },
+    {
+      "path": "crates/qboot-core/src/fsio.rs",
+      "bytes": 9644
+    },
+    {
+      "path": "crates/qboot-core/src/fsio/confined.rs",
+      "bytes": 17352
+    },
+    {
+      "path": "crates/qboot-core/src/fsio/confined/append.rs",
+      "bytes": 5646
+    },
+    {
+      "path": "crates/qboot-core/src/fsio/confined/inventory.rs",
+      "bytes": 5467
+    },
+    {
+      "path": "crates/qboot-core/src/fsio/confined/transport.rs",
+      "bytes": 15496
+    },
+    {
+      "path": "crates/qboot-core/src/init.rs",
+      "bytes": 10443
+    },
+    {
+      "path": "crates/qboot-core/src/init/plan.rs",
+      "bytes": 12323
+    },
+    {
+      "path": "crates/qboot-core/src/init/receipt.rs",
+      "bytes": 4868
+    },
+    {
+      "path": "crates/qboot-core/src/knowledge/catalogue.rs",
+      "bytes": 16943
+    },
+    {
+      "path": "crates/qboot-core/src/knowledge/catalogue/paths.rs",
+      "bytes": 2264
+    },
+    {
+      "path": "crates/qboot-core/src/knowledge/catalogue/hashes.rs",
+      "bytes": 1490
+    },
+    {
+      "path": "crates/qboot-core/src/formats/trace.rs",
+      "bytes": 4238
+    },
+    {
+      "path": "crates/qboot-core/src/formats/doc.rs",
+      "bytes": 4361
+    },
+    {
+      "path": "crates/qboot-core/src/formats/round.rs",
+      "bytes": 16263
+    },
+    {
+      "path": "crates/qboot-core/src/formats/markers.rs",
+      "bytes": 15595
+    },
+    {
+      "path": "crates/qboot-core/src/formats/stores.rs",
+      "bytes": 13822
+    },
+    {
+      "path": "Cargo.lock",
+      "bytes": 178612
+    },
+    {
+      "path": "crates/qboot-core/src/execution/publication.rs",
+      "bytes": 21795
+    },
+    {
+      "path": "crates/qboot-core/src/execution/publication/batch.rs",
+      "bytes": 22866
+    },
+    {
+      "path": "crates/qboot-core/src/conduct/sprint.rs",
+      "bytes": 29224
+    },
+    {
+      "path": "crates/qboot-core/src/ids.rs",
+      "bytes": 6035
+    },
+    {
+      "path": "crates/qboot-core/src/conduct/id_capacity.rs",
+      "bytes": 5560
+    },
+    {
+      "path": "crates/qboot-core/src/conduct/publication.rs",
+      "bytes": 37819
+    }
+  ],
+  "schemas_additional_to_bytes": true,
+  "potential_followup": "Measure immutable-source/schema hashing separately. Only process-local immutable fingerprints could be cached; never approvals, project policy, prompt text, registries, file bytes/modes or final live-policy hash. No optimization implemented."
+}

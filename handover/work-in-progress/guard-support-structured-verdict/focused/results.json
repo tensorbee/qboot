@@ -1,0 +1,22 @@
+[
+  {
+    "step": "guard-controls",
+    "exit": 0,
+    "elapsed_s": 563.111771291995
+  },
+  {
+    "step": "all-model-controls",
+    "exit": 0,
+    "elapsed_s": 306.22595045898925
+  },
+  {
+    "step": "core-model-strict-lint",
+    "exit": 0,
+    "elapsed_s": 280.7618448330031
+  },
+  {
+    "step": "schema-sync",
+    "exit": 0,
+    "elapsed_s": 1.1652614580234513
+  }
+]

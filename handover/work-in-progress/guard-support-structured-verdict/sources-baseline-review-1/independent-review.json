@@ -1,0 +1,55 @@
+{
+  "images": [
+    {
+      "path": "app/e2e/__screenshots__/sources.spec.ts/source-readonly-large.png",
+      "before_sha256": "413edcdd752c77c96e4eddb990af2ba24ff7991aecd2fb866ebdc58a39fecfa0",
+      "after_sha256": "1598baa4deaafbec7afa648b107921a7514ede9f6613a9569d2396ab88adebde",
+      "review": "Viewed every changed region in expected/actual/exact RGB contact sheets; abbreviated selector and full source hash text only. No layout, prose, state, control or provenance change."
+    },
+    {
+      "path": "app/e2e/__screenshots__/sources.spec.ts/source-pdf-large.png",
+      "before_sha256": "0364ff50480061848dcf07e9c0415949e25b8c609b616d2da8ca7bdc7bf8ecc8",
+      "after_sha256": "015bdcf4c3abb8cf388efa0927d224d329337a3798f2c302e6eac284f0582943",
+      "review": "Viewed every changed region in expected/actual/exact RGB contact sheets; abbreviated selector and full source hash text only. No layout, prose, state, control or provenance change."
+    },
+    {
+      "path": "app/e2e/__screenshots__/sources.spec.ts/source-partial-large.png",
+      "before_sha256": "9541fe03faf4907765908bb114d79b936c2b2d15907421e86594633165b883a1",
+      "after_sha256": "d3570b04c00ee59b9ed5444e9b8c2c9589278bf130fa0027fb52cc6032674814",
+      "review": "Viewed every changed region in expected/actual/exact RGB contact sheets; abbreviated selector and full source hash text only. No layout, prose, state, control or provenance change."
+    },
+    {
+      "path": "app/e2e/__screenshots__/sources.spec.ts/source-readonly-small.png",
+      "before_sha256": "e219f2b2602c06f45fc0d08878d9877e5d09c615c25d1f827ca00c5855ccce40",
+      "after_sha256": "cddd50e7e169cc0643b6827ff026f1d8ca0ba4baf2e9ac27a402cfa4dc190796",
+      "review": "Viewed every changed region in expected/actual/exact RGB contact sheets; abbreviated selector and full source hash text only. No layout, prose, state, control or provenance change."
+    },
+    {
+      "path": "app/e2e/__screenshots__/sources.spec.ts/source-pdf-small.png",
+      "before_sha256": "173398a5890a7528a8efdab8355a94b51d1ad09e9c0c81760b33e5a7a6dd93c2",
+      "after_sha256": "17e6a46e7135dcd1b4480f4edea09c25e98e3db9c373e9d0e30c9d931ec71be6",
+      "review": "Viewed every changed region in expected/actual/exact RGB contact sheets; abbreviated selector and full source hash text only. No layout, prose, state, control or provenance change."
+    },
+    {
+      "path": "app/e2e/__screenshots__/sources.spec.ts/source-managed-history-small.png",
+      "before_sha256": "2f4d9f2a957a45346a2464aa8c582445eeb36c2590525f2fe10922e2eaa63494",
+      "after_sha256": "f121ff8d3e2bf9688538fab9913e427e2254f322a7687123418a68c2598bed72",
+      "review": "Viewed every changed region in expected/actual/exact RGB contact sheets; abbreviated selector and full source hash text only. No layout, prose, state, control or provenance change."
+    },
+    {
+      "path": "app/e2e/__screenshots__/sources.spec.ts/source-partial-small.png",
+      "before_sha256": "f0c9755a846d5d58aa19003a25293df4a5df604b547bddbb3e5c9fefc9c5511a",
+      "after_sha256": "4a3a28682fc1248a56fb71d70f28cf426d962d9016a5c394f8db116c8252fafb",
+      "review": "Viewed every changed region in expected/actual/exact RGB contact sheets; abbreviated selector and full source hash text only. No layout, prose, state, control or provenance change."
+    },
+    {
+      "path": "app/e2e/__screenshots__/sources.spec.ts/source-docx-small.png",
+      "before_sha256": "e485dc23f7c578984ac08fc02c7fac4799c0db60cac8b2c086498391055ade68",
+      "after_sha256": "618e049d2a06793c1d36e29139174f959b320bf898828b6c9b2e1a6acf8280fe",
+      "review": "Viewed every changed region in expected/actual/exact RGB contact sheets; abbreviated selector and full source hash text only. No layout, prose, state, control or provenance change."
+    }
+  ],
+  "changed_images": 8,
+  "changed_row_bands": 16,
+  "assertions_masks_tolerances_changed": false
+}

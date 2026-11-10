@@ -67,7 +67,10 @@ async fn clean_guard_meanings_require_separate_source_bound_evidence_reviews() {
         assert_eq!(support["primaryResponseHash"], meaning["responseHash"]);
         assert_eq!(support["artifactHash"], meaning["artifactHash"]);
         assert_eq!(support["inputsHash"], meaning["inputsHash"]);
-        assert_eq!(support["rule"], "guard-evidence-support-v2/engine-claim-v1");
+        assert_eq!(
+            support["rule"],
+            "guard-evidence-support-v3/engine-claim-v1/engine-prose-v1"
+        );
         let actual: Value =
             serde_json::from_str(support["responseJson"].as_str().unwrap()).unwrap();
         assert_eq!(actual["ruling"], "supported");

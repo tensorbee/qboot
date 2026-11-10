@@ -1,0 +1,21 @@
+{
+  "schema_runtime_red": "schema-runtime-red.log",
+  "engine_runtime_red": "engine-runtime-red.log",
+  "compile_only_not_runtime_evidence": "engine-compile-only.log",
+  "tests": [
+    {
+      "path": "crates/qboot-model/tests/guard_evidence_support.rs",
+      "sha256": "36ea26fa01defe2c91011b1e8458c33b12c218120b0cc5c7265c844f6db4e528"
+    },
+    {
+      "path": "crates/qboot-core/tests/feature_assurance_classifications/guard_structured_support.rs",
+      "sha256": "fb95e909119e43cef8d8c6f7d35eb6e1fe60e51ecef2eb682af7b5f6a8a47420"
+    },
+    {
+      "path": "crates/qboot-testkit/fixtures/feature_tasks/guard-support-extra-factual-claim.json",
+      "sha256": "1dc5afa78f7c0cac5ab0500f9f97867b707aeb184bcd9a74ee97dbbae8cef8ed"
+    }
+  ],
+  "test_source_note": "Engine test JSON macro parenthesized before genuine runtime red. Rustfmt after red changes formatting only; assertions and literal expected wording unchanged.",
+  "legacy_test_adaptations": "Support mocks now use the deliberate closed three-field schema; unexpected-prose retry checks the specific additional-properties error instead of obsolete prose punctuation. Original raw clipped response, retry counts, native cap and no-rewrite assertions remain. Replay cases increase 36 to37 to keep v8 refusal and add v9 refusal. Primary prose guards unchanged."
+}

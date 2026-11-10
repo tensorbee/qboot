@@ -1,0 +1,19 @@
+{
+  "current_targeted": [
+    "22 Guard integration controls including37 replay substitutions",
+    "all model regressions including the new support schema",
+    "strict core/model all-target lint and schema sync",
+    "source-bound extractor preparation; current core/model all-target lint already passes",
+    "dispatcher stack budget",
+    "binding generation/check and45-export semantic fixture audit",
+    "TypeScript/lint/format/61 UI units and Sources browser checks"
+  ],
+  "previous_checkpoint_only": [
+    "19 task-proposal integrations",
+    "qboot-testkit regressions",
+    "legacy Skill/assurance suites",
+    "app/workspace all-target lint for unchanged app/other-crate Rust source"
+  ],
+  "reason": "Current code delta is the private Guard support wire/derived explanation and mandatory record version. Existing task-producer and test-kit Rust implementations do not change. Those unchanged checkpoint passes are not represented as current reruns; full CI remains required for M11 acceptance. No CI/test source or assertion is removed.",
+  "repetition_note": "Do not repeat the passing core/model lint through another workspace pass. No other-crate Rust implementation changes in this unit; binding generation still compiles the affected app/ts-feature graph, and exported TypeScript must remain byte-identical. Full CI remains required for milestone acceptance."
+}

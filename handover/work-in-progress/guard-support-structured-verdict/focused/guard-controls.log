@@ -1,0 +1,39 @@
+   Compiling qboot-model v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-model)
+   Compiling qboot-core v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-core)
+   Compiling qboot-testkit v0.1.0 (/Users/atulsharma/Documents/projects/tensorbee/qboot/crates/qboot-testkit)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 38.40s
+     Running tests/feature_assurance_classifications.rs (target/debug/deps/feature_assurance_classifications-aa26a41288462929)
+
+running 22 tests
+test guard_budget::one_guard_keeps_complete_classification_inputs_within_each_request_limit ... ok
+test classification_request_budget::actual_guard_classification_candidate_fits_every_complete_blind_review ... ok
+test guard_applicability_contract::guard_relevance_binds_the_selected_definition_sources_and_status ... ok
+test guard_budget::held_guard_focus_obeys_its_own_bound_and_refuses_byte_or_mode_rebasing ... ok
+test guard_evidence_rejection::negative_support_blocks_acceptance_even_with_remaining_valid_replies ... ok
+test guard_evidence_rejection::oversized_support_request_stops_before_http_without_truncating_its_prompt ... ok
+test guard_evidence_rejection::unexpected_support_prose_uses_original_retry_budget_without_output_rewriting ... ok
+test guard_evidence_rejection::unrelated_literal_evidence_or_unknown_support_cannot_admit_a_clean_meaning has been running for over 60 seconds
+test guard_focus::complete_assurance_budget_uses_compact_json_without_losing_guard_sources ... ok
+test guard_evidence_support::clean_guard_meanings_require_separate_source_bound_evidence_reviews has been running for over 60 seconds
+test guard_evidence_support::engine_binds_whole_reviewed_claim_without_asking_qwen_to_copy_it has been running for over 60 seconds
+test guard_evidence_support::clean_guard_meanings_require_separate_source_bound_evidence_reviews ... ok
+test guard_evidence_support::engine_binds_whole_reviewed_claim_without_asking_qwen_to_copy_it ... ok
+test guard_evidence_rejection::unrelated_literal_evidence_or_unknown_support_cannot_admit_a_clean_meaning ... ok
+test guard_producer::guard_review_scopes_require_frozen_sources_without_execution_authority ... ok
+test guard_focus::inspection_keeps_the_whole_guard_and_task_without_model_or_writes has been running for over 60 seconds
+test guard_producer::complete_invalid_guard_review_retry_stops_before_http_without_truncation ... ok
+test guard_producer::guard_meaning_uncertainty_cannot_pass_empty_blind_reviews ... ok
+test guard_producer::guard_source_mode_changes_during_author_critic_or_meaning_stop_publication has been running for over 60 seconds
+test guard_producer::one_guard_proposal_has_complete_sources_blind_reviews_and_field_meanings ... ok
+test guard_producer::retained_guard_records_reject_rehashed_meaning_source_and_call_substitutions has been running for over 60 seconds
+test guard_focus::inspection_keeps_the_whole_guard_and_task_without_model_or_writes ... ok
+test guard_producer::uncertain_guard_question_has_separate_option_and_prose_reviews_without_an_answer ... ok
+test guard_source_view::guard_meanings_use_exact_original_source_frames_with_separate_versions ... ok
+test guard_producer::guard_source_mode_changes_during_author_critic_or_meaning_stop_publication ... ok
+test guard_source_view::guard_scope_fact_is_compared_to_wrong_proposed_enum_without_model_verdict ... ok
+test guard_producer::retained_guard_records_reject_rehashed_meaning_source_and_call_substitutions ... ok
+test guard_structured_support::structured_support_keeps_actual_json_separate_from_fixed_engine_words has been running for over 60 seconds
+test guard_structured_support::structured_support_keeps_actual_json_separate_from_fixed_engine_words ... ok
+
+test result: ok. 22 passed; 0 failed; 0 ignored; 0 measured; 42 filtered out; finished in 508.56s
+

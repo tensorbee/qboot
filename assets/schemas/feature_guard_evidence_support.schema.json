@@ -6,7 +6,6 @@
   "required": [
     "field",
     "ruling",
-    "explanation",
     "source_refs"
   ],
   "properties": {
@@ -24,11 +23,6 @@
         "unsupported",
         "uncertain"
       ]
-    },
-    "explanation": {
-      "type": "string",
-      "minLength": 1,
-      "maxLength": 300
     },
     "source_refs": {
       "type": "array",
