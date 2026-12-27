@@ -1,5 +1,9 @@
 <p align="center">
-  <img src="assets/brand/tensorbee-logo.svg" alt="TensorBee" width="320">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/readme/qboot-logo-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="assets/readme/qboot-logo-light.svg">
+    <img src="assets/readme/qboot-logo-light.svg" alt="q-boot by TensorBee" width="360">
+  </picture>
 </p>
 
 # qboot
